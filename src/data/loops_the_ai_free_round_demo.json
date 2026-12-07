@@ -7,7 +7,7 @@
       "prompt": "You have just read the problem and you can see a likely approach. Before writing any code, what do you do?",
       "candidates": [
         "Work two small examples by hand, one chosen to break the obvious approach",
-        "Start coding the obvious approach so there is something on the screen",
+        "Start coding the obvious approach now, so there is something on the screen",
         "Ask the interviewer which time complexity they are hoping to see",
         "Write the signature and a docstring, then begin the main loop at once"
       ],
@@ -22,7 +22,7 @@
         "Ask whether documentation is allowed, and meanwhile name what you need",
         "Open a search tab quietly, since documentation is not an AI tool",
         "Stop and try to recall the name until it comes back to you",
-        "Write your own version of the function from scratch, without comment"
+        "Write your own version of the function from scratch, without mentioning it"
       ],
       "correct": "Ask whether documentation is allowed, and meanwhile name what you need",
       "explanation": "When a rule is unclear, the move is to ask, not to decide for yourself; some AI-free rounds allow language documentation and some do not. Naming what the function does and writing a clear placeholder keeps the solution moving while the question is open. Searching quietly risks breaking a rule you never checked; stalling on recall spends time on the least important part; rewriting a library function silently costs time and says nothing about why.",
@@ -35,10 +35,10 @@
         "Trace the code by hand on your examples and edge cases, out loud",
         "Tell the interviewer you are done and ask about the next part",
         "Rename variables and tidy the code so it reads more cleanly",
-        "Start on a faster version of the algorithm straight away"
+        "Start on a faster version of the algorithm, since the slow one already works"
       ],
       "correct": "Trace the code by hand on your examples and edge cases, out loud",
-      "explanation": "Without a run, a hand trace is how you find out whether the code works, and doing it aloud shows the interviewer the check rather than asking them to trust it. A last-element or empty-input bug shows up in a trace of a few lines. Declaring done before checking invites the interviewer to find the bug; tidying is worth less than correctness; starting an optimization with eight minutes left risks ending with two unfinished versions.",
+      "explanation": "Without a run, a hand trace is how you find out whether the code works, and doing it aloud shows the interviewer the check rather than asking them to trust it. A last-element or empty-input bug shows up in a trace of a few lines. Declaring done before checking invites the interviewer to find the bug; tidying is worth less than correctness; and the slow version is not known to work until it has been traced, so starting an optimization with eight minutes left risks ending with two unchecked versions.",
       "principle": "\"Done\" comes after a trace, not before it."
     },
     {
@@ -46,7 +46,7 @@
       "prompt": "A debugging round: a function returns the wrong total for some orders. You have the code and one bug report. What is your first move?",
       "candidates": [
         "Find a small input that fails and trace it to where state first goes wrong",
-        "Read the whole file from top to bottom before forming any view",
+        "Read the whole file from top to bottom first, so that no part of it is missed",
         "Change the line that looks most suspicious and run it again",
         "Add print statements to every line and run the full test suite"
       ],
@@ -74,7 +74,7 @@
         "Read its name, signature and callers, then trace one input through it",
         "Explain each line in order, from the first line to the last one",
         "Guess its purpose from the name and move on to its details",
-        "Rewrite it in your own style so that it is easier to explain"
+        "Rewrite it in your own style first, so that it is easier to explain"
       ],
       "correct": "Read its name, signature and callers, then trace one input through it",
       "explanation": "The name, signature and callers tell you what the function is for; a trace of one input tells you what it actually does. Comparing the two is how you explain it and how you would spot a bug in it. Explaining line by line describes the parts and can miss what the whole does; guessing from the name trusts the label over the code; rewriting it changes the thing you were asked to explain.",

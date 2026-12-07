@@ -151,9 +151,11 @@ are sized with Ch 1's formula. Ch 4 owns the unaided-practice routine; Ch 12 ref
   platform's product features, a vendor's claims, a survey number, a law.
 - **Dates:** `asOf` is the page's own date; an undated page, or one with only a month, uses the
   access date with `accessed`, and the body gives the month the page shows. The page's own date is
-  one a reader can see on it (a byline, "Published", "Last updated", "Last modified"); a date only
-  in the page's metadata (JSON-LD, `<meta>` tags) does not count, and the callout uses `accessed`.
-  Where a page shows both a published and an updated date, `asOf` is the updated one.
+  one a reader can see on it (a byline, "Published", "Last updated", "Last modified"), even when the
+  page draws it with script from its own data; a date only in the page's metadata (JSON-LD,
+  `<meta>` tags) does not count, and the callout uses `accessed`. Where a page shows both a
+  published and a last-updated date, `asOf` is the last-updated one; a dated note inside the text
+  ("EDIT: …") is not a last-updated date.
 - **One source string per URL:** every callout citing the same `href` uses the same `source` text.
 
 ## Cross-link URLs (the frontmatter `slug`, not the file name)

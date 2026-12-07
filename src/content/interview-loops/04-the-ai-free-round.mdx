@@ -3,7 +3,7 @@ title: "The AI-free round: live coding, reading and debugging without the assist
 slug: the-ai-free-round
 part: 5
 chapter: 4
-description: "A loop that allows AI in one round can forbid it in the next: live coding, code reading, debugging and some assessments are run without an assistant. Why those rounds stay, how to code unaided (examples first, edge cases named, thinking aloud, testing by hand), how to read and debug code with nothing but a trace, and how to keep that skill while you work with AI every day."
+description: "A loop that allows AI in one round can forbid it in the next: live coding, code reading, debugging and assessments can be run without an assistant. Why those rounds stay, how to code unaided (examples first, edge cases named, thinking aloud, testing by hand), what changes in a timed assessment with no one to ask, how to read and debug code with nothing but a trace, and how to keep that skill while you work with AI every day."
 freshness: literature-survey
 volatility: feature-surface
 last_verified: 2026-12-07
@@ -11,16 +11,12 @@ tags: [interview-loops, ai-free-round, live-coding, code-reading, debugging, del
 sources:
   - { tier: T1, url: "https://www.appliedintuition.com/engineering-blog/hiring-engineers-age-of-agents", label: "Applied Intuition — Hiring engineers for the age of agents (2026-07-22)" }
   - { tier: T1, url: "https://interviewresources.perplexity.ai/hands-on-coding/", label: "Perplexity — Hands-on coding interview: candidate guide (accessed 2026-12-07)" }
-  - { tier: T1, url: "https://interviewresources.perplexity.ai/", label: "Perplexity — Technical interviewing portal (accessed 2026-12-07)" }
   - { tier: T1, url: "https://www.sonarsource.com/legal/ai-use-guidelines-for-interviewing/", label: "Sonar — AI use guidelines for interviewing (accessed 2026-12-07)" }
   - { tier: T1, url: "https://www.anthropic.com/engineering/AI-resistant-technical-evaluations", label: "Anthropic Engineering — Designing AI-resistant technical evaluations (2026-01-21)" }
   - { tier: T1, url: "https://careers.snowflake.com/us/en/blogarticle/ai-cheat-sheet-how-and-when-to-use-ai-in-your-snowflake-interview", label: "Snowflake Careers — AI cheat sheet: how (and when) to use AI in your Snowflake interview (2026-01-20)" }
   - { tier: T1, url: "https://www.codility.com/lab/detecting-ai-use-wrong-question/", label: "Codility Lab — AI code detection: why it is the wrong hiring question (published 2026-09-11, updated 2026-12-03)" }
-  - { tier: T1, url: "https://www.codility.com/candidates/", label: "Codility — Taking a Codility assessment: what to expect (accessed 2026-12-07)" }
-  - { tier: T1, url: "https://sierra.ai/blog/the-ai-native-interview", label: "Sierra — The AI-native interview (2026-04-22)" }
-  - { tier: T1, url: "https://careers.microsoft.com/us/en/interviewtips", label: "Microsoft Careers — Interview tips and candidate code of conduct (accessed 2026-12-07)" }
-  - { tier: T1, url: "https://karat.com/engineering-interview-trends-2026/", label: "Karat — Engineering interview trends in 2026 (2026-01-07)" }
-  - { tier: T1, url: "https://connect.karat.com/hubfs/2025-AI-Workforce-Transformation-Highlights.pdf", label: "Karat — 2025 AI Workforce Transformation highlights (2025)" }
+  - { tier: T1, url: "https://connect.karat.com/hubfs/2025-AI-Workforce-Transformation-Highlights.pdf", label: "Karat — 2025 AI Workforce Transformation highlights (2025; accessed 2026-12-07)" }
+  - { tier: T1, url: "https://careers.microsoft.com/us/en/interviewtips", label: "Microsoft Careers — How we hire (accessed 2026-12-07)" }
   - { tier: T1, url: "https://interviewing.io/blog/how-is-ai-changing-interview-processes-not-much-and-a-whole-lot", label: "interviewing.io — How is AI changing interview processes? Not much and a whole lot (2025-09-18)" }
   - { tier: T1, url: "https://blog.janestreet.com/software-engineering-interviews-are-changing-a-little/", label: "Jane Street Blog — Our software engineering interviews are changing (a little) (2026-11-02)" }
 draft: true
@@ -36,12 +32,14 @@ research_debt_addressed: |
   allow AI in one round state reasons for keeping another unaided, and the reasons point at
   specific skills (producing and checking correct code yourself, code design, baseline fluency).
   This chapter teaches those skills as a method (examples, edge cases, a hand trace, a hypothesis
-  before an edit) and as a practice routine that keeps them alive alongside daily AI use.
+  before an edit), including in a timed assessment with no one to ask, and as a practice routine
+  that keeps them alive alongside daily AI use.
 task_classes: [live-coding, code-reading, debugging, deliberate-practice]
 provenance:
   ai_tools: ["Claude Opus 5.5 (Anthropic)"]
   audit_history:
     - { date: 2026-12-07, type: authored, file: src/content/interview-loops/04-the-ai-free-round.mdx }
+    - { date: 2026-12-07, type: revised, file: src/content/interview-loops/04-the-ai-free-round.mdx, note: "Wave 2 review fixes" }
   citation_backstop: manual
 los:
   - id: LOOP-4.1
@@ -51,7 +49,7 @@ los:
     threshold: true
   - id: LOOP-4.2
     bloom: design
-    statement: "Work a live coding problem without an assistant: examples first, edge cases named before any code, reasoning spoken aloud, and the finished code tested by tracing it by hand."
+    statement: "Work a coding problem without an assistant: examples first, edge cases named before any code, reasoning spoken aloud, and the finished code tested by tracing it by hand; in a timed assessment with no one to ask, write the reasoning down and test the boundaries yourself."
     anchor: live-coding-unaided
     threshold: true
   - id: LOOP-4.3
@@ -77,7 +75,7 @@ import aiFreeData from '../../data/loops_the_ai_free_round_demo.json';
 
 <YouWillLearn prerequisites="Chapter 2 of this guide (each round has its own rule), and Chapter 3 (the AI-allowed round this one is set against). Working with AI, Chapter 5, is the deeper treatment of reading code.">
 - **Why AI-free rounds stay** in loops that allow AI elsewhere, and what they let an interviewer see that an assisted round cannot.
-- **Live coding and code reading unaided**: examples first, edge cases named, reasoning aloud, a hand trace in place of a run, a hypothesis before an edit.
+- **Live coding, timed assessments and code reading unaided**: examples first, edge cases named, reasoning aloud or written down, a hand trace in place of a run, a hypothesis before an edit.
 - **Keeping the skill** while you work with AI every day, through a short routine of deliberate unaided practice.
 </YouWillLearn>
 
@@ -120,46 +118,38 @@ The reasons companies give for such a round include these:
 - **A signal the assisted round blurs.** When an agent writes most of the code, the design of that
   code (its structure, its names, its economy) says less about you. A short unaided round puts it
   back in view.
-- **Calibration.** The exercise is sized so that a strong candidate can finish it unaided, which
-  makes the unaided version a fair test rather than a trap.
+- **Calibration.** The exercise is calibrated so that a strong candidate can succeed unaided, which
+  need not mean finishing every part; that makes the unaided version a fair test rather than a trap.
+
+<DatedCallout asOf="2026-07-22" source="Applied Intuition engineering blog" href="https://www.appliedintuition.com/engineering-blog/hiring-engineers-age-of-agents">
+In a July 2026 post, Applied Intuition says it kept a 45-minute technical phone screen with no AI,
+because engineers remain responsible for every line in its codebase. In interviewer ratings of its
+new onsite, where candidates build with AI
+([Chapter 5](/ai-engineering/chapters/interview-loops/take-home-and-defense/) describes it), the one
+signal that scored significantly lower was code elegance and design, which it intends to keep
+evaluating in the no-AI phone screen.
+</DatedCallout>
+
+<DatedCallout asOf="2026-12-07" accessed source="Perplexity technical interviewing portal" href="https://interviewresources.perplexity.ai/hands-on-coding/">
+Perplexity's hands-on coding page gives its reason for keeping that round AI-free: it calibrates
+the exercises so that strong candidates can succeed independently, using a calibration panel none
+of whose members still code by hand in their day jobs. Its rule for the round is quoted in
+[Chapter 2](/ai-engineering/chapters/interview-loops/rules-of-the-round/).
+</DatedCallout>
+
+<DatedCallout asOf="2026-12-07" accessed source="Sonar, AI use guidelines for interviewing" href="https://www.sonarsource.com/legal/ai-use-guidelines-for-interviewing/">
+Sonar's AI guidelines for interviewing say it may hold a coding interview with a very simple
+problem and no AI, to test whether people can do basic coding on their own. Its rules for each
+stage of its loop are quoted in
+[Chapter 0](/ai-engineering/chapters/interview-loops/why-the-loop-changed/).
+</DatedCallout>
 
 One more point changes how you prepare. "AI-free" is a rule about the round, not a property of the
 problem. The question may well be one a model can solve. That is beside the point: the round is
 about what you can do, so your preparation is about you, not about guessing which problems a
 model would fail.
 
-<DatedCallout asOf="2026-07-22" source="Applied Intuition engineering blog" href="https://www.appliedintuition.com/engineering-blog/hiring-engineers-age-of-agents">
-In a July 2026 post, Applied Intuition says it kept a 45-minute technical phone screen with no AI,
-because engineers remain responsible for every line in its codebase, and changed its onsite to a
-45-minute system design question followed by two hours to build a prototype with any AI model and
-framework, and a demo to a panel of engineers; it trialled the format in over 30 onsite
-interviews. When it asked interviewers in the trial to rate their confidence in each hiring signal,
-the one that scored significantly lower was code elegance and design, which it intends to keep
-evaluating in the no-AI phone screen.
-</DatedCallout>
-
-<DatedCallout asOf="2026-12-07" accessed source="Perplexity technical interviewing portal" href="https://interviewresources.perplexity.ai/hands-on-coding/">
-Perplexity's technical interviewing portal says it does not allow AI or other outside assistance in
-its hands-on coding interviews, except online language documentation and asking an AI tool about a
-language's libraries without having it produce any significant part of the answer, and that a
-breach is treated as an integrity violation. The reason it gives for an AI-free round: it
-calibrates the exercises so that strong candidates can succeed independently, using a calibration
-panel none of whose members still code by hand in their day jobs. The
-[portal's overview](https://interviewresources.perplexity.ai/) lists among its round types an
-Agentic Coding round that requires frontier coding agents and this hands-on round that bans AI, and
-says each role's process uses a different subset of the rounds.
-</DatedCallout>
-
-<DatedCallout asOf="2026-12-07" accessed source="Sonar, AI use guidelines for interviewing" href="https://www.sonarsource.com/legal/ai-use-guidelines-for-interviewing/">
-Sonar's AI guidelines for interviewing set rules per stage: AI is prohibited in pre-screen coding
-tests; not allowed in the hiring-manager interview, which includes technical and coding questions;
-encouraged in the technical interview, where Sonar looks at how the candidate validates and
-controls the AI's output; and not allowed during the cross-functional and final interviews. The
-guidelines say Sonar may hold a coding interview with a very simple problem and no AI, to test
-whether people can do basic coding on their own.
-</DatedCallout>
-
-<DatedCallout asOf="2026-01-21" source="Anthropic Engineering blog" href="https://www.anthropic.com/engineering/AI-resistant-technical-evaluations">
+<DatedCallout asOf="2026-01-21" source="Anthropic Engineering blog" href="https://www.anthropic.com/engineering/AI-resistant-technical-evaluations" reminder="source">
 In a January 2026 post on Anthropic's engineering blog, a lead on Anthropic's performance
 optimization team writes that a live interview question they designed in 2023 was beaten in part by
 successive Claude models, and that the team still uses it because its other live questions are not
@@ -214,13 +204,41 @@ assistants, and that one coding interview is held in person to help verify that 
 the candidate's own abilities.
 </DatedCallout>
 
+### Timed assessments with no one to ask
+
+Some unaided rounds are not live at all: a timed online assessment gives you a clock, a problem
+and no interviewer. The method above still holds, but three things change, because no one is
+there to answer a question or hear you think.
+
+- **Read the instructions page before you start the timer.** In a timed assessment with no
+  interviewer, the platform's instructions page is the rule. If it is silent, follow the stricter
+  reading, and tell the recruiter in writing what you assumed, before the deadline if you can. Find
+  two things on it before the clock runs: whether AI is allowed, and whether documentation is
+  ([Chapter 0](/ai-engineering/chapters/interview-loops/why-the-loop-changed/) quotes one
+  platform's account of that page).
+- **Write the edge cases where a reader will see them.** Thinking aloud has no listener, and a
+  question about the statement has no one to answer it. Put your edge-case list, and the reading
+  you chose for anything the statement leaves open, in a comment at the top of the solution: "a
+  gap of exactly 1,800 seconds stays in the same session". Whoever reads the code later sees the
+  reasoning a listener would have heard.
+- **Test the boundaries yourself.** The examples you are shown may not be all the tests your
+  submission is scored on. Before you submit, run your own cases from the edge list (empty, one
+  element, exactly at a boundary, the largest input the statement allows), and trace any you
+  cannot run.
+
 <DatedCallout asOf="2026-12-03" source="Codility Lab" href="https://www.codility.com/lab/detecting-ai-use-wrong-question/" reminder="source">
 In a Codility Lab article (published 2026-09-11, last updated 2026-12-03), Codility's head of
 product marketing writes that with AI off an assessment asks whether the candidate has the
 unassisted skill the role needs, and with AI on it asks whether they can direct the tool well,
-chosen per task. Codility's [page for candidates](https://www.codility.com/candidates/) says the
-intro page explains the rules, including whether the candidate can use AI, before the timer
-starts, and that some tasks allow the AI Assistant and some do not.
+chosen per task.
+</DatedCallout>
+
+<DatedCallout asOf="2026-12-07" accessed source="Karat" href="https://connect.karat.com/hubfs/2025-AI-Workforce-Transformation-Highlights.pdf" reminder="source">
+Karat's 2025 highlights of its survey of engineering leaders sort **U.S.** organizations into three
+cohorts: 33% use live interviews and allow candidates to use AI tools ("Human + AI"), 45% use live
+interviews where AI use is prohibited ("Human-only"), and 22% use online code tests and take-home
+projects that do not include human interviewers ("Non-human"). The survey is Karat's own, and
+Karat runs technical interviews for employers.
 </DatedCallout>
 
 ## Reading and debugging code without help
@@ -251,13 +269,8 @@ Here the method is a trace and a hypothesis, said aloud.
 The debugging habits here are the same ones Working with AI teaches for AI-written code
 ([Chapter 6](/ai-engineering/chapters/working-with-ai/verification-under-automation/)); the round
 just removes the tool you would normally run them with. A debugging round's AI rule is not settled
-everywhere, so read it for each round.
-
-<DatedCallout asOf="2026-04-22" source="Sierra blog" href="https://sierra.ai/blog/the-ai-native-interview">
-Sierra's April 2026 post says its coding phone screen had required candidates to write code without
-AI and was replaced with a system design interview, and that it is piloting a debugging interview
-whose level of AI use is still to be decided, because new models can zero-shot many fixes.
-</DatedCallout>
+everywhere, so read it for each round
+([Chapter 9](/ai-engineering/chapters/interview-loops/debug-the-llm-app-round/) has a dated example).
 
 ## See it: moments in an unaided round
 
@@ -294,8 +307,8 @@ the parts you delegate, on purpose, a little at a time. A routine that fits into
 Use AI to prepare, not to perform: ask it for practice problems, or to critique your solution after
 you have finished and traced it yourself. The solving is the part you are training.
 
-<DatedCallout asOf="2026-12-07" accessed source="Microsoft Careers, interview tips" href="https://careers.microsoft.com/us/en/interviewtips">
-Microsoft's careers interview-tips page, under its Candidate Code of Conduct, encourages responsible
+<DatedCallout asOf="2026-12-07" accessed source="Microsoft Careers, How we hire" href="https://careers.microsoft.com/us/en/interviewtips">
+Microsoft's careers page on how it hires, under its Candidate Code of Conduct, encourages responsible
 AI use during preparation, and says that during assessments and interviews candidates should
 demonstrate their own skills without outside assistance unless explicitly permitted.
 </DatedCallout>
@@ -343,36 +356,27 @@ def sessions(timestamps, gap=1800):
 
 ## How this is graded
 
-- **Technical Correctness** *(weighted)* — the code you produce without help is correct on the
-  examples and the edge cases you named, and you showed it by tracing rather than by assertion.
+- **Technical Correctness** — this chapter's weighted dimension: the code you produce without help
+  is correct on the examples and the edge cases you named, and you showed it by tracing rather than
+  by assertion.
 - **Trade-off Awareness** — you said the cost of your approach, chose a simple correct version
   before a clever one when time was short, and said what you would improve with more time.
 - **Evaluation Rigor** — examples and an edge-case list existed before the code, and "done" came
   after a hand trace, not before.
-- **Communication** — you spoke your intent and your hypotheses, so the interviewer could follow
-  your reasoning without reading your mind, and could steer you when you asked.
+- **Communication** — you spoke your intent and your hypotheses (in a timed assessment, you wrote
+  them where a reader would find them), so the interviewer could follow your reasoning without
+  reading your mind, and could steer you when you asked.
 
 ### Industry variation
 
 - **Startups** — a short unaided screen may stay as the baseline check even where the onsite
-  allows AI or is built around it.
+  allows AI or is built around it. Startups vary most here, so ask which you will get.
 - **Enterprise and regulated** — AI may be off by default in every live round unless the recruiter
   announces otherwise, and a coding round may be held in person.
 - **Big tech** — algorithmic and data-structure questions can remain in the unaided rounds, though
   the kind of question asked may shift.
 - **Frontier labs and trading firms** — most rounds may stay traditional while new AI-allowed rounds
   are trialled with some candidates.
-
-<DatedCallout asOf="2026-01-07" source="Karat" href="https://karat.com/engineering-interview-trends-2026/" reminder="source">
-In a January 2026 post, Karat reports a survey of 400 engineering leaders across the U.S., India
-and China in which 62% of organizations still prohibit AI use in technical interviews. Karat's
-[2025 highlights](https://connect.karat.com/hubfs/2025-AI-Workforce-Transformation-Highlights.pdf)
-of the same survey sort **U.S.** organizations into three cohorts: 33% use live interviews and allow
-candidates to use AI tools ("Human + AI", a live interviewer with an environment where candidates
-are allowed and expected to use AI tools), 45% use live interviews where AI use is prohibited
-("Human-only"), and 22% use online code tests and take-home projects that do not include human
-interviewers ("Non-human"). The survey is Karat's own.
-</DatedCallout>
 
 <DatedCallout asOf="2025-09-18" source="interviewing.io blog" href="https://interviewing.io/blog/how-is-ai-changing-interview-processes-not-much-and-a-whole-lot" reminder="source">
 In a September 2025 post, interviewing.io reports a survey of its roster of interviewers and some

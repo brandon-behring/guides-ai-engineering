@@ -21,7 +21,7 @@
       "candidates": [
         "With the problem, the two decisions that shaped it, and what you checked",
         "With a tour of the file tree, one module at a time, from the top down",
-        "With a demo of the main path running end to end on your screen",
+        "With a live demo of the main path running end to end, so they see it work",
         "With the list of features you finished and the ones you did not"
       ],
       "correct": "With the problem, the two decisions that shaped it, and what you checked",
@@ -46,7 +46,7 @@
       "prompt": "Asked to make a change live, without the assistant, you cannot remember where that logic lives in your own submission. What do you do?",
       "candidates": [
         "Narrate your search from the entry point, saying what you expect to find",
-        "Ask the reviewer to point you to the file the change belongs in",
+        "Ask the reviewer to point you to the right file, since they have read the code",
         "Go quiet and scroll through the files until you find the right one",
         "Write the change in a new file rather than finding the old logic"
       ],

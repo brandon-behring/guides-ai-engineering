@@ -17,10 +17,10 @@
     },
     {
       "id": "agent-says-done",
-      "prompt": "The agent reports: \"Done. All tests pass.\" The interviewer is watching your terminal. What is your next move?",
+      "prompt": "The agent reports that it has finished and that all tests pass. The interviewer is watching your terminal. What is your next move?",
       "candidates": [
         "Run the suite yourself and check the count and the new tests in it",
-        "Accept the change, since the agent has already run the whole suite",
+        "Accept the change, since the agent has already run the whole suite itself",
         "Ask the agent to double-check its own work before you continue",
         "Ask the agent to write extra tests for the change it just made"
       ],
@@ -43,16 +43,16 @@
     },
     {
       "id": "fix-on-fix",
-      "prompt": "Step two has failed twice. Each fix prompt changed the failure without clearing it. Fifteen minutes remain. What now?",
+      "prompt": "Step two failed, and your one fix prompt changed the failure without clearing it. Fifteen minutes remain. What now?",
       "candidates": [
         "Revert to your last checkpoint, say what went wrong, and re-scope the step",
-        "Send a third fix prompt with the full error output pasted into it",
-        "Ask the agent to rewrite step two from scratch on the same branch",
-        "Leave step two broken and start step three to show some progress"
+        "Send a second fix prompt with the full error output pasted in, for more context",
+        "Ask the agent to rewrite step two from scratch, keeping the current branch",
+        "Leave step two broken and start step three, so the round shows some progress"
       ],
       "correct": "Revert to your last checkpoint, say what went wrong, and re-scope the step",
-      "explanation": "Two failed fixes suggest the step was mis-scoped or rests on a wrong assumption, and each fix added code you have not read. Reverting returns you to code you verified, and saying aloud what you now think went wrong turns a setback into evidence of judgment. A third prompt, or a rewrite on the same branch, keeps the broken base; starting step three builds on it.",
-      "principle": "When fixes stack up, revert to the last verified checkpoint and re-scope; do not prompt deeper."
+      "explanation": "A fix that changes the failure without clearing it suggests the step was mis-scoped or rests on a wrong assumption, and it added code you have not read. Reverting returns you to code you verified, and saying aloud what you now think went wrong turns a setback into evidence of judgment. A second prompt, even with more context, or a rewrite on the same branch, keeps the broken base; starting step three builds on it.",
+      "principle": "When one fix does not clear a failure, revert to the last verified checkpoint and re-scope; do not prompt deeper."
     },
     {
       "id": "why-this-choice",
@@ -61,7 +61,7 @@
         "Say you accepted it unchecked, then read it aloud and reason it through",
         "Say the agent added it and that it seemed reasonable at the time",
         "Give a plausible reason for the cache with confidence and move on",
-        "Offer to delete the cache, since you are not sure that it is needed"
+        "Offer to delete the cache, since you are not sure that it is needed at all"
       ],
       "correct": "Say you accepted it unchecked, then read it aloud and reason it through",
       "explanation": "The question is whether you own the code you kept. Admitting the gap and then reasoning about the cache live shows ownership and the judgment the round is looking for. Pointing at the agent disowns the line; an invented reason can be checked against the session record and found wrong; deleting code you have not understood is one more unexamined change.",
@@ -72,7 +72,7 @@
       "prompt": "You have handed the agent a scoped step and it is working. It will take a minute or so. How do you use that minute?",
       "candidates": [
         "Say what you expect its change to contain and what you will check first",
-        "Stay quiet so that the interviewer can watch the agent work undisturbed",
+        "Stay quiet, so that the interviewer can watch the agent work undisturbed",
         "Start on the next step by hand in another file to save some time",
         "Ask the interviewer whether they would have chosen the same approach"
       ],

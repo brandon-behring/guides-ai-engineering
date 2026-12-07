@@ -13,7 +13,6 @@ sources:
   - { tier: T1, url: "https://www.sonarsource.com/legal/ai-use-guidelines-for-interviewing/", label: "Sonar — AI use guidelines for interviewing (accessed 2026-12-07)" }
   - { tier: T1, url: "https://www.anthropic.com/engineering/AI-resistant-technical-evaluations", label: "Anthropic Engineering — Designing AI-resistant technical evaluations (2026-01-21)" }
   - { tier: T1, url: "https://elicit.com/blog/engineering-interviews-in-the-era-of-agents", label: "Elicit — Engineering interviews in the era of agents (2026-03-30)" }
-  - { tier: T1, url: "https://about.gitlab.com/jobs/ai-interview-process/", label: "GitLab — Using AI in the interview process (accessed 2026-12-07)" }
   - { tier: T1, url: "https://interviewresources.perplexity.ai/spike-round/introduction/", label: "Perplexity — Spike Round: candidate introduction (accessed 2026-12-07)" }
   - { tier: T1, url: "https://interviewresources.perplexity.ai/spike-round/instructions/", label: "Perplexity — Spike Round: instructions (accessed 2026-12-07)" }
   - { tier: T1, url: "https://sierra.ai/blog/the-ai-native-interview", label: "Sierra — The AI-native interview (2026-04-22)" }
@@ -29,8 +28,8 @@ commitment: long-lived
 paradigms: [default]
 research_debt_addressed: |
   Advice on take-homes predates assistants that can write most of one. Where a take-home now
-  allows AI, the companies that publish their rules say the same thing in different words: expect
-  to be questioned on the work live, and be able to speak to all of it. The submission has become
+  allows AI, several companies that publish their rules say the same thing in different words:
+  expect to be questioned on the work, and be able to speak to all of it. The submission has become
   the agenda for a conversation, and preparation material still treats it as the product. This
   chapter teaches the take-home as evidence: building it so it can be defended (a decisions log,
   a disclosure note, tests that state intent) and running the defense round, including a live
@@ -41,6 +40,7 @@ provenance:
   ai_tools: ["Claude Opus 5.5 (Anthropic)"]
   audit_history:
     - { date: 2026-12-07, type: authored, file: src/content/interview-loops/05-take-home-and-defense.mdx }
+    - { date: 2026-12-07, type: revised, file: src/content/interview-loops/05-take-home-and-defense.mdx, note: "Wave 2 review fixes" }
   citation_backstop: manual
 los:
   - id: LOOP-5.1
@@ -50,7 +50,7 @@ los:
     threshold: true
   - id: LOOP-5.2
     bloom: design
-    statement: "Build a take-home so that it can be defended: keep a decisions log as you work, write an AI-use disclosure note, and write tests whose names and cases state what the code is for."
+    statement: "Build a take-home so that it can be defended: keep a decisions log as you work, put the AI-use disclosure note where the reviewer reads first, and write tests whose names and cases state what the code is for."
     anchor: build-to-defend
     threshold: true
   - id: LOOP-5.3
@@ -71,7 +71,7 @@ import defenseData from '../../data/loops_take_home_and_defense_demo.json';
 
 <YouWillLearn prerequisites="Chapter 2 (the rules of each round, and how to ask about them), Chapter 3 (steering an agent) and Chapter 4 (coding and reading code unaided). This chapter joins them: an AI-allowed build, then a conversation about it.">
 - Why an AI-allowed take-home is **evidence for a conversation**, not the product, and what a reviewer reads in it.
-- How to **build to defend**: a decisions log, the disclosure note, tests that state what the code is for.
+- How to **build to defend**: a decisions log, the disclosure note at the top of the README, tests that state what the code is for.
 - How to run the **defense and extension round**: the walk-through, the live change, the review without the assistant.
 </YouWillLearn>
 
@@ -104,17 +104,17 @@ smaller submission you can walk through beats a larger one you cannot.
 
 Before assistants, a working take-home said something on its own: someone had to write it. When AI
 is allowed, an agent can produce a lot of working code quickly, so the code alone says less about
-you. Companies that publish rules for an AI-allowed take-home say, in different words, that you
-will be questioned on it live (two are quoted below): why it is built this way, what you checked,
+you. Several companies that allow AI on a take-home say, in different words, that you will have to
+speak to the work afterwards: expect to be asked why it is built this way, what you checked and
 what you would change. The take-home becomes the agenda for that conversation.
 
-Others go the other way and forbid AI on the take-home, or redesign it, or drop it. A take-home
-designed one year can be solved outright by a model released the next; the last two callouts in
-this section give one team's redesign and one author's case. Which kind of take-home you have
-been sent is a rule to read for that take-home, and it can differ by team within one company
+Others go the other way. A take-home designed one year can be solved outright by a model released
+the next, so some teams forbid AI on the take-home, redesign it or drop it. Which kind of take-home you have been sent is a rule to read for that take-home, and
+it can differ by team within one company
 ([Chapter 2](/ai-engineering/chapters/interview-loops/rules-of-the-round/)).
 
-When AI is allowed, the reviewer reads the submission as a set of prompts for the conversation:
+When AI is allowed, a reviewer who will question you reads the submission as a set of prompts for
+the conversation:
 
 - **The README:** what it does, how to run it, what you left out and why. Omissions you name read as
   judgment; omissions the reviewer finds read as gaps.
@@ -124,7 +124,9 @@ When AI is allowed, the reviewer reads the submission as a set of prompts for th
 - **The disclosure note:** what you delegated, what you did yourself and how you checked the AI's
   work.
 
-None of it is graded alone. Each is something you will be asked to talk about.
+Where a defense round follows, each of these is something you can be asked about, and some rounds
+also score the artifacts themselves: the README, the documentation, the quality of the code and,
+time permitting, its tests.
 
 <DatedCallout asOf="2026-05-13" source="Datadog Careers, AI guidelines" href="https://careers.datadoghq.com/candidate-experience/interviewing-at-datadog-ai-guidelines/">
 Datadog's candidate AI guidelines list take-home assignments under where AI support may be used,
@@ -139,17 +141,14 @@ discussed in depth.
 </DatedCallout>
 
 <DatedCallout asOf="2026-01-21" source="Anthropic Engineering blog" href="https://www.anthropic.com/engineering/AI-resistant-technical-evaluations">
-In a January 2026 post, a lead on Anthropic's performance optimization team writes that since early
-2024 the performance engineering team has used a take-home in which candidates optimize code for a
-simulated accelerator. Anthropic's general guidance asks for take-homes without AI unless indicated
-otherwise; for this take-home Anthropic explicitly indicates otherwise, because longer-horizon
-problems are harder for AI to solve completely. The post says the window went from 4 hours to 2,
-that under the take-home's constraints Anthropic could no longer distinguish its top candidates'
-output from its most capable model's, and that the author declined colleagues' suggestion to ban AI
-assistance. The post describes one team's take-home, not Anthropic's whole process.
+In a January 2026 post, a lead on Anthropic's performance optimization team writes that the
+team's take-home, used since early 2024, allows AI as an explicit exception to Anthropic's general
+guidance, which asks for take-homes without AI unless indicated otherwise. The window went from 4
+hours to 2, and under its constraints Anthropic could no longer distinguish its top candidates'
+output from its most capable model's. The post describes one team's take-home.
 </DatedCallout>
 
-<DatedCallout asOf="2026-03-30" source="Elicit blog" href="https://elicit.com/blog/engineering-interviews-in-the-era-of-agents">
+<DatedCallout asOf="2026-03-30" source="Elicit blog" href="https://elicit.com/blog/engineering-interviews-in-the-era-of-agents" reminder="source">
 The author of a March 2026 post on Elicit's blog writes that a take-home challenge they created the
 previous year was basically one-shot by a newly released model.
 </DatedCallout>
@@ -178,14 +177,12 @@ Five to ten entries for a three-hour task is plenty. The log is your script for 
 your answer to "why is it like this?", and your map when you are asked to change something: the
 entry above says where retries live.
 
-**Write the disclosure note.** Put a short account of your AI use where the reviewer reads first,
-at the top of the README: the tools, the round's rule as you were given it, what you delegated,
-what you did yourself, how you checked the AI's work and what you changed after reviewing it. The
-companion's
-[disclosure note template](https://github.com/brandon-behring/guides-ai-engineering/blob/main/companion/interview-loops/ai-use-disclosure.md)
-has the shape. Write it specifically ("the agent generated the CSV parser; my property test found it
-dropped quoted commas") and claim no check you did not run: every line of it is a question you can
-be asked. Whether a company requires disclosure, and in what form, is a rule (Chapter 2).
+**Put the disclosure note at the top of the README,** where the reviewer reads first. What goes in
+it, and when a round requires one, is taught in
+[Chapter 2](/ai-engineering/chapters/interview-loops/rules-of-the-round/), with the companion's
+[template](https://github.com/brandon-behring/guides-ai-engineering/blob/main/companion/interview-loops/ai-use-disclosure.md);
+what matters here is that in the defense round every line of the note is a question you can be
+asked, so claim no check you did not run.
 
 **Write tests that state intent.** A test name should read as a sentence about behaviour:
 `test_bad_file_does_not_replace_previous_prices` says what the code is for;
@@ -206,23 +203,14 @@ agent, grade it with the
 its lowest-scoring line is a question to prepare for. If any of this goes badly, that is the part
 to learn or simplify before you send it.
 
-<DatedCallout asOf="2026-12-07" accessed source="GitLab, AI in the interview process" href="https://about.gitlab.com/jobs/ai-interview-process/">
-GitLab's candidate AI page says take-home research may use AI if it is cited and answered in the
-candidate's own words; that transparent AI use is welcome in technical assessments if the candidate
-can explain their prompts and decisions; that interviews should be done without reading
-AI-produced answers; that candidates should disclose AI use and the tools used; and that
-misrepresentation may result in disqualification.
-</DatedCallout>
-
 <DatedCallout asOf="2026-12-07" accessed source="Perplexity technical interviewing portal" href="https://interviewresources.perplexity.ai/spike-round/instructions/">
-Perplexity's candidate documents for its Spike Round describe a project of up to 9 hours with a
-presentation at the end. They allow any resource except live human assistance, place absolutely no
-restrictions on AI use, and say that ineffective AI use or lack of strong direction will result in
-a negative assessment ([introduction](https://interviewresources.perplexity.ai/spike-round/introduction/)).
-The instructions say the session runs on Zoom so that it can be recorded, with webcam and
-entire-screen sharing on, and that evaluation covers effective and responsible use of tools
-including AI tools, avoiding unnecessary complexity and bugs from overreliance on AI, and how well
-the README and recap presentation explain what was done and the key decisions.
+Perplexity's candidate documents for its Spike Round, a project of up to 9 hours with a
+presentation at the end, place absolutely no restrictions on AI use, and say that ineffective AI
+use or lack of strong direction will result in a negative assessment
+([introduction](https://interviewresources.perplexity.ai/spike-round/introduction/)). The
+instructions say evaluation covers, among other things, how well the README and recap
+presentation explain what was done and the key decisions, and code quality: how well-organized the
+codebase is, the documentation and, if time permits, tests.
 </DatedCallout>
 
 ## The defense and extension round
@@ -270,17 +258,13 @@ have caught it. Arguing that the task statement did not mention the case, or tha
 that part, spends the round defending yourself instead of the work.
 
 The same build-then-defend shape also runs inside a single onsite day: a build with AI, then a
-demo and a review of the code. The three callouts below describe it in the companies' own words,
-and the review they describe is the one this section prepares you for.
+demo and a review of the code. The review in that format is the one this section prepares you for.
 
 <DatedCallout asOf="2026-04-22" source="Sierra blog" href="https://sierra.ai/blog/the-ai-native-interview">
-In an April 2026 post, Sierra says it removed its coding and algorithms interviews and replaced
-them with an AI-native onsite. In one stage the interviewer steps out while the candidate builds
-for 2 hours with AI tooling and frameworks of their choice; in a review stage the candidate demos
-the result while interviewers review the code for technical judgment (data model, abstractions,
-extensibility), discuss the path to production, and ask how the candidate used AI. Sierra says it
-shares evaluation criteria and advice with candidates ahead of the onsite, uses criteria that do
-not depend on what the candidate builds, and runs these interviews in pairs to improve calibration.
+In an April 2026 post, Sierra says it replaced its coding and algorithms interviews with an
+AI-native onsite. The interviewer steps out while the candidate builds for 2 hours with AI tooling
+of their choice; then the candidate demos the result while interviewers review the code for
+technical judgment (data model, abstractions, extensibility) and ask how the candidate used AI.
 </DatedCallout>
 
 <DatedCallout asOf="2026-07-22" source="Applied Intuition engineering blog" href="https://www.appliedintuition.com/engineering-blog/hiring-engineers-age-of-agents">
@@ -331,27 +315,29 @@ assistant: "Reject any file in which a product's price moves more than 50% from 
   layer; I wrote versioning and validation, and I checked the parser with a property test that
   caught a quoted-comma bug. What's weak: no limit on file size, and retries are hard-coded. The
   map: upload handler, then parse, then validate, then write a new version."
-- **(c) The change.** Restate: "a file fails validation if any product's price moves more than 50%
-  against the latest version." Locate it aloud: "validation is the one function between parse and
-  write; I'll open it." Say the test first: a previous price of 10 and a new one of 16 is rejected;
-  10 to 14 is accepted; a product with no previous price is accepted. Ask the two open questions:
-  is exactly 50% a rejection, and do new products count? Make the change in the validator, run the
-  tests, and say what else it touches: the error message the uploader sees, and the case where the
+- **(c) The change.** Restate: "a file fails validation if any product's price moves more than 50%,
+  up or down, against the latest version." Locate it aloud: "validation is the one function between
+  parse and write; I'll open it." Say the tests first: a previous price of 10 and a new one of 16
+  is rejected, 10 to 4 is rejected, 10 to 14 is accepted, and 10 to 15 is accepted, because exactly
+  50% is not more than 50%; say that boundary aloud so the reviewer can correct you. Then ask the
+  open question: do new products count? If they count as unchanged, a product with no previous
+  price is accepted, and that is one more test. Make the change in the validator, run the tests,
+  and say what else it touches: the error message the uploader sees, and the case where the
   previous version itself was bad.
 </details>
 </Practice>
 
 ## How this is graded
 
-- **Communication** *(weighted)* — a reviewer who did not watch you build could follow the work:
-  decisions first, a map of where things live, the change narrated as you made it, and an account
-  of AI use that matches the note.
 - **Technical Correctness** — the submission works on the cases the task implies, and the live
   change is correct, tested, and does not break what was there.
 - **Trade-off Awareness** — each decision came with the alternative you rejected and the condition
   that would change it, and you named the weakest part yourself.
 - **Evaluation Rigor** — tests that state intent, written from the task and not only from the code,
   and checks of the AI's work that you can describe and that actually ran.
+- **Communication** — this chapter's weighted dimension: a reviewer who did not watch you build
+  could follow the work: decisions first, a map of where things live, the change narrated as you
+  made it, and an account of AI use that matches the note.
 
 ### Industry variation
 

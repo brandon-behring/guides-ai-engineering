@@ -652,10 +652,30 @@ claims:
         source_type: policy
         source_quality: official
   - id: claim_pol_perplexity_spike_round_recorded_graded
-    text: "Perplexity's Spike Round instructions (as of 2026-12-07, accessed) say the session runs on Zoom so that it can be recorded, with webcam and entire-screen sharing on, and that evaluation covers effective and responsible use of tools including AI tools, avoiding unnecessary complexity and bugs from overreliance on AI, and how well the README and recap presentation explain what was done and the key decisions."
+    text: "Perplexity's Spike Round instructions (as of 2026-12-07, accessed) say the session runs on Zoom so that it can be recorded, with webcam and entire-screen sharing on, and that evaluation covers effective and responsible use of tools including AI tools, avoiding unnecessary complexity and bugs from overreliance on AI, how well the README and recap presentation explain what was done and the key decisions, and code quality and legibility: code quality, how well-organized the codebase is, the documentation and, if time permits, tests."
     family: agentic-round take-home
     chapters: [interview-loops/05-take-home-and-defense]
     evidence:
+      - url: https://interviewresources.perplexity.ai/spike-round/instructions/
+        excerpt: "Code quality and legibility"
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://interviewresources.perplexity.ai/spike-round/instructions/
+        excerpt: "how’s your code quality? how well-organized is the codebase?"
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://interviewresources.perplexity.ai/spike-round/instructions/
+        excerpt: "How’s the documentation?"
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://interviewresources.perplexity.ai/spike-round/instructions/
+        excerpt: "If time permits, did you write tests?"
+        occurrence: 1
+        source_type: policy
+        source_quality: official
       - url: https://interviewresources.perplexity.ai/spike-round/instructions/
         excerpt: "This is to facilitate recording of the session"
         occurrence: 1
