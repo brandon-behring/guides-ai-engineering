@@ -1,0 +1,40 @@
+# Company and model names that may appear in chapter prose or demo JSON only inside <DatedCallout>.
+# pattern: Python regex, CASE-SENSITIVE (proper nouns), matched line by line by scripts/check_dated_names.py.
+# kind: company | model | product. Add a name here when a chapter starts naming it.
+id	pattern	kind	note
+anthropic	\bAnthropic\b	company	
+openai	\bOpenAI\b	company	
+google	\bGoogle\b|\bDeepMind\b	company	Includes Google DeepMind.
+meta	\bMeta\b(?!-)	company	Not Meta- as in Meta-evaluation.
+microsoft	\bMicrosoft\b	company	
+amazon	\bAmazon\b|\bAWS\b	company	
+apple	\bApple\b	company	
+nvidia	\bN[Vv][Ii][Dd][Ii][Aa]\b	company	
+netflix	\bNetflix\b	company	
+stripe	\bStripe\b	company	
+uber	\bUber\b	company	
+airbnb	\bAirbnb\b	company	
+linkedin	\bLinkedIn\b	company	
+datadog	\bDatadog\b	company	
+canva	\bCanva\b	company	
+jane-street	\bJane Street\b	company	
+shopify	\bShopify\b	company	
+databricks	\bDatabricks\b	company	
+sierra	\bSierra\b	company	
+perplexity-co	\bPerplexity(?:'s| AI\b)	company	The company only; perplexity the metric is fine.
+xai	\bxAI\b	company	
+mistral	\bMistral\b	company	Company and its models.
+cohere	\bCohere\b	company	Capitalized: the company, not the verb.
+deepseek	\bDeepSeek\b	company	Company and its models; a paper title in a Cite is allowed via names-ok.
+zapier	\bZapier\b	company	
+hiring-platforms	\bHackerRank\b|\bCoderPad\b|\bCodility\b|\bKarat\b|\bGreenhouse\b|\bGlassdoor\b|\bLevels\.fyi\b|\bLightcast\b	company	Hiring platforms and survey publishers.
+analyst-firms	\bGartner\b|\bForrester\b|\bMcKinsey\b	company	
+claude	\bClaude\b	model	Includes Claude Code.
+gpt	\bChatGPT\b|\bGPT-?(?:[4-9]|\d{2})	model	GPT-4 and later; GPT-2 and GPT-3 are historical papers.
+o-series	\bo[1-9](?:-(?:mini|pro|preview))?\b	model	OpenAI o-series model names.
+gemini	\bGemini\b|\bGemma\b	model	
+anthropic-tiers	\b(?:Opus|Sonnet|Haiku|Fable)\b	model	
+llama	\bL[Ll]a[Mm][Aa]\b	model	
+grok	\bGrok\b	model	
+qwen	\bQwen\d*\b	model	
+coding-products	\bCopilot\b|\bCodex\b|\bCursor\b(?![- ][a-z])|\bWindsurf\b|\bDevin\b	product	AI coding products. Cursor followed by a lowercase word (Cursor position, Cursor-based) is the noun.

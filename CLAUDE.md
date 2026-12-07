@@ -140,10 +140,21 @@ process is unchanged.
 </DatedCallout>
 ```
 
-`asOf` is the date of the source (or the access date for an undated page, said as such in the
-text); `source` names the publisher; `href` is a ledger URL. The component prints the date, the
-source and a reminder to confirm the current rules with the recruiter. Company and model names are
-allowed inside it and nowhere else in chapter prose or demo JSON.
+- **Props.**
+  - `asOf` is the source's own date, `YYYY-MM-DD`. For an undated page it is the day the page was
+    read, and you add `accessed`, so the callout prints "Accessed" instead of "As of".
+  - `source` names the publisher.
+  - `href` is an https URL that is in the guide's evidence ledger.
+- **Fails the build:** a malformed or impossible date, a date later than the build, a blank source,
+  or a non-https link.
+- **Prints:** the date, the source, and a reminder to confirm the current rules with the recruiter.
+- **Names.** Company and model names are allowed inside it and nowhere else in chapter prose,
+  chapter titles, descriptions, learning objectives or demo JSON. `scripts/check_dated_names.py`
+  enforces the names listed in `scripts/freshness/dated_names.tsv`; add a name there when a chapter
+  starts naming it.
+  - Not checked: the frontmatter keys `sources` and `provenance`, `import` lines, and URLs.
+  - A durable use, such as a paper title ("DeepSeek-V2 introduced MLA"), carries
+    `{/* names-ok: <reason> */}` on the same line. The reason is required.
 
 ## Demos
 
@@ -159,14 +170,16 @@ allowed inside it and nowhere else in chapter prose or demo JSON.
 npm ci && npm run build                          # astro build + validate (LOS↔anchor) + pagefind
 python3 companion/tests/test_mini_eval.py        # and test_mini_rag / test_mini_agent / test_mini_prod
 python3 scripts/build_demo_data.py               # regenerate computed demo JSON
-python3 scripts/freshness/known_false.py         # known-false lint (see the baseline note below)
-python3 -m unittest discover -s scripts/freshness -v
-python3 scripts/check_dated_names.py             # company/model names only inside <DatedCallout>
+python3 -m unittest discover -s scripts/freshness -v   # tests of both lints
+python3 scripts/freshness/known_false.py --baseline scripts/freshness/known_false_baseline.tsv
+python3 scripts/check_dated_names.py --baseline scripts/freshness/dated_names_baseline.tsv
 ```
 
 Until Wave 1 lands, both lints run with a baseline of the existing chapters' known hits
-(`scripts/freshness/*_baseline.tsv`): a new hit fails, and a baseline entry that no longer occurs
-also fails, so the list can only shrink. Wave 1 empties and deletes the baselines.
+(`scripts/freshness/*_baseline.tsv`), and CI (`.github/workflows/fact-lint.yml`) runs them the same
+way. A new hit fails. A baseline entry that no longer occurs also fails, so the list can only shrink.
+For the name lint, `--shrink-baseline` lowers the counts; it never raises one. Wave 1 empties and
+deletes both baselines, and drops the `--baseline` flags from CI.
 
 ## Branches, commits, pull requests
 
