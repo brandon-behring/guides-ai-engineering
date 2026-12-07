@@ -18606,3 +18606,3490 @@ entries:
     cannot substitute for: leadership, collaboration, ownership, technical depth, and the ability to make
     decisions in context.'
   rights_status: private_use
+- evidence_id: ev_interview_loops_0775
+  source_url: https://ec.europa.eu/newsroom/dae/redirection/document/112367
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_298bf8677884b333
+  supports:
+  - claim_id: claim_cur_eu_guidelines_workplace_candidates
+    field_path: claims[claim_cur_eu_guidelines_workplace_candidates].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_298bf8677884b333
+      text_path_offset:
+      - 20
+      - 39
+      sha256_of_span: 2a4641977a2bf1459ab5104aff3b642be6e0bda4d2a8e253b20ab7042850eddd
+  excerpt: Brussels, 29.7.2025
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0776
+  source_url: https://ec.europa.eu/newsroom/dae/redirection/document/112367
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_298bf8677884b333
+  supports:
+  - claim_id: claim_cur_eu_guidelines_workplace_candidates
+    field_path: claims[claim_cur_eu_guidelines_workplace_candidates].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_298bf8677884b333
+      text_path_offset:
+      - 40
+      - 58
+      sha256_of_span: 898af4de9783df9b8460a322a0179e8d83477c9aa5987780ea1b85ee35f0e540
+  excerpt: C(2025) 5052 final
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0777
+  source_url: https://ec.europa.eu/newsroom/dae/redirection/document/112367
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_298bf8677884b333
+  supports:
+  - claim_id: claim_cur_eu_guidelines_workplace_candidates
+    field_path: claims[claim_cur_eu_guidelines_workplace_candidates].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_298bf8677884b333
+      text_path_offset:
+      - 93
+      - 212
+      sha256_of_span: 6a3cf4c1533349683de0d0b28351aaf068a06167b433285f08e7de990316bc9e
+  excerpt: 'Commission Guidelines on prohibited artificial intelligence practices established by
+
+    Regulation (EU) 2024/1689 (AI Act)'
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0778
+  source_url: https://ec.europa.eu/newsroom/dae/redirection/document/112367
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_298bf8677884b333
+  supports:
+  - claim_id: claim_cur_eu_guidelines_workplace_candidates
+    field_path: claims[claim_cur_eu_guidelines_workplace_candidates].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_298bf8677884b333
+      text_path_offset:
+      - 279203
+      - 279263
+      sha256_of_span: 1f646a02c3cb508eea961238080b7acbd8089d6fb3abf1d843f5e0230034772c
+  excerpt: The notion of ’workplace’ should be interpreted broadly.
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0779
+  source_url: https://ec.europa.eu/newsroom/dae/redirection/document/112367
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_298bf8677884b333
+  supports:
+  - claim_id: claim_cur_eu_guidelines_workplace_candidates
+    field_path: claims[claim_cur_eu_guidelines_workplace_candidates].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_298bf8677884b333
+      text_path_offset:
+      - 279891
+      - 280035
+      sha256_of_span: ed2814f4f77aa6c91bda0542428a0ccc43a59827e60ac122edbf34d3348e6304
+  excerpt: 'The notion of ‘workplace’ in Article 5(1)(f) AI Act should also be understood to
+
+    apply to candidates during the selection and hiring process'
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0780
+  source_url: https://ec.europa.eu/newsroom/dae/redirection/document/112367
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_298bf8677884b333
+  supports:
+  - claim_id: claim_cur_eu_guidelines_workplace_candidates
+    field_path: claims[claim_cur_eu_guidelines_workplace_candidates].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_298bf8677884b333
+      text_path_offset:
+      - 280244
+      - 280373
+      sha256_of_span: 7d9584b7adea1b8484dbd0a417562f0737bff7ca2c3a4329b06f9c6f0bfe116c
+  excerpt: 'since there is an imbalance of powers and the intrusive nature of emotion
+
+    recognition may already apply at the recruitment stage.'
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0781
+  source_url: https://ec.europa.eu/newsroom/dae/redirection/document/112367
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_298bf8677884b333
+  supports:
+  - claim_id: claim_cur_eu_guidelines_workplace_candidates
+    field_path: claims[claim_cur_eu_guidelines_workplace_candidates].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_298bf8677884b333
+      text_path_offset:
+      - 281410
+      - 281492
+      sha256_of_span: c4974ece6d47622552a69e2078622c78570f02a32e9a1b8b861735489b168ab1
+  excerpt: Using emotion recognition AI systems during the recruitment process is prohibited.
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0782
+  source_url: https://ec.europa.eu/newsroom/dae/redirection/document/112367
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_298bf8677884b333
+  supports:
+  - claim_id: claim_cur_eu_guidelines_workplace_candidates
+    field_path: claims[claim_cur_eu_guidelines_workplace_candidates].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_298bf8677884b333
+      text_path_offset:
+      - 17904
+      - 18059
+      sha256_of_span: a3d03908524a90229e8891a57f7d1a81b003bd383d9a81ceded29f09d323cb44
+  excerpt: 'These Guidelines are non-binding. Any authoritative interpretation of the AI Act may
+
+    ultimately only be given by the Court of Justice of the European Union'
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0783
+  source_url: https://digital-strategy.ec.europa.eu/en/library/commission-publishes-guidelines-prohibited-artificial-intelligence-ai-practices-defined-ai-act
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_a13362c8d282d1f4
+  supports:
+  - claim_id: claim_cur_eu_guidelines_workplace_candidates
+    field_path: claims[claim_cur_eu_guidelines_workplace_candidates].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_a13362c8d282d1f4
+      text_path_offset:
+      - 34987
+      - 35106
+      sha256_of_span: fdf1e2507dd1f293f160c2485b42f5a6a3fbdb4c89cb9bf1dceb69020d1b5652
+  excerpt: they are non-binding, with authoritative interpretations reserved for the Court of Justice
+    of the European Union (CJEU)
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0784
+  source_url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_87cb42bbb50398ff
+  supports:
+  - claim_id: claim_cur_eu_art50_interaction_notice
+    field_path: claims[claim_cur_eu_art50_interaction_notice].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_87cb42bbb50398ff
+      text_path_offset:
+      - 72111
+      - 72197
+      sha256_of_span: eaac259591aad14f7ccdbbab7495109fa7ff8ca1242bc6add81b072314a9b9ca
+  - claim_id: claim_cur_eu_art50_application_date
+    field_path: claims[claim_cur_eu_art50_application_date].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_87cb42bbb50398ff
+      text_path_offset:
+      - 72111
+      - 72197
+      sha256_of_span: eaac259591aad14f7ccdbbab7495109fa7ff8ca1242bc6add81b072314a9b9ca
+  excerpt: 'Chapter IV: Transparency Obligations for Providers and Deployers of Certain AI Systems'
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0785
+  source_url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_87cb42bbb50398ff
+  supports:
+  - claim_id: claim_cur_eu_art50_interaction_notice
+    field_path: claims[claim_cur_eu_art50_interaction_notice].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_87cb42bbb50398ff
+      text_path_offset:
+      - 73949
+      - 74171
+      sha256_of_span: 6ccd5d91a5f0495bfc427ce6a6e863a86222ad7f27aac0091432b46d48978b3f
+  excerpt: Providers shall ensure that AI systems intended to interact directly with natural persons are
+    designed and developed in such a way that the natural persons concerned are informed that they are
+    interacting with an AI system
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0786
+  source_url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_87cb42bbb50398ff
+  supports:
+  - claim_id: claim_cur_eu_art50_interaction_notice
+    field_path: claims[claim_cur_eu_art50_interaction_notice].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_87cb42bbb50398ff
+      text_path_offset:
+      - 74173
+      - 74360
+      sha256_of_span: 06982e0ed9c6fa8858a407f2fbf95d7d6523a1d76c6c6dacc7cc8949674167cc
+  excerpt: unless this is obvious from the point of view of a natural person who is reasonably well-informed,
+    observant and circumspect, taking into account the circumstances and the context of use.
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0787
+  source_url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_87cb42bbb50398ff
+  supports:
+  - claim_id: claim_cur_eu_art50_interaction_notice
+    field_path: claims[claim_cur_eu_art50_interaction_notice].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_87cb42bbb50398ff
+      text_path_offset:
+      - 77747
+      - 77948
+      sha256_of_span: 6e7f3331c9bb3fec8bef6e24036f8f28296d17f3e1af04f0c1da8dd74709ae6d
+  excerpt: The information referred to in paragraphs 1 to 4 shall be provided to the natural persons concerned
+    in a clear and distinguishable manner at the latest at the time of the first interaction or exposure.
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0788
+  source_url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_87cb42bbb50398ff
+  supports:
+  - claim_id: claim_cur_eu_art50_interaction_notice
+    field_path: claims[claim_cur_eu_art50_interaction_notice].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_87cb42bbb50398ff
+      text_path_offset:
+      - 71042
+      - 71103
+      sha256_of_span: eaad2378bc6fc4ceae524cadaaf52944a508e8b124dca976bc6f464e536d0962
+  excerpt: EUR-Lex consolidated version of the AI Act as at 27 July 2026
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0789
+  source_url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-113
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_750059a79402e928
+  supports:
+  - claim_id: claim_cur_eu_art50_application_date
+    field_path: claims[claim_cur_eu_art50_application_date].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_750059a79402e928
+      text_path_offset:
+      - 72417
+      - 72451
+      sha256_of_span: d84de11a084926a49c435b80c07c303e11fbbcb6114fcbc53ac9b55f8fe1ad8a
+  excerpt: It shall apply from 2 August 2026.
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0790
+  source_url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-113
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_750059a79402e928
+  supports:
+  - claim_id: claim_cur_eu_art50_application_date
+    field_path: claims[claim_cur_eu_art50_application_date].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_750059a79402e928
+      text_path_offset:
+      - 72624
+      - 72850
+      sha256_of_span: ffe4f683f6a735cae878101153be1adc0e2bd0230e4574cde219844ee3462f46
+  - claim_id: claim_cur_eu_art113a_chapter2_exceptions
+    field_path: claims[claim_cur_eu_art113a_chapter2_exceptions].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_750059a79402e928
+      text_path_offset:
+      - 72624
+      - 72850
+      sha256_of_span: ffe4f683f6a735cae878101153be1adc0e2bd0230e4574cde219844ee3462f46
+  excerpt: Chapters&nbsp;I&nbsp;and II shall apply from 2&nbsp;February 2025, with the exception of Article&nbsp;5(1),
+    first subparagraph, points (ba) and (bb), and Article&nbsp;5(1a) and (1b) which shall apply from 2&nbsp;December
+    2026;
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0791
+  source_url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-113
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_750059a79402e928
+  supports:
+  - claim_id: claim_cur_eu_art50_application_date
+    field_path: claims[claim_cur_eu_art50_application_date].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_750059a79402e928
+      text_path_offset:
+      - 72875
+      - 73018
+      sha256_of_span: ddb09e8f07b0070ccff5d65cccd8e7ecad2a6f396e7ecdbf1790ad40e1c05b6e
+  excerpt: Chapter III Section 4, Chapter V, Chapter VII and Chapter XII and Article 78 shall apply from
+    2 August 2025, with the exception of Article 101;
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0792
+  source_url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-113
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_750059a79402e928
+  supports:
+  - claim_id: claim_cur_eu_art50_application_date
+    field_path: claims[claim_cur_eu_art50_application_date].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_750059a79402e928
+      text_path_offset:
+      - 73175
+      - 73278
+      sha256_of_span: d325f5ef7d9c132b39f54ee3d1d1c5151d61365e47a945ed446c2e4d6d9174d1
+  excerpt: 'Chapter&nbsp;III, Sections&nbsp;1, 2, and 3, with the exception of Article&nbsp;6(5), shall
+    apply from:'
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0793
+  source_url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-113
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_750059a79402e928
+  supports:
+  - claim_id: claim_cur_eu_art50_application_date
+    field_path: claims[claim_cur_eu_art50_application_date].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_750059a79402e928
+      text_path_offset:
+      - 73435
+      - 73555
+      sha256_of_span: 4cb32e2a64b90414b127f90a1f0ae56e8d0a097e82fa01c75ef2a56e4d47b31f
+  - claim_id: claim_cur_eu_art111_2_legacy_high_risk
+    field_path: claims[claim_cur_eu_art111_2_legacy_high_risk].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_750059a79402e928
+      text_path_offset:
+      - 73435
+      - 73555
+      sha256_of_span: 4cb32e2a64b90414b127f90a1f0ae56e8d0a097e82fa01c75ef2a56e4d47b31f
+  excerpt: 2&nbsp;December 2027 as regards AI systems classified as high-risk pursuant to Article&nbsp;6(2)
+    and Annex&nbsp;III; and
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0794
+  source_url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-113
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_750059a79402e928
+  supports:
+  - claim_id: claim_cur_eu_art50_application_date
+    field_path: claims[claim_cur_eu_art50_application_date].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_750059a79402e928
+      text_path_offset:
+      - 73713
+      - 73830
+      sha256_of_span: c47fa248016d511cfdecc1b27b414488312a5f50682eda947281ec75bcb26ede
+  excerpt: 2&nbsp;August 2028 as regards AI systems classified as high-risk pursuant to&nbsp;Article&nbsp;6(1)
+    and Annex&nbsp;I;
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0795
+  source_url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-113
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_750059a79402e928
+  supports:
+  - claim_id: claim_cur_eu_art50_application_date
+    field_path: claims[claim_cur_eu_art50_application_date].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_750059a79402e928
+      text_path_offset:
+      - 73983
+      - 74043
+      sha256_of_span: f82cda540b431c8d6e899fe62715f118e4c71a9428a332a244e6294e76ac73a9
+  excerpt: Articles&nbsp;102 to 110 shall apply from 27&nbsp;July 2026.
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0796
+  source_url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-111
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_92ce8adddca55917
+  supports:
+  - claim_id: claim_cur_eu_art50_application_date
+    field_path: claims[claim_cur_eu_art50_application_date].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_92ce8adddca55917
+      text_path_offset:
+      - 74468
+      - 74729
+      sha256_of_span: 3c340e63347ed801f053d8dc8915f1baa70310a5f61095a304ae854b98c5b32e
+  excerpt: AI systems which are components of the large-scale IT systems established by the legal acts
+    listed in Annex X that have been placed on the market or put into service before 2 August 2027 shall
+    be brought into compliance with this Regulation by 31 December 2030.
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0797
+  source_url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-111
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_92ce8adddca55917
+  supports:
+  - claim_id: claim_cur_eu_art50_application_date
+    field_path: claims[claim_cur_eu_art50_application_date].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_92ce8adddca55917
+      text_path_offset:
+      - 74737
+      - 75011
+      sha256_of_span: f59dbd4122533634736a18bf97301094a947a151b7d04f023d20fe69a7dee20d
+  excerpt: The requirements laid down in this Regulation shall be taken into account in the evaluation
+    of each large-scale IT system established by the legal acts listed in Annex X to be undertaken as
+    provided for in those legal acts and where those legal acts are replaced or amended.
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0798
+  source_url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-111
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_92ce8adddca55917
+  supports:
+  - claim_id: claim_cur_eu_art50_application_date
+    field_path: claims[claim_cur_eu_art50_application_date].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_92ce8adddca55917
+      text_path_offset:
+      - 75285
+      - 75657
+      sha256_of_span: 33d7692ab3a8f174f28f9c512f689090aef5e293f0f3f4928f7ec3e4ea14afd9
+  - claim_id: claim_cur_eu_art111_2_legacy_high_risk
+    field_path: claims[claim_cur_eu_art111_2_legacy_high_risk].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_92ce8adddca55917
+      text_path_offset:
+      - 75285
+      - 75657
+      sha256_of_span: 33d7692ab3a8f174f28f9c512f689090aef5e293f0f3f4928f7ec3e4ea14afd9
+  excerpt: this Regulation shall apply to operators of high-risk AI systems, other than the systems referred
+    to in paragraph&nbsp;1 of this Article, that have been placed on the market or put into service before
+    the date of application of Chapter&nbsp;III referred to in Article&nbsp;113, only if, as from that
+    date, those systems are subject to significant changes in their designs.
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0799
+  source_url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-111
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_92ce8adddca55917
+  supports:
+  - claim_id: claim_cur_eu_art50_application_date
+    field_path: claims[claim_cur_eu_art50_application_date].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_92ce8adddca55917
+      text_path_offset:
+      - 75658
+      - 75900
+      sha256_of_span: dfcee92495591ba1f43af49a5463459d457cfb443bc4e2c329c8434aceda8873
+  - claim_id: claim_cur_eu_art111_2_legacy_high_risk
+    field_path: claims[claim_cur_eu_art111_2_legacy_high_risk].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_92ce8adddca55917
+      text_path_offset:
+      - 75658
+      - 75900
+      sha256_of_span: dfcee92495591ba1f43af49a5463459d457cfb443bc4e2c329c8434aceda8873
+  excerpt: In any case, the providers and deployers of high-risk AI systems intended to be used by public
+    authorities shall take the necessary steps&nbsp;to comply with the requirements and obligations laid
+    down in this Regulation by 2&nbsp;August 2030.
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0800
+  source_url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-111
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_92ce8adddca55917
+  supports:
+  - claim_id: claim_cur_eu_art50_application_date
+    field_path: claims[claim_cur_eu_art50_application_date].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_92ce8adddca55917
+      text_path_offset:
+      - 75923
+      - 76136
+      sha256_of_span: eba8e8b009e1189ceb9727269134b52c872c99355042ce233a85240203b0c187
+  excerpt: Providers of general-purpose AI models that have been placed on the market before 2 August
+    2025 shall take the necessary steps in order to comply with the obligations laid down in this Regulation
+    by 2 August 2027.
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0801
+  source_url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-111
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_92ce8adddca55917
+  supports:
+  - claim_id: claim_cur_eu_art50_application_date
+    field_path: claims[claim_cur_eu_art50_application_date].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_92ce8adddca55917
+      text_path_offset:
+      - 76233
+      - 76348
+      sha256_of_span: 827c52040a0afc473ef4044e2133e6d4b18c8a0ef261368e7d39ce2fac9d3665
+  excerpt: 'NEW</p>
+
+    <p class="ecl-u-bg-success-50">4.&nbsp;&nbsp; Providers of AI systems, including general-purpose AI
+    systems'
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0802
+  source_url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-111
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_92ce8adddca55917
+  supports:
+  - claim_id: claim_cur_eu_art50_application_date
+    field_path: claims[claim_cur_eu_art50_application_date].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_92ce8adddca55917
+      text_path_offset:
+      - 76287
+      - 76573
+      sha256_of_span: b58492c2800bcc1d1d45915d8b5f85f7cfec8105cde7f4a30648d96dbcc8592c
+  excerpt: Providers of AI systems, including general-purpose AI systems, generating synthetic audio,
+    image, video or text content, that have been placed on the market before 2&nbsp;August 2026 shall
+    take the necessary steps&nbsp;in order to comply with Article&nbsp;50(2) by 2&nbsp;December 2026.
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0803
+  source_url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-111
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_92ce8adddca55917
+  supports:
+  - claim_id: claim_cur_eu_art50_application_date
+    field_path: claims[claim_cur_eu_art50_application_date].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_92ce8adddca55917
+      text_path_offset:
+      - 71328
+      - 71710
+      sha256_of_span: b4ad90f182e8773f6fc8e78a15c1431b432d915dafd1685c79bf406d37d07f30
+  - claim_id: claim_cur_eu_art111_2_legacy_high_risk
+    field_path: claims[claim_cur_eu_art111_2_legacy_high_risk].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_92ce8adddca55917
+      text_path_offset:
+      - 71328
+      - 71710
+      sha256_of_span: b4ad90f182e8773f6fc8e78a15c1431b432d915dafd1685c79bf406d37d07f30
+  excerpt: identify passages containing additions or amendments to the </em><a class="Hyperlink SCXW35575263
+    BCX0" href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng" target="_blank"><em>original AI Act</em></a><em>
+    made by the </em><a class="Hyperlink SCXW35575263 BCX0" href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L_202601744"
+    target="_blank"><em>Digital Omnibus on AI
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0804
+  source_url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-113
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_750059a79402e928
+  supports:
+  - claim_id: claim_cur_eu_art50_application_date
+    field_path: claims[claim_cur_eu_art50_application_date].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_750059a79402e928
+      text_path_offset:
+      - 70953
+      - 71014
+      sha256_of_span: eaad2378bc6fc4ceae524cadaaf52944a508e8b124dca976bc6f464e536d0962
+  - claim_id: claim_cur_eu_art113a_chapter2_exceptions
+    field_path: claims[claim_cur_eu_art113a_chapter2_exceptions].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_750059a79402e928
+      text_path_offset:
+      - 70953
+      - 71014
+      sha256_of_span: eaad2378bc6fc4ceae524cadaaf52944a508e8b124dca976bc6f464e536d0962
+  excerpt: EUR-Lex consolidated version of the AI Act as at 27 July 2026
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0805
+  source_url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-111
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_92ce8adddca55917
+  supports:
+  - claim_id: claim_cur_eu_art111_2_legacy_high_risk
+    field_path: claims[claim_cur_eu_art111_2_legacy_high_risk].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_92ce8adddca55917
+      text_path_offset:
+      - 75108
+      - 75220
+      sha256_of_span: c979d63fa81cde3f1ea00df4021ef38f4def6fbeba201b2bfa86c0cf0de4b33e
+  excerpt: 'AMENDED</p>
+
+    <p class="ecl-u-bg-neutral-50">2.&nbsp;&nbsp; Without prejudice to the application of Article&nbsp;5'
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0806
+  source_url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-111
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_92ce8adddca55917
+  supports:
+  - claim_id: claim_cur_eu_art111_2_legacy_high_risk
+    field_path: claims[claim_cur_eu_art111_2_legacy_high_risk].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_92ce8adddca55917
+      text_path_offset:
+      - 75166
+      - 75284
+      sha256_of_span: 89c831fe819959dadf73f2a4eea2eaaee4faf17859203319ae7a3177fc5229c2
+  excerpt: Without prejudice to the application of Article&nbsp;5 as referred to in Article&nbsp;113,
+    third paragraph, point (a),
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0807
+  source_url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-111
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_92ce8adddca55917
+  supports:
+  - claim_id: claim_cur_eu_art111_2_legacy_high_risk
+    field_path: claims[claim_cur_eu_art111_2_legacy_high_risk].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_92ce8adddca55917
+      text_path_offset:
+      - 71211
+      - 71272
+      sha256_of_span: eaad2378bc6fc4ceae524cadaaf52944a508e8b124dca976bc6f464e536d0962
+  excerpt: EUR-Lex consolidated version of the AI Act as at 27 July 2026
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0808
+  source_url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-113
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_750059a79402e928
+  supports:
+  - claim_id: claim_cur_eu_art113a_chapter2_exceptions
+    field_path: claims[claim_cur_eu_art113a_chapter2_exceptions].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_750059a79402e928
+      text_path_offset:
+      - 71070
+      - 71452
+      sha256_of_span: b4ad90f182e8773f6fc8e78a15c1431b432d915dafd1685c79bf406d37d07f30
+  excerpt: identify passages containing additions or amendments to the </em><a class="Hyperlink SCXW35575263
+    BCX0" href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng" target="_blank"><em>original AI Act</em></a><em>
+    made by the </em><a class="Hyperlink SCXW35575263 BCX0" href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L_202601744"
+    target="_blank"><em>Digital Omnibus on AI
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0809
+  source_url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-113
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_750059a79402e928
+  supports:
+  - claim_id: claim_cur_eu_art113a_chapter2_exceptions
+    field_path: claims[claim_cur_eu_art113a_chapter2_exceptions].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_750059a79402e928
+      text_path_offset:
+      - 72564
+      - 72689
+      sha256_of_span: a5f977654bf945e9d45a173b4ac41e1b67a0e5ad97c6051f1843eea586769e2c
+  excerpt: 'AMENDED</p>
+
+    <p class="ecl-u-bg-neutral-50">(a)&nbsp;&nbsp;  Chapters&nbsp;I&nbsp;and II shall apply from 2&nbsp;February
+    2025'
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0810
+  source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_8f444f0a7ecbb819
+  supports:
+  - claim_id: claim_cur_gdpr_art22_automated_decisions
+    field_path: claims[claim_cur_gdpr_art22_automated_decisions].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_8f444f0a7ecbb819
+      text_path_offset:
+      - 2609
+      - 2679
+      sha256_of_span: 078732ae5fc7c739c18769bea9daa2d12fe3a0ae46ac971a6c1bddf09486a312
+  excerpt: REGULATION (EU) 2016/679 OF THE EUROPEAN PARLIAMENT AND OF THE COUNCIL
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0811
+  source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_8f444f0a7ecbb819
+  supports:
+  - claim_id: claim_cur_gdpr_art22_automated_decisions
+    field_path: claims[claim_cur_gdpr_art22_automated_decisions].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_8f444f0a7ecbb819
+      text_path_offset:
+      - 412928
+      - 412985
+      sha256_of_span: 421c067f22477f8eefcb0d562f89125428124f261127f7228c90800a09ac92e5
+  excerpt: Automated individual decision-making, including profiling
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0812
+  source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_8f444f0a7ecbb819
+  supports:
+  - claim_id: claim_cur_gdpr_art22_automated_decisions
+    field_path: claims[claim_cur_gdpr_art22_automated_decisions].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_8f444f0a7ecbb819
+      text_path_offset:
+      - 413111
+      - 413337
+      sha256_of_span: bb790f71f3fb93814ca7fe7d01f304eaa82acadc867dbfc8bfd724fe1cb04e1e
+  excerpt: The data subject shall have the right not to be subject to a decision based solely on automated
+    processing, including profiling, which produces legal effects concerning him or her or similarly significantly
+    affects him or her.
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0813
+  source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_8f444f0a7ecbb819
+  supports:
+  - claim_id: claim_cur_gdpr_art22_automated_decisions
+    field_path: claims[claim_cur_gdpr_art22_automated_decisions].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_8f444f0a7ecbb819
+      text_path_offset:
+      - 413463
+      - 413508
+      sha256_of_span: 5a62b93ab6f13f20acdf8301bf45bb8cbee82e7f645a9c3345069ac6fe2d52d2
+  excerpt: 'Paragraph 1 shall not apply if the decision:'
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0814
+  source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_8f444f0a7ecbb819
+  supports:
+  - claim_id: claim_cur_gdpr_art22_automated_decisions
+    field_path: claims[claim_cur_gdpr_art22_automated_decisions].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_8f444f0a7ecbb819
+      text_path_offset:
+      - 414029
+      - 414138
+      sha256_of_span: d0fb072c4d6c54741b934c95fe2813531f773d66d0e7965e942355d4d9643933
+  excerpt: is necessary for entering into, or performance of, a contract between the data subject and
+    a data controller;
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0815
+  source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_8f444f0a7ecbb819
+  supports:
+  - claim_id: claim_cur_gdpr_art22_automated_decisions
+    field_path: claims[claim_cur_gdpr_art22_automated_decisions].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_8f444f0a7ecbb819
+      text_path_offset:
+      - 414803
+      - 415005
+      sha256_of_span: 84eae5376373548883e9b64fc6ee9a38b7022dc73accaf9a882bf65206df2ebc
+  excerpt: is authorised by Union or Member State law to which the controller is subject and which also
+    lays down suitable measures to safeguard the data subject's rights and freedoms and legitimate interests;
+    or
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0816
+  source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_8f444f0a7ecbb819
+  supports:
+  - claim_id: claim_cur_gdpr_art22_automated_decisions
+    field_path: claims[claim_cur_gdpr_art22_automated_decisions].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_8f444f0a7ecbb819
+      text_path_offset:
+      - 415670
+      - 415718
+      sha256_of_span: 562b8bf4e63757ca1dc13a90ced90e7b3aecc8108d206f725607b7855da4d23f
+  excerpt: is based on the data subject's explicit consent.
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0817
+  source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_8f444f0a7ecbb819
+  supports:
+  - claim_id: claim_cur_gdpr_art22_automated_decisions
+    field_path: claims[claim_cur_gdpr_art22_automated_decisions].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_8f444f0a7ecbb819
+      text_path_offset:
+      - 415988
+      - 416327
+      sha256_of_span: a9fb387008b95913eef412f5588c98d98bc4202b02331d2bfe60952d56a491f1
+  excerpt: In the cases referred to in points (a) and (c) of paragraph 2, the data controller shall implement
+    suitable measures to safeguard the data subject's rights and freedoms and legitimate interests, at
+    least the right to obtain human intervention on the part of the controller, to express his or her
+    point of view and to contest the decision.
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0818
+  source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_8f444f0a7ecbb819
+  supports:
+  - claim_id: claim_cur_gdpr_art22_automated_decisions
+    field_path: claims[claim_cur_gdpr_art22_automated_decisions].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_8f444f0a7ecbb819
+      text_path_offset:
+      - 796486
+      - 796518
+      sha256_of_span: 41a55c9b41a1becca4abc825d5d4aed31905d64216e8e9b46234cfc60a3995b2
+  excerpt: It shall apply from 25 May 2018.
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0819
+  source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_8f444f0a7ecbb819
+  supports:
+  - claim_id: claim_cur_gdpr_recital71_erecruiting
+    field_path: claims[claim_cur_gdpr_recital71_erecruiting].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_8f444f0a7ecbb819
+      text_path_offset:
+      - 110830
+      - 111129
+      sha256_of_span: 4146229f917a2d66ac600ebed7ceb1f1c4e89bbd676e6cf7a4f4db3231c2f5a2
+  excerpt: The data subject should have the right not to be subject to a decision, which may include a
+    measure, evaluating personal aspects relating to him or her which is based solely on automated processing
+    and which produces legal effects concerning him or her or similarly significantly affects him or her,
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0820
+  source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_8f444f0a7ecbb819
+  supports:
+  - claim_id: claim_cur_gdpr_recital71_erecruiting
+    field_path: claims[claim_cur_gdpr_recital71_erecruiting].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_8f444f0a7ecbb819
+      text_path_offset:
+      - 111130
+      - 111245
+      sha256_of_span: 395a958457a9e5cb4da51e024b512f4c8f75fffadc814640d96e62372fd0cff7
+  excerpt: such as automatic refusal of an online credit application or e-recruiting practices without
+    any human intervention.
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0821
+  source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_8f444f0a7ecbb819
+  supports:
+  - claim_id: claim_cur_gdpr_recital71_erecruiting
+    field_path: claims[claim_cur_gdpr_recital71_erecruiting].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_8f444f0a7ecbb819
+      text_path_offset:
+      - 112355
+      - 112670
+      sha256_of_span: 981ac810ae4d560251d625ad97000087cd02a324a7e2e8a6fe0aabb9b343c97e
+  excerpt: In any case, such processing should be subject to suitable safeguards, which should include
+    specific information to the data subject and the right to obtain human intervention, to express his
+    or her point of view, to obtain an explanation of the decision reached after such assessment and to
+    challenge the decision.
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0822
+  source_url: https://leg.colorado.gov/bills/SB26-189
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_a6926c79f16a5126
+  supports:
+  - claim_id: claim_cur_colorado_sb26_189_scope
+    field_path: claims[claim_cur_colorado_sb26_189_scope].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_a6926c79f16a5126
+      text_path_offset:
+      - 85652
+      - 85871
+      sha256_of_span: de98878e22387d12d18c6a98bf5b733116316a3d7ef65960c23a011f37933eaf
+  excerpt: "05/14/2026</span>\n            </td>\n            <td class=\"\" data-label=\"Location\">\n\
+    \              <span>Governor</span>\n            </td>\n            <td class=\"\" data-label=\"\
+    Action\">\n              <span>Governor Signed"
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0823
+  source_url: https://leg.colorado.gov/bills/SB26-189
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_a6926c79f16a5126
+  supports:
+  - claim_id: claim_cur_colorado_sb26_189_scope
+    field_path: claims[claim_cur_colorado_sb26_189_scope].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_a6926c79f16a5126
+      text_path_offset:
+      - 25242
+      - 25542
+      sha256_of_span: 961113b565057c38cc0bd721a556d6899493e790f8c5c2b70ce938e427a1bc40
+  excerpt: In 2024, the general assembly enacted Senate Bill 24-205, which created consumer protections
+    in interactions with artificial intelligence systems. The act repeals and reenacts those provisions
+    with new requirements regarding the use of automated decision-making technology in consequential decisions.
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0824
+  source_url: https://leg.colorado.gov/bill_files/116489/download
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_87a8824f9071c63d
+  supports:
+  - claim_id: claim_cur_colorado_sb26_189_scope
+    field_path: claims[claim_cur_colorado_sb26_189_scope].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_87a8824f9071c63d
+      text_path_offset:
+      - 718
+      - 798
+      sha256_of_span: 0eaf7b3a6247fe525505c21c5af743f8cb2934f13e3a2edd4de769e6a747a872
+  excerpt: 'repeal and reenact,
+
+    with amendments, part 17 of article 1 of title 6 as follows:'
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0825
+  source_url: https://leg.colorado.gov/bill_files/116489/download
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_87a8824f9071c63d
+  supports:
+  - claim_id: claim_cur_colorado_sb26_189_scope
+    field_path: claims[claim_cur_colorado_sb26_189_scope].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_87a8824f9071c63d
+      text_path_offset:
+      - 6409
+      - 6646
+      sha256_of_span: a07017db2dc5e92bcf205f87fd1631ffc67b695a80332a40d5f10718b7bf7d0c
+  excerpt: '"CONSUMER" INCLUDES AN EMPLOYEE, A JOB APPLICANT WHO IS
+
+    A COLORADO RESIDENT, AND ANY INDIVIDUAL WHOSE ACCESS TO,
+
+    ELIGIBILITY FOR, OR OPPORTUNITY IN COLORADO IS EVALUATED IN A
+
+    CONSEQUENTIAL DECISION BY A PERSON DOING BUSINESS IN COLORADO.'
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0826
+  source_url: https://leg.colorado.gov/bill_files/116489/download
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_87a8824f9071c63d
+  supports:
+  - claim_id: claim_cur_colorado_sb26_189_scope
+    field_path: claims[claim_cur_colorado_sb26_189_scope].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_87a8824f9071c63d
+      text_path_offset:
+      - 6772
+      - 6799
+      sha256_of_span: 7fbfbcbfaeff8f172174ccb9795f682a4640ce6cdb210b5d714fa1962392a676
+  excerpt: '(6) "COVERED DOMAIN" MEANS:'
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0827
+  source_url: https://leg.colorado.gov/bill_files/116489/download
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_87a8824f9071c63d
+  supports:
+  - claim_id: claim_cur_colorado_sb26_189_scope
+    field_path: claims[claim_cur_colorado_sb26_189_scope].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_87a8824f9071c63d
+      text_path_offset:
+      - 6888
+      - 6985
+      sha256_of_span: 46ed876858c257ac71374760c97cb64804827311dcd2a66146850ca448647a23
+  excerpt: 'EMPLOYMENT ORAN EMPLOYMENTOPPORTUNITYTHATCREATES
+
+    OR MAY CREATE AN EMPLOYER-EMPLOYEE RELATIONSHIP;'
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0828
+  source_url: https://leg.colorado.gov/bill_files/116489/download
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_87a8824f9071c63d
+  supports:
+  - claim_id: claim_cur_colorado_sb26_189_scope
+    field_path: claims[claim_cur_colorado_sb26_189_scope].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_87a8824f9071c63d
+      text_path_offset:
+      - 3648
+      - 3838
+      sha256_of_span: faedbabe160de7e718076d92dc76731434697347ec7aecaa5c0afe08e45cee99
+  excerpt: 'A DECISION, DETERMINATION, OR ACTION MADE ABOUT A
+
+    CONSUMER THAT RELATES TO THE PROVISION OF OR A CONSUMER''S ACCESS
+
+    TO, ELIGIBILITY FOR, SELECTION FOR, OR COMPENSATION FOR A COVERED
+
+    DOMAIN;OR'
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0829
+  source_url: https://leg.colorado.gov/bill_files/116489/download
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_87a8824f9071c63d
+  supports:
+  - claim_id: claim_cur_colorado_sb26_189_scope
+    field_path: claims[claim_cur_colorado_sb26_189_scope].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_87a8824f9071c63d
+      text_path_offset:
+      - 6651
+      - 6771
+      sha256_of_span: 7382f4c4afd69469e37d6221b2937a51097c1413ffbda9428d86aec138851c52
+  excerpt: '"COVERED ADMT" MEANS AUTOMATED DECISION-MAKING
+
+    TECHNOLOGY THAT IS USED TO MATERIALLY INFLUENCE A CONSEQUENTIAL
+
+    DECISION.'
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0830
+  source_url: https://leg.colorado.gov/bill_files/116489/download
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_87a8824f9071c63d
+  supports:
+  - claim_id: claim_cur_colorado_sb26_189_scope
+    field_path: claims[claim_cur_colorado_sb26_189_scope].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_87a8824f9071c63d
+      text_path_offset:
+      - 7376
+      - 7457
+      sha256_of_span: f370f68bdfcabc49be5de59c2328b2f77e890e75c1914c484a867dfeb4d98625
+  excerpt: '"DEPLOYER" MEANS A PERSON DOING BUSINESS IN COLORADO
+
+    THAT DEPLOYS A COVERED ADMT.'
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0831
+  source_url: https://leg.colorado.gov/bill_files/116489/download
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_87a8824f9071c63d
+  supports:
+  - claim_id: claim_cur_colorado_sb26_189_materially_influence
+    field_path: claims[claim_cur_colorado_sb26_189_materially_influence].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_87a8824f9071c63d
+      text_path_offset:
+      - 9262
+      - 9291
+      sha256_of_span: 6e57f36660312e3701a9fa4597ab1f117b45d8b9bcfb178272f72f9b8b9d210e
+  excerpt: '"MATERIALLY INFLUENCE" MEANS:'
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0832
+  source_url: https://leg.colorado.gov/bill_files/116489/download
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_87a8824f9071c63d
+  supports:
+  - claim_id: claim_cur_colorado_sb26_189_materially_influence
+    field_path: claims[claim_cur_colorado_sb26_189_materially_influence].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_87a8824f9071c63d
+      text_path_offset:
+      - 9296
+      - 9390
+      sha256_of_span: 5d386d101984e9b4fe2426b7d3afa298af967fcf2bf17bb15dcdea6b17e59b2a
+  excerpt: 'AN ADMT OUTPUT IS A NON-DE MINIMIS FACTOR THAT IS USED
+
+    IN MAKING A CONSEQUENTIAL DECISION; AND'
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0833
+  source_url: https://leg.colorado.gov/bill_files/116489/download
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_87a8824f9071c63d
+  supports:
+  - claim_id: claim_cur_colorado_sb26_189_materially_influence
+    field_path: claims[claim_cur_colorado_sb26_189_materially_influence].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_87a8824f9071c63d
+      text_path_offset:
+      - 9396
+      - 9495
+      sha256_of_span: 2dd698b55c7249af13a83a1bbd82dfce54e20e07faeacf36fc5676654dbdb3f7
+  excerpt: 'AN ADMT OUTPUT AFFECTS THE OUTCOME OF A
+
+    CONSEQUENTIAL DECISION, INCLUDING BY CONSTRAINING, RANKING,'
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0834
+  source_url: https://leg.colorado.gov/bill_files/116489/download
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_87a8824f9071c63d
+  supports:
+  - claim_id: claim_cur_colorado_sb26_189_materially_influence
+    field_path: claims[claim_cur_colorado_sb26_189_materially_influence].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_87a8824f9071c63d
+      text_path_offset:
+      - 9636
+      - 9715
+      sha256_of_span: 6ddc0b0974a9c9f4d937d222ee74762fdea704523316cfc4c51587cc01bc91ae
+  excerpt: '"MATERIALLY INFLUENCE" DOES NOT INCLUDE INCIDENT AL,
+
+    TRIVIAL, OR CLERICAL USES.'
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0835
+  source_url: https://leg.colorado.gov/bill_files/116489/download
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_87a8824f9071c63d
+  supports:
+  - claim_id: claim_cur_colorado_sb26_189_materially_influence
+    field_path: claims[claim_cur_colorado_sb26_189_materially_influence].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_87a8824f9071c63d
+      text_path_offset:
+      - 4187
+      - 4229
+      sha256_of_span: a23d717e0246cd1aff8e304deb9c1faf0036b926ebb27240051ffc9339c42061
+  excerpt: '"CONSEQUENTIAL DECISION" DOES NOT INCLUDE:'
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0836
+  source_url: https://leg.colorado.gov/bill_files/116489/download
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_87a8824f9071c63d
+  supports:
+  - claim_id: claim_cur_colorado_sb26_189_materially_influence
+    field_path: claims[claim_cur_colorado_sb26_189_materially_influence].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_87a8824f9071c63d
+      text_path_offset:
+      - 4861
+      - 5123
+      sha256_of_span: c283b50dadafc1445eb318c824f7507184961da316eb5f7218906dcf00af2065
+  excerpt: 'ACTIONS IN WHICH AN ADMT IS USED TO SUMMARIZE,
+
+    ORGANIZE, OR PRESENT INFORMATION FOR HUMAN REVIEW AND THE SYSTEM
+
+    DOES NOT PRODUCE A SCORE, RANKING, RECOMMENDATION,
+
+    CLASSIFICATION, PREDICTION, OR OTHER INFERENCE THAT MATERIALLY
+
+    INFLUENCES AN OUTCOME OR A DECISION;'
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0837
+  source_url: https://leg.colorado.gov/bill_files/116489/download
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_87a8824f9071c63d
+  supports:
+  - claim_id: claim_cur_colorado_sb26_189_notice
+    field_path: claims[claim_cur_colorado_sb26_189_notice].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_87a8824f9071c63d
+      text_path_offset:
+      - 14508
+      - 14770
+      sha256_of_span: f720353bee40307ef8cead736bc6649325767c889dce1f198db4a7fc38a63114
+  excerpt: 'PRIOR TO A DEPLOYER USING A COVERED ADMTTO MATERIALLY
+
+    INFLUENCE A CONSEQUENTIAL DECISION, THE DEPLOYER SHALL PROVIDE A
+
+    CLEAR AND CONSPICUOUS NOTICE TO A CONSUMER THAT THE DEPLOYER
+
+    USED OR WILL USE A COVERED ADMT IN A CONSEQUENTIAL DECISION
+
+    AFFECTING THE CONSUMER'
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0838
+  source_url: https://leg.colorado.gov/bill_files/116489/download
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_87a8824f9071c63d
+  supports:
+  - claim_id: claim_cur_colorado_sb26_189_notice
+    field_path: claims[claim_cur_colorado_sb26_189_notice].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_87a8824f9071c63d
+      text_path_offset:
+      - 14884
+      - 15045
+      sha256_of_span: f192533b518ea3b042efe6ae22378decc356096111fab924b7c06246bfd721c3
+  excerpt: 'A DEPLOYER COMPLIES WITH SUBSECTION ( 1) OF THIS SECTION BY
+
+    MAINTAINING A PROMINENT PUBLIC NOTICE THAT IS REASONABLY
+
+    ACCESSIBLE AT POINTS OF CONSUMER INTERACTION'
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0839
+  source_url: https://leg.colorado.gov/bill_files/116489/download
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_87a8824f9071c63d
+  supports:
+  - claim_id: claim_cur_colorado_sb26_189_adverse_outcome_explanation
+    field_path: claims[claim_cur_colorado_sb26_189_adverse_outcome_explanation].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_87a8824f9071c63d
+      text_path_offset:
+      - 15195
+      - 15401
+      sha256_of_span: a558578ca0facd33891dd9c2572fa57b1085cc6d61e4228c8bf5ee4804301611
+  excerpt: 'IF A DEPLOYER USES A COVERED ADMT TO MATERIALLY
+
+    INFLUENCE A CONSEQUENTIAL DECISION THAT RESULTS IN AN ADVERSE
+
+    OUTCOME FOR A CONSUMER, THE DEPLOYER SHALL PROVIDE WITHIN THIRTY
+
+    DAYS AFTER MAKING THE DECISION:'
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0840
+  source_url: https://leg.colorado.gov/bill_files/116489/download
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_87a8824f9071c63d
+  supports:
+  - claim_id: claim_cur_colorado_sb26_189_adverse_outcome_explanation
+    field_path: claims[claim_cur_colorado_sb26_189_adverse_outcome_explanation].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_87a8824f9071c63d
+      text_path_offset:
+      - 15406
+      - 15532
+      sha256_of_span: fbcc93af05243f50305160eb7459e9d0003ba844459fb4b489a4249e1a30fea4
+  excerpt: 'A PLAIN LANGUAGE DESCRIPTION OF THE CONSEQUENTIAL
+
+    DECISION AND THE ROLE THE COVERED ADMT PLAYED IN THE
+
+    CONSEQUENTIAL DECISION;'
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0841
+  source_url: https://leg.colorado.gov/bill_files/116489/download
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_87a8824f9071c63d
+  supports:
+  - claim_id: claim_cur_colorado_sb26_189_human_review
+    field_path: claims[claim_cur_colorado_sb26_189_human_review].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_87a8824f9071c63d
+      text_path_offset:
+      - 20834
+      - 20880
+      sha256_of_span: 5116e903ea0d88f6f153740f61f7c44443d081a262829bec0159a2d42f12d587
+  excerpt: WHEN A CONSUMER EXPERIENCES AN ADVERSE OUTCOME
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0842
+  source_url: https://leg.colorado.gov/bill_files/116489/download
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_87a8824f9071c63d
+  supports:
+  - claim_id: claim_cur_colorado_sb26_189_human_review
+    field_path: claims[claim_cur_colorado_sb26_189_human_review].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_87a8824f9071c63d
+      text_path_offset:
+      - 20947
+      - 21080
+      sha256_of_span: 6e2250b0c1f8d0f6dd70880c45bbcb2997a7a66a98b789aec90bbb6c695f7e71
+  excerpt: 'MATERIALLY INFLUENCES THE CONSEQUENTIAL DECISION, THE CONSUMER
+
+    MAY REQUEST AND THE DEPLOYER SHALL PROVIDE IN RESPONSE TO THE
+
+    REQUEST:'
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0843
+  source_url: https://leg.colorado.gov/bill_files/116489/download
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_87a8824f9071c63d
+  supports:
+  - claim_id: claim_cur_colorado_sb26_189_human_review
+    field_path: claims[claim_cur_colorado_sb26_189_human_review].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_87a8824f9071c63d
+      text_path_offset:
+      - 21302
+      - 21434
+      sha256_of_span: e364877b608108699272c8cd4f7684d607084a46dfa76fe9e7e4be602281ef45
+  excerpt: 'AN OPPORTUNITY FOR MEANINGFUL HUMAN REVIEW AND
+
+    RECONSIDERATION OF THE CONSEQUENTIAL DECISION, TO THE EXTENT
+
+    COMMERCIALLY REASONABLE.'
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0844
+  source_url: https://leg.colorado.gov/bill_files/116489/download
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_87a8824f9071c63d
+  supports:
+  - claim_id: claim_cur_colorado_sb26_189_effective_date
+    field_path: claims[claim_cur_colorado_sb26_189_effective_date].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_87a8824f9071c63d
+      text_path_offset:
+      - 37269
+      - 37332
+      sha256_of_span: 858829fb10448dc81cd056cce4ed5cd3b53f736fe59ec0349b6f83460f8134e6
+  excerpt: 'Except as
+
+    otherwise provided in subsection (2) of this section,'
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0845
+  source_url: https://leg.colorado.gov/bill_files/116489/download
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_87a8824f9071c63d
+  supports:
+  - claim_id: claim_cur_colorado_sb26_189_effective_date
+    field_path: claims[claim_cur_colorado_sb26_189_effective_date].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_87a8824f9071c63d
+      text_path_offset:
+      - 37333
+      - 37371
+      sha256_of_span: 9f62414ac3acb873591d0c074af46682e99e248e34db0114321b1e5b954a2c81
+  excerpt: 'this act takes effect
+
+    January 1, 2027.'
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0846
+  source_url: https://leg.colorado.gov/bill_files/116489/download
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_87a8824f9071c63d
+  supports:
+  - claim_id: claim_cur_colorado_sb26_189_effective_date
+    field_path: claims[claim_cur_colorado_sb26_189_effective_date].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_87a8824f9071c63d
+      text_path_offset:
+      - 37687
+      - 37792
+      sha256_of_span: e05a50bfc69e73182ea3d5c77dfc9a69c86c7ead3662e2d9f9b1b081b4eb9b1b
+  excerpt: 'This act applies to consequential decisions made on or after
+
+    PAGE 23-SENATE BILL 26-189
+
+
+    January 1, 2027.'
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0847
+  source_url: https://storage.courtlistener.com/recap/gov.uscourts.cod.253513/gov.uscourts.cod.253513.22.0.pdf
+  source_type: other
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_e791dfc984cd7b48
+  supports:
+  - claim_id: claim_cur_colorado_xai_weiser_stipulation
+    field_path: claims[claim_cur_colorado_xai_weiser_stipulation].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_e791dfc984cd7b48
+      text_path_offset:
+      - 0
+      - 71
+      sha256_of_span: 4f3eaa8abfb39baa3516ca29bf98c67ad5a8bf2f7e183daacf90db0e77697d9d
+  excerpt: Case No. 1:26-cv-01515-DDD-CYC Document 22 filed 04/24/26 USDC Colorado
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0848
+  source_url: https://storage.courtlistener.com/recap/gov.uscourts.cod.253513/gov.uscourts.cod.253513.22.0.pdf
+  source_type: other
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_e791dfc984cd7b48
+  supports:
+  - claim_id: claim_cur_colorado_xai_weiser_stipulation
+    field_path: claims[claim_cur_colorado_xai_weiser_stipulation].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_e791dfc984cd7b48
+      text_path_offset:
+      - 82
+      - 146
+      sha256_of_span: 9b865c934ed8c53fcf5e4f48e96711dad48ab44026e8e4a5f0dd37ede378f224
+  excerpt: 'IN THE UNITED STATES DISTRICT COURT
+
+    FOR THE DISTRICT OF COLORADO'
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0849
+  source_url: https://storage.courtlistener.com/recap/gov.uscourts.cod.253513/gov.uscourts.cod.253513.22.0.pdf
+  source_type: other
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_e791dfc984cd7b48
+  supports:
+  - claim_id: claim_cur_colorado_xai_weiser_stipulation
+    field_path: claims[claim_cur_colorado_xai_weiser_stipulation].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_e791dfc984cd7b48
+      text_path_offset:
+      - 319
+      - 446
+      sha256_of_span: 7bd045108bbde5e9212bdcc41645627671fd2c55b31afa1a982e4d5fcf2bdcc5
+  excerpt: 'REVISED JOINT MOTION TO VACATE SCHEDULING CONFERENCE AND
+
+    SUSPEND CASE DEADLINES AND STIPULATION TO TEMPORARILY STAY
+
+    ENFORCEMENT'
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0850
+  source_url: https://storage.courtlistener.com/recap/gov.uscourts.cod.253513/gov.uscourts.cod.253513.22.0.pdf
+  source_type: other
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_e791dfc984cd7b48
+  supports:
+  - claim_id: claim_cur_colorado_xai_weiser_stipulation
+    field_path: claims[claim_cur_colorado_xai_weiser_stipulation].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_e791dfc984cd7b48
+      text_path_offset:
+      - 526
+      - 689
+      sha256_of_span: 94bdc076254c22ad80d71e38e698a761375d4a902099355e4d79cb4be98bb17d
+  excerpt: 'Plaintiff X.AI, LLC (xAI); Plaintiff-Intervenor United States of America; and Defendant
+
+    Philip J. Weiser, Colorado Attorney General (the Colorado Attorney General)'
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0851
+  source_url: https://storage.courtlistener.com/recap/gov.uscourts.cod.253513/gov.uscourts.cod.253513.22.0.pdf
+  source_type: other
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_e791dfc984cd7b48
+  supports:
+  - claim_id: claim_cur_colorado_xai_weiser_stipulation
+    field_path: claims[claim_cur_colorado_xai_weiser_stipulation].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_e791dfc984cd7b48
+      text_path_offset:
+      - 2744
+      - 2805
+      sha256_of_span: 54714de36ccb8aec54d75e7cc193dd31633a261b4c1928b4ad55172d7e057caf
+  excerpt: 'The parties have therefore stipulated and propose as follows:'
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0852
+  source_url: https://storage.courtlistener.com/recap/gov.uscourts.cod.253513/gov.uscourts.cod.253513.22.0.pdf
+  source_type: other
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_e791dfc984cd7b48
+  supports:
+  - claim_id: claim_cur_colorado_xai_weiser_stipulation
+    field_path: claims[claim_cur_colorado_xai_weiser_stipulation].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_e791dfc984cd7b48
+      text_path_offset:
+      - 2920
+      - 3340
+      sha256_of_span: 29c6c0c5dcb9d599ca4264cc6fdeb92fec1ca85363f5bb1f84456b04bbf74531
+  excerpt: 'The Colorado Attorney General agrees not to initiate enforcement, including but
+
+    not limited to the initiation of an investigation, for alleged violations of SB24-205 (or any
+
+    legislation replacing or amending SB24-205 enacted during this legislative session) that occurred
+
+    or may occur on or before 14 days after the date this Court issues a ruling on xAI’s forthcoming
+
+    motion for a preliminary injunction in this case.'
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0853
+  source_url: https://storage.courtlistener.com/recap/gov.uscourts.cod.253513/gov.uscourts.cod.253513.22.0.pdf
+  source_type: other
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_e791dfc984cd7b48
+  supports:
+  - claim_id: claim_cur_colorado_xai_weiser_stipulation
+    field_path: claims[claim_cur_colorado_xai_weiser_stipulation].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_e791dfc984cd7b48
+      text_path_offset:
+      - 3427
+      - 3656
+      sha256_of_span: b67712d40cb4a415dc9d8a891105c9098df26511f2c0397f6a986051af820242
+  excerpt: 'xAI agrees to submit a motion for preliminary injunction and, if necessary, file an
+
+    amended complaint, within 28 days after final adoption of rulemaking implementing SB24-205 or
+
+    any legislation that may replace or amend SB24-205.'
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0854
+  source_url: https://storage.courtlistener.com/recap/gov.uscourts.cod.253513/gov.uscourts.cod.253513.22.0.pdf
+  source_type: other
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_e791dfc984cd7b48
+  supports:
+  - claim_id: claim_cur_colorado_xai_weiser_stipulation
+    field_path: claims[claim_cur_colorado_xai_weiser_stipulation].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_e791dfc984cd7b48
+      text_path_offset:
+      - 2578
+      - 2743
+      sha256_of_span: 420e685df3dd4e331f9aa8b923a7b573738338ba12d2d371d7317b624a5a2d26
+  excerpt: 'the Colorado Attorney General does not intend to enforce
+
+    SB24-205 or any legislation replacing or amending SB24-205 until after the rulemaking process
+
+    has concluded.'
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0855
+  source_url: https://storage.courtlistener.com/recap/gov.uscourts.cod.253513/gov.uscourts.cod.253513.22.0.pdf
+  source_type: other
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_e791dfc984cd7b48
+  supports:
+  - claim_id: claim_cur_colorado_xai_weiser_stipulation
+    field_path: claims[claim_cur_colorado_xai_weiser_stipulation].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_e791dfc984cd7b48
+      text_path_offset:
+      - 4134
+      - 4241
+      sha256_of_span: b1bdab92902088f4038b97ddf9da4a6d3a63442c9d0ad034a0edbf87c3fe6710
+  excerpt: 'The parties submit a proposed order granting their requested relief with this joint
+
+    motion and stipulation.'
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0856
+  source_url: https://cppa.ca.gov/regulations/ccpa_updates.html
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_155a3d0d04f1db9f
+  supports:
+  - claim_id: claim_cur_cppa_admt_compliance_date
+    field_path: claims[claim_cur_cppa_admt_compliance_date].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_155a3d0d04f1db9f
+      text_path_offset:
+      - 16262
+      - 16302
+      sha256_of_span: 6c1b4fa7e736a784a0083ef97349d4e5593be94efb3006fb23fad6e6f62778fd
+  excerpt: Effective Date:</strong> January 1, 2026
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0857
+  source_url: https://cppa.ca.gov/regulations/ccpa_updates.html
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_155a3d0d04f1db9f
+  supports:
+  - claim_id: claim_cur_cppa_admt_compliance_date
+    field_path: claims[claim_cur_cppa_admt_compliance_date].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_155a3d0d04f1db9f
+      text_path_offset:
+      - 16392
+      - 16532
+      sha256_of_span: d186720b1e6596536fd44f00435de7507e27781fe015532ab5c0922fb96cbd2c
+  excerpt: "On September 22, 2025, the regulations\r\n            were approved by the Office of Administrative\
+    \ Law and filed with the Secretary of State."
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0858
+  source_url: https://cppa.ca.gov/regulations/pdf/ccpa_updates_cyber_risk_admt_appr_text.pdf
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_7a34306cebf12ae9
+  supports:
+  - claim_id: claim_cur_cppa_admt_compliance_date
+    field_path: claims[claim_cur_cppa_admt_compliance_date].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_7a34306cebf12ae9
+      text_path_offset:
+      - 241072
+      - 241119
+      sha256_of_span: ac430de702a56c5ad9737f97bd7934687c3b09c0e603a2cc1cbdb508f81fa1c1
+  excerpt: ARTICLE 11. AUTOMATED DECISIONMAKING TECHNOLOGY
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0859
+  source_url: https://cppa.ca.gov/regulations/pdf/ccpa_updates_cyber_risk_admt_appr_text.pdf
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_7a34306cebf12ae9
+  supports:
+  - claim_id: claim_cur_cppa_admt_compliance_date
+    field_path: claims[claim_cur_cppa_admt_compliance_date].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_7a34306cebf12ae9
+      text_path_offset:
+      - 241244
+      - 241373
+      sha256_of_span: e761ba5b4cfb806b43bb60b7ed0861e1ee63dc8c837e4d8ca8af11dadfc56caa
+  excerpt: 'A business that uses ADMT to make a significant decision concerning a
+
+    consumer must comply with the requirements of this Article.'
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0860
+  source_url: https://cppa.ca.gov/regulations/pdf/ccpa_updates_cyber_risk_admt_appr_text.pdf
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_7a34306cebf12ae9
+  supports:
+  - claim_id: claim_cur_cppa_admt_compliance_date
+    field_path: claims[claim_cur_cppa_admt_compliance_date].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_7a34306cebf12ae9
+      text_path_offset:
+      - 241378
+      - 241547
+      sha256_of_span: 216e8b8e72c108b5ef43b544ee1712f10bc830bd4b2aefe10f1c354c3093854d
+  excerpt: 'A business that uses ADMT for a significant decision prior to January 1, 2027,
+
+    must be in compliance with the requirements of this Article no later than
+
+    January 1, 2027.'
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0861
+  source_url: https://cppa.ca.gov/regulations/pdf/ccpa_updates_cyber_risk_admt_appr_text.pdf
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_7a34306cebf12ae9
+  supports:
+  - claim_id: claim_cur_cppa_admt_compliance_date
+    field_path: claims[claim_cur_cppa_admt_compliance_date].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_7a34306cebf12ae9
+      text_path_offset:
+      - 241548
+      - 241716
+      sha256_of_span: 6aba5382af00261889ca098e71cb9363da80f50c918f5dd5b665429e5ac0bcbf
+  excerpt: 'A business that uses ADMT on or after January 1, 2027, must
+
+    be in compliance with the requirements of this Article any time it is using
+
+    ADMT for a significant decision.'
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0862
+  source_url: https://cppa.ca.gov/regulations/pdf/ccpa_updates_cyber_risk_admt_appr_text.pdf
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_7a34306cebf12ae9
+  supports:
+  - claim_id: claim_cur_cppa_admt_hiring_significant_decision
+    field_path: claims[claim_cur_cppa_admt_hiring_significant_decision].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_7a34306cebf12ae9
+      text_path_offset:
+      - 21218
+      - 21476
+      sha256_of_span: 7ea260f407d1bc6e0bea02968313fb564f1d9306328d94a9619354afaf42ec87
+  excerpt: '“Significant decision” means a decision that results in the provision or denial
+
+    of financial or lending services, housing, education enrollment or opportunities,
+
+    employment or independent contracting opportunities or compensation, or
+
+    healthcare services.'
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0863
+  source_url: https://cppa.ca.gov/regulations/pdf/ccpa_updates_cyber_risk_admt_appr_text.pdf
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_7a34306cebf12ae9
+  supports:
+  - claim_id: claim_cur_cppa_admt_hiring_significant_decision
+    field_path: claims[claim_cur_cppa_admt_hiring_significant_decision].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_7a34306cebf12ae9
+      text_path_offset:
+      - 22572
+      - 22664
+      sha256_of_span: 1e3521ba102786ff050a6a2790c345c7bb01d991ea0f9b8f019275eb98afaf9c
+  excerpt: '“Employment or independent contracting opportunities or compensation”
+
+    means:
+
+    (A) Hiring;'
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0864
+  source_url: https://cppa.ca.gov/regulations/pdf/ccpa_updates_cyber_risk_admt_appr_text.pdf
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_7a34306cebf12ae9
+  supports:
+  - claim_id: claim_cur_cppa_admt_definition_human_involvement
+    field_path: claims[claim_cur_cppa_admt_definition_human_involvement].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_7a34306cebf12ae9
+      text_path_offset:
+      - 1143
+      - 1355
+      sha256_of_span: 00f3e4dea63cf8d2ba7268c53b231947270491edee80954b71f73733b32cf736
+  excerpt: '“Automated decisionmaking technology” or “ADMT” means any technology
+
+    that processes personal information and uses computation to replace human
+
+    decisionmaking or substantially replace human decisionmaking.'
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0865
+  source_url: https://cppa.ca.gov/regulations/pdf/ccpa_updates_cyber_risk_admt_appr_text.pdf
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_7a34306cebf12ae9
+  supports:
+  - claim_id: claim_cur_cppa_admt_definition_human_involvement
+    field_path: claims[claim_cur_cppa_admt_definition_human_involvement].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_7a34306cebf12ae9
+      text_path_offset:
+      - 1393
+      - 1588
+      sha256_of_span: 596ae52309d43a0d00f2a3df9d733cf4062c32653725b992264b00aae15aa1d8
+  excerpt: 'to “substantially replace human
+
+    decisionmaking” means a business uses the technology’s output to make
+
+    a decision without human involvement. Human involvement requires the
+
+    human reviewer to:'
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0866
+  source_url: https://cppa.ca.gov/regulations/pdf/ccpa_updates_cyber_risk_admt_appr_text.pdf
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_7a34306cebf12ae9
+  supports:
+  - claim_id: claim_cur_cppa_admt_definition_human_involvement
+    field_path: claims[claim_cur_cppa_admt_definition_human_involvement].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_7a34306cebf12ae9
+      text_path_offset:
+      - 1722
+      - 1799
+      sha256_of_span: 598ad877182754acc5fbb373b22b8f4625fef2b285c36d2a3eb94928cd3dadff
+  excerpt: 'Know how to interpret and use the technology’s output to make the
+
+    decision;'
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0867
+  source_url: https://cppa.ca.gov/regulations/pdf/ccpa_updates_cyber_risk_admt_appr_text.pdf
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_7a34306cebf12ae9
+  supports:
+  - claim_id: claim_cur_cppa_admt_definition_human_involvement
+    field_path: claims[claim_cur_cppa_admt_definition_human_involvement].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_7a34306cebf12ae9
+      text_path_offset:
+      - 1804
+      - 1931
+      sha256_of_span: fc2bc49b69a61c212222a036e213c38a49090d3c015b576e0c9f201a50ddf3c7
+  excerpt: 'Review and analyze the output of the technology, and any other
+
+    information that is relevant to make or change the decision; and'
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0868
+  source_url: https://cppa.ca.gov/regulations/pdf/ccpa_updates_cyber_risk_admt_appr_text.pdf
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_7a34306cebf12ae9
+  supports:
+  - claim_id: claim_cur_cppa_admt_definition_human_involvement
+    field_path: claims[claim_cur_cppa_admt_definition_human_involvement].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_7a34306cebf12ae9
+      text_path_offset:
+      - 1936
+      - 2028
+      sha256_of_span: 394bb7f78bfbed174a60694f77f5aeea5c92a339330956d696feb3f7bec2585f
+  excerpt: 'Have the authority to make or change the decision based on their
+
+    analysis in subsection (B).'
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0869
+  source_url: https://cppa.ca.gov/regulations/pdf/ccpa_updates_cyber_risk_admt_appr_text.pdf
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_7a34306cebf12ae9
+  supports:
+  - claim_id: claim_cur_cppa_admt_preuse_notice
+    field_path: claims[claim_cur_cppa_admt_preuse_notice].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_7a34306cebf12ae9
+      text_path_offset:
+      - 241853
+      - 241970
+      sha256_of_span: da425126ffbba160d6bd47692d147be9958645674f74ff60ec5749e48c5ebd9f
+  excerpt: 'A business that uses ADMT as set forth in section 7200, subsection (a), must
+
+    provide consumers with a Pre-use Notice.'
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0870
+  source_url: https://cppa.ca.gov/regulations/pdf/ccpa_updates_cyber_risk_admt_appr_text.pdf
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_7a34306cebf12ae9
+  supports:
+  - claim_id: claim_cur_cppa_admt_preuse_notice
+    field_path: claims[claim_cur_cppa_admt_preuse_notice].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_7a34306cebf12ae9
+      text_path_offset:
+      - 241971
+      - 242139
+      sha256_of_span: 39892531b584d58fc6242d097574ab8209398c4d7f23aa1b366bc4bbc063be10
+  excerpt: 'The Pre-use Notice must inform
+
+    consumers about the business’s use of ADMT and consumers’ rights to opt-out
+
+    of ADMT and to access ADMT, as set forth in this section.'
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0871
+  source_url: https://cppa.ca.gov/regulations/pdf/ccpa_updates_cyber_risk_admt_appr_text.pdf
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_7a34306cebf12ae9
+  supports:
+  - claim_id: claim_cur_cppa_admt_preuse_notice
+    field_path: claims[claim_cur_cppa_admt_preuse_notice].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_7a34306cebf12ae9
+      text_path_offset:
+      - 242416
+      - 242609
+      sha256_of_span: e0dc3f1a2c1e789571009bc93432121174e435d8b56e805061c6b7005541c82d
+  excerpt: 'Be presented prominently and conspicuously to the consumer at or before
+
+    the point when the business collects the consumer’s personal information
+
+    that the business plans to process using ADMT.'
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0872
+  source_url: https://cppa.ca.gov/regulations/pdf/ccpa_updates_cyber_risk_admt_appr_text.pdf
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_7a34306cebf12ae9
+  supports:
+  - claim_id: claim_cur_cppa_admt_preuse_notice
+    field_path: claims[claim_cur_cppa_admt_preuse_notice].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_7a34306cebf12ae9
+      text_path_offset:
+      - 243580
+      - 243700
+      sha256_of_span: 197aea253f96a1225b85209d372bbcfea2213c9cce8aa8c9a278b46b2c852ab7
+  excerpt: 'A description of the consumer’s right to opt-out of ADMT and how the
+
+    consumer can submit a request to opt-out of ADMT.'
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0873
+  source_url: https://cppa.ca.gov/regulations/pdf/ccpa_updates_cyber_risk_admt_appr_text.pdf
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_7a34306cebf12ae9
+  supports:
+  - claim_id: claim_cur_cppa_admt_preuse_notice
+    field_path: claims[claim_cur_cppa_admt_preuse_notice].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_7a34306cebf12ae9
+      text_path_offset:
+      - 243705
+      - 244028
+      sha256_of_span: fa1fe93e6197c4161eead2535c330095f57e7bfff2a2c5258e4351dcf4aecd54
+  excerpt: 'If the business is not required to provide the ability to opt-out
+
+    because it is relying upon the human appeal exception set forth in
+
+    section 7221, subsection (b)(1), the business must instead inform the
+
+    consumer of their ability to appeal the decision and provide
+
+    instructions to the consumer on how to submit their appeal.'
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0874
+  source_url: https://cppa.ca.gov/regulations/pdf/ccpa_updates_cyber_risk_admt_appr_text.pdf
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_7a34306cebf12ae9
+  supports:
+  - claim_id: claim_cur_cppa_admt_preuse_notice
+    field_path: claims[claim_cur_cppa_admt_preuse_notice].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_7a34306cebf12ae9
+      text_path_offset:
+      - 244033
+      - 244256
+      sha256_of_span: a0b257b74f89185659fd7abe0ee8432e9170137a0ed8c471e65b332641e3661c
+  excerpt: 'If the business is not required to provide the ability to opt-out
+
+    because it is relying upon another exception set forth in section 7221,
+
+    subsection (b), the business must identify the specific exception it is
+
+    relying upon.'
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0875
+  source_url: https://cppa.ca.gov/regulations/pdf/ccpa_updates_cyber_risk_admt_appr_text.pdf
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_7a34306cebf12ae9
+  supports:
+  - claim_id: claim_cur_cppa_admt_opt_out_and_exceptions
+    field_path: claims[claim_cur_cppa_admt_opt_out_and_exceptions].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_7a34306cebf12ae9
+      text_path_offset:
+      - 248792
+      - 248967
+      sha256_of_span: 099ef3cdfbdd50217d6e2911b406ed3c8d25089ccdea9e0374feeeca2e47fb9d
+  excerpt: 'A business must provide consumers with the ability to opt-out of the use of
+
+    ADMT to make a significant decision concerning the consumer, except as set
+
+    forth in subsection (b).'
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0876
+  source_url: https://cppa.ca.gov/regulations/pdf/ccpa_updates_cyber_risk_admt_appr_text.pdf
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_7a34306cebf12ae9
+  supports:
+  - claim_id: claim_cur_cppa_admt_opt_out_and_exceptions
+    field_path: claims[claim_cur_cppa_admt_opt_out_and_exceptions].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_7a34306cebf12ae9
+      text_path_offset:
+      - 249276
+      - 249415
+      sha256_of_span: 68f324f501cd00872ed4beb81bef400288a9e06f79100c828fc29bfc0f88eb2c
+  excerpt: 'The business provides the consumer with a method to appeal the decision
+
+    to a human reviewer who has the authority to overturn the decision.'
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0877
+  source_url: https://cppa.ca.gov/regulations/pdf/ccpa_updates_cyber_risk_admt_appr_text.pdf
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_7a34306cebf12ae9
+  supports:
+  - claim_id: claim_cur_cppa_admt_opt_out_and_exceptions
+    field_path: claims[claim_cur_cppa_admt_opt_out_and_exceptions].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_7a34306cebf12ae9
+      text_path_offset:
+      - 250623
+      - 250767
+      sha256_of_span: c9414653ed0fbac1d5ac3afe88c5853d98d0d71e4baba130ddfcc021d6b690a2
+  excerpt: 'For admission, acceptance, or hiring decisions as set forth in section 7001,
+
+    subsections (ddd)(3)(A) and (ddd)(4)(A), if the following are true:'
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0878
+  source_url: https://cppa.ca.gov/regulations/pdf/ccpa_updates_cyber_risk_admt_appr_text.pdf
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_7a34306cebf12ae9
+  supports:
+  - claim_id: claim_cur_cppa_admt_opt_out_and_exceptions
+    field_path: claims[claim_cur_cppa_admt_opt_out_and_exceptions].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_7a34306cebf12ae9
+      text_path_offset:
+      - 250772
+      - 250970
+      sha256_of_span: 72c1791cfb2c6b62c973b33d706fccb6f0787113f6ded5bc9ac082020ca09b14
+  excerpt: 'The business uses the ADMT solely for the business’s assessment of
+
+    the consumer’s ability to perform at work or in an educational
+
+    program to determine whether to admit, accept, or hire them; and'
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0879
+  source_url: https://cppa.ca.gov/regulations/pdf/ccpa_updates_cyber_risk_admt_appr_text.pdf
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_7a34306cebf12ae9
+  supports:
+  - claim_id: claim_cur_cppa_admt_opt_out_and_exceptions
+    field_path: claims[claim_cur_cppa_admt_opt_out_and_exceptions].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_7a34306cebf12ae9
+      text_path_offset:
+      - 250975
+      - 251093
+      sha256_of_span: bd93c56cc9f049d4401b5a77ad28cf0f0f2c9786bbafa5e5ab6db030f8c6ff7c
+  excerpt: 'The ADMT works for the business’s purpose and does not unlawfully
+
+    discriminate based upon protected characteristics.'
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0880
+  source_url: https://cppa.ca.gov/regulations/pdf/ccpa_updates_cyber_risk_admt_appr_text.pdf
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_7a34306cebf12ae9
+  supports:
+  - claim_id: claim_cur_cppa_admt_consolidated_notice_example
+    field_path: claims[claim_cur_cppa_admt_consolidated_notice_example].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_7a34306cebf12ae9
+      text_path_offset:
+      - 246714
+      - 246934
+      sha256_of_span: 99651c0633ba86f738b2ae2b344b25c9e97c843c080935130b2ca1c396391632
+  excerpt: 'A business may provide a consolidated Pre-use Notice as set forth below,
+
+    provided that the consolidated Pre-use Notice includes the information
+
+    required by this Article for each of the business’s proposed uses of ADMT:'
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0881
+  source_url: https://cppa.ca.gov/regulations/pdf/ccpa_updates_cyber_risk_admt_appr_text.pdf
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_7a34306cebf12ae9
+  supports:
+  - claim_id: claim_cur_cppa_admt_consolidated_notice_example
+    field_path: claims[claim_cur_cppa_admt_consolidated_notice_example].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_7a34306cebf12ae9
+      text_path_offset:
+      - 247426
+      - 247841
+      sha256_of_span: 8009b46edd40369c007906a8a457fe63722acbaa03cca52d52d58daadacb6e17
+  excerpt: 'The business’s use of multiple ADMTs for a single purpose. For example, a
+
+    business may provide a consolidated Pre-use Notice to a job applicant
+
+    that addresses the business’s proposed use of: (1) software to screen
+
+    applicants’ resumes to determine which applicants it will hire, and (2)
+
+    software to evaluate applicants’ vocal intonation, facial expression, and
+
+    gestures to determine which applicants to hire.'
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0882
+  source_url: https://cppa.ca.gov/pdf/20260101_ccpa_statute.pdf
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_d1bb2a12e84d754c
+  supports:
+  - claim_id: claim_cur_ccpa_consumer_definition
+    field_path: claims[claim_cur_ccpa_consumer_definition].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_d1bb2a12e84d754c
+      text_path_offset:
+      - 0
+      - 122
+      sha256_of_span: a907f9712218cfe1da5956bf627a86e393d5e29b341ff94f67c30711bd923e00
+  excerpt: 'CALIFORNIA CONSUMER PRIVACY ACT OF 2018
+
+    effective 01/01/2026 – AB 137, AB 566 update
+
+    posted to cppa.ca.gov December 2025'
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0883
+  source_url: https://cppa.ca.gov/pdf/20260101_ccpa_statute.pdf
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_d1bb2a12e84d754c
+  supports:
+  - claim_id: claim_cur_ccpa_consumer_definition
+    field_path: claims[claim_cur_ccpa_consumer_definition].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_d1bb2a12e84d754c
+      text_path_offset:
+      - 51835
+      - 51856
+      sha256_of_span: 44101c3a41f88d63d730895c3b31c195a2bb06b609078e191e15e5ed31117345
+  excerpt: 1798.140. Definitions
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0884
+  source_url: https://cppa.ca.gov/pdf/20260101_ccpa_statute.pdf
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_d1bb2a12e84d754c
+  supports:
+  - claim_id: claim_cur_ccpa_consumer_definition
+    field_path: claims[claim_cur_ccpa_consumer_definition].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_d1bb2a12e84d754c
+      text_path_offset:
+      - 60088
+      - 60333
+      sha256_of_span: 1ee5f19632adab1c2460109cf9828dc598f69bfa659079986740edb60f8f75cb
+  excerpt: '“Consumer” means a natural person who is a California resident, as defined in Section
+
+    17014 of Title 18 of the California Code of Regulations, as that section read on September
+
+    1, 2017, however identified, including by any unique identifier.'
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0885
+  source_url: https://cppa.ca.gov/regulations/pdf/ccpa_updates_cyber_risk_admt_appr_text.pdf
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_7a34306cebf12ae9
+  supports:
+  - claim_id: claim_cur_ccpa_consumer_definition
+    field_path: claims[claim_cur_ccpa_consumer_definition].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_7a34306cebf12ae9
+      text_path_offset:
+      - 190
+      - 297
+      sha256_of_span: 09dc8559bf6fa603024b9a1e8a3a53bf79053e316d4d99e2eb6a855d3f7c345e
+  excerpt: 'In addition to the definitions set forth in Civil Code section 1798.140, for purposes of
+
+    these regulations:'
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0886
+  source_url: https://cppa.ca.gov/pdf/20260101_ccpa_statute.pdf
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_d1bb2a12e84d754c
+  supports:
+  - claim_id: claim_cur_ccpa_applicant_exemption_inoperative
+    field_path: claims[claim_cur_ccpa_applicant_exemption_inoperative].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_d1bb2a12e84d754c
+      text_path_offset:
+      - 84322
+      - 84342
+      sha256_of_span: 954d0ece08c9f0a7e01ada4cd13462efb686953ebab3321cd1b0e0194c394345
+  excerpt: 1798.145. Exemptions
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0887
+  source_url: https://cppa.ca.gov/pdf/20260101_ccpa_statute.pdf
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_d1bb2a12e84d754c
+  supports:
+  - claim_id: claim_cur_ccpa_applicant_exemption_inoperative
+    field_path: claims[claim_cur_ccpa_applicant_exemption_inoperative].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_d1bb2a12e84d754c
+      text_path_offset:
+      - 101200
+      - 101259
+      sha256_of_span: 7a0216f66fd6047358f6ac367a46aa2e482b3427391fe12e354d2cf474be4257
+  excerpt: '(m) (1) This title shall not apply to any of the following:'
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0888
+  source_url: https://cppa.ca.gov/pdf/20260101_ccpa_statute.pdf
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_d1bb2a12e84d754c
+  supports:
+  - claim_id: claim_cur_ccpa_applicant_exemption_inoperative
+    field_path: claims[claim_cur_ccpa_applicant_exemption_inoperative].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_d1bb2a12e84d754c
+      text_path_offset:
+      - 101264
+      - 101421
+      sha256_of_span: f298563276530914f6c809c2417b38a021f0fbcaed813966fa097ff8ecd5973e
+  excerpt: 'Personal information that is collected by a business about a natural person in
+
+    the course of the natural person acting as a job applicant to, an employee of,'
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0889
+  source_url: https://cppa.ca.gov/pdf/20260101_ccpa_statute.pdf
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_d1bb2a12e84d754c
+  supports:
+  - claim_id: claim_cur_ccpa_applicant_exemption_inoperative
+    field_path: claims[claim_cur_ccpa_applicant_exemption_inoperative].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_d1bb2a12e84d754c
+      text_path_offset:
+      - 104131
+      - 104196
+      sha256_of_span: 84ab3cc02dd6204e5ba3b60e05aa464c1d3a0d5421e176a1b467096dba235e73
+  excerpt: (4) This subdivision shall become inoperative on January 1, 2023.
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0890
+  source_url: https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gle&section=3-717&enactments=false
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_4a8e3ff7fc2d6111
+  supports:
+  - claim_id: claim_cur_maryland_facial_recognition_interview
+    field_path: claims[claim_cur_maryland_facial_recognition_interview].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_4a8e3ff7fc2d6111
+      text_path_offset:
+      - 40825
+      - 40843
+      sha256_of_span: 74eab72fc02605a73198950bd597a1920d174b85b90a46495efa3a81585bc944
+  excerpt: '&sect;3&ndash;717.'
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0891
+  source_url: https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gle&section=3-717&enactments=false
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_4a8e3ff7fc2d6111
+  supports:
+  - claim_id: claim_cur_maryland_facial_recognition_interview
+    field_path: claims[claim_cur_maryland_facial_recognition_interview].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_4a8e3ff7fc2d6111
+      text_path_offset:
+      - 41076
+      - 41255
+      sha256_of_span: 9f750736cd45b2c410017e09aa023a99d8c69877a8b699981c856e2fb12dbb2f
+  excerpt: '&ldquo;Facial recognition service&rdquo; means technology that analyzes facial features and
+    is used for recognition or persistent tracking of individuals in still or video images.'
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0892
+  source_url: https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gle&section=3-717&enactments=false
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_4a8e3ff7fc2d6111
+  supports:
+  - claim_id: claim_cur_maryland_facial_recognition_interview
+    field_path: claims[claim_cur_maryland_facial_recognition_interview].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_4a8e3ff7fc2d6111
+      text_path_offset:
+      - 41583
+      - 41801
+      sha256_of_span: 2fe63448008653fd94c1b7103387c9b4976e1ceafbb4c6e3282a64bf9cc8a4f3
+  excerpt: An employer may not use a facial recognition service for the purpose of creating a facial template
+    during an applicant&rsquo;s interview for employment unless an applicant consents under subsection
+    (c) of this section.
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0893
+  source_url: https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gle&section=3-717&enactments=false
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_4a8e3ff7fc2d6111
+  supports:
+  - claim_id: claim_cur_maryland_facial_recognition_interview
+    field_path: claims[claim_cur_maryland_facial_recognition_interview].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_4a8e3ff7fc2d6111
+      text_path_offset:
+      - 41887
+      - 42004
+      sha256_of_span: b4ff649db5a9fcb21c2e9071c0ba6dd4196c9ed0a94b522afcccb134f2c7526f
+  excerpt: An applicant may consent to the use of facial recognition service technology during an interview
+    by signing a waiver.
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0894
+  source_url: https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gle&section=3-717&enactments=false
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_4a8e3ff7fc2d6111
+  supports:
+  - claim_id: claim_cur_maryland_facial_recognition_interview
+    field_path: claims[claim_cur_maryland_facial_recognition_interview].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_4a8e3ff7fc2d6111
+      text_path_offset:
+      - 42087
+      - 42174
+      sha256_of_span: 67b40c29a980991d72c69fbe0a1c6d3648572d0c09eeda872647399d8531d53f
+  excerpt: 'The waiver signed under paragraph (1) of this subsection shall state in plain language:'
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0895
+  source_url: https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gle&section=3-717&enactments=false
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_4a8e3ff7fc2d6111
+  supports:
+  - claim_id: claim_cur_maryland_facial_recognition_interview
+    field_path: claims[claim_cur_maryland_facial_recognition_interview].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_4a8e3ff7fc2d6111
+      text_path_offset:
+      - 42281
+      - 42308
+      sha256_of_span: 61dff84e719a10cc92e210e3c738ab182c1be506f581153a2678e363d062c4b4
+  excerpt: the applicant&rsquo;s name;
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0896
+  source_url: https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gle&section=3-717&enactments=false
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_4a8e3ff7fc2d6111
+  supports:
+  - claim_id: claim_cur_maryland_facial_recognition_interview
+    field_path: claims[claim_cur_maryland_facial_recognition_interview].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_4a8e3ff7fc2d6111
+      text_path_offset:
+      - 42416
+      - 42442
+      sha256_of_span: 7c443885fd22041eb566cd021daa051875db89e3c93886dee9de76dad30a1a22
+  excerpt: the date of the interview;
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0897
+  source_url: https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gle&section=3-717&enactments=false
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_4a8e3ff7fc2d6111
+  supports:
+  - claim_id: claim_cur_maryland_facial_recognition_interview
+    field_path: claims[claim_cur_maryland_facial_recognition_interview].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_4a8e3ff7fc2d6111
+      text_path_offset:
+      - 42551
+      - 42637
+      sha256_of_span: a2af4e164dbd9cb07bd2e97fd236673ccd50464c3158fb0912dfe23b857c1c2e
+  excerpt: that the applicant consents to the use of facial recognition during the interview; and
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0898
+  source_url: https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gle&section=3-717&enactments=false
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_4a8e3ff7fc2d6111
+  supports:
+  - claim_id: claim_cur_maryland_facial_recognition_interview
+    field_path: claims[claim_cur_maryland_facial_recognition_interview].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_4a8e3ff7fc2d6111
+      text_path_offset:
+      - 42745
+      - 42791
+      sha256_of_span: 4d6745548a47aab6d767e6086f19b491e0a8f4f0d1c3125da1e8c9526b20dba3
+  excerpt: whether the applicant read the consent waiver.
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0899
+  source_url: https://dhr.illinois.gov/about-us/rules-and-regulations.html
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_f1353353a09ca551
+  supports:
+  - claim_id: claim_cur_illinois_idhr_rules_page
+    field_path: claims[claim_cur_illinois_idhr_rules_page].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_f1353353a09ca551
+      text_path_offset:
+      - 71775
+      - 71806
+      sha256_of_span: c4897bcfbc0eb954d44dcc6f4d583a3b749ed6213eb4d1d575291dd47d5b9397
+  excerpt: 'Title 56:  Labor and Employment'
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0900
+  source_url: https://dhr.illinois.gov/about-us/rules-and-regulations.html
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_f1353353a09ca551
+  supports:
+  - claim_id: claim_cur_illinois_idhr_rules_page
+    field_path: claims[claim_cur_illinois_idhr_rules_page].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_f1353353a09ca551
+      text_path_offset:
+      - 72881
+      - 72947
+      sha256_of_span: 435561eb1a001a05d79589b793cea490ccfc88912b3552797ae94b13d8c7e3e4
+  excerpt: 'Title 56 - Part 2520: Procedures of the Department of Human Rights'
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0901
+  source_url: https://dhr.illinois.gov/about-us/rules-and-regulations.html
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_f1353353a09ca551
+  supports:
+  - claim_id: claim_cur_illinois_idhr_rules_page
+    field_path: claims[claim_cur_illinois_idhr_rules_page].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_f1353353a09ca551
+      text_path_offset:
+      - 72958
+      - 72984
+      sha256_of_span: 0afe4980a9004904dd629913585857534bf191c7359b18df779f30d91af16aa5
+  excerpt: 'Subpart A: Interpretations'
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0902
+  source_url: https://dhr.illinois.gov/about-us/rules-and-regulations.html
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_f1353353a09ca551
+  supports:
+  - claim_id: claim_cur_illinois_idhr_rules_page
+    field_path: claims[claim_cur_illinois_idhr_rules_page].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_f1353353a09ca551
+      text_path_offset:
+      - 73243
+      - 73333
+      sha256_of_span: 381908b109f2de5ed8d4321d3920a417cb84a115a5e6c92a4435d4bb2b4089ec
+  excerpt: 'Subpart H: Equal Employment Opportunity and Affirmative Action by State Executive Agencies'
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0903
+  source_url: https://dhr.illinois.gov/about-us/rules-and-regulations.html
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_f1353353a09ca551
+  supports:
+  - claim_id: claim_cur_illinois_idhr_rules_page
+    field_path: claims[claim_cur_illinois_idhr_rules_page].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_f1353353a09ca551
+      text_path_offset:
+      - 76330
+      - 76475
+      sha256_of_span: 6d747cfed90e0679209639ac1d53dc5504635441fb5792744141d35b148fab9a
+  excerpt: 'Title 56 - Part 5220: Joint Rules of the Human Rights Commission and the Department of Human
+    Rights: National Origin Discrimination in Employment'
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0904
+  source_url: https://www.hirevue.com/solutions/ai-interviewer
+  source_type: vendor
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_face2697550caeb1
+  supports:
+  - claim_id: claim_cur_hirevue_opt_out_paths
+    field_path: claims[claim_cur_hirevue_opt_out_paths].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_face2697550caeb1
+      text_path_offset:
+      - 8002
+      - 8088
+      sha256_of_span: 171629b0894fd05e4842f7da48fab383ff8deac60b8eb37a95ef798ae021571c
+  excerpt: '"datePublished":"2026-09-02T15:42:05+00:00","dateModified":"2026-09-10T13:55:09+00:00"'
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0905
+  source_url: https://www.hirevue.com/solutions/ai-interviewer
+  source_type: vendor
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_face2697550caeb1
+  supports:
+  - claim_id: claim_cur_hirevue_opt_out_paths
+    field_path: claims[claim_cur_hirevue_opt_out_paths].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_face2697550caeb1
+      text_path_offset:
+      - 77516
+      - 77552
+      sha256_of_span: 99d9fa93660fab13990428f5cc29e9d392eb01534198a2b0676f74b24696e2b6
+  excerpt: Accommodation and AI opt-out process
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0906
+  source_url: https://www.hirevue.com/solutions/ai-interviewer
+  source_type: vendor
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_face2697550caeb1
+  supports:
+  - claim_id: claim_cur_hirevue_opt_out_paths
+    field_path: claims[claim_cur_hirevue_opt_out_paths].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_face2697550caeb1
+      text_path_offset:
+      - 77626
+      - 77672
+      sha256_of_span: 3e792a4e34c818ead950dce43157d6cdce8428345ad1071eeed8e86bc073bde7
+  excerpt: Accommodation requests &#038; AI opt out paths
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0907
+  source_url: https://www.hirevue.com/solutions/ai-interviewer
+  source_type: vendor
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_face2697550caeb1
+  supports:
+  - claim_id: claim_cur_hirevue_opt_out_paths
+    field_path: claims[claim_cur_hirevue_opt_out_paths].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_face2697550caeb1
+      text_path_offset:
+      - 93996
+      - 94018
+      sha256_of_span: e3113cfe411fe6c429713b5a88c3c45be4ef1039e74673143c11220e847c5144
+  excerpt: Candidates can opt out
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0908
+  source_url: https://www.hirevue.com/solutions/ai-interviewer
+  source_type: vendor
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_face2697550caeb1
+  supports:
+  - claim_id: claim_cur_hirevue_opt_out_paths
+    field_path: claims[claim_cur_hirevue_opt_out_paths].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_face2697550caeb1
+      text_path_offset:
+      - 103196
+      - 103226
+      sha256_of_span: 20d9889e275e4f50d41ea9422659894844c0c2f242bb37b18b3c5e27373b34f0
+  excerpt: Equivalent AI and non-AI paths
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0909
+  source_url: https://www.hirevue.com/solutions/ai-interviewer
+  source_type: vendor
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_face2697550caeb1
+  supports:
+  - claim_id: claim_cur_hirevue_opt_out_paths
+    field_path: claims[claim_cur_hirevue_opt_out_paths].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_face2697550caeb1
+      text_path_offset:
+      - 109568
+      - 109678
+      sha256_of_span: d5ad65dd03a5b8531796c01971e78260ad8eed58b9c84359860cb14eea8faa4e
+  excerpt: Legally defensible content, explainability logs, equivalent non-AI pathways, human decisions,
+    bias monitoring.
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0910
+  source_url: https://www.hirevue.com/solutions/ai-interviewer
+  source_type: vendor
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_face2697550caeb1
+  supports:
+  - claim_id: claim_cur_hirevue_opt_out_paths
+    field_path: claims[claim_cur_hirevue_opt_out_paths].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_face2697550caeb1
+      text_path_offset:
+      - 94525
+      - 94562
+      sha256_of_span: 410ea51eb3443e85c1b8dec7ff4a8de0b37eaf25cba588340e5ef07c808bbab9
+  excerpt: Recruiters always make the final call
+  rights_status: private_use

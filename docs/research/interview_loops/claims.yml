@@ -4705,3 +4705,866 @@ claims:
         occurrence: 1
         source_type: blog
         source_quality: official
+
+  # --- cluster cur: laws Chapter 6 left out or understated, found by the Wave 2 currency review
+  # (review_2026-12-07/reviews/currency.md; staging/cur_report.md) -----------------------------
+
+  # --- EU: Commission guidelines on prohibited practices ----------------------------------------
+  - id: claim_cur_eu_guidelines_workplace_candidates
+    text: "The European Commission's Guidelines on prohibited AI practices under the AI Act (Communication C(2025) 5052 final, Brussels, 29.7.2025), paragraph (254), say the notion of 'workplace' in Article 5(1)(f) should also be understood to apply to candidates during the selection and hiring process, since there is an imbalance of powers and the intrusive nature of emotion recognition may already apply at the recruitment stage; among the paragraph's examples is that using emotion recognition AI systems during the recruitment process is prohibited. The Guidelines say they are non-binding and that any authoritative interpretation of the AI Act may ultimately only be given by the Court of Justice of the European Union; the Commission's library page for them says the same."
+    family: law ai-interviewer
+    chapters: []
+    evidence:
+      - url: https://ec.europa.eu/newsroom/dae/redirection/document/112367
+        excerpt: "Brussels, 29.7.2025"
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://ec.europa.eu/newsroom/dae/redirection/document/112367
+        excerpt: "C(2025) 5052 final"
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://ec.europa.eu/newsroom/dae/redirection/document/112367
+        excerpt: "Commission Guidelines on prohibited artificial intelligence practices established by\nRegulation (EU) 2024/1689 (AI Act)"
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://ec.europa.eu/newsroom/dae/redirection/document/112367
+        excerpt: "The notion of ’workplace’ should be interpreted broadly."
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://ec.europa.eu/newsroom/dae/redirection/document/112367
+        excerpt: "The notion of ‘workplace’ in Article 5(1)(f) AI Act should also be understood to\napply to candidates during the selection and hiring process"
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://ec.europa.eu/newsroom/dae/redirection/document/112367
+        excerpt: "since there is an imbalance of powers and the intrusive nature of emotion\nrecognition may already apply at the recruitment stage."
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://ec.europa.eu/newsroom/dae/redirection/document/112367
+        excerpt: "Using emotion recognition AI systems during the recruitment process is prohibited."
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://ec.europa.eu/newsroom/dae/redirection/document/112367
+        excerpt: "These Guidelines are non-binding. Any authoritative interpretation of the AI Act may\nultimately only be given by the Court of Justice of the European Union"
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://digital-strategy.ec.europa.eu/en/library/commission-publishes-guidelines-prohibited-artificial-intelligence-ai-practices-defined-ai-act
+        excerpt: "they are non-binding, with authoritative interpretations reserved for the Court of Justice of the European Union (CJEU)"
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+
+  # --- EU: AI Act Article 50, its date, Articles 111 and 113 -----------------------------------
+  - id: claim_cur_eu_art50_interaction_notice
+    text: "Article 50(1) of the EU AI Act (Chapter IV, transparency obligations) requires providers to ensure that AI systems intended to interact directly with natural persons are designed and developed in such a way that the persons concerned are informed that they are interacting with an AI system, unless this is obvious from the point of view of a natural person who is reasonably well-informed, observant and circumspect, taking into account the circumstances and the context of use; Article 50(5) requires that information to be given in a clear and distinguishable manner at the latest at the time of the first interaction or exposure (text as shown by the Commission's AI Act Service Desk, accessed 2026-12-07, based on the EUR-Lex consolidated version as at 2026-07-27)."
+    family: law ai-interviewer
+    chapters: []
+    evidence:
+      - url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50
+        excerpt: "Chapter IV: Transparency Obligations for Providers and Deployers of Certain AI Systems"
+        occurrence: 2
+        source_type: policy
+        source_quality: official
+      - url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50
+        excerpt: "Providers shall ensure that AI systems intended to interact directly with natural persons are designed and developed in such a way that the natural persons concerned are informed that they are interacting with an AI system"
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50
+        excerpt: "unless this is obvious from the point of view of a natural person who is reasonably well-informed, observant and circumspect, taking into account the circumstances and the context of use."
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50
+        excerpt: "The information referred to in paragraphs 1 to 4 shall be provided to the natural persons concerned in a clear and distinguishable manner at the latest at the time of the first interaction or exposure."
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50
+        excerpt: "EUR-Lex consolidated version of the AI Act as at 27 July 2026"
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+  - id: claim_cur_eu_art50_application_date
+    text: "Article 113 of the EU AI Act, as amended, says the Regulation applies from 2026-08-02, with exceptions in points (a) to (d): Chapters I and II from 2025-02-02 (certain Article 5 points from 2026-12-02); Chapter III Section 4, Chapters V, VII and XII and Article 78 from 2025-08-02 (except Article 101); Chapter III Sections 1 to 3 from 2027-12-02 for Annex III high-risk systems and 2028-08-02 for Annex I ones; and Articles 102 to 110 from 2026-07-27. None of these exceptions names Chapter IV, which contains Article 50. Article 111, as amended, names Article 50 only in its paragraph 4, which the Service Desk marks as new (added by the Digital Omnibus on AI) and which gives providers of AI systems generating synthetic audio, image, video or text content placed on the market before 2026-08-02 until 2026-12-02 to comply with Article 50(2); its paragraph 2 separately limits how the Regulation applies to high-risk systems already on the market before Chapter III applies (claim_cur_eu_art111_2_legacy_high_risk). Text as shown by the Commission's AI Act Service Desk, accessed 2026-12-07, based on the consolidated version as at 2026-07-27."
+    family: law ai-interviewer
+    chapters: []
+    evidence:
+      - url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-113
+        excerpt: "It shall apply from 2 August 2026."
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-113
+        excerpt: "Chapters&nbsp;I&nbsp;and II shall apply from 2&nbsp;February 2025, with the exception of Article&nbsp;5(1), first subparagraph, points (ba) and (bb), and Article&nbsp;5(1a) and (1b) which shall apply from 2&nbsp;December 2026;"
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-113
+        excerpt: "Chapter III Section 4, Chapter V, Chapter VII and Chapter XII and Article 78 shall apply from 2 August 2025, with the exception of Article 101;"
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-113
+        excerpt: "Chapter&nbsp;III, Sections&nbsp;1, 2, and 3, with the exception of Article&nbsp;6(5), shall apply from:"
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-113
+        excerpt: "2&nbsp;December 2027 as regards AI systems classified as high-risk pursuant to Article&nbsp;6(2) and Annex&nbsp;III; and"
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-113
+        excerpt: "2&nbsp;August 2028 as regards AI systems classified as high-risk pursuant to&nbsp;Article&nbsp;6(1) and Annex&nbsp;I;"
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-113
+        excerpt: "Articles&nbsp;102 to 110 shall apply from 27&nbsp;July 2026."
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50
+        excerpt: "Chapter IV: Transparency Obligations for Providers and Deployers of Certain AI Systems"
+        occurrence: 2
+        source_type: policy
+        source_quality: official
+      - url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-111
+        excerpt: "AI systems which are components of the large-scale IT systems established by the legal acts listed in Annex X that have been placed on the market or put into service before 2 August 2027 shall be brought into compliance with this Regulation by 31 December 2030."
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-111
+        excerpt: "The requirements laid down in this Regulation shall be taken into account in the evaluation of each large-scale IT system established by the legal acts listed in Annex X to be undertaken as provided for in those legal acts and where those legal acts are replaced or amended."
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-111
+        excerpt: "this Regulation shall apply to operators of high-risk AI systems, other than the systems referred to in paragraph&nbsp;1 of this Article, that have been placed on the market or put into service before the date of application of Chapter&nbsp;III referred to in Article&nbsp;113, only if, as from that date, those systems are subject to significant changes in their designs."
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-111
+        excerpt: "In any case, the providers and deployers of high-risk AI systems intended to be used by public authorities shall take the necessary steps&nbsp;to comply with the requirements and obligations laid down in this Regulation by 2&nbsp;August 2030."
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-111
+        excerpt: "Providers of general-purpose AI models that have been placed on the market before 2 August 2025 shall take the necessary steps in order to comply with the obligations laid down in this Regulation by 2 August 2027."
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-111
+        excerpt: "NEW</p>\n<p class=\"ecl-u-bg-success-50\">4.&nbsp;&nbsp; Providers of AI systems, including general-purpose AI systems"
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-111
+        excerpt: "Providers of AI systems, including general-purpose AI systems, generating synthetic audio, image, video or text content, that have been placed on the market before 2&nbsp;August 2026 shall take the necessary steps&nbsp;in order to comply with Article&nbsp;50(2) by 2&nbsp;December 2026."
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-111
+        excerpt: "identify passages containing additions or amendments to the </em><a class=\"Hyperlink SCXW35575263 BCX0\" href=\"https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng\" target=\"_blank\"><em>original AI Act</em></a><em> made by the </em><a class=\"Hyperlink SCXW35575263 BCX0\" href=\"https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L_202601744\" target=\"_blank\"><em>Digital Omnibus on AI"
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-113
+        excerpt: "EUR-Lex consolidated version of the AI Act as at 27 July 2026"
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+  - id: claim_cur_eu_art111_2_legacy_high_risk
+    text: "Article 111(2) of the EU AI Act, as amended, says that, without prejudice to the application of Article 5 under Article 113 point (a), the Regulation applies to operators of high-risk AI systems (other than the large-scale IT systems of paragraph 1) that have been placed on the market or put into service before the date of application of Chapter III in Article 113 only if, as from that date, those systems are subject to significant changes in their designs; in any case, providers and deployers of high-risk systems intended to be used by public authorities must take the necessary steps to comply by 2030-08-02. For Annex III high-risk systems, Article 113 sets the Chapter III date at 2027-12-02 (Service Desk text, accessed 2026-12-07, based on the consolidated version as at 2026-07-27)."
+    family: law ai-interviewer
+    chapters: []
+    evidence:
+      - url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-111
+        excerpt: "AMENDED</p>\n<p class=\"ecl-u-bg-neutral-50\">2.&nbsp;&nbsp; Without prejudice to the application of Article&nbsp;5"
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-111
+        excerpt: "identify passages containing additions or amendments to the </em><a class=\"Hyperlink SCXW35575263 BCX0\" href=\"https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng\" target=\"_blank\"><em>original AI Act</em></a><em> made by the </em><a class=\"Hyperlink SCXW35575263 BCX0\" href=\"https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L_202601744\" target=\"_blank\"><em>Digital Omnibus on AI"
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-111
+        excerpt: "Without prejudice to the application of Article&nbsp;5 as referred to in Article&nbsp;113, third paragraph, point (a),"
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-111
+        excerpt: "this Regulation shall apply to operators of high-risk AI systems, other than the systems referred to in paragraph&nbsp;1 of this Article, that have been placed on the market or put into service before the date of application of Chapter&nbsp;III referred to in Article&nbsp;113, only if, as from that date, those systems are subject to significant changes in their designs."
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-111
+        excerpt: "In any case, the providers and deployers of high-risk AI systems intended to be used by public authorities shall take the necessary steps&nbsp;to comply with the requirements and obligations laid down in this Regulation by 2&nbsp;August 2030."
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-113
+        excerpt: "2&nbsp;December 2027 as regards AI systems classified as high-risk pursuant to Article&nbsp;6(2) and Annex&nbsp;III; and"
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-111
+        excerpt: "EUR-Lex consolidated version of the AI Act as at 27 July 2026"
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+  - id: claim_cur_eu_art113a_chapter2_exceptions
+    text: "Article 113(a) of the EU AI Act, which the Service Desk marks as amended by the Digital Omnibus on AI, says Chapters I and II apply from 2025-02-02, with the exception of Article 5(1), first subparagraph, points (ba) and (bb), and Article 5(1a) and (1b), which apply from 2026-12-02. Point (f) of Article 5(1) is not among those exceptions (Service Desk text, accessed 2026-12-07, based on the consolidated version as at 2026-07-27)."
+    family: law ai-interviewer
+    chapters: []
+    evidence:
+      - url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-113
+        excerpt: "identify passages containing additions or amendments to the </em><a class=\"Hyperlink SCXW35575263 BCX0\" href=\"https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng\" target=\"_blank\"><em>original AI Act</em></a><em> made by the </em><a class=\"Hyperlink SCXW35575263 BCX0\" href=\"https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L_202601744\" target=\"_blank\"><em>Digital Omnibus on AI"
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-113
+        excerpt: "AMENDED</p>\n<p class=\"ecl-u-bg-neutral-50\">(a)&nbsp;&nbsp;  Chapters&nbsp;I&nbsp;and II shall apply from 2&nbsp;February 2025"
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-113
+        excerpt: "Chapters&nbsp;I&nbsp;and II shall apply from 2&nbsp;February 2025, with the exception of Article&nbsp;5(1), first subparagraph, points (ba) and (bb), and Article&nbsp;5(1a) and (1b) which shall apply from 2&nbsp;December 2026;"
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-113
+        excerpt: "EUR-Lex consolidated version of the AI Act as at 27 July 2026"
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+
+  # --- EU: GDPR Article 22 and Recital 71 ----------------------------------------------------------
+  - id: claim_cur_gdpr_art22_automated_decisions
+    text: "Article 22(1) of the GDPR (Regulation (EU) 2016/679, as published on EUR-Lex, not a consolidated version) gives the data subject the right not to be subject to a decision based solely on automated processing, including profiling, which produces legal effects concerning them or similarly significantly affects them. Under Article 22(2), paragraph 1 does not apply if the decision is necessary for entering into, or performance of, a contract between the data subject and a controller; is authorised by Union or Member State law that also lays down suitable safeguards; or is based on the data subject's explicit consent. In the contract and explicit-consent cases, Article 22(3) requires the controller to implement suitable measures, at least the right to obtain human intervention on the part of the controller, to express their point of view and to contest the decision. Article 99(2) says the Regulation applies from 2018-05-25."
+    family: law ai-interviewer
+    chapters: []
+    evidence:
+      - url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679
+        excerpt: "REGULATION (EU) 2016/679 OF THE EUROPEAN PARLIAMENT AND OF THE COUNCIL"
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679
+        excerpt: "Automated individual decision-making, including profiling"
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679
+        excerpt: "The data subject shall have the right not to be subject to a decision based solely on automated processing, including profiling, which produces legal effects concerning him or her or similarly significantly affects him or her."
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679
+        excerpt: "Paragraph\u00a01 shall not apply if the decision:"
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679
+        excerpt: "is necessary for entering into, or performance of, a contract between the data subject and a data controller;"
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679
+        excerpt: "is authorised by Union or Member\u00a0State law to which the controller is subject and which also lays down suitable measures to safeguard the data subject's rights and freedoms and legitimate interests; or"
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679
+        excerpt: "is based on the data subject's explicit consent."
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679
+        excerpt: "In the cases referred to in points (a) and (c) of paragraph\u00a02, the data controller shall implement suitable measures to safeguard the data subject's rights and freedoms and legitimate interests, at least the right to obtain human intervention on the part of the controller, to express his or her point of view and to contest the decision."
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679
+        excerpt: "It shall apply from 25 May 2018."
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+  - id: claim_cur_gdpr_recital71_erecruiting
+    text: "Recital 71 of the GDPR (Regulation (EU) 2016/679, as published on EUR-Lex) says the data subject should have the right not to be subject to a decision evaluating personal aspects that is based solely on automated processing and produces legal effects or similarly significantly affects them, 'such as automatic refusal of an online credit application or e-recruiting practices without any human intervention', and that such processing should in any case be subject to suitable safeguards, including specific information to the data subject and the right to obtain human intervention, to express their point of view, to obtain an explanation of the decision reached after such assessment and to challenge the decision."
+    family: law ai-interviewer
+    chapters: []
+    evidence:
+      - url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679
+        excerpt: "The data subject should have the right not to be subject to a decision, which may include a measure, evaluating personal aspects relating to him or her which is based solely on automated processing and which produces legal effects concerning him or her or similarly significantly affects him or her,"
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679
+        excerpt: "such as automatic refusal of an online credit application or e-recruiting practices without any human intervention."
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679
+        excerpt: "In any case, such processing should be subject to suitable safeguards, which should include specific information to the data subject and the right to obtain human intervention, to express his or her point of view, to obtain an explanation of the decision reached after such assessment and to challenge the decision."
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+
+  # --- Colorado: SB 26-189 (Automated Decision-Making Technology) --------------------------------
+  - id: claim_cur_colorado_sb26_189_scope
+    text: "Colorado SB 26-189, concerning the use of automated decision-making technology in consequential decisions, was signed by the Governor on 2026-05-14 according to the General Assembly's bill page; it repeals and reenacts part 17 of article 1 of title 6 C.R.S., and the bill page's summary says it repeals and reenacts the provisions that Senate Bill 24-205 created in 2024. In the signed act, 'consumer' includes an employee, a job applicant who is a Colorado resident, and any individual whose access to, eligibility for, or opportunity in Colorado is evaluated in a consequential decision by a person doing business in Colorado; the covered domains include employment or an employment opportunity that creates or may create an employer-employee relationship; a consequential decision includes one made about a consumer that relates to access to, eligibility for or selection for a covered domain; a covered ADMT is automated decision-making technology used to materially influence a consequential decision; and a deployer is a person doing business in Colorado that deploys a covered ADMT."
+    family: law ai-interviewer
+    chapters: []
+    evidence:
+      - url: https://leg.colorado.gov/bills/SB26-189
+        excerpt: "05/14/2026</span>\n            </td>\n            <td class=\"\" data-label=\"Location\">\n              <span>Governor</span>\n            </td>\n            <td class=\"\" data-label=\"Action\">\n              <span>Governor Signed"
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://leg.colorado.gov/bills/SB26-189
+        excerpt: "In 2024, the general assembly enacted Senate Bill 24-205, which created consumer protections in interactions with artificial intelligence systems. The act repeals and reenacts those provisions with new requirements regarding the use of automated decision-making technology in consequential decisions."
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://leg.colorado.gov/bill_files/116489/download
+        excerpt: "repeal and reenact,\nwith amendments, part 17 of article 1 of title 6 as follows:"
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://leg.colorado.gov/bill_files/116489/download
+        excerpt: "\"CONSUMER\" INCLUDES AN EMPLOYEE, A JOB APPLICANT WHO IS\nA COLORADO RESIDENT, AND ANY INDIVIDUAL WHOSE ACCESS TO,\nELIGIBILITY FOR, OR OPPORTUNITY IN COLORADO IS EVALUATED IN A\nCONSEQUENTIAL DECISION BY A PERSON DOING BUSINESS IN COLORADO."
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://leg.colorado.gov/bill_files/116489/download
+        excerpt: "(6) \"COVERED DOMAIN\" MEANS:"
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://leg.colorado.gov/bill_files/116489/download
+        excerpt: "EMPLOYMENT ORAN EMPLOYMENTOPPORTUNITYTHATCREATES\nOR MAY CREATE AN EMPLOYER-EMPLOYEE RELATIONSHIP;"
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://leg.colorado.gov/bill_files/116489/download
+        excerpt: "A DECISION, DETERMINATION, OR ACTION MADE ABOUT A\nCONSUMER THAT RELATES TO THE PROVISION OF OR A CONSUMER'S ACCESS\nTO, ELIGIBILITY FOR, SELECTION FOR, OR COMPENSATION FOR A COVERED\nDOMAIN;OR"
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://leg.colorado.gov/bill_files/116489/download
+        excerpt: "\"COVERED ADMT\" MEANS AUTOMATED DECISION-MAKING\nTECHNOLOGY THAT IS USED TO MATERIALLY INFLUENCE A CONSEQUENTIAL\nDECISION."
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://leg.colorado.gov/bill_files/116489/download
+        excerpt: "\"DEPLOYER\" MEANS A PERSON DOING BUSINESS IN COLORADO\nTHAT DEPLOYS A COVERED ADMT."
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+  - id: claim_cur_colorado_sb26_189_materially_influence
+    text: "In Colorado SB 26-189 (signed act), 'materially influence' means that an ADMT output is a non-de minimis factor used in making a consequential decision and affects its outcome, including by constraining, ranking, scoring, recommending, classifying or otherwise meaningfully altering how the decision is made, and does not include incidental, trivial or clerical uses; a 'consequential decision' does not include actions in which an ADMT is used to summarize, organize or present information for human review and the system does not produce a score, ranking, recommendation, classification, prediction or other inference that materially influences an outcome or a decision."
+    family: law ai-interviewer
+    chapters: []
+    evidence:
+      - url: https://leg.colorado.gov/bill_files/116489/download
+        excerpt: "\"MATERIALLY INFLUENCE\" MEANS:"
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://leg.colorado.gov/bill_files/116489/download
+        excerpt: "AN ADMT OUTPUT IS A NON-DE MINIMIS FACTOR THAT IS USED\nIN MAKING A CONSEQUENTIAL DECISION; AND"
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://leg.colorado.gov/bill_files/116489/download
+        excerpt: "AN ADMT OUTPUT AFFECTS THE OUTCOME OF A\nCONSEQUENTIAL DECISION, INCLUDING BY CONSTRAINING, RANKING,"
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://leg.colorado.gov/bill_files/116489/download
+        excerpt: "\"MATERIALLY INFLUENCE\" DOES NOT INCLUDE INCIDENT AL,\nTRIVIAL, OR CLERICAL USES."
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://leg.colorado.gov/bill_files/116489/download
+        excerpt: "\"CONSEQUENTIAL DECISION\" DOES NOT INCLUDE:"
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://leg.colorado.gov/bill_files/116489/download
+        excerpt: "ACTIONS IN WHICH AN ADMT IS USED TO SUMMARIZE,\nORGANIZE, OR PRESENT INFORMATION FOR HUMAN REVIEW AND THE SYSTEM\nDOES NOT PRODUCE A SCORE, RANKING, RECOMMENDATION,\nCLASSIFICATION, PREDICTION, OR OTHER INFERENCE THAT MATERIALLY\nINFLUENCES AN OUTCOME OR A DECISION;"
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+  - id: claim_cur_colorado_sb26_189_notice
+    text: "Colorado SB 26-189 (signed act, C.R.S. 6-1-1704(1)) requires a deployer, before using a covered ADMT to materially influence a consequential decision, to give the consumer a clear and conspicuous notice that it used or will use a covered ADMT in a consequential decision affecting the consumer; under 6-1-1704(2) a deployer complies by maintaining a prominent public notice reasonably accessible at points of consumer interaction."
+    family: law ai-interviewer
+    chapters: []
+    evidence:
+      - url: https://leg.colorado.gov/bill_files/116489/download
+        excerpt: "PRIOR TO A DEPLOYER USING A COVERED ADMTTO MATERIALLY\nINFLUENCE A CONSEQUENTIAL DECISION, THE DEPLOYER SHALL PROVIDE A\nCLEAR AND CONSPICUOUS NOTICE TO A CONSUMER THAT THE DEPLOYER\nUSED OR WILL USE A COVERED ADMT IN A CONSEQUENTIAL DECISION\nAFFECTING THE CONSUMER"
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://leg.colorado.gov/bill_files/116489/download
+        excerpt: "A DEPLOYER COMPLIES WITH SUBSECTION ( 1) OF THIS SECTION BY\nMAINTAINING A PROMINENT PUBLIC NOTICE THAT IS REASONABLY\nACCESSIBLE AT POINTS OF CONSUMER INTERACTION"
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+  - id: claim_cur_colorado_sb26_189_adverse_outcome_explanation
+    text: "Colorado SB 26-189 (signed act, C.R.S. 6-1-1704(3)) requires a deployer that uses a covered ADMT to materially influence a consequential decision resulting in an adverse outcome for a consumer to provide, within thirty days after making the decision, a plain-language description of the decision and the role the covered ADMT played in it, among other information."
+    family: law ai-interviewer
+    chapters: []
+    evidence:
+      - url: https://leg.colorado.gov/bill_files/116489/download
+        excerpt: "IF A DEPLOYER USES A COVERED ADMT TO MATERIALLY\nINFLUENCE A CONSEQUENTIAL DECISION THAT RESULTS IN AN ADVERSE\nOUTCOME FOR A CONSUMER, THE DEPLOYER SHALL PROVIDE WITHIN THIRTY\nDAYS AFTER MAKING THE DECISION:"
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://leg.colorado.gov/bill_files/116489/download
+        excerpt: "A PLAIN LANGUAGE DESCRIPTION OF THE CONSEQUENTIAL\nDECISION AND THE ROLE THE COVERED ADMT PLAYED IN THE\nCONSEQUENTIAL DECISION;"
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+  - id: claim_cur_colorado_sb26_189_human_review
+    text: "Under Colorado SB 26-189 (signed act, C.R.S. 6-1-1705(1)(a)), when a consumer experiences an adverse outcome from a consequential decision that a covered ADMT materially influences, the consumer may request and the deployer shall provide, among other things, an opportunity for meaningful human review and reconsideration of the decision, to the extent commercially reasonable."
+    family: law ai-interviewer
+    chapters: []
+    evidence:
+      - url: https://leg.colorado.gov/bill_files/116489/download
+        excerpt: "WHEN A CONSUMER EXPERIENCES AN ADVERSE OUTCOME"
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://leg.colorado.gov/bill_files/116489/download
+        excerpt: "MATERIALLY INFLUENCES THE CONSEQUENTIAL DECISION, THE CONSUMER\nMAY REQUEST AND THE DEPLOYER SHALL PROVIDE IN RESPONSE TO THE\nREQUEST:"
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://leg.colorado.gov/bill_files/116489/download
+        excerpt: "AN OPPORTUNITY FOR MEANINGFUL HUMAN REVIEW AND\nRECONSIDERATION OF THE CONSEQUENTIAL DECISION, TO THE EXTENT\nCOMMERCIALLY REASONABLE."
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+  - id: claim_cur_colorado_sb26_189_effective_date
+    text: "Section 5 of Colorado SB 26-189 (signed act) says that, except as provided in its subsection (2) (which lists provisions taking effect upon passage), the act takes effect 2027-01-01, and that the act applies to consequential decisions made on or after 2027-01-01."
+    family: law ai-interviewer
+    chapters: []
+    evidence:
+      - url: https://leg.colorado.gov/bill_files/116489/download
+        excerpt: "Except as\notherwise provided in subsection (2) of this section,"
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://leg.colorado.gov/bill_files/116489/download
+        excerpt: "this act takes effect\nJanuary 1, 2027."
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://leg.colorado.gov/bill_files/116489/download
+        excerpt: "This act applies to consequential decisions made on or after\nPAGE 23-SENATE BILL 26-189\n\nJanuary 1, 2027."
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+
+  # --- Colorado: enforcement position (xAI v. Weiser, joint stipulation) -------------------------
+  - id: claim_cur_colorado_xai_weiser_stipulation
+    text: "In xAI v. Weiser (U.S. District Court for the District of Colorado, No. 1:26-cv-01515), the parties (xAI, the United States as plaintiff-intervenor, and Colorado Attorney General Philip J. Weiser) filed on 2026-04-24 (Document 22) a revised joint motion and stipulation to temporarily stay enforcement. In it the Attorney General agrees not to initiate enforcement, including an investigation, for alleged violations of SB24-205 (or any legislation replacing or amending SB24-205 enacted during that legislative session) that occurred or may occur on or before 14 days after the date the court rules on xAI's forthcoming motion for a preliminary injunction; xAI agrees to file that motion within 28 days after final adoption of rulemaking implementing SB24-205 or legislation replacing or amending it. The filing says the Attorney General does not intend to enforce SB24-205 or replacing legislation until after the rulemaking process has concluded, and the parties submitted a proposed order with it. This is the parties' stipulation as filed; it does not record what the court ordered."
+    family: law ai-interviewer
+    chapters: []
+    evidence:
+      - url: https://storage.courtlistener.com/recap/gov.uscourts.cod.253513/gov.uscourts.cod.253513.22.0.pdf
+        excerpt: "Case No. 1:26-cv-01515-DDD-CYC Document 22 filed 04/24/26 USDC Colorado"
+        occurrence: 1
+        source_type: other
+        source_quality: primary
+      - url: https://storage.courtlistener.com/recap/gov.uscourts.cod.253513/gov.uscourts.cod.253513.22.0.pdf
+        excerpt: "IN THE UNITED STATES DISTRICT COURT\nFOR THE DISTRICT OF COLORADO"
+        occurrence: 1
+        source_type: other
+        source_quality: primary
+      - url: https://storage.courtlistener.com/recap/gov.uscourts.cod.253513/gov.uscourts.cod.253513.22.0.pdf
+        excerpt: "REVISED JOINT MOTION TO VACATE SCHEDULING CONFERENCE AND\nSUSPEND CASE DEADLINES AND STIPULATION TO TEMPORARILY STAY\nENFORCEMENT"
+        occurrence: 1
+        source_type: other
+        source_quality: primary
+      - url: https://storage.courtlistener.com/recap/gov.uscourts.cod.253513/gov.uscourts.cod.253513.22.0.pdf
+        excerpt: "Plaintiff X.AI, LLC (xAI); Plaintiff-Intervenor United States of America; and Defendant\nPhilip J. Weiser, Colorado Attorney General (the Colorado Attorney General)"
+        occurrence: 1
+        source_type: other
+        source_quality: primary
+      - url: https://storage.courtlistener.com/recap/gov.uscourts.cod.253513/gov.uscourts.cod.253513.22.0.pdf
+        excerpt: "The parties have therefore stipulated and propose as follows:"
+        occurrence: 1
+        source_type: other
+        source_quality: primary
+      - url: https://storage.courtlistener.com/recap/gov.uscourts.cod.253513/gov.uscourts.cod.253513.22.0.pdf
+        excerpt: "The Colorado Attorney General agrees not to initiate enforcement, including but\nnot limited to the initiation of an investigation, for alleged violations of SB24-205 (or any\nlegislation replacing or amending SB24-205 enacted during this legislative session) that occurred\nor may occur on or before 14 days after the date this Court issues a ruling on xAI’s forthcoming\nmotion for a preliminary injunction in this case."
+        occurrence: 1
+        source_type: other
+        source_quality: primary
+      - url: https://storage.courtlistener.com/recap/gov.uscourts.cod.253513/gov.uscourts.cod.253513.22.0.pdf
+        excerpt: "xAI agrees to submit a motion for preliminary injunction and, if necessary, file an\namended complaint, within 28 days after final adoption of rulemaking implementing SB24-205 or\nany legislation that may replace or amend SB24-205."
+        occurrence: 1
+        source_type: other
+        source_quality: primary
+      - url: https://storage.courtlistener.com/recap/gov.uscourts.cod.253513/gov.uscourts.cod.253513.22.0.pdf
+        excerpt: "the Colorado Attorney General does not intend to enforce\nSB24-205 or any legislation replacing or amending SB24-205 until after the rulemaking process\nhas concluded."
+        occurrence: 1
+        source_type: other
+        source_quality: primary
+      - url: https://storage.courtlistener.com/recap/gov.uscourts.cod.253513/gov.uscourts.cod.253513.22.0.pdf
+        excerpt: "The parties submit a proposed order granting their requested relief with this joint\nmotion and stipulation."
+        occurrence: 1
+        source_type: other
+        source_quality: primary
+
+  # --- California: CPPA regulations on ADMT -----------------------------------------------------
+  - id: claim_cur_cppa_admt_compliance_date
+    text: "The California Privacy Protection Agency's page for its CCPA Updates, Cybersecurity Audits, Risk Assessments, ADMT and Insurance regulations (accessed 2026-12-07) gives an effective date of 2026-01-01 and says the Office of Administrative Law approved the regulations on 2025-09-22. In the approved text, Article 11 (ADMT), §7200, says a business that uses ADMT to make a significant decision concerning a consumer must comply with the Article; a business that uses ADMT for a significant decision before 2027-01-01 must comply no later than 2027-01-01, and one that uses ADMT on or after that date must comply whenever it uses ADMT for a significant decision."
+    family: law ai-interviewer
+    chapters: []
+    evidence:
+      - url: https://cppa.ca.gov/regulations/ccpa_updates.html
+        excerpt: "Effective Date:</strong> January 1, 2026"
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://cppa.ca.gov/regulations/ccpa_updates.html
+        excerpt: "On September 22, 2025, the regulations\r\n            were approved by the Office of Administrative Law and filed with the Secretary of State."
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://cppa.ca.gov/regulations/pdf/ccpa_updates_cyber_risk_admt_appr_text.pdf
+        excerpt: "ARTICLE 11. AUTOMATED DECISIONMAKING TECHNOLOGY"
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://cppa.ca.gov/regulations/pdf/ccpa_updates_cyber_risk_admt_appr_text.pdf
+        excerpt: "A business that uses ADMT to make a significant decision concerning a\nconsumer must comply with the requirements of this Article."
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://cppa.ca.gov/regulations/pdf/ccpa_updates_cyber_risk_admt_appr_text.pdf
+        excerpt: "A business that uses ADMT for a significant decision prior to January 1, 2027,\nmust be in compliance with the requirements of this Article no later than\nJanuary 1, 2027."
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://cppa.ca.gov/regulations/pdf/ccpa_updates_cyber_risk_admt_appr_text.pdf
+        excerpt: "A business that uses ADMT on or after January 1, 2027, must\nbe in compliance with the requirements of this Article any time it is using\nADMT for a significant decision."
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+  - id: claim_cur_cppa_admt_hiring_significant_decision
+    text: "In the CPPA's approved ADMT regulations (§7001(ddd)), a 'significant decision' is one that results in the provision or denial of, among other things, employment or independent contracting opportunities or compensation, and that category is defined to include hiring."
+    family: law ai-interviewer
+    chapters: []
+    evidence:
+      - url: https://cppa.ca.gov/regulations/pdf/ccpa_updates_cyber_risk_admt_appr_text.pdf
+        excerpt: "“Significant decision” means a decision that results in the provision or denial\nof financial or lending services, housing, education enrollment or opportunities,\nemployment or independent contracting opportunities or compensation, or\nhealthcare services."
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://cppa.ca.gov/regulations/pdf/ccpa_updates_cyber_risk_admt_appr_text.pdf
+        excerpt: "“Employment or independent contracting opportunities or compensation”\nmeans:\n(A) Hiring;"
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+  - id: claim_cur_cppa_admt_definition_human_involvement
+    text: "In the CPPA's approved regulations (§7001(e)), ADMT means any technology that processes personal information and uses computation to replace human decisionmaking or substantially replace human decisionmaking; to substantially replace human decisionmaking means a business uses the technology's output to make a decision without human involvement, and human involvement requires the human reviewer to know how to interpret and use the output to make the decision, to review and analyze the output and any other relevant information, and to have the authority to make or change the decision based on that analysis."
+    family: law ai-interviewer
+    chapters: []
+    evidence:
+      - url: https://cppa.ca.gov/regulations/pdf/ccpa_updates_cyber_risk_admt_appr_text.pdf
+        excerpt: "“Automated decisionmaking technology” or “ADMT” means any technology\nthat processes personal information and uses computation to replace human\ndecisionmaking or substantially replace human decisionmaking."
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://cppa.ca.gov/regulations/pdf/ccpa_updates_cyber_risk_admt_appr_text.pdf
+        excerpt: "to “substantially replace human\ndecisionmaking” means a business uses the technology’s output to make\na decision without human involvement. Human involvement requires the\nhuman reviewer to:"
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://cppa.ca.gov/regulations/pdf/ccpa_updates_cyber_risk_admt_appr_text.pdf
+        excerpt: "Know how to interpret and use the technology’s output to make the\ndecision;"
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://cppa.ca.gov/regulations/pdf/ccpa_updates_cyber_risk_admt_appr_text.pdf
+        excerpt: "Review and analyze the output of the technology, and any other\ninformation that is relevant to make or change the decision; and"
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://cppa.ca.gov/regulations/pdf/ccpa_updates_cyber_risk_admt_appr_text.pdf
+        excerpt: "Have the authority to make or change the decision based on their\nanalysis in subsection (B)."
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+  - id: claim_cur_cppa_admt_preuse_notice
+    text: "Under the CPPA's approved regulations (§7220), a business that uses ADMT to make a significant decision must give consumers a Pre-use Notice informing them about its use of ADMT and their rights to opt out of and to access ADMT, presented prominently and conspicuously at or before the point when the business collects the personal information it plans to process using ADMT; the notice describes the right to opt out and how to submit a request, or, where the business relies on the human-appeal exception in §7221(b)(1), informs the consumer of the ability to appeal and how, and, where it relies on another §7221(b) exception, identifies the specific exception."
+    family: law ai-interviewer
+    chapters: []
+    evidence:
+      - url: https://cppa.ca.gov/regulations/pdf/ccpa_updates_cyber_risk_admt_appr_text.pdf
+        excerpt: "A business that uses ADMT as set forth in section 7200, subsection (a), must\nprovide consumers with a Pre-use Notice."
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://cppa.ca.gov/regulations/pdf/ccpa_updates_cyber_risk_admt_appr_text.pdf
+        excerpt: "The Pre-use Notice must inform\nconsumers about the business’s use of ADMT and consumers’ rights to opt-out\nof ADMT and to access ADMT, as set forth in this section."
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://cppa.ca.gov/regulations/pdf/ccpa_updates_cyber_risk_admt_appr_text.pdf
+        excerpt: "Be presented prominently and conspicuously to the consumer at or before\nthe point when the business collects the consumer’s personal information\nthat the business plans to process using ADMT."
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://cppa.ca.gov/regulations/pdf/ccpa_updates_cyber_risk_admt_appr_text.pdf
+        excerpt: "A description of the consumer’s right to opt-out of ADMT and how the\nconsumer can submit a request to opt-out of ADMT."
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://cppa.ca.gov/regulations/pdf/ccpa_updates_cyber_risk_admt_appr_text.pdf
+        excerpt: "If the business is not required to provide the ability to opt-out\nbecause it is relying upon the human appeal exception set forth in\nsection 7221, subsection (b)(1), the business must instead inform the\nconsumer of their ability to appeal the decision and provide\ninstructions to the consumer on how to submit their appeal."
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://cppa.ca.gov/regulations/pdf/ccpa_updates_cyber_risk_admt_appr_text.pdf
+        excerpt: "If the business is not required to provide the ability to opt-out\nbecause it is relying upon another exception set forth in section 7221,\nsubsection (b), the business must identify the specific exception it is\nrelying upon."
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+  - id: claim_cur_cppa_admt_opt_out_and_exceptions
+    text: "Under the CPPA's approved regulations (§7221), a business must let consumers opt out of the use of ADMT to make a significant decision about them, except where, among other cases, (b)(1) it offers a method to appeal the decision to a human reviewer who has the authority to overturn it, or (b)(2), for hiring decisions, the business uses the ADMT solely to assess the consumer's ability to perform at work to determine whether to hire them and the ADMT works for the business's purpose and does not unlawfully discriminate based upon protected characteristics."
+    family: law ai-interviewer
+    chapters: []
+    evidence:
+      - url: https://cppa.ca.gov/regulations/pdf/ccpa_updates_cyber_risk_admt_appr_text.pdf
+        excerpt: "A business must provide consumers with the ability to opt-out of the use of\nADMT to make a significant decision concerning the consumer, except as set\nforth in subsection (b)."
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://cppa.ca.gov/regulations/pdf/ccpa_updates_cyber_risk_admt_appr_text.pdf
+        excerpt: "The business provides the consumer with a method to appeal the decision\nto a human reviewer who has the authority to overturn the decision."
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://cppa.ca.gov/regulations/pdf/ccpa_updates_cyber_risk_admt_appr_text.pdf
+        excerpt: "For admission, acceptance, or hiring decisions as set forth in section 7001,\nsubsections (ddd)(3)(A) and (ddd)(4)(A), if the following are true:"
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://cppa.ca.gov/regulations/pdf/ccpa_updates_cyber_risk_admt_appr_text.pdf
+        excerpt: "The business uses the ADMT solely for the business’s assessment of\nthe consumer’s ability to perform at work or in an educational\nprogram to determine whether to admit, accept, or hire them; and"
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://cppa.ca.gov/regulations/pdf/ccpa_updates_cyber_risk_admt_appr_text.pdf
+        excerpt: "The ADMT works for the business’s purpose and does not unlawfully\ndiscriminate based upon protected characteristics."
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+  - id: claim_cur_cppa_admt_consolidated_notice_example
+    text: "As an example of a consolidated Pre-use Notice covering multiple ADMTs used for a single purpose, the CPPA's approved regulations (§7220(e)(2)) describe a business giving a job applicant one notice that addresses its proposed use of software to screen applicants' resumes to determine which applicants it will hire, and software to evaluate applicants' vocal intonation, facial expression, and gestures to determine which applicants to hire."
+    family: law ai-interviewer
+    chapters: []
+    evidence:
+      - url: https://cppa.ca.gov/regulations/pdf/ccpa_updates_cyber_risk_admt_appr_text.pdf
+        excerpt: "A business may provide a consolidated Pre-use Notice as set forth below,\nprovided that the consolidated Pre-use Notice includes the information\nrequired by this Article for each of the business’s proposed uses of ADMT:"
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://cppa.ca.gov/regulations/pdf/ccpa_updates_cyber_risk_admt_appr_text.pdf
+        excerpt: "The business’s use of multiple ADMTs for a single purpose. For example, a\nbusiness may provide a consolidated Pre-use Notice to a job applicant\nthat addresses the business’s proposed use of: (1) software to screen\napplicants’ resumes to determine which applicants it will hire, and (2)\nsoftware to evaluate applicants’ vocal intonation, facial expression, and\ngestures to determine which applicants to hire."
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+
+  # --- California: the CCPA statute (CPPA's posted copy; leginfo returned 403) -------------------
+  - id: claim_cur_ccpa_consumer_definition
+    text: "In the California Consumer Privacy Act as posted by the California Privacy Protection Agency (its copy 'effective 01/01/2026', posted to cppa.ca.gov December 2025), Civil Code §1798.140(i) defines 'consumer' as a natural person who is a California resident, as defined in Section 17014 of Title 18 of the California Code of Regulations as that section read on 2017-09-01, however identified, including by any unique identifier. The CPPA's ADMT regulations adopt the definitions of §1798.140."
+    family: law ai-interviewer
+    chapters: []
+    evidence:
+      - url: https://cppa.ca.gov/pdf/20260101_ccpa_statute.pdf
+        excerpt: "CALIFORNIA CONSUMER PRIVACY ACT OF 2018\neffective 01/01/2026 – AB 137, AB 566 update\nposted to cppa.ca.gov December 2025"
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://cppa.ca.gov/pdf/20260101_ccpa_statute.pdf
+        excerpt: "1798.140. Definitions"
+        occurrence: 2
+        source_type: policy
+        source_quality: official
+      - url: https://cppa.ca.gov/pdf/20260101_ccpa_statute.pdf
+        excerpt: "“Consumer” means a natural person who is a California resident, as defined in Section\n17014 of Title 18 of the California Code of Regulations, as that section read on September\n1, 2017, however identified, including by any unique identifier."
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://cppa.ca.gov/regulations/pdf/ccpa_updates_cyber_risk_admt_appr_text.pdf
+        excerpt: "In addition to the definitions set forth in Civil Code section 1798.140, for purposes of\nthese regulations:"
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+  - id: claim_cur_ccpa_applicant_exemption_inoperative
+    text: "In the CCPA as posted by the CPPA (effective 01/01/2026), Civil Code §1798.145(m)(1)(A) says the title does not apply to personal information collected by a business about a natural person acting as a job applicant to, or an employee of, that business, to the extent it is collected and used solely within that role; §1798.145(m)(4) says that subdivision became inoperative on 2023-01-01."
+    family: law ai-interviewer
+    chapters: []
+    evidence:
+      - url: https://cppa.ca.gov/pdf/20260101_ccpa_statute.pdf
+        excerpt: "1798.145. Exemptions"
+        occurrence: 2
+        source_type: policy
+        source_quality: official
+      - url: https://cppa.ca.gov/pdf/20260101_ccpa_statute.pdf
+        excerpt: "(m) (1) This title shall not apply to any of the following:"
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://cppa.ca.gov/pdf/20260101_ccpa_statute.pdf
+        excerpt: "Personal information that is collected by a business about a natural person in\nthe course of the natural person acting as a job applicant to, an employee of,"
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://cppa.ca.gov/pdf/20260101_ccpa_statute.pdf
+        excerpt: "(4) This subdivision shall become inoperative on January 1, 2023."
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+
+  # --- Maryland: facial recognition in job interviews ------------------------------------------
+  - id: claim_cur_maryland_facial_recognition_interview
+    text: "Maryland Labor and Employment §3-717, as shown on the Maryland General Assembly's statute page (accessed 2026-12-07), says an employer may not use a facial recognition service to create a facial template during an applicant's interview for employment unless the applicant consents by signing a waiver, which must state in plain language the applicant's name, the date of the interview, that the applicant consents to the use of facial recognition during the interview, and whether the applicant read the consent waiver. It defines a facial recognition service as technology that analyzes facial features and is used for recognition or persistent tracking of individuals in still or video images. The page gives no effective date."
+    family: law ai-interviewer
+    chapters: []
+    evidence:
+      - url: https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gle&section=3-717&enactments=false
+        excerpt: "&sect;3&ndash;717."
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gle&section=3-717&enactments=false
+        excerpt: "&ldquo;Facial recognition service&rdquo; means technology that analyzes facial features and is used for recognition or persistent tracking of individuals in still or video images."
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gle&section=3-717&enactments=false
+        excerpt: "An employer may not use a facial recognition service for the purpose of creating a facial template during an applicant&rsquo;s interview for employment unless an applicant consents under subsection (c) of this section."
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gle&section=3-717&enactments=false
+        excerpt: "An applicant may consent to the use of facial recognition service technology during an interview by signing a waiver."
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gle&section=3-717&enactments=false
+        excerpt: "The waiver signed under paragraph (1) of this subsection shall state in plain language:"
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gle&section=3-717&enactments=false
+        excerpt: "the applicant&rsquo;s name;"
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gle&section=3-717&enactments=false
+        excerpt: "the date of the interview;"
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gle&section=3-717&enactments=false
+        excerpt: "that the applicant consents to the use of facial recognition during the interview; and"
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gle&section=3-717&enactments=false
+        excerpt: "whether the applicant read the consent waiver."
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+
+  # --- Illinois: what the Department of Human Rights' rules page lists -------------------------
+  - id: claim_cur_illinois_idhr_rules_page
+    text: "The Illinois Department of Human Rights' Rules and Regulations page (accessed 2026-12-07) lists, under Title 56 (Labor and Employment), Part 2520 (Procedures of the Department of Human Rights) with Subparts A (Interpretations) to H (Equal Employment Opportunity and Affirmative Action by State Executive Agencies), and its Title 56 list ends with Part 5220 (national origin discrimination in employment). No Part or Subpart on the page names artificial intelligence or automated decisions."
+    family: law ai-interviewer
+    chapters: []
+    evidence:
+      - url: https://dhr.illinois.gov/about-us/rules-and-regulations.html
+        excerpt: "Title 56:  Labor and Employment"
+        occurrence: 2
+        source_type: policy
+        source_quality: official
+      - url: https://dhr.illinois.gov/about-us/rules-and-regulations.html
+        excerpt: "Title 56 - Part 2520: Procedures of the Department of Human Rights"
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://dhr.illinois.gov/about-us/rules-and-regulations.html
+        excerpt: "Subpart A: Interpretations"
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://dhr.illinois.gov/about-us/rules-and-regulations.html
+        excerpt: "Subpart H: Equal Employment Opportunity and Affirmative Action by State Executive Agencies"
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://dhr.illinois.gov/about-us/rules-and-regulations.html
+        excerpt: "Title 56 - Part 5220: Joint Rules of the Human Rights Commission and the Department of Human Rights: National Origin Discrimination in Employment"
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+
+  # --- Vendor: HireVue AI Interviewer page (a vendor's claim) -----------------------------------
+  - id: claim_cur_hirevue_opt_out_paths
+    text: "Hirevue's AI Interviewer product page (page metadata: published 2026-09-02, modified 2026-09-10; accessed 2026-12-07) lists among its features 'Accommodation requests & AI opt out paths', 'Candidates can opt out', 'Equivalent AI and non-AI paths' and 'equivalent non-AI pathways', and says 'Recruiters always make the final call'. These are the vendor's descriptions of what its product offers to employers, not a statement that a given employer offers them."
+    family: ai-interviewer platform
+    chapters: []
+    evidence:
+      - url: https://www.hirevue.com/solutions/ai-interviewer
+        excerpt: "\"datePublished\":\"2026-09-02T15:42:05+00:00\",\"dateModified\":\"2026-09-10T13:55:09+00:00\""
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://www.hirevue.com/solutions/ai-interviewer
+        excerpt: "Accommodation and AI opt-out process"
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://www.hirevue.com/solutions/ai-interviewer
+        excerpt: "Accommodation requests &#038; AI opt out paths"
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://www.hirevue.com/solutions/ai-interviewer
+        excerpt: "Candidates can opt out"
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://www.hirevue.com/solutions/ai-interviewer
+        excerpt: "Equivalent AI and non-AI paths"
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://www.hirevue.com/solutions/ai-interviewer
+        excerpt: "Legally defensible content, explainability logs, equivalent non-AI pathways, human decisions, bias monitoring."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://www.hirevue.com/solutions/ai-interviewer
+        excerpt: "Recruiters always make the final call"
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary

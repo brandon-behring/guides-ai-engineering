@@ -50,6 +50,8 @@
       decision.
 - [ ] How to ask for an accommodation or another format, and by when.
 - [ ] How the recording and transcript are stored, shared and kept, and for how long.
+- [ ] Whether I can opt out of the AI-conducted format, ask for a person instead, or ask for a
+      person to review the result, and how.
 - [ ] Whether my own AI use is allowed in it: a separate rule, asked as above.
 
 **Accommodations**
