@@ -1,0 +1,84 @@
+{
+  "name": "Moments in an unaided round: what serves you best?",
+  "note": "Hand-written scenarios from AI-free live coding, code-reading and debugging rounds. None is a real company's question or a record of a real round, and none contains model output. Pick the move that best shows you can produce and check correct code without help, then read why.",
+  "items": [
+    {
+      "id": "before-any-code",
+      "prompt": "You have just read the problem and you can see a likely approach. Before writing any code, what do you do?",
+      "candidates": [
+        "Work two small examples by hand, one chosen to break the obvious approach",
+        "Start coding the obvious approach so there is something on the screen",
+        "Ask the interviewer which time complexity they are hoping to see",
+        "Write the signature and a docstring, then begin the main loop at once"
+      ],
+      "correct": "Work two small examples by hand, one chosen to break the obvious approach",
+      "explanation": "Worked examples are the cheapest test you will ever write: they pin down what the output should be, surface the ambiguities worth asking about, and give you the inputs for a hand trace later. An example chosen to break the first idea catches a wrong approach before it costs ten minutes. Code on the screen is not progress if it solves the wrong problem; asking for the target complexity hands the analysis to the interviewer; a signature and docstring are useful, but they do not test your understanding.",
+      "principle": "Without an assistant, examples are your spec and your tests: work them before the code."
+    },
+    {
+      "id": "forgotten-api",
+      "prompt": "The round's rules say no AI; nothing was said about documentation. You cannot recall the exact name of a standard-library function you need. What do you do?",
+      "candidates": [
+        "Ask whether documentation is allowed, and meanwhile name what you need",
+        "Open a search tab quietly, since documentation is not an AI tool",
+        "Stop and try to recall the name until it comes back to you",
+        "Write your own version of the function from scratch, without comment"
+      ],
+      "correct": "Ask whether documentation is allowed, and meanwhile name what you need",
+      "explanation": "When a rule is unclear, the move is to ask, not to decide for yourself; some AI-free rounds allow language documentation and some do not. Naming what the function does and writing a clear placeholder keeps the solution moving while the question is open. Searching quietly risks breaking a rule you never checked; stalling on recall spends time on the least important part; rewriting a library function silently costs time and says nothing about why.",
+      "principle": "Unclear rule: ask, and keep the solution moving with a named placeholder."
+    },
+    {
+      "id": "eight-minutes-left",
+      "prompt": "Your code is written and you have eight minutes left. What do you do with them?",
+      "candidates": [
+        "Trace the code by hand on your examples and edge cases, out loud",
+        "Tell the interviewer you are done and ask about the next part",
+        "Rename variables and tidy the code so it reads more cleanly",
+        "Start on a faster version of the algorithm straight away"
+      ],
+      "correct": "Trace the code by hand on your examples and edge cases, out loud",
+      "explanation": "Without a run, a hand trace is how you find out whether the code works, and doing it aloud shows the interviewer the check rather than asking them to trust it. A last-element or empty-input bug shows up in a trace of a few lines. Declaring done before checking invites the interviewer to find the bug; tidying is worth less than correctness; starting an optimization with eight minutes left risks ending with two unfinished versions.",
+      "principle": "\"Done\" comes after a trace, not before it."
+    },
+    {
+      "id": "wrong-totals",
+      "prompt": "A debugging round: a function returns the wrong total for some orders. You have the code and one bug report. What is your first move?",
+      "candidates": [
+        "Find a small input that fails and trace it to where state first goes wrong",
+        "Read the whole file from top to bottom before forming any view",
+        "Change the line that looks most suspicious and run it again",
+        "Add print statements to every line and run the full test suite"
+      ],
+      "correct": "Find a small input that fails and trace it to where state first goes wrong",
+      "explanation": "A small failing input turns a vague report into something you can follow, and tracing it along the data's path localizes the fault to the first point where state diverges from what you expect. Reading everything first spends time evenly on code that is mostly fine; changing a suspicious line is a guess with no hypothesis behind it; printing everything produces more output than you can read in the time.",
+      "principle": "Debug by hypothesis on the smallest failing input, following the data, one change at a time."
+    },
+    {
+      "id": "same-second",
+      "prompt": "Mid-solution, you blank on an edge case you would normally leave to the assistant: two events at the same second. What do you do?",
+      "candidates": [
+        "Write it as a concrete input and trace what your code does with it",
+        "Tell the interviewer you would normally ask the assistant about this",
+        "Skip it for now and come back to it if there is time at the end",
+        "Wrap the loop in a general error handler so odd input cannot crash"
+      ],
+      "correct": "Write it as a concrete input and trace what your code does with it",
+      "explanation": "An edge case stops being vague the moment it is an input: write the two equal timestamps down, decide what the output should be (and ask if the statement does not say), then trace your loop on them. That is exactly the work the assistant used to do. Mentioning the assistant does not answer the question; skipping it leaves the case the interviewer raised unanswered; a blanket error handler hides wrong output instead of preventing it.",
+      "principle": "Turn a vague edge case into a concrete input, then trace it."
+    },
+    {
+      "id": "explain-this-function",
+      "prompt": "A code-reading round: you are asked what an unfamiliar thirty-line function does. How do you start?",
+      "candidates": [
+        "Read its name, signature and callers, then trace one input through it",
+        "Explain each line in order, from the first line to the last one",
+        "Guess its purpose from the name and move on to its details",
+        "Rewrite it in your own style so that it is easier to explain"
+      ],
+      "correct": "Read its name, signature and callers, then trace one input through it",
+      "explanation": "The name, signature and callers tell you what the function is for; a trace of one input tells you what it actually does. Comparing the two is how you explain it and how you would spot a bug in it. Explaining line by line describes the parts and can miss what the whole does; guessing from the name trusts the label over the code; rewriting it changes the thing you were asked to explain.",
+      "principle": "Say what code should do from its interface, then trace what it does, and compare."
+    }
+  ]
+}

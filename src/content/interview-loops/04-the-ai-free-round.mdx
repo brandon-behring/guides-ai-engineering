@@ -1,0 +1,402 @@
+---
+title: "The AI-free round: live coding, reading and debugging without the assistant"
+slug: the-ai-free-round
+part: 5
+chapter: 4
+description: "A loop that allows AI in one round can forbid it in the next: live coding, code reading, debugging and some assessments are run without an assistant. Why those rounds stay, how to code unaided (examples first, edge cases named, thinking aloud, testing by hand), how to read and debug code with nothing but a trace, and how to keep that skill while you work with AI every day."
+freshness: literature-survey
+volatility: feature-surface
+last_verified: 2026-12-07
+tags: [interview-loops, ai-free-round, live-coding, code-reading, debugging, deliberate-practice]
+sources:
+  - { tier: T1, url: "https://www.appliedintuition.com/engineering-blog/hiring-engineers-age-of-agents", label: "Applied Intuition — Hiring engineers for the age of agents (2026-07-22)" }
+  - { tier: T1, url: "https://interviewresources.perplexity.ai/hands-on-coding/", label: "Perplexity — Hands-on coding interview: candidate guide (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://interviewresources.perplexity.ai/", label: "Perplexity — Technical interviewing portal (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://www.sonarsource.com/legal/ai-use-guidelines-for-interviewing/", label: "Sonar — AI use guidelines for interviewing (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://www.anthropic.com/engineering/AI-resistant-technical-evaluations", label: "Anthropic Engineering — Designing AI-resistant technical evaluations (2026-01-21)" }
+  - { tier: T1, url: "https://careers.snowflake.com/us/en/blogarticle/ai-cheat-sheet-how-and-when-to-use-ai-in-your-snowflake-interview", label: "Snowflake Careers — AI cheat sheet: how (and when) to use AI in your Snowflake interview (2026-01-20)" }
+  - { tier: T1, url: "https://www.codility.com/lab/detecting-ai-use-wrong-question/", label: "Codility Lab — AI code detection: why it is the wrong hiring question (published 2026-09-11, updated 2026-12-03)" }
+  - { tier: T1, url: "https://www.codility.com/candidates/", label: "Codility — Taking a Codility assessment: what to expect (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://sierra.ai/blog/the-ai-native-interview", label: "Sierra — The AI-native interview (2026-04-22)" }
+  - { tier: T1, url: "https://careers.microsoft.com/us/en/interviewtips", label: "Microsoft Careers — Interview tips and candidate code of conduct (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://karat.com/engineering-interview-trends-2026/", label: "Karat — Engineering interview trends in 2026 (2026-01-07)" }
+  - { tier: T1, url: "https://connect.karat.com/hubfs/2025-AI-Workforce-Transformation-Highlights.pdf", label: "Karat — 2025 AI Workforce Transformation highlights (2025)" }
+  - { tier: T1, url: "https://interviewing.io/blog/how-is-ai-changing-interview-processes-not-much-and-a-whole-lot", label: "interviewing.io — How is AI changing interview processes? Not much and a whole lot (2025-09-18)" }
+  - { tier: T1, url: "https://blog.janestreet.com/software-engineering-interviews-are-changing-a-little/", label: "Jane Street Blog — Our software engineering interviews are changing (a little) (2026-11-02)" }
+draft: true
+mode: tutorial
+target: transfer
+ordering: problem-first
+commitment: long-lived
+paradigms: [default]
+research_debt_addressed: |
+  Engineers who work with an assistant every day prepare for AI-allowed rounds and are caught out
+  by the rounds that forbid it, which the same loop may still hold. The usual advice is either
+  "grind problems" or "these rounds are going away". The evidence supports neither: companies that
+  allow AI in one round state reasons for keeping another unaided, and the reasons point at
+  specific skills (producing and checking correct code yourself, code design, baseline fluency).
+  This chapter teaches those skills as a method (examples, edge cases, a hand trace, a hypothesis
+  before an edit) and as a practice routine that keeps them alive alongside daily AI use.
+task_classes: [live-coding, code-reading, debugging, deliberate-practice]
+provenance:
+  ai_tools: ["Claude Opus 5.5 (Anthropic)"]
+  audit_history:
+    - { date: 2026-12-07, type: authored, file: src/content/interview-loops/04-the-ai-free-round.mdx }
+  citation_backstop: manual
+los:
+  - id: LOOP-4.1
+    bloom: explain
+    statement: "Explain why an AI-free round stays in a loop that also allows AI, what an unaided round lets an interviewer see that an assisted one cannot, and how to read a company's stated reason for one."
+    anchor: why-ai-free-stays
+    threshold: true
+  - id: LOOP-4.2
+    bloom: design
+    statement: "Work a live coding problem without an assistant: examples first, edge cases named before any code, reasoning spoken aloud, and the finished code tested by tracing it by hand."
+    anchor: live-coding-unaided
+    threshold: true
+  - id: LOOP-4.3
+    bloom: analyze
+    statement: "Read and debug unfamiliar code without an assistant: state what it should do, trace it on a small input, form a hypothesis and localize the fault before changing anything."
+    anchor: code-reading-round
+    threshold: true
+  - id: LOOP-4.4
+    bloom: design
+    statement: "Design an unaided-practice routine that keeps the skills you delegate in daily work, without giving up AI at work."
+    anchor: keeping-unaided-skill
+    threshold: false
+---
+
+import YouWillLearn from '@brandon_m_behring/book-scaffold-astro/components/YouWillLearn.astro';
+import Pitfall from '@brandon_m_behring/book-scaffold-astro/components/Pitfall.astro';
+import Practice from '@brandon_m_behring/book-scaffold-astro/components/Practice.astro';
+import ScenarioQuiz from '../../components/ScenarioQuiz.tsx';
+import DatedCallout from '../../components/DatedCallout.astro';
+import aiFreeData from '../../data/loops_the_ai_free_round_demo.json';
+
+# The AI-free round: live coding, reading and debugging without the assistant
+
+<YouWillLearn prerequisites="Chapter 2 of this guide (each round has its own rule), and Chapter 3 (the AI-allowed round this one is set against). Working with AI, Chapter 5, is the deeper treatment of reading code.">
+- **Why AI-free rounds stay** in loops that allow AI elsewhere, and what they let an interviewer see that an assisted round cannot.
+- **Live coding and code reading unaided**: examples first, edge cases named, reasoning aloud, a hand trace in place of a run, a hypothesis before an edit.
+- **Keeping the skill** while you work with AI every day, through a short routine of deliberate unaided practice.
+</YouWillLearn>
+
+## The edge cases you always delegated
+
+You have coded with an assistant every day for a year, and you are good at it. The loop's second
+round is live coding, AI-free, in a plain editor with no completion. The problem: group a day's
+event timestamps into sessions, where a new session starts after more than thirty minutes without
+an event. You see the loop at once and write it in four minutes.
+
+Then the interviewer asks: "What does it return for an empty day? For one event? For two events at
+the same second? Is the last session in the output?" You know these questions. At work they are
+the part you hand to the assistant ("handle the edge cases") and review when the answer comes back.
+Here nothing comes back, and you notice that you have not answered them yourself in a long time.
+
+This is an illustration, not a report of a real round. Predict, before reading on: **what did the
+year of assisted work cost this engineer, and which dimension does the round mark down?**
+
+<Pitfall title="What you delegate every day, you stop practising">
+The assistant did not take the skill away; it took away the practice, and the output kept
+arriving, so nothing told you. Generating edge cases, holding a loop's state in your head and
+checking code by reading it are the parts an assistant does well, which is why they are the parts
+you stop doing. An AI-free round asks for exactly those parts, out loud and against a clock.
+The cost lands on **Technical Correctness**: the code you can produce and vouch for without help.
+</Pitfall>
+
+## Why AI-free rounds stay
+{/* anchor: why-ai-free-stays */}
+
+A loop can allow an assistant in one round and forbid it in the next (Chapter 0 and Chapter 2 cover
+why the rule is set per round). The unaided round is not a vote against AI. It measures something
+an assisted round cannot isolate: whether you can produce correct code and judge it yourself.
+
+The reasons companies give for such a round include these:
+
+- **Responsibility for every line.** An engineer answers for the code they ship, including the
+  lines an assistant wrote. Checking a line well takes much of the knowledge it takes to write it.
+- **A baseline.** Can you write simple, correct code in your language, at speed, without help?
+  It is a cheap question to ask and hard to answer from an assisted session.
+- **A signal the assisted round blurs.** When an agent writes most of the code, the design of that
+  code (its structure, its names, its economy) says less about you. A short unaided round puts it
+  back in view.
+- **Calibration.** The exercise is sized so that a strong candidate can finish it unaided, which
+  makes the unaided version a fair test rather than a trap.
+
+One more point changes how you prepare. "AI-free" is a rule about the round, not a property of the
+problem. The question may well be one a model can solve. That is beside the point: the round is
+about what you can do, so your preparation is about you, not about guessing which problems a
+model would fail.
+
+<DatedCallout asOf="2026-07-22" source="Applied Intuition engineering blog" href="https://www.appliedintuition.com/engineering-blog/hiring-engineers-age-of-agents">
+In a July 2026 post, Applied Intuition says it kept a 45-minute technical phone screen with no AI,
+because engineers remain responsible for every line in its codebase, and changed its onsite to a
+45-minute system design question followed by two hours to build a prototype with any AI model and
+framework, and a demo to a panel of engineers; it trialled the format in over 30 onsite
+interviews. When it asked interviewers in the trial to rate their confidence in each hiring signal,
+the one that scored significantly lower was code elegance and design, which it intends to keep
+evaluating in the no-AI phone screen.
+</DatedCallout>
+
+<DatedCallout asOf="2026-12-07" accessed source="Perplexity technical interviewing portal" href="https://interviewresources.perplexity.ai/hands-on-coding/">
+Perplexity's technical interviewing portal says it does not allow AI or other outside assistance in
+its hands-on coding interviews, except online language documentation and asking an AI tool about a
+language's libraries without having it produce any significant part of the answer, and that a
+breach is treated as an integrity violation. The reason it gives for an AI-free round: it
+calibrates the exercises so that strong candidates can succeed independently, using a calibration
+panel none of whose members still code by hand in their day jobs. The
+[portal's overview](https://interviewresources.perplexity.ai/) lists among its round types an
+Agentic Coding round that requires frontier coding agents and this hands-on round that bans AI, and
+says each role's process uses a different subset of the rounds.
+</DatedCallout>
+
+<DatedCallout asOf="2026-12-07" accessed source="Sonar, AI use guidelines for interviewing" href="https://www.sonarsource.com/legal/ai-use-guidelines-for-interviewing/">
+Sonar's AI guidelines for interviewing set rules per stage: AI is prohibited in pre-screen coding
+tests; not allowed in the hiring-manager interview, which includes technical and coding questions;
+encouraged in the technical interview, where Sonar looks at how the candidate validates and
+controls the AI's output; and not allowed during the cross-functional and final interviews. The
+guidelines say Sonar may hold a coding interview with a very simple problem and no AI, to test
+whether people can do basic coding on their own.
+</DatedCallout>
+
+<DatedCallout asOf="2026-01-21" source="Anthropic Engineering blog" href="https://www.anthropic.com/engineering/AI-resistant-technical-evaluations">
+In a January 2026 post on Anthropic's engineering blog, a lead on Anthropic's performance
+optimization team writes that a live interview question they designed in 2023 was beaten in part by
+successive Claude models, and that the team still uses it because its other live questions are not
+AI-resistant either.
+</DatedCallout>
+
+## Live coding without the assistant
+{/* anchor: live-coding-unaided */}
+
+At work the loop is: describe, generate, review. Unaided, you are the generator, and the reviewer
+is you a minute later. The method below replaces each thing the assistant did for you with
+something you do out loud.
+
+1. **Examples first.** Before any code, work two or three small inputs by hand and write their
+   expected outputs where the interviewer can see them. Choose one to break the obvious approach.
+   For the sessions problem: `[0, 100, 4000]` with a gap of 1,800 seconds should give
+   `[[0, 100], [4000]]`.
+2. **Name the edge cases before the code.** Write them as a list in the editor: empty input, one
+   element, duplicates, values exactly at a boundary ("more than thirty minutes": is a gap of
+   exactly thirty a new session?), the first and the last element, and any order you assumed the
+   input has. Ask about the ones the statement leaves open. This list is the part your assistant
+   used to produce; now it is your test plan.
+3. **Say the approach and its cost, then code.** One sentence on the idea and its time and space
+   cost, then write it in small pieces. If you are unsure of the fast version, say so, write the
+   simple one, and improve it with the time left.
+4. **Think aloud about intent, not keystrokes.** "This branch closes the current session" helps the
+   interviewer follow you; "now I type a for loop" does not.
+5. **Test by hand.** The round may not let you run the code, and even when it does, a trace is
+   faster than debugging a crash. Walk the code through your examples, writing down each
+   variable's value as it changes, then walk the edge list. Do this before you say "done".
+
+A trace for the sessions loop on `[0, 100, 4000]` looks like this, written as you go:
+
+| Event | Gap to previous | Action | Current session | Output so far |
+|---|---|---|---|---|
+| 0 | none | start session | `[0]` | `[]` |
+| 100 | 100 | same session | `[0, 100]` | `[]` |
+| 4000 | 3900 | close, start new | `[4000]` | `[[0, 100]]` |
+| end | | close last? | | must be `[[0, 100], [4000]]` |
+
+The last row is where this loop can go wrong without any of your examples failing at a glance,
+and the trace is what finds it.
+
+Read the round's rules for what "AI-free" covers: some rounds also exclude coding assistants such
+as completion, and some allow language documentation. If the instructions do not say, ask
+before the day ([Chapter 2](/ai-engineering/chapters/interview-loops/rules-of-the-round/)).
+
+<DatedCallout asOf="2026-01-20" source="Snowflake Careers blog" href="https://careers.snowflake.com/us/en/blogarticle/ai-cheat-sheet-how-and-when-to-use-ai-in-your-snowflake-interview">
+A Snowflake careers-blog post says candidates may not use AI for written assessments, take-home
+projects or technical exercises, that coding interviews are done without any coding or AI
+assistants, and that one coding interview is held in person to help verify that the work reflects
+the candidate's own abilities.
+</DatedCallout>
+
+<DatedCallout asOf="2026-12-03" source="Codility Lab" href="https://www.codility.com/lab/detecting-ai-use-wrong-question/" reminder="source">
+In a Codility Lab article (published 2026-09-11, last updated 2026-12-03), Codility's head of
+product marketing writes that with AI off an assessment asks whether the candidate has the
+unassisted skill the role needs, and with AI on it asks whether they can direct the tool well,
+chosen per task. Codility's [page for candidates](https://www.codility.com/candidates/) says the
+intro page explains the rules, including whether the candidate can use AI, before the timer
+starts, and that some tasks allow the AI Assistant and some do not.
+</DatedCallout>
+
+## Reading and debugging code without help
+{/* anchor: code-reading-round */}
+
+Some unaided rounds hand you code instead of a blank file: explain what this does, find the bug
+behind this report, review this change. At work you might paste the code into an assistant and ask.
+Here the method is a trace and a hypothesis, said aloud.
+
+- **Purpose before body.** Read the name, the signature, the docstring, the callers and any tests
+  first, and say in one sentence what the code *should* do. Without that sentence you can describe
+  what each line does and still miss that the whole is wrong.
+- **Trace one small input.** Pick an input at an edge, keep a state table as above, and follow it
+  line by line. Fluent, well-formatted code reads as correct; a trace does not care how it reads
+  ([Working with AI, Chapter 5](/ai-engineering/chapters/working-with-ai/reading-ai-code/), on
+  reading against the spec).
+- **Name the invariant of each loop.** What must be true at the top of every iteration? Check
+  that the first iteration establishes it, that each one keeps it, and what it gives you when the
+  loop ends. Off-by-one errors and lost final elements show up here.
+- **Debug by hypothesis.** Reproduce the failure with the smallest input you can, say what you
+  think is wrong and what you would expect to see if you are right, then check that one thing. Move
+  along the data's path, from where the input enters to where the output first goes wrong, rather
+  than reading the file top to bottom. Change one thing at a time, and say why before you change it.
+- **Review by category.** For a change, read for the usual suspects: boundaries, empty and missing
+  values, shared state mutated in place, errors caught and ignored, a comparison the wrong way
+  round, and a name that promises something the body does not do.
+
+The debugging habits here are the same ones Working with AI teaches for AI-written code
+([Chapter 6](/ai-engineering/chapters/working-with-ai/verification-under-automation/)); the round
+just removes the tool you would normally run them with. A debugging round's AI rule is not settled
+everywhere, so read it for each round.
+
+<DatedCallout asOf="2026-04-22" source="Sierra blog" href="https://sierra.ai/blog/the-ai-native-interview">
+Sierra's April 2026 post says its coding phone screen had required candidates to write code without
+AI and was replaced with a system design interview, and that it is piloting a debugging interview
+whose level of AI use is still to be decided, because new models can zero-shot many fixes.
+</DatedCallout>
+
+## See it: moments in an unaided round
+
+Six moments from AI-free rounds, each a hand-written scenario rather than a record of a real one.
+**Predict** the move that serves you best, then check:
+
+<ScenarioQuiz client:visible data={aiFreeData} />
+
+The common thread: when the assistant is gone, a concrete input and a written trace do its job.
+
+## Keeping the skill while you work with AI
+{/* anchor: keeping-unaided-skill */}
+
+You do not have to give up the assistant at work to keep the unaided skill. You have to practise
+the parts you delegate, on purpose, a little at a time. A routine that fits into a working week:
+
+- **Two or three short unaided sessions a week.** Twenty-five minutes, a timer, the assistant and
+  completion off, talking aloud, ideally recorded. Use a problem from a practice set, or
+  re-implement a function you delegated last week. Check it with tests afterwards, then compare it
+  with what the assistant would have written.
+- **Predict before you prompt.** At work, before you ask the assistant for a function, write the
+  edge-case list and a one-line sketch. Compare them with what comes back. This keeps the part of
+  the skill an AI-free round asks for in daily use, and it is good practice anyway
+  ([Working with AI, Chapter 3](/ai-engineering/chapters/working-with-ai/preregistration/)).
+- **Trace before you run.** Once a day, before running the tests on a change, predict which ones
+  pass and why. A wrong prediction is a lesson you could not have had from the green bar.
+- **Read before the summary.** Review a pull request yourself before you ask an assistant to
+  summarise it, then compare.
+- **Practise what you delegate most.** If you always hand off the parsing, the date arithmetic or
+  the edge cases, those are this week's unaided problems.
+- **Keep a freeze log.** Each time you blank in practice, write down on what. The log is next
+  week's plan.
+
+Use AI to prepare, not to perform: ask it for practice problems, or to critique your solution after
+you have finished and traced it yourself. The solving is the part you are training.
+
+<DatedCallout asOf="2026-12-07" accessed source="Microsoft Careers, interview tips" href="https://careers.microsoft.com/us/en/interviewtips">
+Microsoft's careers interview-tips page, under its Candidate Code of Conduct, encourages responsible
+AI use during preparation, and says that during assessments and interviews candidates should
+demonstrate their own skills without outside assistance unless explicitly permitted.
+</DatedCallout>
+
+<Practice id="trace-the-sessions-bug" difficulty={2}>
+Here is a version of the opener's function. It is meant to group sorted event times (in seconds)
+into sessions, starting a new session when more than `gap` seconds pass between consecutive
+events. Without running it, trace it on `[0, 100, 4000]` and on `[42]`, say what it returns, find
+the bug, and name the edge cases that would have caught it.
+
+```python
+def sessions(timestamps, gap=1800):
+    result = []
+    current = []
+    for i, t in enumerate(timestamps):
+        if current and t - timestamps[i - 1] > gap:
+            result.append(current)
+            current = []
+        current.append(t)
+    return result
+```
+
+<details>
+<summary>One defensible answer</summary>
+
+- **Trace `[0, 100, 4000]`.** At 0, `current` is empty, so the gap check is skipped and
+  `current = [0]`. At 100 the gap is 100, not more than 1,800: `current = [0, 100]`. At 4000 the
+  gap is 3,900: `[0, 100]` is appended to `result`, then `current = [4000]`. The loop ends and the
+  function returns `[[0, 100]]`. The session `[4000]` is lost.
+- **Trace `[42]`.** `current = [42]`, the loop ends, and the function returns `[]`: one event, no
+  sessions.
+- **The bug.** The last open session is never appended. The loop closes a session only when the
+  *next* event starts a new one, and the last session has no next event. Fix: after the loop,
+  `if current: result.append(current)`.
+- **Edge cases that catch it.** A single event (expect `[[42]]`), or any non-empty input checked
+  against its full expected output: every non-empty input has a last session to lose. The empty
+  input returns `[]`, which is correct, so testing only the empty case would have hidden the bug.
+  A gap of exactly 1,800 stays in the same session, as the statement's "more than" requires; that
+  is worth saying aloud even though the code gets it right.
+- **What to say.** "I'm tracing the last element, because a loop that closes a group when the
+  next one starts can forget the final group." That sentence shows the invariant, the trace and the
+  reason, which is what the round grades.
+</details>
+</Practice>
+
+## How this is graded
+
+- **Technical Correctness** *(weighted)* — the code you produce without help is correct on the
+  examples and the edge cases you named, and you showed it by tracing rather than by assertion.
+- **Trade-off Awareness** — you said the cost of your approach, chose a simple correct version
+  before a clever one when time was short, and said what you would improve with more time.
+- **Evaluation Rigor** — examples and an edge-case list existed before the code, and "done" came
+  after a hand trace, not before.
+- **Communication** — you spoke your intent and your hypotheses, so the interviewer could follow
+  your reasoning without reading your mind, and could steer you when you asked.
+
+### Industry variation
+
+- **Startups** — a short unaided screen may stay as the baseline check even where the onsite
+  allows AI or is built around it.
+- **Enterprise and regulated** — AI may be off by default in every live round unless the recruiter
+  announces otherwise, and a coding round may be held in person.
+- **Big tech** — algorithmic and data-structure questions can remain in the unaided rounds, though
+  the kind of question asked may shift.
+- **Frontier labs and trading firms** — most rounds may stay traditional while new AI-allowed rounds
+  are trialled with some candidates.
+
+<DatedCallout asOf="2026-01-07" source="Karat" href="https://karat.com/engineering-interview-trends-2026/" reminder="source">
+In a January 2026 post, Karat reports a survey of 400 engineering leaders across the U.S., India
+and China in which 62% of organizations still prohibit AI use in technical interviews. Karat's
+[2025 highlights](https://connect.karat.com/hubfs/2025-AI-Workforce-Transformation-Highlights.pdf)
+of the same survey sort **U.S.** organizations into three cohorts: 33% use live interviews and allow
+candidates to use AI tools ("Human + AI", a live interviewer with an environment where candidates
+are allowed and expected to use AI tools), 45% use live interviews where AI use is prohibited
+("Human-only"), and 22% use online code tests and take-home projects that do not include human
+interviewers ("Non-human"). The survey is Karat's own.
+</DatedCallout>
+
+<DatedCallout asOf="2025-09-18" source="interviewing.io blog" href="https://interviewing.io/blog/how-is-ai-changing-interview-processes-not-much-and-a-whole-lot" reminder="source">
+In a September 2025 post, interviewing.io reports a survey of its roster of interviewers and some
+users (67 responses, mostly from FAANG
+and FAANG-adjacent companies and a few from startups). None of the 52 FAANG respondents said their
+company had moved away from algorithmic questions, and 58% of FAANG interviewers said they had
+adjusted the kinds of algorithmic questions they ask.
+</DatedCallout>
+
+<DatedCallout asOf="2026-11-02" source="Jane Street Blog" href="https://blog.janestreet.com/software-engineering-interviews-are-changing-a-little/">
+In a November 2026 post, Jane Street says it began trialing new kinds of interview in its onsites
+for **campus** candidates that summer, including verifying the quality, structure and intention of
+code, and using LLMs to produce code. It says most rounds remain traditional coding interviews
+without LLM assistance, that not every onsite includes the new rounds and candidates get a
+heads-up, and that candidates do not need a worked-out methodology for working with agents.
+</DatedCallout>
+
+## Stretch: build with it, defend without it
+
+You can now produce and check code unaided, and Chapter 3 covered steering an agent. Some rounds
+ask for both, a few days apart: a take-home where AI is allowed, then a live session where you walk
+the reviewer through it and change it, with the assistant possibly gone again. Before reading on,
+take the last thing you built with an agent and try one small change to it by hand, without
+opening the agent. How long did it take you to find where the change goes?
+
+Next: **[Chapter 5 — The take-home and its defense](/ai-engineering/chapters/interview-loops/take-home-and-defense/)**,
+where the take-home is evidence for a conversation and the conversation is the round.

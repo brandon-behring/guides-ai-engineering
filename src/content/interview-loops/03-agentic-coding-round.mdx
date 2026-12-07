@@ -1,0 +1,396 @@
+---
+title: "The agentic coding round: steering an agent while the session is watched"
+slug: agentic-coding-round
+part: 5
+chapter: 3
+description: "In an AI-allowed coding round you drive an assistant or agent over a repository, and the session itself is evidence: the interviewer can watch it live, and the platform may keep it for replay. What the round can see, how to steer an agent through a repository you have never seen while the clock runs, and how to verify code you did not type, so that a green run is a standard you set rather than one the agent set for you."
+freshness: literature-survey
+volatility: feature-surface
+last_verified: 2026-12-07
+tags: [interview-loops, agentic-coding-round, ai-assisted-coding, verification, transcript]
+sources:
+  - { tier: T1, url: "https://careers.datadoghq.com/candidate-experience/interviewing-at-datadog-ai-guidelines/", label: "Datadog Careers — Interviewing at Datadog: AI Guidelines (updated 2026-05-13)" }
+  - { tier: T1, url: "https://www.codility.com/engineering-skills/agentic-coding-interviews/", label: "Codility — AI coding interviews with Claude Code and Codex (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://www.codility.com/lab/product-updates/claude-code-codex-ai-skills-nov-2026-update/", label: "Codility Lab — Product update, November 2026 (2026-11-04)" }
+  - { tier: T1, url: "https://www.codility.com/lab/product-updates/flag-outside-ai-agents-chatgpt-dec-2026-update/", label: "Codility Lab — Product update, December 2026 (2026-12-03)" }
+  - { tier: T1, url: "https://coderpad.io/resources/docs/interview/pads/interview-ai-assist/", label: "CoderPad Interview docs — AI tools for Interview (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://www.metacareers.com/hiring-process/", label: "Meta Careers — Hiring process (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://customer-operations.zendesk.com/api/v2/help_center/en-us/articles/40486716461079.json", label: "Karat — NextGen interview candidate guide (updated 2026-05-27)" }
+  - { tier: T1, url: "https://www.canva.dev/blog/engineering/ai-interview-success/", label: "Canva Engineering — AI interview success: an interviewer's inside guide (2025-10-20)" }
+  - { tier: T1, url: "https://www.cerebras.ai/blog/hiring-engineers-for-an-ai-native-world", label: "Cerebras — AI-native engineering interviews at Cerebras (2026-07-09)" }
+  - { tier: T1, url: "https://elicit.com/blog/engineering-interviews-in-the-era-of-agents", label: "Elicit — Engineering interviews in the era of agents (2026-03-30)" }
+  - { tier: T1, url: "https://coderpad.io/survey-reports/coderpad-state-of-tech-hiring-2026/", label: "CoderPad — State of Tech Hiring 2026 (page modified 2026-02-12)" }
+  - { tier: T2, url: "https://newsletter.pragmaticengineer.com/p/how-anthropic-builds-software-in", label: "The Pragmatic Engineer — How Anthropic builds software in 2026 (2026-11-25)" }
+  - { tier: T1, url: "https://www.anthropic.com/candidate-ai-guidance", label: "Anthropic — Guidance on candidates' AI usage (updated 2025-07-10)" }
+  - { tier: T2, url: "https://www.tekedia.com/google-rewrites-tech-recruitment-plans-to-let-software-engineers-use-ai-assistants-in-job-interviews/", label: "Tekedia — Google rewrites tech recruitment, plans to let software engineers use AI assistants in job interviews (2026-05-08)" }
+  - { tier: T2, url: "https://www.tekedia.com/google-expands-ai-powered-hiring-tests-making-ai-fluency-mandatory-for-software-engineers/", label: "Tekedia — Google expands AI-powered hiring tests (2026-10-20)" }
+draft: true
+mode: tutorial
+target: transfer
+ordering: problem-first
+commitment: long-lived
+paradigms: [default]
+research_debt_addressed: |
+  Preparation material for the AI-allowed coding round tends to treat it as a prompting contest,
+  or to assert that "the transcript is graded". The evidence is narrower. The companies that
+  publish their criteria name scoping, verification and explaining how and why you used AI;
+  platforms say they keep the session for replay; and some vendors derive AI-skill evidence from
+  the transcript, which they say does not change the score. This chapter teaches the round from
+  that evidence: what it can see, how to steer an agent through a repository you have never seen,
+  and how to verify code you did not type. The working loop itself stays in Working with AI.
+task_classes: [agentic-coding, verification, interview-craft]
+provenance:
+  ai_tools: ["Claude Opus 5.5 (Anthropic)"]
+  audit_history:
+    - { date: 2026-12-07, type: authored, file: src/content/interview-loops/03-agentic-coding-round.mdx }
+  citation_backstop: manual
+los:
+  - id: LOOP-3.1
+    bloom: explain
+    statement: "Explain what an agentic coding round can see (the live session, the record a platform may keep for replay, and what you say) and which judgments employers say they make from it, without assuming the prompt log itself is scored."
+    anchor: what-the-round-sees
+    threshold: true
+  - id: LOOP-3.2
+    bloom: design
+    statement: "Plan and steer an agent through an unfamiliar multi-file repository under a clock: orient on the code and its tests, state the plan aloud, and hand over small, reviewable steps with a checkpoint after each."
+    anchor: steering-the-agent
+    threshold: true
+  - id: LOOP-3.3
+    bloom: analyze
+    statement: "Verify code you did not type: set the standard before the agent writes, trust runs over reports of runs, read each diff for what it changed, and revert a wrong turn instead of prompting deeper."
+    anchor: verify-the-agent
+    threshold: true
+---
+
+import YouWillLearn from '@brandon_m_behring/book-scaffold-astro/components/YouWillLearn.astro';
+import Pitfall from '@brandon_m_behring/book-scaffold-astro/components/Pitfall.astro';
+import Practice from '@brandon_m_behring/book-scaffold-astro/components/Practice.astro';
+import ScenarioQuiz from '../../components/ScenarioQuiz.tsx';
+import DatedCallout from '../../components/DatedCallout.astro';
+import agenticRoundData from '../../data/loops_agentic_coding_round_demo.json';
+
+# The agentic coding round: steering an agent while the session is watched
+
+<YouWillLearn prerequisites="Chapter 2 of this guide (the rules of each round), and the working loop of Working with AI, Chapters 2–6 and 9. This chapter applies that loop to a round where the session itself is evidence.">
+- **What the round can see**: the live session, the record a platform may keep, and what you say, and which judgments employers say they make from them.
+- **Steering an agent** through a repository you have never seen: orient, plan aloud, hand over small reviewable steps, checkpoint.
+- **Verifying what you did not type**: a standard before the code, runs rather than reports of runs, every diff read, a wrong turn reverted.
+</YouWillLearn>
+
+## The green run you could not explain
+
+You have fifty minutes, a repository of a dozen files you have never seen, and a coding agent in a
+terminal the interviewer shares. The task is to add per-customer rate limits to an API. You paste
+the task into the agent. It reads around for a minute, then writes several hundred lines across
+five files: a limiter class, a configuration loader, a middleware hook, edits to two request
+handlers, and a new test file. You run the tests. Everything is green, with twenty minutes left.
+
+The interviewer asks: "Why do the counters live in the handler module rather than next to the
+configuration?" They watched the agent make that choice. You did not, because you were waiting for
+it to finish, and now you cannot say whether the choice is right.
+
+This is an illustration, not a report of a real round. Predict, before reading on: **which of the
+four dimensions did the round just mark down, and why is it not Technical Correctness, when every
+test passed?**
+
+<Pitfall title="Green tests the agent chose are not verification">
+Look at where the green came from. The old tests cover the old behaviour. The new test file was
+written by the agent, alongside the code it tests, so it checks what the code does rather than what
+the task asked; Working with AI calls this ratification. Nothing in the session shows a standard
+of yours that existed before the code, a diff you read, or a check you chose. The code may well be
+correct. What the round could not see is **Evaluation Rigor**: evidence that you knew it was
+correct. The silence while the agent worked costs Communication as well, but that is the second
+failure, not the first.
+</Pitfall>
+
+## What the round can see
+{/* anchor: what-the-round-sees */}
+
+A classic coding round shows the interviewer your final code and what you said while you wrote it.
+An agentic round shows the path as well. It reaches the interviewer through three channels:
+
+- **The live session.** The interviewer watches your screen or shares your terminal: each request
+  you make, each change you accept, each command you run.
+- **The record.** Interview platforms say they save prompts and the assistant's replies, and in
+  agent environments the commands and code changes too, so that a reviewer can replay the session
+  after the round.
+- **What you say.** During the round and after it: why you accepted a change, what you checked,
+  how you used the assistant and why.
+
+What matters is which judgments come from which channel. The companies quoted in this chapter that
+publish how they assess the round name verification (inspecting generated code rather than
+trusting it), steering rather than just prompting, the quality of the code you keep, and explaining
+how and why you used AI. Those are judged from what you did and what you said. No company page in
+this guide's evidence says it scores the prompt log as such. Some platform vendors say they assess AI skills
+from the transcript. That is a vendor's claim about its own product, and one such vendor, quoted
+below, says the evidence informs the reviewer without changing the score.
+
+Two consequences follow. First, there is no hidden right prompt to find. A plain request that you
+then check with care is better evidence than a clever one you accept unread. Second, the record
+keeps the order of events. A reviewer who replays the session can see whether the test came before
+the code and whether you read the diff before you ran it, so the order of your moves is evidence,
+not only their outcome.
+
+<DatedCallout asOf="2026-05-13" source="Datadog Careers, AI guidelines" href="https://careers.datadoghq.com/candidate-experience/interviewing-at-datadog-ai-guidelines/">
+Datadog's candidate AI guidelines say that for **certain roles** it runs AI-assisted coding
+interviews, and that candidates are told explicitly in advance. The goal, they say, is to evaluate
+how effectively the candidate leverages AI to solve problems, reason and make engineering
+decisions, and candidates should be ready to explain how and why they used AI.
+</DatedCallout>
+
+<DatedCallout asOf="2026-12-07" accessed source="Codility" href="https://www.codility.com/engineering-skills/agentic-coding-interviews/" reminder="source">
+Codility's page on agentic coding interviews says candidate and interviewer share one VS Code
+environment with Claude Code or Codex in the terminal, that every prompt, command and code change
+is kept for replay, and that a human interviewer runs the session and scores it against the rubric;
+the AI skills its report shows do not change any score. Its
+[November 2026 update](https://www.codility.com/lab/product-updates/claude-code-codex-ai-skills-nov-2026-update/)
+(2026-11-04) says task reports carry an AI skills section covering five skills (Context
+Engineering, AI Iteration, AI Output Validation, AI Task Delegation and AI Failure Modes), each
+backed by quotes from the candidate's own prompts that must match the transcript word for word,
+and that this evidence informs the review and never changes the score. Its
+[December 2026 update](https://www.codility.com/lab/product-updates/flag-outside-ai-agents-chatgpt-dec-2026-update/)
+says the section has been live for every account since 2026-11-06. These are the vendor's
+descriptions of its own product, not evidence of how any employer uses them.
+</DatedCallout>
+
+<DatedCallout asOf="2026-12-07" accessed source="CoderPad Interview documentation" href="https://coderpad.io/resources/docs/interview/pads/interview-ai-assist/" reminder="source">
+CoderPad's Interview documentation says its AI Assist is available on all pads by default and that
+interviewers can switch it on or off per pad; that all pad users' prompts and AI output are saved
+for review in playback; that a Private AI Assist mode, which the candidate cannot see, helps the
+interviewer analyse the candidate's code and generate follow-up questions; and that Claude Code and
+Codex are available only on Enterprise plans.
+</DatedCallout>
+
+Before a real round, record a practice session (your prompts, the agent's replies and what you
+said aloud) and grade it with the
+[transcript self-review sheet](https://github.com/brandon-behring/guides-ai-engineering/blob/main/companion/interview-loops/transcript-self-review.md).
+For this round, start with its Evaluation Rigor lines and its "time to first test": the minutes
+that passed before any test or invariant appeared.
+
+## Steering an agent in a repository you have never seen
+{/* anchor: steering-the-agent */}
+
+At work you steer an agent through code you know. In the round the repository is new, the clock is
+short and someone is listening, and that changes the first ten minutes more than the rest. The
+working loop is the one Working with AI teaches: clarify
+([Chapter 2](/ai-engineering/chapters/working-with-ai/clarify-before-you-code/)), preregister
+([Chapter 3](/ai-engineering/chapters/working-with-ai/preregistration/)), prompt with a spec
+([Chapter 4](/ai-engineering/chapters/working-with-ai/strategic-prompting/)), and scale it to a
+repository with scope and checkpoints
+([Chapter 9](/ai-engineering/chapters/working-with-ai/agentic-workflows/)). What the round adds is
+orientation against a clock, and a listener.
+
+1. **Orient before you delegate.** Read the README, the directory layout and the entry point, then
+   the tests nearest the code the task touches: they are the closest thing to a spec the round's
+   author left you. Run the whole suite once before you change anything, so you know what was
+   green and what was already red. You can ask the agent to map the code (where a request enters,
+   which module owns the data), but treat its map as a claim and check one path of it against the
+   source.
+2. **Plan aloud, then hand over one step.** Say the task back in a sentence, name the files you
+   expect to touch and the order, and say what you will write yourself and what you will delegate.
+   Then give the agent one step with its scope named: "add the limiter class in `limits.py` with
+   these three methods; don't touch the handlers yet." A request for the whole feature is how you
+   get the five-file diff of the opener: too large to read in the time, with nothing in it you chose.
+3. **Keep each step reviewable.** A step is the right size when you can read its diff and run its
+   check in a couple of minutes. Repetitive work, such as the same edit at ten call sites, goes in
+   two passes: one site done and verified, then the verified pattern applied to the rest.
+4. **Checkpoint.** After each verified step, commit it or snapshot it, so that a wrong turn costs
+   one revert rather than a debugging session. Say the checkpoint aloud: "limiter done and tested;
+   next, the middleware hook."
+5. **Use the wait.** While the agent works, say what you expect its change to contain and what you
+   will check first. Silence while it generates is time the interviewer cannot grade. A prediction
+   gives them something to grade, and gives you a standard to hold the diff against.
+
+None of this is a prompting technique. It is the order of moves a reviewer replaying the session
+would want to see: understanding, then a plan, then small changes, each followed by a check. You
+are also not obliged to finish. A round built on a realistic repository may hold more than the time
+allows, and three verified steps say more about you than six unread ones.
+
+<DatedCallout asOf="2026-12-07" accessed source="Meta Careers, hiring process" href="https://www.metacareers.com/hiring-process/">
+Meta's hiring-process page says many of Meta's interviews now include an AI assistant built into
+the interview environment, which candidates are expected to use, and that the interviews evaluate
+problem-solving, coding, debugging and collaboration skills. It says practising with AI coding
+tools, and with reading, debugging and building on existing code, helps candidates prepare. Its FAQ
+says candidates use the built-in assistant in CoderPad, with Claude, ChatGPT, Gemini and Meta's
+models to choose from, and that no outside AI tools or assistance are authorized, only the tools in
+the interview environment.
+</DatedCallout>
+
+<DatedCallout asOf="2026-05-27" source="Karat, NextGen candidate guide" href="https://customer-operations.zendesk.com/api/v2/help_center/en-us/articles/40486716461079.json" reminder="source">
+Karat's candidate guide for its NextGen interview describes a live one-to-one session with a Karat
+Interview Engineer, on camera and screen-sharing throughout, with about 50 minutes of
+project-based problems in a multi-file codebase. Candidates are expected to use the integrated AI
+assistant, may not use outside resources or AI tools outside the interview environment, and are
+not expected to complete every question; the employer decides next steps.
+</DatedCallout>
+
+<DatedCallout asOf="2025-10-20" source="Canva Engineering blog" href="https://www.canva.dev/blog/engineering/ai-interview-success/">
+In an October 2025 post, one Canva interviewer names AI collaboration effectiveness as one of three
+areas assessed in its AI-assisted interviews. The interviewer asks candidates to say what they think
+before getting help from AI when the interviewer asks a question, and to be ready to discuss their
+solution holistically at the end.
+</DatedCallout>
+
+## Verifying what you did not type
+{/* anchor: verify-the-agent */}
+
+The agent's code arrives fluent, complete-looking and fast. Verification is how you turn it into
+something you can stand behind, and in this round it has to happen where the interviewer can see
+it.
+
+- **The standard comes before the code.** Before the agent writes the feature, write or dictate the
+  test that defines done, from the task statement: the limit holds per customer, the request over
+  the limit inside the window is rejected, a second customer is unaffected. Run it and watch it
+  fail. If you let the agent write tests, read them before its implementation lands, as a spec you
+  are approving, and check that they fail without the change.
+- **Runs, not reports of runs.** "Done, all tests pass" from the agent is a claim about a run you
+  did not see. Run the suite yourself, in the terminal the interviewer can see, and read more than
+  the colour: did the test count drop, was anything skipped, did the run include the new tests? An
+  agent asked to make tests pass can do it by changing the tests.
+- **Read every diff, weighted by risk.** Read each step's diff before you accept it. Spend your
+  attention on the interfaces between units, on anything that touches data, money or access, on
+  edited or deleted assertions, on caught-and-ignored exceptions, on new dependencies, and on
+  values that match the test fixtures a little too exactly. Say what you are checking as you check
+  it. Working with AI teaches reading against the spec
+  ([Chapter 5](/ai-engineering/chapters/working-with-ai/reading-ai-code/)) and verifying against
+  the gate ([Chapter 6](/ai-engineering/chapters/working-with-ai/verification-under-automation/)).
+- **Revert a wrong turn.** When a step goes wrong and one fix prompt has not cleared it, stop
+  prompting. Revert to the last checkpoint, say what you now think the misunderstanding was, and
+  re-scope the step. Fixes stacked on a broken base compound: each one adds code you have not read
+  to code that was already wrong.
+- **Explain every line that stayed.** The opener's question (why is this here?) can be answered
+  only if you read the line when it arrived. If you did not, say so and read it now. "I accepted
+  that without checking; let me look" shows judgment. An invented reason can be checked against
+  the record, and found wrong.
+
+One more reason to read every diff: on some platforms the interviewer can steer the agent too.
+
+<DatedCallout asOf="2026-11-04" source="Codility Lab, product update" href="https://www.codility.com/lab/product-updates/claude-code-codex-ai-skills-nov-2026-update/" reminder="source">
+Codility's November 2026 update says that in its Interview product the interviewer and the
+candidate share the same live terminal, so the interviewer sees each prompt and answer as it
+happens, and that hidden instructions the interviewer gives the coding agent can ask it to slip in
+a bug, to see who reviews the code. This is a feature the vendor describes; it is not evidence that
+any employer uses it.
+</DatedCallout>
+
+<DatedCallout asOf="2026-07-09" source="Cerebras blog" href="https://www.cerebras.ai/blog/hiring-engineers-for-an-ai-native-world">
+In a July 2026 post, Cerebras says candidates are told in advance that AI is allowed and expected in
+its **designated** AI-assisted coding rounds, so that no candidate quietly uses tools while others
+assume they cannot. It says it does not score a particular prompting formula; its signals include
+whether candidates inspect generated code rather than trust it, and whether they can explain,
+change and debug the result; verification, it says, has become one of the strongest signals. It
+also says that a problem which can be completed by pasting the prompt into a tool and accepting the
+first response is probably not measuring what Cerebras cares about.
+</DatedCallout>
+
+<DatedCallout asOf="2026-03-30" source="Elicit blog" href="https://elicit.com/blog/engineering-interviews-in-the-era-of-agents">
+A March 2026 post on Elicit's blog lists, among the attributes its AI-using interviews assess,
+steering rather than just prompting, a workflow that runs multiple agents concurrently with a
+method to track them, and code quality. It calls unreviewed generated code a red flag.
+</DatedCallout>
+
+<DatedCallout asOf="2026-02-12" source="CoderPad, State of Tech Hiring 2026" href="https://coderpad.io/survey-reports/coderpad-state-of-tech-hiring-2026/" reminder="source">
+CoderPad's State of Tech Hiring 2026 survey (about 650 participants globally, developers and
+recruiters; page last modified 2026-02-12) asked "If AI is allowed, which signals prove real
+skill?" The hiring leaders in the survey most often chose "catches & fixes AI mistakes" (66%) and
+"explains trade-offs and correctness" (56%). The survey is CoderPad's own, and CoderPad makes
+interview software.
+</DatedCallout>
+
+## See it: the move that earns the most
+
+Six moments from an agentic round. Each is a hand-written scenario, not a record of a real round.
+**Predict** the move that gives the interviewer the most evidence of judgment, then check:
+
+<ScenarioQuiz client:visible data={agenticRoundData} />
+
+The thread through all six: put a standard down before the agent's code arrives, run the checks
+yourself, and keep every line you kept explainable.
+
+<Practice id="plan-the-agentic-round" difficulty={3}>
+Fifty minutes. A repository you have never seen: an order-export service of about a dozen files,
+with a test suite. A coding agent runs in a terminal the interviewer shares. The task: "Exports
+currently include cancelled orders. Exclude them by default, and add an option to include them for
+audit exports." Write your first ten minutes (what you read, what you run, what you say aloud) and
+your plan of steps, with the check at each step and where you would checkpoint.
+
+<details>
+<summary>One defensible answer</summary>
+
+- **Minutes 0–4, orient.** Read the README and the layout. Ask the agent where an export is
+  assembled, then open that file and confirm. Read the export tests. Run the full suite and note the
+  count and anything already failing. Say it: "Baseline is green except one skipped test; exports
+  are built in the builder module and filtered in the query module."
+- **Minutes 4–7, the standard.** Write two failing tests from the task, before any code: a default
+  export with one cancelled order leaves it out; an audit export with the option set keeps it. Run
+  them and confirm both fail for the expected reason. Say what is out of scope: no change to the
+  file format.
+- **Minutes 7–10, the plan aloud.** "Step 1: the filter in the query layer; I'll write it, it's
+  three lines, and the first test checks it. Step 2: thread the option from the request to the
+  query; I'll delegate it, and check it with the second test and a read of every signature it
+  changes. Step 3: the full suite again." Commit after each green step.
+- **Each step.** One scoped request; read the diff (does it touch only the files named? did any
+  existing test change?); run the suite yourself; checkpoint. If step 2 goes wrong after one fix
+  attempt, revert to the step 1 commit and re-scope it.
+- **At the end, say:** which parts the agent wrote and which you wrote, which tests existed before
+  the code, and one thing you would check next, such as orders cancelled after an export was
+  already scheduled.
+</details>
+</Practice>
+
+## How this is graded
+
+- **Evaluation Rigor** *(weighted)* — a standard you set before the code existed (a failing test,
+  an invariant), checks you ran rather than were told about, and each diff read before you
+  accepted it; the record shows the order, so the order counts.
+- **Technical Correctness** — the code you kept does what the task asks, including the cases the
+  agent's own tests skipped, and nothing stays in the diff that you cannot explain.
+- **Trade-off Awareness** — you sized the steps to the risk, said what you delegated and what you
+  wrote yourself and why, and reverted when reverting was cheaper than another fix.
+- **Communication** — the interviewer could follow without reading the screen: the plan aloud, a
+  prediction while the agent worked, a reason for each accept and reject, and no "the AI did that".
+
+### Industry variation
+
+- **Startups** — the agentic round may replace the classic coding screen, or grow into a longer
+  build followed by a review of what you built (Chapter 5). Expect a realistic repository and
+  questions about how you would ship the result.
+- **Enterprise and regulated** — AI may be allowed only in designated rounds, and only through the
+  environment the company provides; read each round's rules (Chapter 2), and expect your use of the
+  assistant to be visible to the reviewer.
+- **Big tech** — where the round allows AI, the assistant may be one built into the interview
+  environment and chosen by the company, the format may be piloted with some teams before others,
+  and the task may start from existing code rather than a blank file.
+- **Frontier labs** — rules can differ by team, and what one team is trying can run ahead of the
+  published guidance; ask about the specific round, in writing.
+
+<DatedCallout asOf="2026-11-25" source="The Pragmatic Engineer (secondary report)" href="https://newsletter.pragmaticengineer.com/p/how-anthropic-builds-software-in">
+The Pragmatic Engineer reported, in a newsletter interview published 2026-11-25, that on the team of
+one engineer at Anthropic the coding interview was phased out after strong candidates kept failing
+it, and that the team, without a set replacement, is experimenting with interviews conducted
+together with coding agents. The report describes one team. Anthropic's published
+[candidate AI guidance](https://www.anthropic.com/candidate-ai-guidance) (last updated 2025-07-10)
+says live interviews are done without AI assistance unless Anthropic indicates otherwise.
+</DatedCallout>
+
+<DatedCallout asOf="2026-10-20" source="Tekedia (secondary report)" href="https://www.tekedia.com/google-expands-ai-powered-hiring-tests-making-ai-fluency-mandatory-for-software-engineers/">
+Tekedia reported in
+[May 2026](https://www.tekedia.com/google-rewrites-tech-recruitment-plans-to-let-software-engineers-use-ai-assistants-in-job-interviews/),
+citing an internal document reviewed by Business Insider, that Google was piloting a format in which
+candidates for junior to mid-level engineering roles may use an approved AI assistant in the
+code-comprehension round, initially with select US teams, and that interviewers would evaluate AI
+fluency, including prompt engineering, output validation and debugging skills. In October 2026 it
+reported, citing internal documents reviewed by Business Insider, that Google's updated framework
+includes a code-comprehension interview in which candidates can use Gemini as an assistant, and
+that Google says the changes remain part of a pilot programme.
+</DatedCallout>
+
+## Stretch: take the agent away
+
+Replay one of your practice sessions and find the function at the heart of the change: the
+limiter's window check, say. Close the agent, open a blank file, and write that function from
+scratch in ten minutes, out loud, with its edge cases. If you can, the agent was saving you typing.
+If you cannot, it was doing the part that a round without it will ask you to do yourself.
+
+Next: **[Chapter 4 — The AI-free round](/ai-engineering/chapters/interview-loops/the-ai-free-round/)**,
+where the assistant is taken away and the edge cases are yours again.
