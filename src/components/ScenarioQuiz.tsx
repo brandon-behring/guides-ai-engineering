@@ -12,34 +12,7 @@
  * hydrated island agree and position gives nothing away.
  */
 import { useState } from 'preact/hooks';
-
-/** A 32-bit FNV-1a hash of a string: the seed for one item's order. */
-function hash(text: string): number {
-  let h = 0x811c9dc5;
-  for (let i = 0; i < text.length; i++) {
-    h ^= text.charCodeAt(i);
-    h = Math.imul(h, 0x01000193) >>> 0;
-  }
-  return h;
-}
-
-/** The candidates in a stable shuffled order: Fisher-Yates driven by mulberry32(seed). */
-export function displayOrder(id: string, candidates: string[]): string[] {
-  let state = hash(id);
-  const next = () => {
-    state = (state + 0x6d2b79f5) >>> 0;
-    let t = state;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-  const out = [...candidates];
-  for (let i = out.length - 1; i > 0; i--) {
-    const j = Math.floor(next() * (i + 1));
-    [out[i], out[j]] = [out[j], out[i]];
-  }
-  return out;
-}
+import { displayOrder } from '../lib/display-order.mjs';
 
 type Item = {
   id: string; prompt: string; candidates: string[];

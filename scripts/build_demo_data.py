@@ -276,7 +276,7 @@ def calibration_demo() -> dict:
         }
     return {
         "name": "Calibration: reliable vs overconfident probabilities",
-        "note": "Both models rank risk nearly the same way; only the overconfident one's probabilities are wrong. Watch the curve pull off the diagonal.",
+        "note": "Both models rank risk nearly the same way. The calibrated model's probabilities are the true ones plus small noise; the overconfident one's are pushed toward 0 and 1, and that is the error the curve shows. Watch the curve pull off the diagonal.",
         "n": n,
         "models": models,
     }
@@ -320,7 +320,8 @@ def rag_demo() -> dict:
         "name": "RAG evaluation: retrieval and faithfulness",
         "note": ("Retrieval finds the context; faithfulness checks that the answer only used it. "
                  "The ranked list and the answer are hand-written for illustration; the metrics "
-                 "are computed from them with mini_eval."),
+                 "are computed from them with mini_eval. Faithfulness counts the answer's claims "
+                 "marked supported by hand; no model judges them."),
         "retrieval": {
             "query": "How do I get a refund?",
             "n_relevant": len(relevant),
@@ -893,7 +894,9 @@ def budget_demo() -> dict:
                  "the low-cost and the top model of two vendors' current lineups "
                  "(December 2026 price lists), 80x apart. The cache lever is a response cache: hits "
                  "affect the bill, not the p95 (misses still pay full latency). Cascade "
-                 "p95 = the escalated path; cascade cost = the 70/30 blend."),
+                 "p95 = the escalated path; cascade cost = the 70/30 blend, billed as a router that "
+                 "picks the tier before any model runs (a cascade whose small model answers "
+                 "first would also pay the small model on the escalated 30%)."),
         "qpd": QPD, "sla_ms": SLA_MS,
         "levers": {
             "output": outputs, "k": ks,
@@ -1029,7 +1032,7 @@ def orchestra_demo() -> dict:
         "name": "One supervisor, three specialists",
         "note": ("Both runs are real run_supervisor output over scripted "
                  "router/policies. Expand a handoff to read the worker's inner "
-                 "loop — each worker's context contains ONLY its own ticket."),
+                 "loop."),
         "workers": [{"name": w.name, "description": w.description,
                      "n_tools": len(w.tools)} for w in crew],
         "scenarios": [
@@ -1259,7 +1262,10 @@ def agent_loop_costs() -> dict:
                                             + lines["cache_write"], 4),
                     "usd_reasoning": round(lines["reasoning"], 4),
                 })
-    return {"shape": shape, "rates": "frontier tier", "rows": rows}
+    note = ("Computed by mini_prod.agent_loop_calls and task_cost_usd at the frontier-tier "
+            "demo rates; the loop shape is assumed, not measured. No island renders this table: "
+            "it is the source of Chapter 4's agent-loop token and cost figures.")
+    return {"note": note, "shape": shape, "rates": "frontier tier", "rows": rows}
 
 
 def trace_demo() -> dict:

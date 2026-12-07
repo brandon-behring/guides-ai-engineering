@@ -69,7 +69,7 @@ export default function DriftMonitorExplorer({ data }: { data: Data }) {
       </svg>
 
       <p style={{ fontSize: 12.5, opacity: 0.8, margin: '8px 0 0' }}>
-        {data.note} The alert fires on day {data.breach_day}.
+        {data.note} {data.breach_day != null ? `The alert fires on day ${data.breach_day}.` : 'No alert fires in this window.'}
       </p>
     </div>
   );

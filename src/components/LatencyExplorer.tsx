@@ -25,7 +25,7 @@ type Data = {
 };
 
 const fmtMs = (x: number) =>
-  x >= 10000 ? Math.round(x / 1000).toLocaleString() + 's' : Math.round(x).toLocaleString() + 'ms';
+  x >= 10000 ? Math.round(x / 1000).toLocaleString('en-US') + 's' : Math.round(x).toLocaleString('en-US') + 'ms';
 
 export default function LatencyExplorer({ data }: { data: Data }) {
   const [revealed, setRevealed] = useState(false);
@@ -70,8 +70,7 @@ export default function LatencyExplorer({ data }: { data: Data }) {
       {!revealed ? (
         <div>
           <p style={{ fontSize: 13, margin: '10px 0' }}>
-            <strong>Predict first:</strong> a promo has raised traffic from {Math.min(...data.levers.qps)} to{' '}
-            {data.defaults.qps} qps.
+            <strong>Predict first:</strong> a promo has raised traffic to {data.defaults.qps} qps.
             On {data.defaults.servers} serving slots with {data.defaults.output}-token answers, p99
             is <strong>{fmtMs(def.p99)}</strong> — the SLA is {data.sla_ms / 1000}s. Which <em>single</em> lever
             rescues p99: more serving slots, shorter answers, or less traffic?

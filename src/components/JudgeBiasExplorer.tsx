@@ -81,7 +81,9 @@ export default function JudgeBiasExplorer({ data }: { data: Data }) {
       </table>
 
       <p style={{ margin: '10px 0 0', fontSize: 13, opacity: 0.8 }}>
-        Naive position-flip rate across these pairs: <strong>{(data.position_flip_rate * 100).toFixed(0)}%</strong> — the close pair's verdict depends on <em>order</em>, not quality. Verbosity bias is just as easy to provoke: under a length bonus the judge prefers <strong>B</strong> (the longer, worse answer) on {verboseWins === data.pairs.length ? 'every pair' : `${verboseWins} of ${data.pairs.length} pairs`}.
+        Naive position-flip rate across these pairs: <strong>{(data.position_flip_rate * 100).toFixed(0)}%</strong> — the close pair's verdict depends on <em>order</em>, not quality. {verboseWins > 0
+          ? <>Verbosity bias is just as easy to provoke: under a length bonus the judge prefers <strong>B</strong> (the longer, worse answer) on {verboseWins === data.pairs.length ? 'every pair' : `${verboseWins} of ${data.pairs.length} pairs`}.</>
+          : <>Under this length bonus the judge never prefers the longer, worse answer.</>}
       </p>
     </div>
   );

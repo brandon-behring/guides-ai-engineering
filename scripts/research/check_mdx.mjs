@@ -16,9 +16,23 @@ if (files.length === 0) {
 }
 let failed = 0;
 for (const file of files) {
-  const text = await readFile(file, 'utf8');
+  let text;
+  try {
+    text = await readFile(file, 'utf8');
+  } catch (err) {
+    failed += 1;
+    console.error(`${file}: cannot read (${err.code ?? err.message})`);
+    continue;
+  }
   // Drop the YAML frontmatter; Astro parses it separately (the build checks the schema).
-  const body = text.replace(/^---\n[\s\S]*?\n---\n/, (m) => '\n'.repeat(m.split('\n').length - 1));
+  // LF or CRLF, an optional BOM, and trailing spaces on a fence are all front matter.
+  const fence = /^\uFEFF?---[ \t]*\r?\n[\s\S]*?\r?\n---[ \t]*(\r?\n|$)/;
+  if (/^\uFEFF?---/.test(text) && !fence.test(text)) {
+    failed += 1;
+    console.error(`${file}:1:1: starts with --- but no front matter closes`);
+    continue;
+  }
+  const body = text.replace(fence, (m) => '\n'.repeat(m.split('\n').length - 1));
   try {
     await compile(body, { remarkPlugins: [remarkGfm, remarkMath] });
   } catch (err) {

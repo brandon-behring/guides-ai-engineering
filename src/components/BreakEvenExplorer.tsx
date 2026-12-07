@@ -22,7 +22,7 @@ type Data = {
   combos: Combo[];
 };
 
-const fmt$ = (x: number) => '$' + x.toLocaleString();
+const fmt$ = (x: number) => '$' + x.toLocaleString('en-US');
 // Two significant figures below a cent ($0.00025/q), three decimals above ($0.020/q).
 const fmtRate = (x: number) => '$' + (x >= 0.01 ? x.toFixed(3) : x.toPrecision(2)) + '/q';
 
@@ -75,7 +75,7 @@ export default function BreakEvenExplorer({ data }: { data: Data }) {
         <div>
           <p style={{ fontSize: 13, margin: '10px 0' }}>
             <strong>Predict first:</strong> a {fmt$(data.defaults.gpu)}/month GPU vs the{' '}
-            {rateLabel(data.defaults.api_rate)} API at {fmtRate(data.defaults.api_rate)}, serving {data.defaults.vol.toLocaleString()}{' '}
+            {rateLabel(data.defaults.api_rate)} API at {fmtRate(data.defaults.api_rate)}, serving {data.defaults.vol.toLocaleString('en-US')}{' '}
             queries/day. Which is cheaper — and is it close enough that something other than cost
             should decide?
           </p>
@@ -98,8 +98,8 @@ export default function BreakEvenExplorer({ data }: { data: Data }) {
           )))}
 
           <div style={{ margin: '12px 0 8px', fontSize: 13 }}>
-            break-even at <strong>{combo.crossover_qpd.toLocaleString()}</strong> queries/day · you're at{' '}
-            <strong>{combo.vol.toLocaleString()}</strong> →{' '}
+            break-even at <strong>{combo.crossover_qpd.toLocaleString('en-US')}</strong> queries/day · you're at{' '}
+            <strong>{combo.vol.toLocaleString('en-US')}</strong> →{' '}
             <span style={{ fontWeight: 700, color: tie ? 'inherit' : selfWins ? '#16a34a' : '#2563eb' }}>
               {tie ? 'the same bill: the non-cost factors decide' : `${selfWins ? 'self-host' : 'API'} is cheaper`}
             </span>

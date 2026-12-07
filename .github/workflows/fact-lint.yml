@@ -41,3 +41,10 @@ jobs:
         run: python3 -m unittest discover -s scripts/research -v
       - name: Chapter citations are in the evidence ledger
         run: python3 scripts/research/check_chapter_sources.py
+      - name: Demo data matches its generator (islands import the committed JSON)
+        run: python3 scripts/build_demo_data.py && git diff --exit-code src/data
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Site-library tests (chapter sources footer, quiz order)
+        run: node --test src/lib/remark-chapter-sources.test.mjs src/lib/display-order.test.mjs

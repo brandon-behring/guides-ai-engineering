@@ -1,6 +1,6 @@
 {
   "name": "RAG evaluation: retrieval and faithfulness",
-  "note": "Retrieval finds the context; faithfulness checks that the answer only used it. The ranked list and the answer are hand-written for illustration; the metrics are computed from them with mini_eval.",
+  "note": "Retrieval finds the context; faithfulness checks that the answer only used it. The ranked list and the answer are hand-written for illustration; the metrics are computed from them with mini_eval. Faithfulness counts the answer's claims marked supported by hand; no model judges them.",
   "retrieval": {
     "query": "How do I get a refund?",
     "n_relevant": 3,

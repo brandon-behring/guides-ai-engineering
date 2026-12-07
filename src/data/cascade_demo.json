@@ -211,6 +211,7 @@
   ],
   "default_threshold": 0.6,
   "agent_loop": {
+    "note": "Computed by mini_prod.agent_loop_calls and task_cost_usd at the frontier-tier demo rates; the loop shape is assumed, not measured. No island renders this table: it is the source of Chapter 4's agent-loop token and cost figures.",
     "shape": {
       "system_tokens": 6000,
       "step_input_tokens": 1500,

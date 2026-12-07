@@ -26,6 +26,11 @@ type Data = {
 const pct = (x: number) => `${Math.round(x * 100)}%`;
 const fmt$ = (x: number) => '$' + x.toLocaleString('en-US', { maximumFractionDigits: 0 });
 
+/** A per-query price with two significant digits below a tenth of a cent, else four decimals. */
+function usdPerQuery(v: number): string {
+  return v > 0 && v < 0.001 ? v.toPrecision(2) : v.toFixed(4);
+}
+
 export default function BudgetExplorer({ data }: { data: Data }) {
   const modelLabel = (key: string) => data.levers.model.find((m) => m.key === key)?.label ?? key;
   const [revealed, setRevealed] = useState(false);
@@ -66,7 +71,7 @@ export default function BudgetExplorer({ data }: { data: Data }) {
     <div style={{ border: '1px solid var(--color-border,#ddd)', borderRadius: 10, padding: 16, margin: '1.25rem 0', fontSize: 14 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 }}>
         <strong>Production budget explorer</strong>
-        <span style={{ opacity: 0.65, fontSize: 12 }}>{data.qpd.toLocaleString()} queries/day · SLA: total ≤ {data.sla_ms / 1000}s</span>
+        <span style={{ opacity: 0.65, fontSize: 12 }}>{data.qpd.toLocaleString('en-US')} queries/day · SLA: total ≤ {data.sla_ms / 1000}s</span>
       </div>
 
       {!revealed ? (
@@ -112,7 +117,7 @@ export default function BudgetExplorer({ data }: { data: Data }) {
           <div style={{ display: 'flex', gap: 8, margin: '10px 0', flexWrap: 'wrap' }}>
             {metric(`SLA (≤${data.sla_ms / 1000}s total)`, combo.sla_ok ? 'PASS' : 'MISS', combo.sla_ok ? '#16a34a' : '#dc2626')}
             {metric('input tokens', String(combo.input_tokens))}
-            {metric('cost / query', '$' + combo.eff_cost_q.toFixed(4))}
+            {metric('cost / query', '$' + usdPerQuery(combo.eff_cost_q))}
             {metric('cost / month', fmt$(combo.cost_month),
               combo.cost_month < def.cost_month ? '#16a34a' : undefined)}
             {metric('vs default', (combo.cost_month <= def.cost_month ? '−' : '+')

@@ -37,6 +37,24 @@ export const STYLES = {
 };
 
 /**
+ * Whether *text* parses as an https URL with a host.
+ *
+ * @param {string} text - the candidate URL
+ * @returns {boolean}
+ * @example
+ *   isHttpsUrl('https://a.org/x')  // true
+ *   isHttpsUrl('https://')         // false
+ */
+export function isHttpsUrl(text) {
+  try {
+    const parsed = new URL(text);
+    return parsed.protocol === 'https:' && parsed.hostname.length > 0;
+  } catch {
+    return false;
+  }
+}
+
+/**
  * Check one `sources:` row and return it.
  *
  * @param {unknown} row - one entry of the frontmatter list
@@ -52,13 +70,13 @@ export function checkRow(row, index, where) {
     throw new Error(`${where}: sources[${index}] must be an object, got ${shown}`);
   }
   const { tier, url, label } = /** @type {Record<string, unknown>} */ (row);
-  if (typeof url !== 'string' || !url.startsWith('https://')) {
-    throw new Error(`${where}: sources[${index}] needs an https url, got ${shown}`);
+  if (typeof url !== 'string' || !isHttpsUrl(url)) {
+    throw new Error(`${where}: sources[${index}] needs an https url with a host, got ${shown}`);
   }
   if (typeof label !== 'string' || label.trim() === '') {
     throw new Error(`${where}: sources[${index}] needs a non-empty label, got ${shown}`);
   }
-  if (tier !== undefined && !(String(tier) in TIER_WORDS)) {
+  if (tier !== undefined && (typeof tier !== 'string' || !Object.hasOwn(TIER_WORDS, tier))) {
     throw new Error(`${where}: sources[${index}] has unknown tier ${JSON.stringify(tier)}`);
   }
   return { tier: tier === undefined ? undefined : String(tier), url, label };
@@ -93,6 +111,8 @@ export function sourcesNode(rows) {
     name: 'aside',
     attributes: [
       { type: 'mdxJsxAttribute', name: 'className', value: 'chapter-sources' },
+      // Source labels are not chapter text: keep them out of the search index.
+      { type: 'mdxJsxAttribute', name: 'data-pagefind-ignore', value: 'all' },
       { type: 'mdxJsxAttribute', name: 'aria-label', value: 'Sources' },
       { type: 'mdxJsxAttribute', name: 'style', value: STYLES.aside },
     ],
@@ -121,7 +141,7 @@ export function sourcesNode(rows) {
 export default function remarkChapterSources() {
   return (tree, file) => {
     const where = String(file.path ?? '');
-    if (!where.replaceAll('\\', '/').includes('/src/content/')) return;
+    if (!/(^|\/)src\/content\//.test(where.replaceAll('\\', '/'))) return;
     const frontmatter = file.data?.astro?.frontmatter;
     if (frontmatter === undefined) {
       throw new Error(`${where}: no frontmatter reached remark-chapter-sources (file.data.astro)`);
@@ -132,6 +152,9 @@ export default function remarkChapterSources() {
       throw new Error(`${where}: frontmatter sources must be a list, got ${JSON.stringify(sources)}`);
     }
     if (sources.length === 0) return;
+    if (!where.endsWith('.mdx')) {
+      throw new Error(`${where}: chapter sources render only in .mdx chapters; rename it to .mdx`);
+    }
     const rows = sources.map((row, i) => checkRow(row, i, where));
     tree.children.push(sourcesNode(rows));
   };

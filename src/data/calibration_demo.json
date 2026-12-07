@@ -1,6 +1,6 @@
 {
   "name": "Calibration: reliable vs overconfident probabilities",
-  "note": "Both models rank risk nearly the same way; only the overconfident one's probabilities are wrong. Watch the curve pull off the diagonal.",
+  "note": "Both models rank risk nearly the same way. The calibrated model's probabilities are the true ones plus small noise; the overconfident one's are pushed toward 0 and 1, and that is the error the curve shows. Watch the curve pull off the diagonal.",
   "n": 2000,
   "models": {
     "calibrated": {

@@ -1,6 +1,6 @@
 {
   "name": "Two budgets: milliseconds and dollars",
-  "note": "Latency = retrieval stages + the model's time to first token (a fixed overhead plus the input tokens at a prefill rate) + output tokens \u00f7 tokens/sec, with assumed per-tier constants (the structure is the lesson \u2014 measure your own provider); cost from mini_prod.task_cost_usd. Rates are the low-cost and the top model of two vendors' current lineups (December 2026 price lists), 80x apart. The cache lever is a response cache: hits affect the bill, not the p95 (misses still pay full latency). Cascade p95 = the escalated path; cascade cost = the 70/30 blend.",
+  "note": "Latency = retrieval stages + the model's time to first token (a fixed overhead plus the input tokens at a prefill rate) + output tokens \u00f7 tokens/sec, with assumed per-tier constants (the structure is the lesson \u2014 measure your own provider); cost from mini_prod.task_cost_usd. Rates are the low-cost and the top model of two vendors' current lineups (December 2026 price lists), 80x apart. The cache lever is a response cache: hits affect the bill, not the p95 (misses still pay full latency). Cascade p95 = the escalated path; cascade cost = the 70/30 blend, billed as a router that picks the tier before any model runs (a cascade whose small model answers first would also pay the small model on the escalated 30%).",
   "qpd": 10000,
   "sla_ms": 2000.0,
   "levers": {

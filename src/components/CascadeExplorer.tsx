@@ -25,7 +25,7 @@ type Data = {
   default_threshold: number;
 };
 
-const fmt$ = (x: number) => '$' + Math.round(x).toLocaleString();
+const fmt$ = (x: number) => '$' + Math.round(x).toLocaleString('en-US');
 const pct = (x: number) => (x * 100).toFixed(1) + '%';
 
 export default function CascadeExplorer({ data }: { data: Data }) {
@@ -79,7 +79,7 @@ export default function CascadeExplorer({ data }: { data: Data }) {
       <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 }}>
         <strong>Model cascade explorer</strong>
         <span style={{ opacity: 0.65, fontSize: 12 }}>
-          {data.qpd.toLocaleString()} queries/day · cheap {fmt$(cheap.cost_month)}/mo · frontier {fmt$(hard.cost_month)}/mo
+          {data.qpd.toLocaleString('en-US')} queries/day · cheap {fmt$(cheap.cost_month)}/mo · frontier {fmt$(hard.cost_month)}/mo
         </span>
       </div>
 
