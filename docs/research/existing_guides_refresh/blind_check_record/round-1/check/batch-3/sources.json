@@ -1,0 +1,15 @@
+{
+ "S1": "https://platform.claude.com/docs/en/api/versioning",
+ "S10": "https://felixrieseberg.com/hunger-beats-tenure-advice-for-junior-engineers/",
+ "S11": "https://www.tekedia.com/google-expands-ai-powered-hiring-tests-making-ai-fluency-mandatory-for-software-engineers/",
+ "S12": "https://www.usenix.org/conference/osdi22/presentation/yu",
+ "S13": "https://arxiv.org/abs/2309.06180",
+ "S2": "https://developers.openai.com/api/docs/guides/latest-model",
+ "S3": "https://aistudio.google.com/docs/whats-new-gemini-3.6",
+ "S4": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs.md",
+ "S5": "https://developers.openai.com/api/docs/guides/structured-outputs.md",
+ "S6": "https://raw.githubusercontent.com/google/BIG-bench/main/bigbench/benchmark_tasks/training_on_test_set/README.md",
+ "S7": "https://raw.githubusercontent.com/nmslib/hnswlib/master/ALGO_PARAMS.md",
+ "S8": "https://research.trychroma.com/evaluating-chunking",
+ "S9": "https://www.anthropic.com/candidate-ai-guidance"
+}

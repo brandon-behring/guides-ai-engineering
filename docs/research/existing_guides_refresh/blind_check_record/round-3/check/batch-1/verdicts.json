@@ -1,0 +1,16 @@
+[
+  {
+    "id": "T01",
+    "verdict": "contradicted",
+    "source": "S3",
+    "quote": "| [Pricing](https://platform.claude.com/docs/en/about-claude/pricing) | $8 / input MTok, $40 / output MTok | $4 / input MTok, $20 / output MTok | $2 / input MTok, $10 / output MTok | From $0.10 / input MTok, From $0.50 / output MTok |",
+    "reason": "The current Anthropic lineup (S3:34) runs from $0.10/$0.50 (Haiku 5.5) to $8/$40 (Fable 5.2), and OpenAI's flagship and cost-sensitive picks (S4:806, S4:820-822, S4:876-878; S2:37,42) are also $8/$40 and $0.10/$0.50: an 80x ratio, not 16x. The statement's $0.15/$0.60 and $2.50/$10.00 match only gpt-4o-mini and gpt-4o (S2:65-66), which are older models, not the current cheapest or frontier ones. Cheaper models exist (gpt-5-nano at $0.05/$0.40, S2:61) and costlier frontier models too."
+  },
+  {
+    "id": "T02",
+    "verdict": "supported",
+    "source": "S2",
+    "quote": "| gpt-6.2-astra | $8.00 | $40.00 | $0.40 | $10.00 | $20.00 | $16.00 | $60.00 | $0.80 | $20.00 | $40.00 |\n| gpt-6.2-sol | $2.00 | $10.00 | $0.10 | $2.50 | $5.00 | $4.00 | $15.00 | $0.20 | $5.00 | $10.00 |\n| gpt-6-astra | $10.00 | $50.00 | $1.00 | $12.50 | $25.00 | $20.00 | $75.00 | $2.00 | $25.00 | $50.00 |\n| gpt-6.1-sol | $2.00 | $10.00 | $0.10 | $2.50 | $5.00 | $4.00 | $15.00 | $0.20 | $5.00 | $10.00 |\n| gpt-6.1-terra | $1.00 | $5.00 | $0.05 | $1.25 | $2.50 | $2.00 | $7.50 | $0.10 | $2.50 | $5.00 |\n| gpt-6-luna | $0.10 | $0.50 | $0.01 | $0.125 | $0.25 | $0.20 | $0.75 | $0.02 | $0.25 | $0.50 |",
+    "reason": "OpenAI's models page names GPT-6.2 Astra as flagship and GPT-6 Luna for cost-sensitive workloads (S4:806). Their standard short-context prices are $8/$40 and $0.10/$0.50 (S2:37,42). Anthropic's latest-models table gives Fable 5.2 at $8/$40 and Haiku 5.5 from $0.10/$0.50 (S3:34), and Haiku's $0.10/$0.50 is the rate for prompts up to 100,000 tokens (S1:38). 8/0.10 and 40/0.50 both equal 80. Both lists carry older or specialised models outside that range: Anthropic has Opus 4.1 at $15/$75 and limited-availability Mythos 5.1 at $10/$50 (S1:22,31); OpenAI has gpt-5.5-pro at $30/$180, gpt-5-nano at $0.05/$0.40 and gpt-6-cyber at $20/$100 (S2:48,61,465)."
+  }
+]

@@ -1,0 +1,13 @@
+{
+ "S1": "https://arxiv.org/html/2407.21783",
+ "S10": "https://developers.openai.com/api/docs/pricing.md",
+ "S11": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/implement-tool-use.md",
+ "S2": "https://arxiv.org/abs/2305.13245",
+ "S3": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/cloud-next-2026-sundar-pichai/",
+ "S4": "https://developers.openai.com/api/docs/guides/supervised-fine-tuning.md",
+ "S5": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/models/gemini-supervised-tuning-prepare",
+ "S6": "https://modelcontextprotocol.io/specification/versioning",
+ "S7": "https://modelcontextprotocol.io/specification/2026-07-28/changelog",
+ "S8": "https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/",
+ "S9": "https://platform.claude.com/docs/en/about-claude/pricing.md"
+}

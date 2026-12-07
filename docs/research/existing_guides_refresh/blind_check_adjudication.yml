@@ -1,0 +1,45 @@
+# Adjudications for the Wave 1 blind check (round 2, 2026-12-07); read by
+# `scripts/research/blind_check.py verify --adjudication`.
+#
+# A checker verdict of "partly supported" fails the check unless a row here gives the reason it
+# is accepted, and `verify` prints every acceptance. `kind: new` (the default) is a passage now on
+# the page: the reason says why the part no source states is the chapter's own reasoning or
+# arithmetic, not a perishable fact. `kind: old` is a corrected claim: the reason names the
+# overreach the checker found, which is what the correction removed. A supported old claim, and a
+# found passage judged "not supported" or "contradicted", can never be accepted.
+#
+# The checker prompt of round 2 told checkers that a statement saying more than its sources is "at
+# most partly supported". Round 1's prompt did not; it rejected these two old claims outright.
+schema_version: 1
+entries:
+  - id: B05
+    kind: old
+    accepted_because: >-
+      The checker's reason names the overreach C6 removed: the source gives one company's figure
+      (Google, 75% of new code), and the old claim widens it to "large shops".
+  - id: B26
+    kind: old
+    accepted_because: >-
+      The checker's reason names the overreach C11 removed: the post says OpenAI stopped reporting
+      SWE-bench Verified, and the old claim hardens that to "retired".
+  - id: B11
+    accepted_because: >-
+      The checker found the audit sentence supported. The unsourced part is the chapter's own
+      judgment that an executable verifier is cheap, deterministic and free of judge bias, which
+      holds by definition (no model grades it) and is immediately limited by "provided its checks
+      are themselves audited".
+  - id: B12
+    accepted_because: >-
+      The checker found contamination-resistant, not proof, supported. The unsourced clause, "a
+      stated cutoff can be wrong", is the chapter's reasoning about why a temporal holdout is not
+      proof; it names no number, date or product.
+  - id: B14
+    accepted_because: >-
+      The checker found the original formulation and its attribution supported word for word. The
+      chapter labels "a measure that becomes a target stops being a good measure" as the popular
+      paraphrase and attributes it to no one.
+  - id: B19
+    accepted_because: >-
+      The checker found the M x 8-10 bytes estimate supported. "Cheap next to the vectors" is the
+      page's own arithmetic just above it: 4.5M x 1024 x 4 bytes is about 18 GB of vectors against
+      4.5M x 16 x 8-10 bytes, about 0.6-0.7 GB of links.

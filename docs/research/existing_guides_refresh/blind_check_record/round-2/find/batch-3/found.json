@@ -1,0 +1,62 @@
+[
+  {
+    "id": "B18",
+    "page": "production-ai-systems/throughput-levers",
+    "quote": "Make it concrete with a published 8B shape: 32 layers, hidden 4,096, 32 query heads and 8 key/value heads. In 16-bit precision the weights are ~16 GB; on a 24 GB GPU that leaves ~8 GB for KV cache. At a 2,048-token context one request's KV cache is ~0.27 GB, so max_batch_from_memory ≈ 29.",
+    "other_answers": [],
+    "note": "The page calls it 'a published 8B shape' (32 layers, hidden 4,096, 32 query / 8 KV heads) and cites the Llama 3 herd paper, Table 3, in Sources; it does not name Llama 3 in the prose. ~0.27 GB per request, ~29 requests in ~8 GB. Consistent elsewhere: 4,096 tokens -> ~0.54 GB, batch 14; 6,144 tokens -> ~0.8 GB, batch 9; 8-bit weights -> 16 GB budget, batch 59. The ~1.07 GB / batch 7 figure on the same page is for a counterfactual full multi-head attention variant, not the published model."
+  },
+  {
+    "id": "B19",
+    "page": "llm-app-engineering/retrieval-101",
+    "quote": "The graph is cheap next to the vectors: hnswlib's parameter guide estimates its links at roughly M× 8–10 bytes per vector, where M is the links per node.",
+    "other_answers": [],
+    "note": "Worked example in the preceding formula line: 4.5M vectors x 1,024 dims float32 ~= 18 GB of vectors; HNSW links at M=16 ~= 0.6-0.7 GB; ~19 GB total. Consistent with the quote."
+  },
+  {
+    "id": "B20",
+    "page": "llm-app-engineering/finetune-vs-rag-vs-prompt",
+    "quote": "OpenAI's supervised fine-tuning guide reports improvements from 50–100 examples and recommends starting with 50 well-crafted demonstrations — though that platform stops taking new training jobs on December 15, 2026 (see the callout under the bill below). Google Cloud's guide to tuning Gemini models recommends starting with 100 examples, scaling up to thousands if needed, and says the quality of the dataset is far more important than the quantity.",
+    "other_answers": [
+      "I want to run that experiment: LoRA-tune a mid-size model on a curated, PII-scrubbed sample of exchanges (a few hundred to start, more only if the gates show lift), gate it on (1) lift over our current prompted baseline on the support golden set, (2) no regression on general capability, (3) the product quality bar."
+    ],
+    "note": "Quote is from the dated callout (Accessed 7 Dec 2026): OpenAI 50-100 examples, start with 50; Google Cloud start with 100. The funnel bullet's own durable line, 'Start with tens to a hundred or so curated examples and scale with measured lift; quality beats quantity.', agrees. The other_answers passage is the Practice answer's scenario recommendation ('a few hundred to start'), not attributed to vendor guides; the comparison table also says 'tens to thousands of curated examples' for fine-tuning data needed."
+  },
+  {
+    "id": "B21",
+    "page": "llm-app-engineering/why-llm-app-engineering",
+    "quote": "When it fits and repeats, measure long context against retrieval on your own questions — one study found well-resourced long-context models ahead of retrieval on average, with retrieval far cheaper.",
+    "other_answers": [],
+    "note": "Answer: not necessarily; one study found well-resourced long-context models ahead of retrieval on average, retrieval far cheaper; measure on your own questions. demos/llm_claims_demo.json (stuff-the-context explanation) repeats the same claim consistently. The page's other passages say long-context recall can degrade (lost-in-the-middle) but do not claim RAG is more accurate."
+  },
+  {
+    "id": "B22",
+    "page": "llm-app-engineering/finetune-vs-rag-vs-prompt",
+    "quote": "A schema violation is a shape failure, not a behavioral one: turn on the API's structured-output mode first, where it has one (Chapter 1), and fine-tune only what survives inside valid output.",
+    "other_answers": [],
+    "note": "Consistent in pages/llm-app-engineering__prompt-engineering-discipline.txt: 'Where the mode exists, it is the first tool, not an optimization; asking for JSON in the prompt and hoping is the fallback for an API that lacks it.' and in demos/adaptation_decision_demo.json (format-behavior item: correct answer 'Use the API's structured-output mode where it offers one; keep the validator; fine-tune only what survives in valid output'). No contradicting passage found."
+  },
+  {
+    "id": "B23",
+    "page": "llm-app-engineering/rag-in-production",
+    "quote": "Either way no cascade can cut the bill by more than 1/(1−f), however cheap the small model. At f=0.7 and the demo's 80× tier ratio, that is about a 3.2× cut. Published cascades and routers report large cuts at matched quality (up to 98% in one study, over 2× in some cases in another), but the f your small model actually earns is the number to measure.",
+    "other_answers": [
+      "With the tiers 80× apart the blend costs 0.8/80+0.2=0.21 of the bill — a 79% cut, under target with room for the router's own cost."
+    ],
+    "note": "Bound is 1/(1-f); at f=0.7 and 80x tier ratio about 3.2x; published studies up to 98% / over 2x. The other_answers passage (Practice) applies the same formula at f=0.8 for a 79% cut (consistent with the bound, different f), and adds 'even a free small model leaves 0.2B; the escalated fraction caps the savings.'"
+  },
+  {
+    "id": "B24",
+    "page": "llm-app-engineering/advanced-rag",
+    "quote": "an LLM extracts an entity graph from the corpus and pre-writes summaries of each community of related entities",
+    "other_answers": [],
+    "note": "Quote is the Mechanism cell of the Graph-RAG row in the routing-zoo table (a table cell, not a full sentence). Its Price cell: 'an LLM pass over the whole corpus at index time, repeated as it changes'."
+  },
+  {
+    "id": "B25",
+    "page": "llm-app-engineering/chunking-document-representation",
+    "quote": "It is measurable, too: one vendor's published evaluation found chunking strategies differing by up to 9% in recall, with some popular strategies' default settings performing relatively poorly. So measure the chunker on your own questions before you blame, or replace, the embedding model.",
+    "other_answers": [],
+    "note": "Up to 9% recall difference between chunking strategies (one vendor's evaluation). The page gives no numeric comparison with a better embedding model; it says to measure the chunker before blaming or replacing the embedding model, and elsewhere that a split fact is lost before any embedding is computed, 'which is why no amount of model upgrading repairs it.'"
+  }
+]

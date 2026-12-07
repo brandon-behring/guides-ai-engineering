@@ -1,0 +1,65 @@
+[
+  {
+    "id": "B09",
+    "page": "evaluation/benchmark-literacy",
+    "quote": "The Chatbot Arena paper does not rank by online Elo: it fits Bradley–Terry coefficients to the votes, and says they replaced the Elo scores of its earlier interface because they are better for statistical estimation.",
+    "other_answers": [],
+    "note": "The quote answers how votes become a ranking (Bradley-Terry fit, not online Elo). The platform's current name is in a separate dated callout two lines later, not adjacent, so it is not joined to the quote. Verbatim: The platform that the Chatbot Arena paper describes now calls itself Arena (\"formerly LMArena\"); its about page says it was \"previously known as Chatbot Arena\". The landscape table row agrees with the quote: 'crowdsourced pairwise votes, fitted with a Bradley–Terry model'. No conflicting answer found."
+  },
+  {
+    "id": "B10",
+    "page": "evaluation/rag-evaluation",
+    "quote": "The hallucination literature's own split is different: an intrinsic hallucination contradicts the source, and an extrinsic one cannot be verified from it. Both compare the output with its source, so both are Type-I failures here; Type-II, a faithful answer drawn from the wrong context, is a retrieval failure and neither.",
+    "other_answers": [],
+    "note": "Intrinsic = contradicts the source; extrinsic = cannot be verified from it; a retrieval failure (Type-II) is neither. The page still uses 'hallucination' as a mnemonic label for both Type-I and Type-II (heading 'Two hallucinations, opposite fixes'; learning objective 'The Type-I vs Type-II hallucination split that localizes a failure to one half.'), but it never maps a retrieval failure onto intrinsic or extrinsic, so this is not recorded as a different answer."
+  },
+  {
+    "id": "B11",
+    "page": "evaluation/reference-based-vs-free",
+    "quote": "For any task with a programmatic check — code that must pass tests, a math answer, a JSON schema, a SQL query you can execute — an executable verifier is usually the best choice: cheap, deterministic and free of judge bias, provided its checks are themselves audited (test coverage, hidden tests). A verifier inherits every gap in its tests: Chapter 8 dates an audit of a widely used coding benchmark that found flawed test cases in most of the problems it checked, a subset that models often failed to solve.",
+    "other_answers": [],
+    "note": "Answer: free of judge bias, but not unconditionally sound; a verifier inherits the gaps in its tests. The spectrum section agrees: 'Exact match and verifiers are cheap, deterministic and free of judge biases — but they are only as sound as their checks, and they exist only when correctness is checkable.'. No conflicting answer found."
+  },
+  {
+    "id": "B12",
+    "page": "evaluation/data-integrity",
+    "quote": "Temporal holdout: evaluate only on data created after the training cutoff (the idea behind LiveBench, Chapter 8). That makes a set contamination-resistant while it stays newer than the model, not contamination-proof: a stated cutoff can be wrong, and later models train on the items.",
+    "other_answers": [],
+    "note": "Answer: no; a post-cutoff set is contamination-resistant, not contamination-proof. The parametric-memory bullet agrees: 'Test on documents the model is unlikely to have memorized: private, synthetic, or newer than its stated training cutoff (a stated cutoff is a claim, not a guarantee).'. No conflicting answer found."
+  },
+  {
+    "id": "B13",
+    "page": "evaluation/llm-as-judge",
+    "quote": "The documented ones: its verdict can change when you swap the order of the two answers (position bias), it tends to prefer the longer answer (verbosity bias), and it can score its own outputs above others' that human annotators rate as equal (self-preference).",
+    "other_answers": [],
+    "note": "The self-preference definition is the third clause of this one sentence. The bias table gives a shorter, consistent gloss ('prefers its own outputs'; provoked when 'judge = generator model'). No conflicting answer found."
+  },
+  {
+    "id": "B14",
+    "page": "evaluation/benchmark-literacy",
+    "quote": "Goodhart's law, as originally formulated (quoted by Manheim and Garrabrant, 2018), says that \"any observed statistical regularity will tend to collapse once pressure is placed upon it for control purposes.\" Its popular paraphrase — a measure that becomes a target stops being a good measure — is the version that bites here.",
+    "other_answers": [],
+    "note": "First sentence gives Goodhart's original formulation (via Manheim and Garrabrant, 2018); the second marks the 'measure becomes a target' line as a popular paraphrase, not Goodhart's words. No conflicting answer found."
+  },
+  {
+    "id": "B15",
+    "page": "evaluation/data-integrity",
+    "quote": "Canary strings: a unique marker a benchmark embeds in its own published eval files. A corpus builder can drop any document that contains it, and the probability a model assigns to the marker lets you probe whether it trained on the set.",
+    "other_answers": [],
+    "note": "Placed by the benchmark in its own published eval files; used to filter documents from a training corpus and to probe whether a model trained on the set. The following sentence on the page adds the limit (content circulating without the marker escapes both checks). No conflicting answer found."
+  },
+  {
+    "id": "B16",
+    "page": "production-ai-systems/throughput-levers",
+    "quote": "The idea was introduced as iteration-level scheduling by the Orca serving system (OSDI 2022). A later paper, PagedAttention, manages each request's KV cache in pages, borrowing virtual memory's paging from operating systems, so memory is not lost to fragmentation; it reports near-zero waste in KV cache memory.",
+    "other_answers": [],
+    "note": "Orca (OSDI 2022) introduced iteration-level scheduling; PagedAttention added paged KV-cache management that avoids fragmentation (near-zero KV memory waste). No conflicting answer found."
+  },
+  {
+    "id": "B17",
+    "page": "production-ai-systems/latency-anatomy",
+    "quote": "The prompt is processed all at once, which is compute-intensive; the output is generated one token at a time, and each step has to move the whole model's weights, and the KV cache built so far, out of GPU memory, which makes it memory-bound.",
+    "other_answers": [],
+    "note": "Each decode step reads the whole model's weights and the KV cache built so far. The decode_ms docstring and the hardware-assumption paragraph say the same (weights plus KV cache). No conflicting answer found."
+  }
+]
