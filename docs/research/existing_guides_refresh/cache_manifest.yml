@@ -1,0 +1,284 @@
+# Cache manifest — existing_guides_refresh (Wave 1 of the late-2026 rebuild)
+# Content-addressed captures in ~/Claude/research_cache, made with
+# research_toolkit/scripts/cache_source.py (generic User-Agent). "stub" means the page needed
+# JavaScript (Playwright is not installed); the visible text is still in text_path.
+
+schema_version: 2
+topic: existing_guides_refresh
+generated_at: 2026-12-07
+current_as_of: 2026-12-07
+freshness_policy: strict_live
+cache_root: ~/Claude/research_cache
+
+entries:
+- cache_id: cache_bb066b3c92909ebd
+  source_url: https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/
+  fetched_at: 2026-12-07
+  record_type: capture
+  content_type: text/html
+  bytes: 575360
+  sha256: bb066b3c92909ebd42c6dbec42012a651a1bdbffd48ec634b678f33b57705c90
+  raw_path: blobs/sha256/bb066b3c92909ebd42c6dbec42012a651a1bdbffd48ec634b678f33b57705c90
+  text_path: text/sha256/bb066b3c92909ebd42c6dbec42012a651a1bdbffd48ec634b678f33b57705c90.txt
+  metadata_path: metadata/sha256/bb066b3c92909ebd42c6dbec42012a651a1bdbffd48ec634b678f33b57705c90.json
+  restricted: false
+  rights_status: private_use
+  extraction_status: ok
+- cache_id: cache_224cf80953a05064
+  source_url: https://platform.claude.com/docs/en/api/versioning
+  fetched_at: 2026-12-07
+  record_type: capture
+  content_type: text/html
+  bytes: 569824
+  sha256: 224cf80953a05064b843e21754fbce7c97df32041b2d3157451dd91e50c0cc41
+  raw_path: blobs/sha256/224cf80953a05064b843e21754fbce7c97df32041b2d3157451dd91e50c0cc41
+  text_path: text/sha256/224cf80953a05064b843e21754fbce7c97df32041b2d3157451dd91e50c0cc41.txt
+  metadata_path: metadata/sha256/224cf80953a05064b843e21754fbce7c97df32041b2d3157451dd91e50c0cc41.json
+  restricted: false
+  rights_status: private_use
+  extraction_status: ok
+- cache_id: cache_598f6345adefdc83
+  source_url: https://platform.claude.com/docs/en/api/migration-2026-10-21
+  fetched_at: 2026-12-07
+  record_type: capture
+  content_type: text/html
+  bytes: 1219877
+  sha256: 598f6345adefdc830edeaee32755f06179e4c0391aed0159b64401493d517c23
+  raw_path: blobs/sha256/598f6345adefdc830edeaee32755f06179e4c0391aed0159b64401493d517c23
+  text_path: text/sha256/598f6345adefdc830edeaee32755f06179e4c0391aed0159b64401493d517c23.txt
+  metadata_path: metadata/sha256/598f6345adefdc830edeaee32755f06179e4c0391aed0159b64401493d517c23.json
+  restricted: false
+  rights_status: private_use
+  extraction_status: ok
+- cache_id: cache_f29c3d227651af0b
+  source_url: https://developers.openai.com/api/docs/guides/latest-model
+  fetched_at: 2026-12-07
+  record_type: capture
+  content_type: text/html
+  bytes: 429579
+  sha256: f29c3d227651af0b3ac9d95848efae0a0a50abdeb5307e8721b0b36875439401
+  raw_path: blobs/sha256/f29c3d227651af0b3ac9d95848efae0a0a50abdeb5307e8721b0b36875439401
+  text_path: text/sha256/f29c3d227651af0b3ac9d95848efae0a0a50abdeb5307e8721b0b36875439401.txt
+  metadata_path: metadata/sha256/f29c3d227651af0b3ac9d95848efae0a0a50abdeb5307e8721b0b36875439401.json
+  restricted: false
+  rights_status: private_use
+  extraction_status: ok
+- cache_id: cache_e2523498781ee62c
+  source_url: https://aistudio.google.com/docs/whats-new-gemini-3.6
+  fetched_at: 2026-12-07
+  record_type: capture
+  content_type: text/html
+  bytes: 62722
+  sha256: e2523498781ee62c01e97f6c92e0a4017b5f8a976d6f639037d1a95af6413c5e
+  raw_path: blobs/sha256/e2523498781ee62c01e97f6c92e0a4017b5f8a976d6f639037d1a95af6413c5e
+  text_path: text/sha256/e2523498781ee62c01e97f6c92e0a4017b5f8a976d6f639037d1a95af6413c5e.txt
+  metadata_path: metadata/sha256/e2523498781ee62c01e97f6c92e0a4017b5f8a976d6f639037d1a95af6413c5e.json
+  restricted: false
+  rights_status: private_use
+  extraction_status: stub
+  extraction_warnings:
+    - "JS-shell stub detected (no Playwright escalation): contains JS-required marker '<noscript>'"
+  escalation_reason: contains JS-required marker '<noscript>'
+- cache_id: cache_c4a68ede63fe4f10
+  source_url: https://modelcontextprotocol.io/specification/2026-07-28/changelog
+  fetched_at: 2026-12-07
+  record_type: capture
+  content_type: text/html
+  bytes: 175623
+  sha256: c4a68ede63fe4f10ee208047673f58126ce35e90c139044f632bc1200b8668d8
+  raw_path: blobs/sha256/c4a68ede63fe4f10ee208047673f58126ce35e90c139044f632bc1200b8668d8
+  text_path: text/sha256/c4a68ede63fe4f10ee208047673f58126ce35e90c139044f632bc1200b8668d8.txt
+  metadata_path: metadata/sha256/c4a68ede63fe4f10ee208047673f58126ce35e90c139044f632bc1200b8668d8.json
+  restricted: false
+  rights_status: private_use
+  extraction_status: ok
+  http_last_modified: Sun, 06 Dec 2026 19:16:48 GMT
+- cache_id: cache_fe30c1d253eb77c5
+  source_url: https://modelcontextprotocol.io/specification/versioning
+  fetched_at: 2026-12-07
+  record_type: capture
+  content_type: text/html
+  bytes: 146539
+  sha256: fe30c1d253eb77c5e7ecd8183c906ff0f00a472e4f7e9d3bf336f0b0bafb16a0
+  raw_path: blobs/sha256/fe30c1d253eb77c5e7ecd8183c906ff0f00a472e4f7e9d3bf336f0b0bafb16a0
+  text_path: text/sha256/fe30c1d253eb77c5e7ecd8183c906ff0f00a472e4f7e9d3bf336f0b0bafb16a0.txt
+  metadata_path: metadata/sha256/fe30c1d253eb77c5e7ecd8183c906ff0f00a472e4f7e9d3bf336f0b0bafb16a0.json
+  restricted: false
+  rights_status: private_use
+  extraction_status: ok
+  http_last_modified: Sun, 06 Dec 2026 19:16:45 GMT
+- cache_id: cache_1b49317284525d1f
+  source_url: https://www.anthropic.com/candidate-ai-guidance
+  fetched_at: 2026-12-07
+  record_type: capture
+  content_type: text/html
+  bytes: 163541
+  sha256: 1b49317284525d1f470569fc63d7f029499d31e73407ce09416dd017e26480d6
+  raw_path: blobs/sha256/1b49317284525d1f470569fc63d7f029499d31e73407ce09416dd017e26480d6
+  text_path: text/sha256/1b49317284525d1f470569fc63d7f029499d31e73407ce09416dd017e26480d6.txt
+  metadata_path: metadata/sha256/1b49317284525d1f470569fc63d7f029499d31e73407ce09416dd017e26480d6.json
+  restricted: false
+  rights_status: private_use
+  extraction_status: ok
+- cache_id: cache_12bc536b2448f9c9
+  source_url: https://felixrieseberg.com/hunger-beats-tenure-advice-for-junior-engineers/
+  fetched_at: 2026-12-07
+  record_type: capture
+  content_type: text/html
+  bytes: 26019
+  sha256: 12bc536b2448f9c94016175e98b84cf80592371edb60af0bb872a5010ac8321f
+  raw_path: blobs/sha256/12bc536b2448f9c94016175e98b84cf80592371edb60af0bb872a5010ac8321f
+  text_path: text/sha256/12bc536b2448f9c94016175e98b84cf80592371edb60af0bb872a5010ac8321f.txt
+  metadata_path: metadata/sha256/12bc536b2448f9c94016175e98b84cf80592371edb60af0bb872a5010ac8321f.json
+  restricted: false
+  rights_status: private_use
+  extraction_status: stub
+  extraction_warnings:
+    - "JS-shell stub detected (no Playwright escalation): contains JS-required marker '<noscript>'"
+  escalation_reason: contains JS-required marker '<noscript>'
+  published_online: 2026-10-27
+  http_etag: W/"65a3-m/eUx+WuBocZa/7lM9cRJclSI+I"
+- cache_id: cache_5766459f17281fae
+  source_url: https://newsletter.pragmaticengineer.com/p/how-anthropic-builds-software-in
+  fetched_at: 2026-12-07
+  record_type: capture
+  content_type: text/html
+  bytes: 337018
+  sha256: 5766459f17281faef38f6b85e93dba35b9bc12e4ba149386100cf8a8eb172586
+  raw_path: blobs/sha256/5766459f17281faef38f6b85e93dba35b9bc12e4ba149386100cf8a8eb172586
+  text_path: text/sha256/5766459f17281faef38f6b85e93dba35b9bc12e4ba149386100cf8a8eb172586.txt
+  metadata_path: metadata/sha256/5766459f17281faef38f6b85e93dba35b9bc12e4ba149386100cf8a8eb172586.json
+  restricted: false
+  rights_status: private_use
+  extraction_status: stub
+  extraction_warnings:
+    - "JS-shell stub detected (no Playwright escalation): contains JS-required marker '<noscript>'"
+  escalation_reason: contains JS-required marker '<noscript>'
+- cache_id: cache_52d55b7dd694ce3c
+  source_url: https://www.greenhouse.com/blog/2026-candidate-ai-interview-report
+  fetched_at: 2026-12-07
+  record_type: capture
+  content_type: text/html
+  bytes: 225214
+  sha256: 52d55b7dd694ce3c6f5230a8ca9504f52917afb10041d40f06863ddebd426378
+  raw_path: blobs/sha256/52d55b7dd694ce3c6f5230a8ca9504f52917afb10041d40f06863ddebd426378
+  text_path: text/sha256/52d55b7dd694ce3c6f5230a8ca9504f52917afb10041d40f06863ddebd426378.txt
+  metadata_path: metadata/sha256/52d55b7dd694ce3c6f5230a8ca9504f52917afb10041d40f06863ddebd426378.json
+  restricted: false
+  rights_status: private_use
+  extraction_status: ok
+  http_last_modified: Fri, 04 Dec 2026 12:24:24 GMT
+- cache_id: cache_a73630e5518447c5
+  source_url: https://blog.janestreet.com/software-engineering-interviews-are-changing-a-little/
+  fetched_at: 2026-12-07
+  record_type: capture
+  content_type: text/html
+  bytes: 32175
+  sha256: a73630e5518447c50ff10174222faa3e6dd13c00307726515ed7efb7e2731a10
+  raw_path: blobs/sha256/a73630e5518447c50ff10174222faa3e6dd13c00307726515ed7efb7e2731a10
+  text_path: text/sha256/a73630e5518447c50ff10174222faa3e6dd13c00307726515ed7efb7e2731a10.txt
+  metadata_path: metadata/sha256/a73630e5518447c50ff10174222faa3e6dd13c00307726515ed7efb7e2731a10.json
+  restricted: false
+  rights_status: private_use
+  extraction_status: ok
+  http_etag: "6b16d129-7daf"
+  http_last_modified: Mon, 07 Dec 2026 15:30:49 GMT
+- cache_id: cache_cb99d59b4fecd3b5
+  source_url: https://arxiv.org/abs/2610.24206
+  fetched_at: 2026-12-07
+  record_type: capture
+  content_type: text/html
+  bytes: 42197
+  sha256: cb99d59b4fecd3b5c93a62640ebaacba0d5bd9ecc4d8412c8d1935c60f22363d
+  raw_path: blobs/sha256/cb99d59b4fecd3b5c93a62640ebaacba0d5bd9ecc4d8412c8d1935c60f22363d
+  text_path: text/sha256/cb99d59b4fecd3b5c93a62640ebaacba0d5bd9ecc4d8412c8d1935c60f22363d.txt
+  metadata_path: metadata/sha256/cb99d59b4fecd3b5c93a62640ebaacba0d5bd9ecc4d8412c8d1935c60f22363d.json
+  restricted: false
+  rights_status: private_use
+  extraction_status: ok
+  published_online: 2026-10-16
+  http_last_modified: Fri, 13 Nov 2026 01:48:31 GMT
+- cache_id: cache_fe45df7a7b4813ff
+  source_url: https://www.tekedia.com/google-expands-ai-powered-hiring-tests-making-ai-fluency-mandatory-for-software-engineers/
+  fetched_at: 2026-12-07
+  record_type: capture
+  content_type: text/html
+  bytes: 304199
+  sha256: fe45df7a7b4813ff6349f1efa74503363f16d20cf5362167858d6ce4cd79889c
+  raw_path: blobs/sha256/fe45df7a7b4813ff6349f1efa74503363f16d20cf5362167858d6ce4cd79889c
+  text_path: text/sha256/fe45df7a7b4813ff6349f1efa74503363f16d20cf5362167858d6ce4cd79889c.txt
+  metadata_path: metadata/sha256/fe45df7a7b4813ff6349f1efa74503363f16d20cf5362167858d6ce4cd79889c.json
+  restricted: false
+  rights_status: private_use
+  extraction_status: stub
+  extraction_warnings:
+    - "JS-shell stub detected (no Playwright escalation): contains JS-required marker '<noscript>'"
+  escalation_reason: contains JS-required marker '<noscript>'
+  published_online: 2026-10-20
+- cache_id: cache_a11b4cd2e0308236
+  source_url: https://metr.org/blog/2026-11-20-q4-2026-capability-update/
+  fetched_at: 2026-12-07
+  record_type: capture
+  content_type: text/html
+  bytes: 745856
+  sha256: a11b4cd2e0308236cae1b80a9fe9cd649a0c7f0e5cb5aeb73105e0fbbdf20127
+  raw_path: blobs/sha256/a11b4cd2e0308236cae1b80a9fe9cd649a0c7f0e5cb5aeb73105e0fbbdf20127
+  text_path: text/sha256/a11b4cd2e0308236cae1b80a9fe9cd649a0c7f0e5cb5aeb73105e0fbbdf20127.txt
+  metadata_path: metadata/sha256/a11b4cd2e0308236cae1b80a9fe9cd649a0c7f0e5cb5aeb73105e0fbbdf20127.json
+  restricted: false
+  rights_status: private_use
+  extraction_status: ok
+  http_etag: "39c60f6ca6f9d523fe4c101085223dbd-ssl"
+- cache_id: cache_4710f6d5f27e0570
+  source_url: https://platform.claude.com/docs/en/about-claude/pricing
+  fetched_at: 2026-12-07
+  record_type: capture
+  content_type: text/html
+  bytes: 794117
+  sha256: 4710f6d5f27e0570b23609304a8e888146cbf921e1dacfb3effea68237bdfec1
+  raw_path: blobs/sha256/4710f6d5f27e0570b23609304a8e888146cbf921e1dacfb3effea68237bdfec1
+  text_path: text/sha256/4710f6d5f27e0570b23609304a8e888146cbf921e1dacfb3effea68237bdfec1.txt
+  metadata_path: metadata/sha256/4710f6d5f27e0570b23609304a8e888146cbf921e1dacfb3effea68237bdfec1.json
+  restricted: false
+  rights_status: private_use
+  extraction_status: ok
+- cache_id: cache_6a9ec08782563220
+  source_url: https://platform.claude.com/docs/en/models/opus-5-5/migration-guide
+  fetched_at: 2026-12-07
+  record_type: capture
+  content_type: text/html
+  bytes: 1292379
+  sha256: 6a9ec087825632205fe0b1a9f00f11da8ab4e792239f345c42cc454e61782697
+  raw_path: blobs/sha256/6a9ec087825632205fe0b1a9f00f11da8ab4e792239f345c42cc454e61782697
+  text_path: text/sha256/6a9ec087825632205fe0b1a9f00f11da8ab4e792239f345c42cc454e61782697.txt
+  metadata_path: metadata/sha256/6a9ec087825632205fe0b1a9f00f11da8ab4e792239f345c42cc454e61782697.json
+  restricted: false
+  rights_status: private_use
+  extraction_status: ok
+- cache_id: cache_41d4fdcb0ee083ee
+  source_url: https://developers.openai.com/api/docs/models
+  fetched_at: 2026-12-07
+  record_type: capture
+  content_type: text/html
+  bytes: 425617
+  sha256: 41d4fdcb0ee083ee499e0eccf157c01d2f484b88568e75884f769689c88a5d51
+  raw_path: blobs/sha256/41d4fdcb0ee083ee499e0eccf157c01d2f484b88568e75884f769689c88a5d51
+  text_path: text/sha256/41d4fdcb0ee083ee499e0eccf157c01d2f484b88568e75884f769689c88a5d51.txt
+  metadata_path: metadata/sha256/41d4fdcb0ee083ee499e0eccf157c01d2f484b88568e75884f769689c88a5d51.json
+  restricted: false
+  rights_status: private_use
+  extraction_status: ok
+- cache_id: cache_76c8ed38fa8b48df
+  source_url: https://checkr.com/resources/articles/hiring-hoax-manager-survey-2026
+  fetched_at: 2026-12-07
+  record_type: capture
+  content_type: text/html
+  bytes: 497181
+  sha256: 76c8ed38fa8b48df6b160c5425bfb608bdb3f767dc8c3519be7a7cc80e67c124
+  raw_path: blobs/sha256/76c8ed38fa8b48df6b160c5425bfb608bdb3f767dc8c3519be7a7cc80e67c124
+  text_path: text/sha256/76c8ed38fa8b48df6b160c5425bfb608bdb3f767dc8c3519be7a7cc80e67c124.txt
+  metadata_path: metadata/sha256/76c8ed38fa8b48df6b160c5425bfb608bdb3f767dc8c3519be7a7cc80e67c124.json
+  restricted: false
+  rights_status: private_use
+  extraction_status: ok
+  http_etag: "8jh3b1v6rhanjg"

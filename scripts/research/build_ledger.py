@@ -1,0 +1,297 @@
+#!/usr/bin/env python3
+"""Build a strict-live v3 evidence ledger from a hand-written claims file.
+
+A guide's ledger folder (``docs/research/<topic>/``) holds:
+
+- ``claims.yml`` (written by hand): each perishable claim the guides make, the chapters that make
+  it, and the verbatim excerpts of cached pages that support it;
+- ``cache_manifest.yml``: the cached captures (from ``research_toolkit/scripts/cache_source.py``).
+
+This script writes, from those two files:
+
+- ``evidence_ledger.yml`` (schema_version 3): one entry per (url, excerpt), each support link a
+  ``verbatim_match`` with an ``excerpt_anchor`` (byte offsets plus sha256 of the span), computed by
+  ``research_toolkit/scripts/build_excerpt_anchor.py`` and self-verified by it;
+- ``claim_graph.jsonl``: one ``claim`` record per claim, whose text the citation audit uses for its
+  relevance check.
+
+``/citation-audit`` (``research_toolkit/scripts/verify_citations.py <folder>``) then re-checks every
+anchor. A URL missing from the manifest, an excerpt not found in the cached text, or a duplicate
+claim id stops the build with every problem listed; nothing is written.
+
+claims.yml shape::
+
+    schema_version: 1
+    topic: existing_guides_refresh
+    claims:
+      - id: claim_swebv_stopped            # unique; prefix claim_
+        text: "OpenAI stopped reporting SWE-bench Verified scores ..."
+        family: benchmarks                 # free label for grouping
+        chapters: [evaluation/08-benchmark-literacy]
+        evidence:
+          - url: https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/
+            excerpt: "This is why we have stopped reporting SWE-bench Verified scores, ..."
+            occurrence: 1                  # optional: which match, when the text repeats
+            source_type: vendor            # research_toolkit enum
+            source_quality: primary        # primary | official | secondary
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import subprocess
+import sys
+from datetime import date
+from pathlib import Path
+from typing import Any
+
+import yaml
+
+TOOLKIT = Path.home() / "Claude" / "research_toolkit" / "scripts" / "build_excerpt_anchor.py"
+SOURCE_TYPES = frozenset(
+    {
+        "paper",
+        "dataset",
+        "repo",
+        "vendor",
+        "standard",
+        "policy",
+        "benchmark",
+        "leaderboard",
+        "blog",
+        "api",
+        "other",
+    }
+)
+SOURCE_QUALITIES = frozenset({"primary", "official", "secondary"})
+
+
+def load_claims(path: Path) -> dict[str, Any]:
+    """Read claims.yml and check its shape; raise ValueError listing every problem.
+
+    Examples
+    --------
+    >>> import tempfile
+    >>> f = Path(tempfile.mkdtemp()) / "claims.yml"
+    >>> _ = f.write_text("schema_version: 1\\ntopic: t\\nclaims: []\\n")
+    >>> load_claims(f)["topic"]
+    't'
+    """
+    if not path.is_file():
+        raise ValueError(f"claims file not found: {path}")
+    data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    if not isinstance(data, dict) or data.get("schema_version") != 1 or not data.get("topic"):
+        raise ValueError(f"{path}: needs schema_version: 1, a topic and a claims list")
+    problems: list[str] = []
+    seen: set[str] = set()
+    for i, claim in enumerate(data.get("claims") or []):
+        loc = f"{path.name}: claims[{i}]"
+        cid = claim.get("id") if isinstance(claim, dict) else None
+        if not isinstance(cid, str) or not cid.startswith("claim_"):
+            problems.append(f"{loc}: id must be a string starting with claim_")
+            continue
+        if cid in seen:
+            problems.append(f"{loc}: duplicate id {cid}")
+        seen.add(cid)
+        if not str(claim.get("text", "")).strip():
+            problems.append(f"{loc} ({cid}): text is empty")
+        if not claim.get("evidence"):
+            problems.append(f"{loc} ({cid}): no evidence")
+        for j, ev in enumerate(claim.get("evidence") or []):
+            eloc = f"{loc} ({cid}).evidence[{j}]"
+            if not str(ev.get("url", "")).startswith(("https://", "http://")):
+                problems.append(f"{eloc}: url must be http(s)")
+            if not str(ev.get("excerpt", "")).strip():
+                problems.append(f"{eloc}: excerpt is empty")
+            if ev.get("source_type") not in SOURCE_TYPES:
+                problems.append(f"{eloc}: source_type must be one of {sorted(SOURCE_TYPES)}")
+            if ev.get("source_quality") not in SOURCE_QUALITIES:
+                problems.append(f"{eloc}: source_quality must be one of {sorted(SOURCE_QUALITIES)}")
+    if problems:
+        raise ValueError("\n".join(problems))
+    return data
+
+
+def load_manifest(path: Path) -> dict[str, dict[str, Any]]:
+    """Return {source_url: manifest entry}; the newest capture wins when a URL repeats.
+
+    Examples
+    --------
+    >>> import tempfile
+    >>> f = Path(tempfile.mkdtemp()) / "m.yml"
+    >>> _ = f.write_text("entries:\\n- {cache_id: c1, source_url: 'https://a', fetched_at: 2026-01-01}\\n")
+    >>> load_manifest(f)["https://a"]["cache_id"]
+    'c1'
+    """
+    if not path.is_file():
+        raise ValueError(f"cache manifest not found: {path}")
+    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    by_url: dict[str, dict[str, Any]] = {}
+    for entry in data.get("entries") or []:
+        url = entry.get("source_url")
+        if url and (
+            url not in by_url or str(entry["fetched_at"]) >= str(by_url[url]["fetched_at"])
+        ):
+            by_url[url] = entry
+    return by_url
+
+
+def anchor(manifest: Path, cache_id: str, excerpt: str, occurrence: int | None) -> dict[str, Any]:
+    """Return the excerpt_anchor for *excerpt* in a cached capture; raise ValueError if not found.
+
+    Runs research_toolkit's build_excerpt_anchor.py, which verifies the anchor it emits.
+
+    Examples
+    --------
+    >>> anchor(Path("/nonexistent.yml"), "c", "x", None)  # doctest: +IGNORE_EXCEPTION_DETAIL
+    Traceback (most recent call last):
+    ValueError: ...
+    """
+    if not TOOLKIT.is_file():
+        raise ValueError(f"research_toolkit not found at {TOOLKIT}")
+    cmd = [
+        sys.executable,
+        str(TOOLKIT),
+        str(manifest),
+        "--cache-id",
+        cache_id,
+        "--json",
+        "--excerpt",
+        excerpt,
+    ]
+    if occurrence:
+        cmd += ["--occurrence", str(occurrence)]
+    run = subprocess.run(cmd, capture_output=True, text=True)
+    if run.returncode != 0:
+        raise ValueError((run.stderr or run.stdout).strip())
+    out = json.loads(run.stdout)
+    return out.get("excerpt_anchor", out)
+
+
+def build(folder: Path, today: str) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    """Return (evidence ledger, claim records) for *folder*; raise ValueError listing all problems.
+
+    Examples
+    --------
+    >>> import tempfile
+    >>> d = Path(tempfile.mkdtemp())
+    >>> _ = (d / "claims.yml").write_text("schema_version: 1\\ntopic: t\\nclaims: []\\n")
+    >>> _ = (d / "cache_manifest.yml").write_text("entries: []\\n")
+    >>> ledger, records = build(d, "2026-12-07")
+    >>> ledger["schema_version"], ledger["entries"], records
+    (3, [], [])
+    """
+    claims_doc = load_claims(folder / "claims.yml")
+    manifest_path = folder / "cache_manifest.yml"
+    by_url = load_manifest(manifest_path)
+    topic = claims_doc["topic"]
+    entries: dict[tuple[str, str, int], dict[str, Any]] = {}
+    problems: list[str] = []
+    records: list[dict[str, Any]] = []
+    for claim in claims_doc.get("claims") or []:
+        records.append(
+            {
+                "record_type": "claim",
+                "id": claim["id"],
+                "text": claim["text"].strip(),
+                "topic": topic,
+                "family": claim.get("family", ""),
+                "chapters": claim.get("chapters", []),
+            }
+        )
+        for ev in claim["evidence"]:
+            cached = by_url.get(ev["url"])
+            if cached is None:
+                problems.append(
+                    f"{claim['id']}: {ev['url']} is not in cache_manifest.yml (cache it)"
+                )
+                continue
+            key = (ev["url"], ev["excerpt"], int(ev.get("occurrence") or 0))
+            if key not in entries:
+                try:
+                    anc = anchor(
+                        manifest_path, cached["cache_id"], ev["excerpt"], ev.get("occurrence")
+                    )
+                except ValueError as exc:
+                    problems.append(f"{claim['id']}: {ev['url']}: {exc}")
+                    continue
+                entries[key] = {
+                    "source_url": ev["url"],
+                    "source_type": ev["source_type"],
+                    "source_quality": ev["source_quality"],
+                    "retrieved_at": str(cached["fetched_at"]),
+                    "verification_method": "cached_body",
+                    "cache_ids": [cached["cache_id"]],
+                    "supports": [],
+                    "excerpt": ev["excerpt"],
+                    "rights_status": "private_use",
+                    "_anchor": anc,
+                }
+            entries[key]["supports"].append(
+                {
+                    "claim_id": claim["id"],
+                    "field_path": f"claims[{claim['id']}].text",
+                    "evidence_role": "supports",
+                    "evidence_role_strength": "full",
+                    "extraction_method": "verbatim_match",
+                    "link_confidence": 0.95,
+                    "excerpt_anchor": entries[key]["_anchor"],
+                }
+            )
+    if problems:
+        raise ValueError("\n".join(problems))
+    ledger_entries = []
+    for n, entry in enumerate(entries.values(), start=1):
+        entry.pop("_anchor")
+        ledger_entries.append({"evidence_id": f"ev_{topic}_{n:04d}", **entry})
+    ledger = {
+        "schema_version": 3,
+        "topic": topic,
+        "generated_at": today,
+        "current_as_of": today,
+        "freshness_policy": "strict_live",
+        "entries": ledger_entries,
+    }
+    return ledger, records
+
+
+def main(argv: list[str] | None = None) -> int:
+    """Build and write the ledger and claim graph for a folder; print a summary or every problem.
+
+    Examples
+    --------
+    >>> main(["/nonexistent-folder"])  # doctest: +ELLIPSIS
+    2
+    """
+    parser = argparse.ArgumentParser(description="Build evidence_ledger.yml from claims.yml.")
+    parser.add_argument("folder", type=Path, help="ledger folder, e.g. docs/research/<topic>")
+    parser.add_argument("--date", default=date.today().isoformat(), help="generated_at date")
+    args = parser.parse_args(argv)
+    try:
+        ledger, records = build(args.folder, args.date)
+    except ValueError as exc:
+        print(f"build-ledger: {exc}", file=sys.stderr)
+        return 2
+    header = (
+        f"# Evidence ledger — {ledger['topic']}. GENERATED by scripts/research/build_ledger.py from\n"
+        "# claims.yml + cache_manifest.yml; edit claims.yml and rerun, never this file.\n\n"
+    )
+    (args.folder / "evidence_ledger.yml").write_text(
+        header + yaml.safe_dump(ledger, sort_keys=False, allow_unicode=True, width=100),
+        encoding="utf-8",
+    )
+    (args.folder / "claim_graph.jsonl").write_text(
+        "".join(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n" for r in records),
+        encoding="utf-8",
+    )
+    links = sum(len(e["supports"]) for e in ledger["entries"])
+    print(
+        f"build-ledger: {len(records)} claims, {len(ledger['entries'])} evidence entries, "
+        f"{links} anchored links -> {args.folder}"
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
