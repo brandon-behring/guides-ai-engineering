@@ -57,6 +57,15 @@ REQUIRED_KEYS = (
 )  # fmt: skip
 FRESHNESS = {"experimental-result", "literature-survey", "theoretical", "reference"}
 VOLATILITY = {"stable-principle", "architectural-pattern", "feature-surface"}
+# The content schema's enums (src/content.config.ts): a value outside them fails the build.
+ENUMS = {
+    "mode": {"tutorial", "how-to", "reference", "explanation"},
+    "target": {"retention", "transfer", "both"},
+    "ordering": {"concept-first", "problem-first", "construction-first"},
+    "commitment": {"long-lived", "frozen", "career-stage"},
+}
+PARADIGMS = {"default", "udl", "srl", "andragogy"}
+BLOOM = {"define", "explain", "calculate", "compare", "analyze", "design"}
 DIMENSIONS = ("Technical Correctness", "Trade-off Awareness", "Evaluation Rigor", "Communication")
 FRONT_MATTER = re.compile(r"\A﻿?---[ \t]*\r?\n(.*?)\r?\n---[ \t]*(?:\r?\n|\Z)", re.S)
 ANCHOR = re.compile(r"\{\s*/\*\s*anchor:\s*([^\s*]+)\s*\*/\s*\}")
@@ -174,6 +183,14 @@ def check_front_matter(front: dict[str, Any], path: Path, require_draft: bool) -
         problems.append(f"freshness {front['freshness']!r} not in {sorted(FRESHNESS)}")
     if "volatility" in front and front["volatility"] not in VOLATILITY:
         problems.append(f"volatility {front['volatility']!r} not in {sorted(VOLATILITY)}")
+    for key, allowed in ENUMS.items():
+        if key in front and front[key] not in allowed:
+            problems.append(f"{key} {front[key]!r} not in {sorted(allowed)}")
+    paradigms = front.get("paradigms")
+    if "paradigms" in front and not (
+        isinstance(paradigms, list) and all(x in PARADIGMS for x in paradigms)
+    ):
+        problems.append(f"paradigms {paradigms!r} must be a list drawn from {sorted(PARADIGMS)}")
     if require_draft and front.get("draft") is not True:
         problems.append(f"draft is {front.get('draft')!r}; a new chapter must be draft: true")
     los = front.get("los")
@@ -186,6 +203,13 @@ def check_front_matter(front: dict[str, Any], path: Path, require_draft: bool) -
             row_id = row.get("id") if isinstance(row, dict) else None
             if not (isinstance(row_id, str) and pattern.match(row_id)):
                 problems.append(f"los id {row_id!r} does not match {prefix}-{chapter}.<n>")
+            if not isinstance(row, dict):
+                continue
+            if row.get("bloom") not in BLOOM:
+                problems.append(f"los {row_id}: bloom {row.get('bloom')!r} not in {sorted(BLOOM)}")
+            for key in ("statement", "anchor"):
+                if not (isinstance(row.get(key), str) and row[key].strip()):
+                    problems.append(f"los {row_id}: missing or empty {key!r}")
     return problems
 
 

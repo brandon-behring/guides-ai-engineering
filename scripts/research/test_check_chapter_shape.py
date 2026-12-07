@@ -190,6 +190,15 @@ class ChapterShapeTest(unittest.TestCase):
         )
         self.assert_problem(FRONT.replace("LOOP-2.2", "LOOP-3.2") + BODY, "'LOOP-3.2'")
 
+    def test_schema_enums(self) -> None:
+        self.assert_problem(FRONT.replace("bloom: design", "bloom: apply") + BODY, "bloom 'apply'")
+        self.assert_problem(
+            FRONT.replace("mode: tutorial", "mode: lecture") + BODY, "mode 'lecture'"
+        )
+        self.assert_problem(FRONT.replace("[default]", "[default, other]") + BODY, "paradigms")
+        text = FRONT.replace('statement: "s", anchor: how-to-ask', "anchor: how-to-ask")
+        self.assert_problem(text + BODY, "missing or empty 'statement'")
+
     def test_dangling_objective(self) -> None:
         text = FRONT + BODY.replace("{/* anchor: how-to-ask */}\n", "")
         self.assert_problem(text, "los anchor 'how-to-ask' has no")

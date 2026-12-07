@@ -22,7 +22,7 @@ jane-street	\bJane Street\b	company
 shopify	\bShopify\b	company	
 databricks	\bDatabricks\b	company	
 sierra	\bSierra\b	company	
-perplexity-co	\bPerplexity(?:'s| AI\b)	company	The company only; perplexity the metric is fine.
+perplexity-co	\bPerplexity\b(?! (?:measures|is|was|of|on|scores?|falls|drops|rises)\b)	company	The company. Perplexity the metric (lowercase, or "Perplexity measures/is/of ...") is fine.
 xai	\bxAI\b	company	
 mistral	\bMistral\b	company	Company and its models.
 cohere	\bCohere\b	company	Capitalized: the company, not the verb.
@@ -51,6 +51,6 @@ gpt-api-ids	\bgpt-\d	model	Lower-case API ids, which the capitalised gpt row mis
 vector-db-vendors	\bPinecone\b|\bWeaviate\b|\bQdrant\b|\bMilvus\b	product	Vector-database products; teach the index and the trade-off.
 llm-frameworks	\bLangChain\b|\bLangGraph\b|\bCrewAI\b|\bLlamaIndex\b|\bPyTorch\b	product	Fast-moving application frameworks.
 press-secondary	\bTechRadar\b|\bTekedia\b|\bTechCrunch\b|\bITPro\b|\bAOL\b|\bPragmatic Engineer\b|\bFortune\b|\bPR Wire\b|\bFirst Round Review\b|\bFirst Round\'s\b	company	Publishers of secondary reports; cite them inside a callout, labelled secondary.
-hiring-employers	\bAnysphere\b|\bApplied Intuition\b|\bAssembled\b(?=\'s| says| asks| post| blog)|\bBlackRock\b|\bCerebras\b|\bElicit\b|\bGitLab\b|\bMercury\b|\bNew Relic\b|\bRed Hat\b|\bSnowflake\b|\bSonar\b|\bWayfair\b|\bWTW\b|\bY Combinator\b|\bPalantir\b|\bIronclad\b|\bElevenLabs\b|\bTolan\b|\bPortola\b	company	Employers whose candidate pages or hiring posts Guide 5 cites. A sentence that opens with the verb Elicit needs rewording or names-ok.
-hiring-products	\bChakra\b|\bCosmo\b|\bZara\b|\bNextGen\b|\bProctor Mode\b|\bSkills Intelligence\b|\bCoderPad Qualify\b|\bAI Assist\b|\bAgent OS\b|\bColab\b|\bZoom\b(?! (?:in|out)\b)	product	Hiring-platform and meeting products. "AI fluency" stays durable.
-hiring-law	\bLocal Law 144\b|\bVideo Interview Act\b|\bAI Act\b|\bDigital Omnibus\b|\bHuman Rights Act\b	law	Statutes on AI in hiring; their duties and effective dates change. Name them inside a callout with reminder="source".
+hiring-employers	\bAnysphere\b|\bApplied Intuition\b|\bAssembled\b(?=\'s| says| asks| post| blog)|\bBlackRock\b|\bCerebras\b|\bElicit\b|\bGitLab\b|\bMercury\b|\bNew Relic\b|\bRed Hat\b|\bSnowflake\b|\bSonar\b|\bWayfair\b|\bWTW\b|\bY Combinator\b|\bPalantir\b|\bIronclad\b|\bElevenLabs\b|\bTolans?\b|\bPortola\b|\bFAANG\b	company	Employers whose candidate pages or hiring posts Guide 5 cites. A sentence that opens with the verb Elicit needs rewording or names-ok.
+hiring-products	\bChakra\b|\bCosmo\b|\bZara\b|\bNextGen\b|\bProctor Mode\b|\bSkills Intelligence\b|\bCoderPad Qualify\b|\bAI Assist\b|\bAgent OS\b|\bColab\b|\bZoom\b(?! (?:in|out)\b)|\bVS Code\b|\bSpike Round\b|\bBar Raiser\b	product	Hiring-platform and meeting products. "AI fluency" stays durable.
+hiring-law	\bLocal Law 144\b|\bVideo Interview Act\b|\bAI Act\b|\bDigital Omnibus\b|\bHuman Rights Act\b|\bAEDTs?\b|\bDCWP\b|\bDepartment of Consumer and Worker Protection\b	law	Statutes on AI in hiring; their duties and effective dates change. Name them inside a callout with reminder="source".

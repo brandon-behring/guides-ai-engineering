@@ -76,6 +76,7 @@ class PatternTests(unittest.TestCase):
             "GPT-4o is": "gpt",
             "o3-mini is": "o-series",
             "Perplexity's guide says": "perplexity-co",
+            "Perplexity runs a recorded round": "perplexity-co",
             "with Copilot, Cursor, or": "coding-products",
             "a CoderPad round": "hiring-platforms",
             "Indeed's data shows": "hiring-platforms",
@@ -86,6 +87,10 @@ class PatternTests(unittest.TestCase):
             "on Zoom so it is recorded": "hiring-products",
             "New York City's Local Law 144": "hiring-law",
             "the EU AI Act lists": "hiring-law",
+            "the FAANG companies": "hiring-employers",
+            "in VS Code": "hiring-products",
+            "an AEDT under the rule": "hiring-law",
+            "Tolans.com says": "hiring-employers",
         }
         for text, nid in caught.items():
             self.assertIn(nid, hit_ids(text), text)
@@ -94,6 +99,8 @@ class PatternTests(unittest.TestCase):
         for text in (
             "Meta-evaluation checks the judge.",
             "Perplexity measures how surprised the model is.",
+            "Perplexity is the exponentiated loss.",
+            "Perplexity of 12 on held-out text.",
             "Cursor position and Cursor-based pagination.",
             "the arguments cohere into one design",
             "GPT-3 showed in-context learning.",
