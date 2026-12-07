@@ -3,11 +3,22 @@ title: "Agents and tool use: the loop that decides"
 slug: agents-tool-use
 part: 2
 chapter: 8
-description: "An agent is a loop in which the model decides what happens next — which makes control flow, cost, and failure all stochastic. Build the loop with its guards (budgets, loop detection, errors-as-observations), learn tool design as the reliability lever, gate the writes, and earn the judgment call interviews actually probe: when an agent is the wrong answer."
+description: "An agent is a loop in which the model decides what happens next — which makes control flow, cost, and failure all stochastic. Build the loop with its guards (budgets, loop detection, errors-as-observations), learn tool design as the reliability lever, gate the writes, and earn the judgment call that matters as much as the build: when an agent is the wrong answer."
 freshness: literature-survey
-last_verified: 2026-06-10
+volatility: architectural-pattern
+last_verified: 2026-12-07
 tags: [llm-app-engineering, agents, tool-use, react, mcp]
-sources: []
+sources:
+  - { tier: T1, url: "https://arxiv.org/abs/2210.03629", label: "Yao et al. — ReAct: Synergizing Reasoning and Acting in Language Models (2022)" }
+  - { tier: T1, url: "https://arxiv.org/abs/2303.11366", label: "Shinn et al. — Reflexion: Language Agents with Verbal Reinforcement Learning (2023)" }
+  - { tier: T1, url: "https://arxiv.org/abs/2310.04406", label: "Zhou et al. — Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models (2023)" }
+  - { tier: T1, url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/implement-tool-use.md", label: "Anthropic — Implement tool use (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://developers.openai.com/api/docs/guides/function-calling.md", label: "OpenAI — Function calling (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://platform.claude.com/docs/en/build-with-claude/structured-outputs.md", label: "Anthropic — Structured outputs, strict tool use (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://modelcontextprotocol.io/specification/versioning", label: "Model Context Protocol — Versioning (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://modelcontextprotocol.io/specification/2026-07-28/changelog", label: "Model Context Protocol — 2026-07-28 changelog (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://blog.modelcontextprotocol.io/posts/2025-12-09-mcp-joins-agentic-ai-foundation/", label: "MCP blog — MCP joins the Agentic AI Foundation (2025-12-09)" }
+  - { tier: T1, url: "https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks", label: "Invariant Labs — MCP Security Notification: Tool Poisoning Attacks (2025-04-01)" }
 draft: false
 mode: tutorial
 target: transfer
@@ -16,18 +27,19 @@ commitment: long-lived
 paradigms: [default]
 research_debt_addressed: |
   Agent content skews to framework tours and demo videos, skipping the two things
-  production (and interviews) turn on: the defensive engineering around the loop —
+  production turns on: the defensive engineering around the loop —
   budgets, loop detection, gated writes, errors a model can read — and the judgment
   of when NOT to build an agent at all. This chapter builds the loop with the model
   seat left explicitly swappable, makes four failure traces run for real, and
   installs "if you can draw the flowchart, you don't need an agent" as the default.
 task_classes: [agent-design, tool-design]
 provenance:
-  ai_tools: ["Claude Fable 5 (Anthropic)"]
+  ai_tools: ["Claude Fable 5 (Anthropic)", "Claude Opus 5.5 (Anthropic)"]
   audit_history:
     - date: 2026-06-10
       type: authored
       file: src/content/llm-app-engineering/08-agents-tool-use.mdx
+    - { date: 2026-12-07, type: corrected, file: src/content/llm-app-engineering/08-agents-tool-use.mdx }
   citation_backstop: manual
 los:
   - id: LAE-8.1
@@ -52,6 +64,7 @@ import Pitfall from '@brandon_m_behring/book-scaffold-astro/components/Pitfall.a
 import Practice from '@brandon_m_behring/book-scaffold-astro/components/Practice.astro';
 import AgentTraceExplorer from '../../components/AgentTraceExplorer.tsx';
 import agentData from '../../data/agent_loop_demo.json';
+import DatedCallout from '../../components/DatedCallout.astro';
 
 # Agents and tool use: the loop that decides
 
@@ -113,13 +126,17 @@ to look good. Note what that proves: the loop, the tools, the state, and the
 guards are *ordinary engineering you own*. Only the seat changes.
 
 Interleaving thought → action → observation is the **ReAct** pattern, and it's
-the right default for short tool-use tasks. The named alternatives are
+a sensible default for short tool-use tasks. Native tool calling in model APIs
+is the same loop with the action step made structured: the model emits a tool
+call, your code runs it, and the result goes back as the next observation. The
+named alternatives are
 escalations of deliberateness, each multiplying cost: **Plan-and-Execute**
 (plan the steps up front, then execute — for tasks with real ordering
 dependencies), **Reflexion** (attempt, self-critique, retry with the critique
 in context — for verifiable tasks worth multiple attempts), and **LATS**
-(tree-search over action sequences — 10–50× ReAct's cost, for stakes that
-justify it). The selection question is always the same: how much deliberation
+(tree search over action sequences, with the model also scoring and
+critiquing branches — many model calls per decision, for stakes that justify
+it). The selection question is always the same: how much deliberation
 does *this* task's error cost actually buy?
 
 One more reframe that pays off: Chapter 4's pipeline is this loop with the
@@ -131,14 +148,16 @@ became something the agent can choose to do.
 
 You can't fine-tune your way out of a bad tool interface. The model chooses
 tools by *reading their names and descriptions* — which makes tool definitions
-prompts with a schema, and tool design the highest-leverage hour in agent
-work:
+prompts with a schema, and tool design a high-leverage hour in agent work
+(vendors' tool-use guides put detailed descriptions first):
 
 - **Names that say what they do**: `order_status`, not `lookup`. The
   description says what it returns and **when not to use it** ("Read-only.
   Do NOT use for order data.").
 - **Typed, constrained parameters** — enums over free strings wherever
-  possible; every argument described.
+  possible; every argument described. Where the API offers a strict mode for
+  tool definitions, turn it on: the model's arguments are then held to the
+  schema at decode time instead of on a best-effort basis.
 - **Bounded output** — a tool that returns 50KB floods the working memory and
   degrades every later decision (the loop truncates observations for exactly
   this reason).
@@ -153,12 +172,25 @@ work:
   the call, and put approval gates on anything above a threshold. The
   opener's bug wasn't intelligence — it was an ungated write.
 
-This interface layer is being standardized: **MCP** (Model Context Protocol)
+This interface layer has a shared protocol: **MCP** (Model Context Protocol)
 gives tools a common schema, discovery, and transport so an agent can connect
-to any compliant server. Same design rules apply — with one new caution worth
-naming: a malicious server's tool *descriptions* become part of your agent's
-prompt (tool poisoning), so third-party tools deserve the scrutiny you'd give
+to any compliant server. It is a versioned specification with dated
+revisions, and features it retires are deprecated first and keep working
+through a stated window, so pin the revision you build against. Same design
+rules apply — with one new caution worth naming: a malicious server's tool
+*descriptions* become part of your agent's prompt while the user never sees
+them (tool poisoning), so third-party tools deserve the scrutiny you'd give
 third-party code.
+
+<DatedCallout asOf="2026-12-07" accessed source="Model Context Protocol, Versioning and changelog" href="https://modelcontextprotocol.io/specification/versioning" reminder="source">
+The current MCP revision is 2026-07-28. It made the protocol stateless —
+the `initialize` handshake and protocol-level sessions are gone, and each
+request carries its own protocol version — and it deprecated the Roots,
+Sampling and Logging features, which remain fully functional through a
+deprecation window of at least twelve months. In December 2025 the MCP blog
+announced that Anthropic was donating MCP to the Agentic AI Foundation, a
+directed fund under the Linux Foundation.
+</DatedCallout>
 
 ## Failure modes and the guards that contain them {/* anchor: agent-failures */}
 
@@ -169,7 +201,7 @@ each has a standard guard:
 |---|---|
 | Infinite loop (same action, no progress) | loop detection on recent (tool, args) + step budget |
 | Hallucinated tool | constrain to the registry; unknown-tool → readable observation |
-| Tool misuse (bad args) | schema validation; typed params; enums |
+| Tool misuse (bad args) | strict (schema-constrained) tool arguments where offered; schema validation; typed params; enums |
 | Context overflow | bounded observations; summarize or structure old steps |
 | Cascading errors (bad result poisons the run) | validate results; let the policy discard and re-fetch |
 | Goal drift | goal restated in every policy call |
@@ -217,9 +249,9 @@ four failure modes and their mitigations.
   observations bounded at ~2K tokens; `start_refund` idempotent with
   confirmation ids and an audit log entry per call.
 - **Human gates** (the autonomy dial, set low because money moves): auto-approve
-  refunds ≤ $100 when status+policy checks pass *in the trace*; queue
-  $100–$1,000 for one-click human approval with the trace attached; never
-  auto-refund above $1,000 or when the policy lookup was ambiguous.
+  refunds ≤ \$100 when status+policy checks pass *in the trace*; queue
+  \$100–\$1,000 for one-click human approval with the trace attached; never
+  auto-refund above \$1,000 or when the policy lookup was ambiguous.
 - **What could go wrong**: (1) ungated write on a hallucinated eligibility →
   the gate + trace-checked preconditions; (2) loop on a failing order-lookup →
   loop guard + the tool's readable error; (3) prompt-injected ticket text
@@ -242,7 +274,7 @@ four failure modes and their mitigations.
   task-completion rates, not demos; the write-path has an audit trail.
 - **Communication** — this chapter's weighted dimension: "I'd gate the write
   behind status and policy checks recorded in the trace, auto-approve under
-  $100, and queue the rest with the trace attached" beats "the agent decides."
+  \$100, and queue the rest with the trace attached" beats "the agent decides."
 
 ### Industry variation
 
@@ -252,10 +284,10 @@ four failure modes and their mitigations.
 - **Internal tooling / dev productivity** — autonomy dial high: wide tool
   access, async review of traces instead of pre-approval; cost budgets do the
   governing.
-- **AI-assisted coding interviews** — you are the human in *that* loop:
-  "guide and verify the agent" is now an assessed skill, and the verify half —
-  reading the trace before trusting the diff — is this chapter applied to
-  yourself.
+- **AI-assisted coding rounds** — where an interview loop includes one, you
+  are the human in *that* loop: guiding and verifying the agent is part of
+  what's assessed, and the verify half — reading the trace before trusting the
+  diff — is this chapter applied to yourself.
 
 ## Stretch: forty tickets, one loop
 

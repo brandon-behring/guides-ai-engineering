@@ -51,6 +51,13 @@ The digest writers read before writing. Old form → what to say instead.
 | Continuous batching is "vLLM's core trick" | Iteration-level scheduling was introduced by Orca (OSDI 2022); PagedAttention, a later paper, pages the KV cache | C26 |
 | Decode is bandwidth-bound because it reads "the KV cache, not the ALUs" | Each decode step reads the weights (and the KV cache) from GPU memory | C27 |
 | An 8B model's KV cache is ~1.07 GB per request at 2,048 tokens; int8 frees ~16 GB | The published 8B shape uses grouped-query attention: ~0.27 GB and a batch of 29 in 8 GB; 8-bit weights free 8 GB | C28 |
+| HNSW "×1.5 overhead" on the vectors | HNSW links cost roughly M × 8–10 bytes per vector, small next to the vectors themselves | C29 |
+| Fine-tuning needs "1K–100K" or "1K–10K+" examples | Vendor guides start at tens to about a hundred curated examples and put quality above quantity; numbers go in a callout | C30 |
+| Retrieval is "usually more accurate" than long context | A trade-off: in one study long context led on average and RAG was far cheaper | C31 |
+| Fine-tune a format before trying the API's structured-output mode | Constrained decoding first, validation as defense in depth; fine-tune only behaviour inside valid output | C32 |
+| A cascade is "the biggest single lever" that "typically cuts costs 3–5×" | The cut is f/R + (1 − f) of the all-large bill and never more than 1 / (1 − f) | C33 |
+| Unsourced advanced-RAG multipliers (+5–20 nDCG, 10–50× ReAct, 2–3× calls) | Cut, or what the paper states | C34 |
+| Chunking "routinely beats" a better embedding model | Chunking choices measurably move recall; no source compares the two | C35 |
 | Canary strings are "planted in training data" | They go in the eval data, so corpus builders can filter it out and a model's probability for the marker can be probed | C25 |
 
 ## 2026-12-07 — Corrections found by the rebuild's research, guides 1–4
@@ -93,7 +100,8 @@ Found by the repository audit and the source-by-source fact check of the plannin
 - **Corrected (Wave 1):** `evaluation/09-rag-evaluation.mdx:173`;
   `evaluation/05-data-integrity.mdx:133` (pinning stays; on reasoning models the pinned setting is
   the effort or thinking level).
-- **Not yet corrected (Wave 1):** `llm-app-engineering/04-rag-end-to-end.mdx:176`.
+- **Corrected (Wave 1), also:** `llm-app-engineering/04-rag-end-to-end.mdx:176`, now the generation row
+  of the table, with a callout on the three vendors' sampling parameters.
 
 ### C3 — MCP is not "being standardized"
 
@@ -105,7 +113,10 @@ Found by the repository audit and the source-by-source fact check of the plannin
   - "The current protocol version is 2026-07-28." — [MCP, Versioning](https://modelcontextprotocol.io/specification/versioning)
   - "Make MCP stateless: remove the initialize/notifications/initialized handshake." — [MCP 2026-07-28 changelog](https://modelcontextprotocol.io/specification/2026-07-28/changelog)
 - **Lint:** `mcp-being-standardized`.
-- **Not yet corrected (Wave 1):** `llm-app-engineering/08-agents-tool-use.mdx:156`.
+- **Corrected (Wave 1):** `llm-app-engineering/08-agents-tool-use.mdx:156`, with a callout on the
+  2026-07-28 revision. The callout says the MCP blog announced in December 2025 that Anthropic was
+  "donating MCP to the Agentic AI Foundation, a directed fund under the Linux Foundation", which is
+  narrower than "hosted by".
 
 ### C4 — 2024 list prices in durable prose
 
@@ -127,7 +138,10 @@ Found by the repository audit and the source-by-source fact check of the plannin
   rates) and the JSON they generate; `src/components/BreakEvenExplorer.tsx` (its "frontier-class
   \$0.0060/q" label now comes from the JSON). `mini_rag.budget.api_cost_usd` keeps its two-term
   formula for the chapters that teach it, and points to `mini_prod.cost` for cache and reasoning
-  terms.
+  terms. In the llm-app guide: `llm-app-engineering/07-rag-in-production.mdx:150-152` (a GPU at
+  \$864/month against \$0.002/query, now the symbolic break-even), `:192-193`, `:198-202`, `:207-208`,
+  `:211-216` and `:219` (the Practice, now in ratios, with the prices in a callout);
+  `src/data/adaptation_decision_demo.json:46` ("\$0.008/query").
 
 ### C5 — The communication statistic and its superlatives
 
@@ -145,7 +159,7 @@ Found by the repository audit and the source-by-source fact check of the plannin
   (no URL).
 - **Lint:** `forty-five-demand-baseline`, `single-most-common-reason`, `number-one-documented-reason`,
   `most-offers-lost`, `one-of-most-common-reasons`, `single-most-common`, `very-common-rejection`,
-  `ranked-rejection-reasons`, `ic-level-tell`.
+  `ranked-rejection-reasons`, `ic-level-tell`, `number-one-judgment`.
 - **Corrected (Wave 1):** the figure and every ranking are removed from
   `working-with-ai/00-why-working-with-ai.mdx:23,133,134,167,180`;
   `working-with-ai/01-what-interviewers-test.mdx:127-128`;
@@ -161,9 +175,12 @@ Found by the repository audit and the source-by-source fact check of the plannin
   `production-ai-systems/11-system-design-capstone.mdx:18-19`;
   `production-ai-systems/12-interview-craft-transfer.mdx:6,18-20,35,74-76,85-87,98-99,181`
   (ranked rejection reasons and an "IC5-vs-IC4 tell"); `src/data/production_craft_demo.json:15,28,41`.
-- **Not yet corrected (Wave 1):** `llm-app-engineering/12-interview-craft-transfer.mdx:36` (learning
-  objective LAE-12.1) and `:76-78`; `src/data/interview_craft_demo.json:15`;
-  `src/data/capstone_design_demo.json:15` ("among the most-cited rejection reasons").
+  In the llm-app guide: `llm-app-engineering/12-interview-craft-transfer.mdx:6,19-20,36,61,76-79,242-244`;
+  `llm-app-engineering/10-finetune-vs-rag-vs-prompt.mdx:6` ("The #1 judgment question");
+  `llm-app-engineering/07-rag-in-production.mdx:22-23,108-110`;
+  `llm-app-engineering/11-system-design-capstone.mdx:79-82` ("rejects more candidates than any
+  knowledge gap"); `llm-app-engineering/09-multi-agent-orchestration.mdx:78`;
+  `src/data/interview_craft_demo.json:15`; `src/data/capstone_design_demo.json:15`.
 
 ### C6 — "A majority of new code at large shops"
 
@@ -191,7 +208,7 @@ Found by the repository audit and the source-by-source fact check of the plannin
 - **Lint:** `direct-quote-prompting`.
 - **Corrected (Wave 1):** `working-with-ai/00-why-working-with-ai.mdx:21-22,103-104`;
   `working-with-ai/01-what-interviewers-test.mdx:121-122`.
-- **Not yet corrected (Wave 1):** `llm-app-engineering/12-interview-craft-transfer.mdx:126-127`;
+- **Corrected (Wave 1), also:** `llm-app-engineering/12-interview-craft-transfer.mdx:126-127`;
   `src/data/interview_craft_demo.json:28`.
 
 ### C8 — The four dimensions are a synthesis, not three published rubrics
@@ -208,7 +225,9 @@ Found by the repository audit and the source-by-source fact check of the plannin
   `working-with-ai/12-interview-craft-transfer.mdx:137-139`; `companion/working-with-ai/review-rubric.md:3`;
   `companion/working-with-ai/README.md:11-12`; `src/data/capstone_round_demo.json`;
   `evaluation/00-why-evaluation.mdx:102` ("demand research across many companies converges").
-- **Not yet corrected (Wave 1):** `src/data/interview_craft_demo.json:28`.
+- **Corrected (Wave 1), also:** `src/data/interview_craft_demo.json:28`;
+  `llm-app-engineering/12-interview-craft-transfer.mdx:124-126`, which now says the four dimensions
+  are this series' synthesis.
 
 ## 2026-12-07 — Research leads corrected before any writing
 
@@ -230,7 +249,9 @@ guides will cover the same ground.
 - **Lint:** `anthropic-replaced-coding`.
 - **Corrected (Wave 1):** `working-with-ai/00-why-working-with-ai.mdx:68` said that in a "2026-style"
   round you are "allowed — expected — to use an AI assistant"; it now says rules are set round by
-  round, with Anthropic's guidance in a callout.
+  round, with Anthropic's guidance in a callout. `llm-app-engineering/12-interview-craft-transfer.mdx:255-256`
+  is now a callout that quotes the guidance and one hiring manager's post (the narrower of the two
+  scopes the evidence supports).
 
 ### C10 — Google's Gemini-assisted round is a pilot that expanded, not a company-wide rollout
 
@@ -242,6 +263,9 @@ guides will cover the same ground.
 - **Evidence:** "Google has not described the programme as a completed company-wide rollout" —
   [Tekedia, 2026-10-20](https://www.tekedia.com/google-expands-ai-powered-hiring-tests-making-ai-fluency-mandatory-for-software-engineers/)
 - **Lint:** `google-company-wide`.
+- **Corrected (Wave 1):** `llm-app-engineering/12-interview-craft-transfer.mdx:121-122` and
+  `working-with-ai/01-what-interviewers-test.mdx`, both now callouts citing the Tekedia report as
+  secondary.
 
 ### C11 — SWE-bench Verified was not "retired"
 
@@ -282,6 +306,10 @@ guides will cover the same ground.
   - "Forcing a tool call with {\"type\": \"any\"} or {\"type\": \"tool\", \"name\": \"...\"} is rejected." — [Claude, Opus 5.5 migration guide](https://platform.claude.com/docs/en/models/opus-5-5/migration-guide)
   - Pricing table row: "Claude Haiku 5.5 … auto, none 286 tokens any, tool 406 tokens" — [Claude pricing](https://platform.claude.com/docs/en/about-claude/pricing)
 - **Lint:** `forced-tool-choice-removed`.
+- **Applied (Wave 1):** `llm-app-engineering/01-prompt-engineering-discipline.mdx` gains a callout
+  that quotes the tool-use page's model list: `any` and `tool` return a 400 error on Opus 5.5,
+  Sonnet 5.5, Fable 5.1 and Mythos 5.1, while models with thinking on by default, such as Haiku 5.5,
+  accept them.
 
 ### C15 — METR time horizons need their intervals
 
@@ -471,3 +499,104 @@ Found while correcting the four existing guides against the evidence ledger
   The arithmetic is `mini_prod.latency.kv_cache_gb`, whose doctests give 1.074 and 0.268.
 - **Lint:** `int8-frees-16gb`.
 - **Corrected (Wave 1):** the lines above.
+
+### C29 — HNSW's memory overhead is per-link, not ×1.5 the vectors
+
+- **Was:** `\xrightarrow{\;\times 1.5 \text{ HNSW overhead}\;}\; \approx 28\,\text{GB}`
+  (`llm-app-engineering/02-retrieval-101.mdx:215`).
+- **Now:** HNSW links cost roughly M × 8–10 bytes per stored vector: about 0.6–0.7 GB for 4.5M
+  vectors at M = 16, small next to the 18 GB of float32 vectors, so the total is about 19 GB.
+- **Evidence:** "The parameter also determines the algorithm's memory consumption, which is roughly
+  `M * 8-10` bytes per stored element." — [hnswlib, ALGO_PARAMS](https://raw.githubusercontent.com/nmslib/hnswlib/master/ALGO_PARAMS.md)
+- **Lint:** `hnsw-overhead-1-5x`.
+- **Corrected (Wave 1):** the line above.
+
+### C30 — The fine-tuning data floor
+
+- **Was:** "Data needed | 0–20 examples | documents | 1K–100K examples"
+  (`llm-app-engineering/10-finetune-vs-rag-vs-prompt.mdx:110`); "**1K–10K+ clean labeled examples
+  and a *behavioral* failure**" (`:125`); "**5K+ preference pairs**" (`:130`); "50K labeled examples
+  clears the 1K–10K bar" and "1K+ labeled examples → SFT; 5K+ preference pairs → DPO"
+  (`src/data/adaptation_decision_demo.json:41,67`).
+- **Now:** Vendor guides start in the tens to about a hundred curated examples, scale with measured
+  lift, and put quality above quantity. The numbers stay inside a callout.
+- **Evidence:**
+  - "We see improvements from fine-tuning on 50–100 examples, but the right number for you varies
+    greatly and depends on the use case" — [OpenAI, Supervised fine-tuning](https://developers.openai.com/api/docs/guides/supervised-fine-tuning.md)
+  - "For best results, we recommend that you start with 100 examples." and "The quality of the
+    dataset is far more important than the quantity." — [Google Cloud, Prepare supervised fine-tuning data](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/models/gemini-supervised-tuning-prepare)
+- **Lint:** `finetune-1k-floor`.
+- **Corrected (Wave 1):** the lines above.
+
+### C31 — Retrieval is not "usually more accurate" than long context
+
+- **Was:** "Retrieval (RAG) fetches only the few relevant chunks per query — cheaper, faster, and
+  usually more accurate." (`src/data/llm_claims_demo.json:15`)
+- **Now:** Long context is a trade-off. In one study, long-context models given enough resources
+  beat RAG on average, and RAG was far cheaper.
+- **Evidence:** "Results reveal that when resourced sufficiently, LC consistently outperforms RAG in
+  terms of average performance. However, RAG's significantly lower cost remains a distinct
+  advantage." — [Li et al. 2024](https://arxiv.org/abs/2407.16833)
+- **Lint:** `rag-usually-more-accurate`.
+- **Corrected (Wave 1):** the line above.
+
+### C32 — Structured output is enforced first, validated second
+
+- **Was:** "This is the fine-tuning case … SFT the format in (after checking the provider's
+  structured-output mode first, which may fix it for free)", the correct answer at
+  `src/data/adaptation_decision_demo.json:35,40`; Chapter 1 taught prompt-then-validate only.
+- **Now:** For schema violations the first fix is the API's structured-output mode (constrained
+  decoding). Validation stays as defense in depth. Fine-tune only for behaviour that survives
+  inside valid output.
+- **Evidence:**
+  - "Structured outputs guarantee schema-compliant responses through constrained decoding" —
+    [Claude, Structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs.md)
+  - "Your application still needs to handle refusals, incomplete responses, and API errors, and
+    validate any business rules that the schema does not express." — [OpenAI, Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs.md)
+- **Lint:** none; the old form is an ordering, not a phrase.
+- **Corrected (Wave 1):** the demo lines above and `llm-app-engineering/01-prompt-engineering-discipline.mdx`.
+
+### C33 — A cascade's savings are bounded
+
+- **Was:** "**Model cascades** — the biggest single lever … typically cuts costs 3–5× with small
+  quality loss" (`llm-app-engineering/07-rag-in-production.mdx:140-142`); "The single biggest cost
+  lever in LLM serving" (`companion/src/mini_rag/budget.py`, `companion/src/mini_prod/cascade.py`).
+- **Now:** A cascade costs f/R + (1 − f) of the all-large bill, where f is the fraction kept on the
+  small model and R the price ratio. At f = 0.7 and R = 80 that is a 3.2× cut, and no cascade beats
+  1/(1 − f). Published systems report larger cuts at matched quality, within their own setups.
+- **Evidence:**
+  - "FrugalGPT can match the performance of the best individual LLM (e.g. GPT-4) with up to 98%
+    cost reduction" — [Chen et al. 2023](https://arxiv.org/abs/2305.05176)
+  - "significantly reduces costs-by over 2 times in certain cases-without compromising the quality
+    of responses" — [Ong et al. 2024](https://arxiv.org/abs/2406.18665)
+  - The bound is arithmetic: `cascade_cost_usd` and its property test in `companion/tests/test_mini_rag.py`.
+- **Lint:** `cascade-biggest-lever`.
+- **Corrected (Wave 1):** the lines above.
+
+### C34 — Unsourced advanced-RAG numbers
+
+- **Was:** "+5–20 nDCG points"; "~98% of the quality at ~60% of the latency"; "+15–25% recall@5 for
+  50–100ms"; "10–50× ReAct's cost" (LATS); "2–3× LLM calls" (Self-RAG) and "1.5–2×" (CRAG);
+  "quality retention around 97–98%" (`llm-app-engineering/06-advanced-rag.mdx`). GraphRAG was
+  described as "a graph DB to build and operate".
+- **Now:** Cut, or replaced by what the papers state. GraphRAG builds an LLM-extracted entity graph
+  and community summaries.
+- **Evidence:**
+  - "re-ranking and late-interaction-based models on average achieve the best zero-shot
+    performances, however, at high computational costs" — [BEIR](https://arxiv.org/abs/2104.08663)
+  - "first, to derive an entity knowledge graph from the source documents, then to pregenerate
+    community summaries for all groups of closely related entities" — [Edge et al. 2024](https://arxiv.org/abs/2404.16130)
+- **Lint:** `lats-cost-multiplier`; the others are too varied to pattern.
+- **Corrected (Wave 1):** the lines above.
+
+### C35 — Chunking versus the embedding model
+
+- **Was:** "A better chunking strategy routinely beats a more expensive embedding model"
+  (`llm-app-engineering/03-chunking-document-representation.mdx:86-87`).
+- **Now:** Chunking choices measurably move recall. The cited evaluation did not compare chunking
+  against embedding models.
+- **Evidence:** "We demonstrate that the choice of chunking strategy can have a significant impact on
+  retrieval performance, with some strategies outperforming others by up to 9% in recall." —
+  [Chroma Research](https://research.trychroma.com/evaluating-chunking)
+- **Lint:** none.
+- **Corrected (Wave 1):** the line above.

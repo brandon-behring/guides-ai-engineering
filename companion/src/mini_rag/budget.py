@@ -2,10 +2,9 @@
 
 Production conversations about RAG are conversations about two budgets: the
 millisecond budget (will p95 hold?) and the dollar budget (what does a query
-cost at 10K/day?). Both are arithmetic you can do before building anything,
-and interviewers expect exactly that arithmetic. The rules of thumb encoded
-here are the standard first-principles estimates (label them as estimates —
-then *measure*):
+cost at 10K/day?). Both are arithmetic you can do before building anything.
+The rules of thumb encoded here are first-principles estimates (label them as
+estimates — then *measure*):
 
 - **Prefill** (process the whole input, compute-bound):
   ~1 ms per billion params per 1K input tokens. A forward pass costs about
@@ -123,10 +122,22 @@ def rag_request_budget(*, params_b: float, k_chunks: int, chunk_tokens: int,
 
 def cascade_cost_usd(easy_fraction: float, cost_easy: float, cost_hard: float) -> float:
     """Blended per-query cost of a model cascade: route the easy fraction to
-    the cheap model, escalate the rest. Often the largest cost lever when tier
-    prices differ by an order of magnitude or more — IF the escalation signal is
-    calibrated (a confidently-wrong
-    small model routes nothing; see the Evaluation guide on calibration)."""
+    the cheap model, escalate the rest.
+
+    Often the largest cost lever when tier prices differ by an order of magnitude
+    or more, but bounded however cheap the small model is: the bill never falls
+    below (1 - easy_fraction) of the all-large bill, so the cut is at most
+    1 / (1 - easy_fraction). And the saving is real only if the escalation signal
+    is calibrated (a confidently-wrong small model routes nothing; see the
+    Evaluation guide on calibration).
+
+    Examples
+    --------
+    >>> round(0.02 / cascade_cost_usd(0.7, 0.00025, 0.02), 2)   # 80x tiers, f = 0.7
+    3.24
+    >>> round(0.02 / cascade_cost_usd(0.7, 0.0, 0.02), 2)       # a free small model
+    3.33
+    """
     if not 0.0 <= easy_fraction <= 1.0:
         raise ValueError("easy_fraction must be in [0, 1]")
     return easy_fraction * cost_easy + (1.0 - easy_fraction) * cost_hard

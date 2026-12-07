@@ -5,9 +5,18 @@ part: 2
 chapter: 2
 description: "Why retrieval exists, and how it actually works: vectorize, score by cosine, take the top k. You build the whole mechanism as a readable TF-IDF index, watch exactly where lexical matching misses (paraphrase, morphology), see what dense embeddings change — only the vectorizer — and scale the same idea honestly through ANN and vector stores chosen by constraints."
 freshness: literature-survey
-last_verified: 2026-06-10
+volatility: architectural-pattern
+last_verified: 2026-12-07
 tags: [llm-app-engineering, retrieval, embeddings, vector-search, rag]
-sources: []
+sources:
+  - { tier: T1, url: "https://arxiv.org/abs/2307.03172", label: "Liu et al. — Lost in the Middle: How Language Models Use Long Contexts (2023)" }
+  - { tier: T1, url: "https://arxiv.org/abs/2404.06654", label: "Hsieh et al. — RULER: What's the Real Context Size of Your Long-Context Language Models? (2024)" }
+  - { tier: T1, url: "https://ai.google.dev/gemini-api/docs/thinking", label: "Google — Gemini API thinking, context and output limits (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://arxiv.org/abs/2210.07316", label: "Muennighoff et al. — MTEB: Massive Text Embedding Benchmark (2022)" }
+  - { tier: T1, url: "https://arxiv.org/abs/1603.09320", label: "Malkov & Yashunin — Efficient and robust approximate nearest neighbor search using HNSW graphs (2016)" }
+  - { tier: T1, url: "https://raw.githubusercontent.com/nmslib/hnswlib/master/ALGO_PARAMS.md", label: "hnswlib — HNSW algorithm parameters (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://raw.githubusercontent.com/pgvector/pgvector/master/README.md", label: "pgvector — README (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://github.com/facebookresearch/faiss/wiki/Guidelines-to-choose-an-index", label: "Faiss wiki — Guidelines to choose an index (accessed 2026-12-07)" }
 draft: false
 mode: tutorial
 target: transfer
@@ -17,17 +26,18 @@ paradigms: [default]
 research_debt_addressed: |
   Retrieval is usually taught as a product tour — pick a vector DB, call .search(),
   trust the magic. Engineers who can't say what a similarity score *is* can't debug
-  the retrieval failures that cause most RAG failures. This chapter builds the whole
+  the retrieval failures behind many wrong RAG answers. This chapter builds the whole
   mechanism in ~100 readable lines (TF-IDF + cosine + top-k), makes the failure modes
   visible on real rankings, and only then introduces embeddings and ANN — as swaps
   into a skeleton the reader already owns.
 task_classes: [retrieval-design, rag]
 provenance:
-  ai_tools: ["Claude Fable 5 (Anthropic)"]
+  ai_tools: ["Claude Fable 5 (Anthropic)", "Claude Opus 5.5 (Anthropic)"]
   audit_history:
     - date: 2026-06-10
       type: authored
       file: src/content/llm-app-engineering/02-retrieval-101.mdx
+    - { date: 2026-12-07, type: corrected, file: src/content/llm-app-engineering/02-retrieval-101.mdx }
   citation_backstop: manual
 los:
   - id: LAE-2.1
@@ -52,6 +62,7 @@ import Pitfall from '@brandon_m_behring/book-scaffold-astro/components/Pitfall.a
 import Practice from '@brandon_m_behring/book-scaffold-astro/components/Practice.astro';
 import RetrievalExplorer from '../../components/RetrievalExplorer.tsx';
 import retrievalData from '../../data/retrieval_demo.json';
+import DatedCallout from '../../components/DatedCallout.astro';
 
 # Retrieval 101 — embeddings and vector search
 
@@ -79,12 +90,21 @@ document? Better prompt? Bigger model? Something else entirely?
 
 <Pitfall title="Just stuff everything in the window">
 The tempting fix is no retrieval at all: paste the whole help center into every
-call. Three things kill it. **Cost** — you pay per token, per call; a 50,000-chunk
-corpus is millions of tokens, re-billed on every question. **Limits** — it doesn't
-fit anyway. **Attention** — models reliably miss facts buried in the middle of
-huge contexts, so more text can mean *worse* answers. Retrieval exists because
-the job is choosing the few *right* chunks, not transporting all of them.
+call. Three things kill it. **Cost** — you pay per token, per call; 50,000 chunks
+of ~300 tokens is about 15 million tokens, re-billed on every question.
+**Limits** — that is about fifteen times a million-token window (see the callout
+for current sizes). **Attention** — accuracy can fall as context grows: models
+miss facts placed in the middle of a long context, and harder long-context tasks
+degrade with length even when a simple find-the-needle test passes, so more text
+can mean *worse* answers. Retrieval exists because the job is choosing the few
+*right* chunks, not transporting all of them.
 </Pitfall>
+
+<DatedCallout asOf="2026-12-07" accessed source="Google, Gemini API docs" href="https://ai.google.dev/gemini-api/docs/thinking" reminder="source">
+Google's Gemini API docs give its Gemini 4 models a single context window of
+1,048,576 tokens, shared by input, thinking, and output. Window sizes change with
+each release; read the current page before sizing a design.
+</DatedCallout>
 
 ## Search is "vectorize, then measure angles" {/* anchor: vector-search-mechanism */}
 
@@ -167,7 +187,8 @@ Lexical retrieval misses in two characteristic ways:
 
 **Dense embeddings** fix this by replacing the vectorizer — and only the
 vectorizer. An embedding model is a neural encoder trained so that texts that
-*mean* similar things land near each other in a ~1,000-dimensional space:
+*mean* similar things land near each other in a space of hundreds to a few
+thousand dimensions:
 "money back" and "refund policy" end up close because the model learned from
 how language is used, not how it's spelled. The search half is unchanged —
 vectorize, cosine, top-k. That's why you built the TF-IDF version: it's the
@@ -182,11 +203,12 @@ The trade runs both directions, though:
 | Cost to build | trivial, no model | embedding model per doc + query |
 | Explainability | inspect shared terms | opaque similarity |
 
-Production systems usually run **both** and merge the rankings — hybrid search.
+Many production systems run **both** and merge the rankings — hybrid search.
 That, plus reranking the candidates with a stronger model, is Chapter 6; here it's
 enough to know neither side dominates. When you pick an embedding model, frame it
 by constraints — dimensionality drives storage, per-query latency, and cost; a
-leaderboard (MTEB) tells you about benchmark text, not your domain's acronyms —
+leaderboard (MTEB, whose own authors found no single embedding method dominating
+across all its tasks) tells you about benchmark text, not your domain's acronyms —
 "I'd benchmark a 1,024-dim open model against the API default on *our* queries"
 beats naming this month's winner.
 
@@ -194,8 +216,10 @@ beats naming this month's winner.
 
 `mini_rag` scores the query against *every* document — exact search, $O(n \cdot d)$
 per query. Honest advice: this is fine for longer than you'd guess. At 100K
-vectors it's milliseconds; our toy's real sin at scale is rebuilding the index
-per call, not the linear scan.
+vectors of 1,024 dimensions a query is about $10^8$ multiply-adds — one
+matrix-vector product, which vectorized hardware runs quickly; measure it before
+you replace it. Our toy's real sin at scale is rebuilding the index per call,
+not the linear scan.
 
 When latency does break, **approximate nearest neighbor (ANN)** indexes trade a
 little correctness for a lot of speed. The workhorse is **HNSW**: a layered graph
@@ -203,28 +227,34 @@ where sparse upper layers make long hops and dense lower layers refine locally;
 search greedily descends in roughly $O(\log n)$. The price is in the name —
 *approximate*: the true best match is sometimes not returned. That price has a
 metric, **recall@k** — the fraction of the true top-k your index actually
-returns — and you measure it against a golden set, then tune (HNSW's `ef_search`
-buys recall with latency). Accepting an ANN index without measuring recall@k is
+returns — and you measure it against a golden set, then tune (HNSW's search-time
+candidate-list size, `ef` or `ef_search` depending on the library, buys recall
+with latency). Accepting an ANN index without measuring recall@k is
 shipping a known unknown.
 
 Storage is the other budget, and it's arithmetic, not folklore. Half a million
 10-page documents chunk to roughly 4.5M chunks; at 1,024 dimensions of float32:
 
 $$
-4.5\text{M} \times 1024 \times 4 \text{ bytes} \approx 18\,\text{GB}
-\;\;\xrightarrow{\;\times 1.5 \text{ HNSW overhead}\;}\; \approx 28\,\text{GB}
+\underbrace{4.5\text{M} \times 1024 \times 4 \text{ bytes}}_{\text{vectors}} \approx 18\,\text{GB}
+\qquad
+\underbrace{4.5\text{M} \times 16 \times (8\text{–}10) \text{ bytes}}_{\text{HNSW links, } M = 16} \approx 0.6\text{–}0.7\,\text{GB}
 $$
 
-— fits in RAM on one node, and that calculation (not the leaderboard) is what
-should pick your embedding dimension.
+The graph is cheap next to the vectors: the HNSW authors' library estimates its
+links at roughly $M \times$ 8–10 bytes per vector, where $M$ is the links per node.
+About 19 GB fits in RAM on one node — check the footprint your store actually
+reports — and that calculation (not the leaderboard) is what should pick your
+embedding dimension.
 
 Where the vectors *live* is a constraints question:
 
-- **Already run Postgres?** `pgvector` adds a vector column + HNSW index to the
-  database you operate today — no new system. The right default below ~5–10M vectors.
-- **Dedicated vector DB** (Qdrant, Weaviate, Pinecone, …) when you need what
-  Postgres can't give: managed scale, built-in hybrid search, sub-10ms ANN at
-  high QPS.
+- **Already run Postgres?** A vector extension such as `pgvector` adds a vector
+  column and an HNSW index to the database you operate today — no new system. It
+  stays the default until a measured latency or recall budget breaks.
+- **A dedicated vector database** when measured scale or latency outgrows the
+  extension: it buys managed scale and high-QPS approximate search, at the price
+  of one more system to run and keep in sync.
 - **Access control lives in the store**, not the app: filter by `tenant_id` /
   `project_id` *inside* the search query. Filtering after retrieval means the
   wrong tenant's chunks existed in a candidate list — a security incident, not
@@ -251,10 +281,12 @@ that would make you accept it.
 <details>
 <summary>One defensible answer</summary>
 
-- **Exact search, not ANN.** 30K vectors is exact-search territory — single-digit
-  milliseconds, recall is 1.0 by construction, nothing to tune. ANN earns its
-  complexity around the million-vector mark, not here.
-- **pgvector if Postgres already exists** (it almost certainly does): one
+- **Exact search, not ANN.** 30K vectors is exact-search territory — about
+  $3 \times 10^7$ multiply-adds per query at 1,024 dimensions, recall 1.0 by
+  construction (exact search guarantees exact results), nothing to tune. Measure
+  it against the 200ms budget; ANN earns its complexity when a measured exact
+  scan breaks the budget, not before.
+- **pgvector if Postgres already exists**: one
   `vector` column, no new infrastructure, and the tenant rule becomes
   `WHERE tenant_id = $1` *inside* the search query — enforced by the database,
   not by post-filtering in app code.
@@ -283,13 +315,14 @@ that would make you accept it.
 ### Industry variation
 
 - **Startups** — the whole layer is pgvector on the Postgres you already run;
-  adding a dedicated vector DB before ~5M vectors is résumé-driven infrastructure.
+  adding a dedicated vector database before a measured budget breaks is
+  résumé-driven infrastructure.
 - **Enterprise** — compartmented data makes store-level filtering non-negotiable
   (legal, healthcare, defense); "filter in the app" fails the security review.
 - **Latency-SLA shops** (marketplaces, search products) — ANN parameters are
   tuned against p95 budgets, and recall@k is tracked per release like a test
-  suite. Relatedly: "build a tiny vector store" is now a live-coding interview
-  classic — normalize at index time, score in one pass, justify your top-k.
+  suite. Relatedly, "build a tiny vector store" makes a good live-coding
+  exercise — normalize at index time, score in one pass, justify your top-k.
 
 ## Stretch: the right document, the wrong slice
 

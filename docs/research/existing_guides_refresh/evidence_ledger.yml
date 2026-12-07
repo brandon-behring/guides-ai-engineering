@@ -599,12 +599,35 @@ entries:
     excerpt_anchor:
       cache_id: cache_2ec9b952fd042b00
       text_path_offset:
+      - 14671
+      - 14710
+      sha256_of_span: 161d299f7aecc385535b8044a7fc9d035204be9f5c30d9a4ca0ea902236bdc0d
+  excerpt: '| Claude Opus 5.5 | 0.05x | $0.20 USD |'
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0026
+  source_url: https://platform.claude.com/docs/en/about-claude/pricing.md
+  source_type: vendor
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_2ec9b952fd042b00
+  supports:
+  - claim_id: claim_prompt_cache_pricing
+    field_path: claims[claim_prompt_cache_pricing].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_2ec9b952fd042b00
+      text_path_offset:
       - 14753
       - 14780
       sha256_of_span: e2fb93ab467edf3e78be456aa30f0422135be48d42ed1892dbbb77b11d941149
   excerpt: '| All other models | 0.1x |'
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0026
+- evidence_id: ev_existing_guides_refresh_0027
   source_url: https://developers.openai.com/api/docs/guides/reasoning
   source_type: api
   source_quality: official
@@ -629,7 +652,7 @@ entries:
 
     tokens'
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0027
+- evidence_id: ev_existing_guides_refresh_0028
   source_url: https://ai.google.dev/gemini-api/docs/thinking
   source_type: api
   source_quality: official
@@ -654,7 +677,7 @@ entries:
 
     tokens and thinking tokens'
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0028
+- evidence_id: ev_existing_guides_refresh_0029
   source_url: https://platform.claude.com/docs/en/build-with-claude/extended-thinking.md
   source_type: api
   source_quality: official
@@ -677,7 +700,7 @@ entries:
       sha256_of_span: 5d36066e227e193d2d8dfe8ad9328fea83103a5a1066f2623ebabfb93c9c00c1
   excerpt: which reports how many of the billed output tokens were internal reasoning
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0029
+- evidence_id: ev_existing_guides_refresh_0030
   source_url: https://developers.openai.com/api/docs/guides/reasoning
   source_type: api
   source_quality: official
@@ -700,7 +723,7 @@ entries:
       sha256_of_span: f12ad75ee6f38fa3fd9a40e82e8035832e497793134dc649b16c6805d733181e
   excerpt: GPT-5.6 models instead default to rendering available reasoning from earlier turns
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0030
+- evidence_id: ev_existing_guides_refresh_0031
   source_url: https://arxiv.org/abs/2305.13245
   source_type: paper
   source_quality: primary
@@ -724,7 +747,7 @@ entries:
   excerpt: introduce grouped-query attention (GQA), a generalization of multi-query attention which uses
     an intermediate (more than one, less than number of query heads) number of key-value heads
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0031
+- evidence_id: ev_existing_guides_refresh_0032
   source_url: https://arxiv.org/html/2407.21783
   source_type: paper
   source_quality: primary
@@ -759,7 +782,7 @@ entries:
 
     <td id="S3.T3.3.3.2" class="ltx_td ltx_align_center">4,096'
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0032
+- evidence_id: ev_existing_guides_refresh_0033
   source_url: https://arxiv.org/html/2407.21783
   source_type: paper
   source_quality: primary
@@ -798,7 +821,7 @@ entries:
 
     <td id="S3.T3.3.6.4" class="ltx_td ltx_align_center">8'
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0033
+- evidence_id: ev_existing_guides_refresh_0034
   source_url: https://arxiv.org/html/2407.21783
   source_type: paper
   source_quality: primary
@@ -821,7 +844,7 @@ entries:
       sha256_of_span: 6dc67dfbf3d6bc07d38896bd6136b7e6cedb5f5caaff14d3714ca208290f6f41
   excerpt: grouped query attention
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0034
+- evidence_id: ev_existing_guides_refresh_0035
   source_url: https://arxiv.org/abs/2405.04434
   source_type: paper
   source_quality: primary
@@ -844,7 +867,7 @@ entries:
       sha256_of_span: 76079250da3e6449d05c9980a8d8bcb15e15e2209745eade13e97af621cbcf43
   excerpt: Compared with DeepSeek 67B, DeepSeek-V2 achieves
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0035
+- evidence_id: ev_existing_guides_refresh_0036
   source_url: https://arxiv.org/abs/2405.04434
   source_type: paper
   source_quality: primary
@@ -867,7 +890,7 @@ entries:
       sha256_of_span: 225db94de887ee79baa1ad28b17fce04e410ac75be50fd311e4dd07ee34e7513
   excerpt: reduces the KV cache by 93.3%
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0036
+- evidence_id: ev_existing_guides_refresh_0037
   source_url: https://arxiv.org/abs/2405.04434
   source_type: paper
   source_quality: primary
@@ -890,7 +913,7 @@ entries:
       sha256_of_span: 581e8259f49c745263fe9e067b45a14af2f73fdf76774e20f062c9a6d5eda2fa
   excerpt: Multi-head Latent Attention (MLA)
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0037
+- evidence_id: ev_existing_guides_refresh_0038
   source_url: https://arxiv.org/abs/2309.06180
   source_type: paper
   source_quality: primary
@@ -913,7 +936,7 @@ entries:
       sha256_of_span: 0380bb2fc62d7e55e90b8ebadb9e0574e3a74146cdd5cd12be1dbd3f1e02a1a0
   excerpt: near-zero waste in KV cache memory
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0038
+- evidence_id: ev_existing_guides_refresh_0039
   source_url: https://arxiv.org/abs/2406.12045
   source_type: paper
   source_quality: primary
@@ -937,7 +960,7 @@ entries:
   excerpt: We also propose a new metric (pass^k) to evaluate the reliability of agent behavior over multiple
     trials.
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0039
+- evidence_id: ev_existing_guides_refresh_0040
   source_url: https://arxiv.org/abs/2406.12045
   source_type: paper
   source_quality: primary
@@ -960,7 +983,7 @@ entries:
       sha256_of_span: c5bccd879e47f0f556cec2f87f73b022d73de35ec38a40c57808dce26ce0e9ce
   excerpt: are quite inconsistent (pass^8 &lt;25% in retail)
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0040
+- evidence_id: ev_existing_guides_refresh_0041
   source_url: https://arxiv.org/abs/2610.24206
   source_type: paper
   source_quality: primary
@@ -984,7 +1007,7 @@ entries:
   excerpt: On the 642 V2 tasks frontier agents resolve up to 99.4% while other systems stay clearly separated,
     and a 51-task Hard split spreads systems from 52.9% to 98.0%.
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0041
+- evidence_id: ev_existing_guides_refresh_0042
   source_url: https://arxiv.org/abs/2307.03172
   source_type: paper
   source_quality: primary
@@ -1008,7 +1031,7 @@ entries:
   excerpt: significantly degrades when models must access relevant information in the middle of long contexts,
     even for explicitly long-context models
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0042
+- evidence_id: ev_existing_guides_refresh_0043
   source_url: https://arxiv.org/abs/2404.06654
   source_type: paper
   source_quality: primary
@@ -1032,7 +1055,7 @@ entries:
   excerpt: Despite achieving nearly perfect accuracy in the vanilla NIAH test, almost all models exhibit
     large performance drops as the context length increases.
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0043
+- evidence_id: ev_existing_guides_refresh_0044
   source_url: https://arxiv.org/abs/2404.06654
   source_type: paper
   source_quality: primary
@@ -1055,7 +1078,7 @@ entries:
       sha256_of_span: c7e941fd3c246d1a6a20cd946f5959d74e34e27f119d98cc080a1c6c03c31cb4
   excerpt: only half of them can maintain satisfactory performance at the length of 32K
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0044
+- evidence_id: ev_existing_guides_refresh_0045
   source_url: https://www.anthropic.com/candidate-ai-guidance
   source_type: policy
   source_quality: official
@@ -1078,7 +1101,7 @@ entries:
       sha256_of_span: 70cb7a1416994ca09cb07cb3e0a563751244797374ff8651d591951bf33f47eb
   excerpt: Complete these without Claude unless we indicate otherwise.
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0045
+- evidence_id: ev_existing_guides_refresh_0046
   source_url: https://www.anthropic.com/candidate-ai-guidance
   source_type: policy
   source_quality: official
@@ -1101,7 +1124,7 @@ entries:
       sha256_of_span: 0a105df67e86e68b7f0a2c85e78b0f03b3309fd1b3e3aa8117f34fe3f57f938c
   excerpt: You may use Claude for this coding challenge
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0046
+- evidence_id: ev_existing_guides_refresh_0047
   source_url: https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/cloud-next-2026-sundar-pichai/
   source_type: vendor
   source_quality: official
@@ -1125,7 +1148,7 @@ entries:
   excerpt: Today, 75% of all new code at Google is now AI-generated and approved by engineers, up from
     50% last fall.
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0047
+- evidence_id: ev_existing_guides_refresh_0048
   source_url: https://canva.dev/blog/engineering/yes-you-can-use-ai-in-our-interviews
   source_type: blog
   source_quality: official
@@ -1150,7 +1173,7 @@ entries:
 
     Machine Learning and Frontend engineering candidates to use AI tools'
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0048
+- evidence_id: ev_existing_guides_refresh_0049
   source_url: https://canva.dev/blog/engineering/yes-you-can-use-ai-in-our-interviews
   source_type: blog
   source_quality: official
@@ -1173,7 +1196,7 @@ entries:
       sha256_of_span: 0e292bed0bea3d122428ce6e25c17c3357f513aca8d92204cf09a931ddb43231
   excerpt: we redesigned our questions to be more complex, ambiguous, and realistic
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0049
+- evidence_id: ev_existing_guides_refresh_0050
   source_url: https://canva.dev/blog/engineering/yes-you-can-use-ai-in-our-interviews
   source_type: blog
   source_quality: official
@@ -1198,7 +1221,7 @@ entries:
 
     single prompt; they require iterative thinking, requirement clarification, and good decision-making'
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0050
+- evidence_id: ev_existing_guides_refresh_0051
   source_url: https://canva.dev/blog/engineering/yes-you-can-use-ai-in-our-interviews
   source_type: blog
   source_quality: official
@@ -1221,7 +1244,7 @@ entries:
       sha256_of_span: ecd38fdd8c8073766dffc1c11cdbabfd294cd6df2e7937535ea83324005464ee
   excerpt: How well do they break down complex, ambiguous requirements?
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0051
+- evidence_id: ev_existing_guides_refresh_0052
   source_url: https://canva.dev/blog/engineering/yes-you-can-use-ai-in-our-interviews
   source_type: blog
   source_quality: official
@@ -1244,7 +1267,7 @@ entries:
       sha256_of_span: 574c3e6ff1eaf7246a103f78bce8a39a6f67825876737500b570a6274a95652a
   excerpt: Can they identify and fix issues in AI-generated code?
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0052
+- evidence_id: ev_existing_guides_refresh_0053
   source_url: https://canva.dev/blog/engineering/yes-you-can-use-ai-in-our-interviews
   source_type: blog
   source_quality: official
@@ -1269,7 +1292,7 @@ entries:
 
     the ability to read, understand, and improve that code.'
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0053
+- evidence_id: ev_existing_guides_refresh_0054
   source_url: https://canva.dev/blog/engineering/yes-you-can-use-ai-in-our-interviews
   source_type: blog
   source_quality: official
@@ -1294,7 +1317,7 @@ entries:
 
     scratch'
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0054
+- evidence_id: ev_existing_guides_refresh_0055
   source_url: https://blog.janestreet.com/software-engineering-interviews-are-changing-a-little/
   source_type: blog
   source_quality: official
@@ -1319,7 +1342,7 @@ entries:
 
     candidates.'
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0055
+- evidence_id: ev_existing_guides_refresh_0056
   source_url: https://blog.janestreet.com/software-engineering-interviews-are-changing-a-little/
   source_type: blog
   source_quality: official
@@ -1344,7 +1367,7 @@ entries:
 
     using LLMs to produce code'
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0056
+- evidence_id: ev_existing_guides_refresh_0057
   source_url: https://blog.janestreet.com/software-engineering-interviews-are-changing-a-little/
   source_type: blog
   source_quality: official
@@ -1369,7 +1392,7 @@ entries:
 
     interviews, conducted without LLM assistance.'
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0057
+- evidence_id: ev_existing_guides_refresh_0058
   source_url: https://blog.janestreet.com/software-engineering-interviews-are-changing-a-little/
   source_type: blog
   source_quality: official
@@ -1394,7 +1417,7 @@ entries:
 
     abstractions that last, and making sure what got built is actually correct'
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0058
+- evidence_id: ev_existing_guides_refresh_0059
   source_url: https://www.tekedia.com/google-expands-ai-powered-hiring-tests-making-ai-fluency-mandatory-for-software-engineers/
   source_type: blog
   source_quality: secondary
@@ -1417,7 +1440,7 @@ entries:
       sha256_of_span: ad4ab90041bb361a436d736b93c8c04377799a2ad114d00774adbd0448492af8
   excerpt: updated hiring framework includes a new “code comprehension” interview designed to assess
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0059
+- evidence_id: ev_existing_guides_refresh_0060
   source_url: https://www.tekedia.com/google-expands-ai-powered-hiring-tests-making-ai-fluency-mandatory-for-software-engineers/
   source_type: blog
   source_quality: secondary
@@ -1440,7 +1463,7 @@ entries:
       sha256_of_span: 0cfe6a53f61b4e6a94f413ac4ba943b4b70a73823ec673971bfc6eb8ab49bb94
   excerpt: Candidates can use Gemini as an assistant during the interview
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0060
+- evidence_id: ev_existing_guides_refresh_0061
   source_url: https://www.tekedia.com/google-expands-ai-powered-hiring-tests-making-ai-fluency-mandatory-for-software-engineers/
   source_type: blog
   source_quality: secondary
@@ -1463,7 +1486,7 @@ entries:
       sha256_of_span: ec11a1ec70c774dd4d79f797f69e0bb93ac16edf7c2d5d90c5b3be734d9c3fe2
   excerpt: the changes remain part of a pilot programme
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0061
+- evidence_id: ev_existing_guides_refresh_0062
   source_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC5856500/
   source_type: paper
   source_quality: primary
@@ -1487,7 +1510,7 @@ entries:
   excerpt: Preregistration of an analysis plan is committing to analytic steps without advance knowledge
     of the research outcomes.
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0062
+- evidence_id: ev_existing_guides_refresh_0063
   source_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC5856500/
   source_type: paper
   source_quality: primary
@@ -1511,7 +1534,7 @@ entries:
   excerpt: generating a hypothesis based on observing data, and then evaluating the validity of the hypothesis
     based on the same data
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0063
+- evidence_id: ev_existing_guides_refresh_0064
   source_url: https://arxiv.org/abs/2211.03622
   source_type: paper
   source_quality: primary
@@ -1534,7 +1557,7 @@ entries:
       sha256_of_span: 9637b5f1a5dcc8ccd81ccd099492df3c58f71b33bb2850ba33886758d77b7e08
   excerpt: wrote significantly less secure code than those without access
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0064
+- evidence_id: ev_existing_guides_refresh_0065
   source_url: https://arxiv.org/abs/2211.03622
   source_type: paper
   source_quality: primary
@@ -1558,7 +1581,7 @@ entries:
   excerpt: participants with access to an AI assistant were more likely to believe they wrote secure code
     than those without access to the AI assistant
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0065
+- evidence_id: ev_existing_guides_refresh_0066
   source_url: https://arxiv.org/abs/2211.03622
   source_type: paper
   source_quality: primary
@@ -1582,7 +1605,7 @@ entries:
   excerpt: participants who trusted the AI less and engaged more with the language and format of their
     prompts
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0066
+- evidence_id: ev_existing_guides_refresh_0067
   source_url: https://arxiv.org/abs/1706.04599
   source_type: paper
   source_quality: primary
@@ -1605,7 +1628,7 @@ entries:
       sha256_of_span: bf61f033860af1b88598827bbcb81fda4a224306b545b1244e859a5452df7039
   excerpt: We discover that modern neural networks, unlike those from a decade ago, are poorly calibrated.
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0067
+- evidence_id: ev_existing_guides_refresh_0068
   source_url: https://arxiv.org/abs/1706.04599
   source_type: paper
   source_quality: primary
@@ -1629,7 +1652,7 @@ entries:
   excerpt: temperature scaling -- a single-parameter variant of Platt Scaling -- is surprisingly effective
     at calibrating predictions
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0068
+- evidence_id: ev_existing_guides_refresh_0069
   source_url: https://aclanthology.org/2022.wmt-1.2/
   source_type: paper
   source_quality: primary
@@ -1653,7 +1676,7 @@ entries:
   excerpt: The results demonstrate the superiority of neural-based learned metrics and demonstrate again
     that overlap metrics like Bleu, spBleu or chrf correlate poorly with human ratings.
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0069
+- evidence_id: ev_existing_guides_refresh_0070
   source_url: https://arxiv.org/abs/2009.09025
   source_type: paper
   source_quality: primary
@@ -1676,7 +1699,7 @@ entries:
       sha256_of_span: 9578142989ab5102af2cae59e14c3411dec8890c4d9860151ccf77786a4093e1
   excerpt: obtains new state-of-the-art levels of correlation with human judgements
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0070
+- evidence_id: ev_existing_guides_refresh_0071
   source_url: https://arxiv.org/abs/2404.13076
   source_type: paper
   source_quality: primary
@@ -1699,7 +1722,7 @@ entries:
       sha256_of_span: 57ced813ebef0d4694793bd92a2454044efc1fb17c7747bcd2ebc0e8d66b9b60
   excerpt: where an LLM evaluator scores its own outputs higher than
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0071
+- evidence_id: ev_existing_guides_refresh_0072
   source_url: https://arxiv.org/abs/2404.13076
   source_type: paper
   source_quality: primary
@@ -1722,7 +1745,7 @@ entries:
       sha256_of_span: 85a69ec4d8a86d9a6fc4864e6bf24193f702e54504ec51dcf9b261ffa6857455
   excerpt: while human annotators consider them of equal quality
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0072
+- evidence_id: ev_existing_guides_refresh_0073
   source_url: https://arxiv.org/abs/2306.05685
   source_type: paper
   source_quality: primary
@@ -1746,7 +1769,7 @@ entries:
   excerpt: We examine the usage and limitations of LLM-as-a-judge, including position, verbosity, and
     self-enhancement biases
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0073
+- evidence_id: ev_existing_guides_refresh_0074
   source_url: https://arxiv.org/abs/2305.17926
   source_type: paper
   source_quality: primary
@@ -1770,7 +1793,7 @@ entries:
   excerpt: the quality ranking of candidate responses can be easily hacked by simply altering their order
     of appearance in the context
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0074
+- evidence_id: ev_existing_guides_refresh_0075
   source_url: https://arxiv.org/abs/2305.17926
   source_type: paper
   source_quality: primary
@@ -1794,7 +1817,7 @@ entries:
   excerpt: Balanced Position Calibration, which aggregates results across various orders to determine
     the final score
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0075
+- evidence_id: ev_existing_guides_refresh_0076
   source_url: https://arxiv.org/abs/2404.04475
   source_type: paper
   source_quality: primary
@@ -1818,7 +1841,7 @@ entries:
   excerpt: Even simple, known confounders such as preference for longer outputs remain in existing automated
     evaluation metrics.
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0076
+- evidence_id: ev_existing_guides_refresh_0077
   source_url: https://arxiv.org/abs/2404.04475
   source_type: paper
   source_quality: primary
@@ -1842,7 +1865,7 @@ entries:
   excerpt: Length-controlling not only improves the robustness of the metric to manipulations in model
     verbosity
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0077
+- evidence_id: ev_existing_guides_refresh_0078
   source_url: https://arxiv.org/abs/2009.03300
   source_type: paper
   source_quality: primary
@@ -1866,7 +1889,7 @@ entries:
   excerpt: The test covers 57 tasks including elementary mathematics, US history, computer science, law,
     and more.
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0078
+- evidence_id: ev_existing_guides_refresh_0079
   source_url: https://arxiv.org/abs/2406.04127
   source_type: paper
   source_quality: primary
@@ -1889,7 +1912,7 @@ entries:
       sha256_of_span: 55412dd6daffb24df97606c8a8a63d6b86ffe8b39048f1a6dff4936d1546fdfd
   excerpt: We estimate that 6.49% of MMLU questions contain errors.
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0079
+- evidence_id: ev_existing_guides_refresh_0080
   source_url: https://arxiv.org/abs/2406.04127
   source_type: paper
   source_quality: primary
@@ -1912,7 +1935,7 @@ entries:
       sha256_of_span: 4c88bbbd53cb120a4497878182963ac47000b26fb6205fc6cdcfab01e79d8e7b
   excerpt: we find that 57% of the analysed questions in the Virology subset contain errors
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0080
+- evidence_id: ev_existing_guides_refresh_0081
   source_url: https://arxiv.org/abs/2501.14249
   source_type: paper
   source_quality: primary
@@ -1935,7 +1958,7 @@ entries:
       sha256_of_span: d678ef309089c2d33c3e4168dc404fc7658b4015faec7bf32a50aa099bc7dc3a
   excerpt: benchmarks are not keeping pace in difficulty
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0081
+- evidence_id: ev_existing_guides_refresh_0082
   source_url: https://arxiv.org/abs/2501.14249
   source_type: paper
   source_quality: primary
@@ -1958,7 +1981,7 @@ entries:
       sha256_of_span: cc9cd73f424cce671ca6459aab51e2e32d32c73dcd8c9898699a89ee6ecc8b79
   excerpt: LLMs now achieve over 90\% accuracy on popular benchmarks like MMLU
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0082
+- evidence_id: ev_existing_guides_refresh_0083
   source_url: https://arxiv.org/abs/2501.14249
   source_type: paper
   source_quality: primary
@@ -1982,7 +2005,7 @@ entries:
   excerpt: HLE consists of 2,500 questions across dozens of subjects, including mathematics, humanities,
     and the natural sciences.
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0083
+- evidence_id: ev_existing_guides_refresh_0084
   source_url: https://arxiv.org/abs/2311.12022
   source_type: paper
   source_quality: primary
@@ -2006,7 +2029,7 @@ entries:
   excerpt: a challenging dataset of 448 multiple-choice questions written by domain experts in biology,
     physics, and chemistry
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0084
+- evidence_id: ev_existing_guides_refresh_0085
   source_url: https://arxiv.org/pdf/2311.12022
   source_type: paper
   source_quality: primary
@@ -2029,7 +2052,7 @@ entries:
       sha256_of_span: acf7697e19b99a6c0b812a73a4b63a8f56a1f42ea07edd1f21b0ccc75d23f37d
   excerpt: Include this Q in the DIAMOND set because
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0085
+- evidence_id: ev_existing_guides_refresh_0086
   source_url: https://arxiv.org/abs/2107.03374
   source_type: paper
   source_quality: primary
@@ -2053,7 +2076,7 @@ entries:
   excerpt: On HumanEval, a new evaluation set we release to measure functional correctness for synthesizing
     programs from docstrings
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0086
+- evidence_id: ev_existing_guides_refresh_0087
   source_url: https://arxiv.org/pdf/2107.03374
   source_type: paper
   source_quality: primary
@@ -2076,7 +2099,7 @@ entries:
       sha256_of_span: 915251d95144c741e8c973a1c5537315112baca9938fa6aba7d326190f5b5a95
   excerpt: 164originalprogrammingproblems
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0087
+- evidence_id: ev_existing_guides_refresh_0088
   source_url: https://arxiv.org/abs/2311.04850
   source_type: paper
   source_quality: primary
@@ -2100,7 +2123,7 @@ entries:
   excerpt: simple variations of test data (e.g., paraphrasing, translation) can easily bypass these decontamination
     measures
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0088
+- evidence_id: ev_existing_guides_refresh_0089
   source_url: https://arxiv.org/abs/2311.04850
   source_type: paper
   source_quality: primary
@@ -2123,7 +2146,7 @@ entries:
       sha256_of_span: 1cbbe992bcfff9cf461ca5c2b9aa25ca0fe066207ed5b2172a4f4314246ef502
   excerpt: we identified that 8-18\% of the HumanEval benchmark overlaps
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0089
+- evidence_id: ev_existing_guides_refresh_0090
   source_url: https://arxiv.org/abs/2310.06770
   source_type: paper
   source_quality: primary
@@ -2147,7 +2170,7 @@ entries:
   excerpt: Given a codebase along with a description of an issue to be resolved, a language model is tasked
     with editing the codebase to address the issue.
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0090
+- evidence_id: ev_existing_guides_refresh_0091
   source_url: https://arxiv.org/abs/2310.06770
   source_type: paper
   source_quality: primary
@@ -2171,7 +2194,7 @@ entries:
   excerpt: software engineering problems drawn from real GitHub issues and corresponding pull requests
     across
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0091
+- evidence_id: ev_existing_guides_refresh_0092
   source_url: https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/
   source_type: vendor
   source_quality: primary
@@ -2194,7 +2217,7 @@ entries:
       sha256_of_span: aa9f0b347f02971703215e203ebdf2dcd8dd140b035c7ade86be1c5d49c5d34d
   excerpt: SWE-bench Verified is increasingly contaminated.
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0092
+- evidence_id: ev_existing_guides_refresh_0093
   source_url: https://arxiv.org/abs/2601.11868
   source_type: paper
   source_quality: primary
@@ -2218,7 +2241,7 @@ entries:
   excerpt: a carefully curated hard benchmark composed of 89 tasks in computer terminal environments inspired
     by problems from real workflows
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0093
+- evidence_id: ev_existing_guides_refresh_0094
   source_url: https://arxiv.org/abs/2601.11868
   source_type: paper
   source_quality: primary
@@ -2242,7 +2265,7 @@ entries:
   excerpt: Each task features a unique environment, human-written solution, and comprehensive tests for
     verification.
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0094
+- evidence_id: ev_existing_guides_refresh_0095
   source_url: https://arxiv.org/abs/2506.07982
   source_type: paper
   source_quality: primary
@@ -2265,7 +2288,7 @@ entries:
       sha256_of_span: 3d4dfdd82624ef54695a4c769d97b62c8a190e36a17c83ea5dea9b41c7adde83
   excerpt: where both agent and user make use of tools to act in a shared, dynamic environment
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0095
+- evidence_id: ev_existing_guides_refresh_0096
   source_url: https://arxiv.org/abs/2506.07982
   source_type: paper
   source_quality: primary
@@ -2288,7 +2311,7 @@ entries:
       sha256_of_span: a634a505b351109cc0d4858e3c46608b24e1585bd4893da6709942de95a8c9f9
   excerpt: our experiments show significant performance drops when agents shift from no-user to dual-control
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0096
+- evidence_id: ev_existing_guides_refresh_0097
   source_url: https://arxiv.org/abs/2404.07972
   source_type: paper
   source_quality: primary
@@ -2312,7 +2335,7 @@ entries:
   excerpt: we create a benchmark of 369 computer tasks involving real web and desktop apps in open domains,
     OS file I/O, and workflows spanning multiple applications
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0097
+- evidence_id: ev_existing_guides_refresh_0098
   source_url: https://arxiv.org/abs/2404.07972
   source_type: paper
   source_quality: primary
@@ -2335,7 +2358,7 @@ entries:
       sha256_of_span: b958daadef0426fe59049ce8cbcdece67a720d2ff0b0d6bc0d4e0f0fb0b49dbd
   excerpt: a custom execution-based evaluation script for reliable, reproducible evaluation
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0098
+- evidence_id: ev_existing_guides_refresh_0099
   source_url: https://arxiv.org/abs/2510.04374
   source_type: paper
   source_quality: primary
@@ -2359,7 +2382,7 @@ entries:
   excerpt: GDPval covers the majority of U.S. Bureau of Labor Statistics Work Activities for 44 occupations
     across the top 9 sectors contributing to U.S. GDP
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0099
+- evidence_id: ev_existing_guides_refresh_0100
   source_url: https://arxiv.org/abs/2510.04374
   source_type: paper
   source_quality: primary
@@ -2382,7 +2405,7 @@ entries:
       sha256_of_span: a46676b894d9c63e2357ca0a27c6b9dcc6cbd970a4716c61da9c59c55703cdb0
   excerpt: we open-source a gold subset of 220 tasks
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0100
+- evidence_id: ev_existing_guides_refresh_0101
   source_url: https://arxiv.org/abs/2403.04132
   source_type: paper
   source_quality: primary
@@ -2406,7 +2429,7 @@ entries:
   excerpt: Our methodology employs a pairwise comparison approach and leverages input from a diverse user
     base through crowdsourcing.
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0101
+- evidence_id: ev_existing_guides_refresh_0102
   source_url: https://arxiv.org/html/2403.04132
   source_type: paper
   source_quality: primary
@@ -2429,7 +2452,7 @@ entries:
       sha256_of_span: 0f56c8c497d21a41ce93844f0e84b4e64e49194488507ca4a21d98b11d8f5376
   excerpt: A standard score function in this setting is the vector of Bradley-Terry (BT) coefficients
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0102
+- evidence_id: ev_existing_guides_refresh_0103
   source_url: https://arxiv.org/html/2403.04132
   source_type: paper
   source_quality: primary
@@ -2453,7 +2476,7 @@ entries:
   excerpt: previous evolutions of our online interface have reported different ranking scores, such as
     the Elo score
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0103
+- evidence_id: ev_existing_guides_refresh_0104
   source_url: https://arxiv.org/html/2403.04132
   source_type: paper
   source_quality: primary
@@ -2476,7 +2499,7 @@ entries:
       sha256_of_span: c943a2a431570a469d725ffa83c6b1bc2c077b286e7d39bf511dffb9c26e7e06
   excerpt: We made this change because the BT coefficients are better for the purpose of statistical estimation.
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0104
+- evidence_id: ev_existing_guides_refresh_0105
   source_url: https://lmarena.ai/about
   source_type: leaderboard
   source_quality: official
@@ -2499,7 +2522,7 @@ entries:
       sha256_of_span: 8cb70357362e012a7cf71a436acc16d21138037a2a3bf8b926e6143c1da70c83
   excerpt: Arena (formerly LMArena)
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0105
+- evidence_id: ev_existing_guides_refresh_0106
   source_url: https://lmarena.ai/about
   source_type: leaderboard
   source_quality: official
@@ -2522,7 +2545,7 @@ entries:
       sha256_of_span: ae427b9f47ed755f9c19f3657e295c5fb95a8e7caa72683eaeb07f554c585496
   excerpt: The platform, previously known as Chatbot Arena
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0106
+- evidence_id: ev_existing_guides_refresh_0107
   source_url: https://arxiv.org/abs/2306.05685
   source_type: paper
   source_quality: primary
@@ -2545,7 +2568,7 @@ entries:
       sha256_of_span: 0bd87d33722f52390ddadc5001081e354b5a4ebc6f6eaa14b0388a98b0d334f8
   excerpt: MT-bench, a multi-turn question set
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0107
+- evidence_id: ev_existing_guides_refresh_0108
   source_url: https://arxiv.org/abs/2211.09110
   source_type: paper
   source_quality: primary
@@ -2569,7 +2592,7 @@ entries:
   excerpt: We measure 7 metrics (accuracy, calibration, robustness, fairness, bias, toxicity, and efficiency)
     for each of 16 core scenarios
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0108
+- evidence_id: ev_existing_guides_refresh_0109
   source_url: https://arxiv.org/abs/2406.19314
   source_type: paper
   source_quality: primary
@@ -2593,7 +2616,7 @@ entries:
   excerpt: designed to be resistant to both test set contamination and the pitfalls of LLM judging and
     human crowdsourcing
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0109
+- evidence_id: ev_existing_guides_refresh_0110
   source_url: https://arxiv.org/abs/2406.19314
   source_type: paper
   source_quality: primary
@@ -2616,7 +2639,7 @@ entries:
       sha256_of_span: 893b80e8f98badd1205b6d3187784491684042a7e59f924571f3bbc5cb48ea55
   excerpt: contains frequently-updated questions from recent information sources
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0110
+- evidence_id: ev_existing_guides_refresh_0111
   source_url: https://arxiv.org/abs/2406.19314
   source_type: paper
   source_quality: primary
@@ -2639,7 +2662,7 @@ entries:
       sha256_of_span: 3c454c80d5fddf2c2a443719911dd8228ecc96563c496f9edd09afbef038e80d
   excerpt: Questions are added and updated on a monthly basis
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0111
+- evidence_id: ev_existing_guides_refresh_0112
   source_url: https://arxiv.org/abs/2406.19314
   source_type: paper
   source_quality: primary
@@ -2662,7 +2685,7 @@ entries:
       sha256_of_span: d8382735a91d875f661b2d090960698d0d0533946507bd54cab88a009b6c4755
   excerpt: scores answers automatically according to objective ground-truth values
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0112
+- evidence_id: ev_existing_guides_refresh_0113
   source_url: https://arxiv.org/html/1803.04585
   source_type: paper
   source_quality: secondary
@@ -2686,7 +2709,7 @@ entries:
   excerpt: any observed statistical regularity will tend to collapse once pressure is placed upon it for
     control purposes.
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0113
+- evidence_id: ev_existing_guides_refresh_0114
   source_url: https://arxiv.org/html/2202.03629
   source_type: paper
   source_quality: primary
@@ -2709,7 +2732,7 @@ entries:
       sha256_of_span: 3f5b24839b566738f04a3adde81b2b129c8c61468108e55f7d85dfa5be286454
   excerpt: The generated output that contradicts the source content.
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0114
+- evidence_id: ev_existing_guides_refresh_0115
   source_url: https://arxiv.org/html/2202.03629
   source_type: paper
   source_quality: primary
@@ -2732,7 +2755,7 @@ entries:
       sha256_of_span: 60543f96cef1f19b70d5d3043fb2d13414723907d860fe23d478a490aeedfbdb
   excerpt: The generated output that cannot be verified from the source content
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0115
+- evidence_id: ev_existing_guides_refresh_0116
   source_url: https://arxiv.org/html/2406.12045
   source_type: paper
   source_quality: primary
@@ -2756,7 +2779,7 @@ entries:
   excerpt: the community has defined the pass@k (pass at k) metric as the chance that at least one out
     of
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0116
+- evidence_id: ev_existing_guides_refresh_0117
   source_url: https://arxiv.org/html/2406.12045
   source_type: paper
   source_quality: primary
@@ -2779,7 +2802,7 @@ entries:
       sha256_of_span: 6fe0bbc036be32bfebff9d672c52edea261191ceb2b39ecce71ee0866394fa7a
   excerpt: pass^k (pass hat k), defined as the chance that <span id="S3.p7.1.4" class="ltx_text ltx_font_italic">all
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0117
+- evidence_id: ev_existing_guides_refresh_0118
   source_url: https://arxiv.org/html/2406.12045
   source_type: paper
   source_quality: primary
@@ -2802,7 +2825,7 @@ entries:
       sha256_of_span: 0ceb8d58a463e4b2420f73c8757a54a6c8159240898f12454b3b5e94ab1381a7
   excerpt: task trials are successful, averaged across tasks
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0118
+- evidence_id: ev_existing_guides_refresh_0119
   source_url: https://arxiv.org/html/2406.12045
   source_type: paper
   source_quality: primary
@@ -2825,7 +2848,7 @@ entries:
       sha256_of_span: ff7e586b614c0eb558c773de63d04c6ae08dca9e1af8a8dff4d386ae5ef51eb9
   excerpt: unbiased estimates for pass^k and pass@k would be
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0119
+- evidence_id: ev_existing_guides_refresh_0120
   source_url: https://raw.githubusercontent.com/google/BIG-bench/main/bigbench/benchmark_tasks/training_on_test_set/README.md
   source_type: benchmark
   source_quality: primary
@@ -2850,7 +2873,7 @@ entries:
 
     out of the training data for large language models.'
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0120
+- evidence_id: ev_existing_guides_refresh_0121
   source_url: https://raw.githubusercontent.com/google/BIG-bench/main/bigbench/benchmark_tasks/training_on_test_set/README.md
   source_type: benchmark
   source_quality: primary
@@ -2876,7 +2899,7 @@ entries:
 
     by evaluating the probability the model assigns to the canary string.'
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0121
+- evidence_id: ev_existing_guides_refresh_0122
   source_url: https://ai.google.dev/gemini-api/docs/models
   source_type: api
   source_quality: official
@@ -2901,7 +2924,7 @@ entries:
 
     every new release of a specific model variation.'
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0122
+- evidence_id: ev_existing_guides_refresh_0123
   source_url: https://ai.google.dev/gemini-api/docs/models
   source_type: api
   source_quality: official
@@ -2924,7 +2947,7 @@ entries:
       sha256_of_span: 32beab709e44bfaf38c64c59a72ba748c67ba96f72a4a9cb57c2fc75dadaf26e
   excerpt: 2-week notice
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0123
+- evidence_id: ev_existing_guides_refresh_0124
   source_url: https://ai.google.dev/gemini-api/docs/models
   source_type: api
   source_quality: official
@@ -2949,7 +2972,7 @@ entries:
 
     production apps should use a specific stable model.'
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0124
+- evidence_id: ev_existing_guides_refresh_0125
   source_url: https://platform.claude.com/docs/en/about-claude/models/overview.md
   source_type: api
   source_quality: official
@@ -2972,7 +2995,7 @@ entries:
       sha256_of_span: 859dd5d914690950a48c7de20b490f680c7fa541dfc19e670605453f0d478ce4
   excerpt: Dateless IDs are their own pinned snapshot
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0125
+- evidence_id: ev_existing_guides_refresh_0126
   source_url: https://platform.claude.com/docs/en/about-claude/models/overview.md
   source_type: api
   source_quality: official
@@ -2995,7 +3018,7 @@ entries:
       sha256_of_span: 954d334454a19b11a2b95f4ddfe23d09da95068a784057e7c0ef496abaf48955
   excerpt: the alias is a convenience pointer that resolves to the dated ID
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0126
+- evidence_id: ev_existing_guides_refresh_0127
   source_url: https://platform.claude.com/docs/en/about-claude/model-deprecations.md
   source_type: policy
   source_quality: official
@@ -3018,7 +3041,7 @@ entries:
       sha256_of_span: 0d350f954441d8efb808b84891c335d95e7ccf6ef25fbf3848d05461bc7df48c
   excerpt: For publicly released models, Anthropic gives at least 60 days’ notice before retirement.
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0127
+- evidence_id: ev_existing_guides_refresh_0128
   source_url: https://developers.openai.com/api/docs/deprecations.md
   source_type: policy
   source_quality: official
@@ -3041,7 +3064,7 @@ entries:
       sha256_of_span: c340d1c00bfb45fe64b6bf928c07818fc46561c772cff2edafd8769f83e80738
   excerpt: OpenAI has announced the model's retirement. You can still use it until its shutdown date.
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0128
+- evidence_id: ev_existing_guides_refresh_0129
   source_url: https://arxiv.org/abs/2311.18677
   source_type: paper
   source_quality: primary
@@ -3064,7 +3087,7 @@ entries:
       sha256_of_span: b4ff1ca33b7f213190091ae39c2b01f024255815ec3b34e3162e7a5c26a9e820
   excerpt: a compute-intensive prompt computation, and a memory-intensive token generation
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0129
+- evidence_id: ev_existing_guides_refresh_0130
   source_url: https://arxiv.org/abs/2401.10774
   source_type: paper
   source_quality: primary
@@ -3088,7 +3111,7 @@ entries:
   excerpt: each step necessitates moving the full model parameters from High-Bandwidth Memory (HBM) to
     the accelerator
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0130
+- evidence_id: ev_existing_guides_refresh_0131
   source_url: https://arxiv.org/abs/2311.18677
   source_type: paper
   source_quality: primary
@@ -3111,7 +3134,7 @@ entries:
       sha256_of_span: 7c09cb0902b445fa43737bba2dab74ef89d04041a3ce7d861945cf7a059bf888
   excerpt: we propose splitting the two phases of a LLM inference request on to separate machines
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0131
+- evidence_id: ev_existing_guides_refresh_0132
   source_url: https://developers.openai.com/api/docs/guides/reasoning
   source_type: api
   source_quality: official
@@ -3134,7 +3157,7 @@ entries:
       sha256_of_span: 12b3562000b6af449a3599b6594a14f308b31d913fa450659d858e3f4bf80bd7
   excerpt: Reasoning models</strong> use internal reasoning tokens before producing a response.
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0132
+- evidence_id: ev_existing_guides_refresh_0133
   source_url: https://platform.claude.com/docs/en/build-with-claude/extended-thinking.md
   source_type: api
   source_quality: official
@@ -3157,7 +3180,7 @@ entries:
       sha256_of_span: b97075ee0cdb1be19ae3651024de718d16259f31e3954be0a2eb319010b73424
   excerpt: Claude thinks against that budget before it starts its final answer
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0133
+- evidence_id: ev_existing_guides_refresh_0134
   source_url: https://ai.google.dev/gemini-api/docs/thinking
   source_type: api
   source_quality: official
@@ -3180,7 +3203,7 @@ entries:
       sha256_of_span: 8a2c4890a01704e532b5eaad1d11a378c3ac213153924c96a2f82f400331166c
   excerpt: When you use a thinking model, Gemini reasons internally before responding.
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0134
+- evidence_id: ev_existing_guides_refresh_0135
   source_url: https://www.usenix.org/conference/osdi22/presentation/yu
   source_type: paper
   source_quality: primary
@@ -3204,7 +3227,7 @@ entries:
   excerpt: we propose iteration-level scheduling, a new scheduling mechanism that schedules execution
     at the granularity of iteration (instead of request)
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0135
+- evidence_id: ev_existing_guides_refresh_0136
   source_url: https://www.usenix.org/conference/osdi22/presentation/yu
   source_type: paper
   source_quality: primary
@@ -3228,7 +3251,7 @@ entries:
   excerpt: requests that have finished earlier than other requests in a batch cannot return to the client,
     while newly arrived requests have to wait until the current batch completely finishes
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0136
+- evidence_id: ev_existing_guides_refresh_0137
   source_url: https://arxiv.org/abs/2309.06180
   source_type: paper
   source_quality: primary
@@ -3251,7 +3274,7 @@ entries:
       sha256_of_span: 728316b3ab78e28c2af3f69c39a89de48d96a049c2bdc0b6814abb2e505c5b70
   excerpt: flexible sharing of KV cache within and across requests
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0137
+- evidence_id: ev_existing_guides_refresh_0138
   source_url: https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md
   source_type: api
   source_quality: official
@@ -3276,7 +3299,7 @@ entries:
     your prompts. This significantly reduces processing time and costs for repetitive tasks or prompts
     with consistent elements.
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0138
+- evidence_id: ev_existing_guides_refresh_0139
   source_url: https://developers.openai.com/api/docs/guides/prompt-caching
   source_type: api
   source_quality: official
@@ -3299,7 +3322,7 @@ entries:
       sha256_of_span: 9dc8993cd7366389cd5195731efdd02ecc11a394ccdeaa71e168c603aacc0ef5
   excerpt: Reduce the time spent processing input before the response starts.
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0139
+- evidence_id: ev_existing_guides_refresh_0140
   source_url: https://arxiv.org/abs/2405.04434
   source_type: paper
   source_quality: primary
@@ -3322,7 +3345,7 @@ entries:
       sha256_of_span: e496ea12cc7f363e07fe9bfda70b123da2ad600bb6877d26b226d42a9ac2e4bc
   excerpt: compressing the Key-Value (KV) cache into a latent vector
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0140
+- evidence_id: ev_existing_guides_refresh_0141
   source_url: https://arxiv.org/abs/2211.17192
   source_type: paper
   source_quality: primary
@@ -3346,7 +3369,7 @@ entries:
   excerpt: an algorithm to sample from autoregressive models faster without any changes to the outputs,
     by computing several tokens in parallel
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0141
+- evidence_id: ev_existing_guides_refresh_0142
   source_url: https://arxiv.org/abs/2401.10774
   source_type: paper
   source_quality: primary
@@ -3370,7 +3393,7 @@ entries:
   excerpt: augments LLM inference by adding extra decoding heads to predict multiple subsequent tokens
     in parallel
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0142
+- evidence_id: ev_existing_guides_refresh_0143
   source_url: https://arxiv.org/abs/2401.10774
   source_type: paper
   source_quality: primary
@@ -3393,7 +3416,7 @@ entries:
       sha256_of_span: be9221a4bb0208a18084597cfab627ff988eedd27a038367afd4964333645ff0
   excerpt: the challenges associated with acquiring and maintaining a separate draft model
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0143
+- evidence_id: ev_existing_guides_refresh_0144
   source_url: https://opentelemetry.io/docs/concepts/signals/
   source_type: standard
   source_quality: official
@@ -3417,7 +3440,7 @@ entries:
   excerpt: OpenTelemetry currently supports:</p><ul><li><a href=traces>Traces</a></li><li><a href=metrics>Metrics</a></li><li><a
     href=logs>Logs</a></li><li><a href=baggage>Baggage
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0144
+- evidence_id: ev_existing_guides_refresh_0145
   source_url: https://genai.owasp.org/llmrisk/llm01-prompt-injection/
   source_type: standard
   source_quality: official
@@ -3440,7 +3463,7 @@ entries:
       sha256_of_span: bfac19f0025c88107fe29875aa7bf55c0728de21d9b348a4f4b2a3a5de14c73a
   excerpt: LLM01:2025 Prompt Injection
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0145
+- evidence_id: ev_existing_guides_refresh_0146
   source_url: https://genai.owasp.org/llmrisk/llm01-prompt-injection/
   source_type: standard
   source_quality: official
@@ -3464,7 +3487,7 @@ entries:
   excerpt: Indirect prompt injections occur when an LLM accepts input from external sources, such as websites
     or files.
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0146
+- evidence_id: ev_existing_guides_refresh_0147
   source_url: https://genai.owasp.org/llmrisk/llm01-prompt-injection/
   source_type: standard
   source_quality: official
@@ -3487,7 +3510,7 @@ entries:
       sha256_of_span: 793da0d08c0a3243cd93807226db6b41721fce8f942fcd4962e91a99bb47ddd2
   excerpt: it is unclear if there are fool-proof methods of prevention for prompt injection
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0147
+- evidence_id: ev_existing_guides_refresh_0148
   source_url: https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/
   source_type: standard
   source_quality: official
@@ -3510,7 +3533,7 @@ entries:
       sha256_of_span: 10208924568bb4a9a6c3642d4b9dd2871347ea59af5e7b9c1f9e43a567d5e34a
   excerpt: LLM08:2025 Vector and Embedding Weaknesses
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0148
+- evidence_id: ev_existing_guides_refresh_0149
   source_url: https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/
   source_type: standard
   source_quality: official
@@ -3534,7 +3557,7 @@ entries:
   excerpt: can be exploited by malicious actions (intentional or unintentional) to inject harmful content,
     manipulate model outputs, or access sensitive information
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0149
+- evidence_id: ev_existing_guides_refresh_0150
   source_url: https://arxiv.org/abs/2403.14720
   source_type: paper
   source_quality: primary
@@ -3557,7 +3580,7 @@ entries:
       sha256_of_span: 71e5797a5daef056bf567b7cfbf05f3575d84a4aacf9f47e4115e3d9b9b618b9
   excerpt: the LLM is unable to distinguish which sections of prompt belong to various input sources
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0150
+- evidence_id: ev_existing_guides_refresh_0151
   source_url: https://arxiv.org/abs/2403.14720
   source_type: paper
   source_quality: primary
@@ -3580,7 +3603,7 @@ entries:
       sha256_of_span: 8e99f2b1db162da9e21016484bbab52e30b3c3e5e85bba185dc94aec6bfe9569
   excerpt: spotlighting reduces the attack success rate from greater than {50}\% to below {2}\%
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0151
+- evidence_id: ev_existing_guides_refresh_0152
   source_url: https://arxiv.org/abs/2403.14720
   source_type: paper
   source_quality: primary
@@ -3603,7 +3626,7 @@ entries:
       sha256_of_span: 82c81820f814ced23c73c54175adac6e94aef081fd304b9fa09e381c2767f696
   excerpt: Using GPT-family models, we find that spotlighting reduces
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0152
+- evidence_id: ev_existing_guides_refresh_0153
   source_url: https://arxiv.org/abs/2404.13208
   source_type: paper
   source_quality: primary
@@ -3627,7 +3650,7 @@ entries:
   excerpt: LLMs often consider system prompts (e.g., text from an application developer) to be the same
     priority as text from untrusted users and third parties
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0153
+- evidence_id: ev_existing_guides_refresh_0154
   source_url: https://arxiv.org/abs/2404.13208
   source_type: paper
   source_quality: primary
@@ -3650,7 +3673,7 @@ entries:
       sha256_of_span: eadb2b52f8abb978b9b740d515f6356d29c5932863ebe93cf12b04244d4f61bb
   excerpt: teaches LLMs to selectively ignore lower-privileged instructions
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0154
+- evidence_id: ev_existing_guides_refresh_0155
   source_url: https://arxiv.org/abs/2503.18813
   source_type: paper
   source_quality: primary
@@ -3673,7 +3696,7 @@ entries:
       sha256_of_span: fd26ae84493edb4f079a5a38e8dd8c9ff1ac22b0c83ceb11045bde27f9bbd92d
   excerpt: the untrusted data retrieved by the LLM can never impact the program flow
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0155
+- evidence_id: ev_existing_guides_refresh_0156
   source_url: https://ar5iv.labs.arxiv.org/html/2001.08361
   source_type: paper
   source_quality: primary
@@ -3696,7 +3719,7 @@ entries:
       sha256_of_span: 928d9931b711f9851779fc12a6cfd894802a69e0b4bb1b49967a62458d2a01df
   excerpt: Evaluating a forward pass of the Transformer involves roughly
   rights_status: private_use
-- evidence_id: ev_existing_guides_refresh_0156
+- evidence_id: ev_existing_guides_refresh_0157
   source_url: https://ar5iv.labs.arxiv.org/html/2001.08361
   source_type: paper
   source_quality: primary
@@ -3719,4 +3742,1878 @@ entries:
       sha256_of_span: 10507a4fd844c4cf29a8337614a889283d7b57839353108f6fef0defacff976b
   excerpt: add-multiply operations, where the factor of two comes from the multiply-accumulate operation
     used in matrix multiplication.
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0158
+  source_url: https://platform.claude.com/docs/en/about-claude/models/overview.md
+  source_type: api
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_62d3894188fde287
+  supports:
+  - claim_id: claim_lae_context_window_1m
+    field_path: claims[claim_lae_context_window_1m].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_62d3894188fde287
+      text_path_offset:
+      - 2831
+      - 2970
+      sha256_of_span: 774191fbda5591aac1596124a11b219434b602e57e5ab3cc045a89a155f554b2
+  excerpt: '| [Context window](https://platform.claude.com/docs/en/build-with-claude/context-windows)
+    | 1M tokens | 1M tokens | 1M tokens | 1M tokens |'
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0159
+  source_url: https://ai.google.dev/gemini-api/docs/thinking
+  source_type: vendor
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_82131e65d4390214
+  supports:
+  - claim_id: claim_lae_context_window_1m
+    field_path: claims[claim_lae_context_window_1m].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_82131e65d4390214
+      text_path_offset:
+      - 71768
+      - 71921
+      sha256_of_span: 29bc77b442b623f9484a457f9f7c176c50384f181201581e7d00ec91558770a5
+  excerpt: For Gemini 4 models (`gemini-4-carbon`, `gemini-4-argon`, `gemini-4-neon`, and `gemini-4-hydrogen`),
+    keep the following context and output limits in mind
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0160
+  source_url: https://ai.google.dev/gemini-api/docs/thinking
+  source_type: api
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_82131e65d4390214
+  supports:
+  - claim_id: claim_lae_context_window_1m
+    field_path: claims[claim_lae_context_window_1m].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_82131e65d4390214
+      text_path_offset:
+      - 71956
+      - 72051
+      sha256_of_span: 319c3fd2ccd19844514b6386fe2df3feb6fa721a9e92a6a81dfd09ab66f9cb12
+  excerpt: Input, thinking, and output tokens share a single 1M-token context window (`1,048,576` tokens).
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0161
+  source_url: https://arxiv.org/abs/2407.16833
+  source_type: paper
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_296a110bc8136dac
+  supports:
+  - claim_id: claim_lae_long_context_vs_rag
+    field_path: claims[claim_lae_long_context_vs_rag].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_296a110bc8136dac
+      text_path_offset:
+      - 11723
+      - 11910
+      sha256_of_span: fd6b4d686b7a06c8390d0c91da54cfa03ddfa54c8724572161fb7094a7d4f6e8
+  excerpt: Results reveal that when resourced sufficiently, LC consistently outperforms RAG in terms of
+    average performance. However, RAG&#39;s significantly lower cost remains a distinct advantage.
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0162
+  source_url: https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md
+  source_type: api
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_5f5b4b7e5d81d6f1
+  supports:
+  - claim_id: claim_lae_prompt_cache_latency
+    field_path: claims[claim_lae_prompt_cache_latency].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_5f5b4b7e5d81d6f1
+      text_path_offset:
+      - 1767
+      - 1877
+      sha256_of_span: 5a1fce652868a2925cd4fb3010f55fdd0e00b0bc83d68539fa31d820f6d2d585
+  excerpt: This significantly reduces processing time and costs for repetitive tasks or prompts with consistent
+    elements.
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0163
+  source_url: https://developers.openai.com/api/docs/guides/prompt-caching.md
+  source_type: api
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_3bf64f39b928469d
+  supports:
+  - claim_id: claim_lae_prompt_cache_latency
+    field_path: claims[claim_lae_prompt_cache_latency].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_3bf64f39b928469d
+      text_path_offset:
+      - 539
+      - 605
+      sha256_of_span: 9dc8993cd7366389cd5195731efdd02ecc11a394ccdeaa71e168c603aacc0ef5
+  excerpt: Reduce the time spent processing input before the response starts.
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0164
+  source_url: https://arxiv.org/abs/2104.07567
+  source_type: paper
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_031d162d0f4aaca3
+  supports:
+  - claim_id: claim_lae_rag_reduces_not_removes
+    field_path: claims[claim_lae_rag_reduces_not_removes].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_031d162d0f4aaca3
+      text_path_offset:
+      - 12306
+      - 12405
+      sha256_of_span: 86c353677eeecccc9a08acc84813a51333a2c52528b1e8e9cc5e254100d2d26a
+  excerpt: substantially reduce the well-known problem of knowledge hallucination in state-of-the-art
+    chatbots
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0165
+  source_url: https://arxiv.org/abs/2405.20362
+  source_type: paper
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_f724e03a034bb9f1
+  supports:
+  - claim_id: claim_lae_rag_reduces_not_removes
+    field_path: claims[claim_lae_rag_reduces_not_removes].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_f724e03a034bb9f1
+      text_path_offset:
+      - 14107
+      - 14377
+      sha256_of_span: 8610f0f02d11e03959d4fcd19561986aae0d47257863d01b3ae893e1a4b606ad
+  excerpt: While hallucinations are reduced relative to general-purpose chatbots (GPT-4), we find that
+    the AI research tools made by LexisNexis (Lexis+ AI) and Thomson Reuters (Westlaw AI-Assisted Research
+    and Ask Practical Law AI) each hallucinate between 17% and 33% of the time.
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0166
+  source_url: https://arxiv.org/abs/2005.11401
+  source_type: paper
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_8fe67b6e6cba9085
+  supports:
+  - claim_id: claim_lae_rag_provenance_update
+    field_path: claims[claim_lae_rag_provenance_update].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_8fe67b6e6cba9085
+      text_path_offset:
+      - 13940
+      - 14162
+      sha256_of_span: 998a708d449bec10136c990324eed0fed7a6c74d1461c07a00deff5a962108d1
+  excerpt: providing provenance for their decisions and updating their world knowledge remain open research
+    problems. Pre-trained models with a differentiable access mechanism to explicit non-parametric memory
+    can overcome this issue
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0167
+  source_url: https://arxiv.org/abs/2005.11401
+  source_type: paper
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_8fe67b6e6cba9085
+  supports:
+  - claim_id: claim_lae_rag_provenance_update
+    field_path: claims[claim_lae_rag_provenance_update].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_8fe67b6e6cba9085
+      text_path_offset:
+      - 15074
+      - 15194
+      sha256_of_span: 10c6fa152d2049e9268b5d777a35a9107b26f7d9bada168dd76c98c1192bb01f
+  excerpt: RAG models generate more specific, diverse and factual language than a state-of-the-art parametric-only
+    seq2seq baseline
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0168
+  source_url: https://arxiv.org/abs/2312.05934
+  source_type: paper
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_f2e6b17a0766de31
+  supports:
+  - claim_id: claim_lae_finetune_knowledge
+    field_path: claims[claim_lae_finetune_knowledge].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_f2e6b17a0766de31
+      text_path_offset:
+      - 12199
+      - 12314
+      sha256_of_span: ccca2934890525e19474b8bebaf6818ce3075beef98df6cc9c41739500eb69f5
+  excerpt: RAG consistently outperforms it, both for existing knowledge encountered during training and
+    entirely new knowledge
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0169
+  source_url: https://arxiv.org/abs/2312.05934
+  source_type: paper
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_f2e6b17a0766de31
+  supports:
+  - claim_id: claim_lae_finetune_knowledge
+    field_path: claims[claim_lae_finetune_knowledge].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_f2e6b17a0766de31
+      text_path_offset:
+      - 12339
+      - 12418
+      sha256_of_span: db7d0d5fc36581709aa1c1ed6730e43f0c2c5432d477b3b74428f97597a1819e
+  excerpt: LLMs struggle to learn new factual information through unsupervised fine-tuning
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0170
+  source_url: https://arxiv.org/abs/2405.05904
+  source_type: paper
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_e8122f0582873f3d
+  supports:
+  - claim_id: claim_lae_finetune_knowledge
+    field_path: claims[claim_lae_finetune_knowledge].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_e8122f0582873f3d
+      text_path_offset:
+      - 13107
+      - 13228
+      sha256_of_span: a67b72daf9802bfccfd30b0bb19b2a08bffe86d7e6baa9f8f4345fa9539f55d1
+  excerpt: as the examples with new knowledge are eventually learned, they linearly increase the model&#39;s
+    tendency to hallucinate
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0171
+  source_url: https://platform.claude.com/docs/en/build-with-claude/structured-outputs.md
+  source_type: api
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_824f19ffdba42ee4
+  supports:
+  - claim_id: claim_lae_structured_outputs_constrain
+    field_path: claims[claim_lae_structured_outputs_constrain].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_824f19ffdba42ee4
+      text_path_offset:
+      - 2526
+      - 2610
+      sha256_of_span: 9f9dc6dc216adb8b81ed72445ecdc001698bd9b179950899e4f01c8c0bc94740
+  excerpt: Structured outputs guarantee schema-compliant responses through constrained decoding
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0172
+  source_url: https://developers.openai.com/api/docs/guides/structured-outputs.md
+  source_type: api
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_c602eab36b0bb5aa
+  supports:
+  - claim_id: claim_lae_structured_outputs_constrain
+    field_path: claims[claim_lae_structured_outputs_constrain].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_c602eab36b0bb5aa
+      text_path_offset:
+      - 280
+      - 362
+      sha256_of_span: ff1d354e60af7e18826ee1346b0fa6efa8401c970dd88a5858093a16f19c6435
+  excerpt: Structured Outputs constrains completed, non-refusal model output to your supplied
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0173
+  source_url: https://ai.google.dev/gemini-api/docs/structured-output
+  source_type: api
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_a7a0ecd5129588cb
+  supports:
+  - claim_id: claim_lae_structured_outputs_constrain
+    field_path: claims[claim_lae_structured_outputs_constrain].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_a7a0ecd5129588cb
+      text_path_offset:
+      - 37284
+      - 37376
+      sha256_of_span: e64e30de65b5f93a558c83ea269e03377e1823858cdd545e9fe21a907b04953a
+  excerpt: 'You can configure Gemini models to generate responses that adhere to a provided
+
+    JSON Schema.'
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0174
+  source_url: https://developers.openai.com/api/docs/guides/structured-outputs.md
+  source_type: api
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_c602eab36b0bb5aa
+  supports:
+  - claim_id: claim_lae_structured_outputs_still_validate
+    field_path: claims[claim_lae_structured_outputs_still_validate].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_c602eab36b0bb5aa
+      text_path_offset:
+      - 431
+      - 583
+      sha256_of_span: a943f55ef64530bc3b5ae995d195a300664e2686372c983c1300131ad4760f8d
+  excerpt: Your application still needs to handle refusals, incomplete responses, and API errors, and
+    validate any business rules that the schema does not express.
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0175
+  source_url: https://platform.claude.com/docs/en/build-with-claude/structured-outputs.md
+  source_type: api
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_824f19ffdba42ee4
+  supports:
+  - claim_id: claim_lae_structured_outputs_still_validate
+    field_path: claims[claim_lae_structured_outputs_still_validate].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_824f19ffdba42ee4
+      text_path_offset:
+      - 104709
+      - 104766
+      sha256_of_span: 4cdf5be4db6432d8bf16463f07fc5fd8e5ddc1f5349aa894117bee3c802a5061
+  excerpt: The output might be incomplete and not match your schema.
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0176
+  source_url: https://ai.google.dev/gemini-api/docs/structured-output
+  source_type: api
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_a7a0ecd5129588cb
+  supports:
+  - claim_id: claim_lae_structured_outputs_still_validate
+    field_path: claims[claim_lae_structured_outputs_still_validate].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_a7a0ecd5129588cb
+      text_path_offset:
+      - 104284
+      - 104373
+      sha256_of_span: 6b8429a82dbaea3634cd8e7d076b750450d144f875f0a1d1c13eea8c12653547
+  excerpt: "While output is syntactically correct JSON, always validate\n  values in your application."
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0177
+  source_url: https://platform.claude.com/docs/en/build-with-claude/structured-outputs.md
+  source_type: api
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_824f19ffdba42ee4
+  supports:
+  - claim_id: claim_lae_strict_tool_arguments
+    field_path: claims[claim_lae_strict_tool_arguments].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_824f19ffdba42ee4
+      text_path_offset:
+      - 1829
+      - 1882
+      sha256_of_span: 745ab6fa2b475f41264677a91a2987803b45befb0d083f16b52626649c874710
+  excerpt: Guarantee schema validation on tool names and inputs.
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0178
+  source_url: https://developers.openai.com/api/docs/guides/function-calling.md
+  source_type: api
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_1c742df62507ff46
+  supports:
+  - claim_id: claim_lae_strict_tool_arguments
+    field_path: claims[claim_lae_strict_tool_arguments].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_1c742df62507ff46
+      text_path_offset:
+      - 42233
+      - 42356
+      sha256_of_span: d47894a8495d56fa7e00360c52986126d5f04dc1874b94e9e63aadb87457b3ee
+  excerpt: Setting `strict` to `true` will ensure function calls reliably adhere to the function schema,
+    instead of being best effort.
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0179
+  source_url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/implement-tool-use.md
+  source_type: api
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_589657c0ed125f3f
+  supports:
+  - claim_id: claim_lae_forced_tool_choice_models
+    field_path: claims[claim_lae_forced_tool_choice_models].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_589657c0ed125f3f
+      text_path_offset:
+      - 24697
+      - 24877
+      sha256_of_span: d22c51ca487cb9e8805ac05e3b0cda516cea2503e1dff220386a865c238aae8a
+  excerpt: Claude Opus 5.5, Claude Sonnet 5.5, Claude Fable 5.1, and [Claude Mythos 5.1](https://platform.claude.com/docs/en/models/mythos-5-1/overview)
+    | `any` and `tool` return a 400 error.
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0180
+  source_url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/implement-tool-use.md
+  source_type: api
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_589657c0ed125f3f
+  supports:
+  - claim_id: claim_lae_forced_tool_choice_models
+    field_path: claims[claim_lae_forced_tool_choice_models].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_589657c0ed125f3f
+      text_path_offset:
+      - 24314
+      - 24403
+      sha256_of_span: 7115bb7a1529039300fba11e49308c028c3766e3a983383aadaa222a017d1968
+  excerpt: models with thinking on by default, such as Claude Opus 5 and Claude Haiku 5.5, accept it
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0181
+  source_url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/implement-tool-use.md
+  source_type: api
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_589657c0ed125f3f
+  supports:
+  - claim_id: claim_lae_forced_tool_choice_models
+    field_path: claims[claim_lae_forced_tool_choice_models].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_589657c0ed125f3f
+      text_path_offset:
+      - 24994
+      - 25287
+      sha256_of_span: 982c2b3c1ba80cb246905223cd289a175b4d44c566e3f5ed00850123ccd0573b
+  excerpt: '`auto` with [strict tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use)
+    to guarantee schema-valid tool inputs, or [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs)
+    when you need a response in a fixed JSON shape.'
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0182
+  source_url: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/extended-thinking-tips.md
+  source_type: api
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_ac9ff0ed1a3c35ce
+  supports:
+  - claim_id: claim_lae_persona_effect
+    field_path: claims[claim_lae_persona_effect].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_ac9ff0ed1a3c35ce
+      text_path_offset:
+      - 9101
+      - 9192
+      sha256_of_span: fe7e494eb9c4d3c95eed149c7d1c38c9701d5308dda94ab9d061d76908b44fff
+  excerpt: Setting a role in the system prompt focuses Claude’s behavior and tone for your use case.
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0183
+  source_url: https://arxiv.org/abs/2311.10054
+  source_type: paper
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_e056f9ab80713090
+  supports:
+  - claim_id: claim_lae_persona_effect
+    field_path: claims[claim_lae_persona_effect].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_e056f9ab80713090
+      text_path_offset:
+      - 13521
+      - 13675
+      sha256_of_span: 912aaca652bd49d6f09e75d30063cbf824e02ce7eac9ce643c2b763993add2cf
+  excerpt: adding personas in system prompts does not improve model performance across a range of questions
+    compared to the control setting where no persona is added
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0184
+  source_url: https://arxiv.org/abs/2210.07316
+  source_type: paper
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_b88ed150fc8336ef
+  supports:
+  - claim_id: claim_lae_mteb_no_winner
+    field_path: claims[claim_lae_mteb_no_winner].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_b88ed150fc8336ef
+      text_path_offset:
+      - 11922
+      - 11998
+      sha256_of_span: 44217832c8260015d424e5710f90e2f52c0e249fda7854c12c8526407da6201f
+  excerpt: We find that no particular text embedding method dominates across all tasks.
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0185
+  source_url: https://arxiv.org/abs/1603.09320
+  source_type: paper
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_516f3b519e8617d5
+  supports:
+  - claim_id: claim_lae_hnsw_log_scaling
+    field_path: claims[claim_lae_hnsw_log_scaling].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_516f3b519e8617d5
+      text_path_offset:
+      - 12882
+      - 13047
+      sha256_of_span: 71508afad41181f6659523f5b795e1b77d55e0231009cda3b3d885df027b9e74
+  excerpt: Starting search from the upper layer together with utilizing the scale separation boosts the
+    performance compared to NSW and allows a logarithmic complexity scaling.
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0186
+  source_url: https://raw.githubusercontent.com/nmslib/hnswlib/master/ALGO_PARAMS.md
+  source_type: repo
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_3ccad67dbe9e304a
+  supports:
+  - claim_id: claim_lae_hnsw_ef_tradeoff
+    field_path: claims[claim_lae_hnsw_ef_tradeoff].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_3ccad67dbe9e304a
+      text_path_offset:
+      - 145
+      - 202
+      sha256_of_span: 52c59e050824f60364e66afc8b2f2c9f3e626103deb2130c9b83f48c4c393963
+  excerpt: 'Higher ```ef```
+
+    leads to more accurate but slower search.'
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0187
+  source_url: https://raw.githubusercontent.com/pgvector/pgvector/master/README.md
+  source_type: repo
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_edcab800245ff912
+  supports:
+  - claim_id: claim_lae_hnsw_ef_tradeoff
+    field_path: claims[claim_lae_hnsw_ef_tradeoff].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_edcab800245ff912
+      text_path_offset:
+      - 7005
+      - 7078
+      sha256_of_span: 5f3feab7b6e2d7b2a5cbad79b3286f881f15a539be81d65e9573952d417b34c9
+  excerpt: Specify the size of the dynamic candidate list for search (40 by default)
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0188
+  source_url: https://raw.githubusercontent.com/pgvector/pgvector/master/README.md
+  source_type: repo
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_edcab800245ff912
+  supports:
+  - claim_id: claim_lae_hnsw_ef_tradeoff
+    field_path: claims[claim_lae_hnsw_ef_tradeoff].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_edcab800245ff912
+      text_path_offset:
+      - 7118
+      - 7177
+      sha256_of_span: 2aec00bcf9d6fbc0cc3609c7cfbc24c4f9a60ebc36ec5454ba4a7b3b66400d7c
+  excerpt: A higher value provides better recall at the cost of speed.
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0189
+  source_url: https://raw.githubusercontent.com/nmslib/hnswlib/master/ALGO_PARAMS.md
+  source_type: repo
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_3ccad67dbe9e304a
+  supports:
+  - claim_id: claim_lae_hnsw_memory
+    field_path: claims[claim_lae_hnsw_memory].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_3ccad67dbe9e304a
+      text_path_offset:
+      - 1217
+      - 1341
+      sha256_of_span: a2cf5fa238ac6f608c95b91cb2a7befa19d16e55e14357a731e77f5ea8be8f60
+  excerpt: "The parameter also determines the algorithm's memory \nconsumption, which is roughly ```M\
+    \ * 8-10``` bytes per stored element."
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0190
+  source_url: https://raw.githubusercontent.com/pgvector/pgvector/master/README.md
+  source_type: repo
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_edcab800245ff912
+  supports:
+  - claim_id: claim_lae_exact_search_recall
+    field_path: claims[claim_lae_exact_search_recall].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_edcab800245ff912
+      text_path_offset:
+      - 5003
+      - 5094
+      sha256_of_span: e58968e721009cb36191f6f3443b48bb412acc475a471070fd1b2a4f68cd72c4
+  excerpt: By default, pgvector performs exact nearest neighbor search, which provides perfect recall.
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0191
+  source_url: https://github.com/facebookresearch/faiss/wiki/Guidelines-to-choose-an-index
+  source_type: repo
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_6721eb1ee5e58396
+  supports:
+  - claim_id: claim_lae_exact_search_recall
+    field_path: claims[claim_lae_exact_search_recall].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_6721eb1ee5e58396
+      text_path_offset:
+      - 123558
+      - 123640
+      sha256_of_span: a6f3bd4f4eac36b430f721a90d56a04e629441fe22d6e5df2e97f96cf15a87c9
+  excerpt: The only index that can guarantee exact results is the IndexFlatL2 or IndexFlatIP.
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0192
+  source_url: https://research.trychroma.com/evaluating-chunking
+  source_type: vendor
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_0290da6fda05fc6f
+  supports:
+  - claim_id: claim_lae_chunking_recall_spread
+    field_path: claims[claim_lae_chunking_recall_spread].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_0290da6fda05fc6f
+      text_path_offset:
+      - 20901
+      - 21073
+      sha256_of_span: 4bd9d9ecd14c7cfd0d37f60a79989a794e89f3e79e040f4a4242e7714a57b328
+  excerpt: We demonstrate that the choice of chunking strategy can have a significant impact on retrieval
+    performance, with some strategies outperforming others by up to 9% in recall.
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0193
+  source_url: https://research.trychroma.com/evaluating-chunking
+  source_type: vendor
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_0290da6fda05fc6f
+  supports:
+  - claim_id: claim_lae_chunking_recall_spread
+    field_path: claims[claim_lae_chunking_recall_spread].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_0290da6fda05fc6f
+      text_path_offset:
+      - 27759
+      - 27878
+      sha256_of_span: de59e76ea8dc13c28a82138777265f054bbe1b7e4c1d0a5709af37d91cff31ff
+  excerpt: Notably, we find that default settings for certain popular chunking strategies can lead to
+    relatively poor performance.
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0194
+  source_url: https://developers.openai.com/api/docs/guides/reasoning-best-practices.md
+  source_type: api
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_00d3f8ee705eb234
+  supports:
+  - claim_id: claim_lae_reasoning_models_no_cot_prompt
+    field_path: claims[claim_lae_reasoning_models_no_cot_prompt].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_00d3f8ee705eb234
+      text_path_offset:
+      - 12928
+      - 13059
+      sha256_of_span: 8bbfe82726add2a17a82cdc7e216f8fad6cc20a88283ab2850cc421087cba957
+  excerpt: Since these models perform reasoning internally, prompting them to "think step by step" or
+    "explain your reasoning" is unnecessary.
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0195
+  source_url: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/extended-thinking-tips.md
+  source_type: api
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_ac9ff0ed1a3c35ce
+  supports:
+  - claim_id: claim_lae_reasoning_models_no_cot_prompt
+    field_path: claims[claim_lae_reasoning_models_no_cot_prompt].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_ac9ff0ed1a3c35ce
+      text_path_offset:
+      - 32289
+      - 32386
+      sha256_of_span: cbde04fe2672b5142677bcaf9f9a15518a01ee0b70b42290368b952ada4f9753
+  excerpt: 'Claude calibrates its thinking based on two factors: the `effort` parameter and query complexity.'
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0196
+  source_url: https://arxiv.org/abs/2401.05856
+  source_type: paper
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_35e54d27a9d594d7
+  supports:
+  - claim_id: claim_lae_seven_failure_points
+    field_path: claims[claim_lae_seven_failure_points].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_35e54d27a9d594d7
+      text_path_offset:
+      - 12739
+      - 12837
+      sha256_of_span: 7cfdbf83dcf013ffcc89a43c15f7a4dba05b043e09cd7b02713c60b793bbfb65
+  excerpt: We share the lessons learned and present 7 failure points to consider when designing a RAG
+    system.
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0197
+  source_url: https://arxiv.org/abs/2309.15217
+  source_type: paper
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_51f0d7a686ebc934
+  supports:
+  - claim_id: claim_lae_ragas
+    field_path: claims[claim_lae_ragas].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_51f0d7a686ebc934
+      text_path_offset:
+      - 11072
+      - 11228
+      sha256_of_span: 01e4c04d87f684ed4d4d28d3548f6e76efbe5a2478ae9320b59a8bef7906b1a2
+  excerpt: We introduce Ragas (Retrieval Augmented Generation Assessment), a framework for reference-free
+    evaluation of Retrieval Augmented Generation (RAG) pipelines.
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0198
+  source_url: https://arxiv.org/abs/2104.08663
+  source_type: paper
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_da672217e839d27d
+  supports:
+  - claim_id: claim_lae_beir_rerank
+    field_path: claims[claim_lae_beir_rerank].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_da672217e839d27d
+      text_path_offset:
+      - 13052
+      - 13185
+      sha256_of_span: 102bdd984c4e6d384079572ea5d3923d21fabd807805ea22978f1e96d07322b9
+  excerpt: re-ranking and late-interaction-based models on average achieve the best zero-shot performances,
+    however, at high computational costs
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0199
+  source_url: https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf
+  source_type: paper
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_5c1f9f1fe0d80f67
+  supports:
+  - claim_id: claim_lae_rrf_k60
+    field_path: claims[claim_lae_rrf_k60].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_5c1f9f1fe0d80f67
+      text_path_offset:
+      - 3491
+      - 3542
+      sha256_of_span: 2d758a02658403079bbf3b40047b4f0c4b03cd91054b31cfa08f4a21e0602add
+  excerpt: where k = 60 was fixed during a pilot investigation
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0200
+  source_url: https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf
+  source_type: paper
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_5c1f9f1fe0d80f67
+  supports:
+  - claim_id: claim_lae_rrf_k60
+    field_path: claims[claim_lae_rrf_k60].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_5c1f9f1fe0d80f67
+      text_path_offset:
+      - 1598
+      - 1636
+      sha256_of_span: 59c3f561d0ca132e1969af80f70480c0bf6c5ae4d5ba6cf65e978e990a41e87b
+  excerpt: indicated that k = 60 was near-optimal
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0201
+  source_url: https://arxiv.org/abs/2212.10496
+  source_type: paper
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_e997040cbe287ebc
+  supports:
+  - claim_id: claim_lae_hyde
+    field_path: claims[claim_lae_hyde].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_e997040cbe287ebc
+      text_path_offset:
+      - 12022
+      - 12163
+      sha256_of_span: c17c3e5bcd2099be6f350875229d5c6981cb5b3b0432a7dd9b08f602281ac4c1
+  excerpt: Given a query, HyDE first zero-shot instructs an instruction-following language model (e.g.
+    InstructGPT) to generate a hypothetical document.
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0202
+  source_url: https://arxiv.org/abs/2212.10496
+  source_type: paper
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_e997040cbe287ebc
+  supports:
+  - claim_id: claim_lae_hyde
+    field_path: claims[claim_lae_hyde].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_e997040cbe287ebc
+      text_path_offset:
+      - 12367
+      - 12506
+      sha256_of_span: e968c5cce0887e595949585275b4b673d7aa4ec085c36d96d7ad9267d46e9d90
+  excerpt: This vector identifies a neighborhood in the corpus embedding space, where similar real documents
+    are retrieved based on vector similarity.
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0203
+  source_url: https://arxiv.org/abs/2310.11511
+  source_type: paper
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_6d3054cb5738cb83
+  supports:
+  - claim_id: claim_lae_self_rag
+    field_path: claims[claim_lae_self_rag].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_6d3054cb5738cb83
+      text_path_offset:
+      - 12922
+      - 13131
+      sha256_of_span: d83daae25f74cb30025e6782f012997bacfdad31081a3ff44184106453832cd6
+  excerpt: Our framework trains a single arbitrary LM that adaptively retrieves passages on-demand, and
+    generates and reflects on retrieved passages and its own generations using special tokens, called
+    reflection tokens.
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0204
+  source_url: https://arxiv.org/abs/2401.15884
+  source_type: paper
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_c3429dff5e9a69d1
+  supports:
+  - claim_id: claim_lae_crag
+    field_path: claims[claim_lae_crag].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_c3429dff5e9a69d1
+      text_path_offset:
+      - 12188
+      - 12399
+      sha256_of_span: 6baad5d390807d4927f99acee775a782aa25d4072c303ce57e12f122a5d97ba6
+  excerpt: a lightweight retrieval evaluator is designed to assess the overall quality of retrieved documents
+    for a query, returning a confidence degree based on which different knowledge retrieval actions can
+    be triggered
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0205
+  source_url: https://arxiv.org/abs/2401.15884
+  source_type: paper
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_c3429dff5e9a69d1
+  supports:
+  - claim_id: claim_lae_crag
+    field_path: claims[claim_lae_crag].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_c3429dff5e9a69d1
+      text_path_offset:
+      - 12488
+      - 12578
+      sha256_of_span: ef9df2a5acd8efe0ae751de9c660aa24516428b77602c7b27015042ac65cace2
+  excerpt: large-scale web searches are utilized as an extension for augmenting the retrieval results
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0206
+  source_url: https://arxiv.org/abs/2403.14403
+  source_type: paper
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_9e45f7bd78070849
+  supports:
+  - claim_id: claim_lae_adaptive_rag
+    field_path: claims[claim_lae_adaptive_rag].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_9e45f7bd78070849
+      text_path_offset:
+      - 13671
+      - 13813
+      sha256_of_span: 1fd6600fa2c9487d674717b1a204dca3bbd3f0e92eb073be626f67f11170c8f6
+  excerpt: this selection process is operationalized with a classifier, which is a smaller LM trained
+    to predict the complexity level of incoming queries
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0207
+  source_url: https://arxiv.org/abs/2404.16130
+  source_type: paper
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_f24c6ea498b758ed
+  supports:
+  - claim_id: claim_lae_graphrag
+    field_path: claims[claim_lae_graphrag].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_f24c6ea498b758ed
+      text_path_offset:
+      - 14075
+      - 14227
+      sha256_of_span: d5c66c5e81e3827771c3003f5f783230409f1026b4d5fb2ebfc72a93d1310cc5
+  excerpt: first, to derive an entity knowledge graph from the source documents, then to pregenerate community
+    summaries for all groups of closely related entities
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0208
+  source_url: https://arxiv.org/abs/2404.16130
+  source_type: paper
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_f24c6ea498b758ed
+  supports:
+  - claim_id: claim_lae_graphrag
+    field_path: claims[claim_lae_graphrag].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_f24c6ea498b758ed
+      text_path_offset:
+      - 13444
+      - 13507
+      sha256_of_span: bbad8201bd7f5e69f4ae69e36865df118ee11154f0ba1f4b8d9d2de9c9d4e5e9
+  excerpt: RAG fails on global questions directed at an entire text corpus
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0209
+  source_url: https://arxiv.org/abs/2305.05176
+  source_type: paper
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_22212d50a0aa3f04
+  supports:
+  - claim_id: claim_lae_cascades_cut_cost
+    field_path: claims[claim_lae_cascades_cut_cost].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_22212d50a0aa3f04
+      text_path_offset:
+      - 12210
+      - 12315
+      sha256_of_span: aa9a911c69cc1d6c007aade36dd940b1419259c6247f5a82325b58237f040458
+  excerpt: FrugalGPT can match the performance of the best individual LLM (e.g. GPT-4) with up to 98%
+    cost reduction
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0210
+  source_url: https://arxiv.org/abs/2406.18665
+  source_type: paper
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_0945797b90be03b6
+  supports:
+  - claim_id: claim_lae_cascades_cut_cost
+    field_path: claims[claim_lae_cascades_cut_cost].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_0945797b90be03b6
+      text_path_offset:
+      - 12820
+      - 12939
+      sha256_of_span: c7cd54c8bf964ec34779eb948922672290d4c61b4a0990e13bd66844dbd75d8f
+  excerpt: our approach significantly reduces costs-by over 2 times in certain cases-without compromising
+    the quality of responses
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0211
+  source_url: https://arxiv.org/abs/2210.03629
+  source_type: paper
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_3ff741a07ecb128c
+  supports:
+  - claim_id: claim_lae_react
+    field_path: claims[claim_lae_react].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_3ff741a07ecb128c
+      text_path_offset:
+      - 13243
+      - 13354
+      sha256_of_span: e7269b93a022c25f217c186f557387f195547faff31f5daa16ae669e30e263ba
+  excerpt: we explore the use of LLMs to generate both reasoning traces and task-specific actions in an
+    interleaved manner
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0212
+  source_url: https://arxiv.org/abs/2303.11366
+  source_type: paper
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_b218d29df0a0b750
+  supports:
+  - claim_id: claim_lae_reflexion_lats
+    field_path: claims[claim_lae_reflexion_lats].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_b218d29df0a0b750
+      text_path_offset:
+      - 12481
+      - 12664
+      sha256_of_span: fbd14709bd29dedb032304082c5982a4bc8757466aacdb0dc9e11507b0664373
+  excerpt: Reflexion agents verbally reflect on task feedback signals, then maintain their own reflective
+    text in an episodic memory buffer to induce better decision-making in subsequent trials.
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0213
+  source_url: https://arxiv.org/abs/2310.04406
+  source_type: paper
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_72353383c8cf7341
+  supports:
+  - claim_id: claim_lae_reflexion_lats
+    field_path: claims[claim_lae_reflexion_lats].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_72353383c8cf7341
+      text_path_offset:
+      - 12801
+      - 12931
+      sha256_of_span: 1dfd8f3679d10de496782fb15256c2d92acb0403da8b040545ba3afbd8dcaab2
+  excerpt: we integrate Monte Carlo Tree Search into LATS to enable LMs as agents, along with LM-powered
+    value functions and self-reflections
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0214
+  source_url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/implement-tool-use.md
+  source_type: api
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_589657c0ed125f3f
+  supports:
+  - claim_id: claim_lae_tool_descriptions_matter
+    field_path: claims[claim_lae_tool_descriptions_matter].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_589657c0ed125f3f
+      text_path_offset:
+      - 5238
+      - 5344
+      sha256_of_span: 4f7a233c1de9db229cb520ab56292ec1f81d49e25448ce98fc39b91ec41e9cad
+  excerpt: '**Provide extremely detailed descriptions.** This is by far the most important factor in tool
+    performance.'
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0215
+  source_url: https://developers.openai.com/api/docs/guides/function-calling.md
+  source_type: api
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_1c742df62507ff46
+  supports:
+  - claim_id: claim_lae_tool_descriptions_matter
+    field_path: claims[claim_lae_tool_descriptions_matter].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_1c742df62507ff46
+      text_path_offset:
+      - 22284
+      - 22366
+      sha256_of_span: db03fdf8e8cfe5df24c4dbb38021ce34005d587324b3d0624cd2000f9bcf8527
+  excerpt: Write clear and detailed function names, parameter descriptions, and instructions.
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0216
+  source_url: https://developers.openai.com/api/docs/guides/function-calling.md
+  source_type: api
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_1c742df62507ff46
+  supports:
+  - claim_id: claim_lae_tool_descriptions_matter
+    field_path: claims[claim_lae_tool_descriptions_matter].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_1c742df62507ff46
+      text_path_offset:
+      - 22502
+      - 22577
+      sha256_of_span: 0c1e100d901506e29040f09d7d4a2011da173131891519098522b81a55debd79
+  excerpt: Use the system prompt to describe when (and when not) to use each function.
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0217
+  source_url: https://developers.openai.com/api/docs/guides/function-calling.md
+  source_type: api
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_1c742df62507ff46
+  supports:
+  - claim_id: claim_lae_tool_descriptions_matter
+    field_path: claims[claim_lae_tool_descriptions_matter].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_1c742df62507ff46
+      text_path_offset:
+      - 23291
+      - 23352
+      sha256_of_span: 4b5397ee04943cd35bfd84739cc41b0a4db3c35529be416f0681441546881841
+  excerpt: '**Use enums** and object structure to prevent invalid states.'
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0218
+  source_url: https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks
+  source_type: blog
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_ff39f774fbb1e3f8
+  supports:
+  - claim_id: claim_lae_tool_poisoning
+    field_path: claims[claim_lae_tool_poisoning].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_ff39f774fbb1e3f8
+      text_path_offset:
+      - 10203
+      - 10357
+      sha256_of_span: 8a453be05cdc211ff33f218f372ef6ac077db5d5c9b4f3062a624d804849fc2c
+  excerpt: A Tool Poisoning Attack occurs when malicious instructions are embedded within MCP tool descriptions
+    that are invisible to users but visible to AI models.
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0219
+  source_url: https://blog.modelcontextprotocol.io/posts/2025-12-09-mcp-joins-agentic-ai-foundation/
+  source_type: standard
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_e5c8445634b1c8f4
+  supports:
+  - claim_id: claim_lae_mcp_aaif
+    field_path: claims[claim_lae_mcp_aaif].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_e5c8445634b1c8f4
+      text_path_offset:
+      - 4050
+      - 4149
+      sha256_of_span: 996c812ebf14bffe97137d67837e27d4639d04e94bd4af7d90deae142a0e8de0
+  excerpt: Anthropic is donating MCP to the Agentic AI Foundation, a directed fund under the Linux Foundation.
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0220
+  source_url: https://modelcontextprotocol.io/specification/2026-07-28/changelog
+  source_type: standard
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_c4a68ede63fe4f10
+  supports:
+  - claim_id: claim_lae_mcp_stateless_requests
+    field_path: claims[claim_lae_mcp_stateless_requests].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_c4a68ede63fe4f10
+      text_path_offset:
+      - 93499
+      - 93608
+      sha256_of_span: b510d6877ce2a05f36b00d05b6b62711b1d6c679ef242f2d31fe2415242368b2
+  excerpt: Remove protocol-level sessions and the <code>Mcp-Session-Id</code> header from the Streamable
+    HTTP transport.
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0221
+  source_url: https://modelcontextprotocol.io/specification/2026-07-28/changelog
+  source_type: standard
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_c4a68ede63fe4f10
+  supports:
+  - claim_id: claim_lae_mcp_stateless_requests
+    field_path: claims[claim_lae_mcp_stateless_requests].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_c4a68ede63fe4f10
+      text_path_offset:
+      - 94126
+      - 94199
+      sha256_of_span: 2d126208be24be0108176b59a72f211ce361076c5bf3ffb439e2b01ada0e7360
+  excerpt: Every request now carries its protocol version and client capabilities in
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0222
+  source_url: https://www.anthropic.com/engineering/building-effective-agents
+  source_type: blog
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_cfdb6b16e1175305
+  supports:
+  - claim_id: claim_lae_orchestrator_workers
+    field_path: claims[claim_lae_orchestrator_workers].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_cfdb6b16e1175305
+      text_path_offset:
+      - 34475
+      - 34624
+      sha256_of_span: 2e4a83d328ed523e8ada588358fada6cc61ef250acae7b6817c709f8a86334b6
+  excerpt: we recommend finding the simplest solution possible, and only increasing complexity when needed.
+    This might mean not building agentic systems at all.
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0223
+  source_url: https://www.anthropic.com/engineering/building-effective-agents
+  source_type: blog
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_cfdb6b16e1175305
+  supports:
+  - claim_id: claim_lae_orchestrator_workers
+    field_path: claims[claim_lae_orchestrator_workers].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_cfdb6b16e1175305
+      text_path_offset:
+      - 50061
+      - 50205
+      sha256_of_span: c83323bacf3f55462bc1ab15d775a8ca1f518e223ec32b4642cdea4b602fe73a
+  excerpt: In the orchestrator-workers workflow, a central LLM dynamically breaks down tasks, delegates
+    them to worker LLMs, and synthesizes their results.
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0224
+  source_url: https://www.anthropic.com/engineering/multi-agent-research-system
+  source_type: blog
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_eb4c401e5a893cf9
+  supports:
+  - claim_id: claim_lae_orchestrator_workers
+    field_path: claims[claim_lae_orchestrator_workers].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_eb4c401e5a893cf9
+      text_path_offset:
+      - 36539
+      - 36738
+      sha256_of_span: 54ca5897d8a536bd1f979202dd450f3eb7ffe8e85f06fafb53c6c062eb2a2f64
+  excerpt: Our Research system uses a multi-agent architecture with an orchestrator-worker pattern, where
+    a lead agent coordinates the process while delegating to specialized subagents that operate in parallel.
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0225
+  source_url: https://arxiv.org/abs/2106.09685
+  source_type: paper
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_70bb70b4fd6d41b8
+  supports:
+  - claim_id: claim_lae_lora_qlora
+    field_path: claims[claim_lae_lora_qlora].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_70bb70b4fd6d41b8
+      text_path_offset:
+      - 12935
+      - 13089
+      sha256_of_span: 77af2a1250e6995657f923693597a1c128b6937bdf00efc830e56b444c53d5f9
+  excerpt: Compared to GPT-3 175B fine-tuned with Adam, LoRA can reduce the number of trainable parameters
+    by 10,000 times and the GPU memory requirement by 3 times.
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0226
+  source_url: https://arxiv.org/abs/2305.14314
+  source_type: paper
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_a8471d458d437673
+  supports:
+  - claim_id: claim_lae_lora_qlora
+    field_path: claims[claim_lae_lora_qlora].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_a8471d458d437673
+      text_path_offset:
+      - 12794
+      - 12876
+      sha256_of_span: c1133782e44909fe718ec4b44b4573ee2daecc1ee7492cb13508d68ec2ba9b16
+  excerpt: reduces memory usage enough to finetune a 65B parameter model on a single 48GB GPU
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0227
+  source_url: https://arxiv.org/abs/2305.02301
+  source_type: paper
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_99017d5f9a666d79
+  supports:
+  - claim_id: claim_lae_distillation_small_model
+    field_path: claims[claim_lae_distillation_small_model].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_99017d5f9a666d79
+      text_path_offset:
+      - 14402
+      - 14527
+      sha256_of_span: 2c84acc917ed063b32eb751ae149c3ed350a73e68bd446dfc6cd980affbef318
+  excerpt: our finetuned 770M T5 model outperforms the few-shot prompted 540B PaLM model using only 80%
+    of available data on a benchmark
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0228
+  source_url: https://arxiv.org/abs/2310.13548
+  source_type: paper
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_4b251d359274f407
+  supports:
+  - claim_id: claim_lae_preference_bias
+    field_path: claims[claim_lae_preference_bias].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_4b251d359274f407
+      text_path_offset:
+      - 14446
+      - 14591
+      sha256_of_span: 1c3992a894c5a24bbff32fecb6e3207b11cf7a9ff34a4b0bae768dc6611c25b7
+  excerpt: both humans and preference models (PMs) prefer convincingly-written sycophantic responses over
+    correct ones a non-negligible fraction of the time
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0229
+  source_url: https://arxiv.org/abs/2310.13548
+  source_type: paper
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_4b251d359274f407
+  supports:
+  - claim_id: claim_lae_preference_bias
+    field_path: claims[claim_lae_preference_bias].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_4b251d359274f407
+      text_path_offset:
+      - 14593
+      - 14692
+      sha256_of_span: 949bf97686a9154bd6bf88c5c705545fbfae58b0e96b6d70a29e3e927384a9ee
+  excerpt: Optimizing model outputs against PMs also sometimes sacrifices truthfulness in favor of sycophancy.
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0230
+  source_url: https://developers.openai.com/api/docs/guides/supervised-fine-tuning.md
+  source_type: api
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_1aa1b9eab0d866b4
+  supports:
+  - claim_id: claim_lae_sft_example_counts
+    field_path: claims[claim_lae_sft_example_counts].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_1aa1b9eab0d866b4
+      text_path_offset:
+      - 2612
+      - 2742
+      sha256_of_span: b2fd3d35b281002c5a94ce800554f76103a7e0ee73947e7d74640b3452439f32
+  excerpt: We see improvements from fine-tuning on 50–100 examples, but the right number for you varies
+    greatly and depends on the use case
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0231
+  source_url: https://developers.openai.com/api/docs/guides/supervised-fine-tuning.md
+  source_type: api
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_1aa1b9eab0d866b4
+  supports:
+  - claim_id: claim_lae_sft_example_counts
+    field_path: claims[claim_lae_sft_example_counts].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_1aa1b9eab0d866b4
+      text_path_offset:
+      - 2745
+      - 2802
+      sha256_of_span: 27c0e5212149a6432c4e56c3f76bac900520949aedb1177ef3753bd889638e1a
+  excerpt: We recommend starting with 50 well-crafted demonstrations
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0232
+  source_url: https://docs.cloud.google.com/vertex-ai/generative-ai/docs/models/gemini-supervised-tuning-prepare
+  source_type: api
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_f122c36f6fe8f489
+  supports:
+  - claim_id: claim_lae_sft_example_counts
+    field_path: claims[claim_lae_sft_example_counts].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_f122c36f6fe8f489
+      text_path_offset:
+      - 358784
+      - 358836
+      sha256_of_span: 73cb51f4c68805eb506069b4a5c6244f820f143ff794c63bb8399ff4cb8e8b7c
+  excerpt: 'You can scale up to thousands of examples if
+
+    needed.'
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0233
+  source_url: https://docs.cloud.google.com/vertex-ai/generative-ai/docs/models/gemini-supervised-tuning-prepare
+  source_type: api
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_f122c36f6fe8f489
+  supports:
+  - claim_id: claim_lae_sft_example_counts
+    field_path: claims[claim_lae_sft_example_counts].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_f122c36f6fe8f489
+      text_path_offset:
+      - 358719
+      - 358783
+      sha256_of_span: a85a67efd55f963664b15a0c4c96eb347d92a7f8bbbbd913d5b26c56cd896797
+  excerpt: 'For best results, we recommend
+
+    that you start with 100 examples.'
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0234
+  source_url: https://docs.cloud.google.com/vertex-ai/generative-ai/docs/models/gemini-supervised-tuning-prepare
+  source_type: api
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_f122c36f6fe8f489
+  supports:
+  - claim_id: claim_lae_sft_example_counts
+    field_path: claims[claim_lae_sft_example_counts].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_f122c36f6fe8f489
+      text_path_offset:
+      - 358837
+      - 358904
+      sha256_of_span: b60ee00c1cfd05d635bedb4b7091d126c349cb28fab492259b5552364ad3f2f2
+  excerpt: The quality of the dataset is far more important than the quantity.
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0235
+  source_url: https://developers.openai.com/api/docs/guides/supervised-fine-tuning.md
+  source_type: api
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_1aa1b9eab0d866b4
+  supports:
+  - claim_id: claim_lae_tuned_models_tied_to_base
+    field_path: claims[claim_lae_tuned_models_tied_to_base].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_1aa1b9eab0d866b4
+      text_path_offset:
+      - 611
+      - 696
+      sha256_of_span: 63f7e915a57ed6259e8faa8a0ecd9e229f4408152bbe56522bf6749332c4fe42
+  excerpt: "Fine-tuned models remain available for inference until their base model shuts\n  down."
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0236
+  source_url: https://developers.openai.com/api/docs/guides/supervised-fine-tuning.md
+  source_type: api
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_1aa1b9eab0d866b4
+  supports:
+  - claim_id: claim_lae_tuned_models_tied_to_base
+    field_path: claims[claim_lae_tuned_models_tied_to_base].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_1aa1b9eab0d866b4
+      text_path_offset:
+      - 381
+      - 429
+      sha256_of_span: 5dee43c95000151cba9a0c8c5aa85030fb97095c7d776559678fcf9d988d0a09
+  excerpt: OpenAI is winding down the fine-tuning platform.
   rights_status: private_use

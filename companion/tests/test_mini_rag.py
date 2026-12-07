@@ -304,6 +304,19 @@ def test_budget_doctests_pass():
     assert result.attempted >= 3 and result.failed == 0, result
 
 
+def test_cascade_cut_is_bounded_by_the_escalated_fraction():
+    from mini_rag.budget import cascade_cost_usd
+    import random
+    rng = random.Random(7)
+    for _ in range(500):
+        f = rng.random() * 0.99
+        hard = rng.uniform(1e-4, 1.0)
+        easy = rng.uniform(0.0, hard)
+        cost = cascade_cost_usd(f, easy, hard)
+        assert (1.0 - f) * hard - 1e-15 <= cost <= hard + 1e-15
+        assert hard / cost <= 1.0 / (1.0 - f) + 1e-9
+
+
 def _run_all():
     fns = [v for k, v in sorted(globals().items()) if k.startswith("test_") and callable(v)]
     for fn in fns:

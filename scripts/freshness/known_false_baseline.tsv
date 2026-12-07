@@ -1,7 +1,2 @@
 # Hits tolerated until Wave 1 corrects these chapters (path<TAB>id). Shrink-only: a row that no
 # longer matches fails the lint and must be deleted. Wave 1 deletes this file. See CORRECTIONS.md C1-C8.
-src/content/llm-app-engineering/04-rag-end-to-end.mdx	temperature-as-fix
-src/content/llm-app-engineering/08-agents-tool-use.mdx	mcp-being-standardized
-src/content/llm-app-engineering/12-interview-craft-transfer.mdx	number-one-documented-reason
-src/content/llm-app-engineering/07-rag-in-production.mdx	single-most-common
-src/data/capstone_design_demo.json	ranked-rejection-reasons

@@ -46,3 +46,7 @@ serving-engines	\bvLLM\b|\bTGI\b|\bTensorRT-LLM\b|\bSGLang\b	product	Inference s
 owasp	\bOWASP\b	company	Its Top 10 is an edition that changes; cite it inside a callout.
 claude-model-id	\bclaude-(?:opus|sonnet|haiku|fable|mythos|instant|\d)	model	Lower-case API ids, which the capitalised claude row misses. URLs are skipped.
 observability-products	\bArize\b|\bLangSmith\b|\bBraintrust\b|\bEvidently\b|\bLangfuse\b	product	Tracing and eval platforms; name the category instead.
+gpt-api-ids	\bgpt-\d	model	Lower-case API ids, which the capitalised gpt row misses. URLs are skipped.
+vector-db-vendors	\bPinecone\b|\bWeaviate\b|\bQdrant\b|\bMilvus\b	product	Vector-database products; teach the index and the trade-off.
+llm-frameworks	\bLangChain\b|\bLangGraph\b|\bCrewAI\b|\bLlamaIndex\b	product	Fast-moving application frameworks.
+press-secondary	\bTechRadar\b|\bTekedia\b	company	Publishers of secondary reports; cite them inside a callout, labelled secondary.

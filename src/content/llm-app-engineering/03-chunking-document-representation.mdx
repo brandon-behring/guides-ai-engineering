@@ -5,9 +5,11 @@ part: 2
 chapter: 3
 description: "Retrieval ranks chunks, not documents — so the chunker decides what a vector can even represent. Build three honest strategies (fixed, sentence, paragraph) plus overlap, see a real fact get cut in half and lost, learn why extraction quality is the ceiling and tables are first-class, and measure chunking like an engineer instead of eyeballing it."
 freshness: literature-survey
-last_verified: 2026-06-10
+volatility: architectural-pattern
+last_verified: 2026-12-07
 tags: [llm-app-engineering, chunking, document-processing, rag]
-sources: []
+sources:
+  - { tier: T1, url: "https://research.trychroma.com/evaluating-chunking", label: "Chroma Research — Evaluating Chunking Strategies for Retrieval (2024)" }
 draft: false
 mode: tutorial
 target: transfer
@@ -16,18 +18,19 @@ commitment: long-lived
 paradigms: [default]
 research_debt_addressed: |
   Chunking is treated as boring preprocessing — "split at 512, ship it" — when it is
-  the highest-leverage decision in a RAG pipeline and the one made before any vector
+  a high-leverage decision in a RAG pipeline and the one made before any vector
   exists. Tutorials rarely show a fact actually being destroyed by a chunk boundary,
   so engineers tune embeddings and prompts while the real failure sits upstream. This
   chapter makes the failure visible on a real split, builds the strategies by hand,
   and replaces "the chunks look fine" with measurement.
 task_classes: [chunking-design, rag]
 provenance:
-  ai_tools: ["Claude Fable 5 (Anthropic)"]
+  ai_tools: ["Claude Fable 5 (Anthropic)", "Claude Opus 5.5 (Anthropic)"]
   audit_history:
     - date: 2026-06-10
       type: authored
       file: src/content/llm-app-engineering/03-chunking-document-representation.mdx
+    - { date: 2026-12-07, type: corrected, file: src/content/llm-app-engineering/03-chunking-document-representation.mdx }
   citation_backstop: manual
 los:
   - id: LAE-3.1
@@ -83,10 +86,11 @@ something that ran *before either of them*?
 <Pitfall title="Chunking is not preprocessing">
 The default move — "split every 512 tokens and ship it" — treats chunking as a
 boring detail. But the chunker runs *before* the embedding model and decides
-what any vector can possibly say. A better chunking strategy routinely beats a
-more expensive embedding model, because no model can represent text that isn't
-in its chunk. Tune the cheap upstream decision before paying for the expensive
-downstream one.
+what any vector can possibly say, and no embedding model can represent text
+that isn't in its chunk. It is measurable, too: one published evaluation found
+chunking strategies differing by up to 9% in recall, with some popular
+strategies' default settings performing relatively poorly. Tune the cheap
+upstream decision before paying for the expensive downstream one.
 </Pitfall>
 
 ## Retrieval ranks chunks, not documents {/* anchor: chunks-are-the-unit */}
@@ -147,9 +151,10 @@ Structure first, then size. Each strategy has a *named* failure mode:
 | Sentence packing | never cuts mid-sentence | sizes vary; topic can still split across chunks |
 | Paragraph packing | respects the author's topic boundaries | needs real paragraphs; long ones still fall back |
 
-Production splitters are these moves with better tooling: LangChain's
-recursive splitter is "try paragraph boundaries, then sentences, then words"
-with token counting; *semantic* chunking cuts where consecutive-sentence
+Production splitters are these moves with better tooling: a *recursive*
+splitter tries a list of separators from coarsest to finest (paragraph breaks,
+then line breaks, then spaces, for example) until each piece fits the size
+budget; *semantic* chunking cuts where consecutive-sentence
 embedding similarity drops; *document-aware* chunking splits at headers and
 section markers. Same skeleton, richer boundary detectors.
 
@@ -179,9 +184,9 @@ to expensive:
 3. **Golden-set retrieval** (the real test): the same labeled (query →
    relevant content) set from Chapter 2, re-scored per chunking config — does
    recall@k hold, and does the *answer-bearing span* survive inside the top
-   chunks? Chunk size moves this number more than embedding choice does;
-   starting points are ~512 tokens for factual Q&A, ~1024 for narrative,
-   ~256 for dense technical content — then benchmark, don't trust the folklore.
+   chunks? Chunk size moves this number, so treat it as a parameter: start at
+   a few hundred tokens and benchmark per content type — don't trust folklore
+   sizes.
 
 The grid below is tier 3 run live: one document, one question, twelve configs.
 
@@ -211,7 +216,8 @@ not vibes), design a better strategy, and say how you'd prove yours is better.
   and one size across three document types ignores that their natural atoms
   differ by an order of magnitude.
 - **Better strategy — route by content type**: narrative prose → sentence/
-  recursive packing at ~512 tokens with ~64-token overlap; tables → extracted
+  recursive packing at a few hundred tokens with a small overlap, both tuned on
+  the golden set; tables → extracted
   whole via a table-aware parser, rendered as `Header: Value` text, one chunk
   per table; structured sections (references, checklists) → one chunk per
   natural atom. Audit extraction first — scanned reports go through OCR with a
@@ -234,9 +240,9 @@ not vibes), design a better strategy, and say how you'd prove yours is better.
 - **Evaluation Rigor** — this chapter's weighted dimension: extraction audited
   first, coherence as smoke test, and a golden set re-scored per config —
   "the chunks look fine" never appears in your answer.
-- **Communication** — "I'd route by content type: 512/64 recursive for prose,
+- **Communication** — "I'd route by content type: recursive packing for prose,
   whole-table chunks, and a golden-set comparison against the fixed-1000
-  baseline" beats "I'd use LangChain's splitter."
+  baseline" beats "I'd use a library's default splitter."
 
 ### Industry variation
 

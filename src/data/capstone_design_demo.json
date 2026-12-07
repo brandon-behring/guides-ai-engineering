@@ -12,7 +12,7 @@
         "The candidate should have written code first"
       ],
       "correct": "Step 1 was skipped: no clarification of requirements (scale, latency SLO, what 'support' covers, the regulatory constraint) — the architecture might be right, but the candidate can't know that yet",
-      "explanation": "Jumping without clarifying is among the most-cited rejection reasons, and in a bank scenario it's fatal: the unasked questions (Can the bot access account data? What's the hallucination tolerance? Escalation path?) change the entire design. You earn the right to draw boxes by framing the problem first — five minutes that determine whether the next forty are relevant.",
+      "explanation": "Jumping without clarifying is a common failure, and in a bank scenario it's fatal: the unasked questions (Can the bot access account data? What's the hallucination tolerance? Escalation path?) change the entire design. You earn the right to draw boxes by framing the problem first — five minutes that determine whether the next forty are relevant.",
       "principle": "Earn the right to draw boxes: clarify inputs, outputs, scale, SLOs, and the feared failure first."
     },
     {
@@ -25,7 +25,7 @@
         "Step 3 — the candidate should have gone deeper on the embedding model"
       ],
       "correct": "Step 5 — eval and production: a golden set as a CI gate, sampled live-traffic judging, business-metric mapping, and SLO-based monitoring should have been volunteered, not extracted",
-      "explanation": "Eval strategy is what separates AI system design from generic system design — and bringing it up unprompted is among the strongest senior signals available. The template is five sentences: offline golden set as a deploy gate, online shadow eval on sampled traffic, AI-metrics mapped to business KPIs, SLOs with alerting, and A/B for changes. Volunteer it before being asked.",
+      "explanation": "Eval strategy is what separates AI system design from generic system design — and bringing it up unprompted is a strong senior signal. The template is five sentences: offline golden set as a deploy gate, online shadow eval on sampled traffic, AI-metrics mapped to business KPIs, SLOs with alerting, and A/B for changes. Volunteer it before being asked.",
       "principle": "\"How would you know it's working?\" decides seniority — answer it before it's asked."
     },
     {
@@ -38,7 +38,7 @@
         "The candidate should let the interviewer decide"
       ],
       "correct": "It's a manufactured trade-off: for schema-constrained output consumed by code, structured output dominates — performing 'balance' where a dominant option exists signals inexperience, not seniority",
-      "explanation": "Trade-off articulation is the highest-signal moment in a design interview — but only for genuine tensions (strictness vs escalation rate, latency vs validation depth, cost vs quality). When one option dominates, say so and move on. The senior sentence pattern is: 'I chose X over Y because the requirement is Z — and if Z changed, I'd reconsider.'",
+      "explanation": "Trade-off articulation is a high-signal moment in a design round — but only for genuine tensions (strictness vs escalation rate, latency vs validation depth, cost vs quality). When one option dominates, say so and move on. The senior sentence pattern is: 'I chose X over Y because the requirement is Z — and if Z changed, I'd reconsider.'",
       "principle": "Articulate real tensions; name dominant solutions as dominant. Fake balance reads as inexperience."
     },
     {
@@ -51,7 +51,7 @@
         "None — failure handling is an implementation detail"
       ],
       "correct": "Trade-off Awareness / failure thinking — Step 4 exists because 'what happens when the model is wrong?' has a designed answer in strong systems: validation gates, calibrated abstention, and a human fallback that transfers context",
-      "explanation": "Describing the happy path is the IC4 ceiling. The bank scenario is chosen by interviewers precisely because its feared failure (a hallucinated balance or fee) has regulatory teeth — the expected answer designs the failure path as a first-class component: output validation, an 'I don't know' that's preferred to a guess, and escalation that hands the human the full context.",
+      "explanation": "Describing only the happy path is a mid-level ceiling. In the bank scenario the feared failure (a hallucinated balance or fee) has regulatory teeth — the expected answer designs the failure path as a first-class component: output validation, an 'I don't know' that's preferred to a guess, and escalation that hands the human the full context.",
       "principle": "Design the failure path as a component, not a caveat: validation, abstention, escalation-with-context."
     },
     {

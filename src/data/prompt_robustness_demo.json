@@ -25,7 +25,7 @@
         "Nothing — prose output is fine to parse"
       ],
       "correct": "Free-form prose can't be parsed reliably — you need a structured-output contract (a JSON schema) plus validation",
-      "explanation": "Prose answers vary in wording and order, so the downstream parser breaks on the first unusual phrasing. Ask for a fixed JSON schema and validate it (reject or repair on a miss). Structured output is what turns an LLM call into a reliable function call.",
+      "explanation": "Prose answers vary in wording and order, so the downstream parser breaks on the first unusual phrasing. Where the API offers a structured-output mode, send a JSON Schema and let it constrain the reply; then validate anyway — a truncated or refused reply can miss the schema, and no schema checks your business rules (reject or repair on a miss). Structured output is what turns an LLM call into a reliable function call.",
       "principle": "If code consumes the output, demand a schema and validate it — don't parse prose."
     },
     {

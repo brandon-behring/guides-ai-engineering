@@ -33,6 +33,10 @@ never-reintroduce list; they do not read each other's drafts. The plan of record
      are `volatility: feature-surface`.
    - Durable prose names no model, no product version and no price. It states the mechanism and the
      judgment, which survive the next release.
+   - The line between a durable name and a dated one: long-lived open infrastructure that the
+     reader already runs or builds on (a database, its vector extension, an index library, a
+     protocol, a paper's own system) may be named in durable prose. A vendor, a hosted product, a
+     fast-moving framework or a model is dated, and goes in a callout.
    - `scripts/check_dated_names.py` enforces this for the listed company and model names.
 4. **Vendor balance.** A claim about how something works, made in a vendor-neutral chapter, cites at
    least two vendors or a primary paper. Claude-specific depth is linked to `claude-books`
