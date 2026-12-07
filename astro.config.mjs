@@ -7,9 +7,11 @@
  * via subroute proxy from the hub repo. `base: '/ai-engineering/'` aligns
  * Astro's link generation with the deployed URL prefix.
  *
- * Uses the `styles: [researchPortfolioStyle, guidesFamilyStyle]` composition
- * (book-scaffold-astro v4.0.0+). guidesFamilyStyle is inline-duplicated below
- * (canonical source: ~/guides/shared/styles/guides-family.ts).
+ * Uses the `styles: [researchPortfolioStyle, guidesFamilyStyle]` composition.
+ * researchPortfolioStyle supplies the preset, which v5 requires explicitly.
+ * guidesFamilyStyle is inline-duplicated below (canonical source:
+ * ~/Claude/guides/shared/styles/guides-family.ts). v5 removed the inert
+ * `deploy` option; deployment is configured in wrangler.toml.
  */
 import {
   defineBookConfig,
@@ -21,7 +23,6 @@ const guidesFamilyStyle = defineStyle({
   name: 'guides-family',
   site: 'https://guides.brandon-behring.dev',
   routes: { frontmatter: { enabled: true, prefix: '' } },
-  deploy: 'workers',
 });
 
 export default await defineBookConfig({

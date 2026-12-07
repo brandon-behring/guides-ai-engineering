@@ -25,6 +25,16 @@ This guide follows the AI-collaboration disclosure norms set by [ACM 2023](https
 
 For the full workflow disclosure — which skills, which prompts, which review steps — see the hub at [guides.brandon-behring.dev/methodology](https://guides.brandon-behring.dev/methodology/).
 
+## Review
+
+Each guide was reviewed by AI agents that had no part in writing it, on the date shown on the
+landing page (Evaluation 2026-06-08, LLM application engineering 2026-06-10, Production AI systems
+2026-06-13, Working with AI 2026-06-14). That review is labelled *AI-reviewed*: it is not an
+independent human review, and it checked claims against the research of the time rather than
+against cached primary sources. The December 2026 rebuild adds a source check, a lint that stops
+known-false statements from returning, and a corrections record
+([CORRECTIONS.md](https://github.com/brandon-behring/guides-ai-engineering/blob/main/CORRECTIONS.md)).
+
 ## Companion + capstone
 
 - `companion/` (Python package, `mini_eval`) — the build-your-own evaluation library you construct chapter-by-chapter (metrics, a mock LLM-as-judge harness, ...), bridged to the production tools (`eval-toolkit`, RAGAS).

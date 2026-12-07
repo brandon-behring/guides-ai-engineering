@@ -1,0 +1,254 @@
+# Corrections
+
+This file records factual corrections to the guides. Chapters carry no erratum notes: a page shows
+the corrected text only, and this file keeps the history. Each entry gives the old claim, with
+enough of its wording to search for; the corrected form; and the evidence that decided it.
+
+- **The short list.** An old claim that a writer could plausibly bring back is also a row of
+  `scripts/freshness/known_false.tsv`. The `fact-lint` workflow fails a pull request that repeats
+  one. An entry names its rows under "Lint".
+- **Before this file.** The June 2026 review gates recorded their fixes in
+  `docs/REVIEW_FINDINGS_2026-06-{08,10,13,14}.md`. Those records are dated and are not edited
+  backwards; entries below cite them where a June fix was incomplete or regressed.
+- **Forward only.** Dated records (review findings, research notes, plans) keep the wording of their
+  date. Where an entry lists pages under "Not yet corrected", those pages still carry the old claim
+  and wait for the wave named there.
+- **Evidence lines** quote the source page word for word, without its markup. Each quote was found
+  in a copy of the page fetched on the date given and cached under `~/Claude/research_cache`
+  (topic `existing_guides_refresh`); Wave 1 enters those copies in the evidence ledger.
+
+## Never reintroduce
+
+The digest writers read before writing. Old form → what to say instead.
+
+| Old form | Say instead | Entry |
+|---|---|---|
+| Trust, or ask for, SWE-bench Verified | OpenAI stopped reporting it in Feb 2026 and urged others to stop; benchmarks churn, so prefer a held-out set of your own tasks | C1, C11 |
+| "SWE-bench Verified was retired" | OpenAI *stopped reporting* it; the leaderboard still exists | C11 |
+| "Lower the temperature" as a fix for grounding or hallucination | Current reasoning models steer depth with an effort or thinking level; fix grounding with retrieval, instructions, validation and evals | C2 |
+| MCP "is being standardized" | MCP has a dated current revision (2026-07-28) and is hosted by the Agentic AI Foundation | C3 |
+| Prices quoted in durable prose ($0.15/$0.60, $2.50/$10) | Tier ratios inside a dated callout, read from the vendor's pricing page | C4 |
+| "~40–45% of failures across the demand baseline"; "the single most common reason"; "#1 documented reason" | No ranked statistic without a cited source | C5 |
+| "a majority of new code at large shops is AI-generated" | One company's figure, dated and cited, inside a callout | C6 |
+| "Rely solely on prompting → you fail" called "a direct quote" | A paraphrase from a secondary report, attributed as such | C7 |
+| "The documented rubrics (Meta, Google, Canva)" | The four dimensions are a synthesis across secondary reports | C8 |
+| "Anthropic replaced its coding interview" | At least two Anthropic hiring teams dropped the coding round in late 2026; the published candidate guidance still says no AI in live interviews unless stated | C9 |
+| Google's Gemini-assisted round went "company-wide" | Business Insider (Oct 2026, secondary) reported it had expanded beyond its first teams; Google still calls it a pilot | C10 |
+| "63% of job seekers" have faced an AI interview | 63% of **US** job seekers (Greenhouse, Apr 2026) | C12 |
+| MCP 2026-07-28 "removed" roots, sampling, logging; "CIMD replaces DCR" | Deprecated, still functional for at least twelve months; Dynamic Client Registration is deprecated in favour of Client ID Metadata Documents but remains available | C13 |
+| "Forced tool_choice was removed on the newest models" | Rejected on Opus 5.5 and Sonnet 5.5; Haiku 5.5 still accepts `any` and `tool` | C14 |
+| A METR time horizon without its interval | The point estimate with METR's 95% interval, and METR's caveat scoped as METR scopes it | C15 |
+| "72% of recruiting leaders require in-person rounds (Gartner)" | Do not cite; found only secondhand | C16 |
+
+## 2026-12-07 — Corrections found by the rebuild's research, guides 1–4
+
+Found by the repository audit and the source-by-source fact check of the planning session
+(2026-12-07). Pages fetched on 2026-12-07.
+
+### C1 — SWE-bench Verified is not a signal to trust
+
+- **Was:** "ask for **SWE-bench (verified)** or run your own held-out repo tasks"; "for our codebase
+  I trust SWE-bench-verified and a private set far more" is the senior answer.
+- **Now:** OpenAI stopped reporting SWE-bench Verified on 2026-02-23 because at least 59.4% of the
+  problems it audited had flawed tests, and recommended that other developers stop too. Its
+  successor sets churn as well: SWE-Bench Pro V2 repaired or retired 480 of 731 tasks, and frontier
+  agents resolve up to 99.4% of the remaining 642. The durable lesson is benchmark churn and
+  construct validity; the trusted signal is a held-out set of your own tasks.
+- **Evidence:**
+  - "This is why we have stopped reporting SWE-bench Verified scores, and we recommend that other model developers do so too." — [OpenAI, Why we no longer evaluate SWE-bench Verified](https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/)
+  - "at least 59.4% of the audited problems have flawed test cases" — same page
+  - "repaired or retired 480 of the 731 tasks" — [arXiv 2610.24206](https://arxiv.org/abs/2610.24206)
+- **Lint:** `swebv-trust-target`.
+- **Not yet corrected (Wave 1):** `evaluation/08-benchmark-literacy.mdx:146,164`.
+
+### C2 — "Lower the temperature" is not general advice
+
+- **Was:** "grounding rules, lower temperature, few-shot "not found" examples"; "stricter grounding
+  prompt, lower temperature, a faithfulness …".
+- **Now:** On current reasoning models the depth of reasoning is set by a discrete effort or thinking
+  level, not by sampling parameters. Anthropic rejects `temperature`, `top_p` and `top_k` under API
+  version 2026-10-21; OpenAI tells callers of its latest model to omit them; Google's newest Gemini
+  models ignore them and will reject them in future generations. Grounding failures are fixed with
+  retrieval, instructions, validation and evals.
+- **Evidence:**
+  - "The temperature, top_p, and top_k request parameters are removed. A request that sends any of them returns a 400 error on every model." — [Claude API, Versioning](https://platform.claude.com/docs/en/api/versioning)
+  - "For Responses requests, omit temperature, top_p, and top_logprobs" — [OpenAI, Using the latest model](https://developers.openai.com/api/docs/guides/latest-model)
+  - "Sampling parameter deprecation: temperature, top_p, and top_k are deprecated. The API ignores these parameters and returns an error in future model generations." — [Google AI Studio, What's new in Gemini 3.6](https://aistudio.google.com/docs/whats-new-gemini-3.6)
+- **Lint:** `temperature-as-fix`.
+- **Not yet corrected (Wave 1):** `llm-app-engineering/04-rag-end-to-end.mdx:176`,
+  `evaluation/09-rag-evaluation.mdx:173`. Review `evaluation/05-data-integrity.mdx:133` ("pin …
+  decoding params (temperature, …") in the same pass.
+
+### C3 — MCP is not "being standardized"
+
+- **Was:** "This interface layer is being standardized: **MCP** (Model Context Protocol)".
+- **Now:** MCP has dated revisions; the current one is 2026-07-28. That revision made the protocol
+  stateless (the `initialize` handshake and `Mcp-Session-Id` are gone) and deprecated, without
+  removing, roots, sampling, logging, the HTTP+SSE transport and Dynamic Client Registration.
+- **Evidence:**
+  - "The current protocol version is 2026-07-28." — [MCP, Versioning](https://modelcontextprotocol.io/specification/versioning)
+  - "Make MCP stateless: remove the initialize/notifications/initialized handshake." — [MCP 2026-07-28 changelog](https://modelcontextprotocol.io/specification/2026-07-28/changelog)
+- **Lint:** `mcp-being-standardized`.
+- **Not yet corrected (Wave 1):** `llm-app-engineering/08-agents-tool-use.mdx:156`.
+
+### C4 — 2024 list prices in durable prose
+
+- **Was:** "a mini-tier model at \$0.15/\$0.60 per MTok … a frontier model at \$2.50/\$10.00",
+  with the monthly totals derived from them.
+- **Now:** Prices go inside a dated callout, read from the vendors' pricing pages and expressed as
+  tier ratios (in December 2026 the frontier-to-cheapest ratio is 80× at both Anthropic and
+  OpenAI). The cost model gains cached-input and reasoning-token terms.
+- **Evidence:** the Claude pricing page lists Claude Haiku 5.5 at "$0.10 / MTok for prompts up to
+  100,000 tokens" input — [Claude pricing](https://platform.claude.com/docs/en/about-claude/pricing).
+  The full tier table goes in the Wave 1 ledger.
+- **Lint:** `price-mini-2024`, `price-frontier-2024`.
+- **Not yet corrected (Wave 1):** `production-ai-systems/04-cost-engineering.mdx:100-102` and its
+  echoes at `:169`, `:182`, `:198-200`; `production-ai-systems/12-interview-craft-transfer.mdx:136-138`;
+  `scripts/build_demo_data.py:805-807, 1136-1137` and the demo JSON they generate.
+
+### C5 — The communication statistic and its superlatives
+
+- **Was:** "~40–45% of failures across the demand baseline"; "across the whole demand baseline,
+  failure to communicate is the single most common reason strong candidates are rejected";
+  "Communication is the #1 documented reason strong candidates are rejected".
+- **Now:** The June review of guide 2 traced the figure to one published review of about 50 hiring
+  decisions and corrected guide 2. Guide 4, written later, reintroduced the wider attribution, and
+  guide 4's own review marked it sound. The review's URL is in none of the research files, so the
+  figure cannot meet rule 1. Wave 1 either finds and caches that source and quotes its scope, or
+  removes the number; no chapter states a ranked "most common reason" without a cited source.
+- **Evidence:** `docs/REVIEW_FINDINGS_2026-06-10.md` item 5 ("traced to ONE published ~50-hire
+  review"); `docs/REVIEW_FINDINGS_2026-06-08.md` item 9 (superlatives "sourced only to the (private,
+  unciteable) demand research"); `~/Claude/guides/docs/research/role_demand_and_interview_signals/_independent_baseline_2026-06-03.md:36-38`
+  (no URL).
+- **Lint:** `forty-five-demand-baseline`, `single-most-common-reason`, `number-one-documented-reason`.
+- **Not yet corrected (Wave 1):** `working-with-ai/00-why-working-with-ai.mdx:23,134`;
+  `working-with-ai/01-what-interviewers-test.mdx:127-128`;
+  `working-with-ai/07-communication-while-you-delegate.mdx:6,18-19,94-95` (line 6 is the
+  `description`); `llm-app-engineering/12-interview-craft-transfer.mdx:36` (learning objective
+  LAE-12.1) and `:76-78`; `src/data/interview_craft_demo.json:15`.
+
+### C6 — "A majority of new code at large shops"
+
+- **Was:** "by 2026 a majority of new code at large shops is AI-generated (Google reported ~75%
+  internally; see the callout below)". No callout existed.
+- **Now:** Guide 4's June review rewrote it to "a large and growing share of new code at major shops
+  (Google reported ~75% internally in 2026 — a figure that will date)"; that fix reached `main`
+  only on 2026-12-07 (cherry-pick of `02e66df`). The ~75% figure still has no cached source: Wave 1
+  caches it and moves it into a dated callout, or removes it.
+- **Evidence:** `docs/REVIEW_FINDINGS_2026-06-14.md` M1, M2.
+- **Lint:** `majority-new-code`, `phantom-callout`.
+- **Not yet corrected (Wave 1):** the ~75% figure at `working-with-ai/00-why-working-with-ai.mdx:92`.
+
+### C7 — "Rely solely on prompting → you fail" is not a direct quote
+
+- **Was:** "\"Rely solely on prompting → you fail\" is a direct quote from how one frontier employer
+  describes its bar."
+- **Now:** The arrow form is a paraphrase from a secondary report about Meta's AI-assisted round.
+  Guide 4's review changed it to "a reported quote from how one major employer (Meta's AI-assisted
+  round) describes its bar"; Wave 1 checks that wording against the cached report and moves the
+  company name into a dated callout.
+- **Evidence:** `docs/REVIEW_FINDINGS_2026-06-14.md` M3.
+- **Lint:** `direct-quote-prompting`.
+
+### C8 — The four dimensions are a synthesis, not three published rubrics
+
+- **Was:** "The documented AI-assisted rubrics (Meta, Google, Canva) name four things they assess."
+- **Now:** "Across the documented AI-assisted rounds …, four things are consistently assessed": the
+  four dimensions are this series' synthesis across secondary reports, not each company's published
+  rubric. Company names move into dated callouts.
+- **Evidence:** `docs/REVIEW_FINDINGS_2026-06-14.md` m1.
+- **Lint:** `documented-rubrics`.
+- **Not yet corrected (Wave 1):** the frontmatter of `working-with-ai/01-what-interviewers-test.mdx:19-20`
+  ("The documented assessment rubrics (Meta, Google, Canva — 2025–26) score four other things");
+  `src/data/interview_craft_demo.json:28`.
+
+## 2026-12-07 — Research leads corrected before any writing
+
+The planning session's research passes produced these leads; the fact check read each primary page
+and found the lead wider than its source. None reached a chapter. They are recorded because the new
+guides will cover the same ground.
+
+### C9 — Anthropic did not replace its coding interview
+
+- **Was:** "Anthropic phased out its coding interview because strong candidates 'no longer write code
+  by hand'"; "Anthropic replaced its coding interview with agent-based exercises (Nov 2026)".
+- **Now:** In late 2026 at least two Anthropic hiring teams dropped the coding round, and one is
+  experimenting with agent-assisted interviews. Anthropic's published candidate guidance still says
+  no AI in live interviews unless stated. The company-wide framing came from a newsletter headline.
+- **Evidence:**
+  - "As a hiring manager at Anthropic, I stopped asking candidates to do them." — [Felix Rieseberg, 2026-10-27](https://felixrieseberg.com/hunger-beats-tenure-advice-for-junior-engineers/)
+  - "phased out the coding interview" (describing one hiring team) — [The Pragmatic Engineer, 2026-11-25](https://newsletter.pragmaticengineer.com/p/how-anthropic-builds-software-in)
+  - "This is all you–no AI assistance unless we indicate otherwise." — [Anthropic, candidate AI guidance](https://www.anthropic.com/candidate-ai-guidance) ("Last updated Jul 10, 2025")
+- **Lint:** `anthropic-replaced-coding`.
+
+### C10 — Google's Gemini-assisted round is a pilot that expanded, not a company-wide rollout
+
+- **Was:** "Google's AI-assisted round went company-wide (Oct 2026)".
+- **Now:** Business Insider reported in October 2026, from internal documents, that the
+  Gemini-assisted code-comprehension pilot had expanded beyond its first teams; Google still calls it
+  a pilot. The report is secondary; the original is not readable to the fetcher, so cite a
+  syndication and say it is secondary.
+- **Evidence:** "Google has not described the programme as a completed company-wide rollout" —
+  [Tekedia, 2026-10-20](https://www.tekedia.com/google-expands-ai-powered-hiring-tests-making-ai-fluency-mandatory-for-software-engineers/)
+- **Lint:** `google-company-wide`.
+
+### C11 — SWE-bench Verified was not "retired"
+
+- **Was:** "SWE-bench Verified was retired by OpenAI on 2026-02-23 as contaminated".
+- **Now:** OpenAI stopped reporting it and recommended that others stop; the page does not say
+  "retired", and the leaderboard still exists. See C1 for the evidence.
+- **Lint:** `swebv-retired`.
+
+### C12 — The Greenhouse 63% is US job seekers
+
+- **Was:** "63% of 2,950 job seekers have been interviewed by an AI".
+- **Now:** "nearly two-thirds of US job seekers (63%)" (Greenhouse, report of 2026-04-29).
+- **Evidence:** "nearly two-thirds of US job seekers (63%)" — [Greenhouse, 2026 candidate AI interview report](https://www.greenhouse.com/blog/2026-candidate-ai-interview-report)
+- **Lint:** `greenhouse-63-all`.
+
+### C13 — MCP 2026-07-28 deprecated features; it did not remove them
+
+- **Was:** "sampling, roots and logging are removed"; "CIMD replaces DCR"; "HTTP+SSE is deprecated"
+  presented as new in 2026-07-28.
+- **Now:** Roots, Sampling and Logging are deprecated and remain fully functional during a
+  deprecation window of at least twelve months. HTTP+SSE has been deprecated since 2025-03-26;
+  2026-07-28 reclassified it under the new lifecycle policy. Dynamic Client Registration is
+  deprecated in favour of Client ID Metadata Documents and remains available.
+- **Evidence** ([MCP 2026-07-28 changelog](https://modelcontextprotocol.io/specification/2026-07-28/changelog)):
+  - "Deprecate the Roots, Sampling, and Logging features (SEP-2577). These features remain fully functional during the deprecation window"
+  - "Reclassify the HTTP+SSE transport (deprecated since protocol version 2025-03-26) as Deprecated under the feature lifecycle policy"
+  - "It remains available for backwards compatibility with authorization servers that do not support Client ID Metadata Documents."
+  - "a minimum twelve-month deprecation window"
+- **Lint:** `mcp-features-removed`, `cimd-replaces-dcr`.
+
+### C14 — Forced tool_choice is rejected on some current Claude models, not all
+
+- **Was:** "forced `tool_choice` is removed on the newest models".
+- **Now:** The Opus 5.5 migration guide says forcing a tool call is rejected; the pricing page lists
+  `any`/`tool` tool-choice overhead for Haiku 5.5 and lists only `auto`/`none` for Opus 5.5 and
+  Sonnet 5.5. Say which models, with the date.
+- **Evidence:**
+  - "Forcing a tool call with {\"type\": \"any\"} or {\"type\": \"tool\", \"name\": \"...\"} is rejected." — [Claude, Opus 5.5 migration guide](https://platform.claude.com/docs/en/models/opus-5-5/migration-guide)
+  - Pricing table row: "Claude Haiku 5.5 … auto, none 286 tokens any, tool 406 tokens" — [Claude pricing](https://platform.claude.com/docs/en/about-claude/pricing)
+- **Lint:** `forced-tool-choice-removed`.
+
+### C15 — METR time horizons need their intervals
+
+- **Was:** "Frontier models are at roughly 40-hour horizons."
+- **Now:** Quote METR's point estimate with its 95% interval and its caveat. The doubling time is
+  "roughly every 3.61 months (95% CI 2.08-4.94)"; individual horizons carry wide intervals (one row
+  reads "40 h (13–2645)"); and METR calls its estimates of how long the hardest tasks take a top
+  human expert "quite speculative". Use METR's model names.
+- **Evidence** ([METR, Q4 2026 capability update](https://metr.org/blog/2026-11-20-q4-2026-capability-update/)):
+  - "time horizons are doubling roughly every 3.61 months (95% CI 2.08-4.94), or 110 days"
+  - "Overall, we consider these estimates quite speculative." (said of the human-expert time
+    estimates for the longest tasks)
+
+### C16 — "72% of recruiting leaders require in-person rounds (Gartner)"
+
+- **Was:** a Gartner statistic quoted in vendor articles.
+- **Now:** Do not cite. The figure appears secondhand (Checkr, October 2026: "recent Gartner research
+  showing 72% of recruiting leaders now require in-person rounds") and in no Gartner source the
+  fact check could find.
+- **Evidence:** [Checkr, hiring-hoax survey 2026](https://checkr.com/resources/articles/hiring-hoax-manager-survey-2026)
+- **Lint:** `gartner-72-in-person`.

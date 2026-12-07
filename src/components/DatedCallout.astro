@@ -1,0 +1,100 @@
+---
+/**
+ * DatedCallout — the only place a chapter may name a company, a model, a
+ * product version, a price or a company's interview rules (CLAUDE.md rule 3).
+ *
+ * Everything inside it is perishable, so it prints when the fact was true, who
+ * said so, and a reminder to confirm the rules with the recruiter.
+ * `scripts/check_dated_names.py` fails the build of any chapter that names a
+ * listed company or model outside this block.
+ *
+ * Props:
+ *   asOf     — YYYY-MM-DD: the source's own date, or the day an undated page
+ *              was read (then set `accessed`). Must be a real date, not later
+ *              than the build.
+ *   source   — the publisher, as a reader would name it ("Jane Street blog").
+ *   href     — https URL of the page, which must be in the guide's evidence
+ *              ledger.
+ *   accessed — true when the page carries no date and asOf is the access date.
+ *
+ * Usage:
+ *   <DatedCallout asOf="2026-11-02" source="Jane Street blog" href="https://…">
+ *   Jane Street began trial rounds with LLMs in **campus** onsites …
+ *   </DatedCallout>
+ *
+ * The data-* attributes let a freshness script list every callout and its age
+ * from the built HTML.
+ */
+interface Props {
+  asOf: string;
+  source: string;
+  href: string;
+  accessed?: boolean;
+}
+
+const { asOf, source, href, accessed = false } = Astro.props;
+const where = `<DatedCallout> in ${Astro.url.pathname}`;
+
+if (typeof asOf !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(asOf)) {
+  throw new Error(`${where}: asOf must be YYYY-MM-DD, got ${JSON.stringify(asOf)}`);
+}
+const date = new Date(`${asOf}T00:00:00Z`);
+if (Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== asOf) {
+  throw new Error(`${where}: asOf ${JSON.stringify(asOf)} is not a calendar date`);
+}
+if (date.getTime() > Date.now()) {
+  throw new Error(`${where}: asOf ${asOf} is later than the build date`);
+}
+if (typeof source !== 'string' || source.trim() === '') {
+  throw new Error(`${where}: source must name the publisher`);
+}
+if (typeof href !== 'string' || !/^https:\/\/[^\s]+$/.test(href)) {
+  throw new Error(`${where}: href must be an https URL, got ${JSON.stringify(href)}`);
+}
+
+const shown = date.toLocaleDateString('en-GB', {
+  day: 'numeric',
+  month: 'short',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+const label = accessed ? 'Accessed' : 'As of';
+---
+<aside
+  class="callout callout-dated"
+  role="note"
+  data-dated-callout
+  data-as-of={asOf}
+  data-accessed={accessed ? 'true' : undefined}
+  data-source-href={href}
+>
+  <p class="callout-title dated-meta">
+    {label} <time datetime={asOf}>{shown}</time> ·
+    <a href={href} rel="noopener">{source}</a>
+  </p>
+  <div class="callout-body"><slot /></div>
+  <p class="dated-reminder">
+    Company rules change and can differ by team and by round. Confirm the current rules with
+    your recruiter.
+  </p>
+</aside>
+
+<style>
+  .callout-dated {
+    border-left-color: var(--callout-info);
+    border-left-style: dashed;
+    background: var(--color-bg-subtle);
+  }
+  /* The site indents each paragraph's first line; these two are labels, not prose. */
+  .dated-meta {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    text-indent: 0;
+  }
+  .dated-reminder {
+    text-indent: 0;
+    margin: var(--space-2) 0 0 0;
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+</style>

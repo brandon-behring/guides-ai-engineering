@@ -1,4 +1,9 @@
-# Resume notes — guides-ai-engineering (as of 2026-06-10)
+# Resume notes — guides-ai-engineering (as of 2026-06-14)
+
+> **Superseded for current work (2026-12-07).** The rebuild's plan of record is
+> `docs/plans/active/2026-12-07_late-2026-rebuild.md`, its writing rules are in `CLAUDE.md`, and
+> corrections are in `CORRECTIONS.md`. This file is kept as the June build record. Its "reviewed"
+> labels below mean **AI-reviewed** (agents with no authoring context), not independent human review.
 
 Part of the AI-native series: **`~/guides/docs/plans/active/2026-06-10_series_roadmap_v2.md` is the
 canonical roadmap** (design doc: `~/guides/docs/design/2026-06-10_design_v0.4.md`); the earlier
@@ -7,11 +12,11 @@ canonical roadmap** (design doc: `~/guides/docs/design/2026-06-10_design_v0.4.md
 collections under `src/content/<guide>/`, one shared `companion/` lib, per-guide capstones.
 
 ## Guides
-- **#1 Evaluation — COMPLETE, reviewed, PUBLIC.** 13 chapters (0–12) in the §5 shape; committed
+- **#1 Evaluation — 13 chapters, AI-reviewed 2026-06-08, PUBLIC.** 13 chapters (0–12) in the §5 shape; committed
   `f52ea51`, pushed to `github.com/brandon-behring/guides-ai-engineering`. Independent 5-dimension
   review done 2026-06-09; all findings fixed (`docs/REVIEW_FINDINGS_2026-06-08.md`); LOS anchors
   bijective in all 13.
-- **#2 LLM App Engineering — COMPLETE, reviewed (2026-06-10).** All 13 chapters (0–12) in the
+- **#2 LLM App Engineering — 13 chapters, AI-reviewed 2026-06-10.** All 13 chapters (0–12) in the
   §5 shape; independent 3-agent review, all findings fixed (`docs/REVIEW_FINDINGS_2026-06-10.md`);
   LOS anchors bijective in all 13. Build log: `docs/guide-02-llm-app-engineering.md`.
   **LAUNCHED 2026-06-12** — this repo is live at `guides-ai-engineering.brandon-m-behring.workers.dev`
@@ -19,20 +24,20 @@ collections under `src/content/<guide>/`, one shared `companion/` lib, per-guide
   `/ai-engineering/*` mount on the hub domain is **LIVE (2026-06-14)** — a hub Worker path proxy, unblocked
   by scaffold **v4.24.0** (#140/#141 base-aware-link fixes; this repo bumped 4.14.2 → 4.24.0, the `_redirects`
   stopgaps removed). Launch state: `~/guides/docs/plans/active/2026-06-10_series_roadmap_v2.md` §5.
-- **#3 Production AI Systems — COMPLETE, reviewed (2026-06-13).** All 13 chapters (0–12) in the
+- **#3 Production AI Systems — 13 chapters, AI-reviewed 2026-06-13.** All 13 chapters (0–12) in the
   §5 shape — the production loop (deploy/serve/observe/evaluate/respond) + judgment + capstone +
   craft. `mini_prod` companion (latency·cascade·trace·monitor·drift, 44 tests) builds on
   `mini_rag.budget` + `mini_eval`. Independent 3-agent review, all findings fixed
   (`docs/REVIEW_FINDINGS_2026-06-13.md`); LOS↔anchor bijective in all 13. Build doc:
   `docs/guide-03-production-ai-systems.md`.
-- **#4 Working with AI — CONTENT COMPLETE, independent review pending (2026-06-14).** Engineering *with* an AI assistant the way
+- **#4 Working with AI — 13 chapters, AI-reviewed 2026-06-14** (review fixes reached `main` on 2026-12-07 by cherry-pick of `02e66df`). Engineering *with* an AI assistant the way
   interviews now judge it (governing/verifying/explaining code you didn't type). Ch 0–12 authored (all 13) + companion artifacts
   (Ch 0 `why-working-with-ai` — the shift + the working-with-AI loop clarify→preregister→prompt→review→run→explain
   + 3 AI-productivity myths via `ScenarioQuiz`). Ships **workflow artifacts, not a `mini_*` lib**
   (roadmap §6); demos hand-authored. Content-flow spine **LOCKED at 13 ch (0–12)** after the Movement-B
   draft; Movements A–E done — all 13 chapters + companion artifacts
-  (`companion/working-with-ai/`); build green (58 pages, validate 53 chapters). Remaining: independent
-  multi-agent review (the #1–3 gate) → `REVIEW_FINDINGS`, then flip status to reviewed. Outline + work-order: `docs/guide-04-working-with-ai.md`. Plan of record:
+  (`companion/working-with-ai/`); build green (58 pages, validate 53 chapters). Independent 3-agent review
+  done — 0 blockers, all MAJOR+MINOR findings fixed (`docs/REVIEW_FINDINGS_2026-06-14.md`). Outline + work-order: `docs/guide-04-working-with-ai.md`. Plan of record:
   `~/.claude/plans/what-is-the-roadmap-crystalline-sky.md`. Weighted dimension: **Communication**.
 
 ## Companion (`companion/`, stdlib-only, "for learning, not production")
