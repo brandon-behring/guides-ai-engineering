@@ -904,12 +904,17 @@ claims:
         source_type: policy
         source_quality: official
   - id: claim_pol_sonar_stages
-    text: "Sonar's AI guidelines for interviewing (undated; as of 2026-12-07, accessed) set rules per stage: AI is prohibited in pre-screen coding tests; not allowed in the hiring-manager interview, which includes technical and coding questions; encouraged in the technical interview, where Sonar looks at how the candidate validates and controls the AI's output; and not allowed during the cross-functional and final interviews."
+    text: "Sonar's AI guidelines for interviewing (undated; as of 2026-12-07, accessed) set rules per stage: AI is prohibited in pre-screen coding tests; in the recruiter interview it may be used to prepare, but not for real-time voice assistance or scripted responses during the call; not allowed in the hiring-manager interview, which includes technical and coding questions; encouraged in the technical interview, where Sonar looks at how the candidate validates and controls the AI's output; and not allowed during the cross-functional and final interviews."
     family: policy ai-free agentic-round
     chapters: [interview-loops/00-why-the-loop-changed, interview-loops/04-the-ai-free-round]
     evidence:
       - url: https://www.sonarsource.com/legal/ai-use-guidelines-for-interviewing/
         excerpt: "However, it is <strong>prohibited for any coding tests</strong>. We want to see your raw technical skills."
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://www.sonarsource.com/legal/ai-use-guidelines-for-interviewing/
+        excerpt: "Feel free to use AI for prep, but <strong>no real-time voice assistance</strong> or scripted AI responses during the call."
         occurrence: 1
         source_type: policy
         source_quality: official
@@ -1862,12 +1867,17 @@ claims:
         source_type: vendor
         source_quality: primary
   - id: claim_plat_coderpad_ai_assist_interview
-    text: "CoderPad's Interview documentation (accessed 2026-12-07) says AI Assist is available on all pads by default and interviewers can switch it on or off per pad, that all pad users' prompts and AI output are saved for review in playback, that a Private AI Assist mode the candidate cannot see helps the interviewer analyse candidate code and generate follow-up questions, and that Claude Code and Codex are available only on Enterprise plans."
+    text: "CoderPad's Interview documentation (last updated 2026-07-02) says AI Assist is available on all pads by default and interviewers can switch it on or off per pad, that all pad users' prompts and AI output are saved for review in playback, that a Private AI Assist mode the candidate cannot see helps the interviewer analyse candidate code and generate follow-up questions, and that Claude Code and Codex are available only on Enterprise plans."
     family: platform
     chapters: [interview-loops/03-agentic-coding-round]
     evidence:
       - url: https://coderpad.io/resources/docs/interview/pads/interview-ai-assist/
         excerpt: "AI Assist is available on all pads by default</strong> — no org-wide setting is required to use it."
+        source_type: vendor
+        source_quality: primary
+      - url: https://coderpad.io/resources/docs/interview/pads/interview-ai-assist/
+        excerpt: "Last updated on <time datetime=\"2026-07-02T02:40:15\">July 2, 2026</time>"
+        occurrence: 1
         source_type: vendor
         source_quality: primary
       - url: https://coderpad.io/resources/docs/interview/pads/interview-ai-assist/
@@ -3941,7 +3951,7 @@ claims:
         source_type: policy
         source_quality: official
   - id: claim_role_gitlab_ml_engineer
-    text: "GitLab's Machine Learning Engineering job-family page (accessed 2026-12-07) says its ML engineers develop and implement models for experimental, beta and generally available AI features, and lists an individual-contributor hiring process of a short technical questionnaire, a 30-minute technical-recruiter screen, a 90-minute technical interview with a backend engineer, and 60-minute interviews with a backend engineering manager and the director of engineering."
+    text: "GitLab's Machine Learning Engineering job-family page (accessed 2026-12-07) says its ML engineers develop and implement models for experimental, beta and generally available AI features, and lists a hiring process that starts with a 30-minute screening call with a global recruiter, then, for individual contributors, a short technical questionnaire, a 30-minute technical-recruiter screen, a 90-minute technical interview with a backend engineer, and 60-minute interviews with a backend engineering manager and the director of engineering."
     family: role-map
     chapters: [interview-loops/01-loop-map-by-role]
     evidence:
@@ -3949,6 +3959,11 @@ claims:
         excerpt: "Machine Learning (ML) Engineers at GitLab develop and implement models to support and enable experimental, beta, and generally available AI features in GitLab."
         occurrence: 5
         source_type: policy
+        source_quality: official
+      - url: https://handbook.gitlab.com/job-families/engineering/development/data-science/machine-learning/
+        excerpt: "Qualified candidates will be invited to schedule a 30 minute <a href=\"https://handbook.gitlab.com/handbook/hiring/candidate-faq/#screening-call\">screening call</a> with one of our Global Recruiters."
+        occurrence: 1
+        source_type: other
         source_quality: official
       - url: https://handbook.gitlab.com/job-families/engineering/development/data-science/machine-learning/
         excerpt: "As part of the application, candidates are asked to complete a short technical questionnaire"
@@ -4086,12 +4101,17 @@ claims:
         source_type: other
         source_quality: official
   - id: claim_role_anthropic_fde_posting
-    text: "A posting accessed 2026-12-07 for Anthropic's Forward Deployed Engineer role (Applied AI team) says FDEs embed directly with strategic customers, deliver artifacts such as MCP servers, sub-agents and agent skills for production workflows, and travel 25–50% to customer sites; it asks for production LLM experience that includes evaluation frameworks, and for the communication skills to conduct discovery with customers."
+    text: "A posting accessed 2026-12-07 for Anthropic's Forward Deployed Engineer role (Applied AI team) in Munich, Germany, says FDEs embed directly with strategic customers, deliver artifacts such as MCP servers, sub-agents and agent skills for production workflows, and travel 25–50% to customer sites; it asks for production LLM experience that includes evaluation frameworks, and for the communication skills to conduct discovery with customers."
     family: fde role-map
     chapters: [interview-loops/10-fde-decomposition-and-customer-sim]
     evidence:
       - url: https://job-boards.greenhouse.io/anthropic/jobs/5391016008
         excerpt: "you will be a Forward Deployed Engineer (FDE) who embeds directly with our most strategic customers to drive transformational AI adoption."
+        occurrence: 1
+        source_type: other
+        source_quality: official
+      - url: https://job-boards.greenhouse.io/anthropic/jobs/5391016008
+        excerpt: "<div>Munich, Germany</div>"
         occurrence: 1
         source_type: other
         source_quality: official
@@ -4116,13 +4136,18 @@ claims:
         source_type: other
         source_quality: official
   - id: claim_role_palantir_fdse_posting
-    text: "A posting accessed 2026-12-07 for Palantir's Forward Deployed Software Engineer role says Palantir pioneered the position by embedding engineers directly with its customers, that FDSEs work side by side with customers to understand their toughest issues, and lists engaging with customer stakeholders from technical teams to executives among the work."
+    text: "A posting accessed 2026-12-07 for Palantir's Forward Deployed Software Engineer role in Chicago, IL, says Palantir pioneered the position by embedding engineers directly with its customers, that FDSEs work side by side with customers to understand their toughest issues, and lists engaging with customer stakeholders from technical teams to executives among the work."
     family: fde role-map
     chapters: [interview-loops/01-loop-map-by-role, interview-loops/10-fde-decomposition-and-customer-sim]
     evidence:
       - url: https://jobs.lever.co/palantir/7ea66860-ae93-4139-9388-b7284cb33f37
         excerpt: "We pioneered this unique position, embedding talented engineers directly with our customers to tackle their most pressing challenges head-on."
         occurrence: 3
+        source_type: other
+        source_quality: official
+      - url: https://jobs.lever.co/palantir/7ea66860-ae93-4139-9388-b7284cb33f37
+        excerpt: "location\">Chicago, IL</div>"
+        occurrence: 1
         source_type: other
         source_quality: official
       - url: https://jobs.lever.co/palantir/7ea66860-ae93-4139-9388-b7284cb33f37
@@ -4136,7 +4161,7 @@ claims:
         source_type: other
         source_quality: official
   - id: claim_role_fde_palantir_customer_problem_interview
-    text: "First Round Review (2026-02-24, a secondary source) quotes a former Palantir FDE who went on to lead FDE recruiting there: Palantir oriented FDE interviews around real problems its customers faced, with the hiring manager describing something a customer was working on and asking how the candidate would solve it. Her example was explaining insider trading and asking what data the candidate would need, what questions they would ask the customer and what they would look for, to assess both business and technical reasoning. It is one person's account of her time there."
+    text: "First Round Review (2026-02-24, a secondary source) writes that Palantir oriented FDE interviews around the technical challenges it was trying to solve for its customers, and quotes a former Palantir FDE who went on to lead FDE recruiting there: lots of their questions were oriented around high-level problem solving, with the hiring manager describing something a customer was working on and asking how the candidate would solve it. Her example was explaining insider trading and asking the candidate to design a solution: what data they would need, what questions they would ask the customer and what they would look for, to assess both business and technical reasoning. It is one person's account of her time there."
     family: fde design-eval-debug
     chapters: [interview-loops/10-fde-decomposition-and-customer-sim]
     evidence:
@@ -4152,6 +4177,11 @@ claims:
         source_quality: secondary
       - url: https://review.firstround.com/so-you-want-to-hire-a-forward-deployed-engineer.md
         excerpt: "Instead, Palantir oriented FDE interviews around the real technical challenges the company was trying to solve for their customers."
+        occurrence: 1
+        source_type: blog
+        source_quality: secondary
+      - url: https://review.firstround.com/so-you-want-to-hire-a-forward-deployed-engineer.md
+        excerpt: "But lots of our questions at Palantir were oriented around really high-level problem solving"
         occurrence: 1
         source_type: blog
         source_quality: secondary

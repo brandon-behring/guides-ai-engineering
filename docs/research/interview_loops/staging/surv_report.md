@@ -132,9 +132,12 @@ Lightcast FDE data (secondary). **Not supported:** a Lightcast primary page for 
 
 ## 4. Scope warnings a writer must keep
 
-- **Greenhouse dates.** The candidate report's news release is dated **2026-05-01**; the blog page
-  now displays "November 12, 2026"; the plan's "2026-04-29" appears on no cached page. Cite the
-  release date. The 63% is **US** job seekers, n=1,200 (C12).
+- **Greenhouse dates.** The candidate report's news release is dated **2026-05-01**. The blog page
+  is dated **2026-04-29**: its visible posted date reads "April 29, 2026" and its metadata gives
+  `"datePublished": "Apr 29, 2026"` (modified Nov 11, 2026); the "November 12, 2026" in the page
+  source sits in a hidden element. A callout uses the date of the page it links. The 63% is **US**
+  job seekers, n=1,200 (C12). (Corrected 2026-12-07 at the Wave 2 review; this note first said
+  2026-04-29 appeared on no cached page.)
 - **Greenhouse trend mismatch.** The May 2026 release says 63% is "up 13 percentage points from six
   months ago", but Greenhouse's own Nov 2025 release gives 54% for US job seekers (9 points). Do not
   state a growth figure.
