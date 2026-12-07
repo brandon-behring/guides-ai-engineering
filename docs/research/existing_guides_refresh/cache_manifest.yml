@@ -660,3 +660,80 @@ entries:
   extraction_status: ok
   http_etag: "157474b94d70ea7a4670581576f84e1c"
   http_last_modified: Mon, 07 Dec 2026 17:47:02 GMT
+- cache_id: cache_258b3f87bea7a908
+  source_url: https://arxiv.org/abs/2506.07982
+  fetched_at: 2026-12-07
+  record_type: capture
+  content_type: text/html
+  bytes: 41672
+  sha256: 258b3f87bea7a9082d53f3e497b0f0c45769ca926c60b90fc956708a70d9054c
+  raw_path: blobs/sha256/258b3f87bea7a9082d53f3e497b0f0c45769ca926c60b90fc956708a70d9054c
+  text_path: text/sha256/258b3f87bea7a9082d53f3e497b0f0c45769ca926c60b90fc956708a70d9054c.txt
+  metadata_path: metadata/sha256/258b3f87bea7a9082d53f3e497b0f0c45769ca926c60b90fc956708a70d9054c.json
+  restricted: false
+  rights_status: private_use
+  extraction_status: ok
+  published_online: 2025-06-09
+  http_last_modified: Mon, 24 Aug 2026 21:20:33 GMT
+- cache_id: cache_67ed976aa903bea8
+  source_url: https://arxiv.org/abs/2404.07972
+  fetched_at: 2026-12-07
+  record_type: capture
+  content_type: text/html
+  bytes: 45544
+  sha256: 67ed976aa903bea8606f2eee7d9721b2a1ec1816691f7060ec21e56f37c06a55
+  raw_path: blobs/sha256/67ed976aa903bea8606f2eee7d9721b2a1ec1816691f7060ec21e56f37c06a55
+  text_path: text/sha256/67ed976aa903bea8606f2eee7d9721b2a1ec1816691f7060ec21e56f37c06a55.txt
+  metadata_path: metadata/sha256/67ed976aa903bea8606f2eee7d9721b2a1ec1816691f7060ec21e56f37c06a55.json
+  restricted: false
+  rights_status: private_use
+  extraction_status: ok
+  published_online: 2024-04-11
+  http_last_modified: Mon, 24 Aug 2026 20:29:04 GMT
+- cache_id: cache_8f677bd9f5790a18
+  source_url: https://arxiv.org/abs/2501.14249
+  fetched_at: 2026-12-07
+  record_type: capture
+  content_type: text/html
+  bytes: 242607
+  sha256: 8f677bd9f5790a18ea53e1bf8517eff738025d2ca2b51eeff086f5a1ed40ad45
+  raw_path: blobs/sha256/8f677bd9f5790a18ea53e1bf8517eff738025d2ca2b51eeff086f5a1ed40ad45
+  text_path: text/sha256/8f677bd9f5790a18ea53e1bf8517eff738025d2ca2b51eeff086f5a1ed40ad45.txt
+  metadata_path: metadata/sha256/8f677bd9f5790a18ea53e1bf8517eff738025d2ca2b51eeff086f5a1ed40ad45.json
+  restricted: false
+  rights_status: private_use
+  extraction_status: stub
+  extraction_warnings:
+    - "JS-shell stub detected (no Playwright escalation): contains JS-required marker '<noscript>'"
+  published_online: 2025-01-24
+  http_last_modified: Wed, 21 Oct 2026 13:30:42 GMT
+- cache_id: cache_83a0daf73e537d46
+  source_url: https://arxiv.org/abs/2510.04374
+  fetched_at: 2026-12-07
+  record_type: capture
+  content_type: text/html
+  bytes: 44071
+  sha256: 83a0daf73e537d46f323d063d817b0649a3b62d7517a40763b140a57b041f24f
+  raw_path: blobs/sha256/83a0daf73e537d46f323d063d817b0649a3b62d7517a40763b140a57b041f24f
+  text_path: text/sha256/83a0daf73e537d46f323d063d817b0649a3b62d7517a40763b140a57b041f24f.txt
+  metadata_path: metadata/sha256/83a0daf73e537d46f323d063d817b0649a3b62d7517a40763b140a57b041f24f.json
+  restricted: false
+  rights_status: private_use
+  extraction_status: ok
+  published_online: 2025-10-05
+  http_last_modified: Mon, 24 Aug 2026 20:18:46 GMT
+- cache_id: cache_1a1cd882a245694e
+  source_url: https://arxiv.org/abs/2403.04132
+  fetched_at: 2026-12-07
+  record_type: capture
+  content_type: text/html
+  bytes: 41933
+  sha256: 1a1cd882a245694e1f7c7f1b8ff94d665ca98adea9729ae2c16cfc78b4861046
+  raw_path: blobs/sha256/1a1cd882a245694e1f7c7f1b8ff94d665ca98adea9729ae2c16cfc78b4861046
+  text_path: text/sha256/1a1cd882a245694e1f7c7f1b8ff94d665ca98adea9729ae2c16cfc78b4861046.txt
+  metadata_path: metadata/sha256/1a1cd882a245694e1f7c7f1b8ff94d665ca98adea9729ae2c16cfc78b4861046.json
+  restricted: false
+  rights_status: private_use
+  extraction_status: ok
+  published_online: 2024-03-07
+  http_last_modified: Mon, 24 Aug 2026 21:31:04 GMT
