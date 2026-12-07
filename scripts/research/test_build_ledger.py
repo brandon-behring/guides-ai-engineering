@@ -134,6 +134,16 @@ class BuildTests(unittest.TestCase):
         self.assertEqual(ledger["entries"][0]["evidence_id"], "ev_t_0001")
         self.assertEqual(graph[0]["id"], "claim_a")
 
+    def test_unknown_chapter_is_a_problem_when_content_root_given(self) -> None:
+        with make_folder([claim("claim_a", "Intro.")]) as tmp:
+            content = Path(tmp) / "content"
+            (content / "g").mkdir(parents=True)
+            with self.assertRaisesRegex(ValueError, "chapter g/01 has no file"):
+                bl.build(Path(tmp), "2026-12-07", content)
+            (content / "g" / "01.mdx").write_text("", encoding="utf-8")
+            ledger, _ = bl.build(Path(tmp), "2026-12-07", content)
+        self.assertEqual(len(ledger["entries"]), 1)
+
 
 class ClaimsFileTests(unittest.TestCase):
     def check(self, claims: list[dict], message: str) -> None:

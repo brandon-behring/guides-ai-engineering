@@ -169,8 +169,35 @@ def anchor(manifest: Path, cache_id: str, excerpt: str, occurrence: int | None) 
     return out.get("excerpt_anchor", out)
 
 
-def build(folder: Path, today: str) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+def missing_chapters(claims: list[dict[str, Any]], content_root: Path) -> list[str]:
+    """List each claim's chapter ids that name no ``<content_root>/<id>.mdx`` file.
+
+    Examples
+    --------
+    >>> import tempfile
+    >>> root = Path(tempfile.mkdtemp())
+    >>> (root / "g").mkdir()
+    >>> _ = (root / "g" / "01-a.mdx").write_text("")
+    >>> missing_chapters([{"id": "claim_x", "chapters": ["g/01-a", "g/02-b"]}], root)
+    ['claim_x: chapter g/02-b has no file g/02-b.mdx under the content root']
+    """
+    problems = []
+    for claim in claims:
+        for chapter in claim.get("chapters") or []:
+            if not (content_root / f"{chapter}.mdx").is_file():
+                problems.append(
+                    f"{claim['id']}: chapter {chapter} has no file {chapter}.mdx under the "
+                    "content root"
+                )
+    return problems
+
+
+def build(
+    folder: Path, today: str, content_root: Path | None = None
+) -> tuple[dict[str, Any], list[dict[str, Any]]]:
     """Return (evidence ledger, claim records) for *folder*; raise ValueError listing all problems.
+
+    With *content_root*, every chapter id a claim names must be a chapter file under it.
 
     Examples
     --------
@@ -188,6 +215,8 @@ def build(folder: Path, today: str) -> tuple[dict[str, Any], list[dict[str, Any]
     topic = claims_doc["topic"]
     entries: dict[tuple[str, str, int], dict[str, Any]] = {}
     problems: list[str] = []
+    if content_root is not None:
+        problems += missing_chapters(claims_doc.get("claims") or [], content_root)
     records: list[dict[str, Any]] = []
     for claim in claims_doc.get("claims") or []:
         records.append(
@@ -267,9 +296,15 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Build evidence_ledger.yml from claims.yml.")
     parser.add_argument("folder", type=Path, help="ledger folder, e.g. docs/research/<topic>")
     parser.add_argument("--date", default=date.today().isoformat(), help="generated_at date")
+    parser.add_argument(
+        "--content-root",
+        type=Path,
+        default=None,
+        help="check that each claim's chapters exist as <root>/<id>.mdx (e.g. src/content)",
+    )
     args = parser.parse_args(argv)
     try:
-        ledger, records = build(args.folder, args.date)
+        ledger, records = build(args.folder, args.date, args.content_root)
     except ValueError as exc:
         print(f"build-ledger: {exc}", file=sys.stderr)
         return 2

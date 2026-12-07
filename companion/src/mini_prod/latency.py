@@ -63,22 +63,73 @@ def latency_summary(samples: list[float]) -> dict:
     }
 
 
+def _kv_width(hidden: int, n_heads: int | None, n_kv_heads: int | None) -> int:
+    """Width of one layer's K (or V) vector per token.
+
+    Full multi-head attention (both head counts ``None``) caches ``hidden`` numbers; grouped-
+    query attention caches ``n_kv_heads`` heads of size ``hidden / n_heads``. Multi-query
+    attention is the case ``n_kv_heads=1``.
+
+    Examples
+    --------
+    >>> _kv_width(4096, None, None), _kv_width(4096, 32, 8), _kv_width(4096, 32, 1)
+    (4096, 1024, 128)
+    """
+    if n_heads is None and n_kv_heads is None:
+        return hidden
+    if n_heads is None or n_kv_heads is None:
+        raise ValueError("give both n_heads and n_kv_heads, or neither (full multi-head)")
+    if n_heads < 1 or n_kv_heads < 1 or n_heads % n_kv_heads or hidden % n_heads:
+        raise ValueError(
+            f"need n_kv_heads | n_heads | hidden, got hidden={hidden}, n_heads={n_heads}, "
+            f"n_kv_heads={n_kv_heads}"
+        )
+    return n_kv_heads * (hidden // n_heads)
+
+
 def kv_cache_gb(*, batch: int, seq_len: int, layers: int, hidden: int,
-                bytes_per: int = 2) -> float:
+                bytes_per: int = 2, n_heads: int | None = None,
+                n_kv_heads: int | None = None) -> float:
     """GB of GPU memory the KV cache needs for ``batch`` concurrent requests, each
-    holding ``seq_len`` tokens: two tensors (K and V) x layers x hidden x bytes.
+    holding ``seq_len`` tokens: two tensors (K and V) x layers x KV width x bytes.
     This — not compute — is what caps how many requests you can batch, and the
-    reason decode is memory-bandwidth-bound rather than ALU-bound."""
-    return 2 * batch * seq_len * layers * hidden * bytes_per / 1e9
+    reason decode is memory-bandwidth-bound rather than ALU-bound.
+
+    The KV width is ``hidden`` for full multi-head attention. Most current open
+    models use grouped-query attention: pass ``n_heads`` and ``n_kv_heads`` and the
+    width shrinks by ``n_heads / n_kv_heads``.
+
+    Examples
+    --------
+    An 8B-class shape (32 layers, hidden 4,096, 32 query heads) at 2,048 tokens, fp16:
+
+    >>> round(kv_cache_gb(batch=1, seq_len=2048, layers=32, hidden=4096), 3)
+    1.074
+    >>> round(kv_cache_gb(batch=1, seq_len=2048, layers=32, hidden=4096,
+    ...                   n_heads=32, n_kv_heads=8), 3)
+    0.268
+    """
+    width = _kv_width(hidden, n_heads, n_kv_heads)
+    return 2 * batch * seq_len * layers * width * bytes_per / 1e9
 
 
 def max_batch_from_memory(*, kv_budget_gb: float, seq_len: int, layers: int,
-                          hidden: int, bytes_per: int = 2) -> int:
+                          hidden: int, bytes_per: int = 2, n_heads: int | None = None,
+                          n_kv_heads: int | None = None) -> int:
     """Invert ``kv_cache_gb``: how many requests fit in ``kv_budget_gb`` of leftover
     VRAM (total minus the weights). The hard ceiling on concurrency — and the reason
-    a longer context window silently cuts your maximum batch size."""
-    per_req = kv_cache_gb(batch=1, seq_len=seq_len, layers=layers,
-                          hidden=hidden, bytes_per=bytes_per)
+    a longer context window silently cuts your maximum batch size.
+
+    Examples
+    --------
+    >>> max_batch_from_memory(kv_budget_gb=8.0, seq_len=2048, layers=32, hidden=4096)
+    7
+    >>> max_batch_from_memory(kv_budget_gb=8.0, seq_len=2048, layers=32, hidden=4096,
+    ...                       n_heads=32, n_kv_heads=8)
+    29
+    """
+    per_req = kv_cache_gb(batch=1, seq_len=seq_len, layers=layers, hidden=hidden,
+                          bytes_per=bytes_per, n_heads=n_heads, n_kv_heads=n_kv_heads)
     if per_req <= 0:
         raise ValueError("per-request KV size must be positive")
     return int(kv_budget_gb / per_req)

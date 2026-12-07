@@ -3,6 +3,7 @@
 
 import math
 import os
+import random
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
@@ -15,7 +16,10 @@ from mini_prod import (  # noqa: E402
     slowest_span, span_rows,
     sample, golden_accuracy, regression_gate, sampling_plan,
     rolling_mean, mann_whitney_u, detect_drift, slo_breach_index,
+    TokenRates, CallTokens, cost_breakdown_usd, task_cost_usd, agent_loop_calls,
 )
+from mini_prod import cost as cost_module  # noqa: E402
+from mini_rag.budget import api_cost_usd  # noqa: E402
 
 
 def _close(a: float, b: float, tol: float = 1e-9) -> bool:
@@ -67,6 +71,30 @@ def test_latency_summary_fields():
 
 
 # ---- latency: memory ---------------------------------------------------------
+
+def test_kv_cache_grouped_query_attention():
+    dims = dict(seq_len=2048, layers=32, hidden=4096)
+    mha = kv_cache_gb(batch=1, **dims)
+    for n_kv, ratio in [(32, 1), (8, 4), (4, 8), (1, 32)]:
+        gqa = kv_cache_gb(batch=1, n_heads=32, n_kv_heads=n_kv, **dims)
+        assert _close(mha / gqa, ratio)
+    # the Llama-3-8B shape: 8 KV heads of 128 -> 128 KiB per token at fp16
+    per_token = kv_cache_gb(batch=1, seq_len=1, layers=32, hidden=4096,
+                            n_heads=32, n_kv_heads=8) * 1e9
+    assert per_token == 2 * 32 * 8 * 128 * 2 == 131072
+    assert max_batch_from_memory(kv_budget_gb=8.0, n_heads=32, n_kv_heads=8, **dims) == 29
+    assert max_batch_from_memory(kv_budget_gb=8.0, **dims) == 7
+    assert _raises(lambda: kv_cache_gb(batch=1, n_heads=32, **dims))
+    assert _raises(lambda: kv_cache_gb(batch=1, n_heads=32, n_kv_heads=5, **dims))
+    assert _raises(lambda: kv_cache_gb(batch=1, n_heads=0, n_kv_heads=0, **dims))
+
+
+def test_latency_doctests_pass():
+    import doctest
+    from mini_prod import latency
+    result = doctest.testmod(latency)
+    assert result.attempted >= 5 and result.failed == 0, result
+
 
 def test_kv_cache_gb_formula():
     # 2(K,V) * 1 * 1000 * 10 * 1000 * 2 bytes / 1e9 = 0.04 GB
@@ -354,6 +382,95 @@ def test_slo_breach_index():
     assert slo_breach_index([0.9] * 5, guardrail=0.8, window=1) is None  # never breaches
     latency = [100, 120, 150, 300, 280]
     assert slo_breach_index(latency, guardrail=200, window=1, above=True) == 3
+
+
+# ---- cost: reasoning tokens, prompt caching, agent loops -----------------------
+
+RATES = TokenRates(input=2.0, output=10.0, cache_read=0.2, cache_write=2.5)
+
+
+def test_cost_doctests_pass():
+    import doctest
+    result = doctest.testmod(cost_module)
+    assert result.attempted >= 8 and result.failed == 0, result
+
+
+def test_task_cost_matches_api_cost_for_a_plain_call():
+    for inp, out in [(0, 0), (1500, 200), (123_456, 7_890)]:
+        got = task_cost_usd([CallTokens(input=inp, output=out)], RATES)
+        assert _close(got, api_cost_usd(inp, out, 2.0, 10.0))
+
+
+def test_reasoning_tokens_bill_at_the_output_rate():
+    plain = task_cost_usd([CallTokens(input=1000, output=200)], RATES)
+    thinking = task_cost_usd([CallTokens(input=1000, output=200, reasoning=2000)], RATES)
+    assert _close(thinking - plain, 2000 * 10.0 / 1e6)
+    lines = cost_breakdown_usd([CallTokens(input=1000, output=200, reasoning=2000)], RATES)
+    assert _close(lines["reasoning"], 0.02) and _close(lines["output"], 0.002)
+    assert _close(lines["total"], sum(v for k, v in lines.items() if k != "total"))
+
+
+def test_uncached_loop_input_grows_quadratically():
+    S, I, O = 2000, 300, 100
+    for T in (1, 2, 5, 20):
+        calls = agent_loop_calls(turns=T, system_tokens=S, step_input_tokens=I,
+                                 step_output_tokens=O)
+        total_in = sum(c.input for c in calls)
+        assert total_in == T * S + I * T * (T + 1) // 2 + O * T * (T - 1) // 2
+        assert all(c.cache_read == 0 and c.cache_write == 0 for c in calls)
+
+
+def test_cached_loop_reads_the_same_tokens_it_would_have_sent():
+    rng = random.Random(7)
+    for _ in range(200):
+        kw = dict(turns=rng.randint(1, 30), system_tokens=rng.randint(0, 5000),
+                  step_input_tokens=rng.randint(0, 2000),
+                  step_output_tokens=rng.randint(0, 800),
+                  reasoning_tokens=rng.randint(0, 3000),
+                  carry_reasoning=rng.random() < 0.5)
+        plain = agent_loop_calls(**kw)
+        cached = agent_loop_calls(cached=True, **kw)
+        # Same prompt on every call; only the billing line differs.
+        assert [c.prompt_tokens for c in plain] == [c.prompt_tokens for c in cached]
+        # Each token of the final context is written to the cache exactly once.
+        assert sum(c.cache_write for c in cached) == cached[-1].prompt_tokens
+        assert all(c.input == 0 for c in cached)
+        # Cheaper reads than input and a cache cost that is never below the reads.
+        assert task_cost_usd(cached, RATES) >= sum(c.cache_read for c in cached) * 0.2 / 1e6
+
+
+def test_caching_costs_more_on_one_call_and_less_on_a_long_loop():
+    kw = dict(system_tokens=4000, step_input_tokens=500, step_output_tokens=150)
+    one_plain = task_cost_usd(agent_loop_calls(turns=1, **kw), RATES)
+    one_cached = task_cost_usd(agent_loop_calls(turns=1, cached=True, **kw), RATES)
+    assert one_cached > one_plain            # the write premium, and no reads yet
+    long_plain = task_cost_usd(agent_loop_calls(turns=30, **kw), RATES)
+    long_cached = task_cost_usd(agent_loop_calls(turns=30, cached=True, **kw), RATES)
+    assert long_cached < 0.5 * long_plain
+
+
+def test_carrying_reasoning_grows_the_context():
+    kw = dict(turns=4, system_tokens=100, step_input_tokens=10, step_output_tokens=5,
+              reasoning_tokens=1000)
+    dropped = agent_loop_calls(**kw)
+    carried = agent_loop_calls(carry_reasoning=True, **kw)
+    assert [c.input for c in carried] == [c.input + 1000 * t for t, c in enumerate(dropped)]
+
+
+def test_cost_inputs_are_validated():
+    assert _raises(lambda: TokenRates(input=1.0, output=float("nan"), cache_read=0, cache_write=0))
+    assert _raises(lambda: TokenRates(input=True, output=1.0, cache_read=0, cache_write=0))
+    assert _raises(lambda: CallTokens(output=1.5))
+    assert _raises(lambda: agent_loop_calls(turns=0, system_tokens=1, step_input_tokens=1,
+                                            step_output_tokens=1))
+    assert _raises(lambda: agent_loop_calls(turns=2, system_tokens=-1, step_input_tokens=1,
+                                            step_output_tokens=1))
+    try:
+        task_cost_usd(CallTokens(input=1), RATES)
+    except TypeError:
+        pass
+    else:
+        raise AssertionError("a bare CallTokens must be rejected")
 
 
 def _run_all() -> None:
