@@ -9,12 +9,11 @@ volatility: feature-surface
 last_verified: 2026-12-07
 tags: [interview-loops, roles, forward-deployed, preparation-planning]
 sources:
-  - { tier: T1, url: "https://coderpad.io/survey-reports/coderpad-state-of-tech-hiring-2026/", label: "CoderPad — State of Tech Hiring 2026 (page modified 2026-02-12)" }
   - { tier: T1, url: "https://interviewresources.perplexity.ai/", label: "Perplexity — Technical interviewing portal (undated; accessed 2026-12-07)" }
   - { tier: T1, url: "https://job-boards.greenhouse.io/anthropic/jobs/5432575008", label: "Anthropic — Applied AI Engineer, Startups, job posting (accessed 2026-12-07)" }
   - { tier: T1, url: "https://openai.com/careers/forward-deployed-engineer-(fde)-sf-san-francisco/", label: "OpenAI — Forward Deployed Engineer (FDE), San Francisco, job posting (accessed 2026-12-07)" }
   - { tier: T1, url: "https://jobs.lever.co/palantir/7ea66860-ae93-4139-9388-b7284cb33f37", label: "Palantir — Forward Deployed Software Engineer, job posting (accessed 2026-12-07)" }
-  - { tier: T1, url: "https://handbook.gitlab.com/job-families/engineering/development/data-science/machine-learning/", label: "GitLab Handbook — Machine Learning Engineering job family (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://handbook.gitlab.com/job-families/engineering/development/data-science/machine-learning/", label: "GitLab Handbook — Machine Learning Engineering job family (last modified 2026-10-30)" }
   - { tier: T1, url: "https://www.anthropic.com/careers", label: "Anthropic — Careers (accessed 2026-12-07)" }
   - { tier: T1, url: "https://www.databricks.com/sites/default/files/2025-04/engineering-careers-site-interview-prep-april-2025-002.pdf", label: "Databricks — Engineering interview prep guide, PDF (filed April 2025)" }
   - { tier: T1, url: "https://openai.com/interview-guide/", label: "OpenAI — Interview guide (undated; accessed 2026-12-07)" }
@@ -38,6 +37,7 @@ provenance:
   ai_tools: ["Claude Opus 5.5 (Anthropic)"]
   audit_history:
     - { date: 2026-12-07, type: authored, file: src/content/interview-loops/01-loop-map-by-role.mdx }
+    - { date: 2026-12-07, type: revised, file: src/content/interview-loops/01-loop-map-by-role.mdx, note: "Wave 2 review fixes" }
   citation_backstop: manual
 los:
   - id: LOOP-1.1
@@ -94,22 +94,18 @@ A title is a label a company chose; the loop is built around the work. Two compa
 same work different titles and the same title to different work, so "it's an engineering role, so
 I'll prepare like an engineer" prepares you for a loop you imagined. The posting describes the
 work, and the work predicts the rounds. This one said "customers" three times, and the preparation
-spent nothing on a conversation with one.
+spent nothing on a conversation with one. The costlier of the two unrehearsed rounds is not the one
+that feels harder: it is the one the posting's work centres on and in which your gap is larger.
+Here that is the customer conversation, which the posting points at three times and you have never
+practised. Weight times gap is the rule this chapter ends with.
 </Pitfall>
 
 ## The role families
 {/* anchor: role-families */}
 
-Titles are not standard, so this guide sorts roles by the work instead. Two dated instances show why
-a title alone is thin evidence: employers name their AI roles in different ways, and one company
-uses a single title for all its technical staff.
-
-<DatedCallout asOf="2026-02-12" source="CoderPad, State of Tech Hiring 2026" href="https://coderpad.io/survey-reports/coderpad-state-of-tech-hiring-2026/" reminder="source">
-Asked "Which AI-oriented roles are you hiring for in 2026?", the recruiters and hiring teams in
-CoderPad's State of Tech Hiring 2026 survey named AI platform engineer (40%), LLM apps engineer (22%)
-and evaluation engineer (7%). Asked which positions they expect to struggle to recruit for in 2026,
-they most often named AI/machine learning specialist (26%).
-</DatedCallout>
+Titles are not standard, so this guide sorts roles by the work instead. A title alone is thin
+evidence: one title can cover very different work, and a company can give a single title to all its
+technical staff while building each role's loop from a different subset of rounds.
 
 <DatedCallout asOf="2026-12-07" accessed source="Perplexity, technical interviewing portal" href="https://interviewresources.perplexity.ai/">
 Perplexity's technical interviewing portal says Perplexity has one title for technical team members,
@@ -158,10 +154,10 @@ workflow impact and eval-driven feedback. It requires travel of up to 50%.
 </DatedCallout>
 
 <DatedCallout asOf="2026-12-07" accessed source="Palantir, job posting" href="https://jobs.lever.co/palantir/7ea66860-ae93-4139-9388-b7284cb33f37" reminder="source">
-A posting for Palantir's Forward Deployed Software Engineer role says Palantir pioneered the
-position by embedding engineers directly with its customers, that FDSEs work side by side with
-customers to understand their toughest issues, and lists engaging with customer stakeholders, from
-technical teams to executives, among the work.
+A posting for Palantir's Forward Deployed Software Engineer role in Chicago, IL, says Palantir
+pioneered the position by embedding engineers directly with its customers, that FDSEs work side by
+side with customers to understand their toughest issues, and lists engaging with customer
+stakeholders, from technical teams to executives, among the work.
 </DatedCallout>
 
 One caution belongs here. None of the company pages behind this guide publishes a loop for this
@@ -173,14 +169,16 @@ your loop has such a round before you spend hours on it.
 
 Trains, evaluates, ships and maintains models and the data pipelines that feed them. The loop points
 at **coding**, at **design** (of a learning system, which overlaps with the LLM design round), at
-**evaluation**, and at a **deep dive** on models you have built.
+**evaluation**, at a **deep dive** on models you have built, and at questions on the
+**fundamentals** of the discipline itself.
 
-<DatedCallout asOf="2026-12-07" accessed source="GitLab Handbook, ML Engineering job family" href="https://handbook.gitlab.com/job-families/engineering/development/data-science/machine-learning/">
-GitLab's Machine Learning Engineering job-family page says its ML engineers develop and implement
-models for experimental, beta and generally available AI features. It lists an
-individual-contributor hiring process of a short technical questionnaire, a 30-minute
-technical-recruiter screen, a 90-minute technical interview with a backend engineer, and 60-minute
-interviews with a backend engineering manager and with the director of engineering.
+<DatedCallout asOf="2026-10-30" source="GitLab Handbook, ML Engineering job family" href="https://handbook.gitlab.com/job-families/engineering/development/data-science/machine-learning/">
+GitLab's Machine Learning Engineering job-family page, last modified October 30, 2026, says its ML
+engineers develop and implement models for experimental, beta and generally available AI features.
+Its hiring process starts with a 30-minute screening call with a global recruiter. For individual
+contributors it then lists a short technical questionnaire, a 30-minute technical-recruiter screen,
+a 90-minute technical interview with a backend engineer, and 60-minute interviews with a backend
+engineering manager and with the director of engineering.
 </DatedCallout>
 
 ### Research engineer
@@ -188,9 +186,10 @@ interviews with a backend engineering manager and with the director of engineeri
 Builds the code research runs on: training and evaluation infrastructure, performance work,
 experiments that have to be correct at scale. The line between engineer and researcher can be
 thin. The loop points at **coding**, which the work needs to be correct and fast, at **debugging and
-performance**, and at a **deep dive** on past work in which you are expected to be precise.
+performance**, and at a **deep dive** on past work in which you are expected to be precise, which can
+widen into the **fundamentals** of the field.
 
-<DatedCallout asOf="2026-12-07" accessed source="Anthropic, careers page" href="https://www.anthropic.com/careers">
+<DatedCallout asOf="2026-12-07" accessed source="Anthropic, careers page" href="https://www.anthropic.com/careers" reminder="source">
 Anthropic's careers page says engineers there do lots of research and researchers do lots of
 engineering, tells candidates with an engineering background to apply as engineers because they
 will perform better in the interviews, and says about half its technical staff had no prior ML
@@ -213,7 +212,7 @@ from Coding, Algorithms, System Programming, Architecture, Domain Deep Dive and 
 ### The map: rounds by role
 
 **This table is this guide's synthesis.** It infers each round's weight from the work each family
-does, as the postings and careers pages above describe it. None of the company pages behind this
+does, as postings and careers pages describe that work. None of the company pages behind this
 guide publishes a matrix of rounds by role. Use the table to form a first guess about your loop;
 the recruiter's list of rounds replaces it.
 
@@ -232,18 +231,23 @@ depends on the company more than the role, so find out before you prepare.
 | [Debugging an LLM app](/ai-engineering/chapters/interview-loops/debug-the-llm-app-round/) (9) | likely | possible | likely | possible | likely | possible |
 | [Decomposition and customer simulation](/ai-engineering/chapters/interview-loops/fde-decomposition-and-customer-sim/) (10) | ask | likely | **core** | ask | ask | ask |
 | [Deep dive and behavioral](/ai-engineering/chapters/interview-loops/deep-dive-and-behavioral/) (11) | likely | likely | likely | likely | **core** | likely |
+| [Core expertise: your discipline's fundamentals](/ai-engineering/chapters/interview-loops/deep-dive-and-behavioral/) (11) | ask | ask | ask | likely | likely | ask |
 
-Two rows deserve a word. The take-home row reads "possible" for every role because whether a loop
+A few rows deserve a word. The take-home row reads "possible" for every role because whether a loop
 uses a take-home is a company's choice more than a role's. The AI-conducted row reads "ask" for the
-same reason: an AI interviewer is a format a company can put at the front of any loop. And for a
-software engineer, "possible" on LLM system design means the LLM version; a general system-design
-round is likely.
+same reason: an AI interviewer is a format a company can put at the front of any loop. The
+core-expertise row is a conversation about a discipline rather than about one project: its
+fundamentals, how deep you can go, where its open questions are. It reads "likely" for ML and
+research engineers, whose work is a discipline, and "ask" elsewhere; Chapter 11 prepares it
+alongside the project deep dive. For an ML engineer, the LLM system-design row also stands for the
+design of a learning system. And for a software engineer, "possible" on LLM system design means the
+LLM version; a general system-design round is likely.
 
 ## Reading the posting and the recruiter's description
 {/* anchor: reading-the-posting */}
 
-A posting is the company's description of the work, written before anyone designed your loop, and
-it predicts the loop better than the title does. Read it for verbs and objects, not adjectives.
+A posting is the company's description of the work, and it predicts the loop better than the title
+does. Read it for verbs and objects, not adjectives.
 
 | The posting says something like | Expect a round on | Chapter |
 |---|---|---|
@@ -298,8 +302,10 @@ round a **floor**.
   and the onsite never happens) and to a round the posting's work centres on; 2 to a round the work
   clearly needs; 1 to a round that is one voice among several.
 - **Gap** is how far you are from a strong performance, measured, not felt. Do one cold, timed
-  attempt at each round, score it on the four dimensions, and set the gap from 0 (would pass as is)
-  to 3 (could not finish it).
+  attempt at each round and score it on the four dimensions, 0 to 2 each. The gap is 2 minus your
+  lowest score, from 0 (would pass as is) to 2, or 3 for a round you could not finish. The week-1
+  baseline of [Chapter 12](/ai-engineering/chapters/interview-loops/mock-loop-capstone/) supplies
+  these gaps.
 - **Floor** is the minimum every round gets, about one timed mock, because a gap you have not
   measured is a guess and a round you skip entirely is the one that surprises you.
 
@@ -319,7 +325,7 @@ rounds, with a floor of one hour each, which leaves 20 to share.
 | Round | Weight $w$ | Gap $g$ | $w \times g$ | Hours |
 |---|---|---|---|---|
 | Coding screen, no assistant (a gate) | 3 | 1 | 3 | 1 + 3 = 4 |
-| LLM system design | 2 | 2 | 4 | 1 + 4 = 5 |
+| LLM system design (needed, but this posting centres on evaluation, not architecture) | 2 | 2 | 4 | 1 + 4 = 5 |
 | Eval design (the posting stresses it) | 3 | 3 | 9 | 1 + 9 = 10 |
 | Customer simulation | 2 | 1 | 2 | 1 + 2 = 3 |
 | Deep dive and behavioral | 1 | 2 | 2 | 1 + 2 = 3 |
@@ -333,8 +339,8 @@ confirm it.
 
 The formula is a starting allocation, not a verdict. Three adjustments keep it honest:
 
-1. **Re-measure after the first week.** Gaps close unevenly; a second timed attempt resets $g$, and
-   the remaining hours follow.
+1. **Re-measure before you reallocate.** Gaps close unevenly; a second timed attempt resets $g$,
+   and the remaining hours follow.
 2. **Don't spend on a round you haven't confirmed.** A round you inferred from the posting gets its
    floor until the recruiter's list confirms it.
 3. **Weigh what a gap costs to close.** A gap that needs months (depth in a research area) may not
@@ -379,27 +385,26 @@ one-hour floor, and write the one question you would send the recruiter.
 
 ## How this is graded
 
-**Trade-off Awareness is this chapter's weighted dimension.** Preparation time is finite, and every
-hour on one round is an hour not spent on another; the chapter's judgment is that allocation.
-
-- **Technical Correctness**: you map a posting's work to the right rounds and chapters, and you do
+- **Technical Correctness** — you map a posting's work to the right rounds and chapters, and you do
   not import a round from another role's loop.
-- **Trade-off Awareness** *(weighted)*: you spend hours by weight times gap, protect the rounds that
-  gate the rest, and can say which rounds you are deliberately preparing less, and why.
-- **Evaluation Rigor**: your gaps come from a timed attempt scored on the rubric, not from how a
+- **Trade-off Awareness** — this chapter's weighted dimension: preparation time is finite, and every
+  hour on one round is an hour not spent on another. You spend hours by weight times gap, protect
+  the rounds that gate the rest, and can say which rounds you are deliberately preparing less, and
+  why.
+- **Evaluation Rigor** — your gaps come from a timed attempt scored on the rubric, not from how a
   topic feels, and you re-measure before you reallocate.
-- **Communication**: you can tell a recruiter which rounds you expect and why, and ask them to
+- **Communication** — you can tell a recruiter which rounds you expect and why, and ask them to
   correct the list in writing.
 
 ### Industry variation
 
-- **Startups**: titles stretch, and one person may do two families' work, so a loop can combine
+- **Startups** — titles stretch, and one person may do two families' work, so a loop can combine
   rounds from both. Read the posting's bullets, not the title, and expect fewer, broader rounds.
-- **Enterprise and regulated**: postings tend to name the domain and its constraints; expect a deep
+- **Enterprise and regulated** — postings tend to name the domain and its constraints; expect a deep
   dive or a design round set in that domain, and give the domain's vocabulary some of your hours.
-- **Big tech**: loops for a job family may share most rounds, and the role shows in one or two of
+- **Big tech** — loops for a job family may share most rounds, and the role shows in one or two of
   them. Find out which round is the role-specific one and weight it.
-- **Frontier labs**: the line between engineer and researcher can be thin, and the deep dive on
+- **Frontier labs** — the line between engineer and researcher can be thin, and the deep dive on
   your own work may be precise and long. Decide which track to apply for from your background, and
   ask if unsure.
 

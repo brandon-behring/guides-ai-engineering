@@ -7,7 +7,7 @@
       "prompt": "The round's instructions say: 'You may use the AI assistant built into the editor.' You also have your own assistant open in another window. What does the rule allow?",
       "candidates": [
         "The editor's assistant only; your own window is outside the rule",
-        "Any assistant, since this round allows AI use",
+        "Any assistant at all, since the round's rule allows AI use in general",
         "No assistant: 'may' leaves the decision to the interviewer",
         "Your own assistant as well, if you mention it afterwards"
       ],
@@ -19,12 +19,12 @@
       "id": "silent-schedule",
       "prompt": "The schedule lists four rounds and says nothing about AI for any of them. The first round is in three days. What do you do?",
       "candidates": [
-        "Ask the recruiter, in writing, for each round's rule now",
-        "Assume AI is allowed, since nothing forbids it",
-        "Assume no AI in any round, and don't ask",
-        "Ask each interviewer at the start of their round"
+        "Ask the recruiter now, in writing, for each round's own rule",
+        "Assume AI is allowed in every round, since nothing forbids it",
+        "Assume no AI in any round; the safe reading needs no question",
+        "Ask each interviewer at the start of their round, where it matters"
       ],
-      "correct": "Ask the recruiter, in writing, for each round's rule now",
+      "correct": "Ask the recruiter now, in writing, for each round's own rule",
       "explanation": "No written rule is a question, not a permission. Assuming no AI is safe on the day, but it throws away the evidence an AI-allowed round wants. Asking each interviewer is the fallback for when the written answer never comes; with three days left, there is time to get it in writing.",
       "principle": "No written rule means ask, in writing, while there is still time."
     },
@@ -47,8 +47,8 @@
       "candidates": [
         "A short note: tools, what you delegated, what you did, how you checked",
         "Nothing: any tool was allowed, so there is nothing to disclose",
-        "The full log of every prompt you sent, pasted in order",
-        "A statement that all of the code is your own work"
+        "The full log of every prompt you sent, pasted in order so nothing is hidden",
+        "A statement that all of the code is your own work, since you chose to submit it"
       ],
       "correct": "A short note: tools, what you delegated, what you did, how you checked",
       "explanation": "An any-tool rule moves the measurement to what you built and how you account for it, and this one has a review to come. A short, specific note lets the reviewer see your decisions and gives the review a place to start. A full log buries the decisions; saying all the code is your own would be false if you delegated any of it.",
@@ -65,18 +65,18 @@
       ],
       "correct": "Say exactly what the lines were and where you typed them",
       "explanation": "A flag marks a moment for a person to ask about, and the interviewer is asking. A plain account of what the lines were, where you typed them and why is the answer the question is designed for. Silence, deleting the lines or arguing about what flags prove each leave the question open.",
-      "principle": "A flag is a question, not a verdict: answer it plainly."
+      "principle": "Treat a flag as a question: answer it plainly."
     },
     {
       "id": "disclose-small-use",
       "prompt": "The round allows the provided assistant under the rule 'disclose any AI use'. You used it once, to recall the name of a standard-library function.",
       "candidates": [
-        "Mention it briefly: the rule says any use, and one sentence covers it",
-        "Skip it: a name lookup is too small to count as use",
+        "Mention it in one sentence, since the rule says any use",
+        "Skip it: recalling one function name is too small a use to count",
         "Mention it only if the interviewer asks you about it",
         "Avoid the assistant next time, so the question never arises"
       ],
-      "correct": "Mention it briefly: the rule says any use, and one sentence covers it",
+      "correct": "Mention it in one sentence, since the rule says any use",
       "explanation": "The rule says any use, and under a disclosure rule silence is the violation. One sentence costs nothing. Deciding that a use is too small is the assumption the rule exists to remove, and avoiding an allowed tool to dodge one sentence gives up evidence the round may want.",
       "principle": "Under a disclosure rule, disclose every use; the sentence is cheap."
     }

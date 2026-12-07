@@ -687,7 +687,7 @@ claims:
         source_type: policy
         source_quality: official
   - id: claim_pol_perplexity_integrity
-    text: "Perplexity's portal (as of 2026-12-07, accessed) says cheating will almost certainly be caught, with consequences that include termination of the candidacy and/or future employment and legal liability; candidates sign an integrity agreement at the start of hands-on coding exercises, sign an interview agreement in CodeSignal sessions, and share their full screen in virtual hands-on coding rounds."
+    text: "Perplexity's portal (as of 2026-12-07, accessed) says cheating will almost certainly be caught, with consequences that include termination of the candidacy and/or future employment and legal liability; candidates typically sign an integrity agreement in a setup part at the start of hands-on coding exercises, sign an interview agreement in CodeSignal sessions, and share their full screen in virtual hands-on coding rounds."
     family: integrity
     chapters: [interview-loops/02-rules-of-the-round]
     evidence:
@@ -1245,7 +1245,7 @@ claims:
         source_type: blog
         source_quality: official
   - id: claim_pol_elicit_ai_free_rounds
-    text: "In a 2026-03-30 post, Elicit says it explicitly asks candidates not to use AI in some interviews: values and culture (a human conversation about motivation and communication), product sense, system design (based on past experience, so not a fit for AI help) and some basic coding tasks that check baseline language fluency, and it expects values and culture to stay AI-free the longest; the interviews where it wants AI are deeper technical sessions."
+    text: "In a 2026-03-30 post, Elicit says it explicitly asks candidates not to use AI in some interviews: values and culture (a human conversation about motivation and communication), product sense, system design (based on past experience, so not a fit for AI help) and, for some of its roles, toy coding problems early in the process that check baseline language fluency, and it expects values and culture to stay AI-free the longest; the interviews where it wants AI tend to be deeper technical sessions."
     family: ai-free policy
     chapters: [interview-loops/00-why-the-loop-changed]
     evidence:
@@ -2281,10 +2281,20 @@ claims:
         source_type: vendor
         source_quality: primary
   - id: claim_plat_hackerrank_proctor_mode
-    text: "HackerRank's Proctor Mode documentation (accessed 2026-12-07) says candidates must review and acknowledge a list of prohibited actions and give consent, and grant webcam and screen-sharing access with a single monitor, before the test; during it, the mode flags actions such as exiting full screen, switching tabs, a missing face or multiple faces, phones or tablets in the webcam feed and new monitors, and copy-paste is disabled; afterwards it produces an integrity report with a session replay."
+    text: "HackerRank's Proctor Mode documentation (accessed 2026-12-07) says Proctor Mode is part of HackerRank's AI Add-on and is enabled at both the company level and the test level; in a test run in that mode, candidates must review and acknowledge a list of prohibited actions and give consent, and grant webcam and screen-sharing access with a single monitor, before the test; during it, the mode flags actions such as exiting full screen, switching tabs, a missing face or multiple faces, phones or tablets in the webcam feed and new monitors, and copy-paste is disabled; afterwards it produces an integrity report with a session replay."
     family: integrity
     chapters: [interview-loops/02-rules-of-the-round]
     evidence:
+      - url: https://hackerrank-knowledge-base.help.usepylon.com/articles/5663779659-proctor-mode
+        excerpt: "This feature is part of the AI Add-on"
+        occurrence: 3
+        source_type: vendor
+        source_quality: primary
+      - url: https://hackerrank-knowledge-base.help.usepylon.com/articles/5663779659-proctor-mode
+        excerpt: "you must enable it at both the <strong>Company</strong> level and the <strong>Test</strong> level"
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
       - url: https://hackerrank-knowledge-base.help.usepylon.com/articles/5663779659-proctor-mode
         excerpt: "Consent and test rules:</strong> Candidates review and acknowledge a list of prohibited actions, such as switching tabs or using external tools, and must give consent to proceed."
         source_type: vendor
@@ -3037,7 +3047,7 @@ claims:
         source_quality: primary
   # --- CoderPad: State of Tech Hiring 2026 ------------------------------------------------------
   - id: claim_surv_coderpad_ai_allowed
-    text: "CoderPad's State of Tech Hiring 2026 report (about 650 participants globally, developers and recruiters; page last modified 2026-02-12) asked recruiters and hiring leaders 'is AI allowed during your interviews and assessments?': 34% ban AI entirely, 29% allow it with constraints and 17% broadly (46% in all), and 20% decide case by case."
+    text: "CoderPad's State of Tech Hiring 2026 report (about 650 participants globally, developers and recruiters; the page shows no date, accessed 2026-12-07) asked recruiters and hiring leaders 'is AI allowed during your interviews and assessments?': 34% ban AI entirely, 29% allow it with constraints and 17% broadly (46% in all), and 20% decide case by case."
     family: survey policy
     chapters: [interview-loops/00-why-the-loop-changed, interview-loops/03-agentic-coding-round]
     evidence:

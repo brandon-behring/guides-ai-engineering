@@ -150,7 +150,11 @@ are sized with Ch 1's formula. Ch 4 owns the unaided-practice routine; Ch 12 ref
 - **`reminder="source"`:** anything else that can change: a job posting's description of the work, a
   platform's product features, a vendor's claims, a survey number, a law.
 - **Dates:** `asOf` is the page's own date; an undated page, or one with only a month, uses the
-  access date with `accessed`, and the body gives the month the page shows.
+  access date with `accessed`, and the body gives the month the page shows. The page's own date is
+  one a reader can see on it (a byline, "Published", "Last updated", "Last modified"); a date only
+  in the page's metadata (JSON-LD, `<meta>` tags) does not count, and the callout uses `accessed`.
+  Where a page shows both a published and an updated date, `asOf` is the updated one.
+- **One source string per URL:** every callout citing the same `href` uses the same `source` text.
 
 ## Cross-link URLs (the frontmatter `slug`, not the file name)
 

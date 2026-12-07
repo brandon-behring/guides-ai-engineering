@@ -7,7 +7,7 @@
       "prompt": "Role: an engineer embedded with customers, owning delivery from discovery to production. Loop: a coding screen, a system design round, a customer case with a solutions lead, and a hiring-manager conversation. You code every day and have never run a discovery conversation. Where do the most hours go?",
       "candidates": [
         "The customer case: the work centres on it, and it is your largest gap",
-        "The coding screen: it comes first, so it decides everything after it",
+        "The coding screen: it comes first, so it decides everything that comes after",
         "System design: it is the round that takes the longest to improve",
         "An even split: four rounds, so a quarter of the hours to each"
       ],
@@ -17,15 +17,15 @@
     },
     {
       "id": "unaided-gate",
-      "prompt": "Role: research engineer on a training-infrastructure team. Loop: a 60-minute coding screen with no assistant, a performance take-home, a review of the take-home, and a deep dive on a past project. You have worked with a coding agent every day for a year and present your projects well.",
+      "prompt": "Role: research engineer on a training-infrastructure team. Loop: a 60-minute coding screen with no assistant, a performance take-home, a review of the take-home, and a deep dive on a past project. You have worked with a coding agent every day for a year. Last week a cold, timed attempt at a screen-style problem ran out of time; a mock deep dive on your last project went well. Where do the most hours go?",
       "candidates": [
-        "The unaided screen: it gates the rest, and a year of delegating can widen the gap",
+        "The unaided screen: it gates the rest, and your timed attempt showed a gap",
         "The deep dive: a research loop is decided by how you present past work",
         "The take-home: it is the longest piece of work in the whole loop",
         "Nothing yet: hours spent before the take-home arrives are wasted"
       ],
-      "correct": "The unaided screen: it gates the rest, and a year of delegating can widen the gap",
-      "explanation": "The screen gates everything after it and measures the skill a year of delegating can let slip, so measure that gap with a timed attempt and fund it. The deep dive matters, but it is a stated strength; the take-home's length is not its weight; and waiting spends nothing on the round that comes first.",
+      "correct": "The unaided screen: it gates the rest, and your timed attempt showed a gap",
+      "explanation": "The screen gates everything after it, and your timed attempt measured a gap there, so its weight and your gap are both high. The deep dive matters, but your mock showed it is a strength; the take-home's length is not its weight; and waiting spends nothing on the round that comes first.",
       "principle": "A gate you might fail outweighs a strength you might polish."
     },
     {
@@ -47,7 +47,7 @@
       "candidates": [
         "Yes: the work and the loop both point at evaluation, so move hours there",
         "No: the newest format is the one where interviewers find the most gaps",
-        "No: good system-design preparation already covers evaluation questions",
+        "No: good system-design preparation already covers the evaluation questions",
         "Yes: drop the coding round entirely and give everything to evaluation"
       ],
       "correct": "Yes: the work and the loop both point at evaluation, so move hours there",
@@ -61,7 +61,7 @@
         "Ask the recruiter for the rounds before committing most of the hours",
         "Spread the 20 hours evenly across every round type in this guide",
         "Spend them all on coding, since a coding round is in every loop",
-        "Infer the loop from the job title and commit the hours to that plan"
+        "Infer the loop from the job title and commit all the hours to that plan"
       ],
       "correct": "Ask the recruiter for the rounds before committing most of the hours",
       "explanation": "Weights come from the loop, and you do not have it yet. One message gets the list. Meanwhile, a cold, timed attempt at a coding problem and at a project story measures gaps you will need either way. Spreading hours over every round type, or betting them on one, spends them before you know what is in the loop.",
