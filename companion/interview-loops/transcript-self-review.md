@@ -1,7 +1,7 @@
 # Transcript self-review — grading your own agentic session
 
 > For Guide 5, Ch 3 (`agentic-coding-round`) and Ch 5 (`take-home-and-defense`). When a round lets
-> you drive a coding assistant or agent, the interviewer can watch the session, and the platform
+> you drive a coding assistant or agent, the interviewer may watch the session live, or a platform
 > may save it for replay: what you asked for, what you accepted, what you checked and what you
 > said. Record a practice session (your own prompts and the assistant's replies, plus what you
 > said aloud), then grade it with this sheet. Score each line 0–2: **0** absent, **1** present but
@@ -48,6 +48,7 @@ grades the session.
 
 - Sum each dimension (0–6). Count the **round's weighted dimension twice**: Evaluation Rigor for
   an agentic coding round (Ch 3), Communication for a take-home defense (Ch 5). Total: ___ / 30.
+- **Into the Ch 12 grid,** a dimension enters its 0–2 cell as its lowest line, not its sum.
 - **Read the lowest line, not the total.** Find the first moment in the transcript where that line
   went wrong, and rehearse that moment: the same task, the same point, done the way a 2 would do
   it.

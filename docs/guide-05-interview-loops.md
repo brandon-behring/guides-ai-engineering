@@ -63,6 +63,9 @@ Systems' incident and monitoring chapters.
   "the transcript is graded" as a general fact.
 - **Disclosure note:** the candidate's written account of AI use (companion
   `ai-use-disclosure.md`).
+- **Record:** in an AI-conducted interview, the recording or transcript of the candidate's answers
+  that the system keeps, scores or passes to a reviewer. It is not an assistant transcript; Ch 6
+  says "the record", never "the transcript", for it.
 
 ## Who owns what
 
@@ -72,18 +75,49 @@ rule specific to their round, but do not re-teach it.
 | Ch | Owns | Links out to, instead of re-teaching |
 |---|---|---|
 | 0 | Why rules are set per round; the mixed loop; the guide's map | Ch 1 (roles), Ch 2 (rules) |
-| 1 | Which rounds each role's loop weights, and how to read a posting for it | Ch 3–11 per round |
-| 2 | The kinds of AI rule, how to ask before the round, integrity and identity checks (rules and consequences), accommodations; the round-rules checklist | Ch 6 for AI-conducted notices |
+| 1 | Which rounds each role's loop weights, and how to read a posting for it; splitting preparation hours by weight × gap | Ch 3–11 per round; Ch 12 sets the gaps |
+| 2 | The kinds of AI rule, how to ask before the round (and what to do with no one to ask), integrity and identity checks (rules and consequences), accommodations; disclosure, including the written disclosure note; the round-rules checklist | Ch 6 for AI-conducted notices |
 | 3 | Steering an assistant or agent in a round; what the session shows and who can see it; the self-review sheet | Working with AI Ch 2–6 and 9 for the working loop |
-| 4 | AI-free live coding, code reading and assessments; why they stay; keeping unaided skill when you work with AI daily | Working with AI Ch 5 for reading code |
-| 5 | AI-allowed take-homes, the disclosure note, the defense and extension round, review without AI | Ch 3 for steering, Ch 2 for rules |
-| 6 | AI-conducted interviews: format, follow-ups, scoring, notice, consent and the law, quoted with scope | Ch 2 for the candidate's own AI use |
+| 4 | AI-free live coding, code reading, and timed assessments with no interviewer; why they stay; the routine that keeps unaided skill | Working with AI Ch 5 for reading code |
+| 5 | AI-allowed take-homes, where the disclosure note goes in one, the defense and extension round, review without AI | Ch 3 for steering, Ch 2 for rules and the note |
+| 6 | AI-conducted interviews: format, follow-ups, scoring, notice, consent and the law, quoted with scope; answering for the record when no one can steer you | Ch 2 for the candidate's own AI use; Ch 11 for two-way delivery; the round-rules checklist for what to confirm |
 | 7 | The LLM system-design round: what is asked, how to run the time, what a strong answer covers | LLM App Engineering Ch 11 and Production AI Systems Ch 11 for design depth |
 | 8 | The eval-design round | Evaluation Ch 7 and 12 |
 | 9 | The debugging round: a looping agent; the right document with a wrong answer; a regression after a model swap | Production AI Systems Ch 5 and 9, Evaluation Ch 10 |
 | 10 | The forward-deployed decomposition case and the customer role-play | Ch 7 for design depth |
-| 11 | The project deep dive, behavioral and values rounds, concise two-way delivery | Working with AI Ch 7 |
-| 12 | A full mock loop; a four-week plan; `mock-loop-scripts.md` | every chapter |
+| 11 | The project deep dive, the core-expertise (discipline) conversation, behavioral and values rounds, concise two-way delivery, the candidate's own questions | Working with AI Ch 7 |
+| 12 | A full mock loop; a four-week plan whose week-1 baseline sets Ch 1's gaps; `mock-loop-scripts.md` | every chapter |
+
+## One home per callout
+
+A quote appears once in the guide, in the chapter that owns its topic. Other chapters say the point
+in one durable sentence and link to that chapter. Where two chapters quoted the same page, the
+home is:
+
+| Source | Home | Elsewhere |
+|---|---|---|
+| Applied Intuition: the AI-free screen and "code elegance" | Ch 4 | cut from Ch 7, Ch 8 |
+| Applied Intuition: build then demo onsite | Ch 5 | cut from Ch 7, Ch 8 |
+| Applied Intuition: "any tool" | Ch 2 (one short example) | — |
+| Sonar's per-stage rules | Ch 0 | Ch 4 keeps only "a very simple problem and no AI" |
+| Perplexity's hands-on rule | Ch 2 | Ch 4 keeps only the calibration-panel sentence |
+| Perplexity's round list | Ch 1 | cut from Ch 11 |
+| Codility's candidates page | Ch 0 | cut from Ch 4 |
+| Codility's November update | Ch 3, one callout | — |
+| Meta's FAQ | Ch 2 | cut from Ch 3 |
+| Datadog | Ch 3 | cut from Ch 2 |
+| GitLab | Ch 2 | cut from Ch 5 |
+| Sierra's debugging pilot | Ch 9 | cut from Ch 4 |
+| Sierra's onsite build | Ch 5 | — |
+| Sierra's phone screen replaced | Ch 7 | cut from Ch 4 |
+| Cerebras on verification | Ch 3 | cut from Ch 8 |
+| Cerebras on what an assistant cannot replace | Ch 11 | cut from Ch 7 |
+| Role postings (OpenAI FDE, Palantir, Anthropic Applied AI, Mistral) | Ch 1 | Ch 10 keeps only what is new: OpenAI's "trade-offs between scope, speed and quality" and the Anthropic FDE posting |
+| First Round / Ironclad | Ch 11 | cut from Ch 10 |
+
+Durable prose never leans on a callout's position or wording ("the callout below", "under the rule
+quoted above"). It states the point as the guide's own; the callout illustrates it, so the prose
+still stands when the callout is cut or goes stale.
 
 ## Weighted rubric dimension per chapter
 
@@ -92,6 +126,21 @@ contradict itself: Ch 0 Trade-off Awareness · Ch 1 Trade-off Awareness · Ch 2 
 Evaluation Rigor · Ch 4 Technical Correctness · Ch 5 Communication · Ch 6 Communication · Ch 7
 Trade-off Awareness · Ch 8 Evaluation Rigor · Ch 9 Technical Correctness · Ch 10 Trade-off
 Awareness · Ch 11 Communication · Ch 12 Communication.
+
+**Format** (the series' format, as in Guides 2 and 3). The four bullets in series order, Technical
+Correctness · Trade-off Awareness · Evaluation Rigor · Communication, each `- **Dimension** — …`,
+with the weighted one reading `- **Dimension** — this chapter's weighted dimension: …`; no lead
+sentence. `### Industry variation` bullets read `- **Segment** — …`.
+
+**Scoring sheets and the capstone grid.** A cell is scored 0–2. A score that doubles a dimension
+doubles the round's own weighted dimension from the table above, never Communication by default:
+the transcript self-review doubles Evaluation Rigor for Ch 3 and Communication for Ch 5, and each
+row of the Ch 12 grid doubles its round's dimension (a round of five cells, 0–10). A dimension of
+the transcript self-review (three lines, 0–6) enters a 0–2 grid cell as its lowest line.
+
+**Planning.** Ch 1's allocation sets each round's gap $g$ from 0 to 3. Ch 12's week-1 baseline
+supplies it: $g = 2 -$ the round's lowest cell, or 3 for a round you could not finish. Weeks 2 and 3
+are sized with Ch 1's formula. Ch 4 owns the unaided-practice routine; Ch 12 refers to it.
 
 ## Callout reminders
 
@@ -124,10 +173,12 @@ Awareness · Ch 11 Communication · Ch 12 Communication.
 - **Frontmatter:** `part: 5`; `volatility: feature-surface`; `freshness: literature-survey`;
   `draft: true`; LOS ids `LOOP-<chapter>.<n>`, each with an anchor that exists in the body.
 - **Shape:** the §5 chapter shape in `CLAUDE.md`, unchanged.
+- **Links to guides not yet built** (Agent Engineering, LLM Foundations): none. Wave 5 adds them.
 - **Demos:** one hand-authored `ScenarioQuiz` per chapter (`src/data/loops_<slug_with_underscores>_demo.json`): round
   scenarios and judgment calls, never fabricated model output, never a company's real question.
-- **Companion:** `companion/interview-loops/`: a round-rules checklist (Ch 2), an AI-use disclosure
-  note template (Ch 2, 6), a transcript self-review rubric (Ch 3, 5), and mock-loop scripts (Ch 12).
+- **Companion:** `companion/interview-loops/`: a round-rules checklist (Ch 2, and Ch 6 for what to
+  confirm about an AI-conducted round), an AI-use disclosure note template (Ch 2, 5), a transcript
+  self-review rubric (Ch 3, 5), and mock-loop scripts (Ch 12).
   Workflow artifacts, no library.
 - **Rubric:** the series' four dimensions (Technical Correctness · Trade-off Awareness · Evaluation
   Rigor · Communication); each chapter names its weighted dimension.

@@ -5,10 +5,11 @@ companion is a set of worksheets, like Guide 4's, not a Python package. Each one
 fill in for a real loop:
 
 - [`round-rules-checklist.md`](./round-rules-checklist.md): the questions to settle for each round
-  before the day, such as AI use, environment, grading and accommodations (Ch 2).
+  before the day, such as AI use, environment, grading and accommodations, and what to confirm
+  about a round an AI system conducts (Ch 2, 6).
 - [`ai-use-disclosure.md`](./ai-use-disclosure.md): a short note saying what you delegated, what you
   did yourself and how you checked it, for rounds that allow AI and want to know how you used it
-  (Ch 2, 5, 6).
+  (Ch 2, 5).
 - [`transcript-self-review.md`](./transcript-self-review.md): a sheet for grading a recorded
   practice session with a coding assistant or agent, on the series' four dimensions (Ch 3, 5).
 - [`mock-loop-scripts.md`](./mock-loop-scripts.md): scripts for running a full mock loop with a

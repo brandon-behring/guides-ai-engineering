@@ -268,6 +268,32 @@ class ChapterShapeTest(unittest.TestCase):
         self.assertTrue(any("id repeats" in p for p in problems), problems)
         self.assertTrue(any("candidates repeat" in p for p in problems), problems)
 
+    def test_correct_answer_longest_too_often(self) -> None:
+        quiz = json.loads(json.dumps(QUIZ))
+        base = quiz["items"][0]
+        quiz["items"] = []
+        for n in range(6):
+            item = dict(base, id=f"i{n}")
+            item["candidates"] = [f"Long correct answer number {n}", "Short", "Brief", "Terse"]
+            item["correct"] = item["candidates"][0]
+            quiz["items"].append(item)
+        self.write_quiz(quiz)
+        self.assert_problem(FRONT + BODY, "the correct answer is the longest candidate in 6 of 6")
+
+    def test_correct_answer_longest_by_chance_passes(self) -> None:
+        quiz = json.loads(json.dumps(QUIZ))
+        base = quiz["items"][0]
+        quiz["items"] = []
+        for n in range(6):
+            item = dict(base, id=f"i{n}")
+            long_first = n < 2  # 2 of 6 longest: P(>=2) = 0.47 under chance
+            item["candidates"] = ["A fairly long candidate answer", "Mid answer", "Short", "Tiny"]
+            item["correct"] = item["candidates"][0 if long_first else 1]
+            quiz["items"].append(item)
+        self.write_quiz(quiz)
+        problems, _ = self.check(FRONT + BODY)
+        self.assertEqual(problems, [])
+
     def test_quiz_missing_import(self) -> None:
         text = FRONT + BODY.replace("import quizData from '../../data/loops_quiz_demo.json';\n", "")
         self.assert_problem(text, "has no ../../data/*.json import")

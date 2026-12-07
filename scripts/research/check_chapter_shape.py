@@ -74,6 +74,7 @@ FENCE = re.compile(r"^\s*(```|~~~)")
 JSON_IMPORT = re.compile(r"""^import\s+(\w+)\s+from\s+['"](\.\./\.\./data/[\w.-]+\.json)['"]""")
 QUIZ_USE = re.compile(r"<ScenarioQuiz\b[^>]*\bdata=\{(\w+)\}")
 LENGTH_CUE = 1.5  # a correct answer this many times the others' mean length is a cue
+LONGEST_ALPHA = 0.05  # fail a quiz whose correct answers are longest more often than chance allows
 
 
 def split_front_matter(text: str) -> tuple[dict[str, Any], list[str], int]:
@@ -387,6 +388,44 @@ def check_grading(body: list[str]) -> list[str]:
     return problems
 
 
+def longest_tail(chances: list[float], observed: int) -> float:
+    """Return the chance of at least ``observed`` successes in independent trials.
+
+    Each trial is one quiz item; its success is "the correct answer is the strict longest", with
+    probability ``1 / len(candidates)`` if lengths carried no information. The count is
+    Poisson-binomial; this sums its upper tail by dynamic programming.
+
+    Parameters
+    ----------
+    chances : list of float
+        Per-item success probabilities, each in [0, 1].
+    observed : int
+        The number of items where the correct answer is the strict longest.
+
+    Returns
+    -------
+    float
+        P(count >= observed).
+
+    Examples
+    --------
+    >>> round(longest_tail([0.25] * 6, 4), 4)
+    0.0376
+    >>> longest_tail([0.25] * 3, 0)
+    1.0
+    """
+    if any(not 0.0 <= c <= 1.0 for c in chances):
+        raise ValueError(f"chances must lie in [0, 1], got {chances}")
+    dist = [1.0]
+    for c in chances:
+        nxt = [0.0] * (len(dist) + 1)
+        for k, mass in enumerate(dist):
+            nxt[k] += mass * (1 - c)
+            nxt[k + 1] += mass * c
+        dist = nxt
+    return min(1.0, sum(dist[max(observed, 0) :]))
+
+
 def check_quiz(data: Any, name: str) -> tuple[list[str], list[str]]:
     """Return (problems, warnings) for one ``ScenarioQuiz`` data object.
 
@@ -451,6 +490,26 @@ def check_quiz(data: Any, name: str) -> tuple[list[str], list[str]]:
                 f"{label}: the correct answer is {len(item['correct'])} characters, more than "
                 f"{LENGTH_CUE}x the others' mean ({sum(others) / len(others):.0f}); length is a cue"
             )
+    scored = [
+        item
+        for item in items
+        if isinstance(item, dict)
+        and isinstance(item.get("candidates"), list)
+        and all(isinstance(c, str) for c in item["candidates"])
+        and len(set(item["candidates"])) >= 2
+        and item.get("correct") in item["candidates"]
+    ]
+    longest = sum(
+        len(i["correct"]) > max(len(c) for c in i["candidates"] if c != i["correct"])
+        for i in scored
+    )
+    tail = longest_tail([1 / len(i["candidates"]) for i in scored], longest)
+    if scored and tail < LONGEST_ALPHA:
+        problems.append(
+            f"{name}: the correct answer is the longest candidate in {longest} of {len(scored)} "
+            f"items; chance would give that or more with probability {tail:.3f} "
+            f"(< {LONGEST_ALPHA}). Length is a cue: shorten correct answers or lengthen others"
+        )
     return problems, warnings
 
 

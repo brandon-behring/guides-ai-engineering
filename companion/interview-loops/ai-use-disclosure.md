@@ -46,12 +46,6 @@
 ## For an AI-conducted interview
 
 An AI interviewer is a round format, not a rule about your own AI use: the round can still forbid
-your assistant. Before the round, from the platform's or the company's written notice, find out:
-
-- [ ] That the interview is conducted or scored by an AI system, and what it evaluates.
-- [ ] Whether a person reviews the recording or transcript, and whether you may ask for one.
-- [ ] How to request an accommodation or an alternative format, and by when.
-- [ ] How the recording and transcript are stored, and for how long.
-
-Some jurisdictions set rules for this, such as notice, consent and bias audits. Ch 6 quotes them
-with dates and scope; this template only reminds you to read the notice.
+your assistant, and then there is nothing to disclose. What to confirm about the round itself (what
+it evaluates, who reviews it, how to ask for another format, how the record is kept) is in the
+[round-rules checklist](round-rules-checklist.md), with Ch 6.

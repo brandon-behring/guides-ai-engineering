@@ -1,6 +1,7 @@
 # Round-rules checklist — ask before each round
 
-> For Guide 5, Ch 2 (`rules-of-the-round`). A loop can hold rounds with different AI rules, and the
+> For Guide 5, Ch 2 (`rules-of-the-round`), and Ch 6 (`ai-conducted-interviews`) for a round an AI
+> system conducts or scores. A loop can hold rounds with different AI rules, and the
 > rule for one round tells you nothing about the next. Fill in one block per round when the
 > recruiter sends the schedule, and send the questions you cannot answer from the written
 > instructions **before** the day, in writing.
@@ -19,8 +20,14 @@
 **Round:** ______________________
 
 **AI use**
-- [ ] Is any AI assistance allowed in this round? (Allowed · not allowed · only the tools provided)
-- [ ] If allowed: which tools? The environment's built-in assistant only, or my own?
+- [ ] Which kind of rule is it? (AI-free · the provided tool only · any tool · allowed with
+      disclosure · no written rule)
+- [ ] Then the question its kind leaves open (Ch 2's table):
+  - AI-free: exactly which references, if any, are allowed?
+  - The provided tool only: what can the assistant see, and should I narrate its use?
+  - Any tool: what happens after the build, and what do I disclose?
+  - Allowed with disclosure: when, where and in what form do I disclose?
+  - No written rule: what is the rule? Ask for it in writing.
 - [ ] If allowed: is there a limit on what it may be used for (lookup, code, tests, writing)?
 - [ ] Will the interviewer see my prompts or the assistant's transcript, and is it part of the
       grade?
@@ -37,6 +44,14 @@
 - [ ] For a take-home: is there a follow-up round where I defend or extend it, and is AI allowed
       in that round?
 
+**If an AI system conducts or scores the round** (Ch 6)
+- [ ] That the round is conducted or scored by an AI system, and what it evaluates.
+- [ ] Whether a person reviews the recording, the transcript or the score, and who makes the
+      decision.
+- [ ] How to ask for an accommodation or another format, and by when.
+- [ ] How the recording and transcript are stored, shared and kept, and for how long.
+- [ ] Whether my own AI use is allowed in it: a separate rule, asked as above.
+
 **Accommodations**
 - [ ] Do I need an accommodation for this round? Ask early, through the recruiter, in writing.
 
@@ -52,6 +67,9 @@
   not a grey zone to use; it is a question to send.
 - **The strictest reading on the day.** If the rule is still unclear when the round starts, ask
   the interviewer at the start, and follow the stricter reading until they answer.
+- **No one to ask.** In a timed assessment with no interviewer, the platform's instructions page is
+  the rule. If it is silent, follow the stricter reading, and tell the recruiter in writing what
+  you assumed, before the deadline if you can.
 - **If you slip, say so.** If you use something the round does not allow, by accident, tell the
   interviewer at once. Companies state their own consequences for breaking a round's rules; the
   chapter collects what some of them publish, with dates.

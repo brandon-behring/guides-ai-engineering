@@ -177,7 +177,10 @@ process is unchanged.
   - Write the correct answer first; `ScenarioQuiz` shows the candidates in a seeded order per
     item, so position gives nothing away.
   - Keep the correct answer about as long as the others. Its justification goes in
-    `explanation`, or length becomes the cue.
+    `explanation`, or length becomes the cue. Across a quiz, the correct answer is the longest
+    candidate about as often as chance gives (one item in four, with four candidates);
+    `check_chapter_shape.py` fails a quiz where that many or more would happen by chance less than
+    one time in twenty.
   - No candidate carries its own verdict ("— irrelevant", "— a testable spec"). A candidate
     may give its own reasoning, true or mistaken; the verdict belongs to the explanation.
   - A computed demo's `note` says what is computed, what is authored and what is assumed, and
