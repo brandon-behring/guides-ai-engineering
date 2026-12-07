@@ -12,7 +12,7 @@ sources:
   - { tier: T1, url: "https://arxiv.org/abs/2307.03172", label: "Liu et al. — Lost in the Middle: How Language Models Use Long Contexts (2023)" }
   - { tier: T1, url: "https://arxiv.org/abs/2404.06654", label: "Hsieh et al. — RULER: What's the Real Context Size of Your Long-Context Language Models? (2024)" }
   - { tier: T1, url: "https://arxiv.org/abs/2407.16833", label: "Li et al. — Retrieval Augmented Generation or Long-Context LLMs? (2024)" }
-  - { tier: T1, url: "https://platform.claude.com/docs/en/about-claude/models/overview.md", label: "Anthropic — Models overview (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://platform.claude.com/docs/en/models/overview.md", label: "Anthropic — Models overview (accessed 2026-12-07)" }
   - { tier: T1, url: "https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md", label: "Anthropic — Prompt caching (accessed 2026-12-07)" }
   - { tier: T1, url: "https://developers.openai.com/api/docs/guides/prompt-caching.md", label: "OpenAI — Prompt caching (accessed 2026-12-07)" }
   - { tier: T1, url: "https://arxiv.org/abs/2312.05934", label: "Ovadia et al. — Fine-Tuning or Retrieval? Comparing Knowledge Injection in LLMs (2023)" }
@@ -54,7 +54,7 @@ los:
     threshold: true
   - id: LAE-0.3
     bloom: analyze
-    statement: "Diagnose why three tempting shortcuts — stuff the context, fine-tune for facts, 'RAG ends hallucination' — fail, and what each one is avoiding."
+    statement: "Diagnose why three tempting shortcuts — stuff the context, fine-tune for facts, 'RAG ends hallucination' — fail as defaults, what each one is avoiding, and when long context is worth measuring against retrieval."
     anchor: app-myths
     threshold: true
 ---
@@ -80,10 +80,11 @@ A weekend prototype: a chatbot that answers questions over your company's docs.
 You paste three documents into the prompt and it feels like magic — it cites the
 right policy, in plain language, instantly. You demo it; everyone's sold.
 
-Then the real corpus shows up: **5,000 documents** — millions of tokens. Pasting
-all of them into every call makes every call slow and expensive; pasting the
-fraction you can afford means the bot starts confidently answering from
-documents it never actually saw.
+Then the real corpus shows up: **5,000 documents** — millions of tokens, more
+than a million-token context window holds (a callout later in this chapter gives
+current sizes). Pasting the
+fraction that fits makes every call slow and expensive, and the bot starts
+confidently answering from documents it never actually saw.
 
 Predict, before reading on: name the *first* thing you would change — and notice
 that "use a bigger model" isn't on the list.
@@ -96,7 +97,8 @@ the rest of your code can trust, handling the calls that fail or wander, and kno
 product can't.
 </Pitfall>
 
-## Why the system around the model is the job {/* anchor: why-app-eng-scarce */}
+## Why the system around the model is the job
+{/* anchor: why-app-eng-scarce */}
 
 You can rent a capable model with one API call, and the models keep getting better
 on their own. What you cannot rent is the judgment to assemble a *reliable system*
@@ -112,9 +114,10 @@ through a *stack*: which context the model needs and how to retrieve it, how to 
 the output parseable, where the call can fail, and how you'd measure that it works.
 This guide is built to make that stack second nature.
 
-## The LLM-app stack {/* anchor: app-stack */}
+## The LLM-app stack
+{/* anchor: app-stack */}
 
-Almost every production LLM feature is the same four layers. The skill is composing
+A production LLM feature can be read as four layers. The skill is composing
 them — and knowing which layer a failure lives in.
 
 | Layer | Owns | This guide |
@@ -130,11 +133,14 @@ measured whether answers were grounded). Diagnosing a failure to the right layer
 half of senior LLM-app work; the other half is choosing how to fix it without
 breaking a different layer.
 
-## Three tempting shortcuts {/* anchor: app-myths */}
+## Three tempting shortcuts
+{/* anchor: app-myths */}
 
 Each of these is a real plan a smart engineer proposes to *avoid* building the stack.
-Each fails for the same underlying reason — retrieval, orchestration, and evaluation
-aren't optional. **Predict** the sharpest reason each breaks before you reveal it.
+As a default, each fails for the same underlying reason — retrieval, orchestration,
+and evaluation aren't optional — though the first, you'll see, is a trade-off to
+measure rather than a pure mistake. **Predict** the sharpest reason each breaks
+before you reveal it.
 
 <ScenarioQuiz client:visible data={llmClaimsData} />
 
@@ -156,7 +162,7 @@ each call small. When it fits and repeats, measure long context against
 retrieval on your own questions — one study found well-resourced long-context
 models ahead of retrieval on average, with retrieval far cheaper.
 
-<DatedCallout asOf="2026-12-07" accessed source="Anthropic, Models overview" href="https://platform.claude.com/docs/en/about-claude/models/overview.md" reminder="source">
+<DatedCallout asOf="2026-12-07" accessed source="Anthropic, Models overview" href="https://platform.claude.com/docs/en/models/overview.md" reminder="source">
 Anthropic's models overview lists a 1M-token context window for each of its four
 latest models (Claude Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5). Window sizes
 change with each release; read the current page before sizing a design.
@@ -189,8 +195,9 @@ every chapter:
 
 - **Technical Correctness** — you can name the four layers and place a given failure in
   the right one, rather than blaming "the model."
-- **Trade-off Awareness** — you weigh retrieval vs. a longer context vs. fine-tuning on
-  cost, latency, and freshness, not on what's fashionable.
+- **Trade-off Awareness** — this chapter's weighted dimension: you weigh retrieval vs. a
+  longer context vs. fine-tuning on cost, latency, and freshness, not on what's
+  fashionable.
 - **Evaluation Rigor** — you treat "does it work?" as something to *measure* (grounding,
   task success), not assert.
 - **Communication** — "I'd retrieve the top-k relevant chunks rather than grow the

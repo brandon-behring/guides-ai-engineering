@@ -11,11 +11,11 @@ tags: [llm-app-engineering, prompting, structured-output, robustness]
 sources:
   - { tier: T1, url: "https://platform.claude.com/docs/en/build-with-claude/structured-outputs.md", label: "Anthropic — Structured outputs (accessed 2026-12-07)" }
   - { tier: T1, url: "https://developers.openai.com/api/docs/guides/structured-outputs.md", label: "OpenAI — Structured Outputs (accessed 2026-12-07)" }
-  - { tier: T1, url: "https://ai.google.dev/gemini-api/docs/structured-output", label: "Google — Gemini API structured outputs (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://aistudio.google.com/docs/structured-output", label: "Google — Gemini API structured outputs (accessed 2026-12-07)" }
   - { tier: T1, url: "https://developers.openai.com/api/docs/guides/function-calling.md", label: "OpenAI — Function calling, strict mode (accessed 2026-12-07)" }
-  - { tier: T1, url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/implement-tool-use.md", label: "Anthropic — Implement tool use, forced tool choice (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools.md", label: "Anthropic — Define tools, forced tool use (accessed 2026-12-07)" }
   - { tier: T1, url: "https://platform.claude.com/docs/en/models/opus-5-5/migration-guide", label: "Anthropic — Opus 5.5 migration guide (accessed 2026-12-07)" }
-  - { tier: T1, url: "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/extended-thinking-tips.md", label: "Anthropic — Prompting best practices (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md", label: "Anthropic — Prompting best practices (accessed 2026-12-07)" }
   - { tier: T1, url: "https://arxiv.org/abs/2311.10054", label: "Zheng et al. — When \"A Helpful Assistant\" Is Not Really Helpful: Personas in System Prompts (2023)" }
 draft: false
 mode: tutorial
@@ -93,7 +93,8 @@ a function whose body you don't control. Vague spec, improvised output. The work
 making the spec precise — and checkable.
 </Pitfall>
 
-## A prompt is a spec {/* anchor: prompt-as-spec */}
+## A prompt is a spec
+{/* anchor: prompt-as-spec */}
 
 A reliable prompt pins down four things. Leave any of them unstated and the model
 picks for you — differently each call:
@@ -124,7 +125,8 @@ exercise on its own. "Answer ONLY from the context" is the difference between a
 grounded assistant and a confident fabricator; "if the answer isn't there, say 'I
 don't know'" is the difference between a safe failure and a made-up one.
 
-## Make the output a contract {/* anchor: prompt-as-contract */}
+## Make the output a contract
+{/* anchor: prompt-as-contract */}
 
 The invoice pipeline broke because **code** consumed prose. Anything a program reads
 needs a *contract*: a fixed structure the model must produce, and a check on what
@@ -191,7 +193,7 @@ Structured output is what turns an LLM call into a reliable function call — th
 idea behind tool use, where a strict mode holds a tool call's arguments to the tool's
 schema, and behind library validators like Pydantic.
 
-<DatedCallout asOf="2026-12-07" accessed source="Anthropic, Implement tool use" href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/implement-tool-use.md" reminder="source">
+<DatedCallout asOf="2026-12-07" accessed source="Anthropic, Define tools" href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools.md" reminder="source">
 An older trick for getting JSON — force the model to call a tool and read its
 arguments — no longer works everywhere. Anthropic's tool-use docs say that forcing a
 tool call (`tool_choice` of `any` or `tool`) returns a 400 error on several of its
@@ -199,7 +201,8 @@ newest models, Claude Opus 5.5 and Sonnet 5.5 among them, while Haiku 5.5 still
 accepts it; the docs point to strict tool use or structured outputs instead.
 </DatedCallout>
 
-## Prompts are code {/* anchor: prompt-as-code */}
+## Prompts are code
+{/* anchor: prompt-as-code */}
 
 The original prompt "worked on three examples." That's a demo, not a test. A prompt is
 code with an unusually stochastic runtime, so it earns the same discipline:
@@ -238,8 +241,10 @@ contract**, and say what your held-out set must contain.
 - **Spec** — role ("you triage support tickets"), the rule ("classify urgency as one of
   `low`, `medium`, `high` using these definitions: …"), and the missing-info rule
   ("if the ticket is empty or unintelligible, return `unknown`").
-- **Contract** — `{"urgency": "low|medium|high|unknown", "reason": string}`; reject any
-  value outside that enum so the router never sees a surprise label.
+- **Contract** — `{"urgency": "low|medium|high|unknown", "reason": string}` as a JSON
+  Schema with an enum, sent as the request's output schema where the API offers one, so
+  decoding can't produce another label; the validator still rejects anything outside the
+  enum (a refused or truncated reply), so the router never sees a surprise label.
 - **Held-out set** — labeled tickets across all four classes *and* the edge cases that
   break routers: empty body, multiple issues in one ticket, sarcasm/ALL CAPS that looks
   urgent but isn't, and a non-English ticket. Re-run it on every prompt edit.
@@ -265,8 +270,9 @@ contract**, and say what your held-out set must contain.
   infrastructure, and it's enough to ship responsibly.
 - **Enterprise** — prompts are reviewed artifacts with audit trails; structured output and
   validation are mandatory because the result crosses a system boundary.
-- **AI-assisted coding rounds** — where a round lets you use or build with an LLM, the
-  contract-and-test habit is what gets assessed: write the call, then verify it.
+- **Developer-tools and AI-product teams** — the contract-and-test habit is the daily
+  work: write the LLM call, then verify it — and expect a round that asks you to do
+  exactly that.
 
 ## Stretch: the prompt was never the bottleneck
 

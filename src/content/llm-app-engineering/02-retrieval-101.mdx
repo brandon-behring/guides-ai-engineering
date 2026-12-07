@@ -11,7 +11,7 @@ tags: [llm-app-engineering, retrieval, embeddings, vector-search, rag]
 sources:
   - { tier: T1, url: "https://arxiv.org/abs/2307.03172", label: "Liu et al. — Lost in the Middle: How Language Models Use Long Contexts (2023)" }
   - { tier: T1, url: "https://arxiv.org/abs/2404.06654", label: "Hsieh et al. — RULER: What's the Real Context Size of Your Long-Context Language Models? (2024)" }
-  - { tier: T1, url: "https://ai.google.dev/gemini-api/docs/thinking", label: "Google — Gemini API thinking, context and output limits (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://aistudio.google.com/docs/thinking", label: "Google — Gemini API thinking, context and output limits (accessed 2026-12-07)" }
   - { tier: T1, url: "https://arxiv.org/abs/2210.07316", label: "Muennighoff et al. — MTEB: Massive Text Embedding Benchmark (2022)" }
   - { tier: T1, url: "https://arxiv.org/abs/1603.09320", label: "Malkov & Yashunin — Efficient and robust approximate nearest neighbor search using HNSW graphs (2016)" }
   - { tier: T1, url: "https://raw.githubusercontent.com/nmslib/hnswlib/master/ALGO_PARAMS.md", label: "hnswlib — HNSW algorithm parameters (accessed 2026-12-07)" }
@@ -100,13 +100,14 @@ can mean *worse* answers. Retrieval exists because the job is choosing the few
 *right* chunks, not transporting all of them.
 </Pitfall>
 
-<DatedCallout asOf="2026-12-07" accessed source="Google, Gemini API docs" href="https://ai.google.dev/gemini-api/docs/thinking" reminder="source">
+<DatedCallout asOf="2026-12-07" accessed source="Google, Gemini API docs" href="https://aistudio.google.com/docs/thinking" reminder="source">
 Google's Gemini API docs give its Gemini 4 models a single context window of
 1,048,576 tokens, shared by input, thinking, and output. Window sizes change with
 each release; read the current page before sizing a design.
 </DatedCallout>
 
-## Search is "vectorize, then measure angles" {/* anchor: vector-search-mechanism */}
+## Search is "vectorize, then measure angles"
+{/* anchor: vector-search-mechanism */}
 
 Every vector search system — from the toy you're about to build to a
 billion-vector production cluster — is the same three steps:
@@ -169,7 +170,8 @@ Which document wins, which *two* scores are exactly zero, and why do "support"
 and "hours" carry equal weight here? (You have everything you need: count
 document frequencies, then think about angles.)
 
-## When words don't match meaning {/* anchor: lexical-vs-semantic */}
+## When words don't match meaning
+{/* anchor: lexical-vs-semantic */}
 
 Run the opener's query against a real support corpus and the failure is exact,
 not vague. *"Can I get my money back?"* shares **zero tokens** with "You may
@@ -212,7 +214,8 @@ across all its tasks) tells you about benchmark text, not your domain's acronyms
 "I'd benchmark a 1,024-dim open model against the API default on *our* queries"
 beats naming this month's winner.
 
-## From a list to a hundred million vectors {/* anchor: scaling-ann */}
+## From a list to a hundred million vectors
+{/* anchor: scaling-ann */}
 
 `mini_rag` scores the query against *every* document — exact search, $O(n \cdot d)$
 per query. Honest advice: this is fine for longer than you'd guess. At 100K
@@ -226,9 +229,11 @@ little correctness for a lot of speed. The workhorse is **HNSW**: a layered grap
 where sparse upper layers make long hops and dense lower layers refine locally;
 search greedily descends in roughly $O(\log n)$. The price is in the name —
 *approximate*: the true best match is sometimes not returned. That price has a
-metric, **recall@k** — the fraction of the true top-k your index actually
-returns — and you measure it against a golden set, then tune (HNSW's search-time
-candidate-list size, `ef` or `ef_search` depending on the library, buys recall
+metric, **recall@k against exact search** — the fraction of the exact top-k your
+index actually returns — measured by running a sample of real queries through both
+exact search and the index (it needs no labels, and it is a different number from
+the relevance recall@k your golden set scores), then tune (HNSW's search-time
+candidate-list size, `ef` in hnswlib and `hnsw.ef_search` in pgvector, buys recall
 with latency). Accepting an ANN index without measuring recall@k is
 shipping a known unknown.
 
@@ -241,7 +246,7 @@ $$
 \underbrace{4.5\text{M} \times 16 \times (8\text{–}10) \text{ bytes}}_{\text{HNSW links, } M = 16} \approx 0.6\text{–}0.7\,\text{GB}
 $$
 
-The graph is cheap next to the vectors: the HNSW authors' library estimates its
+The graph is cheap next to the vectors: hnswlib's parameter guide estimates its
 links at roughly $M \times$ 8–10 bytes per vector, where $M$ is the links per node.
 About 19 GB fits in RAM on one node — check the footprint your store actually
 reports — and that calculation (not the leaderboard) is what should pick your
@@ -321,8 +326,7 @@ that would make you accept it.
   (legal, healthcare, defense); "filter in the app" fails the security review.
 - **Latency-SLA shops** (marketplaces, search products) — ANN parameters are
   tuned against p95 budgets, and recall@k is tracked per release like a test
-  suite. Relatedly, "build a tiny vector store" makes a good live-coding
-  exercise — normalize at index time, score in one pass, justify your top-k.
+  suite.
 
 ## Stretch: the right document, the wrong slice
 

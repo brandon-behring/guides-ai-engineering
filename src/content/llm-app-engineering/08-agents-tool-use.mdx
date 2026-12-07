@@ -12,10 +12,10 @@ sources:
   - { tier: T1, url: "https://arxiv.org/abs/2210.03629", label: "Yao et al. — ReAct: Synergizing Reasoning and Acting in Language Models (2022)" }
   - { tier: T1, url: "https://arxiv.org/abs/2303.11366", label: "Shinn et al. — Reflexion: Language Agents with Verbal Reinforcement Learning (2023)" }
   - { tier: T1, url: "https://arxiv.org/abs/2310.04406", label: "Zhou et al. — Language Agent Tree Search Unifies Reasoning, Acting, and Planning in Language Models (2023)" }
-  - { tier: T1, url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/implement-tool-use.md", label: "Anthropic — Implement tool use (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools.md", label: "Anthropic — Define tools (accessed 2026-12-07)" }
   - { tier: T1, url: "https://developers.openai.com/api/docs/guides/function-calling.md", label: "OpenAI — Function calling (accessed 2026-12-07)" }
   - { tier: T1, url: "https://platform.claude.com/docs/en/build-with-claude/structured-outputs.md", label: "Anthropic — Structured outputs, strict tool use (accessed 2026-12-07)" }
-  - { tier: T1, url: "https://modelcontextprotocol.io/specification/versioning", label: "Model Context Protocol — Versioning (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://modelcontextprotocol.io/docs/2026-07-28/learn/versioning", label: "Model Context Protocol — Versioning (accessed 2026-12-07)" }
   - { tier: T1, url: "https://modelcontextprotocol.io/specification/2026-07-28/changelog", label: "Model Context Protocol — 2026-07-28 changelog (accessed 2026-12-07)" }
   - { tier: T1, url: "https://blog.modelcontextprotocol.io/posts/2025-12-09-mcp-joins-agentic-ai-foundation/", label: "MCP blog — MCP joins the Agentic AI Foundation (2025-12-09)" }
   - { tier: T1, url: "https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks", label: "Invariant Labs — MCP Security Notification: Tool Poisoning Attacks (2025-04-01)" }
@@ -101,7 +101,8 @@ Reach for the loop only when the next step genuinely depends on what the last
 one revealed.
 </Pitfall>
 
-## The loop, and who sits in it {/* anchor: agent-loop */}
+## The loop, and who sits in it
+{/* anchor: agent-loop */}
 
 Every agent — every framework, every paper — is five components around one
 cycle. **Reasoning engine** (the only intelligent part), **tools**
@@ -144,7 +145,8 @@ decisions frozen — retrieval is just a *tool*, and in the companion the agent'
 `policy_lookup` literally calls Chapter 2's search. RAG didn't go away; it
 became something the agent can choose to do.
 
-## Tools are the reliability lever {/* anchor: tool-design */}
+## Tools are the reliability lever
+{/* anchor: tool-design */}
 
 You can't fine-tune your way out of a bad tool interface. The model chooses
 tools by *reading their names and descriptions* — which makes tool definitions
@@ -175,14 +177,15 @@ prompts with a schema, and tool design a high-leverage hour in agent work
 This interface layer has a shared protocol: **MCP** (Model Context Protocol)
 gives tools a common schema, discovery, and transport so an agent can connect
 to any compliant server. It is a versioned specification with dated
-revisions, and features it retires are deprecated first and keep working
-through a stated window, so pin the revision you build against. Same design
+revisions; a revision can remove features outright as well as deprecate others
+for a stated window (the callout has the current one), so pin the revision you
+build against. Same design
 rules apply — with one new caution worth naming: a malicious server's tool
 *descriptions* become part of your agent's prompt while the user never sees
 them (tool poisoning), so third-party tools deserve the scrutiny you'd give
 third-party code.
 
-<DatedCallout asOf="2026-12-07" accessed source="Model Context Protocol, Versioning and changelog" href="https://modelcontextprotocol.io/specification/versioning" reminder="source">
+<DatedCallout asOf="2026-12-07" accessed source="Model Context Protocol, Versioning and changelog" href="https://modelcontextprotocol.io/docs/2026-07-28/learn/versioning" reminder="source">
 The current MCP revision is 2026-07-28. It made the protocol stateless —
 the `initialize` handshake and protocol-level sessions are gone, and each
 request carries its own protocol version — and it deprecated the Roots,
@@ -192,7 +195,8 @@ announced that Anthropic was donating MCP to the Agentic AI Foundation, a
 directed fund under the Linux Foundation.
 </DatedCallout>
 
-## Failure modes and the guards that contain them {/* anchor: agent-failures */}
+## Failure modes and the guards that contain them
+{/* anchor: agent-failures */}
 
 Agent failures are boringly predictable in *kind* — that's good news, because
 each has a standard guard:
@@ -211,14 +215,15 @@ Two framing tools turn the table into judgment. The **three dials** — autonomy
 (how much it decides alone), tool/context breadth (what it can touch), and
 memory/coordination (what it remembers across steps) — start low and widen
 *one at a time* as trust accumulates; high-stakes domains keep the autonomy
-dial low with human gates at the writes. And the **hybrid default**: most
-production systems are pipelines with agent decision points — deterministic
-steps where the flowchart is known, a loop only at the junctions where the
-next move genuinely depends on what was just learned. Pure agents and pure
-pipelines are both usually wrong.
+dial low with human gates at the writes. And the **hybrid default**: a
+pipeline with agent decision points — deterministic steps where the flowchart
+is known, a loop only at the junctions where the next move genuinely depends on
+what was just learned. Start there, and move toward either pure form only when
+the task demands it.
 
 How you *evaluate* any of this — task completion, trajectory quality,
-pass@k vs pass@1 — is the Evaluation guide's agentic chapter; the trace
+pass@k vs pass@1 vs pass^k (the one that matters when, as with a refund, every
+attempt has to succeed) — is the Evaluation guide's agentic chapter; the trace
 this loop records is exactly the artifact those metrics consume.
 
 ## See it: one loop, four traces
@@ -279,15 +284,15 @@ four failure modes and their mitigations.
 ### Industry variation
 
 - **Fintech / high-stakes** — autonomy dial low: human approval on writes,
-  immutable audit logs, injection-hardened policies; the trace is a compliance
-  artifact.
+  immutable audit logs, and untrusted content kept out of the control flow;
+  the trace is a compliance artifact.
 - **Internal tooling / dev productivity** — autonomy dial high: wide tool
   access, async review of traces instead of pre-approval; cost budgets do the
   governing.
-- **AI-assisted coding rounds** — where an interview loop includes one, you
-  are the human in *that* loop: guiding and verifying the agent is part of
-  what's assessed, and the verify half — reading the trace before trusting the
-  diff — is this chapter applied to yourself.
+- **Developer-tools teams** — you are often the human in a coding agent's
+  loop: guiding and verifying it is the daily work, and the verify half —
+  reading the trace before trusting the diff — is this chapter applied to
+  yourself.
 
 ## Stretch: forty tickets, one loop
 

@@ -9,8 +9,8 @@ volatility: architectural-pattern
 last_verified: 2026-12-07
 tags: [llm-app-engineering, agents, multi-agent, orchestration]
 sources:
-  - { tier: T1, url: "https://www.anthropic.com/engineering/building-effective-agents", label: "Anthropic Engineering — Building effective agents (2024-12-19)" }
-  - { tier: T1, url: "https://www.anthropic.com/engineering/multi-agent-research-system", label: "Anthropic Engineering — How we built our multi-agent research system (2025-06-13)" }
+  - { tier: T1, url: "https://www.anthropic.com/research/building-effective-agents", label: "Anthropic Engineering — Building effective agents (2024-12-19)" }
+  - { tier: T1, url: "https://www.anthropic.com/research/multi-agent-research-system", label: "Anthropic Engineering — How we built our multi-agent research system (2025-06-13)" }
 draft: false
 mode: tutorial
 target: transfer
@@ -91,7 +91,8 @@ single-task context). If a proposal can't name which currency it's buying,
 it's buying complexity.
 </Pitfall>
 
-## The justification test {/* anchor: justify-multiagent */}
+## The justification test
+{/* anchor: justify-multiagent */}
 
 Run the queue through the three currencies. *Specialization*: policy
 questions need one read-only tool; refunds need the full toolset including a
@@ -101,7 +102,7 @@ three genuinely different jobs, three different least-privilege toolsets.
 loop is a wall-clock choice, not a necessity. *Context decomposition*: the
 stew was the bug — ticket 3's reasoning had no business in ticket 9's
 context, and the fix is structural, not a prompt tweak. The queue passes the test
-on all three. Many proposals pass on none.
+on all three. A proposal can pass on none.
 
 What the architecture *costs*, name it before building: N× the loops to pay
 for and debug, a router that can itself fail, handoff contracts to design,
@@ -111,10 +112,11 @@ this be multi-agent at all?" before drawing boxes. One vendor's agent guidance m
 the same point: start with the simplest solution that works, which may be no
 agent at all.
 
-## The supervisor pattern {/* anchor: supervisor-pattern */}
+## The supervisor pattern
+{/* anchor: supervisor-pattern */}
 
 A sensible default topology — and often the last one you need — is a
-**supervisor** (some vendor guidance calls it *orchestrator-workers*): a
+**supervisor** (one vendor's guidance calls it *orchestrator-workers*): a
 router decomposes the task and assigns work; specialists execute and return;
 nobody talks peer-to-peer; a synthesizer writes the ending. In
 `mini_agent.orchestrate` the whole thing is Chapter 8's parts, one level up:
@@ -152,7 +154,8 @@ when you need typed state and dynamic routing in production, role-based crew
 frameworks for fast fixed-role prototypes. Either way, the concepts above are
 what you're configuring.
 
-## Coordination failures, by name {/* anchor: coordination-failures */}
+## Coordination failures, by name
+{/* anchor: coordination-failures */}
 
 A multi-agent system is a small distributed system whose nodes are stochastic.
 Its failures have classical names and classical preventions:
@@ -175,8 +178,9 @@ preference. You'll watch exactly this happen in the demo's sick-day run.
 
 ## See it: triage day, and the sick day
 
-Both runs are real `run_supervisor` output. Predict, reveal the supervisor's
-lane, then open the handoffs — each worker's inner loop contains only its own
+Both runs are real `run_supervisor` output, over a scripted router and
+scripted worker policies as in Chapter 8 — the "thoughts" you'll see are
+rules, not a model's words. Predict, reveal the supervisor's lane, then open the handoffs — each worker's inner loop contains only its own
 ticket. Then switch to the sick day: the refund worker loops, the guard fires,
 and the queue survives it.
 
@@ -243,7 +247,7 @@ document.
   possible; the crew arrives when the queue's wall-clock or a genuine
   specialization split forces it, and not a sprint earlier.
 
-<DatedCallout asOf="2025-06-13" source="Anthropic Engineering" href="https://www.anthropic.com/engineering/multi-agent-research-system" reminder="source">
+<DatedCallout asOf="2025-06-13" source="Anthropic Engineering" href="https://www.anthropic.com/research/multi-agent-research-system" reminder="source">
 Anthropic describes its Research feature as a multi-agent system with an
 orchestrator-worker pattern: a lead agent coordinates the process and
 delegates to specialized subagents that operate in parallel.

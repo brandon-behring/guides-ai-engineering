@@ -44,7 +44,7 @@ los:
     threshold: true
   - id: LAE-12.2
     bloom: design
-    statement: "Perform the AI-assisted coding round as a direct-and-verify loop — clarify, decompose, preregister a theory, prompt, review, run, explain — owning every line you ship."
+    statement: "Perform the AI-assisted coding round as a direct-and-verify loop — clarify, decompose, preregister (the tests the change must pass and, when debugging, a falsifiable theory), prompt, review, run, explain — owning every line you ship."
     anchor: ai-assisted-round
     threshold: true
   - id: LAE-12.3
@@ -94,7 +94,8 @@ what they wanted to assess. Every chapter of this guide ended with a
 dimension of four, and the other three only exist out loud.
 </Pitfall>
 
-## The craft loop {/* anchor: communication-craft */}
+## The craft loop
+{/* anchor: communication-craft */}
 
 The same four moves run every round type — coding, design, deep-dive,
 behavioral:
@@ -119,15 +120,15 @@ behavioral:
 
 None of this is personality. It's a protocol, and protocols are practicable.
 
-## The round where the AI writes the code {/* anchor: ai-assisted-round */}
+## The round where the AI writes the code
+{/* anchor: ai-assisted-round */}
 
 Where it runs, the AI-assisted round changes what "coding interview" means:
 you work a realistic task with an assistant allowed or expected, and at least
 one employer says it redesigned its problems so that a single prompt can't
-solve them. The assistant's presence isn't a perk — it's the *subject*. Across
-the documented AI-assisted rounds, four things are consistently assessed —
-this series' synthesis, not any one company's published rubric: strategic
-prompting and clarification, genuine code comprehension, **verification and
+solve them. The assistant's presence isn't a perk — it's the *subject*. This
+series scores that round on four things — its own synthesis, not any
+employer's published rubric: strategic prompting and clarification, genuine code comprehension, **verification and
 debugging**, and communication while you automate. Prompt fluency alone is not
 what the round judges.
 
@@ -152,10 +153,11 @@ Chapter 8's agent discipline applied to *yourself as the orchestrator*:
 1. **Clarify** the task like any other (the craft loop doesn't pause for
    tooling).
 2. **Decompose** — name the files, the seams, the order of attack.
-3. **Preregister your theory** before prompting: "the bug should be in the
-   pagination offset; this failing test should flip first." Committing to a
-   falsifiable expectation turns the AI's output into *evidence* you can
-   check instead of plausible text you accept.
+3. **Preregister** before prompting: commit the interface, the invariants and
+   the tests the change must pass — and, when you are debugging, a falsifiable
+   prediction ("the bug should be in the pagination offset; this failing test
+   should flip first"). Committing to a falsifiable expectation turns the AI's
+   output into *evidence* you can check instead of plausible text you accept.
 4. **Prompt** with a spec, not a wish (Chapter 1, verbatim).
 5. **Review like the author** — because you now are: read the diff, interrogate
    the parts that surprise you, reject what you can't defend.
@@ -168,7 +170,8 @@ can't answer. *Failing while the code looks fine.* The durable skill —
 durable across every model generation — is governance over automation: you
 own every line you ship, whoever wrote it.
 
-## Transfer: the question you've never seen {/* anchor: transfer-practice */}
+## Transfer: the question you've never seen
+{/* anchor: transfer-practice */}
 
 Every chapter of this guide ended with a stretch problem that introduced
 something *not taught* and asked you to reason about it with the chapter's
@@ -194,12 +197,12 @@ The practice method, briefly and honestly:
   per dimension citing what you *said* — "never volunteered the eval
   strategy" is actionable; "felt okay" isn't. You built this habit in
   Chapter 11's capstone.
-- **Spaced retrieval beats re-reading.** Return to chapters' practice
-  problems at growing intervals; re-reading produces fluency that evaporates
-  under pressure (this guide's whole pedagogy assumes you'll *do* the
-  problems).
-- **Match the prep horizon to the target.** Startup loops are
-  portfolio-first — "what have you shipped?" — and reward exactly the kind
+- **Practice retrieval, not re-reading.** Return to chapters' practice
+  problems at growing intervals and answer them cold; re-reading tells you
+  that a page looks familiar, not that you can produce it under pressure
+  (this guide's whole pedagogy assumes you'll *do* the problems).
+- **Match the prep horizon to the target.** Where a loop is
+  portfolio-first — "what have you shipped?" — it rewards exactly the kind
   of public artifact this guide's companion is. Loops that probe depth reward
   visible work built over time, which a two-week cram can't produce.
   Calibrate honestly.
@@ -236,8 +239,8 @@ an artifact you can review (recording, written design, scored rubric).
   checkpoints, and the senior sentence. Retrieval practice: redo Ch 4/5/10
   practice problems cold.
 - **Week 3 — breadth + behavioral**: one new design scenario (different
-  sector — note how the industry-variation callouts change the feared
-  failure); write and time three quantified impact stories
+  sector — note how each chapter's Industry variation section changes the
+  feared failure); write and time three quantified impact stories
   (baseline → change → movement → measurement); one mock deep-dive where a
   friend probes one of them for fifteen minutes.
 - **Week 4 — integration**: full loop simulation in one sitting (design +
@@ -263,23 +266,29 @@ an artifact you can review (recording, written design, scored rubric).
 
 ### Industry variation
 
-- **Big tech** — some large companies have begun running or piloting
-  AI-assisted coding rounds (see the callouts above); where they run, expect
+- **Big tech** — at least one large company is piloting AI-assisted coding
+  rounds (see the callouts above); where they run, expect
   realistic tasks and explicit comprehension probes, and cost/latency fluency
   (Ch 7) in design rounds.
-- **Startups** — portfolio-first: shipped artifacts and quantified outcomes
-  outweigh round performance; the companion library you built alongside this
-  guide is precisely the genre of evidence they ask for.
-- **Frontier labs** — paper fluency and research taste enter the loop, and
-  the rules on AI assistance differ by lab and even by team — read the loop's
-  rules before training for it; the prep horizon is visible work built over
+- **Startups** — where a loop is portfolio-first, shipped artifacts and
+  quantified outcomes can outweigh round performance; the companion library
+  you built alongside this guide is precisely the genre of evidence such a
+  loop asks for.
+- **Frontier labs** — paper fluency and research taste can enter the loop,
+  and the rules on AI assistance can differ by team (see the callouts below) —
+  read the loop's rules before training for it; the prep horizon is visible work built over
   time, not weeks of cramming.
 
 <DatedCallout asOf="2025-07-10" source="Anthropic, candidate AI guidance" href="https://www.anthropic.com/candidate-ai-guidance">
 Anthropic's candidate guidance says live interviews are done without AI
-assistance unless Anthropic indicates otherwise. Practice varies by team: in
-October 2026 one Anthropic hiring manager wrote that they had stopped asking
-candidates to do coding interviews.
+assistance unless Anthropic indicates otherwise.
+</DatedCallout>
+
+<DatedCallout asOf="2026-10-27" source="Felix Rieseberg (personal blog)" href="https://felixrieseberg.com/hunger-beats-tenure-advice-for-junior-engineers/">
+One Anthropic hiring manager wrote in October 2026: "This month, I laid the
+traditional coding interview to rest. As a hiring manager at Anthropic, I
+stopped asking candidates to do them." That is one manager's practice, not the
+published guidance above; rules can differ by team.
 </DatedCallout>
 
 ## Stretch: the loop that doesn't end

@@ -59,7 +59,7 @@ import compareData from '../../data/rag_compare_demo.json';
 # Evaluating RAG: the builder's loop
 
 <YouWillLearn prerequisites="Chapter 4 (the pipeline and its trace). The metrics themselves are the Evaluation guide's Chapter 9 — skim it if precision@k and faithfulness are new.">
-- How to **build a golden set** from your corpus — including the rows everyone forgets: paraphrases, traps, and questions whose only right answer is *"I don't know."*
+- How to **build a golden set** from your corpus — including the rows that are easy to forget: paraphrases, traps, and questions whose only right answer is *"I don't know."*
 - How to evaluate the **two halves** separately — ranked-list metrics on your retrieval traces, faithfulness on generation — and read them as one dashboard.
 - How to turn a config argument into a **decision**: per-question outcome categories, aggregated, with the coverage-vs-harm trade-off made explicit.
 </YouWillLearn>
@@ -88,7 +88,8 @@ what you didn't think to check; a golden set is the list of things you decided
 to check *once*, written down, so every future config faces the same exam.
 </Pitfall>
 
-## The golden set: your corpus, your exam {/* anchor: golden-set */}
+## The golden set: your corpus, your exam
+{/* anchor: golden-set */}
 
 A golden set for RAG is a versioned file of rows like:
 
@@ -113,15 +114,16 @@ Three design rules separate a useful set from a vanity one:
    fact is enough to score mechanically; a hand-written "ideal answer" invites
    string-matching theater. (Bootstraps when labels are expensive: generate
    questions *from* known chunks — free relevance labels — and mine real user
-   queries from logs; the Evaluation guide's Chapter 9 stretch covers the
-   biases each shortcut buys.)
+   queries from logs; the Evaluation guide's Chapter 9 stretch names these
+   shortcuts and warns that each brings biases of its own.)
 3. **Small, versioned, and in CI.** Thirty to a hundred rows, next to the
    code, re-run on every retrieval-affecting change — chunking config,
    embedding model, floor, budget. The set is to your pipeline what the test
    suite is to your code; "we'll label a thousand examples next quarter" is
    how teams end up with zero.
 
-## Two halves, one dashboard {/* anchor: two-half-eval */}
+## Two halves, one dashboard
+{/* anchor: two-half-eval */}
 
 Chapter 4's trace makes the split mechanical. The **retrieval half** is a
 ranking problem, and `mini_eval` (the Evaluation guide's companion) already
@@ -147,7 +149,7 @@ this chapter doesn't repeat it. One builder's note belongs here: our companion
 generator is *faithful by construction* (it can only quote), so its
 faithfulness column is trivially green. The moment you swap in a real LLM,
 faithfulness becomes a measured number with an LLM-as-judge behind it
-(reference-free evaluation frameworks score context relevance, faithfulness
+(a reference-free evaluation framework scores context relevance, faithfulness
 and answer quality this way, without hand-written reference answers) — budget for it the day you swap, not after the
 first fabricated refund policy ships.
 
@@ -155,7 +157,8 @@ Read the halves **together**: high faithfulness + low context recall means the
 generator is honestly summarizing the wrong inputs; the fix is upstream, and
 no prompt work will move it.
 
-## From scores to a decision {/* anchor: config-decision */}
+## From scores to a decision
+{/* anchor: config-decision */}
 
 Aggregate scores hide the texture a decision needs. Categorize each golden-set
 row's outcome instead — these map one-to-one onto Chapter 4's failure points:

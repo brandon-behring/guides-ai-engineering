@@ -16,7 +16,11 @@ sources:
   - { tier: T1, url: "https://arxiv.org/abs/2305.02301", label: "Hsieh et al. — Distilling Step-by-Step! (2023)" }
   - { tier: T1, url: "https://arxiv.org/abs/2310.13548", label: "Sharma et al. — Towards Understanding Sycophancy in Language Models (2023)" }
   - { tier: T1, url: "https://developers.openai.com/api/docs/guides/supervised-fine-tuning.md", label: "OpenAI — Supervised fine-tuning (accessed 2026-12-07)" }
-  - { tier: T1, url: "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/models/gemini-supervised-tuning-prepare", label: "Google Cloud — Prepare supervised fine-tuning data for Gemini models (updated 2026-12-05)" }
+  - { tier: T1, url: "https://developers.openai.com/api/docs/deprecations.md", label: "OpenAI — Deprecations, self-serve fine-tuning timeline (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/models/gemini-supervised-tuning-prepare", label: "Google Cloud — Prepare supervised fine-tuning data for Gemini models (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://platform.claude.com/docs/en/build-with-claude/structured-outputs.md", label: "Anthropic — Structured outputs (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://developers.openai.com/api/docs/guides/structured-outputs.md", label: "OpenAI — Structured Outputs (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://aistudio.google.com/docs/structured-output", label: "Google — Gemini API structured outputs (accessed 2026-12-07)" }
 draft: false
 mode: tutorial
 target: transfer
@@ -88,15 +92,16 @@ false, and what single distinction separates the two?
 <Pitfall title="Fine-tuning for knowledge">
 A costly mistake in this decision space is fine-tuning to inject facts.
 Training on your documents does not reliably make their contents retrievable —
-it nudges weights. In controlled comparisons, retrieval beat fine-tuning at
-injecting knowledge, and training on facts the model didn't already know made
-it more prone to hallucinate. Worse: facts change, and every
+it nudges weights. In one controlled comparison, retrieval beat unsupervised
+fine-tuning at injecting knowledge, and in another study, training on facts the
+model didn't already know made it more prone to hallucinate. Worse: facts change, and every
 change means retraining, while a retrieval index updates by re-indexing.
 Fine-tune for *behavior* — format, tone, domain vocabulary, reasoning style.
 Keep *knowledge* in an index the model reads at answer time.
 </Pitfall>
 
-## Behavior versus knowledge {/* anchor: behavior-vs-knowledge */}
+## Behavior versus knowledge
+{/* anchor: behavior-vs-knowledge */}
 
 One sentence resolves most of these debates: **fine-tuning teaches the model
 HOW to respond; retrieval supplies WHAT to respond with.** They're
@@ -125,7 +130,8 @@ The comparison table, with the dimension that decides each row:
 | Latency | baseline | + retrieval | can *reduce* (shorter prompts, smaller model) |
 | Best at | general tasks, prototyping | dynamic facts, grounding, citations | format, tone, vocabulary, distillation |
 
-## The decision funnel {/* anchor: decision-funnel */}
+## The decision funnel
+{/* anchor: decision-funnel */}
 
 The technique is mostly picked by **what data you actually have** — read the
 funnel top-down and stop at the first floor you can afford:
@@ -134,8 +140,12 @@ funnel top-down and stop at the first floor you can afford:
    are a few-shot prompt, not a training set; tuning on them teaches noise.
 2. **Documents that answer your users' questions** → *RAG*. You built this in
    Chapters 2–7; it ships in days and updates by re-indexing.
-3. **A *behavioral* failure (format violations, tone, domain phrasing) and
-   clean labeled examples of the fix** → *supervised fine-tuning*. Start with
+3. **A *behavioral* failure (tone, domain phrasing, a format the API's
+   structured-output mode cannot enforce) and clean labeled examples of the
+   fix** → *supervised fine-tuning*. A schema violation is a shape failure,
+   not a behavioral one: turn on the API's structured-output mode first, where
+   it has one (Chapter 1), and fine-tune only what survives inside valid
+   output. Start with
    tens to a hundred or so curated examples and scale with measured lift;
    quality beats quantity. LoRA and QLoRA make the mechanics cheap: LoRA
    freezes the base weights and trains small low-rank adapters (10,000× fewer
@@ -149,24 +159,29 @@ funnel top-down and stop at the first floor you can afford:
 
 <DatedCallout asOf="2026-12-07" accessed source="OpenAI and Google Cloud fine-tuning guides" href="https://developers.openai.com/api/docs/guides/supervised-fine-tuning.md" reminder="source">
 OpenAI's supervised fine-tuning guide reports improvements from 50–100
-examples and recommends starting with 50 well-crafted demonstrations. Google
-Cloud's guide to tuning Gemini models recommends starting with 100 examples,
-scaling up to thousands if needed, and says the quality of the dataset is far
-more important than the quantity.
+examples and recommends starting with 50 well-crafted demonstrations — though
+that platform stops taking new training jobs on December 15, 2026 (see the
+callout under the bill below).
+[Google Cloud's guide to tuning Gemini models](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/models/gemini-supervised-tuning-prepare)
+recommends starting with 100 examples, scaling up to thousands if needed, and
+says the quality of the dataset is far more important than the quantity.
 </DatedCallout>
 
 Two cases cut across the funnel. **Distillation** is fine-tuning argued from
 Chapter 7's spreadsheet: a frontier model is nailing a narrow task at painful
 unit economics, you've logged millions of its input→output pairs, and a small
 model SFT'd on them can recover much of the quality at a fraction of the cost
-and latency — in one study, a 770M-parameter model trained on a large model's
-outputs and rationales beat the few-shot-prompted 540B model on a benchmark.
-No new capability — just your task's distribution, made cheap. And
+and latency. Outputs alone may not be enough: in one study, a 770M-parameter
+model fine-tuned with a large model's *rationales* as extra supervision beat a
+few-shot-prompted 540B model on one benchmark, while standard fine-tuning of
+the same small model struggled to match it even on the full dataset. No new
+capability — just your task's distribution, made cheap. And
 **hybrid** is often the right answer, not a compromise: tuned behavior,
 retrieved facts, prompted task instructions — each layer doing the one job
 it's best at.
 
-## Prove it: gates and the real bill {/* anchor: prove-it */}
+## Prove it: gates and the real bill
+{/* anchor: prove-it */}
 
 A fine-tune is a config change with weights, so Chapter 5's discipline
 applies, scaled up. Before one ships, it passes **three gates**:
@@ -187,16 +202,21 @@ that RAG absorbed by re-indexing now has a training-pipeline SLA), serving
 ownership if you self-host the tuned model (Chapter 7's break-even math, now
 mandatory), and the option you give up — provider model upgrades no longer
 arrive for free: tuned weights are tied to the base model they were trained
-from, so a new base means a new fine-tune, and a hosted tuned model lasts only
-as long as its base. Sometimes the bill is still worth it — distillation at
+from, so a new base means a new fine-tune, and at least one vendor retires a
+hosted tuned model with its base (see the callout). Sometimes the bill is still worth it — distillation at
 volume often is. The judgment is knowing *which* line items dominate for
 *this* proposal.
 
 <DatedCallout asOf="2026-12-07" accessed source="OpenAI, Supervised fine-tuning" href="https://developers.openai.com/api/docs/guides/supervised-fine-tuning.md" reminder="source">
-OpenAI's fine-tuning guide says fine-tuned models remain available for
-inference until their base model shuts down, and that OpenAI is winding down
-its fine-tuning platform. A hosted fine-tune is a dependency on the vendor's
-roadmap; price that in.
+OpenAI's fine-tuning guide says that OpenAI is winding down its fine-tuning
+platform: eligible existing customers can create training jobs until December
+15, 2026, and from that date, its
+[deprecations page](https://developers.openai.com/api/docs/deprecations.md)
+says, no organization can create new self-serve fine-tuning jobs. Fine-tuned
+models remain available for inference until their base model shuts down; the
+guide gives January 14, 2027 for `gpt-4.1-2025-04-14`,
+`gpt-4.1-mini-2025-04-14` and their fine-tuned versions. A hosted fine-tune is
+a dependency on the vendor's roadmap; price that in.
 </DatedCallout>
 
 ## See it: five calls to make

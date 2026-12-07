@@ -88,11 +88,12 @@ new embedding model, new vector DB — because it feels proportional to the
 pain. But upgrades have wildly different price tags, and the expensive ones
 aren't reliably the effective ones. The discipline: localize each failure
 (done — Chapter 5), then buy fixes **cheapest-first**, re-running the same
-exam after each purchase. Most ranking problems die before you ever touch the
-embedding model.
+exam after each purchase. Many ranking problems can be fixed before you touch
+the embedding model.
 </Pitfall>
 
-## Two-stage retrieval: cheap recall, expensive precision {/* anchor: two-stage */}
+## Two-stage retrieval: cheap recall, expensive precision
+{/* anchor: two-stage */}
 
 First-stage retrieval — TF-IDF here, a bi-encoder in production — scores the
 query and each document **independently**: the document's vector was computed
@@ -101,7 +102,8 @@ sub-linearly) and what caps its precision: it cannot read the *pair*. A
 **cross-encoder reranker** does exactly that — query and document go in
 together, attention reads them jointly — making it better at judging
 relevance (on a zero-shot retrieval benchmark spanning many domains,
-re-ranking models scored best on average, at high computational cost) and far
+re-ranking and late-interaction models scored best on average, at high
+computational cost) and far
 too slow to run over a corpus: it costs one forward pass *per pair*.
 
 So production retrieval is a **cascade**: the cheap stage optimizes recall
@@ -129,13 +131,15 @@ pairs, re-sort the candidates — so when you swap in the real thing, nothing el
 moves. Coverage is also exactly the signal the chatty-chunk failure needed: a
 document that covers 3 of 4 query terms now beats one that repeats "refund"
 five times, because the second stage reads the pair instead of trusting the
-corpus-wide statistics. Reranking is often a cheap upgrade — measure its lift
-on your own golden set rather than import someone else's number — *except*
-when your latency budget is already spent or first-stage recall is
-already ~95%+; it re-orders candidates, it cannot resurrect what stage one
-never found.
+corpus-wide statistics. Reranking is often the best-value retrieval upgrade —
+measure its lift on your own golden set rather than import someone else's
+number — *except* when your latency budget is already spent (then it isn't
+cheap) or first-stage recall is already ~95%+ (then there is little left to
+gain); it re-orders candidates, it cannot resurrect what stage one never
+found.
 
-## Hybrid retrieval and rank fusion {/* anchor: hybrid-fusion */}
+## Hybrid retrieval and rank fusion
+{/* anchor: hybrid-fusion */}
 
 Lexical and dense retrieval fail in complementary ways — that's the entire
 case for running both:
@@ -175,7 +179,8 @@ more like the documents than the question does). Both buy recall with an extra L
 latency before retrieval even starts — precision-critical, latency-tolerant
 systems only.
 
-## The routing zoo, priced {/* anchor: upgrade-judgment */}
+## The routing zoo, priced
+{/* anchor: upgrade-judgment */}
 
 Past these, the named "advanced RAG" patterns are all one move — *spend more
 compute deciding what to retrieve or whether to trust it* — at escalating
@@ -190,8 +195,9 @@ prices:
 
 Read the table as a menu with prices, not a checklist. The buying discipline
 is the chapter's actual lesson: **let the golden set order the queue.**
-Folding cost ten lines; expansion cost a variant map; a reranker costs
-~80ms in this pipeline's assumed stage budget; Self-RAG costs a fine-tuned
+Folding cost ten lines; expansion cost a variant map; a reranker costs one
+forward pass per candidate — about 350ms for 100 candidates at the practice
+problem's ~3.5ms per pair, about 105ms for 30; Self-RAG costs a fine-tuned
 model and extra tokens on every query — and each purchase is verified by
 re-running the same exam, never by vibes. (The self-evaluating patterns —
 Self-RAG's reflection, CRAG's grading — are early forms of *agentic* behavior:
@@ -225,7 +231,9 @@ recall@10, and scales to high QPS. Show the latency arithmetic.
   the accurate one re-ranks 30 → 10 (~105ms). Total: 30 + 20 + 100 + 105 =
   **255ms** — under budget with headroom. Measure the quality the cascade
   keeps against full reranking *on your own golden set*; don't import a
-  number.
+  number. If it keeps less than 95% of full reranking's recall@10, widen the
+  first cut: 100 → 40 costs 100 + 140ms, a 290ms total that still fits the
+  budget.
 - **Cheaper still, if the eval allows**: selective reranking — skip the
   cascade entirely when the first-stage top-1 score clears a calibrated
   confidence threshold; average latency drops further and the worst case is

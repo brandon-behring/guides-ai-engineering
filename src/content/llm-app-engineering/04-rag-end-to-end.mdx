@@ -14,7 +14,7 @@ sources:
   - { tier: T1, url: "https://arxiv.org/abs/2405.20362", label: "Magesh et al. — Hallucination-Free? Assessing the Reliability of Leading AI Legal Research Tools (2024)" }
   - { tier: T1, url: "https://arxiv.org/abs/2401.05856", label: "Barnett et al. — Seven Failure Points When Engineering a Retrieval Augmented Generation System (2024)" }
   - { tier: T1, url: "https://developers.openai.com/api/docs/guides/reasoning-best-practices.md", label: "OpenAI — Reasoning best practices (accessed 2026-12-07)" }
-  - { tier: T1, url: "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/extended-thinking-tips.md", label: "Anthropic — Prompting best practices (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md", label: "Anthropic — Prompting best practices (accessed 2026-12-07)" }
   - { tier: T1, url: "https://platform.claude.com/docs/en/api/versioning", label: "Anthropic — API versioning (accessed 2026-12-07)" }
   - { tier: T1, url: "https://developers.openai.com/api/docs/guides/latest-model", label: "OpenAI — Using the latest model (accessed 2026-12-07)" }
   - { tier: T1, url: "https://aistudio.google.com/docs/whats-new-gemini-3.6", label: "Google AI Studio — What's new in Gemini 3.6 (accessed 2026-12-07)" }
@@ -96,17 +96,19 @@ would you log to catch this class of bug before users do?
 When a RAG answer is wrong, the reflex is to tune the prompt or upgrade the
 model — the visible, glamorous last stage. But RAG is not a model. It's a
 pipeline of decisions you own: what was retrieved, what fit the budget, what
-the prompt demanded. Most wrong answers are manufactured upstream and merely
+the prompt demanded. A wrong answer is often manufactured upstream and merely
 *delivered* by the generator. Debug the pipe before re-negotiating with the
 model.
 </Pitfall>
 
-## The pipeline is code you own {/* anchor: pipeline-you-own */}
+## The pipeline is code you own
+{/* anchor: pipeline-you-own */}
 
 RAG exists because models have a knowledge cutoff and an imagination: grounding
 answers in retrieved documents lets you update knowledge without retraining and
 reduces fabrication — it does not remove it.
-The mechanism is five stages — and in `mini_rag.pipeline` each one returns its
+The mechanism is four stages (the similarity floor rides on retrieval) — and in
+`mini_rag.pipeline` each one returns its
 intermediate state, because the intermediates are where the bugs live:
 
 ```python
@@ -139,7 +141,8 @@ differently: a small `k` loses facts before ranking ends, a small budget loses
 them after, and a missing floor lets junk *in* — the next section makes that
 one bite.
 
-## Grounding: removing the freedom to improvise {/* anchor: grounding */}
+## Grounding: removing the freedom to improvise
+{/* anchor: grounding */}
 
 The prompt is Chapter 1's spec applied to RAG — every clause deletes a degree
 of freedom:
@@ -176,7 +179,8 @@ draw the line between "answer" and "I don't know" — and both must be
 real, nonzero scores. You'll watch an uncalibrated pipeline confidently quote
 boilerplate in the demo below.
 
-## The four failure points {/* anchor: four-failure-points */}
+## The four failure points
+{/* anchor: four-failure-points */}
 
 A wrong RAG answer usually traces to one of four places — a compression of the
 seven failure points one engineering study catalogued. Learn the symptoms and
@@ -198,17 +202,21 @@ costume: if the right document never reached the context, no prompt
 engineering can save the answer, and an upstream fix cascades (better retrieval
 reduces hallucination *and* vagueness downstream).
 
-The generation row has no sampling knob in it on purpose. On current reasoning
-models, how hard the model thinks is set by an effort or thinking level, and a
-prompt that asks it to think step by step adds nothing; grounding failures are
-fixed with retrieval, instructions, validation, and evals.
+The generation row has no "lower the temperature" fix in it, on purpose:
+sampling parameters are leaving the reasoning-model APIs (see the callout). The
+depth knob a reasoning model does offer — an effort or thinking level — is row
+3's lever, not a grounding fix, and on such a model a prompt that spells out
+step-by-step reasoning is unnecessary: a general instruction to think thoroughly
+often does better than a hand-written plan. Grounding failures are fixed with
+retrieval, instructions, validation, and evals.
 
 <DatedCallout asOf="2026-12-07" accessed source="Anthropic, API versioning" href="https://platform.claude.com/docs/en/api/versioning" reminder="source">
 Sampling parameters are leaving the reasoning-model APIs. Anthropic's API
 version 2026-10-21 rejects `temperature`, `top_p` and `top_k` with a 400 error
-on every model; OpenAI tells Responses callers of its latest model to omit
-`temperature` and `top_p`; Google's release notes for Gemini 3.6 deprecate all
-three, saying the API ignores them and will return an error in future model
+on every model; [OpenAI](https://developers.openai.com/api/docs/guides/latest-model)
+tells Responses callers of its latest model to omit `temperature` and `top_p`;
+[Google's release notes for Gemini 3.6](https://aistudio.google.com/docs/whats-new-gemini-3.6)
+deprecate all three, saying the API ignores them and will return an error in future model
 generations.
 </DatedCallout>
 

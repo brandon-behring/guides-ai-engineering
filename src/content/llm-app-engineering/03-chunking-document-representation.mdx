@@ -87,13 +87,14 @@ something that ran *before either of them*?
 The default move — "split every 512 tokens and ship it" — treats chunking as a
 boring detail. But the chunker runs *before* the embedding model and decides
 what any vector can possibly say, and no embedding model can represent text
-that isn't in its chunk. It is measurable, too: one published evaluation found
+that isn't in its chunk. It is measurable, too: one vendor's published evaluation found
 chunking strategies differing by up to 9% in recall, with some popular
-strategies' default settings performing relatively poorly. Tune the cheap
-upstream decision before paying for the expensive downstream one.
+strategies' default settings performing relatively poorly. So measure the
+chunker on your own questions before you blame, or replace, the embedding model.
 </Pitfall>
 
-## Retrieval ranks chunks, not documents {/* anchor: chunks-are-the-unit */}
+## Retrieval ranks chunks, not documents
+{/* anchor: chunks-are-the-unit */}
 
 Chapter 2's index had one vector per *document*. Real corpora don't allow that:
 a 10-page policy is far too long to embed as one meaningful vector and far too
@@ -119,7 +120,8 @@ noise. Audit extracted text against the original *before* debugging anything
 downstream — empty-page rate, characters per page, `(cid:` artifacts. Garbage
 in, confidently-wrong out.
 
-## Three honest strategies, plus overlap {/* anchor: strategy-tradeoffs */}
+## Three honest strategies, plus overlap
+{/* anchor: strategy-tradeoffs */}
 
 `mini_rag.chunk` implements the three moves every production splitter is built
 from. Simplest first:
@@ -167,7 +169,8 @@ one API method per chunk. The general rule is **route by content type**: a
 corpus of papers, memos, and scorecards needs three chunkers, not one
 universal size.
 
-## Measure it like an engineer {/* anchor: measure-chunking */}
+## Measure it like an engineer
+{/* anchor: measure-chunking */}
 
 "The chunks look fine" is the chunking version of "the results look right" —
 the exact instinct Chapter 2 trained you out of. Measure in three tiers, cheap
