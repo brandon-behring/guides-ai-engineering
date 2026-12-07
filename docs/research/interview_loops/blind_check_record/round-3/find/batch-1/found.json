@@ -1,0 +1,12 @@
+[
+ {
+  "id": "L06",
+  "page": "interview-loops/take-home-and-defense",
+  "quote": "Datadog's candidate AI guidelines list take-home assignments under where AI support may be used, and say that candidates who complete a take-home or give a presentation should expect to answer questions live about their work and be able to explain why they reached their recommendations.",
+  "other_answers": [
+   "Sonar's AI guidelines for interviewing say that using AI as a thought partner on a take-home is fine, but that submitting output the candidate cannot speak to is not, because the work will be discussed in depth.",
+   "Mercury's guidelines for AI use in interviews say AI is not permitted in interviews unless explicitly stated and confirmed by the recruiter, with a few select interviews where it may be; that drafting or generating take-home content with AI is not permitted unless the recruiter approves, while polishing is, provided the candidate can speak to everything in a live review; and that Mercury may remove candidates who use AI outside the guidelines."
+  ],
+  "note": "Datadog passage chosen; Sonar and Mercury give related answers (discussed in depth / live review) in separate callouts."
+ }
+]

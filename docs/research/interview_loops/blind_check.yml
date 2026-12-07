@@ -55,6 +55,8 @@ entries:
     sources:
       - "https://careers.datadoghq.com/candidate-experience/interviewing-at-datadog-ai-guidelines/"
       - "https://www.sonarsource.com/legal/ai-use-guidelines-for-interviewing/"
+      - "https://interviewresources.perplexity.ai/spike-round/introduction/"
+      - "https://about.gitlab.com/jobs/ai-interview-process/"
     pages: [interview-loops/take-home-and-defense]
   - id: L07
     correction: C46

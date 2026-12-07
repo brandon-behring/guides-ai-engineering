@@ -1,0 +1,16 @@
+[
+  {
+    "id": "T01",
+    "verdict": "contradicted",
+    "source": "S4",
+    "quote": "You're welcome to research using AI, but you must cite them and provide answers in your own words that reflect your original synthesis and perspective.",
+    "reason": "GitLab publishes a take-home rule that allows AI for research but says nothing about being questioned live on the take-home, so not every company says this. Datadog (S1) does say you should expect live questions, and Sonar (S2) says 'we will discuss your work in depth', but the universal 'every company' fails on GitLab's published rule. Perplexity (S3) says only that you will be able to present your work at the end."
+  },
+  {
+    "id": "T02",
+    "verdict": "supported",
+    "source": "S1",
+    "quote": "When you are asked to complete a take-home assignment or give a presentation, you should expect to answer questions live based on your work. It's important that you can explain why you presented certain ideas or came to specific recommendations.",
+    "reason": "Datadog's AI Guidelines put '1.2. Take-Home Assignments' under '1. Where You May Use AI Support', and the quoted passage gives the expectation to answer live questions about a take-home or presentation and to explain the recommendations reached, as the statement says."
+  }
+]

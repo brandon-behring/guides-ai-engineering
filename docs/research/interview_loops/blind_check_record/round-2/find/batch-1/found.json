@@ -1,0 +1,23 @@
+[
+ {
+  "id": "L06",
+  "page": "interview-loops/take-home-and-defense",
+  "quote": "Several companies that allow AI on a take-home say, in different words, that you will have to speak to the work afterwards.",
+  "other_answers": [],
+  "note": ""
+ },
+ {
+  "id": "L07",
+  "page": "interview-loops/eval-design-round",
+  "quote": "That number is the reference to read the judge's against, not a ceiling on it: it says how settled the labels are.",
+  "other_answers": [],
+  "note": "The demo file repeats the same answer in its explanation: Agreement between people is the reference to read the judge's agreement against, not a ceiling on it, and here it says the labels are unsettled."
+ },
+ {
+  "id": "L09",
+  "page": "interview-loops/fde-decomposition-and-customer-sim",
+  "quote": "The titles vary (forward-deployed engineer, applied AI engineer, agent engineer), and so does the mix of advising and building. The combination this chapter practises (discovery with a customer, scoping under trade-offs, and evaluation as the evidence that the work landed) is this guide's synthesis from postings like these, not a description any one of them gives of a round.",
+  "other_answers": [],
+  "note": ""
+ }
+]

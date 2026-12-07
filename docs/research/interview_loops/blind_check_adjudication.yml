@@ -1,0 +1,70 @@
+# Adjudications for the Guide 5 blind check (Wave 2, 2026-12-07); read by
+# `scripts/research/blind_check.py verify --adjudication`. Same rules as Wave 1's file
+# (docs/research/existing_guides_refresh/blind_check_adjudication.yml):
+#
+# A checker verdict of "partly supported" fails the check unless a row here gives the reason it
+# is accepted, and `verify` prints every acceptance. `kind: new` (the default) is a passage now on
+# the page: the reason says why the part no source states is the chapter's own reasoning, not a
+# perishable fact. `kind: old` is a corrected claim: the reason names the overreach the checker
+# found, which is what the correction removed. `kind: other` is a finder's other answer on the page:
+# the reason says why it does not restate the old claim. A supported old claim, and a found passage
+# judged "not supported" or "contradicted", can never be accepted. `statement_sha256` binds each row
+# to the text it accepts; `verify` refuses a row whose text has changed.
+#
+# The checker prompt told the checker that a statement saying more than its sources is "at most
+# partly supported", as in Wave 1's rounds 2-4.
+schema_version: 1
+entries:
+  - id: L03
+    statement_sha256: "1acafc9c82943751f7e7cbe5fc42b5678a4668fa964656c1393be9b2151d8a36"
+    kind: old
+    accepted_because: >-
+      Round 1. The checker's reason names the overreach C12 removed: the 63% is for US respondents
+      (1,200 of 2,950 surveyed), and the old claim drops the US scope and states a self-report as
+      a fact about all job seekers.
+  - id: L06
+    statement_sha256: "b123b63fcd9a28dd4eb5b161a30041eda9944aa6b46af26127cc7945d82e06dd"
+    kind: old
+    accepted_because: >-
+      Rounds 1 and 2. The checker's reason names the overreach C45 removed: two companies say you will be
+      questioned on the work, and the old claim widens that to every company that publishes rules.
+  - id: L09
+    statement_sha256: "7e91122e274168915d554d5b5ffe0e003b4de9ef7d91f02e49aa696cd8cfc1c4"
+    kind: old
+    accepted_because: >-
+      Rounds 1 and 2. The checker's reason names the overreach C49 removed: only one posting names
+      discovery, scoping with trade-offs and evaluation together, and the old claim says the
+      postings share that combination.
+  - id: L04
+    statement_sha256: "8842355469c8ecd7d0f0ef867f1e0b650eec7616cbc11c9a2f8b847371009c58"
+    kind: other
+    accepted_because: >-
+      Round 1. The other answer is the chapter's rule for a timed assessment with no interviewer:
+      the platform's instructions page is the rule, and where it is silent, follow the stricter
+      reading and tell the recruiter in writing. It concerns a silent instructions page, not what
+      published company defaults say, and it does not claim that every default treats silence as no
+      AI.
+  - id: L05
+    statement_sha256: "d1116c920e2fe654df7f9157e6bd6bd0c24190d454c83c3ace374e12492540f9"
+    kind: other
+    accepted_because: >-
+      Round 1. The other answer says the take-home becomes the agenda for the defense conversation.
+      It does not say that nothing in the submission is scored; the passage the finder chose, on the
+      same page, says some rounds score the artifacts themselves.
+  - id: L07
+    statement_sha256: "1df1bfe5769218a08128cc4728a4b3786b14533e74783bca187bf4fd12c268e8"
+    accepted_because: >-
+      Round 2. The checker found the sourced part supported: the paper reads judge-human agreement
+      against human-human agreement, and its judge exceeds it (85% against 81%), so the human figure
+      is not a ceiling. The unsourced clause, that the figure "says how settled the labels are", is
+      the chapter's own reading of what agreement between labellers measures; it adds no number,
+      date or product.
+  - id: L06
+    statement_sha256: "a91542f54c63edc53dce08e78bb4ce7df12edabcdc687cfd2e7009d77d45825e"
+    kind: other
+    accepted_because: >-
+      Round 3. The two other answers are the Sonar and Mercury callouts, each one company's own rule
+      for its take-home (Sonar: work you cannot speak to is not acceptable, because it will be
+      discussed in depth; Mercury: polishing is allowed if you can speak to everything in a live
+      review). Neither says that every company publishing rules questions candidates live, which is
+      the old claim.

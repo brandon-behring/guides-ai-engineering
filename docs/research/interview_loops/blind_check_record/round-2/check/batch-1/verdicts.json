@@ -1,0 +1,44 @@
+[
+  {
+    "id": "T01",
+    "verdict": "contradicted",
+    "source": "S1",
+    "quote": "The agreement under setup S2 (w/o tie) between GPT-4 and humans reaches 85%, which is even higher than the agreement among humans (81%).",
+    "reason": "S1 reports a judge (GPT-4) agreeing with humans more often than humans agree with each other, so human-human agreement is not a ceiling; the paper also names a different upper bound (human-majority vs human)."
+  },
+  {
+    "id": "T02",
+    "verdict": "partly supported",
+    "source": "S2",
+    "quote": "When you are asked to complete a take-home assignment or give a presentation, you should expect to answer questions live based on your work.",
+    "reason": "Both companies in the sources say something like this (Datadog: answer questions live; Sonar: 'we will discuss your work in depth'). But two companies cannot support 'every company that publishes rules', and Sonar does not say 'live'."
+  },
+  {
+    "id": "T03",
+    "verdict": "partly supported",
+    "source": "S1",
+    "quote": "Note that the agreement among humans could be a lower estimation compared to the agreement of GPT4 and humans.",
+    "reason": "S1 supports 'not a ceiling': GPT-4 reaches 85% against 81% among humans, and the upper bound it gives is human-majority vs human. It also reads the judge's agreement against the human-human figure ('achieving the same level of human-human agreement'). S1 never says the figure measures how settled the labels are; that reading is added."
+  },
+  {
+    "id": "T04",
+    "verdict": "partly supported",
+    "source": "S5",
+    "quote": "You will own discovery, technical scoping, system design, build, and production rollout, partnering directly with customer engineering and domain teams.",
+    "reason": "Only the OpenAI posting (S5) names all three: discovery, scoping with trade-offs ('Make trade-offs between scope, speed, and quality') and eval-driven measures of success. Palantir (S4) does not mention evaluation or trade-off scoping. S6 has discovery and evaluation frameworks but no scoping under trade-offs. S7 has scoping and evaluation but does not name discovery. S8 is a blog post, not a posting, and mentions scoping but not evaluation. The elements recur, but the postings do not share the combination."
+  },
+  {
+    "id": "T05",
+    "verdict": "partly supported",
+    "source": "S3",
+    "quote": "Submitting output you can't speak to is not - we will discuss your work in depth.",
+    "reason": "The substance is supported. Datadog (S2) allows AI help on a take-home and says 'you should expect to answer questions live based on your work'. Sonar (S3) allows AI as a thought partner and says it will discuss the work in depth. But the sources show only two companies, and 'several' normally means more than two. 'Two companies' would be fully supported."
+  },
+  {
+    "id": "T06",
+    "verdict": "supported",
+    "source": "S7",
+    "quote": "You'll lead deep technical engagements, partnering directly with engineering teams to help them develop their products on top of Claude - advising on implementation, agent design, and working alongside them to build at the frontier of AI.",
+    "reason": "The titles do vary: Forward Deployed (Software) Engineer in S4, S5 and S6, Applied AI Engineer in S7, agent engineer in S8. The advising/building mix varies too: S7 is framed as a 'trusted technical advisor', while S4, S5 and S6 stress building. The three elements appear scattered across the postings (S5 discovery/scoping/trade-offs/eval; S6 discovery and evaluation frameworks; S7 scoping and evaluation suites; S8 scoping). None of the sources describes an interview round, which fits the hedge that this is a synthesis. S8 is a blog post rather than a posting."
+  }
+]

@@ -1,0 +1,128 @@
+[
+  {
+    "id": "T01",
+    "verdict": "partly supported",
+    "source": "S2",
+    "quote": "When you are asked to complete a take-home assignment or give a presentation, you should expect to answer questions live based on your work.",
+    "reason": "Two companies that allow AI on take-homes (Datadog S2; Sonar S3: 'we will discuss your work in depth') say you will have to speak to the work, and Datadog adds explaining why you made your choices. Nothing in either source says you will be asked what you would change, and 'what you checked' only loosely matches Sonar's general line about how engineers validate AI output. Two companies is also thin support for 'several'."
+  },
+  {
+    "id": "T02",
+    "verdict": "supported",
+    "source": "S14",
+    "quote": "Greenhouse conducted a multi-market survey of 1,347 hiring managers and recruiters, including 568 in the U.S., plus respondents from the United Kingdom, Germany, Australia, and Ireland between September 24 and October 12. Unless otherwise noted, all findings cited in this release reflect U.S. respondents (n=568).",
+    "reason": "S14 gives 1,347 respondents in five countries, 568 in the US, and '52% of employers already use them', which the methodology says is a US figure. S12, dated May 1, 2026, gives 2,950 job seekers, 1,200 of them in the US, and 63% (US unless noted). S13 says '63% of US job seekers ... say they've already experienced one'. Minor: the S13 blog page carries the date April 29, 2026, two days before the May 1 press release."
+  },
+  {
+    "id": "T03",
+    "verdict": "contradicted",
+    "source": "S11",
+    "quote": "In the absence of a set replacement, the team is actively experimenting with interviews conducted together with coding agents.",
+    "reason": "The detailed account covers one team (Katelyn's) and says there is no set replacement, only experimentation, so the statement wrongly says the change applies to all of Anthropic and is finished. S10, Anthropic's guidance, still says live interviews are done without AI unless Anthropic says otherwise. One caveat: S11's promotional intro says 'why Anthropic is replacing traditional coding interviews with agent-based exercises'. That wider wording is the newsletter's teaser; the specific takeaway is narrower."
+  },
+  {
+    "id": "T04",
+    "verdict": "contradicted",
+    "source": "S18",
+    "quote": "(3) IF A DEPLOYER USES A COVERED ADMT TO MATERIALLY\nINFLUENCE A CONSEQUENTIAL DECISION THAT RESULTS IN AN ADVERSE\nOUTCOME FOR A CONSUMER, THE DEPLOYER SHALL PROVIDE WITHIN THIRTY\nDAYS AFTER MAKING THE DECISION:",
+    "reason": "The texts do not share this rule. Colorado (S18) requires notice before use that ADMT is used, but explains the role the ADMT played only within 30 days after an adverse decision, not before. Illinois (S15) requires notice that AI is used and leaves 'the time period for providing notice' to Department rules. EU Art. 26 (S16) requires 'before' only for workers at the workplace (para 7); para 11 requires informing people that they are subject to the system, with no timing set and no statement of what it assesses."
+  },
+  {
+    "id": "T05",
+    "verdict": "not supported",
+    "source": "S1",
+    "quote": "Our results reveal that strong LLM judges like GPT-4 can match both controlled and crowdsourced human preferences well, achieving over 80% agreement, the same level of agreement between humans.",
+    "reason": "S1 (the abstract only) reports that judges reach the same level of agreement as humans reach with each other. It does not say that human agreement is a ceiling, or that a judge cannot exceed it."
+  },
+  {
+    "id": "T06",
+    "verdict": "supported",
+    "source": "S8",
+    "quote": "Real-time deception: Copy-pasting AI responses into a live chat, shared document, or technical exercise in real-time (unless the interviewer or recruiter explicitly informs you otherwise-ask or disclose if in doubt).",
+    "reason": "New Relic (S8) does not treat the absence of permission as anything goes: live AI use needs explicit permission. It also tells candidates repeatedly to ask, for example 'Ask your recruiter about the AI policy for any take-home assignment before you begin.' GitLab (S9) likewise directs questions to the recruiting partner."
+  },
+  {
+    "id": "T07",
+    "verdict": "supported",
+    "source": "S11",
+    "quote": "Katelyn's team phased out the coding interview after strong candidates kept failing it. Candidates who crushed other interviews were starting to fail the coding one because they no longer write code by hand. In the absence of a set replacement, the team is actively experimenting with interviews conducted together with coding agents.",
+    "reason": "Every element checks out. S11 is dated Nov 25, 2026, the change is described as one team's ('Katelyn's team'), it followed strong candidates failing, there is no set replacement, and the team is experimenting with coding agents. S10 was last updated Jul 10, 2025 and says of live interviews: 'no AI assistance unless we indicate otherwise.' Caveat: S11's intro blurb uses the wider wording 'why Anthropic is replacing traditional coding interviews with agent-based exercises', so 'the report describes one team' is true of its account but not of its teaser."
+  },
+  {
+    "id": "T08",
+    "verdict": "partly supported",
+    "source": "S1",
+    "quote": "Our results reveal that strong LLM judges like GPT-4 can match both controlled and crowdsourced human preferences well, achieving over 80% agreement, the same level of agreement between humans.",
+    "reason": "S1 does read judge agreement against human-human agreement, which supports using that number as the reference. S1 (the abstract only) does not say it is not a ceiling, does not say it measures how settled the labels are, and does not describe a two-labeller procedure."
+  },
+  {
+    "id": "T09",
+    "verdict": "supported",
+    "source": "S4",
+    "quote": "Code quality and legibility: how's your code quality? how well-organized is the codebase? How's the documentation? If time permits, did you write tests?",
+    "reason": "Perplexity's Spike Round criteria (S4) score code quality, documentation and tests 'if time permits', and the Communication criterion scores the README.md. That supports 'some rounds also score the artifacts themselves'. The first clause is conditional advice and is not a claim about S4. In S4 the recap is presented with no interviewer present."
+  },
+  {
+    "id": "T10",
+    "verdict": "supported",
+    "source": "S19",
+    "quote": "Under the pilot, candidates applying for junior to mid-level engineering roles will be permitted to use an approved AI assistant during Google's \"code comprehension\" interview round.",
+    "reason": "S19 (May 8, 2026) cites an internal document reviewed by Business Insider and says testing starts 'with select U.S. teams'. S20 (October 20, 2026) says 'Google says the changes remain part of a pilot programme.' S21, which carries no date on the page, contains 'AI tools are not permitted to be used during your interviews.'"
+  },
+  {
+    "id": "T11",
+    "verdict": "partly supported",
+    "source": "S12",
+    "quote": "Unless otherwise noted, all findings cited in this release reflect U.S. respondents (n=1,200).",
+    "reason": "The 63% is right, and the S12 headline even uses the unscoped wording, but the figure is for US respondents (n=1,200, of 2,950 surveyed). S13 says 'nearly two-thirds of US job seekers (63%)'. The statement drops the US scope and turns a self-report into a fact."
+  },
+  {
+    "id": "T12",
+    "verdict": "partly supported",
+    "source": "S6",
+    "quote": "You will measure success through production adoption, measurable workflow impact, and eval-driven feedback that changes product and model roadmaps.",
+    "reason": "Only the OpenAI posting (S6) names all three: discovery, scoping with trade-offs, and evaluation as the measure of success. Anthropic (S7) names discovery with customers, but evaluation only as experience asked of candidates, and no trade-off scoping. Palantir (S5) names customer engagement but no evaluation and no scoping trade-offs; its only 'trade-off' concerns hybrid work. So the postings do not share the combination."
+  },
+  {
+    "id": "T13",
+    "verdict": "contradicted",
+    "source": "S8",
+    "quote": "Take-home assignments: You can use AI in the same way you would on the job (e.g., brainstorming, debugging, outlining), provided the specific assignment instructions do not prohibit it.",
+    "reason": "For take-homes, New Relic's default is that AI is allowed unless the instructions prohibit it, so silence means AI is allowed, not banned. GitLab (S9) welcomes transparent AI use in technical assessments. Only New Relic's live assessments default to no AI without explicit permission, so the general claim is false."
+  },
+  {
+    "id": "T14",
+    "verdict": "partly supported",
+    "source": "S7",
+    "quote": "As a member of the Applied AI team at Anthropic, you will be a Forward Deployed Engineer (FDE) who embeds directly with our most strategic customers to drive transformational AI adoption.",
+    "reason": "All three postings are titled forward-deployed (software) engineer. 'Applied AI' appears only as a team name, and the titles 'applied AI engineer' and 'agent engineer' appear in none of S5-S7, so 'the titles vary' as listed is beyond these sources. The mix of advising and building does vary: Palantir is build-heavy, while OpenAI and Anthropic stress adoption support. None of the postings describes a round, so calling the combination a synthesis is consistent with them."
+  },
+  {
+    "id": "T15",
+    "verdict": "supported",
+    "source": "S15",
+    "quote": "the implementation and enforcement of this subdivision, including, but not limited to, rules on the circumstances and conditions that require notice, the time period for providing notice, and the means for providing notice.",
+    "reason": "The texts differ on timing. Illinois (S15) leaves the notice period to rules, Colorado (S18) requires notice 'PRIOR TO' use, and the EU (S16) requires 'Before' only for workers at the workplace (para 7), with no timing in para 11. They also differ on whether you are told what the tool does: Colorado gives a description of the ADMT's role, but only after an adverse outcome; Illinois and EU Art. 26 require only notice of use."
+  },
+  {
+    "id": "T16",
+    "verdict": "contradicted",
+    "source": "S20",
+    "quote": "Although internal documents indicate that the revised interview formats have expanded beyond their initial testing groups, Google says the changes remain part of a pilot programme.",
+    "reason": "S20 (October 2026) says Google calls it a pilot, and adds that 'Google has not described the programme as a completed company-wide rollout'. S19 describes a pilot with select US teams. S21, Google's careers page, still says AI tools are not permitted during interviews."
+  },
+  {
+    "id": "T17",
+    "verdict": "contradicted",
+    "source": "S4",
+    "quote": "Performance and functionality: How well does your final submission work? For user-facing tools, are the ergonomics user-friendly?",
+    "reason": "Perplexity's AI-allowed Spike Round (S4) grades the submission directly: how well it works, code quality, documentation, tests and README. So the claim that none of the submission is graded on its own is false for this round."
+  },
+  {
+    "id": "T18",
+    "verdict": "partly supported",
+    "source": "S3",
+    "quote": "If you're asked to complete a take-home or written exercise, using AI as a thought partner is fine. Submitting output you can't speak to is not - we will discuss your work in depth.",
+    "reason": "Both companies in the sources say you will be questioned: Datadog says 'answer questions live', and Sonar says 'we will discuss your work in depth', without saying 'live'. But two companies cannot support 'every company that publishes rules'."
+  }
+]
