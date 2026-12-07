@@ -1,0 +1,416 @@
+---
+title: "The loop map by role: which rounds your loop will weight"
+slug: loop-map-by-role
+part: 5
+chapter: 1
+description: "A forward-deployed candidate prepares only coding and system design, then meets a customer conversation and a decomposition case. Role titles do not tell you the loop; the work does. This chapter describes six role families by their work and the rounds that work points at, in a table that is this guide's synthesis rather than any company's published matrix; shows how to read a posting and a recruiter's description for the rounds; and spends preparation hours by each round's weight times your gap in it."
+freshness: literature-survey
+volatility: feature-surface
+last_verified: 2026-12-07
+tags: [interview-loops, roles, forward-deployed, preparation-planning]
+sources:
+  - { tier: T1, url: "https://coderpad.io/survey-reports/coderpad-state-of-tech-hiring-2026/", label: "CoderPad — State of Tech Hiring 2026 (page modified 2026-02-12)" }
+  - { tier: T1, url: "https://interviewresources.perplexity.ai/", label: "Perplexity — Technical interviewing portal (undated; accessed 2026-12-07)" }
+  - { tier: T1, url: "https://job-boards.greenhouse.io/anthropic/jobs/5432575008", label: "Anthropic — Applied AI Engineer, Startups, job posting (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://openai.com/careers/forward-deployed-engineer-(fde)-sf-san-francisco/", label: "OpenAI — Forward Deployed Engineer (FDE), San Francisco, job posting (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://jobs.lever.co/palantir/7ea66860-ae93-4139-9388-b7284cb33f37", label: "Palantir — Forward Deployed Software Engineer, job posting (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://handbook.gitlab.com/job-families/engineering/development/data-science/machine-learning/", label: "GitLab Handbook — Machine Learning Engineering job family (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://www.anthropic.com/careers", label: "Anthropic — Careers (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://www.databricks.com/sites/default/files/2025-04/engineering-careers-site-interview-prep-april-2025-002.pdf", label: "Databricks — Engineering interview prep guide, PDF (filed April 2025)" }
+  - { tier: T1, url: "https://openai.com/interview-guide/", label: "OpenAI — Interview guide (undated; accessed 2026-12-07)" }
+  - { tier: T1, url: "https://mistral.ai/careers", label: "Mistral AI — Careers (accessed 2026-12-07)" }
+draft: true
+mode: tutorial
+target: transfer
+ordering: problem-first
+commitment: long-lived
+paradigms: [default]
+research_debt_addressed: |
+  Candidates for the new AI roles prepare from a generic list of rounds, or from the title, and
+  meet loops weighted toward work they did not rehearse: customer conversations, evaluation design,
+  debugging a deployed system. The company pages behind this guide publish the shape of a loop, not
+  a matrix of rounds by role, and titles are not standard. This chapter describes six role families
+  by their work, maps the rounds that work points at (labelled as this guide's synthesis from
+  postings and careers pages), teaches reading a posting and a recruiter's description for the
+  loop, and gives a weight-times-gap rule for spending preparation hours.
+task_classes: [interview-strategy, preparation-planning]
+provenance:
+  ai_tools: ["Claude Opus 5.5 (Anthropic)"]
+  audit_history:
+    - { date: 2026-12-07, type: authored, file: src/content/interview-loops/01-loop-map-by-role.mdx }
+  citation_backstop: manual
+los:
+  - id: LOOP-1.1
+    bloom: compare
+    statement: "Compare six role families (AI engineer, applied AI engineer, forward-deployed engineer, ML engineer, research engineer, software engineer working with AI) by the work each does and the rounds that work points its loop at."
+    anchor: role-families
+    threshold: true
+  - id: LOOP-1.2
+    bloom: analyze
+    statement: "Infer a loop's likely rounds from a posting's wording and a recruiter's description, and list the questions that replace the inference with the recruiter's own list of rounds."
+    anchor: reading-the-posting
+    threshold: true
+  - id: LOOP-1.3
+    bloom: calculate
+    statement: "Allocate a preparation budget across a loop's rounds by each round's weight times your measured gap in it, with a floor for every round and extra weight for a round that gates the rest."
+    anchor: prep-allocation
+    threshold: true
+---
+
+import YouWillLearn from '@brandon_m_behring/book-scaffold-astro/components/YouWillLearn.astro';
+import Pitfall from '@brandon_m_behring/book-scaffold-astro/components/Pitfall.astro';
+import Practice from '@brandon_m_behring/book-scaffold-astro/components/Practice.astro';
+import ScenarioQuiz from '../../components/ScenarioQuiz.tsx';
+import DatedCallout from '../../components/DatedCallout.astro';
+import allocationData from '../../data/loops_loop_map_by_role_demo.json';
+
+# The loop map by role: which rounds your loop will weight
+
+<YouWillLearn prerequisites="Chapter 0: a loop is a set of rounds, each with its own measurement and its own AI rule.">
+- The **six role families** this guide uses, what each one's work is, and which rounds that work points its loop at.
+- How to **read a posting and a recruiter's description** for the rounds you will meet, and what to ask to replace your guess with their list.
+- How to **spend preparation hours** by each round's weight times your gap in it.
+</YouWillLearn>
+
+## The candidate who prepared for the wrong loop
+
+You are applying for a role whose posting says you will sit with customers, scope their problems
+and ship systems into their production. You are a strong backend engineer, so you prepare the way
+strong backend engineers prepare: three weeks of coding problems and two of system design. You are
+ready for both.
+
+The loop has a coding screen and a design round, and two more. In one, an interviewer plays a
+customer's head of operations, who describes the problem badly and changes their mind halfway
+through. In the other, you get a vague business goal and forty-five minutes to break it into a plan
+someone could start on Monday. You have rehearsed neither. (The scenario is an illustration;
+[Chapter 10](/ai-engineering/chapters/interview-loops/fde-decomposition-and-customer-sim/) teaches
+both rounds.)
+
+Predict: **what did the posting tell you that your preparation ignored, and which of the two
+unrehearsed rounds costs you more?**
+
+<Pitfall title="Preparing for the title, not the work">
+A title is a label a company chose; the loop is built around the work. Two companies can give the
+same work different titles and the same title to different work, so "it's an engineering role, so
+I'll prepare like an engineer" prepares you for a loop you imagined. The posting describes the
+work, and the work predicts the rounds. This one said "customers" three times, and the preparation
+spent nothing on a conversation with one.
+</Pitfall>
+
+## The role families
+{/* anchor: role-families */}
+
+Titles are not standard, so this guide sorts roles by the work instead. Two dated instances show why
+a title alone is thin evidence: employers name their AI roles in different ways, and one company
+uses a single title for all its technical staff.
+
+<DatedCallout asOf="2026-02-12" source="CoderPad, State of Tech Hiring 2026" href="https://coderpad.io/survey-reports/coderpad-state-of-tech-hiring-2026/" reminder="source">
+Asked "Which AI-oriented roles are you hiring for in 2026?", the recruiters and hiring teams in
+CoderPad's State of Tech Hiring 2026 survey named AI platform engineer (40%), LLM apps engineer (22%)
+and evaluation engineer (7%). Asked which positions they expect to struggle to recruit for in 2026,
+they most often named AI/machine learning specialist (26%).
+</DatedCallout>
+
+<DatedCallout asOf="2026-12-07" accessed source="Perplexity, technical interviewing portal" href="https://interviewresources.perplexity.ai/">
+Perplexity's technical interviewing portal says Perplexity has one title for technical team members,
+Member of Technical Staff, and that each role's interview process uses a different subset of its
+round types, which include Hands-on Coding, Agentic Coding, System Design and Core Expertise. It
+says most interview loops for its technical roles also include at least one non-technical round,
+such as with a manager or a cross-functional collaborator.
+</DatedCallout>
+
+The six families below are this guide's working categories. For each: what the work is, and what
+that work points the loop at.
+
+### AI engineer
+
+Builds products on top of models: retrieval, prompts, tools, agents, the evaluation that tells you
+whether any of it works, and the plumbing that ships it. The work is design under uncertainty plus
+code that must be right, so the loop points at an **LLM system-design round**, an **eval-design
+round**, **debugging an LLM application**, and a coding round, with or without an assistant.
+
+### Applied AI engineer
+
+The same craft pointed at other companies' problems: scoping with a customer's engineers, building
+evaluation frameworks and reference architectures for them, and advising. The loop points at
+**design** and **evaluation** first, with **customer-facing judgment** close behind.
+
+<DatedCallout asOf="2026-12-07" accessed source="Anthropic, job posting" href="https://job-boards.greenhouse.io/anthropic/jobs/5432575008" reminder="source">
+A posting for Anthropic's Applied AI Engineer (Startups) role describes a trusted technical advisor
+who helps tech-forward companies build on the Claude Developer Platform, developing custom
+evaluation frameworks and scalable architectures for them, and asks for experience in a
+customer-facing or pre-sales technical role.
+</DatedCallout>
+
+### Forward-deployed engineer
+
+Embedded with a customer and accountable for the path from a fuzzy problem to a system in their
+production: discovery, scoping, building, rollout, and the feedback that comes back. The loop points
+at **turning a customer's problem into a plan** and **working with the customer** (the decomposition
+case and the customer simulation of Chapter 10), at **design**, at **debugging in production**, and
+at a coding round.
+
+<DatedCallout asOf="2026-12-07" accessed source="OpenAI, job posting" href="https://openai.com/careers/forward-deployed-engineer-(fde)-sf-san-francisco/" reminder="source">
+A posting for OpenAI's Forward Deployed Engineer role in San Francisco says FDEs lead end-to-end
+deployments of frontier models with strategic customers; own discovery, technical scoping, system
+design, build and production rollout; and measure success through production adoption, measurable
+workflow impact and eval-driven feedback. It requires travel of up to 50%.
+</DatedCallout>
+
+<DatedCallout asOf="2026-12-07" accessed source="Palantir, job posting" href="https://jobs.lever.co/palantir/7ea66860-ae93-4139-9388-b7284cb33f37" reminder="source">
+A posting for Palantir's Forward Deployed Software Engineer role says Palantir pioneered the
+position by embedding engineers directly with its customers, that FDSEs work side by side with
+customers to understand their toughest issues, and lists engaging with customer stakeholders, from
+technical teams to executives, among the work.
+</DatedCallout>
+
+One caution belongs here. None of the company pages behind this guide publishes a loop for this
+role, and none describes a decomposition round or a customer role-play for engineers. The weights
+the table below gives this family are inferred from the work the postings describe. Ask whether
+your loop has such a round before you spend hours on it.
+
+### ML engineer
+
+Trains, evaluates, ships and maintains models and the data pipelines that feed them. The loop points
+at **coding**, at **design** (of a learning system, which overlaps with the LLM design round), at
+**evaluation**, and at a **deep dive** on models you have built.
+
+<DatedCallout asOf="2026-12-07" accessed source="GitLab Handbook, ML Engineering job family" href="https://handbook.gitlab.com/job-families/engineering/development/data-science/machine-learning/">
+GitLab's Machine Learning Engineering job-family page says its ML engineers develop and implement
+models for experimental, beta and generally available AI features. It lists an
+individual-contributor hiring process of a short technical questionnaire, a 30-minute
+technical-recruiter screen, a 90-minute technical interview with a backend engineer, and 60-minute
+interviews with a backend engineering manager and with the director of engineering.
+</DatedCallout>
+
+### Research engineer
+
+Builds the code research runs on: training and evaluation infrastructure, performance work,
+experiments that have to be correct at scale. The line between engineer and researcher can be
+thin. The loop points at **coding**, which the work needs to be correct and fast, at **debugging and
+performance**, and at a **deep dive** on past work in which you are expected to be precise.
+
+<DatedCallout asOf="2026-12-07" accessed source="Anthropic, careers page" href="https://www.anthropic.com/careers">
+Anthropic's careers page says engineers there do lots of research and researchers do lots of
+engineering, tells candidates with an engineering background to apply as engineers because they
+will perform better in the interviews, and says about half its technical staff had no prior ML
+experience.
+</DatedCallout>
+
+### Software engineer working with AI
+
+A product or platform engineer whose daily tools now include assistants and agents. The loop is
+the familiar set of coding, system design and behavioral rounds, and the change is inside it: the
+AI rule is set round by round, so the same loop can hold an **AI-free round** and an **agentic
+coding round**.
+
+<DatedCallout asOf="2026-12-07" accessed source="Databricks, engineering interview prep guide (PDF)" href="https://www.databricks.com/sites/default/files/2025-04/engineering-careers-site-interview-prep-april-2025-002.pdf">
+The engineering interview-prep guide linked from Databricks's careers page, a PDF filed in April
+2025, says the back-end software engineer full panel combines four to six one-hour interviews drawn
+from Coding, Algorithms, System Programming, Architecture, Domain Deep Dive and Cross-Functional.
+</DatedCallout>
+
+### The map: rounds by role
+
+**This table is this guide's synthesis.** It infers each round's weight from the work each family
+does, as the postings and careers pages above describe it. None of the company pages behind this
+guide publishes a matrix of rounds by role. Use the table to form a first guess about your loop;
+the recruiter's list of rounds replaces it.
+
+Legend: **core**, the role's work centres on what the round measures; **likely**, the work needs
+it regularly; **possible**, the work touches it, so prepare if your loop names it; **ask**, it
+depends on the company more than the role, so find out before you prepare.
+
+| Round | AI eng. | Applied AI | Forward-deployed | ML eng. | Research eng. | SWE with AI |
+|---|---|---|---|---|---|---|
+| [Agentic coding](/ai-engineering/chapters/interview-loops/agentic-coding-round/) (3) | likely | possible | likely | possible | possible | likely |
+| [AI-free coding](/ai-engineering/chapters/interview-loops/the-ai-free-round/) (4) | likely | likely | likely | likely | **core** | **core** |
+| [Take-home and defense](/ai-engineering/chapters/interview-loops/take-home-and-defense/) (5) | possible | possible | possible | possible | possible | possible |
+| [AI-conducted interview](/ai-engineering/chapters/interview-loops/ai-conducted-interviews/) (6) | ask | ask | ask | ask | ask | ask |
+| [LLM system design](/ai-engineering/chapters/interview-loops/llm-system-design-round/) (7) | **core** | **core** | likely | likely | possible | possible |
+| [Eval design](/ai-engineering/chapters/interview-loops/eval-design-round/) (8) | likely | **core** | likely | likely | possible | ask |
+| [Debugging an LLM app](/ai-engineering/chapters/interview-loops/debug-the-llm-app-round/) (9) | likely | possible | likely | possible | likely | possible |
+| [Decomposition and customer simulation](/ai-engineering/chapters/interview-loops/fde-decomposition-and-customer-sim/) (10) | ask | likely | **core** | ask | ask | ask |
+| [Deep dive and behavioral](/ai-engineering/chapters/interview-loops/deep-dive-and-behavioral/) (11) | likely | likely | likely | likely | **core** | likely |
+
+Two rows deserve a word. The take-home row reads "possible" for every role because whether a loop
+uses a take-home is a company's choice more than a role's. The AI-conducted row reads "ask" for the
+same reason: an AI interviewer is a format a company can put at the front of any loop. And for a
+software engineer, "possible" on LLM system design means the LLM version; a general system-design
+round is likely.
+
+## Reading the posting and the recruiter's description
+{/* anchor: reading-the-posting */}
+
+A posting is the company's description of the work, written before anyone designed your loop, and
+it predicts the loop better than the title does. Read it for verbs and objects, not adjectives.
+
+| The posting says something like | Expect a round on | Chapter |
+|---|---|---|
+| discovery, scoping with customers, stakeholders, travel to customer sites | turning a customer's problem into a plan; working with the customer | [10](/ai-engineering/chapters/interview-loops/fde-decomposition-and-customer-sim/) |
+| evaluation frameworks, eval-driven, measuring quality | designing an evaluation | [8](/ai-engineering/chapters/interview-loops/eval-design-round/) |
+| architectures, production LLM systems, retrieval, agents | LLM system design | [7](/ai-engineering/chapters/interview-loops/llm-system-design-round/) |
+| production rollout, incidents, on-call, reliability | debugging a deployed system | [9](/ai-engineering/chapters/interview-loops/debug-the-llm-app-round/) |
+| ship quickly with AI tools, agentic workflows | the agentic coding round | [3](/ai-engineering/chapters/interview-loops/agentic-coding-round/) |
+| fundamentals, performance, systems programming | unaided coding and code reading | [4](/ai-engineering/chapters/interview-loops/the-ai-free-round/) |
+| research, publications, experiments | a deep dive on your past work | [11](/ai-engineering/chapters/interview-loops/deep-dive-and-behavioral/) |
+
+Then count. A posting that mentions customers in four of its eight bullets is telling you where the
+weight is. A requirement that appears once, at the end, under "nice to have", is not.
+
+The posting gives you a hypothesis. The recruiter's description replaces it. When the recruiter
+first describes the process, ask for five things in writing, per round: its **name and order**, its
+**format** (live, take-home, AI-conducted, onsite), its **length**, **who runs it** (an engineer, a
+manager, a customer-facing colleague, a platform), and **what a strong performance looks like** in
+their words. The sixth thing, each round's AI rule, is
+[Chapter 2](/ai-engineering/chapters/interview-loops/rules-of-the-round/)'s subject.
+
+<DatedCallout asOf="2026-12-07" accessed source="OpenAI, interview guide" href="https://openai.com/interview-guide/">
+OpenAI's interview guide says its skills-based assessment formats vary by team and may include pair
+coding interviews, take-home projects and technical tests; that a candidate may complete more than
+one depending on the role; and that final interviews typically run four to six hours with four to
+six people over one to two days, focused on the candidate's area of expertise.
+</DatedCallout>
+
+Two habits keep the inference honest. First, **don't import a round from another role's loop**. A
+role-play you read about may belong to a sales or go-to-market loop, not an engineering one.
+
+<DatedCallout asOf="2026-12-07" accessed source="Mistral AI, careers page" href="https://mistral.ai/careers">
+Mistral AI's careers page says that for science, product and engineering roles the process is an
+intro conversation, a series of technical exercises (typically two to five) designed to reflect real
+challenges, and a final values conversation, and that it always conducts reference checks before an
+offer. It lists a business case or role play as a possible exercise for its GTM and corporate roles;
+for science, product and engineering roles it lists technical exercises instead.
+</DatedCallout>
+
+Second, **write the guess down before you ask**. Compare it with the recruiter's list when it
+arrives. Where they differ, the list wins, and the difference tells you which of your reading habits
+to fix before the next posting.
+
+## Spending your preparation hours
+{/* anchor: prep-allocation */}
+
+You have a budget: hours between now and the loop. The question is where they go. A rule that holds
+up: spend on each round in proportion to its **weight** times your **gap** in it, after giving every
+round a **floor**.
+
+- **Weight** is how much the round decides. Give 3 to a round that gates the rest (fail the screen
+  and the onsite never happens) and to a round the posting's work centres on; 2 to a round the work
+  clearly needs; 1 to a round that is one voice among several.
+- **Gap** is how far you are from a strong performance, measured, not felt. Do one cold, timed
+  attempt at each round, score it on the four dimensions, and set the gap from 0 (would pass as is)
+  to 3 (could not finish it).
+- **Floor** is the minimum every round gets, about one timed mock, because a gap you have not
+  measured is a guess and a round you skip entirely is the one that surprises you.
+
+With a budget of $B$ hours across $n$ rounds and a floor of $f$ hours each, round $r$ gets
+
+$$
+h_r = f + (B - n f)\,\frac{w_r\, g_r}{\sum_s w_s\, g_s}
+$$
+
+that is: the floor, plus its share of the remaining hours, where its share is its weight $w_r$ times
+its gap $g_r$ divided by the sum of weight times gap over all rounds $s$.
+
+A worked example. An applied AI candidate, strong at coding and at talking to customers, has never
+designed an evaluation. The posting stresses evaluation frameworks. The budget is 25 hours over five
+rounds, with a floor of one hour each, which leaves 20 to share.
+
+| Round | Weight $w$ | Gap $g$ | $w \times g$ | Hours |
+|---|---|---|---|---|
+| Coding screen, no assistant (a gate) | 3 | 1 | 3 | 1 + 3 = 4 |
+| LLM system design | 2 | 2 | 4 | 1 + 4 = 5 |
+| Eval design (the posting stresses it) | 3 | 3 | 9 | 1 + 9 = 10 |
+| Customer simulation | 2 | 1 | 2 | 1 + 2 = 3 |
+| Deep dive and behavioral | 1 | 2 | 2 | 1 + 2 = 3 |
+| **Total** | | | **20** | **25** |
+
+Because the weighted gaps sum to 20, exactly the hours left after the floors, each round's hours are
+its floor plus its weight times its gap. Read what the rule did. The largest gap on a heavily
+weighted round takes 40% of the budget. The coding screen, where the gap is small, still gets four
+hours, because failing it ends the loop. The customer simulation, a strength, gets three: enough to
+confirm it.
+
+The formula is a starting allocation, not a verdict. Three adjustments keep it honest:
+
+1. **Re-measure after the first week.** Gaps close unevenly; a second timed attempt resets $g$, and
+   the remaining hours follow.
+2. **Don't spend on a round you haven't confirmed.** A round you inferred from the posting gets its
+   floor until the recruiter's list confirms it.
+3. **Weigh what a gap costs to close.** A gap that needs months (depth in a research area) may not
+   close in two weeks; put the hours where they move the score.
+
+Practise the allocation. Each item is an authored role and loop, not a real company's:
+**decide where the hours go before you reveal the answer.**
+
+<ScenarioQuiz client:visible data={allocationData} />
+
+<Practice id="map-and-allocate" difficulty={3}>
+A posting (an illustration, not a real one) says: "You'll work with our enterprise customers to
+design, build and evaluate LLM-based assistants, from the first scoping call to production. You'll
+own evaluation, iterate on prompts and retrieval with customer data, and debug production issues
+alongside the customer's team. Travel up to 30%." The recruiter's note: "Four rounds: a 45-minute
+coding screen without AI, a 90-minute build with our assistant, a system design round, and a
+customer conversation with a solutions engineer."
+
+Your measured gaps, from one cold attempt each: coding screen 1, build 1, design 2, customer
+conversation 3. You have 15 hours. Name the role family, set the weights, allocate the hours with a
+one-hour floor, and write the one question you would send the recruiter.
+
+<details>
+<summary>One defensible answer</summary>
+
+- **Family:** forward-deployed (embedded with customers from scoping to production), with an
+  applied AI engineer's emphasis on evaluation.
+- **Weights:** coding screen 3 (a gate); build 2 (the work needs it); design 3 (the posting's
+  "design, build and evaluate" centres on it); customer conversation 3 ("customers", "scoping
+  call", "alongside the customer's team", travel).
+- **Allocation:** weighted gaps are 3, 2, 6 and 9, summing to 20. After four one-hour floors, 11
+  hours remain, shared in proportion: screen 1 + 1.65, build 1 + 1.1, design 1 + 3.3, customer
+  conversation 1 + 4.95. Rounded to half hours: **2.5, 2, 4.5 and 6**, which is 15.
+- **The gap the list exposes:** the posting says "own evaluation", and no round is named for it.
+  Evaluation questions will probably surface inside the design round or the customer conversation,
+  so spend part of the design hours on evaluation design (Chapter 8).
+- **The question:** "Will evaluation be covered in a round of its own, or within the design round or
+  the customer conversation? And who plays the customer: a solutions engineer in role, or a
+  conversation about a real past customer of mine?"
+</details>
+</Practice>
+
+## How this is graded
+
+**Trade-off Awareness is this chapter's weighted dimension.** Preparation time is finite, and every
+hour on one round is an hour not spent on another; the chapter's judgment is that allocation.
+
+- **Technical Correctness**: you map a posting's work to the right rounds and chapters, and you do
+  not import a round from another role's loop.
+- **Trade-off Awareness** *(weighted)*: you spend hours by weight times gap, protect the rounds that
+  gate the rest, and can say which rounds you are deliberately preparing less, and why.
+- **Evaluation Rigor**: your gaps come from a timed attempt scored on the rubric, not from how a
+  topic feels, and you re-measure before you reallocate.
+- **Communication**: you can tell a recruiter which rounds you expect and why, and ask them to
+  correct the list in writing.
+
+### Industry variation
+
+- **Startups**: titles stretch, and one person may do two families' work, so a loop can combine
+  rounds from both. Read the posting's bullets, not the title, and expect fewer, broader rounds.
+- **Enterprise and regulated**: postings tend to name the domain and its constraints; expect a deep
+  dive or a design round set in that domain, and give the domain's vocabulary some of your hours.
+- **Big tech**: loops for a job family may share most rounds, and the role shows in one or two of
+  them. Find out which round is the role-specific one and weight it.
+- **Frontier labs**: the line between engineer and researcher can be thin, and the deep dive on
+  your own work may be precise and long. Decide which track to apply for from your background, and
+  ask if unsure.
+
+## Stretch: find the rules before you prepare
+
+You now have a loop map and an hours plan, and both rest on something you have not checked. Each
+round's hours assume you know how the round will be run, including whether an assistant is allowed,
+required or forbidden. An hour of agentic practice for a round that turns out to be AI-free is an
+hour spent on the wrong measurement. Before the next chapter, take your map and mark each round's AI
+rule as **known, in writing**, **inferred**, or **unknown**. Count the unknowns.
+
+Next: **Chapter 2, rules of the round**: the kinds of AI rule, how to ask for each round's rule
+before the day, what companies and platforms say they check, and how to disclose the AI use a round
+allows.

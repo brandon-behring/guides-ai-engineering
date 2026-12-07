@@ -1,0 +1,71 @@
+{
+  "name": "Where do the hours go?",
+  "note": "Each item is an authored role and loop, not a real company's. Pick where the preparation hours should go; the explanation applies weight times gap, with a floor for every round.",
+  "items": [
+    {
+      "id": "customer-case-gap",
+      "prompt": "Role: an engineer embedded with customers, owning delivery from discovery to production. Loop: a coding screen, a system design round, a customer case with a solutions lead, and a hiring-manager conversation. You code every day and have never run a discovery conversation. Where do the most hours go?",
+      "candidates": [
+        "The customer case: the work centres on it, and it is your largest gap",
+        "The coding screen: it comes first, so it decides everything after it",
+        "System design: it is the round that takes the longest to improve",
+        "An even split: four rounds, so a quarter of the hours to each"
+      ],
+      "correct": "The customer case: the work centres on it, and it is your largest gap",
+      "explanation": "Hours follow weight times gap. The role's work is customer-facing, so the customer case carries weight, and it is the round you have never practised. The screen is a gate and deserves a floor, but your gap there is small. An even split spends hours where you are already ready.",
+      "principle": "Spend where a round's weight and your gap are both high, with a floor for gates."
+    },
+    {
+      "id": "unaided-gate",
+      "prompt": "Role: research engineer on a training-infrastructure team. Loop: a 60-minute coding screen with no assistant, a performance take-home, a review of the take-home, and a deep dive on a past project. You have worked with a coding agent every day for a year and present your projects well.",
+      "candidates": [
+        "The unaided screen: it gates the rest, and a year of delegating can widen the gap",
+        "The deep dive: a research loop is decided by how you present past work",
+        "The take-home: it is the longest piece of work in the whole loop",
+        "Nothing yet: hours spent before the take-home arrives are wasted"
+      ],
+      "correct": "The unaided screen: it gates the rest, and a year of delegating can widen the gap",
+      "explanation": "The screen gates everything after it and measures the skill a year of delegating can let slip, so measure that gap with a timed attempt and fund it. The deep dive matters, but it is a stated strength; the take-home's length is not its weight; and waiting spends nothing on the round that comes first.",
+      "principle": "A gate you might fail outweighs a strength you might polish."
+    },
+    {
+      "id": "unmeasured-strength",
+      "prompt": "You plan zero hours for the behavioral round because you have always done well in conversation. You have not told a project story out loud in two years. What should the plan do?",
+      "candidates": [
+        "Give it a floor: one timed mock, since the gap is a guess until measured",
+        "Leave it at zero: hours belong only on the rounds where you are weak",
+        "Move most hours to it: a conversation cannot be rehearsed at the last minute",
+        "Write the stories down, and skip rehearsing them out loud"
+      ],
+      "correct": "Give it a floor: one timed mock, since the gap is a guess until measured",
+      "explanation": "Weight times gap needs a gap, and yours is a memory, not a measurement. One timed mock, out loud, costs about an hour and tells you whether the round needs more. Writing the stories helps, but the round is spoken, and moving most hours there would starve the rounds you know are weak.",
+      "principle": "Every round gets a floor; a gap you have not measured is a guess."
+    },
+    {
+      "id": "novelty-not-weight",
+      "prompt": "The posting says the role builds evaluation frameworks with customers. The recruiter lists four rounds: coding with the provided assistant, a technical deep dive on evaluation, system design, and a values conversation. Your plan puts most hours on the coding round because agentic coding is the format you have practised least. Change it?",
+      "candidates": [
+        "Yes: the work and the loop both point at evaluation, so move hours there",
+        "No: the newest format is the one where interviewers find the most gaps",
+        "No: good system-design preparation already covers evaluation questions",
+        "Yes: drop the coding round entirely and give everything to evaluation"
+      ],
+      "correct": "Yes: the work and the loop both point at evaluation, so move hours there",
+      "explanation": "Weight comes from the work and the loop, and both name evaluation; novelty is not weight. Evaluation design has its own questions that general design practice does not reach. The coding round keeps its floor, and more if your timed attempt shows a gap, but it should not take most of the hours.",
+      "principle": "Let the posting and the recruiter's list set the weights, not novelty."
+    },
+    {
+      "id": "no-list-yet",
+      "prompt": "You have a vaguely worded posting and no list of rounds from the recruiter yet. You have 20 hours over two weeks. What do you do first?",
+      "candidates": [
+        "Ask the recruiter for the rounds before committing most of the hours",
+        "Spread the 20 hours evenly across every round type in this guide",
+        "Spend them all on coding, since a coding round is in every loop",
+        "Infer the loop from the job title and commit the hours to that plan"
+      ],
+      "correct": "Ask the recruiter for the rounds before committing most of the hours",
+      "explanation": "Weights come from the loop, and you do not have it yet. One message gets the list. Meanwhile, a cold, timed attempt at a coding problem and at a project story measures gaps you will need either way. Spreading hours over every round type, or betting them on one, spends them before you know what is in the loop.",
+      "principle": "Get the list of rounds before you allocate most of the hours."
+    }
+  ]
+}

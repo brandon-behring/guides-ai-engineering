@@ -1,0 +1,464 @@
+---
+title: "Rules of the round: find out, in writing, before the day"
+slug: rules-of-the-round
+part: 5
+chapter: 2
+description: "One candidate assumes yesterday's AI rule carries over; another is too unsure to use a tool the round allowed. An assumed rule costs as much as a broken one. This chapter sorts AI rules into five kinds, shows how to ask for each round's rule in writing before the day and what to do when it is still unclear, sets out what companies and platforms say they check and the consequences they state, and shows how to disclose the AI use a round allows."
+freshness: literature-survey
+volatility: feature-surface
+last_verified: 2026-12-07
+tags: [interview-loops, ai-policy, integrity, disclosure, communication]
+sources:
+  - { tier: T1, url: "https://interviewresources.perplexity.ai/hands-on-coding/", label: "Perplexity — Hands-on coding interview: candidate guide (undated; accessed 2026-12-07)" }
+  - { tier: T1, url: "https://www.metacareers.com/hiring-process/", label: "Meta Careers — Hiring process (undated; accessed 2026-12-07)" }
+  - { tier: T1, url: "https://www.appliedintuition.com/engineering-blog/hiring-engineers-age-of-agents", label: "Applied Intuition — Hiring engineers for the age of agents (2026-07-22)" }
+  - { tier: T1, url: "https://www.redhat.com/en/jobs/ai-usage-guidelines", label: "Red Hat — AI usage guidelines for job candidates (undated; accessed 2026-12-07)" }
+  - { tier: T1, url: "https://www.anthropic.com/candidate-ai-guidance", label: "Anthropic — Guidance on candidates' AI usage (updated 2025-07-10)" }
+  - { tier: T1, url: "https://openai.com/interview-guide/", label: "OpenAI — Interview guide (undated; accessed 2026-12-07)" }
+  - { tier: T1, url: "https://newrelic.com/about/interview-process", label: "New Relic — A transparent guide to our interview process (undated; accessed 2026-12-07)" }
+  - { tier: T1, url: "https://coderpad.io/resources/docs/for-candidates/interview-preparation-guide/", label: "CoderPad — Interview preparation guide for candidates (updated 2026-10-16)" }
+  - { tier: T1, url: "https://www.codility.com/why-codility/integrity/", label: "Codility — Coding assessment proctoring and AI use signals (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://hackerrank-knowledge-base.help.usepylon.com/articles/5663779659-proctor-mode", label: "HackerRank Knowledge Base — Proctor Mode (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://coderpad.io/resources/docs/cheating-prevention-in-interview/", label: "CoderPad — Cheating prevention and detection in Interview (updated 2026-10-16)" }
+  - { tier: T1, url: "https://interviewresources.perplexity.ai/", label: "Perplexity — Technical interviewing portal (undated; accessed 2026-12-07)" }
+  - { tier: T1, url: "https://www.aboutwayfair.com/ai-guidelines", label: "Wayfair — AI guidelines (undated; accessed 2026-12-07)" }
+  - { tier: T1, url: "https://about.gitlab.com/jobs/ai-interview-process/", label: "GitLab — Using AI in the interview process (undated; accessed 2026-12-07)" }
+  - { tier: T1, url: "https://careers.datadoghq.com/candidate-experience/interviewing-at-datadog-ai-guidelines/", label: "Datadog Careers — Interviewing at Datadog: AI guidelines (updated 2026-05-13)" }
+draft: true
+mode: tutorial
+target: transfer
+ordering: problem-first
+commitment: long-lived
+paradigms: [default]
+research_debt_addressed: |
+  Candidates learn "the company's AI policy" once and carry it from round to round, or freeze and
+  leave an allowed tool untouched. The published rules this guide collects are set per round, come
+  in a few recognisable kinds, carry stated checks and consequences, and often ask the candidate to
+  say how AI was used. This chapter gives a vocabulary for the kinds of rule, a procedure for
+  getting each round's rule in writing before the day (with accommodations, and a fallback for the
+  day itself), an account of what companies and platforms say they check and do, limited to rules
+  and consequences, and a way to disclose AI use that a reviewer can read.
+task_classes: [interview-strategy, integrity, communication]
+provenance:
+  ai_tools: ["Claude Opus 5.5 (Anthropic)"]
+  audit_history:
+    - { date: 2026-12-07, type: authored, file: src/content/interview-loops/02-rules-of-the-round.mdx }
+  citation_backstop: manual
+los:
+  - id: LOOP-2.1
+    bloom: analyze
+    statement: "Classify a round's AI rule as one of five kinds (AI-free, the provided tool only, any tool, allowed with disclosure, no written rule) and state what it permits, what it forbids and what it leaves to ask."
+    anchor: kinds-of-rule
+    threshold: true
+  - id: LOOP-2.2
+    bloom: design
+    statement: "Write a per-round rules question to a recruiter before the day, including any accommodation, and state what to do when a round's rule is still unclear when it starts."
+    anchor: how-to-ask
+    threshold: true
+  - id: LOOP-2.3
+    bloom: explain
+    statement: "Explain what companies and platforms say they check (identity, proctoring, recorded sessions, flagged actions) and the consequences they state, and why a flag is a question to answer rather than a verdict."
+    anchor: integrity-and-consequences
+    threshold: true
+  - id: LOOP-2.4
+    bloom: design
+    statement: "Write a disclosure note that quotes the round's rule and says what you delegated to AI, what you did yourself, and how you checked the result."
+    anchor: disclosure
+    threshold: true
+---
+
+import YouWillLearn from '@brandon_m_behring/book-scaffold-astro/components/YouWillLearn.astro';
+import Pitfall from '@brandon_m_behring/book-scaffold-astro/components/Pitfall.astro';
+import Practice from '@brandon_m_behring/book-scaffold-astro/components/Practice.astro';
+import ScenarioQuiz from '../../components/ScenarioQuiz.tsx';
+import DatedCallout from '../../components/DatedCallout.astro';
+import rulesData from '../../data/loops_rules_of_the_round_demo.json';
+
+# Rules of the round: find out, in writing, before the day
+
+<YouWillLearn prerequisites="Chapter 0 (the rule is set per round) and Chapter 1 (your loop map, with each round's rule marked known, inferred or unknown).">
+- The **five kinds of AI rule**, what each permits and forbids, and what each leaves for you to ask.
+- **How to ask**: in writing, per round, before the day, including accommodations, and what to do when a rule is still unclear when the round starts.
+- What companies and platforms say they **check**, the **consequences** they state, and how to **disclose** the AI use a round allows.
+</YouWillLearn>
+
+## Two candidates, two costs
+
+The first candidate has a loop with a build round on Tuesday and a live coding round on Thursday.
+Tuesday's instructions said to use the environment's assistant, and they used it well. On Thursday
+the editor looks the same, an assistant panel sits in the corner, and nobody mentions it. They open
+it to draft a helper function. Twenty minutes later the interviewer asks where the helper came from.
+
+The second candidate's confirmation email says the environment's assistant may be used in their
+round. They read "may" as a trap, leave the assistant closed and type everything themselves. They
+finish half the task. The interviewer, who planned to watch how they direct and check the assistant,
+has nothing of that kind to grade.
+
+(Both are illustrations, not accounts of real candidates.)
+
+Predict: **what does each candidate's assumption cost, and which cost is harder to recover from in
+the room?**
+
+<Pitfall title="Silence is not permission, and permission is not a trap">
+Both candidates assumed. The first assumed that Tuesday's rule carried over to Thursday; the second
+assumed that a stated permission meant less than it said. The first now faces an integrity question
+mid-round, and the consequences companies state for breaking a round's rule can end a candidacy. The
+second loses the evidence the round was built to collect, which no answer afterwards gives back.
+The fix for both is the same and unglamorous: ask, per round, in writing, before the day.
+</Pitfall>
+
+## Five kinds of rule
+{/* anchor: kinds-of-rule */}
+
+Every AI rule you meet is one of five kinds, or a combination of them. Name the kind first; it tells
+you what to ask next.
+
+| Kind | What it allows | What it forbids | What is left to ask |
+|---|---|---|---|
+| **AI-free** | Your own work; sometimes named reference material | Any assistant, including one built into the environment | Exactly which references, if any, are allowed |
+| **The provided tool only** | The assistant built into the round's environment | Your own assistants, other windows, other devices | What the assistant can see; whether to narrate its use |
+| **Any tool** | The assistants and frameworks you choose | Whatever the instructions still exclude | What happens after the build; what to disclose |
+| **Allowed with disclosure** | AI use, if you say how you used it | Use you did not disclose | When, where and in what form to disclose |
+| **No written rule** | Nothing you can rely on | Nothing you can rely on | The rule itself |
+
+### AI-free
+
+An AI-free round is built to see what you can do unaided (Chapter 4). Read its fine print anyway:
+some AI-free rules carry narrow exceptions, and the exceptions are stated precisely, with limits.
+
+<DatedCallout asOf="2026-12-07" accessed source="Perplexity, hands-on coding candidate guide" href="https://interviewresources.perplexity.ai/hands-on-coding/">
+Perplexity's technical interviewing portal says it does not allow AI or other outside assistance in
+hands-on coding interviews, with two exceptions: candidates may refer to online language
+documentation, and may ask an AI tool questions about their language's libraries, but should not ask
+the tool to produce any significant part of their answer. It says a breach is treated as an
+integrity violation.
+</DatedCallout>
+
+### The provided tool only
+
+The environment gives you an assistant, and that assistant is the only one allowed. A second window
+with your own assistant is outside the rule even though the one inside is allowed. The question this
+kind leaves open is practical: what can the provided assistant see (one file, the repository), and
+does the interviewer want you to say what you are asking it as you go?
+
+<DatedCallout asOf="2026-12-07" accessed source="Meta Careers, hiring process" href="https://www.metacareers.com/hiring-process/">
+Meta's hiring-process FAQ says candidates use the built-in AI assistant in CoderPad, with Claude,
+ChatGPT, Gemini and Meta's models to choose from; that design interviews are held in CoderPad with
+Mermaid Markdown and the same assistant; and that no outside AI tools or assistance are authorized,
+only the tools in the interview environment.
+</DatedCallout>
+
+### Any tool
+
+The round lets you bring your own assistants and frameworks. The rule on tools is loose because the
+measurement has moved to what you built and how you account for it: expect a demo, a review or a
+defense round after the build (Chapter 5), and expect to be asked how you used the tools.
+
+<DatedCallout asOf="2026-07-22" source="Applied Intuition engineering blog" href="https://www.appliedintuition.com/engineering-blog/hiring-engineers-age-of-agents">
+In a July 2026 post, Applied Intuition says it kept a 45-minute technical phone screen with no AI,
+because engineers remain responsible for every line in its codebase, and changed its onsite to a
+45-minute system design question followed by two hours to build a prototype with any AI model and
+framework, then a demo to a panel of engineers. It says it trialled the format in over
+30 onsite interviews.
+</DatedCallout>
+
+The same company, two rounds, two kinds of rule: the screen is AI-free and the build allows any tool.
+
+### Allowed with disclosure
+
+This kind makes silence the violation. Using the tool is fine; using it without saying so is not.
+Find out when the disclosure is due (before you start, as you go, or at the end), where (out loud, in
+a README, in a form), and how much detail is wanted.
+
+<DatedCallout asOf="2026-12-07" accessed source="Red Hat, AI usage guidelines for job candidates" href="https://www.redhat.com/en/jobs/ai-usage-guidelines">
+Red Hat's guidance for job candidates says no AI tools are acceptable in business or panel
+interviews; that some teams allow AI-assisted tooling in technical interviews, so candidates should
+check with the interviewer and disclose the tool, and how it is assisting, upfront; and that using
+such tooling without confirming it is permitted is not acceptable.
+</DatedCallout>
+
+### No written rule
+
+Nothing in writing does not mean anything goes. Treat it as a question, and ask it. Where a company
+publishes a default, read what the default says about silence. The defaults quoted in this chapter
+treat silence as no AI unless the company says otherwise. Do not carry that reading to a company
+whose page you have not read; ask.
+
+<DatedCallout asOf="2025-07-10" source="Anthropic, candidate AI guidance" href="https://www.anthropic.com/candidate-ai-guidance">
+Anthropic's candidate AI guidance says candidates complete take-home assessments without Claude and
+do live interviews without AI assistance unless Anthropic indicates otherwise, says Anthropic will be
+clear when AI is allowed, and lists having Claude write your code when it has not been explicitly
+allowed as not allowed.
+</DatedCallout>
+
+## How to ask
+{/* anchor: how-to-ask */}
+
+A good rules question has four properties.
+
+- **In writing.** A rule you heard on a call is a rule you will misremember under stress, and a
+  written answer is your record of what you were told.
+- **Per round.** "What is your AI policy?" gets one answer for a loop that has several rules. Name
+  each round and ask about each.
+- **Before the day.** The recruiter can find out from the people who run the round. On the day, the
+  answer has to come from whoever is in front of you, in the minutes you would rather spend working.
+- **Specific.** Name what you would actually use: the environment's assistant, your own, a coding
+  agent with access to the repository, documentation, search.
+
+The [round-rules checklist](https://github.com/brandon-behring/guides-ai-engineering/blob/main/companion/interview-loops/round-rules-checklist.md)
+turns this into one block per round: AI use, environment, what is graded, and accommodations. Fill
+it in when the schedule arrives, and send the questions you cannot answer from the written
+instructions. Here is an illustration of such a message, in a candidate's words:
+
+> Thanks for the schedule. Before I prepare, could you confirm the AI rules for each round?
+> 1. Coding screen: is any AI assistant allowed, including one built into the editor? Is language
+>    documentation allowed?
+> 2. Build session: may I use my own assistant, or only the one provided? Will the interviewer see
+>    my prompts, and should I talk through how I use it?
+> 3. Design round: whiteboard or shared document? Is any AI use expected?
+> 4. Do any rounds ask for ID, a camera or a full-screen share?
+>
+> I'd also like to arrange an accommodation for the coding screen. Who is the right person to
+> discuss it with?
+
+<DatedCallout asOf="2026-12-07" accessed source="OpenAI, interview guide" href="https://openai.com/interview-guide/">
+OpenAI's interview guide says expectations for AI and other tools vary by interview, with some
+formats intentionally allowing them and others designed to assess independent problem-solving
+without AI tools; that its preparation materials explain what is allowed; and that a candidate who
+is unsure should ask the recruiter before the interview.
+</DatedCallout>
+
+The rule can also arrive late, attached to the round itself.
+
+<DatedCallout asOf="2026-12-07" accessed source="New Relic, interview process" href="https://newrelic.com/about/interview-process">
+New Relic's interview-process page allows AI on take-homes as on the job unless the assignment
+prohibits it; allows AI in live assessments only when the interviewer or recruiter permits it for
+that exercise, telling candidates in the calendar invite or during the session; asks candidates in
+doubt to disclose real-time AI use; and prohibits generating answers or code with AI in a live
+interview unless permitted, and candidates' own AI recording or transcription tools.
+</DatedCallout>
+
+So read the calendar invite and the round's opening instructions as closely as the recruiter's
+email.
+
+### When the rule is still unclear on the day
+
+Ask the interviewer in the first minute, before you touch anything: "Before I start, I'd like to
+confirm: is the assistant in this editor allowed in this round, and is documentation allowed?"
+Until they answer, follow the stricter reading. If their answer differs from what you were told in
+writing, say so, follow the stricter of the two unless they confirm the change explicitly, and tell
+the recruiter afterwards.
+
+<DatedCallout asOf="2026-10-16" source="CoderPad, interview preparation guide" href="https://coderpad.io/resources/docs/for-candidates/interview-preparation-guide/" reminder="source">
+CoderPad's preparation guide for Interview candidates says that if the interviewer turns it on, the
+candidate has access to ChatGPT under the AI Assist tab, and tells candidates to consult the
+interviewer about what is and is not acceptable use.
+</DatedCallout>
+
+If you slip, and use something the round does not allow, say so at once. Telling the interviewer
+yourself is a different event from being asked about it.
+
+### Accommodations
+
+Ask early, through the recruiter, in writing. Name the round and what you need: more time, a
+different medium, breaks, a screen reader that works with the environment. An accommodation can
+change a round's format, and a changed format raises the rules question again: if a live round
+becomes a written one, ask whether its AI rule changes too.
+
+## Integrity and identity checks
+{/* anchor: integrity-and-consequences */}
+
+Rules come with checks and with consequences. This section describes both as companies and
+platforms state them, and nothing else. Read it for two practical reasons: what is checked tells you
+what you will be asked to consent to and set up before the round (an ID, a camera, a full-screen
+share, one monitor), and what the consequences are tells you what a misunderstanding can cost, which
+is the case for asking.
+
+<DatedCallout asOf="2026-12-07" accessed source="Codility, integrity page" href="https://www.codility.com/why-codility/integrity/" reminder="source">
+Codility's integrity page lists the signals it gives reviewers, depending on the assessment type and
+configuration: identity verification (a photo ID matched to the person taking the assessment);
+proctoring (snapshots or a recording in Screen, a recording and transcript in Interview); behavioral
+signals (browser absence, tab switching, paste volume and typing patterns); a flag, where enabled,
+for an external AI agent controlling the assessment; and a similarity check against other submissions
+and solutions found online. It says reports show a deterministic integrity risk rating of None, Low,
+Moderate or High; that it never rejects candidates automatically and no single signal proves
+misconduct; and that when outside tool use is flagged, a reviewer assesses the evidence against the
+assessment rules, which define permitted AI use and are shown before the candidate starts. It says
+it records candidates only when the hiring team enables proctoring for that assessment, that
+candidates are told before they begin, and that proctoring recordings are retained for 30 days.
+</DatedCallout>
+
+<DatedCallout asOf="2026-12-07" accessed source="HackerRank Knowledge Base, Proctor Mode" href="https://hackerrank-knowledge-base.help.usepylon.com/articles/5663779659-proctor-mode" reminder="source">
+HackerRank's Proctor Mode documentation says that before the test candidates must review and
+acknowledge a list of prohibited actions and give consent, and grant webcam and screen-sharing access
+with a single monitor. During the test, the mode flags actions such as exiting full screen, switching
+tabs, a missing face or multiple faces, phones or tablets in the webcam feed, and new monitors, and
+copy-paste is disabled. Afterwards it produces an integrity report with a session replay.
+</DatedCallout>
+
+### A flag is a question, not a verdict
+
+A flag marks a moment for a person to look at: a paste, a switch away from the editor, a face that
+left the frame. The platform documentation quoted in this chapter describes flags that way.
+
+<DatedCallout asOf="2026-10-16" source="CoderPad, cheating prevention in Interview" href="https://coderpad.io/resources/docs/cheating-prevention-in-interview/" reminder="source">
+CoderPad's guidance on cheating in live interviews says the platform alerts interviewers when a
+candidate pastes code from an external source or leaves the IDE, and tells interviewers to treat
+alerts as prompts for clarification rather than immediate disqualification. It recommends enabling AI
+Assist so that all AI use is visible in the platform, with candidates told to keep AI use within the
+AI Assist tab and to be ready to explain, critique and adapt AI-generated output.
+</DatedCallout>
+
+So if you are asked about a flagged moment, answer it plainly: what you did, where the text came
+from, why. A clear answer to a clarifying question is the outcome the question is designed for.
+
+### What companies say happens when a rule is broken
+
+<DatedCallout asOf="2026-12-07" accessed source="Perplexity, technical interviewing portal" href="https://interviewresources.perplexity.ai/">
+Perplexity's technical interviewing portal says cheating will almost certainly be caught, with
+consequences that include termination of the candidacy and/or future employment and legal
+liability. Its [hands-on coding guide](https://interviewresources.perplexity.ai/hands-on-coding/)
+says candidates sign an integrity agreement at the start of hands-on coding exercises and share their
+full screen in virtual hands-on coding rounds.
+</DatedCallout>
+
+<DatedCallout asOf="2026-12-07" accessed source="Wayfair, candidate AI guidelines" href="https://www.aboutwayfair.com/ai-guidelines">
+Wayfair's candidate AI policy says that if AI is used beyond its guidelines, Wayfair may disqualify
+the application and/or contact the candidate's references to confirm their qualifications and
+experience.
+</DatedCallout>
+
+The consequences companies publish reach past the round: an application disqualified, references
+contacted, a candidacy or a later job ended. None of that is worth a guess about a rule.
+
+## Disclosure
+{/* anchor: disclosure */}
+
+Disclosure is saying how you used AI, in a form the person grading you can read. It is the
+communication half of every AI-allowed round, and in some rounds it is the rule itself.
+
+**When.** Disclose when the rule asks for it. Disclose when AI is allowed and you are unsure whether
+they want to know: the cost of an unneeded sentence is small. And disclose at once if you used
+something you should not have.
+
+**How, in a live round.** Say it as you go, in one sentence before each use: "I'll have the
+assistant draft the parser; I'm writing the test for the empty file first." At the end, sum up in
+three: what you delegated, what you did yourself, and what you checked.
+
+**How, in a take-home.** Put a short note at the top of the README, where a reviewer reads first. The
+[AI-use disclosure note](https://github.com/brandon-behring/guides-ai-engineering/blob/main/companion/interview-loops/ai-use-disclosure.md)
+is a template: the tools and the mode, the rule as it was given to you, what you delegated and why it
+was safe to, what you did yourself and why, how you checked the output, and what you changed after
+reviewing it. An illustration, in a candidate's words:
+
+```markdown
+## How I used AI on this task
+
+**Tools:** the coding agent in the provided environment, with access to the repository.
+**Within the rules:** "You may use the built-in assistant" (the recruiter's email with the schedule).
+
+**What I delegated**
+- The CSV loader and its error messages: well specified, easy to test, low risk.
+
+**What I did myself, and why**
+- The deduplication rule: the task's trade-off sits there, and I'd have to defend it line by line.
+
+**How I checked the AI's work**
+- I wrote a property test first (no row lost, none duplicated). It caught the loader dropping rows
+  that contain quoted commas.
+
+**What I changed after reviewing it**
+- Replaced the agent's retry loop with a bounded one; its version retried forever on a malformed file.
+```
+
+Three rules keep a note useful. Be **specific**: "used AI to help with some parts" says nothing.
+**Quote the rule**: if it turns out stricter than you understood, the note is your record of acting
+in good faith. And claim **nothing you cannot back**: if you did not run a check, do not list it,
+because every line is a line the defense round can ask about.
+
+<DatedCallout asOf="2026-12-07" accessed source="GitLab, using AI in the interview process" href="https://about.gitlab.com/jobs/ai-interview-process/">
+GitLab's candidate AI page says take-home research may use AI if it is cited and the answers are in
+the candidate's own words; transparent AI use is welcome in technical assessments if the candidate
+can explain their prompts and decisions; interviews should be done without reading AI-produced
+answers; candidates should disclose AI use and the tools used; and misrepresentation may result in
+disqualification.
+</DatedCallout>
+
+<DatedCallout asOf="2026-05-13" source="Datadog Careers, AI guidelines" href="https://careers.datadoghq.com/candidate-experience/interviewing-at-datadog-ai-guidelines/">
+Datadog's candidate AI guidelines say that for certain roles it runs AI-assisted coding interviews,
+that candidates are told explicitly in advance, that the goal is to evaluate how effectively the
+candidate leverages AI to solve problems, reason and make engineering decisions, and that candidates
+should be ready to explain how and why they used AI. They say that by taking part in its interview
+process a candidate agrees to follow the policy, and that misuse of AI tools, or failure to disclose
+their use, may lead to disqualification.
+</DatedCallout>
+
+Practise reading rules. Each scenario is an authored situation, not a real company's rule:
+**decide what the rule allows and what you would do before you reveal the answer.**
+
+<ScenarioQuiz client:visible data={rulesData} />
+
+<Practice id="ask-and-disclose" difficulty={2}>
+Your loop has four rounds: (1) an online assessment on a testing platform; (2) a 60-minute live
+coding round; (3) a take-home with a 45-minute review; (4) a values conversation. The recruiter's
+email says only: "Some rounds allow AI; details to follow." The details have not come, and round 1
+is in five days. Write (a) the message you would send now, (b) what you would say in the first
+minute of round 2 if the details never come, and (c) the "Within the rules" line of your take-home's
+disclosure note, assuming the recruiter replies that the take-home allows any tool.
+
+<details>
+<summary>One defensible answer</summary>
+
+- **(a) The message.** "Thanks. Before I prepare, could you confirm the AI rule for each round? (1)
+  The online assessment: is AI allowed, and does the platform ask for ID, a camera or a full-screen
+  share? (2) The live coding round: is any assistant allowed, including one built into the editor?
+  Documentation? (3) The take-home: may I use my own tools, and how would you like me to describe my
+  AI use? In the review, may I use an assistant if asked to change the code? (4) The values
+  conversation: I'll assume no AI; please tell me if that's wrong." It names each round, asks about
+  what you would actually use, and arrives five days ahead.
+- **(b) The first minute.** "Before I start: I asked about the AI rules for this round and haven't
+  had an answer, so I'll work without any assistant unless you tell me otherwise. Is that right, and
+  is language documentation allowed?" It states the stricter reading aloud and lets the interviewer
+  correct it.
+- **(c) The line.** "**Within the rules:** 'Any tools are fine for the take-home' (recruiter's email
+  replying to my questions about each round)." It quotes the rule and says where it came from.
+</details>
+</Practice>
+
+## How this is graded
+
+**Communication is this chapter's weighted dimension.** Every skill in it (asking, confirming,
+disclosing) is a message to someone who decides your outcome.
+
+- **Technical Correctness**: you read a rule's kind correctly, including its exceptions and their
+  limits, and you can say what it leaves open.
+- **Trade-off Awareness**: you weigh the cost of using a tool the round allows against the cost of
+  assuming it does, and fall back to the stricter reading only when the answer cannot be had in time.
+- **Evaluation Rigor**: you treat an inferred rule as unverified until it is in writing, keep the
+  written answer, and disclose only checks you actually ran.
+- **Communication** *(weighted)*: you ask per round, in writing, before the day; you state your
+  understanding of the rule at the start of a round; and your disclosure is specific enough for a
+  reviewer to see what you decided and what you checked.
+
+### Industry variation
+
+- **Startups**: the rule may live in the interviewer's head rather than on a page. Ask in the first
+  minute, and confirm what you agreed in a short note afterwards.
+- **Enterprise and regulated**: rules may be published as policy, with stated consequences and an
+  agreement to sign. Read the page before the loop and keep a copy as of the day you applied.
+- **Big tech**: a testing platform may enforce the rule, with consent screens, camera checks and an
+  intro page that states it before the timer starts. Read that page, not just the email.
+- **Frontier labs**: a team may run a round differently from the company's published default. Your
+  round's written rule is what counts; until you have it, assume the published default.
+
+## Stretch: the round where the assistant is allowed
+
+You can now find out a round's rule, ask for it, and say how you used what it allowed. The rest of
+the guide takes rounds one at a time, starting with the one most candidates have practised least:
+the round where the assistant or agent is allowed, and what you do with it is itself the evidence.
+Before the next chapter, record a 30-minute practice session with a coding assistant on a small
+multi-file task. Then try to fill in the disclosure note from the recording alone. The lines you
+cannot fill are the moments a watching interviewer could not see either.
+
+Next: **Chapter 3, the agentic coding round**: steering an assistant or agent through a repository,
+when the session can be watched and replayed.

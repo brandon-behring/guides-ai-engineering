@@ -1,0 +1,84 @@
+{
+  "name": "Read the rule",
+  "note": "Each scenario is an authored situation, not a real company's rule. Decide what the rule allows, what to ask, or what to do on the day; the explanation names the kind of rule at work.",
+  "items": [
+    {
+      "id": "provided-tool-only",
+      "prompt": "The round's instructions say: 'You may use the AI assistant built into the editor.' You also have your own assistant open in another window. What does the rule allow?",
+      "candidates": [
+        "The editor's assistant only; your own window is outside the rule",
+        "Any assistant, since this round allows AI use",
+        "No assistant: 'may' leaves the decision to the interviewer",
+        "Your own assistant as well, if you mention it afterwards"
+      ],
+      "correct": "The editor's assistant only; your own window is outside the rule",
+      "explanation": "The rule names a tool, so it is the provided-tool-only kind: the built-in assistant is allowed and nothing else is. 'May' grants a permission; it is not a trap. Mentioning your own assistant afterwards would be disclosing a breach, not following the rule.",
+      "principle": "When a rule names a tool, the permission covers that tool and nothing else."
+    },
+    {
+      "id": "silent-schedule",
+      "prompt": "The schedule lists four rounds and says nothing about AI for any of them. The first round is in three days. What do you do?",
+      "candidates": [
+        "Ask the recruiter, in writing, for each round's rule now",
+        "Assume AI is allowed, since nothing forbids it",
+        "Assume no AI in any round, and don't ask",
+        "Ask each interviewer at the start of their round"
+      ],
+      "correct": "Ask the recruiter, in writing, for each round's rule now",
+      "explanation": "No written rule is a question, not a permission. Assuming no AI is safe on the day, but it throws away the evidence an AI-allowed round wants. Asking each interviewer is the fallback for when the written answer never comes; with three days left, there is time to get it in writing.",
+      "principle": "No written rule means ask, in writing, while there is still time."
+    },
+    {
+      "id": "documentation-mid-round",
+      "prompt": "Ten minutes into a live round whose written rule says 'no AI assistance', you want to check a library function's signature in the official documentation. Nothing you were told mentions documentation.",
+      "candidates": [
+        "Ask the interviewer now, and don't look it up until they answer",
+        "Look it up: documentation is not AI, so the rule does not cover it",
+        "Finish without it, and ask the recruiter about it afterwards",
+        "Search the web instead, since a search engine is not an assistant"
+      ],
+      "correct": "Ask the interviewer now, and don't look it up until they answer",
+      "explanation": "The rule is clear about AI and silent about documentation, so documentation is unclear, and unclear means ask. A ten-second question settles it; until the answer comes, the stricter reading holds. Deciding for yourself that documentation or search falls outside the rule is the assumption the question avoids, and waiting until afterwards spends the round's time for nothing.",
+      "principle": "On the day, ask the interviewer; until they answer, follow the stricter reading."
+    },
+    {
+      "id": "any-tool-readme",
+      "prompt": "A take-home's instructions say 'use any tools you like'. A review round with an engineer follows. What should the top of your README say about AI?",
+      "candidates": [
+        "A short note: tools, what you delegated, what you did, how you checked",
+        "Nothing: any tool was allowed, so there is nothing to disclose",
+        "The full log of every prompt you sent, pasted in order",
+        "A statement that all of the code is your own work"
+      ],
+      "correct": "A short note: tools, what you delegated, what you did, how you checked",
+      "explanation": "An any-tool rule moves the measurement to what you built and how you account for it, and this one has a review to come. A short, specific note lets the reviewer see your decisions and gives the review a place to start. A full log buries the decisions; saying all the code is your own would be false if you delegated any of it.",
+      "principle": "When any tool is allowed, your account of how you used them is part of the work."
+    },
+    {
+      "id": "flagged-paste",
+      "prompt": "In a live round you paste in a few lines you typed a minute earlier in a scratch window. The interviewer says the platform flagged a paste from outside the editor and asks you about it.",
+      "candidates": [
+        "Say exactly what the lines were and where you typed them",
+        "Say nothing: pasting your own text breaks no rule",
+        "Delete the lines and type them again by hand",
+        "Point out that a paste flag does not prove anything"
+      ],
+      "correct": "Say exactly what the lines were and where you typed them",
+      "explanation": "A flag marks a moment for a person to ask about, and the interviewer is asking. A plain account of what the lines were, where you typed them and why is the answer the question is designed for. Silence, deleting the lines or arguing about what flags prove each leave the question open.",
+      "principle": "A flag is a question, not a verdict: answer it plainly."
+    },
+    {
+      "id": "disclose-small-use",
+      "prompt": "The round allows the provided assistant under the rule 'disclose any AI use'. You used it once, to recall the name of a standard-library function.",
+      "candidates": [
+        "Mention it briefly: the rule says any use, and one sentence covers it",
+        "Skip it: a name lookup is too small to count as use",
+        "Mention it only if the interviewer asks you about it",
+        "Avoid the assistant next time, so the question never arises"
+      ],
+      "correct": "Mention it briefly: the rule says any use, and one sentence covers it",
+      "explanation": "The rule says any use, and under a disclosure rule silence is the violation. One sentence costs nothing. Deciding that a use is too small is the assumption the rule exists to remove, and avoiding an allowed tool to dodge one sentence gives up evidence the round may want.",
+      "principle": "Under a disclosure rule, disclose every use; the sentence is cheap."
+    }
+  ]
+}
