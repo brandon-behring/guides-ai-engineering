@@ -312,9 +312,23 @@ def test_cascade_cut_is_bounded_by_the_escalated_fraction():
         f = rng.random() * 0.99
         hard = rng.uniform(1e-4, 1.0)
         easy = rng.uniform(0.0, hard)
-        cost = cascade_cost_usd(f, easy, hard)
-        assert (1.0 - f) * hard - 1e-15 <= cost <= hard + 1e-15
-        assert hard / cost <= 1.0 / (1.0 - f) + 1e-9
+        router = cascade_cost_usd(f, easy, hard)
+        strict = cascade_cost_usd(f, easy, hard, small_answers_first=True)
+        assert (1.0 - f) * hard - 1e-15 <= router <= hard + 1e-15
+        assert router <= strict + 1e-15                 # the strict cascade also pays
+        assert abs(strict - router - (1.0 - f) * easy) < 1e-12   # small on escalations
+        for cost in (router, strict):
+            assert hard / cost <= 1.0 / (1.0 - f) + 1e-9
+
+
+def test_cascade_cost_rejects_negative_costs():
+    from mini_rag.budget import cascade_cost_usd
+    for easy, hard in ((-1.0, 1.0), (1.0, -1.0)):
+        try:
+            cascade_cost_usd(0.5, easy, hard)
+            raise AssertionError("expected ValueError")
+        except ValueError:
+            pass
 
 
 def _run_all():

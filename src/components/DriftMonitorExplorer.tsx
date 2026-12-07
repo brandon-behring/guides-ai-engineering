@@ -18,7 +18,9 @@ export default function DriftMonitorExplorer({ data }: { data: Data }) {
   const [show, setShow] = useState({ offline: true, online: true });
 
   const W = 360, H = 170, padL = 34, padB = 22, padT = 10, padR = 8;
-  const maxY = 0.8;
+  // The y scale: the next tenth above the highest value or the guardrail.
+  const top = Math.max(data.guardrail, ...data.series.flatMap((p) => [p.offline, p.online]));
+  const maxY = Math.ceil((top + 0.02) * 10) / 10;
   const x = (d: number) => padL + (d / (data.days - 1)) * (W - padL - padR);
   const y = (v: number) => padT + (1 - v / maxY) * (H - padT - padB);
   const path = (key: 'offline' | 'online') =>
@@ -67,9 +69,7 @@ export default function DriftMonitorExplorer({ data }: { data: Data }) {
       </svg>
 
       <p style={{ fontSize: 12.5, opacity: 0.8, margin: '8px 0 0' }}>
-        The offline metric (frozen eval set) is flat and green all month. The live signal
-        drifts as the input mix changes and breaches the guardrail on day {data.breach_day} —
-        a failure the offline dashboard never shows.
+        {data.note} The alert fires on day {data.breach_day}.
       </p>
     </div>
   );

@@ -45,6 +45,7 @@ export default function ReliabilityExplorer({ data }: { data: Data }) {
         <strong>Reliability diagram</strong>
         <span style={{ opacity: 0.65, fontSize: 12 }}>{data.n} predictions</span>
       </div>
+      <p style={{ margin: '6px 0 0', fontSize: 12.5, opacity: 0.8 }}>{data.note}</p>
 
       <div style={{ display: 'flex', gap: 4, margin: '10px 0' }}>
         {Object.keys(data.models).map((k) => (

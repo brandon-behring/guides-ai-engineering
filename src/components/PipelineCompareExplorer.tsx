@@ -62,6 +62,7 @@ export default function PipelineCompareExplorer({ data }: { data: Data }) {
           {data.configs.map((c) => `${c.label} (${c.detail})`).join('  vs  ')}
         </span>
       </div>
+      <p style={{ margin: '6px 0 0', fontSize: 12.5, opacity: 0.8 }}>{data.note}</p>
 
       {!revealed ? (
         <div>

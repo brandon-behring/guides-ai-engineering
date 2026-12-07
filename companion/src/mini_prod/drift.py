@@ -39,9 +39,11 @@ def _normal_cdf(z: float) -> float:
 
 def mann_whitney_u(a: list[float], b: list[float]) -> dict:
     """Mann–Whitney U statistic and a two-sided normal-approximation p-value for
-    'a and b come from different distributions'. Ranks the pooled sample (averaging
-    tied ranks), so it tests a distribution *shift* without assuming a shape — the right
+    'one sample's values tend to sit above the other's'. Ranks the pooled sample
+    (averaging tied ranks), so it tests a *shift* without assuming a shape — the right
     test for skewed production signals; the variance carries the standard tie correction.
+    It has little power against a change in spread alone: a tail that fattens evenly on
+    both sides leaves the ranks balanced.
     Returns ``{"u", "p"}``."""
     na, nb = len(a), len(b)
     if na == 0 or nb == 0:

@@ -196,7 +196,7 @@ def test_cascade_all_hard_above_max_confidence():
                         threshold=1.01)
     assert _close(m["easy_fraction"], 0.0)
     assert _close(m["accuracy"], 1.0)          # mean(hard_correct)
-    assert _close(m["cost_q"], 10.0)
+    assert _close(m["cost_q"], 11.0)           # the cheap model answered first, then escalated
 
 
 def test_cascade_mixed_routing():
@@ -205,7 +205,7 @@ def test_cascade_mixed_routing():
         hard_correct=[1, 1, 1, 1], cost_easy=1.0, cost_hard=10.0, threshold=0.5)
     assert _close(m["easy_fraction"], 0.5)     # keep idx 0,2 ; escalate 1,3
     assert _close(m["accuracy"], 1.0)          # cheap right on kept, hard right on escalated
-    assert _close(m["cost_q"], 5.5)            # 0.5*1 + 0.5*10
+    assert _close(m["cost_q"], 6.0)            # cheap on all 4 (1) + 0.5*10 escalated
     assert _close(m["escalation_precision"], 1.0)  # both escalations warranted
 
 

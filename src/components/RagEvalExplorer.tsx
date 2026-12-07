@@ -6,7 +6,8 @@
  *  1. "Retrieval" — drag k and watch which top-k chunks are relevant, with
  *     precision@k / recall@k / NDCG@k moving (the precision–recall tension over k).
  *  2. "Faithfulness" — the generated answer split into claims, each grounded or not
- *     in the retrieved context; the unsupported one is a Type-I hallucination.
+ *     in the retrieved context; the unsupported one is a Type-I failure in the chapter's
+ *     terms. The answer is hand-written for illustration, not model output.
  * Predict/explain prompts live in the chapter prose.
  */
 import { useState } from 'preact/hooks';
@@ -47,6 +48,7 @@ export default function RagEvalExplorer({ data }: { data: Data }) {
         <strong>RAG eval explorer</strong>
         <span style={{ opacity: 0.65, fontSize: 12 }}>query: “{data.retrieval.query}”</span>
       </div>
+      <p style={{ margin: '6px 0 0', fontSize: 12.5, opacity: 0.8 }}>{data.note}</p>
 
       <div style={{ display: 'flex', gap: 4, margin: '10px 0' }}>
         <button style={btn(tab === 'retrieval')} onClick={() => setTab('retrieval')}>Retrieval</button>
@@ -83,7 +85,7 @@ export default function RagEvalExplorer({ data }: { data: Data }) {
         </div>
       ) : (
         <div>
-          <p style={{ fontSize: 13, opacity: 0.8, margin: '2px 0 8px' }}>Generated answer, split into atomic claims — each checked against the retrieved context:</p>
+          <p style={{ fontSize: 13, opacity: 0.8, margin: '2px 0 8px' }}>An illustrative answer (hand-written to show an unsupported claim), split into atomic claims — each checked against the retrieved context:</p>
           {data.faithfulness.claims.map((c, i) => (
             <div key={i} style={{ display: 'flex', gap: 8, alignItems: 'flex-start', margin: '6px 0', padding: '6px 8px', borderRadius: 6, background: c.supported ? '#dcfce7' : '#fee2e2' }}>
               <span style={{ fontWeight: 700, color: c.supported ? '#16a34a' : '#dc2626' }}>{c.supported ? '✓' : '✗'}</span>

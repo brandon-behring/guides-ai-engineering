@@ -3,8 +3,9 @@
  *
  * Four levers (answer length, context chunks k, model tier, cache hit rate)
  * over one support bot at 10K queries/day; every cell's latency split and
- * monthly bill precomputed via mini_rag.budget with stated API-class
- * constants. Predict-before-reveal: commit to which single lever change cuts
+ * monthly bill precomputed by scripts/build_demo_data.py (mini_prod.task_cost_usd,
+ * mini_rag.budget's cascade and cache arithmetic, assumed latency constants). The
+ * prompt text is read from the JSON, so it stays true when the data changes. Predict-before-reveal: commit to which single lever change cuts
  * the bill most from the default. Latency bar splits TTFT (what streaming
  * users feel) from decode (what the SLA feels).
  */
@@ -22,9 +23,11 @@ type Data = {
   combos: Combo[];
 };
 
+const pct = (x: number) => `${Math.round(x * 100)}%`;
 const fmt$ = (x: number) => '$' + x.toLocaleString('en-US', { maximumFractionDigits: 0 });
 
 export default function BudgetExplorer({ data }: { data: Data }) {
+  const modelLabel = (key: string) => data.levers.model.find((m) => m.key === key)?.label ?? key;
   const [revealed, setRevealed] = useState(false);
   const [output, setOutput] = useState(data.defaults.output);
   const [k, setK] = useState(data.defaults.k);
@@ -69,10 +72,13 @@ export default function BudgetExplorer({ data }: { data: Data }) {
       {!revealed ? (
         <div>
           <p style={{ fontSize: 13, margin: '10px 0' }}>
-            <strong>Predict first:</strong> the default config is a frontier model, 4 context chunks,
-            200-token answers, no cache — {fmt$(def.cost_month)}/month and it misses the 2s SLA.
-            Which <em>single</em> lever change cuts the monthly bill the most: shorter answers,
-            fewer chunks, a 70/30 cascade, or a 60% cache?
+            <strong>Predict first:</strong> the default config is the {modelLabel(data.defaults.model)}{' '}
+            model, {data.defaults.k} context chunks, {data.defaults.output}-token answers,{' '}
+            {data.defaults.cache === 0 ? 'no cache' : `a ${pct(data.defaults.cache)} cache`} —{' '}
+            {fmt$(def.cost_month)}/month, and it {def.sla_ok ? 'meets' : 'misses'} the{' '}
+            {data.sla_ms / 1000}s SLA. Which <em>single</em> lever change cuts the monthly bill the
+            most: shorter answers, fewer chunks, the {modelLabel('cascade')}, or a{' '}
+            {pct(Math.max(...data.levers.cache))} cache?
           </p>
           <button style={{ ...btn(true), padding: '6px 14px' }} onClick={() => setRevealed(true)}>
             Reveal the levers
@@ -104,7 +110,7 @@ export default function BudgetExplorer({ data }: { data: Data }) {
           </div>
 
           <div style={{ display: 'flex', gap: 8, margin: '10px 0', flexWrap: 'wrap' }}>
-            {metric('SLA (≤2s total)', combo.sla_ok ? 'PASS' : 'MISS', combo.sla_ok ? '#16a34a' : '#dc2626')}
+            {metric(`SLA (≤${data.sla_ms / 1000}s total)`, combo.sla_ok ? 'PASS' : 'MISS', combo.sla_ok ? '#16a34a' : '#dc2626')}
             {metric('input tokens', String(combo.input_tokens))}
             {metric('cost / query', '$' + combo.eff_cost_q.toFixed(4))}
             {metric('cost / month', fmt$(combo.cost_month),

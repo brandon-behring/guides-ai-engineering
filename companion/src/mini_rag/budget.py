@@ -120,27 +120,41 @@ def rag_request_budget(*, params_b: float, k_chunks: int, chunk_tokens: int,
     )
 
 
-def cascade_cost_usd(easy_fraction: float, cost_easy: float, cost_hard: float) -> float:
-    """Blended per-query cost of a model cascade: route the easy fraction to
-    the cheap model, escalate the rest.
+def cascade_cost_usd(easy_fraction: float, cost_easy: float, cost_hard: float, *,
+                     small_answers_first: bool = False) -> float:
+    """Blended per-query cost when the easy fraction f is served by the cheap model.
 
-    Often the largest cost lever when tier prices differ by an order of magnitude
-    or more, but bounded however cheap the small model is: the bill never falls
-    below (1 - easy_fraction) of the all-large bill, so the cut is at most
-    1 / (1 - easy_fraction). And the saving is real only if the escalation signal
-    is calibrated (a confidently-wrong small model routes nothing; see the
-    Evaluation guide on calibration).
+    Two designs differ in who pays on an escalated query:
+
+    - a *router* picks the tier before any model runs, so each query pays one model:
+      f * cost_easy + (1 - f) * cost_hard, which is f/R + (1 - f) of the all-large
+      bill when R = cost_hard / cost_easy;
+    - a *cascade* in the strict sense (``small_answers_first=True``) has the small
+      model answer every query and escalates on its own low confidence, so escalated
+      queries pay both: cost_easy + (1 - f) * cost_hard, or 1/R + (1 - f).
+
+    Either way the bill never falls below (1 - f) of the all-large bill, so the cut is
+    at most 1 / (1 - f) however cheap the small model is. And the saving is real only
+    if the escalation signal is calibrated (a confidently-wrong small model routes
+    nothing; see the Evaluation guide on calibration).
 
     Examples
     --------
-    >>> round(0.02 / cascade_cost_usd(0.7, 0.00025, 0.02), 2)   # 80x tiers, f = 0.7
+    >>> round(0.02 / cascade_cost_usd(0.7, 0.00025, 0.02), 2)   # router, 80x tiers, f = 0.7
     3.24
+    >>> round(0.02 / cascade_cost_usd(0.7, 0.00025, 0.02, small_answers_first=True), 2)
+    3.2
     >>> round(0.02 / cascade_cost_usd(0.7, 0.0, 0.02), 2)       # a free small model
     3.33
     """
     if not 0.0 <= easy_fraction <= 1.0:
         raise ValueError("easy_fraction must be in [0, 1]")
-    return easy_fraction * cost_easy + (1.0 - easy_fraction) * cost_hard
+    if cost_easy < 0.0 or cost_hard < 0.0:
+        raise ValueError("costs must be non-negative")
+    escalated = (1.0 - easy_fraction) * cost_hard
+    if small_answers_first:
+        return cost_easy + escalated
+    return easy_fraction * cost_easy + escalated
 
 
 def effective_cost_usd(cost_per_query: float, cache_hit_rate: float,

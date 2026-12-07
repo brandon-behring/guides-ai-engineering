@@ -43,6 +43,7 @@ export default function AgentTraceExplorer({ data }: { data: Data }) {
           tools: {data.tools.map((t) => t.name + (t.writes ? ' ✍' : '')).join(' · ')}
         </span>
       </div>
+      <p style={{ margin: '6px 0 0', fontSize: 12.5, opacity: 0.8 }}>{data.note}</p>
 
       <div style={{ display: 'flex', gap: 4, margin: '10px 0', flexWrap: 'wrap' }}>
         {data.scenarios.map((s, i) => (

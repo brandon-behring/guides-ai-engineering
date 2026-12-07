@@ -1,6 +1,6 @@
 {
   "name": "Self-host vs API: the break-even",
-  "note": "Crossover = monthly GPU cost \u00f7 30 \u00f7 API cost-per-query (mini_rag.budget.break_even_queries_per_day): below it the API is cheaper, above it self-hosting is. But near the line the monthly difference is small next to the cost of running your own serving stack \u2014 and latency or data-residency requirements can decide it before volume does. The number is necessary, not sufficient. API rates: the bot's query at the cheapest and the frontier tier of two vendors' December 2026 price lists. GPU costs are illustrative, not quotes.",
+  "note": "Crossover = monthly GPU cost \u00f7 30 \u00f7 API cost-per-query (mini_rag.budget.break_even_queries_per_day): below it the API is cheaper, above it self-hosting is. But near the line the monthly difference is small next to the cost of running your own serving stack \u2014 and latency or data-residency requirements can decide it before volume does. The number is necessary, not sufficient. API rates: the bot's query at the low-cost and the top model of two vendors' current lineups (December 2026 price lists). Comparing against the top tier assumes your self-hosted model does the job as well as that model; the like-for-like rate is the hosted price of the open model you would run. GPU costs are illustrative, not quotes.",
   "levers": {
     "gpu": [
       1500,
@@ -12,7 +12,7 @@
       0.02
     ],
     "api_rate_labels": [
-      "cheapest tier",
+      "low-cost tier",
       "frontier tier"
     ],
     "vol": [
@@ -178,7 +178,7 @@
       "crossover_qpd": 10000,
       "api_month": 6000,
       "self_month": 6000,
-      "cheaper": "api"
+      "cheaper": "tie"
     },
     {
       "gpu": 6000,

@@ -37,6 +37,7 @@ export default function BreakEvenExplorer({ data }: { data: Data }) {
   const combo = find(gpu, rate, vol);
   const rateLabel = (a: number) => data.levers.api_rate_labels[data.levers.api_rate.indexOf(a)];
   const selfWins = combo.cheaper === 'self-host';
+  const tie = combo.cheaper === 'tie';
   const maxBill = Math.max(combo.api_month, combo.self_month, 1);
 
   const btn = (active: boolean): any => ({
@@ -99,13 +100,13 @@ export default function BreakEvenExplorer({ data }: { data: Data }) {
           <div style={{ margin: '12px 0 8px', fontSize: 13 }}>
             break-even at <strong>{combo.crossover_qpd.toLocaleString()}</strong> queries/day · you're at{' '}
             <strong>{combo.vol.toLocaleString()}</strong> →{' '}
-            <span style={{ fontWeight: 700, color: selfWins ? '#16a34a' : '#2563eb' }}>
-              {selfWins ? 'self-host' : 'API'} is cheaper
+            <span style={{ fontWeight: 700, color: tie ? 'inherit' : selfWins ? '#16a34a' : '#2563eb' }}>
+              {tie ? 'the same bill: the non-cost factors decide' : `${selfWins ? 'self-host' : 'API'} is cheaper`}
             </span>
           </div>
 
-          {bar('API (per-query)', combo.api_month, '#93c5fd', !selfWins)}
-          {bar('Self-host (fixed GPU)', combo.self_month, '#86efac', selfWins)}
+          {bar('API (per-query)', combo.api_month, '#93c5fd', !tie && !selfWins)}
+          {bar('Self-host (fixed GPU)', combo.self_month, '#86efac', !tie && selfWins)}
 
           <p style={{ margin: '10px 0 0', fontSize: 13, opacity: 0.85 }}>{data.note}</p>
         </div>

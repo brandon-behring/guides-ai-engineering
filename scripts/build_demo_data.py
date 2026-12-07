@@ -39,9 +39,10 @@ from mini_prod import (  # noqa: E402
     TokenRates, CallTokens, task_cost_usd, cost_breakdown_usd, agent_loop_calls,
 )
 
-# Demo rates in dollars per million tokens: the cheapest and the most expensive model on the
-# Anthropic and OpenAI price lists read 2026-12-07, which agree on input and output ($0.10 /
-# $0.50 and $8 / $40; ledger claim_price_tier_ratio_80x). Cache rates are Anthropic's 5-minute
+# Demo rates in dollars per million tokens: the low-cost and the top model of Anthropic's and
+# OpenAI's current lineups, read 2026-12-07, which agree on input and output ($0.10 / $0.50 and
+# $8 / $40; ledger claim_price_tier_ratio_80x). Both price lists also carry older and specialised
+# models outside that range. Cache rates are Anthropic's 5-minute
 # write and hit prices for the same two tiers (claim_prompt_cache_pricing). Prices move; the
 # 80x gap between tiers is the lesson, and chapters cite the price list in a <DatedCallout>.
 SMALL_RATES = TokenRates(input=0.10, output=0.50, cache_read=0.01, cache_write=0.125)
@@ -166,7 +167,9 @@ def judge_demo() -> dict:
         "pairs": pairs,
         "position_flip_rate": round(position_flip_rate(
             PairwiseJudge(position_bias=0.06), pset), 3),
-        "note": "A is the higher-quality answer in every pair. Watch the verdict.",
+        "note": ("The judge is mini_eval's simulated PairwiseJudge with a set position bias "
+                 "and length bonus, not a model; the answers and their quality scores are "
+                 "hand-written. A is the higher-quality answer in every pair."),
     }
 
 
@@ -240,8 +243,9 @@ def confidence_demo() -> dict:
 
 def calibration_demo() -> dict:
     """A well-calibrated model vs an overconfident one on the same labels, for the
-    Ch 4 reliability-diagram island. Both rank risk by the same signal; only the
-    overconfident model's *probabilities* lie — high ECE, worse Brier."""
+    Ch 4 reliability-diagram island. Both rank risk nearly the same way (the calibrated
+    model is the true probability plus small noise); only the overconfident model's
+    *probabilities* lie — high ECE, worse Brier."""
     rng = random.Random(17)
     n = 2000
     yt, true_p = [], []
@@ -272,7 +276,7 @@ def calibration_demo() -> dict:
         }
     return {
         "name": "Calibration: reliable vs overconfident probabilities",
-        "note": "Both models rank risk the same way; only the overconfident one's probabilities are wrong. Watch the curve pull off the diagonal.",
+        "note": "Both models rank risk nearly the same way; only the overconfident one's probabilities are wrong. Watch the curve pull off the diagonal.",
         "n": n,
         "models": models,
     }
@@ -309,12 +313,14 @@ def rag_demo() -> dict:
         {"text": "You can request a refund within 30 days of purchase.", "supported": True, "note": "grounded in chunk d1"},
         {"text": "Refunds go back to your original payment method in about 5 business days.", "supported": True, "note": "grounded in chunk d3"},
         {"text": "You'll also receive a $10 credit for the inconvenience.", "supported": False,
-         "note": "Type-I hallucination: no retrieved chunk says this — the model invented it."},
+         "note": "Type-I in this chapter's terms: an unsupported addition that no retrieved chunk says."},
     ]
     supported = sum(1 for c in claims if c["supported"])
     return {
         "name": "RAG evaluation: retrieval and faithfulness",
-        "note": "Retrieval finds the context; faithfulness checks that the answer only used it.",
+        "note": ("Retrieval finds the context; faithfulness checks that the answer only used it. "
+                 "The ranked list and the answer are hand-written for illustration; the metrics "
+                 "are computed from them with mini_eval."),
         "retrieval": {
             "query": "How do I get a refund?",
             "n_relevant": len(relevant),
@@ -325,7 +331,9 @@ def rag_demo() -> dict:
             "answer": "You can request a refund within 30 days of purchase. Refunds go back to your original payment method in about 5 business days. You'll also receive a $10 credit for the inconvenience.",
             "claims": claims,
             "score": round(supported / len(claims), 4),
-            "note": "Two claims are grounded; the third is a Type-I hallucination — an unsupported addition. Faithfulness catches it; answer-vs-reference accuracy can miss it.",
+            "note": ("Two claims are grounded; the third is an unsupported addition (Type-I in "
+                     "this chapter's terms). Faithfulness catches it; answer-vs-reference accuracy "
+                     "can miss it."),
         },
     }
 
@@ -516,7 +524,7 @@ def rag_pipeline_demo() -> dict:
         {
             "key": "happy", "label": "Happy path",
             "question": "How long after purchase can I request a refund?",
-            "predict": "Four chunks compete. Which one ranks #1, and will the answer carry a citation?",
+            "predict": "Three chunks score above zero. Which one ranks #1, and will the answer carry a citation?",
             "variants": [run_variant(
                 "How long after purchase can I request a refund?",
                 "k=4 · budget 200", 4, 200, 0.0,
@@ -527,20 +535,22 @@ def rag_pipeline_demo() -> dict:
         {
             "key": "junk", "label": "Retrieval failure",
             "question": "Can I get my money back?",
-            "predict": ("No corpus chunk shares a meaningful word with this query "
-                        "(Ch 2's paraphrase miss). Will the pipeline abstain — or "
-                        "answer anyway?"),
+            "predict": ("The chunk that answers this (the 30-day rule) shares no word "
+                        "with the query — Ch 2's paraphrase miss. Will the pipeline "
+                        "abstain, or answer anyway?"),
             "variants": [
                 run_variant("Can I get my money back?", "no similarity floor",
                             4, 200, 0.0,
-                            ("Failure point 1 — retrieval. Nothing answers this query, "
-                             "but shared filler words (\"can\", \"i\") gave three chunks "
-                             "real nonzero scores, and the pipeline confidently assembled "
-                             "junk. The generator then did its job on garbage: it quoted "
-                             "support-team boilerplate. Similarity is not relevance.")),
+                            ("Failure point 1 — retrieval. The 30-day rule never ranked, "
+                             "because it shares no word with the query, while incidental "
+                             "shared words (\"can\", \"money\", \"back\") gave three other "
+                             "chunks real nonzero scores, and the pipeline confidently "
+                             "assembled the wrong context. The generator then did its job on "
+                             "it: it quoted support-team boilerplate. Similarity is not "
+                             "relevance.")),
                 run_variant("Can I get my money back?", "floor = 0.12",
                             4, 200, 0.12,
-                            ("The similarity floor turned all-junk retrieval into honest "
+                            ("The similarity floor turned wrong-context retrieval into honest "
                              "emptiness, and the missing-context rule fired: \"I don't "
                              "know\" beats confident boilerplate. 0.12 is not a magic "
                              "number — you calibrate the floor against a golden set "
@@ -591,7 +601,8 @@ GOLDEN_SET = [
      "relevant": [3], "fact": "five business days", "reachable": True},
     {"q": "Can I get my money back?",
      "relevant": [2], "fact": "30 days", "reachable": False,
-     "note": "answerable by the corpus, but shares no token with it — Ch 2's paraphrase miss"},
+     "note": ("answerable by the corpus, but shares no token with the chunk that answers "
+              "it (the 30-day rule) — Ch 2's paraphrase miss")},
     {"q": "Do you offer gift wrapping?",
      "relevant": [], "fact": None, "reachable": False,
      "note": "out of scope — the only right answer is an abstain"},
@@ -814,18 +825,20 @@ def budget_demo() -> dict:
     a lever grid (answer length x context chunks x model tier x cache rate).
     Cost per cell comes from mini_prod's task_cost_usd (via call_cost) and
     mini_rag.budget's cascade and cache arithmetic.
-    Latency model: retrieval stages are constants; per-model TTFT and
-    tokens/sec are representative API-class numbers (stated, not measured —
-    the lesson is the structure, and 'measure your provider' is the takeaway)."""
+    Latency model: retrieval stages are constants; each tier's time to first token is a
+    fixed overhead plus the input tokens at an assumed prefill rate, so more context
+    chunks cost time as well as money; output streams at an assumed tokens/sec. All
+    four numbers are assumptions, not measurements — the lesson is the structure, and
+    'measure your provider' is the takeaway."""
     QPD = 10_000                      # queries/day
     SLA_MS = 2000.0                   # p95 target on total latency
     STAGES_MS = {"embed": 20.0, "search": 15.0, "rerank": 80.0}
     CHUNK_TOKENS, PROMPT_TOKENS, QUESTION_TOKENS = 300, 150, 50
-    MODELS = {
-        "small": {"label": "small (mini-tier)", "ttft_ms": 250.0, "tok_per_s": 150.0,
-                  "rates": SMALL_RATES},
-        "large": {"label": "large (frontier)", "ttft_ms": 550.0, "tok_per_s": 40.0,
-                  "rates": FRONTIER_RATES},
+    MODELS = {   # overhead_ms + input / prefill_tok_per_s = time to first token (assumed)
+        "small": {"label": "small (mini-tier)", "overhead_ms": 200.0,
+                  "prefill_tok_per_s": 10_000.0, "tok_per_s": 150.0, "rates": SMALL_RATES},
+        "large": {"label": "large (frontier)", "overhead_ms": 400.0,
+                  "prefill_tok_per_s": 5_000.0, "tok_per_s": 40.0, "rates": FRONTIER_RATES},
     }
     CASCADE_EASY = 0.7                # fraction routed to the small model
 
@@ -840,7 +853,8 @@ def budget_demo() -> dict:
 
         def lat(mkey: str) -> tuple[float, float]:
             m = MODELS[mkey]
-            ttft = stages + m["ttft_ms"]
+            prefill = input_tokens / m["prefill_tok_per_s"] * 1000.0
+            ttft = stages + m["overhead_ms"] + prefill
             decode = output / m["tok_per_s"] * 1000.0
             return ttft, decode
 
@@ -871,12 +885,13 @@ def budget_demo() -> dict:
 
     return {
         "name": "Two budgets: milliseconds and dollars",
-        "note": ("Latency = retrieval stages + the model's time to first token + output "
-                 "tokens ÷ tokens/sec, with representative API-class constants (the "
-                 "structure is the lesson — measure your own provider); cost from "
+        "note": ("Latency = retrieval stages + the model's time to first token (a fixed "
+                 "overhead plus the input tokens at a prefill rate) + output tokens ÷ "
+                 "tokens/sec, with assumed per-tier constants (the structure is the "
+                 "lesson — measure your own provider); cost from "
                  "mini_prod.task_cost_usd. Rates are "
-                 "the cheapest and the most expensive tier of two vendors' December 2026 "
-                 "price lists, 80x apart. The cache lever is a response cache: hits "
+                 "the low-cost and the top model of two vendors' current lineups "
+                 "(December 2026 price lists), 80x apart. The cache lever is a response cache: hits "
                  "affect the bill, not the p95 (misses still pay full latency). Cascade "
                  "p95 = the escalated path; cascade cost = the 70/30 blend."),
         "qpd": QPD, "sla_ms": SLA_MS,
@@ -1198,8 +1213,8 @@ def cascade_demo() -> dict:
         "name": "A cascade is only as good as its routing signal",
         "note": ("600 simulated labelled queries (no fabricated model output): cheap "
                  "model ~97% on easy / ~25% on hard, frontier ~97% on both. Costs from "
-                 "mini_prod.task_cost_usd at the cheapest and the most expensive tier of "
-                 "two vendors' December 2026 price lists (80x apart); the routed "
+                 "mini_prod.task_cost_usd at the low-cost and the top model of two "
+                 "vendors' current lineups (December 2026 price lists, 80x apart); the routed "
                  "system credits the cheap model on kept queries and the frontier on "
                  "escalated ones. Calibrated confidence tracks correctness; "
                  "miscalibrated is uniform noise. Read the gap between the two."),
@@ -1268,7 +1283,8 @@ def trace_demo() -> dict:
     return {
         "name": "One request, span by span",
         "note": ("A trace is a tree of timed spans carrying attributes (built here with "
-                 "mini_prod.trace). Self-time — a span's own work, excluding children — "
+                 "mini_prod.trace, from span durations set by hand to be plausible, not "
+                 "measured). Self-time — a span's own work, excluding children — "
                  "is where the time actually went: generate (decode) is ~86% of this "
                  "request, and inside retrieve, rerank dwarfs embed and search. A latency "
                  "metric gives you the 868ms total; only the trace tells you which stage "
@@ -1287,7 +1303,7 @@ def drift_demo() -> dict:
     and green all month; the live signal decays after the help center is reorganized
     (Chapter 0's second failure) and breaches the guardrail. The breach day is found by
     mini_prod.slo_breach_index on the rolling mean — the alert a drift monitor fires
-    that the offline dashboard never shows. Values sit under the island's 0.8 scale."""
+    that the offline dashboard never shows. The island scales its y axis to the data."""
     rng = random.Random(31)
     days = 30
     guardrail = 0.70
@@ -1323,23 +1339,28 @@ def break_even_demo() -> dict:
     running your own serving stack often decide before the crossover does.
 
     The two API rates are the bot's query (1,500 tokens in, 200 out) priced by
-    mini_prod.task_cost_usd at the cheapest and the frontier tier, the same rates as
+    mini_prod.task_cost_usd at the low-cost and the top tier, the same rates as
     cascade_demo. The GPU tiers are illustrative monthly costs, not quotes."""
     INPUT, OUTPUT = 1500, 200
     gpus = [1500, 3000, 6000]           # $/month, illustrative self-hosted GPU tiers
     api_rates = [round(call_cost(SMALL_RATES, INPUT, OUTPUT), 6),
                  round(call_cost(FRONTIER_RATES, INPUT, OUTPUT), 6)]   # $/query
-    api_rate_labels = ["cheapest tier", "frontier tier"]
+    api_rate_labels = ["low-cost tier", "frontier tier"]
     volumes = [2000, 10000, 50000]      # queries/day
 
     def cell(gpu: int, api_q: float, vol: int) -> dict:
         crossover = break_even_queries_per_day(gpu, api_q)
+        api_month = api_q * vol * 30
+        if math.isclose(api_month, gpu, rel_tol=1e-9):
+            cheaper = "tie"             # the same bill: the non-cost factors decide
+        else:
+            cheaper = "self-host" if api_month > gpu else "api"
         return {
             "gpu": gpu, "api_rate": api_q, "vol": vol,
             "crossover_qpd": round(crossover),
-            "api_month": round(api_q * vol * 30),
+            "api_month": round(api_month),
             "self_month": gpu,
-            "cheaper": "self-host" if vol > crossover else "api",
+            "cheaper": cheaper,
         }
 
     combos = [cell(g, a, v) for g in gpus for a in api_rates for v in volumes]
@@ -1351,8 +1372,11 @@ def break_even_demo() -> dict:
                  "difference is small next to the cost of running your own serving "
                  "stack — and latency or data-residency requirements can decide it "
                  "before volume does. The number is necessary, not sufficient. API rates: "
-                 "the bot's query at the cheapest and the frontier tier of two vendors' "
-                 "December 2026 price lists. GPU costs are illustrative, not quotes."),
+                 "the bot's query at the low-cost and the top model of two vendors' current "
+                 "lineups (December 2026 price lists). Comparing against the top tier assumes "
+                 "your self-hosted model does the job as well as that model; the like-for-like "
+                 "rate is the hosted price of the open model you would run. GPU costs are "
+                 "illustrative, not quotes."),
         "levers": {"gpu": gpus, "api_rate": api_rates, "api_rate_labels": api_rate_labels,
                    "vol": volumes},
         "defaults": {"gpu": 3000, "api_rate": api_rates[1], "vol": 10000},

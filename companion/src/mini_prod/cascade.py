@@ -1,16 +1,16 @@
 """Cost engineering — the model cascade and its one failure mode.
 
 Chapter 0's bot ran 4x over budget after launch. When model tiers differ in price by
-an order of magnitude or more, the largest cost lever is often the *cascade*: send the easy majority of queries to a cheap model and
-escalate only the hard ones to the frontier model. ``mini_rag.budget`` already has
+an order of magnitude or more, a *cascade* can cut the bill a long way: let a cheap model
+answer, and escalate to the frontier model only the queries it is unsure of. ``mini_rag.budget`` already has
 the blended-cost arithmetic (``cascade_cost_usd``); this module adds the part that
 decides *which* queries are easy — and measures the mistake that makes a cascade
 quietly worse instead of cheaper.
 
 The lesson the island makes visceral: a cascade's savings are only real if the
 routing signal is **calibrated**. Route on a confidence score that doesn't track
-correctness and you get a cheap system that is confidently wrong on exactly the hard
-queries — all of the savings, none of the quality. (Calibration is the Evaluation
+correctness and you get some of the savings, with the quality loss landing on exactly
+the hard queries. (Calibration is the Evaluation
 guide's subject; here it is the hinge of a cost decision.)
 
 Stdlib-only, **for learning, not production** — bridge to a real router (a small
@@ -41,7 +41,10 @@ def cascade_metrics(*, confidences: list[float], cheap_correct: list[int],
     - ``hard_correct``  — was the frontier model right? (1/0)
 
     Returns the cost AND the quality of the routed system, so the trade is visible —
-    not just the savings. ``accuracy`` credits the cheap model on kept queries and
+    not just the savings. The routing signal is the cheap model's own confidence, so
+    the cheap model has answered every query before the router decides: ``cost_q``
+    pays the cheap model on every query and the frontier model on escalated ones
+    (``cascade_cost_usd(..., small_answers_first=True)``). ``accuracy`` credits the cheap model on kept queries and
     the frontier model on escalated ones: that is the system the user actually meets.
     ``escalation_precision`` is how often an escalation was warranted (the cheap model
     would have been wrong) — a calibration read on the routing signal."""
@@ -59,7 +62,8 @@ def cascade_metrics(*, confidences: list[float], cheap_correct: list[int],
                + sum(hard_correct[i] for i in escalated))
     accuracy = correct / n
 
-    blended = cascade_cost_usd(easy_fraction, cost_easy, cost_hard)
+    blended = cascade_cost_usd(easy_fraction, cost_easy, cost_hard,
+                               small_answers_first=True)
     effective = effective_cost_usd(blended, cache_hit_rate)
 
     warranted = sum(1 for i in escalated if not cheap_correct[i])

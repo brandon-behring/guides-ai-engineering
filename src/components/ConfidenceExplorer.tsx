@@ -78,6 +78,7 @@ export default function ConfidenceExplorer({ data }: { data: Data }) {
         <strong>Confidence explorer</strong>
         <span style={{ opacity: 0.65, fontSize: 12 }}>{data.name}</span>
       </div>
+      <p style={{ margin: '6px 0 0', fontSize: 12.5, opacity: 0.8 }}>{data.note}</p>
 
       <div style={{ display: 'flex', gap: 4, margin: '10px 0' }}>
         <button style={btn(tab === 'ci')} onClick={() => setTab('ci')}>CIs shrink with data</button>

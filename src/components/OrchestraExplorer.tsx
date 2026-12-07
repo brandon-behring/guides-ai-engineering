@@ -46,6 +46,7 @@ export default function OrchestraExplorer({ data }: { data: Data }) {
           crew: {data.workers.map((w) => `${w.name} (${w.n_tools} tool${w.n_tools === 1 ? '' : 's'})`).join(' · ')}
         </span>
       </div>
+      <p style={{ margin: '6px 0 0', fontSize: 12.5, opacity: 0.8 }}>{data.note}</p>
 
       <div style={{ display: 'flex', gap: 4, margin: '10px 0', flexWrap: 'wrap' }}>
         {data.scenarios.map((s, i) => (
