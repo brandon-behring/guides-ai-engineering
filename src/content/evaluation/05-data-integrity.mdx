@@ -78,39 +78,44 @@ great-looking number that fails this question means nothing, whatever the metric
 Predict: name one way an eval set can produce a near-perfect score that says nothing
 about whether the model actually works.
 
-<Pitfall title="A broken eval set beats a good metric every time">
+<Pitfall title="A broken eval set defeats a good metric every time">
 You can pick the perfect metric, compute a flawless confidence interval, and still be
 completely wrong — because the eval data leaked. Integrity is upstream of everything
 else in this guide: garbage-in is unrecoverable downstream.
 </Pitfall>
 
-## The leakage modes {/* anchor: integrity-leakage */}
+## The leakage modes
+{/* anchor: integrity-leakage */}
 
 Three ways information sneaks from where it shouldn't:
 
 1. **Train/eval overlap.** Eval examples — or near-duplicates — are also in training,
-   so the score measures memorization. A *random* split is the usual culprit: it
+   so the score measures memorization. A *random* split is a common culprit: it
    scatters near-duplicate records across train and test. Split by **time** or
    **entity** *before* dedup so echoes can't straddle the boundary.
 2. **Parametric-memory leakage (RAG).** The answer is in the model's pretraining
    memory, so the generator is right even when retrieval fails — masking your
-   retrieval and faithfulness metrics (Chapter 9). Test on documents the model could
-   not have memorized: private, post-cutoff, or synthetic.
+   retrieval and faithfulness metrics (Chapter 9). Test on documents the model is
+   unlikely to have memorized: private, synthetic, or newer than its stated training
+   cutoff (a stated cutoff is a claim, not a guarantee).
 3. **Adaptive overfitting.** Every prompt you tune against a *fixed* eval set leaks a
    bit of that set into your system; after enough rounds the gains are overfitting,
    not progress. Keep a held-out **confirmation** set you touch rarely, and refresh
    the dev set.
 
-## Decontamination, concretely {/* anchor: integrity-detect */}
+## Decontamination, concretely
+{/* anchor: integrity-detect */}
 
 Detecting overlap isn't magic — it's bookkeeping:
 
 - **Exact + near-duplicate** matching (hashing, n-gram / MinHash overlap) between eval
   and training corpora. Necessary but not sufficient: paraphrased or translated copies
   of test items slip past string matching (Yang et al., 2023).
-- **Canary strings**: a unique marker embedded in every published copy of the eval
-  data. A corpus builder can drop any document that contains it, and a model that assigns
-  the marker an unusually high probability has probably trained on the set.
+- **Canary strings**: a unique marker a benchmark embeds in its own published eval
+  files. A corpus builder can drop any document that contains it, and the probability a
+  model assigns to the marker lets you probe whether it trained on the set.
+  Content that circulates without the marker (a task built from an existing public
+  dataset, or a copy reproduced without it) escapes both checks.
 - **Perturbation tests**: paraphrase or numerically alter eval items; a score that
   craters under paraphrase was memorized, not understood.
 - **Temporal holdout**: evaluate only on data created *after* the training cutoff
@@ -136,17 +141,17 @@ Now *explain* the through-line: in every case the model had *seen the answer* by
 path — the same examples, its own memory, or the eval set it had been tuned against —
 so the score measured recall of that path, not capability.
 
-## Reproducibility hygiene {/* anchor: integrity-repro */}
+## Reproducibility hygiene
+{/* anchor: integrity-repro */}
 
 Even a clean eval set is worthless if you can't reproduce the number. The checklist:
 
 - **Freeze the eval set** and version it; never edit it silently between runs.
-- **Pin everything that moves**: model version/snapshot, decoding and reasoning
-  settings (sampling parameters where the API takes them; the effort or thinking level
-  on a reasoning model, which is where current models set reasoning depth), prompt
-  template, and library versions.
+- **Pin everything that moves**: model version/snapshot, prompt template, library
+  versions, and generation settings — sampling parameters where the API accepts them,
+  the effort or thinking level on a reasoning model.
 - **Seed** stochastic steps, and for unavoidable stochasticity (sampling, agents)
-  report **mean ± std over n runs** (Chapter 3), not one run.
+  report the mean over n runs with its confidence interval (Chapter 3), not one run.
 - **Record the config with the result** so "0.73" always carries *which model, which
   prompt, which set, which day*.
 

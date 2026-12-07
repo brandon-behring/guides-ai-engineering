@@ -78,7 +78,8 @@ serenely flat while live quality degrades. Passing offline eval is a launch gate
 a guarantee.
 </Pitfall>
 
-## Offline is necessary, not sufficient {/* anchor: prod-online */}
+## Offline is necessary, not sufficient
+{/* anchor: prod-online */}
 
 Offline eval (everything in Chapters 2–10) answers "is this good enough to ship?" on
 data you control. Production adds three things it can't provide:
@@ -86,13 +87,15 @@ data you control. Production adds three things it can't provide:
 - **Online evaluation** — quality measured on *live* traffic: a sampled human review,
   an LLM judge on real outputs (Chapter 7), implicit signals (thumbs, edits,
   re-asks, escalations).
-- **Guardrail metrics** — bounds you alert on, not optimize: refusal rate, override
-  rate, p95 latency, cost per request, safety-flag rate. They catch regressions a
-  quality average hides.
+- **Guardrail metrics** — bounds you alert on, not optimize (the metric sense of the
+  word; "guardrail" also names a runtime check on inputs and outputs): refusal rate,
+  override rate, p95 latency, cost per request, safety-flag rate. They catch
+  regressions a quality average hides.
 - **Continuous comparison** — canary / shadow / A-B in production, so a new version is
   judged against the old on *current* traffic, with the statistics of Chapter 3.
 
-## Drift is what offline misses {/* anchor: prod-drift */}
+## Drift is what offline misses
+{/* anchor: prod-drift */}
 
 The core production failure is **distribution shift**: the input mix moves away from
 your eval set, so the model degrades on reality while scoring fine on the frozen set.
@@ -105,8 +108,8 @@ What you monitor instead:
   things that move *before* anyone files a bug.
 
 <NoteBox title="The silent-drift story, made literal">
-A triage model's offline F1 never moves, but its human automation rate climbs from
-42% to 62% as the input mix shifts — the threshold it runs at is now miscalibrated for
+A triage model's offline F1 never moves, but its automation rate (tickets closed with
+no human review) climbs from 42% to 62% as the input mix shifts — the threshold it runs at is now miscalibrated for
 reality (Chapter 4). No offline alert fires because the eval set is frozen. Only a
 *live* guardrail on the override/automation rate catches it.
 </NoteBox>
@@ -123,10 +126,12 @@ fixed — while the online signal drifts past the guardrail and trips an alert o
 22. The lesson isn't "offline eval is bad"; it's that offline eval and a live guardrail
 catch *different* failures, and you need both.
 
-## Cost and latency are eval, too {/* anchor: prod-design */}
+## The production plan: cost, latency and alerting
+{/* anchor: prod-design */}
 
-A correct answer that costs 100× as much and takes 30 seconds can be a worse product
-than a slightly-worse answer that returns instantly. In production, evaluation
+Put the pieces together — online sample, guardrails, drift checks — and add the
+operational metrics. A correct answer that takes 30 seconds and costs 100× more than
+a slightly-worse instant one can be the worse product. In production, evaluation
 includes:
 
 - **Latency** (p50/p95/p99), **throughput**, **cost per request / per success**.
@@ -146,9 +151,11 @@ production.
    live outputs, plus an implicit signal (edits / thumbs / re-asks), trended daily.
 2. **Guardrail alerts** — override/escalation rate, refusal rate, p95 latency, and
    cost-per-request, each with a threshold that pages.
-3. **Drift detection** — input-distribution monitoring and a canary/A-B against the
-   prior version, so a regression on *current* traffic is caught with a real
-   comparison (Chapter 3), not anecdotes.
+3. **Drift detection** — input-distribution monitoring and the live judged sample
+   trended week over week, so a slow slide that no release caused still trips an
+   alert. A canary/A-B against the prior version covers the other case — a regression
+   that a *new version* brings — compared on current traffic with Chapter 3's
+   statistics.
 </details>
 </Practice>
 
@@ -161,16 +168,16 @@ production.
 - **Evaluation Rigor** — the weighted dimension: you'd monitor drift, keep a live
   judged sample, alert on guardrails, and compare versions with production statistics.
 - **Communication** — "offline gates launch; a live override-rate guardrail and a
-  canary catch the drift offline can't see" is the answer that signals production
-  experience.
+  rolling live sample catch the drift offline can't see, and a canary catches the
+  regression a release brings" is the answer that signals production experience.
 
 ### Industry variation
 
-- **High-traffic consumer** — implicit signals and A-B dominate; latency/cost SLOs are
+- **High-traffic consumer** — lean on implicit signals and A-B; latency/cost SLOs are
   hard gates.
-- **Regulated (finance/health)** — document drift and calibration monitoring and a
-  human-reviewed sample of live outputs as standing controls, and confirm with your
-  compliance team which rules apply to the system.
+- **Regulated (finance/health)** — drift monitoring, calibration monitoring and a
+  human-reviewed sample of live outputs run as documented standing controls; which
+  rules require them is a question for your compliance team.
 - **Low-traffic / high-stakes** — not enough volume for A-B; lean on human review of a
   large fraction and tight guardrails.
 

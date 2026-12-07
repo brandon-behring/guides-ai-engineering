@@ -1,0 +1,45 @@
+{
+  "name": "How did you know it was good?",
+  "note": "Each line is a candidate's whole answer to the interviewer's question. Pick the part of a strong answer it leaves out.",
+  "items": [
+    {
+      "id": "judge-only",
+      "prompt": "We ran an LLM judge over 200 answers and it scored them 4.5 out of 5 on average.",
+      "candidates": [
+        "A check on the judge: human labels and a named failure",
+        "200 answers is too many for one judge to grade consistently",
+        "A 1–5 scale is too coarse to tell you anything",
+        "The judge should have been a bigger model than the one it graded"
+      ],
+      "correct": "A check on the judge: human labels and a named failure",
+      "explanation": "A judge is a measuring instrument with biases of its own (Chapter 7). Until it is checked against a small set of human labels, 4.5 is a number nobody has validated, and without a named failure it is unclear what a low score would even mean. A strong answer says which failure the judge targets and how often it agrees with people.",
+      "principle": "A measurement you haven't validated is not evidence."
+    },
+    {
+      "id": "offline-only",
+      "prompt": "Retrieval recall@5 on our labeled test set is 0.92 and faithfulness is 0.95, so it's good.",
+      "candidates": [
+        "Production: no online signal and no drift monitoring once users arrive",
+        "Recall@5 can't be computed for a retriever",
+        "Faithfulness can only be measured with a reference answer",
+        "The test set should be larger than the document corpus"
+      ],
+      "correct": "Production: no online signal and no drift monitoring once users arrive",
+      "explanation": "Both are sound offline numbers, decomposed the right way (Chapter 9). But they are measured on a fixed set, and live questions drift away from it. A strong answer adds what is watched on real traffic, such as a judged sample of live answers and the escalation rate, and the failure that monitoring is meant to catch (Chapter 11).",
+      "principle": "Offline eval is a launch gate, not a guarantee."
+    },
+    {
+      "id": "no-taxonomy",
+      "prompt": "Users gave it a thumbs-up 80% of the time during the pilot.",
+      "candidates": [
+        "An error taxonomy: which failures matter",
+        "80% is too low to ship anything",
+        "A thumbs-up is a reference-based metric",
+        "The pilot should have reported accuracy instead"
+      ],
+      "correct": "An error taxonomy: which failures matter",
+      "explanation": "A thumbs-up rate is a real online signal, but a user can only rate what they can see. A confident answer that misstates a policy can read as helpful and earn a thumbs-up. Name the failures first (Chapter 1), then check that each one has a metric able to see it.",
+      "principle": "Name the failures, then pick the numbers."
+    }
+  ]
+}

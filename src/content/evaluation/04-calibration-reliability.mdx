@@ -85,7 +85,8 @@ policy in the group — and AUC 0.95 is, as the saying goes, a marketing asset, 
 production-ready model.
 </Pitfall>
 
-## Two different questions {/* anchor: cal-rank-vs-calibrate */}
+## Two different questions
+{/* anchor: cal-rank-vs-calibrate */}
 
 A probabilistic classifier is judged on two independent axes:
 
@@ -100,7 +101,8 @@ depends on how the output is used** (Chapter 1): a queue that only needs orderin
 can ignore calibration; a price, a risk a doctor acts on, or a confidence used to
 *route* (auto-resolve vs escalate) lives or dies by it.
 
-## Measuring the gap {/* anchor: cal-ece-brier */}
+## Measuring the gap
+{/* anchor: cal-ece-brier */}
 
 Bin predictions by their stated probability; in each bin compare the **mean
 confidence** to the **empirical accuracy** (how often the event actually happened).
@@ -135,8 +137,8 @@ same direction — which is exactly the shape you'll see below: the curve saggin
 
 ## See it
 
-Two models on the same outcomes: one calibrated, one overconfident (same ranking,
-sharpened probabilities). **Predict**: for the overconfident model, will its 0.9-bin
+Two models on the same outcomes: one calibrated, one overconfident (nearly the same
+ranking, sharpened probabilities). **Predict**: for the overconfident model, will its 0.9-bin
 sit on the diagonal, above it, or below?
 
 <ReliabilityExplorer client:visible data={calibrationData} />
@@ -144,7 +146,7 @@ sit on the diagonal, above it, or below?
 Now *explain* the picture. The calibrated model's bins hug the diagonal (ECE near
 0.02); the overconfident model bows **below** the line at high confidence — when it
 says 0.9 the event happens far less often — and its ECE is several times worse,
-even though both models rank identically and have nearly the same Brier score.
+even though both models rank nearly the same way and have nearly the same Brier score.
 Brier blends calibration and discrimination; **ECE isolates the calibration gap**,
 which is why you report both.
 
@@ -182,8 +184,8 @@ Either way, AUC was the wrong place to look.
 
 ## How this is graded
 
-- **Technical Correctness** — you separate discrimination from calibration and know
-  AUC says nothing about the latter; you can define ECE and Brier.
+- **Technical Correctness** — the weighted dimension here: you separate
+  discrimination from calibration and know AUC says nothing about the latter; you can define ECE and Brier.
 - **Trade-off Awareness** — you tie *which* axis matters to how the output is used,
   and you know calibration is a post-hoc fit, not a reason to retrain.
 - **Evaluation Rigor** — you reach for a reliability diagram + ECE, not a single

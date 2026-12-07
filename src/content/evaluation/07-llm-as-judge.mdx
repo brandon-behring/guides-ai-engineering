@@ -68,7 +68,7 @@ import judgeData from '../../data/judge_demo.json';
 - A debiasing protocol you can defend, and the failure it *still* can't catch.
 </YouWillLearn>
 
-## "The judge says it's 95% good"
+## "The judge gives it 4.6 out of 5"
 
 You ship a feature and evaluate it by asking a strong model to grade your model's
 answers on a 1–5 rubric. It reports a mean of 4.6. In the interview, the follow-up
@@ -80,13 +80,14 @@ wrong, **before** the model's actual answer quality even enters.
 <Pitfall title="A judge is a model, so it has model biases">
 An LLM judge is not an oracle; it is another forward pass with its own
 preferences. The documented ones: its verdict can change when you swap the order
-of the two answers (position bias; which slot it favors depends on the judge), it
+of the two answers (position bias), it
 tends to prefer the **longer** answer (verbosity bias), and it can score its **own**
 outputs above others' that human annotators rate as equal (self-preference). None
 of these track quality — and all of them are easy to provoke and easy to measure.
 </Pitfall>
 
-## How a pairwise judge works {/* anchor: judge-how-it-works */}
+## How a pairwise judge works
+{/* anchor: judge-how-it-works */}
 
 The common setup is *pairwise*: show the judge a question and two answers, ask
 which is better. In `mini_eval` we strip it to the mechanism — a deterministic
@@ -98,10 +99,10 @@ from mini_eval import Response, PairwiseJudge, position_flip_rate
 a = Response("A", "Use a cross-encoder reranker.", quality=0.78)  # better, shorter
 b = Response("B", "It depends; many factors weigh in here ...", quality=0.70)  # worse, longer
 
-judge = PairwiseJudge(position_bias=0.06)   # a mild preference for whoever is first
+judge = PairwiseJudge(position_bias=0.10)   # a preference for whoever is first
 judge.judge(a, b)            # 'A'  (A is better AND first)
-judge.judge(b, a)            # may flip to 'B' if the bias exceeds the quality gap
-judge.judge_debiased(a, b)   # 'A', or 'tie' when the order decided it
+judge.judge(b, a)            # 'B'  (the 0.10 bias beats the 0.08 quality gap)
+judge.judge_debiased(a, b)   # 'tie': the two orders disagree, so order decided it
 ```
 
 `position_bias` adds a bonus to whichever response is shown first; `verbosity_bias`
@@ -115,7 +116,8 @@ behavior, you can measure and mitigate it.
 | **Verbosity** | prefers the longer answer | reward length → worse-but-longer wins | length-control the rubric; penalize unsupported length |
 | **Self-preference** | prefers its own outputs | judge = generator model | use a *different* judge model; anchor to human labels |
 
-## Watch it flip {/* anchor: judge-position-bias */}
+## Watch it flip
+{/* anchor: judge-position-bias */}
 
 In every pair below, **A is the better answer** but is shorter. **Predict**: will
 the naive judge's verdict depend on the order you present the answers in? Then
@@ -154,8 +156,8 @@ two biases that could produce this and one change to test each.
   length-match the answers (or add "ignore length; judge correctness") and re-run.
 - **Position/anchoring on the reference** — if the reference is always shown in a
   fixed slot, its phrasing anchors the judge. Test: randomize which answer is
-  presented first and measure the flip rate. (Self-preference is also live if the
-  judge is the same model as the baseline, and worth checking if it shares a family.)
+  presented first and measure the flip rate. (If the judge is the baseline's own
+  model, self-preference is live too; if it only shares a family, check for it.)
 </details>
 </Practice>
 
@@ -165,9 +167,9 @@ two biases that could produce this and one change to test each.
   "LLMs can be biased".
 - **Trade-off Awareness** — you know LLM-as-judge buys cheap, scalable grading at
   the cost of these biases, and when a smaller human-labeled set is worth more.
-- **Evaluation Rigor** — you don't stop at "use a judge"; you give the **flip-rate
-  diagnostic**, the **swap-and-aggregate** mitigation, *and* a **monitoring** plan
-  (judge–human agreement over time). Naming the tool without the bias mitigation
+- **Evaluation Rigor** — the weighted dimension here: you don't stop at "use a
+  judge"; you give the **flip-rate diagnostic**, the **swap-and-aggregate**
+  mitigation, *and* a **monitoring** plan (judge–human agreement over time). Naming the tool without the bias mitigation
   leaves the answer incomplete.
 - **Communication** — a crisp protocol ("swap order, require agreement, anchor to
   50 human labels, alert if agreement drops below 0.8") beats a paragraph of caveats.

@@ -68,16 +68,16 @@ import thresholdData from '../../data/threshold_demo.json';
 ## Would you ship it?
 
 Your team trained a fraud classifier on last quarter's transactions. The
-notebook reports **99.2% accuracy**. A PM asks, in the interview you're
+notebook reports **93% accuracy**. A PM asks, in the interview you're
 half-imagining, "Great — ship it?"
 
 Sit with that for a second before reading on. *What would you ask before
 answering?* Write down one number you'd want to see.
 
 <Pitfall title="The accuracy paradox">
-If 99% of transactions are legitimate, a model that flags **nothing** as fraud is
-99% accurate — and catches zero fraud. On imbalanced data, accuracy mostly
-measures the base rate, not the model. The number you'd want is **recall**: of
+If 92% of transactions are legitimate, a model that flags **nothing** as fraud is
+92% accurate — and catches zero fraud, so your 93% is about a point above doing
+nothing. On imbalanced data, accuracy mostly measures the base rate, not the model. The number you'd want is **recall**: of
 the fraud that happened, how much did we catch?
 </Pitfall>
 
@@ -123,8 +123,10 @@ threshold `0.5`. Predicted positive: `0.9, 0.8, 0.6`.
 - Precision = 2 / (2+1) = **0.67**; Recall = 2 / (2+1) = **0.67**; F1 = **0.67**.
 
 Now raise the threshold to `0.7`: only `0.9, 0.8` predicted positive → you drop the
-`0.6` true positive. Recall falls; precision may rise. **Raising the threshold can
-only lower recall** — never raise it.
+`0.6` true positive. Recall falls to 1/3 — and here precision falls too, to 1/2,
+because the example you dropped was a true positive. **Raising the threshold can
+only lower recall or leave it unchanged** — never raise it. Precision is not monotone
+in the threshold, which is why you sweep it.
 </WorkedExample>
 
 ## Feel the trade-off
@@ -144,7 +146,7 @@ legitimate transaction churns a customer) — **the data cannot tell you which.
 The business cost of each error does.** {/* anchor: threshold-operating-point */}
 
 <NoteBox title="Report a number with its operating point">
-"AUC 0.94" or "average precision 0.41" summarizes the whole curve, but a deployed
+"AUC 0.88" or "average precision 0.50" (the demo's values) summarizes the whole curve, but a deployed
 system runs at *one* threshold. Always pair a threshold-free summary with a chosen
 operating point and the precision/recall it implies — `mini_eval.average_precision`
 gives you the former; the slider above is the latter.
@@ -176,10 +178,10 @@ Against the four-dimension rubric, a strong answer here shows:
 
 - **Technical Correctness** — precision ≠ recall ≠ accuracy; you state each
   precisely and know recall = TPR.
-- **Trade-off Awareness** — you name *both* errors and tie the threshold to their
-  relative cost, rather than defaulting to 0.5 or "maximize F1".
+- **Trade-off Awareness** — this chapter's weighted dimension: you name *both*
+  errors and tie the threshold to their relative cost, rather than defaulting to 0.5 or "maximize F1".
 - **Evaluation Rigor** — you report a metric *with* an operating point and a
-  guardrail (e.g. "recall ≥ 0.9 subject to precision ≥ 0.3").
+  guardrail (e.g. "recall ≥ 0.9 subject to precision ≥ 0.2").
 - **Communication** — "I'd run at recall 0.9 because a missed fraud costs ~30× a
   false alarm" beats "the F1 is 0.35".
 

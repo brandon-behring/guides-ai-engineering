@@ -3,16 +3,13 @@ title: "RAG evaluation"
 slug: rag-evaluation
 part: 1
 chapter: 9
-description: "A retrieval-augmented system is two systems in a trenchcoat — a retriever and a generator — and a single end-to-end score hides which one failed. Retrieval metrics (precision@k, recall@k, NDCG) in mini_eval, faithfulness for the answer, and the retrieval-miss vs unsupported-claim split that tells you which half to fix."
+description: "A retrieval-augmented system is two systems in a trenchcoat — a retriever and a generator — and a single end-to-end score hides which one failed. Retrieval metrics (precision@k, recall@k, NDCG) in mini_eval, faithfulness for the answer, and the retrieval-miss (Type-II) vs unsupported-claim (Type-I) split that tells you which half to fix."
 freshness: literature-survey
 volatility: architectural-pattern
 last_verified: 2026-12-07
 tags: [evaluation, rag, retrieval, faithfulness, hallucination]
 sources:
   - { tier: T1, url: "https://arxiv.org/html/2202.03629", label: "Ji et al. — Survey of Hallucination in Natural Language Generation (arXiv)" }
-  - { tier: T1, url: "https://platform.claude.com/docs/en/api/versioning", label: "Anthropic — Claude API versioning (accessed 2026-12-07)" }
-  - { tier: T1, url: "https://developers.openai.com/api/docs/guides/latest-model", label: "OpenAI — Using the latest model (accessed 2026-12-07)" }
-  - { tier: T1, url: "https://aistudio.google.com/docs/whats-new-gemini-3.6", label: "Google AI Studio — What's new in Gemini 3.6 (accessed 2026-12-07)" }
 draft: false
 mode: tutorial
 target: transfer
@@ -87,7 +84,8 @@ fetched the right chunk, or because the generator had the chunk and ignored it.
 Those have **opposite fixes** — and one number can't distinguish them.
 </Pitfall>
 
-## Two systems in a trenchcoat {/* anchor: rag-decompose */}
+## Two systems in a trenchcoat
+{/* anchor: rag-decompose */}
 
 RAG is a pipeline: a **retriever** fetches candidate chunks, a **generator** writes
 an answer from them. Evaluate each stage on its own terms:
@@ -95,24 +93,27 @@ an answer from them. Evaluate each stage on its own terms:
 - **Retrieval** is a *ranking* problem (Chapter 2's cousin): did the right chunks
   come back, and near the top? Graded with precision@k, recall@k, NDCG, MRR.
 - **Generation** is a *grounding* problem: did the answer use the retrieved context
-  faithfully, and actually address the question? Graded with faithfulness, answer
-  relevance, and context precision — usually via an LLM judge (Chapter 7).
+  faithfully, and actually address the question? Graded with faithfulness and answer
+  relevance — usually via an LLM judge (Chapter 7) — with context precision/recall
+  bridging back to the retriever.
 
 Decomposing this way is the whole skill: it turns "the bot is wrong" into "retrieval
-recall@5 is 0.6, so 40% of answerable questions never get the chunk" *or* "retrieval
-is fine but faithfulness is 0.7 — the generator is adding things."
+hit@5 is 0.6, so 40% of answerable questions never get a relevant chunk" *or*
+"retrieval is fine but faithfulness is 0.7 — the generator is adding things."
 
-## Grading retrieval {/* anchor: rag-retrieval-metrics */}
+## Grading retrieval
+{/* anchor: rag-retrieval-metrics */}
 
 Retrieval returns a ranked list; you have a set of relevant chunk ids. The metrics
 from Chapter 2 carry over, now indexed by a cutoff *k* (how many chunks you feed the
 generator) — all in `mini_eval`:
 
 ```python
-from mini_eval import precision_at_k, recall_at_k, ndcg_at_k
+from mini_eval import precision_at_k, recall_at_k, hit_at_k, ndcg_at_k
 
 precision_at_k(retrieved, relevant, k=5)  # of the top 5, how many are relevant
 recall_at_k(retrieved, relevant, k=5)     # of all relevant, how many made the top 5
+hit_at_k(retrieved, relevant, k=5)        # 1 if any relevant chunk made the top 5
 ndcg_at_k(retrieved, relevant, k=5)       # rewards relevant chunks ranked *higher*
 ```
 
@@ -131,7 +132,7 @@ $$
 
 For the generated answer, the workhorse is **faithfulness**: break the answer into
 atomic claims and check each one is *supported by the retrieved context*. The score
-is the fraction grounded. Two siblings complete the picture:
+is the fraction grounded. With its two siblings, that makes three checks:
 
 - **Faithfulness** — are the answer's claims grounded in the context? (catches
   hallucination)
@@ -164,10 +165,11 @@ precision versus recall?
 
 Now *explain* the two screens together. Recall climbs with *k* (you eventually catch
 all the relevant chunks) while precision sags (distractors pile in); the faithfulness
-tab shows the generator inventing the "$10 credit" — a claim grounded in *nothing*
-retrieved.
+tab checks a hand-written example answer whose "$10 credit" is grounded in *nothing*
+retrieved — the claim a generator adds when it over-reaches.
 
-## Two hallucinations, opposite fixes {/* anchor: rag-diagnose */}
+## Two hallucinations, opposite fixes
+{/* anchor: rag-diagnose */}
 
 <NoteBox title="Type I vs Type II">
 *Type-I/II* here is a mnemonic borrowed from the false-positive / false-negative
@@ -181,16 +183,17 @@ point, not the label.
 - **Type-I (unfaithful):** the answer adds claims the context doesn't support (the
   "$10 credit"). Retrieval was fine; the *generator* over-reached. Fix on the
   generation side — stricter grounding instructions, checking each claim against
-  the retrieved chunks, and a faithfulness guardrail with its own eval. Sampling
-  settings are not the lever: current reasoning models set reasoning depth with an
-  effort or thinking level, not temperature.
+  the retrieved chunks, and a faithfulness guardrail with its own eval. Turning down
+  sampling randomness is not the fix: an unsupported claim can be the model's single
+  most likely output, so grounding has to be checked, not sampled away.
 - **Type-II (wrong context):** the answer faithfully summarizes chunks that were the
   *wrong* ones — retrieval missed the right doc. Fix on the *retrieval* side — better
   embeddings, reranking, more recall.
 
-They pull against each other on *k*: raising *k* adds context that can fix Type-I
-(the right fact is now present) but feeds Type-II (more distractors to faithfully
-summarize). You can't tune your way out with one knob — you must measure the two
+They pull against each other on *k*: raising *k* cures Type-II misses (the right
+chunk now makes the cut) but brings in distractors, which the generator may
+faithfully summarize instead of the right chunk, or splice into claims no chunk
+supports (Type-I). You can't tune your way out with one knob — you must measure the two
 stages separately.
 </NoteBox>
 
@@ -221,7 +224,7 @@ not a generation-prompt change.
 - **Evaluation Rigor** — the weighted dimension: you'd build a small labeled set
   (relevant chunks per query + a faithfulness rubric), measure each stage, and
   localize failures rather than scoring end-to-end.
-- **Communication** — "recall@5 is 0.6 so 40% of questions never get the chunk —
+- **Communication** — "hit@5 is 0.6, so 40% of questions never get a relevant chunk —
   that's our ceiling, fix retrieval first" beats "the answers feel off".
 
 ### Industry variation

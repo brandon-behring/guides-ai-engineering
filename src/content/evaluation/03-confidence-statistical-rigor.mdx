@@ -65,7 +65,7 @@ import confidenceData from '../../data/confidence_demo.json';
 - How to decide whether **model B really beats model A**, or just won the sample.
 </YouWillLearn>
 
-## Two points better — ship it?
+## Six points better — ship it?
 
 Model A scores **0.59 F1** on your 600-example eval set. You change the prompt,
 rerun, and model B scores **0.65**. Six points! In the interview you're
@@ -82,7 +82,8 @@ small or imbalanced sets that distribution is wide. "0.65 vs 0.59" with no sense
 that spread is, as the saying goes, a coin-flip dressed up as a number.
 </Pitfall>
 
-## A metric is a sample, so give it error bars {/* anchor: rigor-sampling-variability */}
+## A metric is a sample, so give it error bars
+{/* anchor: rigor-sampling-variability */}
 
 You usually can't collect a fresh eval set on demand — but you can *simulate*
 drawing new ones from the set you have. The **bootstrap**: resample your examples
@@ -113,7 +114,8 @@ The width is the whole point. It shrinks roughly with $1/\sqrt{n}$: quadruple th
 eval set, halve the interval. A recall of "0.80" from 50 examples and "0.80" from
 5,000 are *not the same claim* — and the CI is what makes the difference visible.
 
-## Is the difference real? {/* anchor: rigor-is-it-real */}
+## Is the difference real?
+{/* anchor: rigor-is-it-real */}
 
 Back to B vs A. The right comparison is **paired**: both models ran on the *same*
 examples, so a hard batch drags both scores down together. That shared difficulty
@@ -163,19 +165,19 @@ before betting the roadmap on it.
 
 <NoteBox title="This is inference, not experiment design">
 Sizing an A/B *experiment* up front — minimum detectable effect, power, traffic
-allocation — is the **experimentation** guide's territory. Here we do the back end:
+allocation — is experiment design's territory, outside this guide. Here we do the back end:
 given the eval data you already have, what can you honestly claim? The two meet at
 sample size — a CI that won't clear zero is the after-the-fact face of "underpowered".
 </NoteBox>
 
 <Practice id="rigor-is-it-real-practice" difficulty={2}>
-A teammate reports: "the new model improves pass@1 from 71.2% to 73.0% on our
+A teammate reports: "the new model improves pass@1 from 71.0% to 73.0% on our
 200-question benchmark — ship it." What three things do you ask for before agreeing?
 
 <details>
 <summary>One defensible answer</summary>
 
-1. **A confidence interval on the gap** (paired bootstrap) — on n=200 a 1.8-point
+1. **A confidence interval on the gap** (paired bootstrap) — on n=200 a 2-point
    move may have an interval that spans zero.
 2. **Was it paired?** Same questions for both models, compared per-question — not
    two independent runs.
@@ -199,9 +201,9 @@ A teammate reports: "the new model improves pass@1 from 71.2% to 73.0% on our
 
 ### Industry variation
 
-- **Agentic / code** — outputs are *stochastic*; report the spread over repeated
-  runs, with enough runs that the interval can support the decision, before any
-  cross-model claim, then test the difference.
+- **Agentic / code** — outputs are *stochastic*: run each task several times, report
+  the pass rate with its bootstrap CI, and only then compare models — paired, per
+  task.
 - **Fraud / risk** — metrics ride on a few rare positives, so bootstrap CIs on small
   holdouts are wide; decisions wait for tighter intervals or cost-weighting.
 - **Research / leaderboards** — many models compared at once means a single 0.05

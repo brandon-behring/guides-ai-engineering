@@ -78,7 +78,8 @@ chosen before you understand how the output is used measures *something*, just
 rarely the thing that matters. Choosing what to measure **is** the work.
 </Pitfall>
 
-## What before how {/* anchor: mindset-what-before-how */}
+## What before how
+{/* anchor: mindset-what-before-how */}
 
 Strong evaluators start from the system, not the metric. Three questions, in order:
 
@@ -96,14 +97,16 @@ The taxonomy tells you *what* to measure; the metric is only *how well* you meas
 each item on it. Reverse that order and you get a number that's easy to compute and
 easy to game, tracking a failure mode nobody cares about.
 
-## The wrong metric hides the failure {/* anchor: mindset-metric-mismatch */}
+## The wrong metric hides the failure
+{/* anchor: mindset-metric-mismatch */}
 
 The same model can look great or terrible depending on which metric you reach for —
 and the *tempting* metric is often the one that hides the failure that matters.
 Three systems, three traps:
 
-- A **fraud queue** worked at fixed capacity: accuracy is ~99% by doing nothing, and
-  a whole-list ranking score grades cases no investigator will ever see.
+- A **fraud queue** worked at fixed capacity: at a ~1% fraud rate, accuracy is ~99%
+  by doing nothing, and a whole-list ranking score grades cases no investigator will
+  ever see.
 - An **insurance price** built from a predicted probability: a model can rank risk
   beautifully (AUC 0.95) and still be miscalibrated enough to misprice every policy.
 - A **RAG answer** with sources: a fluent reply can match a reference yet invent
@@ -146,7 +149,7 @@ human-in-the-loop economics that actually define quality here.
 - **Evaluation Rigor** — you write an error taxonomy before metrics, and stratify
   rather than trusting one aggregate number.
 - **Communication** — "the output feeds a fixed-capacity queue, so I'd report
-  precision@k, not AUC" is the one-sentence justification interviewers grade.
+  precision@k, not AUC" is the kind of justification this rubric rewards.
 
 ### Industry variation
 
@@ -160,7 +163,8 @@ human-in-the-loop economics that actually define quality here.
 ## Stretch: the metric that looked fine
 
 Your triage model's offline F1 has been flat for months — green dashboard, no alerts.
-Then the human automation rate quietly climbs from 42% to 62%, and complaints rise
+Then the automation rate — the share of tickets the model closes with no human
+review — quietly climbs from 42% to 62%, and complaints rise
 with it. The offline metric never moved. What did it fail to measure, and what would
 you have watched instead? (Hint: the *threshold* the product runs at drifted as the
 input mix changed; F1 at a fixed cut missed a **calibration** shift — Chapter 4 — and
