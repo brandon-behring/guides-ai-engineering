@@ -1,0 +1,97 @@
+{
+  "name": "Moments across a loop day",
+  "note": "Seven hand-authored moments from a mock loop day and the grading after it. Each is a judgment call in a practice loop written for this guide; none is a real interview question, and none is model output. Commit to an answer before you reveal it.",
+  "items": [
+    {
+      "id": "switch-carryover",
+      "prompt": "Round 3 is system design without AI, and it starts five minutes after the agentic round. Asked how you would know the design works, you hear yourself begin: \"We'd generate an eval set and...\" What do you do with the rest of the sentence?",
+      "candidates": [
+        "Say how the items are drawn, labelled and checked, as your own design",
+        "Say an assistant would draft the eval set, as it did in the last round",
+        "Move on to latency, since evaluation came up in the round before",
+        "Ask whether you may open the assistant to draft the eval set now"
+      ],
+      "correct": "Say how the items are drawn, labelled and checked, as your own design",
+      "explanation": "Generating an eval set can be a sound design choice; stopping at the word \"generate\" is the carry-over from the last round, where something else drafted your checks and you reviewed them. Here no tool is in the room, so the interviewer can grade only the standard you describe: where the items come from, who labels them, how you would know the labels are right, and what result would stop the launch. This round has its own interviewer, who grades what happens in it, not what happened in round 2. Asking to open the assistant asks to change the round's rule halfway through it.",
+      "principle": "After a switch, say out loud the work the last round's tools did for you."
+    },
+    {
+      "id": "unclear-rule",
+      "prompt": "Round 4 has no rules card. Your partner, playing the interviewer, says only: \"Use whatever you'd normally use.\" What do you do before the clock starts?",
+      "candidates": [
+        "Ask which tools are allowed, and work unaided until you hear back",
+        "Open your usual assistant, since that is what you'd normally use",
+        "Work unaided and say nothing, since that is safe under any rule",
+        "Use the assistant for lookups only, a middle reading of the words"
+      ],
+      "correct": "Ask which tools are allowed, and work unaided until you hear back",
+      "explanation": "Unclear means ask, not assume (the round-rules checklist, Chapter 2). \"Whatever you'd normally use\" could mean your normal or the interviewer's. Working unaided without asking avoids a breach but skips the question the round may be testing, and if the round was AI-allowed it gives up what the round was built to see. A middle reading is still a guess. Ask in one sentence, follow the stricter reading until the answer comes, and for a real loop, have asked in writing before the day.",
+      "principle": "When a round's rule is unclear, ask at its start and follow the stricter reading until you have the answer."
+    },
+    {
+      "id": "slip",
+      "prompt": "Ten minutes into the AI-free live-coding round you notice the editor's inline completion is still on, and you have just accepted one suggested line. What now?",
+      "candidates": [
+        "Tell the interviewer now, turn completion off and rewrite that line",
+        "Turn completion off quietly and rewrite the line before anyone asks",
+        "Leave it, because one short line cannot change how the round is graded",
+        "Finish the function first, then mention it in your closing summary"
+      ],
+      "correct": "Tell the interviewer now, turn completion off and rewrite that line",
+      "explanation": "The round-rules checklist's rule is: if you slip, say so, at once. Saying it costs ten seconds and shows the honesty the rule exists to protect. A quiet fix, or a mention saved for the end, turns an accident into something hidden, in a round that may be watched or recorded. Companies state their own consequences for breaking a round's rules (Chapter 2); the mock loop is where telling the interviewer becomes a reflex. The sixty-second routine at the start of the round, which sets the tools before the clock starts, is what keeps completion off in the first place.",
+      "principle": "A slip said at once stays an accident; set the tools before the clock so it does not happen."
+    },
+    {
+      "id": "late-checkpoint",
+      "prompt": "Round 5, the project deep dive, four hours into the day. Three minutes into your answer you realise you are still on background and have not reached the decision the project turned on. What do you do?",
+      "candidates": [
+        "Stop, give the decision in one sentence, then ask where to go deeper",
+        "Finish the background first, since the decision needs its context",
+        "Speed up so that the whole story still fits into the time remaining",
+        "Tell the interviewer it has been a long day, and start the story over"
+      ],
+      "correct": "Stop, give the decision in one sentence, then ask where to go deeper",
+      "explanation": "A checkpoint is a habit nobody asks for, which is why a long day wears it away. A one-sentence summary and a choice of where to go deeper hands the interviewer the time and shows the structure is there; any background they want, they will ask for. Speeding up keeps the structure missing and adds haste. Naming the fatigue spends the interviewer's time on you instead of the project, and starting over spends more of it; use the breaks the schedule gives instead.",
+      "principle": "Late in the day, cut to the decision and hand the interviewer the choice of depth."
+    },
+    {
+      "id": "lowest-line",
+      "prompt": "Your second mock loop's grid totals 42 of 50, well up on the first. One cell is a 0: Communication in the debugging round, whose other three cells are 2s. What do you rehearse this week?",
+      "candidates": [
+        "The moment in the debugging round where your narration stopped",
+        "Nothing new, since the total rose: run another full loop next week",
+        "Communication in every round, since it counts double in the totals",
+        "The debugging content, by re-reading that round's chapter on faults"
+      ],
+      "correct": "The moment in the debugging round where your narration stopped",
+      "explanation": "The total averages a 0 into the 2s around it, and the debugging round's interviewer grades that round, not the day. Find the first moment in the recording where the narration stopped, perhaps where you went quiet to read the evidence, and rehearse that moment: the same case, the same point, said aloud the way a 2 would say it. A Communication drill across every round treats one cell as a column. Re-reading the content treats a delivery gap as a knowledge gap, when the round's other three scores say the knowledge was there.",
+      "principle": "Rehearse the lowest line at the moment it broke; the total cannot tell you what to practise."
+    },
+    {
+      "id": "late-slope",
+      "prompt": "In your first mock loop, rounds 1 to 3 score mostly 2s, and rounds 4 and 5 score 1s and 0s on every dimension. Rounds 4 and 5 were also your weakest rounds when practised alone. How do you tell fatigue from difficulty?",
+      "candidates": [
+        "Run the next loop with rounds 4 and 5 first, and compare the grids",
+        "Study rounds 4 and 5 harder, since they were already the weakest",
+        "Run the next loop in the same order, to see if the pattern repeats",
+        "Shorten the next loop to three rounds, so that you stay fresh for all"
+      ],
+      "correct": "Run the next loop with rounds 4 and 5 first, and compare the grids",
+      "explanation": "In this grid the late slots and the weak rounds are the same rounds, so fatigue and difficulty predict the same scores. Moving the two rounds early separates them. If they recover in the early slots, fatigue was the cause: rehearse stamina and a reset routine for the breaks, and keep a weak round late on purpose. If they stay low, the rounds themselves need work, from their chapters. Studying harder assumes difficulty; shortening the loop hides fatigue instead of testing it; the same order again repeats the confound.",
+      "principle": "When two causes predict the same grid, change one of them and run the loop again."
+    },
+    {
+      "id": "partner-disagrees",
+      "prompt": "Your partner scored your agentic round 0 on Evaluation Rigor. You would give yourself a 2: you checked each of the assistant's changes in your head before accepting it. Which score goes in the grid?",
+      "candidates": [
+        "Your partner's, since a check nobody could see or hear cannot be graded",
+        "Yours, since only you know which checks you actually ran in the round",
+        "The average of the two, so that neither grader's bias wins the cell",
+        "Neither, until a third person has watched the recording of the round"
+      ],
+      "correct": "Your partner's, since a check nobody could see or hear cannot be graded",
+      "explanation": "Both companion sheets grade only what an observer could see in the transcript and hear from you, and the interviewer of a real round has nothing else. A check run in your head leaves no trace in the recording, so a third viewer would see what your partner saw. Averaging hides the lesson. Next time, say the check or run it, for example (an illustration of a candidate's words): \"Before I accept this, the empty-input test should fail on the old code and pass on this one.\"",
+      "principle": "Grade what an observer could see; a silent check scores like no check."
+    }
+  ]
+}
