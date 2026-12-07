@@ -1,11 +1,12 @@
 # Transcript self-review — grading your own agentic session
 
 > For Guide 5, Ch 3 (`agentic-coding-round`) and Ch 5 (`take-home-and-defense`). When a round lets
-> you drive a coding assistant or agent, the session itself is evidence: what you asked for, what
-> you accepted, what you checked and what you said. Record a practice session (your own prompts
-> and the assistant's replies, plus what you said aloud), then grade it with this sheet. Score each
-> line 0–2: **0** absent, **1** present but late or weak, **2** clear and unprompted. Grade only
-> what an observer could see in the transcript and hear from you, not what you thought.
+> you drive a coding assistant or agent, the interviewer can watch the session, and the platform
+> may save it for replay: what you asked for, what you accepted, what you checked and what you
+> said. Record a practice session (your own prompts and the assistant's replies, plus what you
+> said aloud), then grade it with this sheet. Score each line 0–2: **0** absent, **1** present but
+> late or weak, **2** clear and unprompted. Grade only what an observer could see in the transcript
+> and hear from you, not what you thought.
 
 The four dimensions are the series' own rubric (Working with AI, Ch 1), not an employer's
 published one. The Working with AI companion's `review-rubric.md` grades the work; this sheet
