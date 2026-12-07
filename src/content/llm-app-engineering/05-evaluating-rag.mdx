@@ -5,9 +5,11 @@ part: 2
 chapter: 5
 description: "The Evaluation guide teaches the metrics; this chapter wires them into the build. Construct a golden set from your own corpus (including should-abstain rows), evaluate the retrieval half and the generation half of your pipeline separately, and decide between configs with outcome categories instead of vibes — the instrument that turns 'B felt better' into an engineering call."
 freshness: literature-survey
-last_verified: 2026-06-10
+volatility: architectural-pattern
+last_verified: 2026-12-07
 tags: [llm-app-engineering, rag, evaluation, golden-set]
-sources: []
+sources:
+  - { tier: T1, url: "https://arxiv.org/abs/2309.15217", label: "Es et al. — Ragas: Automated Evaluation of Retrieval Augmented Generation (2023)" }
 draft: false
 mode: tutorial
 target: transfer
@@ -18,16 +20,17 @@ research_debt_addressed: |
   RAG evaluation gets taught as a metrics catalog, divorced from the build loop where
   it earns its keep. Builders spot-check five answers, ship, and discover the failure
   distribution from users. The missing skill is operational: constructing a golden set
-  cheaply (with abstain rows — almost always forgotten), splitting measurement across
+  cheaply (with abstain rows — easy to forget), splitting measurement across
   the two pipeline halves you own, and using outcome categories to make config
   decisions defensible. This chapter is that loop, run live on the companion pipeline.
 task_classes: [rag-evaluation, regression-discipline]
 provenance:
-  ai_tools: ["Claude Fable 5 (Anthropic)"]
+  ai_tools: ["Claude Fable 5 (Anthropic)", "Claude Opus 5.5 (Anthropic)"]
   audit_history:
     - date: 2026-06-10
       type: authored
       file: src/content/llm-app-engineering/05-evaluating-rag.mdx
+    - { date: 2026-12-07, type: corrected, file: src/content/llm-app-engineering/05-evaluating-rag.mdx }
   citation_backstop: manual
 los:
   - id: LAE-5.1
@@ -56,7 +59,7 @@ import compareData from '../../data/rag_compare_demo.json';
 # Evaluating RAG: the builder's loop
 
 <YouWillLearn prerequisites="Chapter 4 (the pipeline and its trace). The metrics themselves are the Evaluation guide's Chapter 9 — skim it if precision@k and faithfulness are new.">
-- How to **build a golden set** from your corpus — including the rows everyone forgets: paraphrases, traps, and questions whose only right answer is *"I don't know."*
+- How to **build a golden set** from your corpus — including the rows that are easy to forget: paraphrases, traps, and questions whose only right answer is *"I don't know."*
 - How to evaluate the **two halves** separately — ranked-list metrics on your retrieval traces, faithfulness on generation — and read them as one dashboard.
 - How to turn a config argument into a **decision**: per-question outcome categories, aggregated, with the coverage-vs-harm trade-off made explicit.
 </YouWillLearn>
@@ -85,7 +88,8 @@ what you didn't think to check; a golden set is the list of things you decided
 to check *once*, written down, so every future config faces the same exam.
 </Pitfall>
 
-## The golden set: your corpus, your exam {/* anchor: golden-set */}
+## The golden set: your corpus, your exam
+{/* anchor: golden-set */}
 
 A golden set for RAG is a versioned file of rows like:
 
@@ -103,22 +107,23 @@ Three design rules separate a useful set from a vanity one:
    phrased like a user — "Can I get my money back?"), a *trap* row (morphology,
    near-miss vocabulary — "Can I exchange a clearance item?"), and **abstain
    rows** — out-of-scope questions whose only correct behavior is *"I don't
-   know."* Abstain rows are the most commonly omitted and the cheapest to
-   write, and without them you cannot measure the difference between a system
+   know."* Abstain rows are easy to forget and cheap to write, and without
+   them you cannot measure the difference between a system
    that knows its limits and one that answers everything.
 2. **Label behavior, not prose.** A relevant-chunk id set plus a must-contain
    fact is enough to score mechanically; a hand-written "ideal answer" invites
    string-matching theater. (Bootstraps when labels are expensive: generate
    questions *from* known chunks — free relevance labels — and mine real user
-   queries from logs; the Evaluation guide's Chapter 9 stretch covers the
-   biases each shortcut buys.)
+   queries from logs; the Evaluation guide's Chapter 9 stretch names these
+   shortcuts and warns that each brings biases of its own.)
 3. **Small, versioned, and in CI.** Thirty to a hundred rows, next to the
    code, re-run on every retrieval-affecting change — chunking config,
    embedding model, floor, budget. The set is to your pipeline what the test
    suite is to your code; "we'll label a thousand examples next quarter" is
    how teams end up with zero.
 
-## Two halves, one dashboard {/* anchor: two-half-eval */}
+## Two halves, one dashboard
+{/* anchor: two-half-eval */}
 
 Chapter 4's trace makes the split mechanical. The **retrieval half** is a
 ranking problem, and `mini_eval` (the Evaluation guide's companion) already
@@ -143,15 +148,17 @@ hallucination split — all built and graded in the Evaluation guide's Chapter 9
 this chapter doesn't repeat it. One builder's note belongs here: our companion
 generator is *faithful by construction* (it can only quote), so its
 faithfulness column is trivially green. The moment you swap in a real LLM,
-faithfulness becomes a measured number with an LLM-as-judge behind it (RAGAS
-is the production bridge) — budget for it the day you swap, not after the
+faithfulness becomes a measured number with an LLM-as-judge behind it
+(a reference-free evaluation framework scores context relevance, faithfulness
+and answer quality this way, without hand-written reference answers) — budget for it the day you swap, not after the
 first fabricated refund policy ships.
 
 Read the halves **together**: high faithfulness + low context recall means the
 generator is honestly summarizing the wrong inputs; the fix is upstream, and
 no prompt work will move it.
 
-## From scores to a decision {/* anchor: config-decision */}
+## From scores to a decision
+{/* anchor: config-decision */}
 
 Aggregate scores hide the texture a decision needs. Categorize each golden-set
 row's outcome instead — these map one-to-one onto Chapter 4's failure points:
@@ -237,9 +244,8 @@ you bring to the meeting?
 - **Legal / medical / compliance** — the golden set is itself an audited
   artifact: who labeled it, when, against which corpus version; provenance of
   the labels matters as much as the scores.
-- **Startups** — the six-row table in this chapter is an afternoon, runs in
-  CI in a minute, and already beats most teams' RAG QA. Build it before the
-  demo, not after the incident.
+- **Startups** — the six-row table in this chapter is an afternoon and runs in
+  CI in a minute. Build it before the demo, not after the incident.
 
 ## Stretch: every failure points the same direction
 

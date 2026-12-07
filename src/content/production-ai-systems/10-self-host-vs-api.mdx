@@ -3,11 +3,19 @@ title: "Self-host vs API vs hybrid — the standing judgment call"
 slug: self-host-vs-api
 part: 3
 chapter: 10
-description: "Every chapter so far quietly assumed a hosted model API. The standing decision underneath: self-host the model, call an API, or run a hybrid. The break-even is real arithmetic — a fixed monthly GPU cost versus a per-query API bill, with a crossover volume — but cost is necessary, not sufficient. Latency, data residency, control, and the operational burden of owning your own serving stack (every prior chapter becomes yours) routinely decide it before volume does, and a hybrid often captures most of the savings at a fraction of the ops."
+description: "Every chapter so far quietly assumed a hosted model API. The standing decision underneath: self-host the model, call an API, or run a hybrid. The break-even is real arithmetic — a fixed monthly GPU cost versus a per-query API bill, with a crossover volume — but cost is necessary, not sufficient. Latency, data residency, control, and the operational burden of owning your own serving stack (every prior chapter becomes yours) can decide it before volume does, and a hybrid can capture most of the savings at a fraction of the ops."
 freshness: literature-survey
-last_verified: 2026-06-13
+volatility: architectural-pattern
+last_verified: 2026-12-07
 tags: [production, self-hosting, cost, architecture, judgment]
-sources: []
+sources:
+  - { tier: T1, url: "https://platform.claude.com/docs/en/about-claude/pricing.md", label: "Anthropic — Pricing (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://developers.openai.com/api/docs/pricing.md", label: "OpenAI — API pricing (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://platform.claude.com/docs/en/about-claude/model-deprecations.md", label: "Anthropic — Model deprecations (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://developers.openai.com/api/docs/deprecations.md", label: "OpenAI — Deprecations (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://developers.openai.com/api/docs/guides/reasoning", label: "OpenAI — Reasoning models guide (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://platform.claude.com/docs/en/build-with-claude/thinking.md", label: "Anthropic — Thinking (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://ai.google.dev/gemini-api/docs/thinking", label: "Google AI for Developers — Gemini thinking (accessed 2026-12-07)" }
 draft: false
 mode: tutorial
 target: transfer
@@ -20,14 +28,15 @@ research_debt_addressed: |
   factors that actually decide it and without the operational reality that self-hosting
   hands you every serving, scaling, and reliability problem in this guide. This chapter
   builds the break-even arithmetic, then subordinates it to latency / residency / control /
-  ops, and frames the hybrid as the answer that usually wins.
+  ops, and shows when a hybrid beats both pure plays.
 task_classes: [architecture-decision, cost-modeling]
 provenance:
-  ai_tools: ["Claude Opus 4.8 (Anthropic)"]
+  ai_tools: ["Claude Opus 4.8 (Anthropic)", "Claude Opus 5.5 (Anthropic)"]
   audit_history:
     - date: 2026-06-13
       type: authored
       file: src/content/production-ai-systems/10-self-host-vs-api.mdx
+    - { date: 2026-12-07, type: corrected, file: src/content/production-ai-systems/10-self-host-vs-api.mdx }
   citation_backstop: manual
 los:
   - id: PAS-10.1
@@ -51,19 +60,20 @@ import YouWillLearn from '@brandon_m_behring/book-scaffold-astro/components/YouW
 import Pitfall from '@brandon_m_behring/book-scaffold-astro/components/Pitfall.astro';
 import Practice from '@brandon_m_behring/book-scaffold-astro/components/Practice.astro';
 import BreakEvenExplorer from '../../components/BreakEvenExplorer.tsx';
+import DatedCallout from '../../components/DatedCallout.astro';
 import breakEvenData from '../../data/break_even_demo.json';
 
 # Self-host vs API vs hybrid — the standing judgment call
 
-<YouWillLearn prerequisites="Chapters 1–9 — you can serve, observe, evaluate, and operate a model. Chapter 4's cost arithmetic and break-even function.">
+<YouWillLearn prerequisites="Chapters 1–9 — you can serve, observe, evaluate, and operate a model. Chapter 4's per-query cost arithmetic. The break-even formula is derived below; it first appears in the LLM App Engineering guide, Chapter 7.">
 - How to compute the **break-even volume** where self-hosting beats per-query API cost.
 - The factors the crossover **ignores** — latency, data residency, control, ops burden.
-- Why a **hybrid** usually captures most of the savings at a fraction of the operational cost.
+- When a **hybrid** can capture most of the savings at a fraction of the operational cost.
 </YouWillLearn>
 
 ## The standing decision
 
-Nine chapters in, finance asks the obvious question: the bot is at 20,000 queries a day and
+Nine chapters in, finance asks the obvious question: the bot has grown to 20,000 queries a day and
 the API bill is real — should we self-host the model and save money? It's a fair question,
 and it's also the one architectural decision every chapter so far quietly assumed away.
 Calling an API or running your own GPUs changes your latency, your cost curve, your data
@@ -71,9 +81,10 @@ exposure, and — critically — *which problems are yours*. Self-hosting doesn'
 per-query bill for a GPU bill; it hands you every serving, batching, scaling, and reliability
 problem in this guide.
 
-There's a clean number to compute, and you should compute it. But the most common mistake is
-stopping at the number, because cost is the factor that *least often* decides this — and an
-interviewer asking "would you self-host?" is testing whether you know that.
+There's a clean number to compute, and you should compute it. But stopping at the number is
+the mistake: cost is one factor of several, and a hard constraint on another one can decide
+before cost does — and an interviewer asking "would you self-host?" is testing whether you
+know that.
 
 Predict, before reading on: a self-hosted GPU costs a fixed amount per month; an API costs
 per query. **At what daily volume do they break even** — and once you've computed it, what
@@ -85,10 +96,11 @@ break-even, so self-host" is a junior answer, because it treats a multi-factor d
 one-variable one. Near the crossover the monthly difference is often small next to the cost
 of *running* a serving stack — and far from cost, a latency SLA or a data-residency rule can
 make the decision for you regardless of which side is cheaper. The number frames the
-decision; it rarely makes it.
+decision; on its own it does not make it.
 </Pitfall>
 
-## The break-even {/* anchor: the-break-even */}
+## The break-even
+{/* anchor: the-break-even */}
 
 Self-hosting is a **fixed** cost (the GPU, monthly, whether you serve one query or a
 million); an API is a **variable** cost (per query). They cross at a volume, and
@@ -101,43 +113,72 @@ def break_even_queries_per_day(gpu_monthly_usd, api_cost_per_query):
     return gpu_monthly_usd / 30.0 / api_cost_per_query
 ```
 
-A \$3,000/month GPU against a frontier-class API at \$0.006/query breaks even at
-3000 ÷ 30 ÷ 0.006 ≈ **16,700 queries/day**. So the bot at 20,000/day is just past it —
-self-host saves about \$600/month (\$3,000 vs \$3,600). Two things this makes obvious:
+The formula is the whole calculation: a GPU bill of *G* a month against an API price of *r*
+a query breaks even at *G* ÷ 30 ÷ *r* queries a day. Plug in your own two numbers — the GPU
+quote for the hardware you would run and the per-query API cost from Chapter 4's arithmetic,
+both read on the day you decide, because both move. If the API model reasons, its reasoning
+tokens are billed as output and belong in *r*.
 
-- **The crossover swings enormously with the API rate.** Swap the frontier API for a hosted
-  *open* model at \$0.0006/query and the break-even jumps to ~167,000/day — because the thing
-  you'd self-host is cheap to call too. You're usually not choosing self-host-vs-frontier;
-  you're choosing self-host-an-open-model vs call-that-same-open-model.
-- **Near the crossover, cost barely decides.** A \$600/month difference is noise next to the
-  salary cost of the engineer keeping your GPUs healthy. The arithmetic says "either," which
-  hands the decision to everything else.
+Work the opener's question once, with an illustrative GPU quote and the per-query API
+prices from Chapter 4's callout:
 
-## Beyond cost {/* anchor: beyond-cost */}
+<DatedCallout asOf="2026-12-07" accessed source="Anthropic pricing" href="https://platform.claude.com/docs/en/about-claude/pricing.md" reminder="source">
+The top and the low-cost model of Anthropic's and [OpenAI's](https://developers.openai.com/api/docs/pricing.md)
+current lineups price the bot's query at \$0.02 and \$0.00025 (Chapter 4's callout). Take
+the bot at 20,000 queries a day and an illustrative GPU quote of \$3,000 a month. Against
+the frontier tier the crossover is 3,000 ÷ 30 ÷ 0.02 = **5,000 queries a day**: the bot is four
+times past it, and the API would cost \$12,000 a month against \$3,000 self-hosted. Against
+the low-cost tier the crossover is 3,000 ÷ 30 ÷ 0.00025 = **400,000 queries a day**, and
+the API costs \$150 a month, a twentieth of the GPU. Same GPU, same volume, opposite
+answers.
+</DatedCallout>
 
-The factors the break-even ignores are usually the ones that decide:
+Two things the formula makes obvious:
+
+- **The crossover rises with the GPU bill and falls as the API price rises.** Halve the
+  GPU bill and the break-even halves; cut the API price tenfold and it rises tenfold. Because API tiers
+  differ in price by an order of magnitude or more (Chapter 4's callout), *which* API you
+  compare against moves the crossover by the same factor. So compare like with like: if the
+  model you would self-host is an open model that a hosting provider also serves per query,
+  that hosted price, not the frontier price, is your *r*. The like-for-like comparison is
+  self-host-an-open-model vs call-that-same-open-model.
+- **Near the crossover, cost barely decides.** By definition the two bills are close there,
+  and the difference can be small next to the salary of the engineer keeping your GPUs
+  healthy.
+  The arithmetic says "either," which hands the decision to everything else.
+
+## Beyond cost
+{/* anchor: beyond-cost */}
+
+The factors the break-even ignores can decide before it does:
 
 - **Latency.** Self-hosting can give lower, more *predictable* tail latency (no shared
-  multi-tenant queue, no network hop) — decisive for a voice or real-time product. Or it can
-  be worse, if you can't keep utilization high (Chapter 3). Either way it's a serving problem
-  you now own.
-- **Data residency & privacy.** A regulated workload that can't send data to a third party
-  forces self-hosting (or a private deployment) regardless of cost. This is frequently the
-  *actual* reason a company self-hosts, and it's not on the cost axis at all.
-- **Control & customization.** Self-hosting lets you fine-tune, pin a version forever (no
-  provider swap — Chapter 1), and tune the serving stack. An API gives you the frontier
-  model's quality and the provider's improvements for free.
-- **Operational burden.** This is the one candidates forget: self-hosting makes Chapters
+  multi-tenant queue, no network hop) — decisive for a voice or real-time product. Ask your
+  API provider what capacity guarantees it sells before you assume only self-hosting gives
+  them. And self-hosting can be worse, if you can't keep utilization high (Chapter 3).
+  Either way it's a serving problem you now own.
+- **Data residency & privacy.** A workload whose data may not leave your control rules out
+  a shared third-party API regardless of cost, and pushes you to self-host or to a private
+  deployment. Check what the provider offers first — where it processes data, what it
+  retains, whether it deploys inside your own cloud — because the constraint is about
+  where the data goes. When the constraint binds, it decides before cost is on the table.
+- **Control & customization.** Self-hosting gives you the weights: you can fine-tune them,
+  keep a version for as long as you like, and tune the serving stack. A pinned API version
+  lasts only until the provider retires it on its published schedule (Chapter 1), and you
+  can customize only what the provider exposes. In return, an API gives you the frontier
+  model's quality and the provider's improvements without running anything.
+- **Operational burden.** This is the one a cost-only answer leaves out: self-hosting makes Chapters
   2, 3, 5, and 9 *your* job — capacity, batching, observability, on-call. The break-even
-  rarely prices in the team it takes to run the thing.
+  does not price in the team it takes to run the thing.
 
 The senior framing inverts the naive one: **start from latency, residency, and control;
 use the break-even to size the cost consequence — not the other way around.**
 
-## The hybrid {/* anchor: the-hybrid */}
+## The hybrid
+{/* anchor: the-hybrid */}
 
-The decision is rarely all-or-nothing, and the answer that usually wins is a **hybrid** that
-takes the best of each — and it's the cascade from Chapter 4 wearing a deployment hat:
+The decision need not be all-or-nothing: a **hybrid** can take the best of each — and it's
+the cascade from Chapter 4 wearing a deployment hat:
 
 - **Self-host the high-volume, cheap, steady path** — the easy majority of queries on an
   open model you run, where the volume justifies the fixed cost and the workload is
@@ -148,20 +189,24 @@ takes the best of each — and it's the cascade from Chapter 4 wearing a deploym
 
 This captures most of the savings (the bulk of traffic is on your cheap fixed-cost path)
 while letting the API absorb spikes and the hard tail — so you don't provision GPUs for your
-peak, and you don't pay frontier rates for your easy majority. It's more moving parts, but it
-dominates the pure plays for most products above the smallest scale.
+peak, and you don't pay frontier rates for your easy majority. It's more moving parts, so it
+earns its keep once volume is high enough for the cheap path to keep a GPU busy.
 
 ## See it: where's the crossover?
 
-The default is the bot's situation — a \$3,000 GPU vs a frontier API at 20K/day, right near
-the line. **Predict** which side wins, then move the volume and the API rate and watch the
-crossover move — and notice how often "cheaper" is close enough that the non-cost factors
-should decide.
+The island opens on that illustrative \$3,000-a-month GPU against the frontier-tier rate at
+10,000 queries a day. **Predict** which side wins, then switch the API to the low-cost tier
+and move the volume and the GPU bill — and notice how far switching the API tier moves the
+crossover, and how rarely the two bills are close. The frontier-tier comparison assumes
+your self-hosted model does the job as well as the frontier model does; if what you would
+run is an open model, the like-for-like rate is that model's hosted price. The island's GPU
+and API prices are levers to explore, not quotes: read the day's prices before you decide
+anything real.
 
 <BreakEvenExplorer client:visible data={breakEvenData} />
 
-The lesson the sliders teach: the crossover is a moving target set mostly by the API rate,
-and near it the monthly difference is small — exactly the regime where latency, residency,
+The lesson the levers teach: the crossover is a moving target set by both prices, and near
+it the monthly difference is small — exactly the regime where latency, residency,
 and ops, not the dollar figure, make the call.
 
 <Practice id="make-the-call" difficulty={3}>
@@ -172,8 +217,10 @@ actually decides it?
 <details>
 <summary>One defensible answer</summary>
 
-- **Break-even:** at 50K/day you're likely well above the crossover for a self-hostable open
-  model, so cost *also* favors self-hosting — but that's not the binding constraint.
+- **Break-even:** it depends on which price you compare against. Against a frontier-tier
+  price, 50K/day is far above the crossover; against the cheapest tier it can sit far below
+  it. Compare with the hosted price of the model you would actually self-host — and notice
+  that whichever way it comes out, cost is not the binding constraint here.
 - **What decides it:** data residency. Compliance forbidding third-party data egress forces
   self-hosting (or a private/VPC deployment) regardless of where the cost crossover sits — the
   decision is made on the residency axis before volume enters.
@@ -188,7 +235,8 @@ actually decides it?
 ## How this is graded
 
 - **Technical Correctness** — you compute the break-even correctly (fixed vs per-query, the
-  crossover volume) and know the API rate, not the GPU cost, dominates where it lands.
+  crossover volume) and know that the crossover scales with the GPU bill and inversely with
+  the API price.
 - **Trade-off Awareness** — this chapter's weighted dimension: you subordinate cost to
   latency, residency, control, and ops, and you reach for the hybrid instead of a pure play.
 - **Evaluation Rigor** — you price the *operational* cost of self-hosting (the team, the
@@ -199,15 +247,16 @@ actually decides it?
 
 ### Industry variation
 
-- **Startups** — almost always API first: you can't afford the ops burden, and the frontier
+- **Startups** — API first fits: you can't afford the ops burden, and the frontier
   model's quality is a feature. Self-host only when a hard constraint (cost at real scale,
   residency) forces it.
 - **Enterprise / regulated** — residency and control push toward self-hosted or private
-  deployments early; the hybrid (private core, API edges) is common.
-- **High volume / latency-critical** — self-hosting an open model on tuned serving wins on
-  both cost and tail latency once volume is high and steady.
-- **AI-assisted coding interviews** — asked "self-host or API," the signal is computing the
-  break-even *and* naming residency/latency/ops as what actually decides — never cost alone.
+  deployments early; the hybrid (private core, API edges) fits this segment.
+- **High volume / latency-critical** — self-hosting an open model on tuned serving can win
+  on both cost and tail latency once volume is high and steady.
+
+In any design or coding round, asked "self-host or API," the signal is computing the
+break-even *and* naming residency/latency/ops as what actually decides — never cost alone.
 
 ## Stretch: you have every piece — now assemble the system
 

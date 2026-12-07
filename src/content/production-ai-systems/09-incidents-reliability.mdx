@@ -5,7 +5,8 @@ part: 3
 chapter: 9
 description: "Guardrails stop the failures you anticipated; the bad day is the one you didn't. Reliability as a budget, not an absolute — an SLO with an error budget you spend on velocity, applied to AI quality and not just uptime. Degradation modes that turn an upstream outage into a graceful fallback, and runbooks that turn a 3 a.m. alert into a tested procedure: mitigate first (flip the flag, roll back), then find the cause."
 freshness: literature-survey
-last_verified: 2026-06-13
+volatility: stable-principle
+last_verified: 2026-12-07
 tags: [production, reliability, incidents, slo, runbooks]
 sources: []
 draft: false
@@ -17,17 +18,18 @@ paradigms: [default]
 research_debt_addressed: |
   Reliability for AI systems is either ignored or imported wholesale from SRE without the
   AI-specific twist: SLOs apply to quality (groundedness, refusal rate), not just uptime,
-  and the highest-leverage degradation mode is the model fallback. Candidates reach for
+  and a model fallback is a degradation mode you can build on day one. Candidates reach for
   "aim for zero incidents" (not an engineering target) or can't separate mitigation from
   root-cause under pressure. This chapter builds the error-budget framing, the degradation
   mode as a reliability control, and the mitigate-then-fix discipline a runbook encodes.
 task_classes: [reliability, incident-response]
 provenance:
-  ai_tools: ["Claude Opus 4.8 (Anthropic)"]
+  ai_tools: ["Claude Opus 4.8 (Anthropic)", "Claude Opus 5.5 (Anthropic)"]
   audit_history:
     - date: 2026-06-13
       type: authored
       file: src/content/production-ai-systems/09-incidents-reliability.mdx
+    - { date: 2026-12-07, type: corrected, file: src/content/production-ai-systems/09-incidents-reliability.mdx }
   citation_backstop: manual
 los:
   - id: PAS-9.1
@@ -87,7 +89,8 @@ moving fast. A target you can't measure and will inevitably break is worse than 
 one you manage.
 </Pitfall>
 
-## SLOs and error budgets {/* anchor: slo-error-budget */}
+## SLOs and error budgets
+{/* anchor: slo-error-budget */}
 
 A **Service Level Objective** is the target: "99.9% of requests succeed," "p99 < 2s,"
 or — for an AI system — "groundedness ≥ 0.70 on sampled traffic." Its shadow is the
@@ -102,7 +105,8 @@ healthy. So the reliability targets that matter here are written against the fou
 groundedness, refusal rate, escalation precision. "Is it up?" and "is it right?" each get
 their own SLO and their own budget.
 
-## Degradation modes and runbooks {/* anchor: degradation-and-runbooks */}
+## Degradation modes and runbooks
+{/* anchor: degradation-and-runbooks */}
 
 Two controls turn a failure into a managed event:
 
@@ -115,7 +119,7 @@ Two controls turn a failure into a managed event:
 - **A runbook** is the tested procedure for a known alert: what it means, how to mitigate
   *now*, and who to escalate to. It exists so that the person on-call at 3 a.m. — who may
   have never seen this failure — executes a checklist instead of improvising. The first
-  step is almost always the kill switch or flag from Chapter 1: mitigate, then debug.
+  step is usually the kill switch or flag from Chapter 1: mitigate, then debug.
 
 ```text
 RUNBOOK — quality alert: groundedness SLO breached
@@ -126,9 +130,10 @@ RUNBOOK — quality alert: groundedness SLO breached
   4. ROOT-CAUSE  (after mitigation) bisect the change; add a regression case to the gate
 ```
 
-## Mitigate, then fix {/* anchor: mitigate-then-fix */}
+## Mitigate, then fix
+{/* anchor: mitigate-then-fix */}
 
-The single most important ordering under stress: **stop the bleeding before you find the
+The ordering that matters under stress: **stop the bleeding before you find the
 cause.** Mitigation (flip a flag, roll back, fall back to the backup model) bounds the
 damage in seconds and buys you the time to do root-cause analysis calmly. The failure mode
 is inverting them — debugging the interesting question of *why* groundedness dropped while
@@ -190,8 +195,9 @@ three runbook steps in order, and name the degradation mode you'd want already i
   feature work, on-call rotations, and blameless postmortems.
 - **Regulated** — incidents carry disclosure and audit duties; runbooks and postmortems are
   controlled documents, and "we mitigated then investigated" must be evidenced.
-- **AI-assisted coding interviews** — asked "what happens when it breaks," the signal is
-  mitigate-then-fix and a concrete degradation mode, not "we'd look at the logs."
+
+In any design or coding round, asked "what happens when it breaks," the signal is
+mitigate-then-fix and a concrete degradation mode, not "we'd look at the logs."
 
 ## Stretch: every chapter assumed an API — should it have?
 

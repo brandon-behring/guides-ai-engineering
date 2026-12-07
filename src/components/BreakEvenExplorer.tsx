@@ -5,7 +5,7 @@
  * per-query API bill, precomputed via mini_rag.budget.break_even_queries_per_day.
  * Three levers (GPU tier, API rate, daily volume); each cell reports the crossover,
  * both monthly bills, and which side is cheaper. Predict-before-reveal: at the
- * default volume on a frontier-class model, self-host or API — and by how much? The
+ * default volume on the frontier tier, self-host or API — and by how much? The
  * chapter's whole point is that the answer is often close, and the non-cost factors
  * (latency, data residency, ops burden) decide before the crossover does.
  */
@@ -17,13 +17,14 @@ type Combo = {
 };
 type Data = {
   name: string; note: string;
-  levers: { gpu: number[]; api_rate: number[]; vol: number[] };
+  levers: { gpu: number[]; api_rate: number[]; api_rate_labels: string[]; vol: number[] };
   defaults: { gpu: number; api_rate: number; vol: number };
   combos: Combo[];
 };
 
-const fmt$ = (x: number) => '$' + x.toLocaleString();
-const fmtRate = (x: number) => '$' + x.toFixed(4) + '/q';
+const fmt$ = (x: number) => '$' + x.toLocaleString('en-US');
+// Two significant figures below a cent ($0.00025/q), three decimals above ($0.020/q).
+const fmtRate = (x: number) => '$' + (x >= 0.01 ? x.toFixed(3) : x.toPrecision(2)) + '/q';
 
 export default function BreakEvenExplorer({ data }: { data: Data }) {
   const [revealed, setRevealed] = useState(false);
@@ -34,8 +35,9 @@ export default function BreakEvenExplorer({ data }: { data: Data }) {
   const find = (g: number, a: number, v: number) =>
     data.combos.find((c) => c.gpu === g && c.api_rate === a && c.vol === v)!;
   const combo = find(gpu, rate, vol);
-  const def = find(data.defaults.gpu, data.defaults.api_rate, data.defaults.vol);
+  const rateLabel = (a: number) => data.levers.api_rate_labels[data.levers.api_rate.indexOf(a)];
   const selfWins = combo.cheaper === 'self-host';
+  const tie = combo.cheaper === 'tie';
   const maxBill = Math.max(combo.api_month, combo.self_month, 1);
 
   const btn = (active: boolean): any => ({
@@ -72,8 +74,8 @@ export default function BreakEvenExplorer({ data }: { data: Data }) {
       {!revealed ? (
         <div>
           <p style={{ fontSize: 13, margin: '10px 0' }}>
-            <strong>Predict first:</strong> a {fmt$(data.defaults.gpu)}/month GPU vs a frontier-class
-            API at {fmtRate(data.defaults.api_rate)}, serving {data.defaults.vol.toLocaleString()}{' '}
+            <strong>Predict first:</strong> a {fmt$(data.defaults.gpu)}/month GPU vs the{' '}
+            {rateLabel(data.defaults.api_rate)} API at {fmtRate(data.defaults.api_rate)}, serving {data.defaults.vol.toLocaleString('en-US')}{' '}
             queries/day. Which is cheaper — and is it close enough that something other than cost
             should decide?
           </p>
@@ -87,22 +89,24 @@ export default function BreakEvenExplorer({ data }: { data: Data }) {
             <button key={g} style={btn(g === gpu)} onClick={() => setGpu(g)}>{fmt$(g)}/mo</button>
           )))}
           {lever('API rate', data.levers.api_rate.map((a) => (
-            <button key={a} style={btn(a === rate)} onClick={() => setRate(a)}>{fmtRate(a)}</button>
+            <button key={a} style={btn(a === rate)} onClick={() => setRate(a)}>
+              {rateLabel(a)} · {fmtRate(a)}
+            </button>
           )))}
           {lever('volume', data.levers.vol.map((v) => (
             <button key={v} style={btn(v === vol)} onClick={() => setVol(v)}>{(v / 1000)}k/day</button>
           )))}
 
           <div style={{ margin: '12px 0 8px', fontSize: 13 }}>
-            break-even at <strong>{combo.crossover_qpd.toLocaleString()}</strong> queries/day · you're at{' '}
-            <strong>{combo.vol.toLocaleString()}</strong> →{' '}
-            <span style={{ fontWeight: 700, color: selfWins ? '#16a34a' : '#2563eb' }}>
-              {selfWins ? 'self-host' : 'API'} is cheaper
+            break-even at <strong>{combo.crossover_qpd.toLocaleString('en-US')}</strong> queries/day · you're at{' '}
+            <strong>{combo.vol.toLocaleString('en-US')}</strong> →{' '}
+            <span style={{ fontWeight: 700, color: tie ? 'inherit' : selfWins ? '#16a34a' : '#2563eb' }}>
+              {tie ? 'the same bill: the non-cost factors decide' : `${selfWins ? 'self-host' : 'API'} is cheaper`}
             </span>
           </div>
 
-          {bar('API (per-query)', combo.api_month, '#93c5fd', !selfWins)}
-          {bar('Self-host (fixed GPU)', combo.self_month, '#86efac', selfWins)}
+          {bar('API (per-query)', combo.api_month, '#93c5fd', !tie && !selfWins)}
+          {bar('Self-host (fixed GPU)', combo.self_month, '#86efac', !tie && selfWins)}
 
           <p style={{ margin: '10px 0 0', fontSize: 13, opacity: 0.85 }}>{data.note}</p>
         </div>

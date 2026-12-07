@@ -1,0 +1,70 @@
+# Adjudications for the Wave 1 blind check (rounds 2 and 4, 2026-12-07); read by
+# `scripts/research/blind_check.py verify --adjudication`.
+#
+# A checker verdict of "partly supported" fails the check unless a row here gives the reason it
+# is accepted, and `verify` prints every acceptance. `kind: new` (the default) is a passage now on
+# the page: the reason says why the part no source states is the chapter's own reasoning or
+# arithmetic, not a perishable fact. `kind: old` is a corrected claim: the reason names the
+# overreach the checker found, which is what the correction removed. `kind: other` is a finder's
+# other answer on the page: the reason says why it does not restate the old claim. A supported old
+# claim, and a found passage judged "not supported" or "contradicted", can never be accepted.
+# `statement_sha256` binds each row to the text it accepts (sha256 of the normalized statement, or
+# of the other answers joined by newlines); `verify` refuses a row whose text has changed.
+#
+# The checker prompt of round 2 told checkers that a statement saying more than its sources is "at
+# most partly supported". Round 1's prompt did not; it rejected these two old claims outright.
+schema_version: 1
+entries:
+  - id: B05
+    statement_sha256: "081b6bc6664f20197eb77b9b7dc33d98a155b7c87d5ab725c87d385ce0a86da4"
+    kind: old
+    accepted_because: >-
+      The checker's reason names the overreach C6 removed: the source gives one company's figure
+      (Google, 75% of new code), and the old claim widens it to "large shops".
+  - id: B26
+    statement_sha256: "90838de759886f22bf75f7a61de3797b92dedb8cbec455cf7d90f18c6068a6f5"
+    kind: old
+    accepted_because: >-
+      The checker's reason names the overreach C11 removed: the post says OpenAI stopped reporting
+      SWE-bench Verified, and the old claim hardens that to "retired".
+  - id: B11
+    statement_sha256: "d69c24531443c81b1f1d1fd9b913bf7413e12e6503190ccacad9e60a18d8b200"
+    accepted_because: >-
+      Round 4 (the passage changed after the adversarial review). The checker found the audit facts
+      supported: a 27.6% subset that models often failed, flawed tests in at least 59.4% of it. The
+      unsourced part is the chapter's own recommendation: a verifier is cheap and free of judge bias
+      because no model grades it, and only on the conditions the passage states (audited,
+      repeatable tests). It adds no number, date or product.
+  - id: B12
+    statement_sha256: "d51a8862fcab2d50838f5a4d4fb14dd027a200d1432a2a4fa263802b30ca1476"
+    accepted_because: >-
+      The checker found contamination-resistant, not proof, supported. The unsourced clause, "a
+      stated cutoff can be wrong", is the chapter's reasoning about why a temporal holdout is not
+      proof; it names no number, date or product.
+  - id: B14
+    statement_sha256: "f7a69609665acaea63fd7023c246154ed0e7126d509435b0a47b4ef4fafeee40"
+    accepted_because: >-
+      The checker found the original formulation and its attribution supported word for word. The
+      chapter labels "a measure that becomes a target stops being a good measure" as the popular
+      paraphrase and attributes it to no one.
+  - id: B19
+    statement_sha256: "edc4208bfc0dcab7ac06c629539de0a4e91914ed230ac7dc75c73f43d813b66b"
+    accepted_because: >-
+      The checker found the M x 8-10 bytes estimate supported. "Cheap next to the vectors" is the
+      page's own arithmetic just above it: 4.5M x 1024 x 4 bytes is about 18 GB of vectors against
+      4.5M x 16 x 8-10 bytes, about 0.6-0.7 GB of links.
+  - id: B20
+    statement_sha256: "0dafb567d7dc304c8a2d0e891b7adfb7882f7417faee9ea608864b0c995ebc6f"
+    kind: other
+    accepted_because: >-
+      The other answer is the Practice answer's own experiment plan: start from a few hundred
+      curated, scrubbed examples and add more only when the gates show lift. That is the corrected
+      advice of C30; it states no floor and attributes no number to a vendor, so it does not restate
+      the old "1K-100K examples" claim.
+  - id: B23
+    statement_sha256: "738ec094672518968a9395c030012af706101d9ecb6abfd330b0c7cc02e63f7f"
+    kind: other
+    accepted_because: >-
+      The other answer is a router worked case with its terms stated: kept share f = 0.8 and tiers
+      R = 80 apart give 0.8/80 + 0.2 = 0.21 of the bill, C33's router formula, inside the 1/(1 - f)
+      = 5x bound. It names no typical range, which is what C33 removed.

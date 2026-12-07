@@ -1,0 +1,192 @@
+# Blind acceptance check for Wave 1's sourced corrections (plan: acceptance gate, step 6).
+#
+# Adapted from claude-books' rule Q9a; scripts/research/blind_check.py runs it in three steps.
+#   1. A finder, given only the topic questions and the built pages, copies the passage each page
+#      now gives on each topic. The script checks that the passage is on the built page.
+#   2. A checker, given only the cached source pages and the old claims and found passages,
+#      shuffled and unlabelled, judges each statement and quotes the source passage behind each
+#      verdict.
+#   3. The script fails on a missing verdict, a quoted passage not on its source page, an old claim
+#      not rejected, or a found passage not judged supported.
+# Neither agent sees this file, CORRECTIONS.md, the writers' reports or claims.yml. `correction`
+# names the CORRECTIONS.md entry and is never written into a packet. Not listed: C5, C7, C8 and
+# C16-C18 removed a claim that no source carries, so there is no sourced passage to find; C12 and
+# C15 correct material that no current chapter carries (it returns in Wave 2). The known-false lint
+# covers all of them.
+schema_version: 1
+entries:
+  - id: B01
+    correction: C1
+    topic: "Is SWE-bench Verified a score to trust when comparing coding models today?"
+    old_claim: "SWE-bench Verified is a trustworthy score for comparing frontier coding models."
+    sources: ["https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/"]
+    pages: [evaluation/benchmark-literacy]
+  - id: B26
+    correction: C11
+    topic: "What did OpenAI announce about SWE-bench Verified in February 2026?"
+    old_claim: "OpenAI retired the SWE-bench Verified benchmark on 2026-02-23."
+    sources: ["https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/"]
+    pages: [evaluation/benchmark-literacy]
+  - id: B02
+    correction: C2
+    topic: "What do the major LLM APIs now say about temperature and other sampling parameters on their newest models, and what fixes an ungrounded answer?"
+    old_claim: "Lowering the temperature is a control you can use on the newest models of the major LLM APIs to make answers more grounded."
+    sources:
+      - "https://platform.claude.com/docs/en/api/versioning"
+      - "https://developers.openai.com/api/docs/guides/latest-model"
+      - "https://aistudio.google.com/docs/whats-new-gemini-3.6"
+    pages: [llm-app-engineering/rag-end-to-end, evaluation/rag-evaluation]
+  - id: B03
+    correction: C3, C13
+    topic: "What is the status of the Model Context Protocol specification, and what did its current revision change about roots, sampling and logging?"
+    old_claim: "The interface layer is being standardized as MCP, and its newest revision removed roots, sampling and logging."
+    sources:
+      - "https://modelcontextprotocol.io/specification/versioning"
+      - "https://modelcontextprotocol.io/docs/2026-07-28/learn/versioning"
+      - "https://modelcontextprotocol.io/specification/2026-07-28/changelog"
+      - "https://blog.modelcontextprotocol.io/posts/2025-12-09-mcp-joins-agentic-ai-foundation/"
+    pages: [llm-app-engineering/agents-tool-use]
+  - id: B04
+    correction: C4
+    topic: "How far apart are the list prices of the most and the least expensive current models at Anthropic and at OpenAI?"
+    old_claim: "The cheapest current models cost about $0.15 / $0.60 per million input / output tokens and frontier models about $2.50 / $10.00, a ratio of about 16 to 1."
+    sources:
+      - "https://platform.claude.com/docs/en/about-claude/pricing.md"
+      - "https://developers.openai.com/api/docs/pricing.md"
+      - "https://platform.claude.com/docs/en/about-claude/models/overview.md"
+      - "https://developers.openai.com/api/docs/models"
+    pages: [production-ai-systems/cost-engineering]
+  - id: B05
+    correction: C6
+    topic: "How much new code is AI-generated, and at which company?"
+    old_claim: "By 2026 a majority of new code at large shops is AI-generated."
+    sources: ["https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/cloud-next-2026-sundar-pichai/"]
+    pages: [working-with-ai/why-working-with-ai]
+  - id: B06
+    correction: C9
+    topic: "May candidates use AI assistance in Anthropic's live interviews?"
+    old_claim: "Anthropic replaced its coding interview with agent-based exercises."
+    sources:
+      - "https://www.anthropic.com/candidate-ai-guidance"
+      - "https://felixrieseberg.com/hunger-beats-tenure-advice-for-junior-engineers/"
+    pages: [working-with-ai/why-working-with-ai, llm-app-engineering/interview-craft-transfer]
+  - id: B07
+    correction: C10
+    topic: "What is the status of Google's AI-assisted code-comprehension interview?"
+    old_claim: "Google rolled its AI-assisted interview round out company-wide in October 2026."
+    sources: ["https://www.tekedia.com/google-expands-ai-powered-hiring-tests-making-ai-fluency-mandatory-for-software-engineers/"]
+    pages: [working-with-ai/what-interviewers-test, llm-app-engineering/interview-craft-transfer]
+  - id: B08
+    correction: C14
+    topic: "Can you force a tool call (tool_choice of any or tool) on current Claude models?"
+    old_claim: "Forced tool_choice was removed on all of the newest Claude models."
+    sources: ["https://platform.claude.com/docs/en/agents-and-tools/tool-use/implement-tool-use.md"]
+    pages: [llm-app-engineering/prompt-engineering-discipline]
+  - id: B09
+    correction: C19
+    topic: "How does Chatbot Arena turn votes into a ranking, and what is the platform called now?"
+    old_claim: "Chatbot Arena ranks models by Elo ratings computed from votes."
+    sources: ["https://arxiv.org/html/2403.04132", "https://lmarena.ai/about"]
+    pages: [evaluation/benchmark-literacy]
+  - id: B10
+    correction: C20
+    topic: "What are intrinsic and extrinsic hallucinations, and is a retrieval failure one of them?"
+    old_claim: "A RAG system's retrieval failures and generation failures are what the hallucination literature calls intrinsic and extrinsic hallucinations."
+    sources: ["https://arxiv.org/html/2202.03629"]
+    pages: [evaluation/rag-evaluation]
+  - id: B11
+    correction: C21
+    topic: "Is grading code with an executable verifier (unit tests) free of bias?"
+    old_claim: "An executable verifier is exact, free, and unbiased."
+    sources: ["https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/"]
+    pages: [evaluation/reference-based-vs-free]
+  - id: B12
+    correction: C22
+    topic: "Does building a benchmark from questions newer than a model's training data rule out contamination?"
+    old_claim: "A benchmark of questions newer than the training cutoff is contamination-proof by construction."
+    sources: ["https://arxiv.org/abs/2406.19314"]
+    pages: [evaluation/data-integrity]
+  - id: B13
+    correction: C23
+    topic: "What is self-preference bias in an LLM judge?"
+    old_claim: "Self-preference bias is a judge favouring answers written in its own model family's style."
+    sources: ["https://arxiv.org/abs/2404.13076", "https://arxiv.org/abs/2306.05685"]
+    pages: [evaluation/llm-as-judge]
+  - id: B14
+    correction: C24
+    topic: "What did Goodhart himself write?"
+    old_claim: "Goodhart's law, in Goodhart's words: \"When a measure becomes a target, it ceases to be a good measure.\""
+    sources: ["https://arxiv.org/html/1803.04585"]
+    pages: [evaluation/benchmark-literacy]
+  - id: B15
+    correction: C25
+    topic: "Where are canary strings placed, and what are they for?"
+    old_claim: "Canary strings are planted in training data; if they surface at evaluation time, you have a leak path."
+    sources: ["https://raw.githubusercontent.com/google/BIG-bench/main/bigbench/benchmark_tasks/training_on_test_set/README.md"]
+    pages: [evaluation/data-integrity]
+  - id: B16
+    correction: C26
+    topic: "Which system introduced continuous (iteration-level) batching for LLM serving, and what did PagedAttention add?"
+    old_claim: "Continuous batching is vLLM's core trick."
+    sources: ["https://www.usenix.org/conference/osdi22/presentation/yu", "https://arxiv.org/abs/2309.06180"]
+    pages: [production-ai-systems/throughput-levers]
+  - id: B17
+    correction: C27
+    topic: "What does each decode step have to read from GPU memory?"
+    old_claim: "Decode is memory-bandwidth-bound because it reads the KV cache, not because it reads the weights."
+    sources: ["https://arxiv.org/abs/2401.10774", "https://arxiv.org/html/2309.06180"]
+    pages: [production-ai-systems/latency-anatomy]
+  - id: B18
+    correction: C28
+    topic: "How large is one request's KV cache for the published Llama 3 8B model at a 2,048-token context in 16-bit precision, and how many such requests fit in 8 GB?"
+    old_claim: "With 32 layers and a hidden size of 4,096, one request's KV cache at 2,048 tokens is about 1.07 GB, so about 7 requests fit in 8 GB."
+    sources: ["https://arxiv.org/html/2407.21783", "https://arxiv.org/abs/2305.13245"]
+    pages: [production-ai-systems/throughput-levers]
+  - id: B19
+    correction: C29
+    topic: "How much memory does an HNSW index add on top of the vectors it stores?"
+    old_claim: "An HNSW index adds about 1.5 times the vectors' memory as overhead."
+    sources: ["https://raw.githubusercontent.com/nmslib/hnswlib/master/ALGO_PARAMS.md"]
+    pages: [llm-app-engineering/retrieval-101]
+  - id: B20
+    correction: C30
+    topic: "How many training examples do vendor guides suggest starting supervised fine-tuning with?"
+    old_claim: "Supervised fine-tuning needs 1K to 100K labeled examples."
+    sources:
+      - "https://developers.openai.com/api/docs/guides/supervised-fine-tuning.md"
+      - "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/models/gemini-supervised-tuning-prepare"
+    pages: [llm-app-engineering/finetune-vs-rag-vs-prompt]
+  - id: B21
+    correction: C31
+    topic: "Is retrieval (RAG) more accurate than giving a long-context model the whole corpus?"
+    old_claim: "Retrieval fetches only the few relevant chunks per query, so it is cheaper, faster, and usually more accurate than long context."
+    sources: ["https://arxiv.org/abs/2407.16833"]
+    pages: [llm-app-engineering/why-llm-app-engineering]
+    demos: [llm_claims_demo.json]
+  - id: B22
+    correction: C32
+    topic: "When a model's output keeps violating a JSON schema, what is the first fix to try?"
+    old_claim: "Fine-tune the format in, after checking the provider's structured-output mode."
+    sources:
+      - "https://platform.claude.com/docs/en/build-with-claude/structured-outputs.md"
+      - "https://developers.openai.com/api/docs/guides/structured-outputs.md"
+    pages: [llm-app-engineering/prompt-engineering-discipline, llm-app-engineering/finetune-vs-rag-vs-prompt]
+    demos: [adaptation_decision_demo.json]
+  - id: B23
+    correction: C33
+    topic: "How much can routing easy queries to a cheap model (a cascade) cut the bill?"
+    old_claim: "Model cascades are the biggest single cost lever and typically cut costs 3 to 5 times."
+    sources: ["https://arxiv.org/abs/2305.05176", "https://arxiv.org/abs/2406.18665"]
+    pages: [llm-app-engineering/rag-in-production]
+  - id: B24
+    correction: C34
+    topic: "What does GraphRAG build from the source documents?"
+    old_claim: "GraphRAG means running a graph database that you build and operate."
+    sources: ["https://arxiv.org/abs/2404.16130"]
+    pages: [llm-app-engineering/advanced-rag]
+  - id: B25
+    correction: C35
+    topic: "How much does the choice of chunking strategy affect retrieval, and how does it compare with a better embedding model?"
+    old_claim: "A better chunking strategy routinely beats a more expensive embedding model."
+    sources: ["https://research.trychroma.com/evaluating-chunking"]
+    pages: [llm-app-engineering/chunking-document-representation]

@@ -1,19 +1,19 @@
 {
   "name": "A cascade is only as good as its routing signal",
-  "note": "600 simulated labelled queries (no fabricated model output): cheap model ~97% on easy / ~25% on hard, frontier ~97% on both. Costs from mini_rag.budget.api_cost_usd at stated API-class rates; the routed system credits the cheap model on kept queries and the frontier on escalated ones. Calibrated confidence tracks correctness; miscalibrated is uniform noise. Read the gap between the two.",
+  "note": "600 simulated labelled queries (no fabricated model output): cheap model ~97% on easy / ~25% on hard, frontier ~97% on both. Costs from mini_prod.task_cost_usd at the low-cost and the top model of two vendors' current lineups (December 2026 price lists, 80x apart); the routed system credits the cheap model on kept queries and the frontier on escalated ones. Calibrated confidence tracks correctness; miscalibrated is uniform noise. Read the gap between the two.",
   "qpd": 10000,
-  "cost_easy": 0.00034,
-  "cost_hard": 0.00575,
+  "cost_easy": 0.00025,
+  "cost_hard": 0.02,
   "baseline": {
     "all_cheap": {
       "accuracy": 0.735,
-      "cost_q": 0.00034,
-      "cost_month": 103.0
+      "cost_q": 0.00025,
+      "cost_month": 75.0
     },
     "all_hard": {
       "accuracy": 0.977,
-      "cost_q": 0.00575,
-      "cost_month": 1725.0
+      "cost_q": 0.02,
+      "cost_month": 6000.0
     }
   },
   "thresholds": [
@@ -34,88 +34,88 @@
       "threshold": 0.0,
       "easy_fraction": 1.0,
       "accuracy": 0.735,
-      "cost_q": 0.00034,
-      "cost_month": 103.0,
+      "cost_q": 0.00025,
+      "cost_month": 75.0,
       "escalation_precision": 1.0
     },
     {
       "threshold": 0.1,
       "easy_fraction": 1.0,
       "accuracy": 0.735,
-      "cost_q": 0.00034,
-      "cost_month": 103.0,
+      "cost_q": 0.00025,
+      "cost_month": 75.0,
       "escalation_precision": 1.0
     },
     {
       "threshold": 0.2,
       "easy_fraction": 1.0,
       "accuracy": 0.735,
-      "cost_q": 0.00034,
-      "cost_month": 103.0,
+      "cost_q": 0.00025,
+      "cost_month": 75.0,
       "escalation_precision": 1.0
     },
     {
       "threshold": 0.3,
       "easy_fraction": 0.978,
       "accuracy": 0.757,
-      "cost_q": 0.00046,
-      "cost_month": 139.0,
+      "cost_q": 0.00068,
+      "cost_month": 205.0,
       "escalation_precision": 1.0
     },
     {
       "threshold": 0.4,
       "easy_fraction": 0.908,
       "accuracy": 0.823,
-      "cost_q": 0.00084,
-      "cost_month": 252.0,
+      "cost_q": 0.00208,
+      "cost_month": 625.0,
       "escalation_precision": 1.0
     },
     {
       "threshold": 0.5,
       "easy_fraction": 0.802,
       "accuracy": 0.925,
-      "cost_q": 0.00142,
-      "cost_month": 425.0,
+      "cost_q": 0.00422,
+      "cost_month": 1265.0,
       "escalation_precision": 1.0
     },
     {
       "threshold": 0.6,
       "easy_fraction": 0.745,
       "accuracy": 0.98,
-      "cost_q": 0.00172,
-      "cost_month": 517.0,
+      "cost_q": 0.00535,
+      "cost_month": 1605.0,
       "escalation_precision": 0.993
     },
     {
       "threshold": 0.7,
       "easy_fraction": 0.677,
       "accuracy": 0.988,
-      "cost_q": 0.00209,
-      "cost_month": 628.0,
+      "cost_q": 0.00672,
+      "cost_month": 2015.0,
       "escalation_precision": 0.814
     },
     {
       "threshold": 0.8,
       "easy_fraction": 0.522,
       "accuracy": 0.985,
-      "cost_q": 0.00293,
-      "cost_month": 879.0,
+      "cost_q": 0.00982,
+      "cost_month": 2945.0,
       "escalation_precision": 0.554
     },
     {
       "threshold": 0.9,
       "easy_fraction": 0.232,
       "accuracy": 0.985,
-      "cost_q": 0.0045,
-      "cost_month": 1349.0,
+      "cost_q": 0.01562,
+      "cost_month": 4685.0,
       "escalation_precision": 0.345
     },
     {
       "threshold": 1.0,
       "easy_fraction": 0.05,
       "accuracy": 0.978,
-      "cost_q": 0.00548,
-      "cost_month": 1644.0,
+      "cost_q": 0.01925,
+      "cost_month": 5775.0,
       "escalation_precision": 0.279
     }
   ],
@@ -124,90 +124,209 @@
       "threshold": 0.0,
       "easy_fraction": 1.0,
       "accuracy": 0.735,
-      "cost_q": 0.00034,
-      "cost_month": 103.0,
+      "cost_q": 0.00025,
+      "cost_month": 75.0,
       "escalation_precision": 1.0
     },
     {
       "threshold": 0.1,
       "easy_fraction": 0.895,
       "accuracy": 0.773,
-      "cost_q": 0.00091,
-      "cost_month": 274.0,
+      "cost_q": 0.00235,
+      "cost_month": 705.0,
       "escalation_precision": 0.381
     },
     {
       "threshold": 0.2,
       "easy_fraction": 0.812,
       "accuracy": 0.787,
-      "cost_q": 0.00136,
-      "cost_month": 409.0,
+      "cost_q": 0.00402,
+      "cost_month": 1205.0,
       "escalation_precision": 0.292
     },
     {
       "threshold": 0.3,
       "easy_fraction": 0.712,
       "accuracy": 0.813,
-      "cost_q": 0.0019,
-      "cost_month": 571.0,
+      "cost_q": 0.00602,
+      "cost_month": 1805.0,
       "escalation_precision": 0.283
     },
     {
       "threshold": 0.4,
       "easy_fraction": 0.607,
       "accuracy": 0.835,
-      "cost_q": 0.00247,
-      "cost_month": 741.0,
+      "cost_q": 0.00812,
+      "cost_month": 2435.0,
       "escalation_precision": 0.28
     },
     {
       "threshold": 0.5,
       "easy_fraction": 0.505,
       "accuracy": 0.847,
-      "cost_q": 0.00302,
-      "cost_month": 906.0,
+      "cost_q": 0.01015,
+      "cost_month": 3045.0,
       "escalation_precision": 0.253
     },
     {
       "threshold": 0.6,
       "easy_fraction": 0.387,
       "accuracy": 0.885,
-      "cost_q": 0.00366,
-      "cost_month": 1098.0,
+      "cost_q": 0.01252,
+      "cost_month": 3755.0,
       "escalation_precision": 0.266
     },
     {
       "threshold": 0.7,
       "easy_fraction": 0.285,
       "accuracy": 0.898,
-      "cost_q": 0.00421,
-      "cost_month": 1263.0,
+      "cost_q": 0.01455,
+      "cost_month": 4365.0,
       "escalation_precision": 0.252
     },
     {
       "threshold": 0.8,
       "easy_fraction": 0.187,
       "accuracy": 0.918,
-      "cost_q": 0.00474,
-      "cost_month": 1422.0,
+      "cost_q": 0.01652,
+      "cost_month": 4955.0,
       "escalation_precision": 0.25
     },
     {
       "threshold": 0.9,
       "easy_fraction": 0.105,
       "accuracy": 0.943,
-      "cost_q": 0.00518,
-      "cost_month": 1555.0,
+      "cost_q": 0.01815,
+      "cost_month": 5445.0,
       "escalation_precision": 0.255
     },
     {
       "threshold": 1.0,
       "easy_fraction": 0.0,
       "accuracy": 0.977,
-      "cost_q": 0.00575,
-      "cost_month": 1725.0,
+      "cost_q": 0.02025,
+      "cost_month": 6075.0,
       "escalation_precision": 0.265
     }
   ],
-  "default_threshold": 0.6
+  "default_threshold": 0.6,
+  "agent_loop": {
+    "note": "Computed by mini_prod.agent_loop_calls and task_cost_usd at the frontier-tier demo rates; the loop shape is assumed, not measured. No island renders this table: it is the source of Chapter 4's agent-loop token and cost figures.",
+    "shape": {
+      "system_tokens": 6000,
+      "step_input_tokens": 1500,
+      "step_output_tokens": 300
+    },
+    "rates": "frontier tier",
+    "rows": [
+      {
+        "turns": 1,
+        "cached": false,
+        "reasoning": 0,
+        "prompt_tokens": 7500,
+        "usd": 0.072,
+        "usd_input_side": 0.06,
+        "usd_reasoning": 0.0
+      },
+      {
+        "turns": 1,
+        "cached": false,
+        "reasoning": 3000,
+        "prompt_tokens": 7500,
+        "usd": 0.192,
+        "usd_input_side": 0.06,
+        "usd_reasoning": 0.12
+      },
+      {
+        "turns": 1,
+        "cached": true,
+        "reasoning": 0,
+        "prompt_tokens": 7500,
+        "usd": 0.087,
+        "usd_input_side": 0.075,
+        "usd_reasoning": 0.0
+      },
+      {
+        "turns": 1,
+        "cached": true,
+        "reasoning": 3000,
+        "prompt_tokens": 7500,
+        "usd": 0.207,
+        "usd_input_side": 0.075,
+        "usd_reasoning": 0.12
+      },
+      {
+        "turns": 10,
+        "cached": false,
+        "reasoning": 0,
+        "prompt_tokens": 156000,
+        "usd": 1.368,
+        "usd_input_side": 1.248,
+        "usd_reasoning": 0.0
+      },
+      {
+        "turns": 10,
+        "cached": false,
+        "reasoning": 3000,
+        "prompt_tokens": 156000,
+        "usd": 2.568,
+        "usd_input_side": 1.248,
+        "usd_reasoning": 1.2
+      },
+      {
+        "turns": 10,
+        "cached": true,
+        "reasoning": 0,
+        "prompt_tokens": 156000,
+        "usd": 0.3835,
+        "usd_input_side": 0.2635,
+        "usd_reasoning": 0.0
+      },
+      {
+        "turns": 10,
+        "cached": true,
+        "reasoning": 3000,
+        "prompt_tokens": 156000,
+        "usd": 1.5835,
+        "usd_input_side": 0.2635,
+        "usd_reasoning": 1.2
+      },
+      {
+        "turns": 30,
+        "cached": false,
+        "reasoning": 0,
+        "prompt_tokens": 1008000,
+        "usd": 8.424,
+        "usd_input_side": 8.064,
+        "usd_reasoning": 0.0
+      },
+      {
+        "turns": 30,
+        "cached": false,
+        "reasoning": 3000,
+        "prompt_tokens": 1008000,
+        "usd": 12.024,
+        "usd_input_side": 8.064,
+        "usd_reasoning": 3.6
+      },
+      {
+        "turns": 30,
+        "cached": true,
+        "reasoning": 0,
+        "prompt_tokens": 1008000,
+        "usd": 1.1467,
+        "usd_input_side": 0.7867,
+        "usd_reasoning": 0.0
+      },
+      {
+        "turns": 30,
+        "cached": true,
+        "reasoning": 3000,
+        "prompt_tokens": 1008000,
+        "usd": 4.7467,
+        "usd_input_side": 0.7867,
+        "usd_reasoning": 3.6
+      }
+    ]
+  }
 }

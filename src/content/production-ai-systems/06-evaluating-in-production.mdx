@@ -5,7 +5,8 @@ part: 3
 chapter: 6
 description: "The eval pillar, operated on live traffic. You can't score every request, so eval-in-prod is sampling — grade a fraction with the same metric you validated offline. And because you sampled, the number has error bars, so a regression gate must fire on a confidence interval (a drop beating sampling noise), not the point estimate. Plus what you sample (stratify the hard segments) and whether your judge is valid matter as much as how much."
 freshness: literature-survey
-last_verified: 2026-06-13
+volatility: stable-principle
+last_verified: 2026-12-07
 tags: [production, evaluation, sampling, regression-gate, judges]
 sources: []
 draft: false
@@ -16,18 +17,19 @@ commitment: long-lived
 paradigms: [default]
 research_debt_addressed: |
   "Eval in production" is talked about as if it were free and obvious, leaving two
-  failure modes that show up constantly: teams either don't sample (and pay to judge
+  failure modes: teams either don't sample (and pay to judge
   100% of traffic) or roll back on a sampled point estimate that's inside the noise.
   This chapter makes eval-in-prod a sampling problem with a significance-gated decision,
   reusing the Evaluation guide's bootstrap CI directly, and adds the stratification and
   judge-validity caveats that decide whether the number means anything.
 task_classes: [evaluation, monitoring]
 provenance:
-  ai_tools: ["Claude Opus 4.8 (Anthropic)"]
+  ai_tools: ["Claude Opus 4.8 (Anthropic)", "Claude Opus 5.5 (Anthropic)"]
   audit_history:
     - date: 2026-06-13
       type: authored
       file: src/content/production-ai-systems/06-evaluating-in-production.mdx
+    - { date: 2026-12-07, type: corrected, file: src/content/production-ai-systems/06-evaluating-in-production.mdx }
   citation_backstop: manual
 los:
   - id: PAS-6.1
@@ -64,29 +66,32 @@ import evalProdData from '../../data/eval_in_prod_demo.json';
 ## The score you can't afford to compute
 
 You have the eval pillar named, and a clean instinct: score every production answer, alert
-on any drop. Then you do the arithmetic from Chapter 4. Judging an answer costs about what
-generating it did — another model call — so scoring 100% of 10,000 daily requests *doubles*
-your inference bill to watch a number that barely moves day to day. Nobody does this.
+on any drop. Then you do the arithmetic from Chapter 4. A judge is another model call, and
+its prompt carries the question, the retrieved context, the answer and a rubric — so
+scoring 100% of 10,000 daily requests can cost as much as serving them, or more, to watch
+a number that barely moves day to day.
 
-So eval-in-prod is a sampling problem, and sampling brings a statistical catch that trips
-up most teams: the number you get is an *estimate*. When this week's sampled quality reads
+So eval-in-prod is a sampling problem, and sampling brings a statistical catch: the number
+you get is an *estimate*. When this week's sampled quality reads
 0.91 against last week's 0.94, you do not actually know whether something regressed or you
 drew an unlucky sample — and rolling back on the difference is as likely to be thrashing on
 noise as fixing a problem.
 
-Predict, before reading on: you sample 40 requests a week and grade them. The score drops
+Predict, before reading on: you sample 100 requests a week and grade them. The score drops
 3 points. **What do you need to know before you can call that a regression** — and is the
 point estimate enough?
 
 <Pitfall title="A drop is not a regression">
 A measured drop in a sampled metric is two things added together: a real change (maybe
-zero) and sampling noise (never zero). On 40 examples the noise band is several points
-wide, so a 3-point dip is comfortably inside it. Treating every downward wiggle as a
+zero) and sampling noise (never zero). On 100 examples a week, the 95% interval on the
+week-over-week difference is about ±7 points wide, so a 3-point dip is comfortably inside
+it. Treating every downward wiggle as a
 regression means rolling back on coin flips — and teaching your team to ignore the alert,
 which is worse. The discipline is to separate the signal from the noise before you act.
 </Pitfall>
 
-## Sample, don't score everything {/* anchor: sample-not-all */}
+## Sample, don't score everything
+{/* anchor: sample-not-all */}
 
 Eval-in-prod scores a sample of live traffic with the *same metric you validated offline* —
 reuse is the whole point, so the prod number is comparable to the launch number.
@@ -114,7 +119,8 @@ dial: turn it up to detect smaller regressions faster, down to save money. There
 "eval everything" obligation — there is a regression size you care about and a sample big
 enough to see it.
 
-## Gate on the interval, not the point {/* anchor: gate-on-the-interval */}
+## Gate on the interval, not the point
+{/* anchor: gate-on-the-interval */}
 
 Here is the catch resolved. Because the score is an estimate, the regression gate compares
 candidate against baseline on the *same* sampled items and asks whether the difference
@@ -126,20 +132,26 @@ from mini_eval.confidence import paired_diff_ci   # the same CI you validated of
 
 def regression_gate(baseline_correct, candidate_correct, *, margin=0.0, seed=0):
     """Block only when the regression is real: the whole confidence interval on
-    (candidate - baseline) accuracy sits below -margin. A 3-point drop on 40 samples
-    straddles zero, so it passes — you do not roll back on noise."""
+    (candidate - baseline) accuracy sits below -margin. A small drop on a small sample
+    usually straddles zero, so it passes — you do not roll back on noise."""
     res = paired_diff_ci(...)                  # CI on the paired accuracy difference
     real_regression = res["hi"] < -margin      # even the optimistic bound is a loss
     return {"passed": not real_regression, "delta": ..., "ci_lo": res["lo"], "ci_hi": res["hi"]}
 ```
 
-Now the 0.94 → 0.91 alarm has a principled answer: compute the CI on the difference; if it
-straddles zero, the drop is inside the noise and you do **not** block — you collect more
-sample if you want a tighter read. The gate fires only when the interval clears the margin,
-which means the regression is real. This is the single most common eval-in-prod mistake,
-and the fix is the bootstrap you already built.
+Now the 0.94 → 0.91 alarm has a principled answer: compute the CI on the difference. Those
+two numbers come from two different weekly samples, so there is nothing to pair: resample
+each week on its own (an unpaired, two-sample bootstrap), and on 100 queries a week the
+interval runs about ±7 points. The paired gate above is for the other case — candidate and
+baseline scored on the *same* sampled items, where pairing cancels the item-to-item noise
+and narrows the interval. Either way, if the interval straddles zero, the drop is inside
+the noise and you do **not** block — you collect more sample if you want a tighter read.
+The gate fires only when the interval clears the margin,
+which means the regression is real. Gating on the point estimate is the mistake this
+section exists to prevent, and the fix is the bootstrap you already built.
 
-## What you sample matters as much as how much {/* anchor: what-you-sample */}
+## What you sample matters as much as how much
+{/* anchor: what-you-sample */}
 
 Two things decide whether the number means anything, beyond the rate:
 
@@ -148,8 +160,8 @@ Two things decide whether the number means anything, beyond the rate:
   healthy average can hide a failing slice — so **stratify**: guarantee coverage of the
   segments you care about (a query type, a tenant, a language) and watch each, not just the
   pooled mean.
-- **Whether the judge is valid.** Eval-in-prod usually scores with an LLM judge, and a judge
-  is itself a model with biases (the Evaluation guide's subject). A drift in *judge* behavior
+- **Whether the judge is valid.** When eval-in-prod scores with an LLM judge, the judge is
+  itself a model with biases (the Evaluation guide's subject). A drift in *judge* behavior
   reads as a drift in *quality*. Validate the judge against human labels before you trust its
   prod scores, and re-check periodically — a metric is only as good as the instrument
   producing it.
@@ -179,8 +191,9 @@ number drops 2 points.
 
 - **Rate + metric:** sample ~5% (500/day), scored for groundedness/correctness by a judge
   validated against a human-labelled set — the *same* metric used to gate releases offline.
-- **Gate:** compute the bootstrap CI on the paired difference vs the prior baseline; alert
-  only when the CI excludes zero by your margin (a real regression), not on the raw drop.
+- **Gate:** compute the bootstrap CI on the difference vs the prior baseline — paired if
+  both versions were scored on the same sampled items, unpaired across weeks; alert only
+  when the CI excludes zero by your margin (a real regression), not on the raw drop.
 - **Stratify:** by query type (e.g., order-status vs policy questions) so a failure confined
   to one segment isn't smoothed away by the easy majority.
 - **On a 2-point drop:** check whether the CI excludes zero. If it straddles zero, it's
@@ -208,14 +221,15 @@ number drops 2 points.
   pipelines, and regression gates wired into the deploy system as a blocking check.
 - **Regulated** — sampled evals become evidence; judge validity and human-in-the-loop review
   are auditable, and "we eyeballed it" is not a control.
-- **AI-assisted coding interviews** — asked "how do you know quality in prod," the signal is
-  sampling + a significance-gated comparison, not "we have a dashboard."
 
-## Stretch: the gate catches changes — but the worst failure had no change
+In any design or coding round, asked "how do you know quality in prod," the signal is
+sampling + a significance-gated comparison, not "we have a dashboard."
+
+## Stretch: the gate catches changes — but some decay has none
 
 Your regression gate is built to catch a drop caused by a *change* — a deploy, a model swap.
-But Chapter 0's worst failure had no change at all: groundedness slid for a month as the
-help center was reorganized and the query mix drifted, and every point-in-time gate stayed
+But Chapter 0's fourth practice incident had no single change behind it: answer quality
+slid for a month as the query mix drifted and the corpus aged, and every point-in-time gate stayed
 green because no single week looked significantly worse than the one before it. A gate
 compares two points; it can't see a slow slope. How do you detect decay that no deploy
 explains? (That's **Chapter 7 — drift & quality decay**.)

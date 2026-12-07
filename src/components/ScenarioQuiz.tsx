@@ -6,8 +6,13 @@
  * diagnoses, the best one, and the explanation + principle revealed after the
  * reader commits. The reader predicts (picks), then sees why. Drive it with a
  * different src/data/*.json per chapter. Predict/explain framing lives in the prose.
+ *
+ * Authors write the correct answer first; the component shows the candidates in a fixed
+ * per-item order (a seeded shuffle keyed on `item.id`), so the server render and the
+ * hydrated island agree and position gives nothing away.
  */
 import { useState } from 'preact/hooks';
+import { displayOrder } from '../lib/display-order.mjs';
 
 type Item = {
   id: string; prompt: string; candidates: string[];
@@ -48,7 +53,7 @@ export default function ScenarioQuiz({ data }: { data: Data }) {
         return (
           <div key={item.id} style={{ borderTop: '1px solid var(--color-border,#eee)', paddingTop: 12, marginTop: 12 }}>
             <p style={{ margin: '0 0 8px', fontStyle: 'italic' }}>“{item.prompt}”</p>
-            {item.candidates.map((c) => (
+            {displayOrder(item.id, item.candidates).map((c) => (
               <button key={c} style={optStyle(item, c)} disabled={!!picked} onClick={() => choose(item.id, c)}>
                 {picked && c === item.correct ? '✓ ' : picked === c ? '✗ ' : ''}{c}
               </button>

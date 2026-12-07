@@ -5,9 +5,12 @@ part: 3
 chapter: 0
 description: "The demo worked, the offline eval passed, the dashboards are green — and the system is failing anyway. The production loop — deploy, serve, observe, evaluate, respond — what each stage owns, why AI systems fail silently in ways classical services don't, and the three post-launch myths that let them."
 freshness: literature-survey
-last_verified: 2026-06-10
+volatility: stable-principle
+last_verified: 2026-12-07
 tags: [orientation, production, observability, reliability]
-sources: []
+sources:
+  - { tier: T1, url: "https://ai.google.dev/gemini-api/docs/models", label: "Google AI for Developers — Gemini models, model version name patterns (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://platform.claude.com/docs/en/about-claude/model-deprecations.md", label: "Anthropic — Model deprecations (accessed 2026-12-07)" }
 draft: false
 mode: explanation
 target: transfer
@@ -18,17 +21,16 @@ research_debt_addressed: |
   Public material on "LLMs in production" is either vendor marketing for an
   observability product or MLOps content written for batch ML models that never
   answers the question AI-eng interviews actually ask: how do you know your AI
-  feature still works *today*? Interview demand (2025–26) puts production/cost-latency
-  at ~18% of signal, and two of the top documented failure modes — "no production
-  experience" and "ignoring ops/cost/eval" — land exactly here. This chapter frames
-  the production loop the rest of the guide builds, stage by stage.
+  feature still works *today*? This chapter frames the production loop the rest of
+  the guide builds, stage by stage.
 task_classes: [orientation]
 provenance:
-  ai_tools: ["Claude Fable 5 (Anthropic)"]
+  ai_tools: ["Claude Fable 5 (Anthropic)", "Claude Opus 5.5 (Anthropic)"]
   audit_history:
     - date: 2026-06-10
       type: authored
       file: src/content/production-ai-systems/00-why-production-ai-systems.mdx
+    - { date: 2026-12-07, type: corrected, file: src/content/production-ai-systems/00-why-production-ai-systems.mdx }
   citation_backstop: manual
 los:
   - id: PAS-0.1
@@ -65,19 +67,21 @@ import productionMythsData from '../../data/production_myths_demo.json';
 ## The launch that worked
 
 Pick up the support bot from the LLM-app-engineering guide: retrieval over the help
-center, a gated order-status tool, a golden set it scored 0.92 on. It launches.
-Week one is great.
+center, a gated order-status tool, a golden set on which it scored 0.92 answer accuracy.
+It launches. Week one is great.
 
 Three weeks later, three things have happened that nobody planned a meeting about: a
-promo **10×'d traffic** and p99 latency quietly crossed the SLA; the help center got
+promo **6×'d traffic** and p99 latency quietly crossed the SLA; the help center got
 **reorganized** and a third of the chunk index now points at stale sections; and the
 model provider **updated the hosted model**, which now refuses two phrasings your
 golden set never covered. Cost is up 4×. The bot answers confidently from the stale
 sections. Every dashboard is green.
 
 Predict, before reading on: **which of those three would your current setup catch,
-and how many days later?** For most teams the honest answer is "the latency one,
-eventually" — and that's the cheapest of the three.
+and how many days later?** Only the latency breach is visible to infra telemetry at
+all, and only if something alerts on p99 rather than the mean — which is why it crossed
+quietly here. The other two are invisible to every dashboard you have: without quality
+measurement you hear about them from users, days or weeks later, if at all.
 
 <Pitfall title="A working AI system is a snapshot, not a state">
 "It works" was certified against one traffic distribution, one corpus, one model
@@ -87,7 +91,8 @@ HTTP layer keeps succeeding while the answers stop being right. Production AI
 engineering is the discipline of noticing.
 </Pitfall>
 
-## The silent failure {/* anchor: silent-failure */}
+## The silent failure
+{/* anchor: silent-failure */}
 
 Classical reliability engineering watches the **request**: did it return, how fast,
 with what status code. For an LLM feature, every one of those signals can be healthy
@@ -99,15 +104,16 @@ This is the structural difference this guide is built around: AI systems add a
 **quality dimension that infra telemetry cannot see**, and that dimension decays on
 its own — traffic drifts, corpora change, hosted models get swapped under you. So
 "is it up?" and "is it right?" are separate engineering problems, with separate
-tooling, and interviews increasingly probe whether you know the second one exists.
-The tell is one question:
+tooling. An interviewer who asks how you know it still works is probing for the
+second one. The tell is one question:
 
 > "Your dashboards are green. How do you know your AI feature still works?"
 
 Weak answers re-describe the dashboards. Strong answers describe a **loop** that
 keeps re-certifying quality against live traffic — which is the rest of this chapter.
 
-## The production loop {/* anchor: production-loop */}
+## The production loop
+{/* anchor: production-loop */}
 
 Production AI work is one loop with five stages. The skill — and the interview
 signal — is knowing which stage owns a given failure, and which stage's absence let
@@ -122,19 +128,20 @@ it through.
 | **Respond** | the bad day — guardrails, incidents, degradation modes | Ch 8–9 |
 
 Run the support bot's three failures through it. The latency breach lives at
-**serve** (capacity and batching under 10× load). The stale-index failure lives at
+**serve** (capacity and batching under 6× load). The stale-index failure lives at
 **evaluate** — a corpus change should have re-run the golden set and failed a gate.
 The provider-update refusals live at **deploy** — an upstream model version is a
 *change*, and changes go through the same shadow-then-promote machinery as your own
 code. None of them lives at "the model got worse," which is where teams without the
 loop file everything.
 
-Two stages get a chapter block each because they're where the demand evidence says
-candidates fail: **serve** (cost/latency is ~18% of AI-eng interview signal) and
-**evaluate** (the silent failure above). The judgment chapter (Ch 10), capstone
-(Ch 11), and craft chapter (Ch 12) then make the loop demonstrable in an interview.
+**Serve** gets three chapters because it carries the most machinery (latency, throughput
+and cost); **evaluate** (the silent failure above) and **respond** get two each. The
+judgment chapter (Ch 10), capstone (Ch 11), and craft chapter (Ch 12) then make the loop
+demonstrable in an interview.
 
-## Three post-launch myths {/* anchor: prod-myths */}
+## Three post-launch myths
+{/* anchor: prod-myths */}
 
 Each of these is a real position a competent team takes the week after a successful
 launch — and each one is a decision to skip a stage of the loop. **Predict** the
@@ -154,7 +161,7 @@ Four production incidents. For each, name the production-loop stage that **owns 
 fix** (one sentence of justification each):
 
 1. A prompt tweak shipped Friday doubles the refusal rate; nobody notices until Tuesday.
-2. p99 latency triples every day between 9 and 10 a.m.
+2. p99 latency blows through the SLA every day between 9 and 10 a.m.
 3. The bot starts recommending a competitor's product for one query phrasing.
 4. Answer quality has been sliding for a month; no single change explains it.
 
@@ -179,9 +186,9 @@ every other stage sees anything at all (Ch 5).
 
 The same four dimensions as the rest of the series — with their production accents:
 
-- **Technical Correctness** — you place a failure at the right loop stage and name the
-  mechanism (canary gate, batching, output guardrail, drift window), rather than
-  saying "add monitoring" to everything.
+- **Technical Correctness** — this chapter's weighted dimension: you place a failure at
+  the right loop stage and name the mechanism (canary gate, batching, output guardrail,
+  drift window), rather than saying "add monitoring" to everything.
 - **Trade-off Awareness** — you weigh detection cost against failure cost: sampling
   rates, eval spend per query, when a startup's monitoring debt is rational.
 - **Evaluation Rigor** — you treat "still works" as a measured, continuously

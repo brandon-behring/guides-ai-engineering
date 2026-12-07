@@ -2,44 +2,75 @@
 
 Production conversations about RAG are conversations about two budgets: the
 millisecond budget (will p95 hold?) and the dollar budget (what does a query
-cost at 10K/day?). Both are arithmetic you can do before building anything,
-and interviewers expect exactly that arithmetic. The rules of thumb encoded
-here are the standard first-principles estimates (label them as estimates —
-then *measure*):
+cost at 10K/day?). Both are arithmetic you can do before building anything.
+The rules of thumb encoded here are first-principles estimates (label them as
+estimates — then *measure*):
 
 - **Prefill** (process the whole input, compute-bound):
-  ~1 ms per billion params per 1K input tokens.
+  ~1 ms per billion params per 1K input tokens. A forward pass costs about
+  2 operations per parameter per token (Kaplan et al. 2020), so this constant
+  assumes 2e15 operations a second, sustained. It leaves out the attention term,
+  which grows with the context and matters for long prompts. Hardware moves the
+  constant; measure yours.
 - **Decode** (generate one token at a time, memory-bandwidth-bound):
-  ~0.5 ms per token per billion params. Output length multiplies this —
-  never quote a latency without stating the output-length assumption.
+  ~0.5 ms per token per billion params. Each step reads every weight once, so
+  at 2 bytes a parameter this assumes 4 TB/s of sustained memory bandwidth for
+  the weights alone; reading the KV cache adds to it.
+  Output length multiplies this — never quote a latency without stating the
+  output-length assumption.
 - **API cost**: (input_tokens x rate_in + output_tokens x rate_out) / 1e6.
 
 Stdlib-only, **for learning, not production** — bridge to real profiling
-(OpenTelemetry spans per stage), provider pricing pages, and serving stacks
-(vLLM continuous batching, prompt caching) that move these constants.
+(OpenTelemetry spans per stage), provider pricing pages, and serving engines
+(continuous batching, prompt caching) that move these constants. For the
+cache- and reasoning-token terms of a cost model, see ``mini_prod.cost``.
 """
 
 from __future__ import annotations
+
+import math
 
 from dataclasses import dataclass
 
 
 def prefill_ms(params_b: float, input_tokens: int) -> float:
-    """Time to first token, roughly: ~1 ms per billion parameters per 1K
-    input tokens (compute-bound; GPU saturated)."""
+    """Prefill time, roughly: ~1 ms per billion parameters per 1K input tokens.
+
+    Compute-bound: about 2 x params x tokens operations, at an assumed sustained
+    2e15 operations a second. Divide by your hardware's sustained rate instead.
+
+    Examples
+    --------
+    >>> prefill_ms(8, 1500)
+    12.0
+    """
     return params_b * (input_tokens / 1000.0)
 
 
 def decode_ms(params_b: float, output_tokens: int) -> float:
-    """Generation time, roughly: ~0.5 ms per token per billion parameters
-    (memory-bound; the KV cache is being read, not the ALUs). Scales linearly
-    with output length — the term beginners forget."""
+    """Generation time, roughly: ~0.5 ms per token per billion parameters.
+
+    Memory-bandwidth-bound: each step reads the weights (and the KV cache) out of
+    GPU memory. Scales linearly with output length — the term beginners forget.
+
+    Examples
+    --------
+    >>> decode_ms(8, 200)
+    800.0
+    """
     return 0.5 * params_b * output_tokens
 
 
 def llm_latency_ms(params_b: float, input_tokens: int, output_tokens: int) -> float:
-    """Prefill + decode. The decode term usually dominates: 500 output tokens
-    cost 25x more generation time than 20."""
+    """Prefill + decode. For a short prompt the decode term dominates, and 500
+    output tokens cost 25x more generation time than 20; a long prompt grows the
+    prefill term with it.
+
+    Examples
+    --------
+    >>> llm_latency_ms(8, 1500, 200)
+    812.0
+    """
     return prefill_ms(params_b, input_tokens) + decode_ms(params_b, output_tokens)
 
 
@@ -94,14 +125,45 @@ def rag_request_budget(*, params_b: float, k_chunks: int, chunk_tokens: int,
     )
 
 
-def cascade_cost_usd(easy_fraction: float, cost_easy: float, cost_hard: float) -> float:
-    """Blended per-query cost of a model cascade: route the easy fraction to
-    the cheap model, escalate the rest. The single biggest cost lever in LLM
-    serving — IF the escalation signal is calibrated (a confidently-wrong
-    small model routes nothing; see the Evaluation guide on calibration)."""
+def cascade_cost_usd(easy_fraction: float, cost_easy: float, cost_hard: float, *,
+                     small_answers_first: bool = False) -> float:
+    """Blended per-query cost when the easy fraction f is served by the cheap model.
+
+    Two designs differ in who pays on an escalated query:
+
+    - a *router* picks the tier before any model runs, so each query pays one model:
+      f * cost_easy + (1 - f) * cost_hard, which is f/R + (1 - f) of the all-large
+      bill when R = cost_hard / cost_easy;
+    - a *cascade* in the strict sense (``small_answers_first=True``) has the small
+      model answer every query and escalates on its own low confidence, so escalated
+      queries pay both: cost_easy + (1 - f) * cost_hard, or 1/R + (1 - f).
+
+    Here f is strictly the share of the all-large bill that the kept queries would have
+    cost; it equals the share of queries when queries cost alike. Either way the bill
+    never falls below (1 - f) of the all-large bill, so the cut is at most 1 / (1 - f)
+    however cheap the small model is. At a given f the bill is the same whatever the
+    routing signal; what a calibrated signal buys is quality, since a confidently-wrong
+    small model keeps the queries it gets wrong (see the Evaluation guide on calibration).
+
+    Examples
+    --------
+    >>> round(0.02 / cascade_cost_usd(0.7, 0.00025, 0.02), 2)   # router, 80x tiers, f = 0.7
+    3.24
+    >>> round(0.02 / cascade_cost_usd(0.7, 0.00025, 0.02, small_answers_first=True), 2)
+    3.2
+    >>> round(0.02 / cascade_cost_usd(0.7, 0.0, 0.02), 2)       # a free small model
+    3.33
+    """
     if not 0.0 <= easy_fraction <= 1.0:
         raise ValueError("easy_fraction must be in [0, 1]")
-    return easy_fraction * cost_easy + (1.0 - easy_fraction) * cost_hard
+    if not (math.isfinite(cost_easy) and math.isfinite(cost_hard)):
+        raise ValueError(f"costs must be finite, got {cost_easy!r} and {cost_hard!r}")
+    if cost_easy < 0.0 or cost_hard < 0.0:
+        raise ValueError("costs must be non-negative")
+    escalated = (1.0 - easy_fraction) * cost_hard
+    if small_answers_first:
+        return cost_easy + escalated
+    return easy_fraction * cost_easy + escalated
 
 
 def effective_cost_usd(cost_per_query: float, cache_hit_rate: float,

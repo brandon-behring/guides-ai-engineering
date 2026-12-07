@@ -1,6 +1,7 @@
 # Self-grading rubric — AI-assisted work
 
-> The four dimensions interviewers score (Ch 1), turned into a checklist you run on your own attempt
+> The four dimensions this series scores (Ch 1) — its own synthesis, not an employer's published
+> rubric — turned into a checklist you run on your own attempt
 > (Ch 12). Score each 0–2: **0** absent · **1** present but weak · **2** clear and unprompted. With the
 > typing automated, an interviewer can only see what you *say and check* — so grade what would have been
 > visible to an observer, not what you did in your head.
@@ -37,6 +38,6 @@ Score: ___ / 2 → **count this dimension double when totaling.**
 
 **Total:** ___ / 10 (Communication double-weighted). 
 
-**Read your lowest score, then your most-skipped loop stage (`loop-checklist.md`) — they're usually the
-same one. That overlap is your highest-leverage rehearsal target** (Ch 1 stretch, Ch 12). The goal isn't
+**Read your lowest score, then your most-skipped loop stage (`loop-checklist.md`). If they're the same
+one, that overlap is your highest-leverage rehearsal target** (Ch 1 stretch, Ch 12). The goal isn't
 a perfect score on one problem; it's the loop surviving the next, unseen one — that's transfer.

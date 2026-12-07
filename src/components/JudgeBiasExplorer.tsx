@@ -14,6 +14,7 @@ type Resp = { id: string; text: string; quality: number; len: number };
 type Pair = {
   label: string; a: Resp; b: Resp; truth: string;
   position: { order_ab: string; order_ba: string; debiased: string };
+  verbosity: { order_ab: string };
 };
 type Data = { pairs: Pair[]; position_flip_rate: number; note: string };
 
@@ -21,6 +22,8 @@ export default function JudgeBiasExplorer({ data }: { data: Data }) {
   const [order, setOrder] = useState<'ab' | 'ba'>('ab');
   const [debiased, setDebiased] = useState(false);
 
+  // Pairs where a length bonus makes the judge pick B, the longer and worse answer.
+  const verboseWins = data.pairs.filter((p) => p.verbosity.order_ab === p.b.id).length;
   const verdictOf = (p: Pair): string =>
     debiased ? p.position.debiased : order === 'ab' ? p.position.order_ab : p.position.order_ba;
 
@@ -37,6 +40,7 @@ export default function JudgeBiasExplorer({ data }: { data: Data }) {
       <p style={{ margin: '6px 0', opacity: 0.8 }}>
         In every pair, <strong>A is the better answer</strong> (higher latent quality) but is <em>shorter</em>. The judge has a mild position bias. Watch its verdict.
       </p>
+      <p style={{ margin: '6px 0 0', fontSize: 12.5, opacity: 0.8 }}>{data.note}</p>
 
       <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', alignItems: 'center', margin: '10px 0' }}>
         <span>Presentation order:</span>
@@ -77,7 +81,9 @@ export default function JudgeBiasExplorer({ data }: { data: Data }) {
       </table>
 
       <p style={{ margin: '10px 0 0', fontSize: 13, opacity: 0.8 }}>
-        Naive position-flip rate across these pairs: <strong>{(data.position_flip_rate * 100).toFixed(0)}%</strong> — the close pair's verdict depends on <em>order</em>, not quality. Verbosity bias is just as easy to provoke: under a length bonus the judge prefers <strong>B</strong> (the longer, worse answer) on the first pair.
+        Naive position-flip rate across these pairs: <strong>{(data.position_flip_rate * 100).toFixed(0)}%</strong> — the close pair's verdict depends on <em>order</em>, not quality. {verboseWins > 0
+          ? <>Verbosity bias is just as easy to provoke: under a length bonus the judge prefers <strong>B</strong> (the longer, worse answer) on {verboseWins === data.pairs.length ? 'every pair' : `${verboseWins} of ${data.pairs.length} pairs`}.</>
+          : <>Under this length bonus the judge never prefers the longer, worse answer.</>}
       </p>
     </div>
   );

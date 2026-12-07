@@ -12,7 +12,7 @@
         "F1 at threshold 0.5"
       ],
       "correct": "Precision@k (k = daily review capacity)",
-      "failure": "Accuracy is ~99% just by calling everything legitimate. AUC grades the entire ranking, but investigators only ever see the top k — so the number that matches the real workload is the precision of those top k cases.",
+      "failure": "At a ~1% fraud rate, accuracy is ~99% just by calling everything legitimate. AUC grades the entire ranking, but investigators only ever see the top k — so the number that matches the real workload is the precision of those top k cases.",
       "why": "The metric has to mirror how the output is used: a fixed-capacity review queue, not the whole ranked list."
     },
     {

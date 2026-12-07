@@ -297,6 +297,42 @@ def test_break_even_volume():
     assert abs(break_even_queries_per_day(864.0, 0.002) - 14400.0) < 1e-6
 
 
+def test_budget_doctests_pass():
+    import doctest
+    from mini_rag import budget
+    result = doctest.testmod(budget)
+    assert result.attempted >= 6 and result.failed == 0, result
+    examples = {t.name.split(".")[-1]: len(t.examples) for t in doctest.DocTestFinder().find(budget)}
+    assert examples.get("cascade_cost_usd", 0) >= 3, "cascade_cost_usd lost its numeric checks"
+
+
+def test_cascade_cut_is_bounded_by_the_escalated_fraction():
+    from mini_rag.budget import cascade_cost_usd
+    import random
+    rng = random.Random(7)
+    for _ in range(500):
+        f = rng.random() * 0.99
+        hard = rng.uniform(1e-4, 1.0)
+        easy = rng.uniform(0.0, hard)
+        router = cascade_cost_usd(f, easy, hard)
+        strict = cascade_cost_usd(f, easy, hard, small_answers_first=True)
+        assert (1.0 - f) * hard - 1e-15 <= router <= hard + 1e-15
+        assert router <= strict + 1e-15                 # the strict cascade also pays
+        assert abs(strict - router - (1.0 - f) * easy) < 1e-12   # small on escalations
+        for cost in (router, strict):
+            assert hard / cost <= 1.0 / (1.0 - f) + 1e-9
+
+
+def test_cascade_cost_rejects_negative_costs():
+    from mini_rag.budget import cascade_cost_usd
+    for easy, hard in ((-1.0, 1.0), (1.0, -1.0), (float("nan"), 1.0), (1.0, float("inf"))):
+        try:
+            cascade_cost_usd(0.5, easy, hard)
+            raise AssertionError("expected ValueError")
+        except ValueError:
+            pass
+
+
 def _run_all():
     fns = [v for k, v in sorted(globals().items()) if k.startswith("test_") and callable(v)]
     for fn in fns:

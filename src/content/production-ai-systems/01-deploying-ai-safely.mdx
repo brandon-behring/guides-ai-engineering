@@ -5,9 +5,15 @@ part: 3
 chapter: 1
 description: "The production loop starts at deploy: getting change into production — including the changes you didn't make, like a provider swapping the hosted model under you — without letting it surprise users. The four mechanisms (shadow, canary, feature flag, fallback), why a model-id change is a release and not a config tweak, and why every promotion gates on the golden set rather than on green dashboards."
 freshness: literature-survey
-last_verified: 2026-06-13
+volatility: architectural-pattern
+last_verified: 2026-12-07
 tags: [production, deployment, rollout, reliability]
-sources: []
+sources:
+  - { tier: T1, url: "https://ai.google.dev/gemini-api/docs/models", label: "Google AI for Developers — Gemini models, model version name patterns (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://platform.claude.com/docs/en/about-claude/models/overview.md", label: "Anthropic — Models overview (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://platform.claude.com/docs/en/about-claude/model-deprecations.md", label: "Anthropic — Model deprecations (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://developers.openai.com/api/docs/deprecations.md", label: "OpenAI — Deprecations (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://developers.openai.com/api/docs/guides/reasoning", label: "OpenAI — Reasoning models guide (accessed 2026-12-07)" }
 draft: false
 mode: tutorial
 target: transfer
@@ -18,17 +24,18 @@ research_debt_addressed: |
   "Deploying an LLM feature" is usually taught as MLOps boilerplate (containers,
   endpoints) or skipped entirely, which leaves two AI-specific facts unsaid: a
   model swap is a behavior change with a failure surface your smoke test never
-  sees, and the most common production regression is an upstream change you didn't
-  make — a provider updating the hosted model. This chapter frames deploy as the
+  sees, and an upstream change you didn't make — a provider updating the hosted
+  model — can regress you as surely as your own. This chapter frames deploy as the
   loop stage that owns *all* change, yours and theirs, and drills the four rollout
   mechanisms that bound its blast radius.
 task_classes: [deployment, rollout-design]
 provenance:
-  ai_tools: ["Claude Opus 4.8 (Anthropic)"]
+  ai_tools: ["Claude Opus 4.8 (Anthropic)", "Claude Opus 5.5 (Anthropic)"]
   audit_history:
     - date: 2026-06-13
       type: authored
       file: src/content/production-ai-systems/01-deploying-ai-safely.mdx
+    - { date: 2026-12-07, type: corrected, file: src/content/production-ai-systems/01-deploying-ai-safely.mdx }
   citation_backstop: manual
 los:
   - id: PAS-1.1
@@ -52,6 +59,7 @@ import YouWillLearn from '@brandon_m_behring/book-scaffold-astro/components/YouW
 import Pitfall from '@brandon_m_behring/book-scaffold-astro/components/Pitfall.astro';
 import Practice from '@brandon_m_behring/book-scaffold-astro/components/Practice.astro';
 import ScenarioQuiz from '../../components/ScenarioQuiz.tsx';
+import DatedCallout from '../../components/DatedCallout.astro';
 import deployData from '../../data/deploy_rollout_demo.json';
 
 # Deploying AI safely — shadow, canary, flags, fallback
@@ -69,10 +77,11 @@ it. On Tuesday afternoon, refusal rate on two common phrasings starts climbing, 
 by evening a chunk of "where's my order?" questions get a polite non-answer.
 
 You check the deploy log. Nothing shipped. Then you check the provider's changelog:
-they rolled their hosted `*-latest` model to a new snapshot that morning. You didn't
-deploy a change — *they* did, into your production system, with no canary and no
-gate, because from their side it was a routine upgrade and from your side it was
-invisible until users felt it.
+the moving `latest` alias your bot calls was pointed at a new model release that
+morning, and the notice email had gone to an inbox nobody reads. You didn't deploy a
+change — *they* did, into your production system, with no canary and no gate, because
+from their side it was a routine upgrade and from your side it was invisible until
+users felt it.
 
 Predict, before reading on: **what one configuration choice would have turned that
 silent upstream swap into a change you got to test first?**
@@ -86,26 +95,44 @@ your smoke test never covered. The blast radius is identical to a code change; t
 it that way.
 </Pitfall>
 
-## Every change is a release {/* anchor: change-is-a-release */}
+## Every change is a release
+{/* anchor: change-is-a-release */}
 
 Classical deploy safety watches *your* commits. AI deploy safety has to watch a wider
 set of changes, because three things can alter your system's behavior without a commit
 from you:
 
 1. **Your changes** — a new prompt, a model swap, a retrieval tweak.
-2. **The provider's changes** — a hosted model updated, deprecated, or re-tuned;
-   rate limits and defaults shifting under you.
+2. **The provider's changes** — a moving alias pointed at a new release, an old
+   version deprecated and then retired on the provider's schedule, a new version that
+   changes a default you relied on.
 3. **The data's changes** — the help center gets reorganized and a third of your
    chunk index now points at stale sections (Chapter 0's second failure).
 
-Every one of these is a *release*: a change to the function users meet. The single
-highest-leverage habit is to **pin versions** so that (2) becomes opt-in. A pinned
-model id (`claude-haiku-4-5`, not `*-latest`) turns the provider's surprise upgrade
-into a migration *you* schedule — one you can shadow, gate, and canary like your own
-code. You give up automatic access to improvements; you gain the right to test them
-before your users do. For anything user-facing, that trade is almost always correct.
+Every one of these is a *release*: a change to the function users meet. The first
+habit is to **pin versions** so that (2) becomes opt-in. A pinned model id (a fixed
+snapshot, not a moving `latest` alias) turns the provider's surprise upgrade into a
+migration *you* schedule — one you can shadow, gate, and canary like your own code. You
+give up automatic access to improvements; you gain the right to test them before your
+users do. For anything user-facing, that trade is usually worth it. A pin does not
+last forever, though: hosted versions are retired on the provider's schedule, so the
+migration still comes — on a date you can see, rather than the morning it happens.
 
-## The rollout ladder {/* anchor: rollout-ladder */}
+<DatedCallout asOf="2026-12-07" accessed source="Google AI for Developers" href="https://ai.google.dev/gemini-api/docs/models" reminder="source">
+Providers name versions differently, so read each one's model page before you pin. The
+Gemini API documents a `latest` alias that is hot-swapped with every new release of a
+model variation, after a 2-week notice, and advises that most production apps use a
+specific stable model. Anthropic's current Claude model IDs carry no date and are
+themselves pinned snapshots; for older models the alias resolves to a dated ID
+([models overview](https://platform.claude.com/docs/en/about-claude/models/overview.md)).
+Anthropic gives at least 60 days' notice before retiring a publicly released model
+([model deprecations](https://platform.claude.com/docs/en/about-claude/model-deprecations.md)),
+and a model OpenAI has deprecated stays usable until its shutdown date
+([deprecations](https://developers.openai.com/api/docs/deprecations.md)).
+</DatedCallout>
+
+## The rollout ladder
+{/* anchor: rollout-ladder */}
 
 Four mechanisms, each buying a distinct thing. They stack — a serious change uses all
 four — but you should be able to say what each one is *for*:
@@ -125,14 +152,14 @@ four — but you should be able to say what each one is *for*:
   of a timeout or a hallucination. Buys: graceful degradation instead of a hard outage.
 
 In code, the flag and the fallback are a few lines — but they are the few lines that
-turn a 40-minute incident into a 10-second one:
+turn a redeploy-length incident into a config flip:
 
 ```python
 def answer(question: str, context: str) -> str:
     """Model behind a flag (instant rollback), with a fallback path (graceful
     degradation). The flag value lives in config you can flip at runtime; the
     fallback is what users get when the primary path fails its checks."""
-    model = flags.get("bot_model", "claude-haiku-4-5")   # pinned default, flip-able
+    model = flags.get("bot_model", "small-model-2026-11-01")  # pinned snapshot (placeholder id), flip-able
     try:
         reply = call_model(model, question, context)
         if not passes_output_contract(reply):            # schema / guardrail check
@@ -142,16 +169,18 @@ def answer(question: str, context: str) -> str:
         return fallback_answer(question)                 # cached / cheaper / honest "I don't know"
 ```
 
-## Gate on quality, not on green {/* anchor: gate-on-quality */}
+## Gate on quality, not on green
+{/* anchor: gate-on-quality */}
 
 Chapter 0's lesson was that infra dashboards watch the request, not the answer — so a
 deploy can be "healthy" (200s, fast) and still be worse. That means the promotion
 decision cannot be "the canary's error rate is flat." It has to be a **quality gate**:
 rerun the golden set against the new version and refuse to promote on a regression.
 
-This is where deploy hands off to the Evaluation guide. The golden set — a few dozen
-labelled cases covering the long tail you fear — is the same artifact you built there;
-here it becomes the *gate* on every promotion, including the provider's upgrade you
+This is where deploy hands off to evaluation. The golden set — a few dozen labeled
+cases covering the long tail you fear — is the one you built in the LLM App Engineering
+guide (Chapter 3) and keep frozen and versioned as the Evaluation guide's Chapter 5
+teaches; here it becomes the *gate* on every promotion, including the provider's upgrade you
 shadowed. Shadow produces the new version's answers; the golden set scores them;
 promotion is blocked if the score drops. No green dashboard substitutes for that
 rerun, because the dashboard cannot see the dimension that moved.
@@ -216,8 +245,9 @@ quality gate.
 - **Regulated (fintech, health)** — a model change can require re-validation and
   sign-off; pinning isn't optional, and "the provider upgraded it" is not an accepted
   explanation for a behavior change.
-- **AI-assisted coding interviews** — you may be asked to sketch the rollout for a model
-  swap live; naming shadow/gate/canary/flag in order is the signal.
+
+In any design or coding round on this material, the signal is the same: asked how you
+would ship a model swap, you name shadow, gate, canary, flag and fallback, in that order.
 
 ## Stretch: the change was safe, but the system fell over anyway
 

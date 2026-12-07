@@ -12,8 +12,8 @@ can see. This module is the three pieces of a drift monitor:
 - ``slo_breach_index`` — the alert rule: the first day the smoothed signal crosses a
   guardrail.
 
-Stdlib-only, **for learning, not production** — bridge to a monitoring stack (Evidently,
-Arize, a Prometheus alert) that runs these windows continuously and pages someone.
+Stdlib-only, **for learning, not production** — bridge to a monitoring stack (a drift
+monitor, a metrics alert) that runs these windows continuously and pages someone.
 """
 
 from __future__ import annotations
@@ -39,9 +39,11 @@ def _normal_cdf(z: float) -> float:
 
 def mann_whitney_u(a: list[float], b: list[float]) -> dict:
     """Mann–Whitney U statistic and a two-sided normal-approximation p-value for
-    'a and b come from different distributions'. Ranks the pooled sample (averaging
-    tied ranks), so it tests a distribution *shift* without assuming a shape — the right
+    'one sample's values tend to sit above the other's'. Ranks the pooled sample
+    (averaging tied ranks), so it tests a *shift* without assuming a shape — the right
     test for skewed production signals; the variance carries the standard tie correction.
+    It has little power against a change in spread alone: a tail that fattens evenly on
+    both sides leaves the ranks balanced.
     Returns ``{"u", "p"}``."""
     na, nb = len(a), len(b)
     if na == 0 or nb == 0:
@@ -76,8 +78,9 @@ def mann_whitney_u(a: list[float], b: list[float]) -> dict:
 
 def detect_drift(reference: list[float], recent: list[float], *, alpha: float = 0.05) -> bool:
     """True if ``recent`` differs from ``reference`` at significance ``alpha`` (Mann–
-    Whitney). The distribution-shift alarm a single moving average can miss — variance
-    can blow up while the mean holds."""
+    Whitney). It catches a shift in location that a moving average of a heavy-tailed signal
+    can hide; it has little power against a change in spread alone (see
+    ``mann_whitney_u``), so watch a tail quantile for that."""
     return mann_whitney_u(reference, recent)["p"] < alpha
 
 

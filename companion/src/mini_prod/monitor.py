@@ -9,8 +9,8 @@ the point estimate. That significance test is `mini_eval.confidence`, reused her
 as the Evaluation guide built it (reuse is the lesson — the metric and the test you gate
 on in prod are the ones you validated offline).
 
-Stdlib-only, **for learning, not production** — bridge to an eval platform (LangSmith,
-Arize, Braintrust) that samples, scores with a judge, and tracks the gate over time.
+Stdlib-only, **for learning, not production** — bridge to an eval platform that samples,
+scores with a judge, and tracks the gate over time.
 """
 
 from __future__ import annotations
@@ -46,8 +46,10 @@ def regression_gate(baseline_correct: list[int], candidate_correct: list[int], *
     """Promote a candidate only if it is not *significantly* worse than the baseline on
     the same sampled, graded items. Reuses ``mini_eval.confidence.paired_diff_ci`` to put
     a CI on (candidate − baseline) accuracy; the gate fails only when the whole CI sits
-    below ``-margin`` — i.e. the regression is real, not sampling noise. A 2-point drop on
-    40 samples usually straddles zero and should *not* block a release."""
+    below ``-margin`` — i.e. the regression is real, not sampling noise. A small drop on a
+    small sample usually straddles zero, so it passes: the gate does not roll back on a drop
+    it cannot tell from noise. A pass is not evidence of no regression: a wide interval also
+    admits a large one, so report the interval and grow the sample when it is wide."""
     n = len(baseline_correct)
     if n != len(candidate_correct) or n == 0:
         raise ValueError("baseline and candidate must be equal, non-empty")

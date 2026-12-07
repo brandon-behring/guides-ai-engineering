@@ -1,0 +1,65 @@
+[
+  {
+    "id": "B01",
+    "page": "evaluation/benchmark-literacy",
+    "quote": "OpenAI stopped reporting SWE-bench Verified scores and recommended that other model developers stop too. It audited a 27.6% subset of the dataset, problems that models often failed to solve, and found that at least 59.4% of the audited problems had flawed test cases; it also called the set increasingly contaminated.",
+    "other_answers": [],
+    "note": "Dated callout 'As of 23 Feb 2026 · OpenAI' (line 102). The page treats the set as no longer trustworthy: flawed test cases and contamination. Line 100 frames broken test checks as a construct-validity failure; line 117 says to date any public score and confirm on held-out tasks. No conflicting answer found."
+  },
+  {
+    "id": "B26",
+    "page": "evaluation/benchmark-literacy",
+    "quote": "OpenAI stopped reporting SWE-bench Verified scores and recommended that other model developers stop too. It audited a 27.6% subset of the dataset, problems that models often failed to solve, and found that at least 59.4% of the audited problems had flawed test cases; it also called the set increasingly contaminated.",
+    "other_answers": [],
+    "note": "Dated callout 'As of 23 Feb 2026 · OpenAI' (line 102); source listed as 'OpenAI — Why SWE-bench Verified no longer measures frontier coding capabilities (2026-02-23)'. No conflicting answer found."
+  },
+  {
+    "id": "B02",
+    "page": "llm-app-engineering/rag-end-to-end",
+    "quote": "Sampling parameters are leaving the reasoning-model APIs. Anthropic's API version 2026-10-21 rejects temperature, top_p and top_k with a 400 error on every model; OpenAI tells Responses callers of its latest model to omit temperature and top_p; Google's release notes for Gemini 3.6 deprecate all three, saying the API ignores them and will return an error in future model generations.",
+    "other_answers": [],
+    "note": "Dated callout 'Accessed 7 Dec 2026 · Anthropic, API versioning' (line 71) answers the sampling-parameter half. The ungrounded-answer half is answered apart from it, consistently: rag-end-to-end line 69: \"Grounding failures are fixed with retrieval, instructions, validation, and evals.\"; evaluation/rag-evaluation line 80: \"Fix on the generation side — stricter grounding instructions, checking each claim against the retrieved chunks, and a faithfulness guardrail with its own eval. Turning down sampling randomness is not the fix: an unsupported claim can be the model's single most likely output, so grounding has to be checked, not sampled away.\" No conflicting answer found."
+  },
+  {
+    "id": "B03",
+    "page": "llm-app-engineering/agents-tool-use",
+    "quote": "The current MCP revision is 2026-07-28. It made the protocol stateless — the initialize handshake and protocol-level sessions are gone, and each request carries its own protocol version — and it deprecated the Roots, Sampling and Logging features, which remain fully functional through a deprecation window of at least twelve months. In December 2025 the MCP blog announced that Anthropic was donating MCP to the Agentic AI Foundation, a directed fund under the Linux Foundation.",
+    "other_answers": [],
+    "note": "Dated callout 'Accessed 7 Dec 2026 · Model Context Protocol, Versioning and changelog' (line 50). Line 48 adds that MCP is a versioned specification with dated revisions and advises pinning the revision. No conflicting answer found."
+  },
+  {
+    "id": "B04",
+    "page": "production-ai-systems/cost-engineering",
+    "quote": "In Anthropic's current lineup (its latest-models table) and in OpenAI's (the flagship and the cost-sensitive model its models page recommends), the top model costs $8 per million input tokens and $40 per million output tokens, and the low-cost model $0.10 and $0.50 (standard rate, short prompts): an 80× ratio at both. Both price lists also carry older and specialised models outside that range.",
+    "other_answers": [],
+    "note": "Dated callout 'Accessed 7 Dec 2026 · Anthropic pricing' (line 43). The island header (line 75: cheap $75/mo, frontier $6,000/mo) is consistent with the 80x ratio. No conflicting answer found."
+  },
+  {
+    "id": "B05",
+    "page": "working-with-ai/why-working-with-ai",
+    "quote": "Google's CEO wrote that \"75% of all new code at Google is now AI-generated and approved by engineers, up from 50% last fall.\" That is one company's figure, by its own count, and it covers new code only. Note the three words before the comparison: approved by engineers — the step that stays with a person, and the one this guide is about.",
+    "other_answers": [],
+    "note": "Dated callout 'As of 22 Apr 2026 · Google blog (Cloud Next '26 keynote post)' (line 36). No conflicting answer found."
+  },
+  {
+    "id": "B06",
+    "page": "working-with-ai/why-working-with-ai",
+    "quote": "Anthropic's guidance for candidates says of live interviews: \"This is all you–no AI assistance unless we indicate otherwise.\"",
+    "other_answers": [],
+    "note": "Dated callout 'As of 10 Jul 2025 · Anthropic candidate AI guidance' (line 102). Consistent restatement in llm-app-engineering/interview-craft-transfer line 98: \"Anthropic's candidate guidance says live interviews are done without AI assistance unless Anthropic indicates otherwise.\" That page also has a callout (line 101) about one hiring manager dropping the traditional coding interview, framed as one manager's practice, not the published guidance: \"One Anthropic hiring manager wrote in October 2026: \"This month, I laid the traditional coding interview to rest. As a hiring manager at Anthropic, I stopped asking candidates to do them.\" That is one manager's practice, not the published guidance above; rules can differ by team.\" It does not say AI assistance is allowed, so not counted as a different answer."
+  },
+  {
+    "id": "B07",
+    "page": "working-with-ai/what-interviewers-test",
+    "quote": "A secondary report, based on internal documents reviewed by Business Insider, says Google's updated hiring framework includes a new \"code comprehension\" interview in which candidates can use Gemini as an assistant. Google says the changes remain part of a pilot.",
+    "other_answers": [],
+    "note": "Dated callout 'As of 20 Oct 2026 · Tekedia, reporting Business Insider (secondary)' (line 92). Consistent passage in llm-app-engineering/interview-craft-transfer line 47: \"Tekedia reported in October 2026, citing documents reviewed by Business Insider, that Google's updated hiring framework includes a new code-comprehension interview in which candidates can use Gemini as an assistant. It says the documents show the new formats spreading beyond their first testing groups, while Google says the changes remain part of a pilot.\" No conflicting answer found."
+  },
+  {
+    "id": "B08",
+    "page": "llm-app-engineering/prompt-engineering-discipline",
+    "quote": "An older trick for getting JSON — force the model to call a tool and read its arguments — no longer works everywhere. Anthropic's tool-use docs say that forcing a tool call (tool_choice of any or tool) returns a 400 error on several of its newest models, Claude Opus 5.5 and Sonnet 5.5 among them, while Haiku 5.5 still accepts it; the docs point to strict tool use or structured outputs instead.",
+    "other_answers": [],
+    "note": "Dated callout 'Accessed 7 Dec 2026 · Anthropic, Define tools' (line 51). Answer: no on Claude Opus 5.5 and Sonnet 5.5 (400 error), yes on Haiku 5.5. No conflicting answer found."
+  }
+]

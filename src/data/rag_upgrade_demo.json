@@ -138,7 +138,7 @@
         2
       ],
       "fact": "30 days",
-      "note": "answerable by the corpus, but shares no token with it \u2014 Ch 2's paraphrase miss",
+      "note": "answerable by the corpus, but shares no token with the chunk that answers it (the 30-day rule) \u2014 Ch 2's paraphrase miss",
       "runs": {
         "B": {
           "outcome": "abstain-unreachable",

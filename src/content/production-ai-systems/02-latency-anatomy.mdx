@@ -5,9 +5,18 @@ part: 3
 chapter: 2
 description: "A traffic spike broke p99 while per-request latency never changed — because a slow system under load is a queue, not a slow model. Where a request's time actually goes (prefill vs decode, and why you never quote latency without the output-length assumption), why latency is a distribution measured at the tail, and why capacity = serving slots / service time is the arithmetic that explains the cliff."
 freshness: literature-survey
-last_verified: 2026-06-13
+volatility: architectural-pattern
+last_verified: 2026-12-07
 tags: [production, latency, serving, performance]
-sources: []
+sources:
+  - { tier: T1, url: "https://arxiv.org/html/2309.06180", label: "Kwon et al. — Efficient memory management for LLM serving with PagedAttention (SOSP 2023, arXiv 2309.06180)" }
+  - { tier: T1, url: "https://ar5iv.labs.arxiv.org/html/2001.08361", label: "Kaplan et al. — Scaling Laws for Neural Language Models (arXiv 2020)" }
+  - { tier: T1, url: "https://arxiv.org/abs/2311.18677", label: "Patel et al. — Splitwise: Efficient generative LLM inference using phase splitting (arXiv 2311.18677)" }
+  - { tier: T1, url: "https://arxiv.org/abs/2401.10774", label: "Cai et al. — Medusa: Simple LLM inference acceleration framework with multiple decoding heads (arXiv 2401.10774)" }
+  - { tier: T1, url: "https://developers.openai.com/api/docs/guides/reasoning", label: "OpenAI — Reasoning models guide (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://platform.claude.com/docs/en/build-with-claude/thinking.md", label: "Anthropic — Thinking (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://ai.google.dev/gemini-api/docs/thinking", label: "Google AI for Developers — Gemini thinking (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://developers.openai.com/api/docs/guides/prompt-caching", label: "OpenAI — Prompt caching guide (accessed 2026-12-07)" }
 draft: false
 mode: tutorial
 target: transfer
@@ -17,22 +26,23 @@ paradigms: [default]
 research_debt_addressed: |
   Latency for LLM serving is widely mis-taught as a single number ("the model takes
   800ms"), which hides the two facts interviews probe: decode time scales with output
-  length and dominates the bill of materials, and tail latency under load is a
+  length (and, on a reasoning model, with the reasoning that comes first), and tail latency under load is a
   queueing phenomenon independent of per-request speed. This chapter builds the
   prefill/decode split and the capacity = slots/service arithmetic from first
   principles, so a candidate can explain a p99 cliff instead of "adding a bigger GPU."
 task_classes: [latency-estimation, capacity-planning]
 provenance:
-  ai_tools: ["Claude Opus 4.8 (Anthropic)"]
+  ai_tools: ["Claude Opus 4.8 (Anthropic)", "Claude Opus 5.5 (Anthropic)"]
   audit_history:
     - date: 2026-06-13
       type: authored
       file: src/content/production-ai-systems/02-latency-anatomy.mdx
+    - { date: 2026-12-07, type: corrected, file: src/content/production-ai-systems/02-latency-anatomy.mdx }
   citation_backstop: manual
 los:
   - id: PAS-2.1
     bloom: explain
-    statement: "Explain where a request's time goes — prefill (compute-bound, sets time-to-first-token) versus decode (memory-bandwidth-bound, scales linearly with output length) — and why a latency number is meaningless without its output-length assumption."
+    statement: "Explain where a request's time goes — prefill (compute-bound) versus decode (memory-bandwidth-bound, scales linearly with output length), plus the reasoning phase a reasoning model decodes before its first visible token — and why a latency number is meaningless without its output-length assumption."
     anchor: prefill-vs-decode
     threshold: true
   - id: PAS-2.2
@@ -56,7 +66,7 @@ import latencyData from '../../data/latency_demo.json';
 # Latency anatomy — TTFT, decode, and where time goes
 
 <YouWillLearn prerequisites="Chapter 1 — the deploy was safe; the system fell over under load anyway. Basic arithmetic and a feel for what an LLM call does.">
-- Where a request's time goes — **prefill** (sets time-to-first-token) vs **decode** (scales with answer length).
+- Where a request's time goes — **prefill** vs **decode** (scales with answer length), and the **reasoning** a reasoning model decodes before its first visible token.
 - Why latency is a **distribution** you report at the tail (p95/p99), never a mean.
 - Why a spike breaks p99 with no change to the model: **capacity = slots ÷ service time**, and the queue does the rest.
 </YouWillLearn>
@@ -65,8 +75,8 @@ import latencyData from '../../data/latency_demo.json';
 
 The promo lands. Traffic on the support bot jumps 6×, concentrated in business hours.
 Nothing about the model changed — same id, same prompt, same answer length. Yet every
-morning between 9 and 10, p99 latency triples and blows through the 2-second SLA, then
-recovers by lunch.
+morning between 9 and 10, p99 latency goes from under 2 seconds to over a minute, far past
+the 2-second SLA, then recovers by lunch.
 
 The instinct is "the model got slow" or "we need a bigger GPU." Both are wrong, and an
 interviewer is listening for whether you know why. Per-request latency is *identical* to
@@ -84,43 +94,65 @@ is exactly the statistic that smooths the tail away. Report percentiles or repor
 nothing.
 </Pitfall>
 
-## Where the time goes {/* anchor: prefill-vs-decode */}
+## Where the time goes
+{/* anchor: prefill-vs-decode */}
 
-One LLM call has two phases with different physics. You can estimate both before
-building anything — and `mini_rag.budget` already encodes the rules of thumb:
+One LLM call has two phases with different physics. The prompt is processed all at
+once, which is compute-intensive; the output is generated one token at a time, and each
+step has to move the whole model's weights, and the KV cache built so far, out of GPU
+memory, which makes it memory-bound. You can estimate both before building anything — and `mini_rag.budget`
+encodes two rules of thumb for them:
 
 ```python
 def prefill_ms(params_b, input_tokens):
     """Process the whole prompt at once — compute-bound, GPU saturated.
-    ~1 ms per billion params per 1K input tokens. This sets time-to-first-token."""
+    Rule of thumb: ~1 ms per billion params per 1K input tokens."""
     return params_b * (input_tokens / 1000.0)
 
 def decode_ms(params_b, output_tokens):
-    """Generate one token at a time — memory-bandwidth-bound (reading the KV cache,
-    not saturating the ALUs). ~0.5 ms per token per billion params. Scales LINEARLY
-    with output length — the term beginners forget."""
+    """Generate one token at a time — memory-bandwidth-bound: each step reads the
+    weights (and the KV cache) out of GPU memory. Rule of thumb: ~0.5 ms per token per
+    billion params. Scales LINEARLY with output length — the term beginners forget."""
     return 0.5 * params_b * output_tokens
 ```
 
-For the bot's 8B-class model on a 1,500-token RAG prompt and a 200-token answer:
-prefill ≈ 8 × 1.5 = **12 ms**, decode ≈ 0.5 × 8 × 200 = **800 ms**. Two consequences
-fall out immediately:
+Both constants are rules of thumb, not measurements. For the bot's 8B-class model on a
+1,500-token RAG prompt and a 200-token answer they give prefill ≈ 8 × 1.5 = **12 ms** and
+decode ≈ 0.5 × 8 × 200 = **800 ms**.
 
-- **Decode dominates.** The answer length, not the prompt length, is the latency knob.
-  A 400-token answer doubles decode to 1,600 ms; the prompt barely matters. This is why
-  "be concise" is a latency decision, not a style one.
-- **TTFT is the felt latency when you stream.** Time-to-first-token is everything before
-  decode starts — retrieval + prefill — because a streaming UI shows the first words
-  while the rest generate. Quote *two* numbers: TTFT (what the user feels) and total
-  (what the SLA measures). A latency quoted without its output-length assumption is a
-  number with no meaning.
+Each constant hides an assumption about the hardware, and you can recover it. A forward
+pass costs roughly 2 operations per parameter per token (Kaplan et al., 2020), so this
+prompt's prefill is about 2 × 8 × 10⁹ × 1,500 = 2.4 × 10¹³ operations; doing that in
+12 ms means sustaining 2 × 10¹⁵ operations a second. Each decode step reads every
+weight once (and the KV cache, which at short contexts is small next to the weights), so
+at 16-bit precision (2 bytes a parameter) 0.5 ms per token per billion parameters means
+reading memory at 4 TB/s. Compare both rates with what your hardware
+sustains, not its peak: where it sustains less, the estimate grows in proportion. Three
+consequences fall out of the shape, whatever the constants:
 
-These are estimates — label them as such and then *measure*, because prompt caching,
-batching, and the specific serving stack move the constants. But the *structure* —
-prefill once, decode per token — is exact, and it's what lets you answer "how slow will
-500-token answers be?" without deploying anything.
+- **For a short prompt and a short answer, decode dominates.** In that regime the answer
+  length, not the prompt length, is the latency knob: a 400-token answer doubles decode
+  to 1,600 ms. This is why "be concise" is a latency decision, not a style one. A long
+  prompt — a big retrieved context, an agent's history — grows prefill with it, so say
+  which regime you are in before you name the knob.
+- **A reasoning model adds a phase.** It generates its reasoning before its answer, and
+  that reasoning is decoded token by token like any other output. At this rule-of-thumb
+  rate, 2,000 reasoning tokens would add 0.5 × 8 × 2,000 = 8,000 ms before the first
+  word of the answer — unless your interface streams the reasoning, or a summary of it,
+  as it goes.
+- **TTFT is the felt latency when you stream.** Time to first token is everything before
+  the first *visible* token — retrieval + prefill, plus the reasoning phase on a
+  reasoning model — because a streaming UI shows the first words while the rest generate.
+  Quote *two* numbers: TTFT (what the user feels) and total (what the SLA measures). A
+  latency quoted without its output-length assumption is a number with no meaning.
 
-## Latency is a distribution {/* anchor: latency-is-a-distribution */}
+Label these as estimates and then *measure*, because the hardware, the numeric
+precision, batching, prompt caching and the serving stack all move the constants. But
+the *structure* — prefill once, decode per token, reasoning before the answer — is what
+lets you answer "how slow will 500-token answers be?" without deploying anything.
+
+## Latency is a distribution
+{/* anchor: latency-is-a-distribution */}
 
 You don't serve one request; you serve thousands, and they don't all take the same
 time. The honest report is a distribution, summarized at the tail:
@@ -143,18 +175,22 @@ gap between them *is* the story — a tight distribution means predictable servi
 tail means a queue forming or a few pathological inputs (very long answers, retries).
 "What's your p99 and how far is it from p50?" is a question with a great deal of signal.
 
-## A spike is a queue, not a slow model {/* anchor: spike-is-a-queue */}
+## A spike is a queue, not a slow model
+{/* anchor: spike-is-a-queue */}
 
 Here is the resolution to the 9 a.m. cliff. A GPU serves some number of requests
 concurrently — call them **serving slots** (a batch). The throughput one deployment can
 sustain is simple arithmetic:
 
-$$\text{capacity (req/s)} = \frac{\text{serving slots}}{\text{service time per request}}$$
+$$
+\text{capacity (req/s)} = \frac{\text{serving slots}}{\text{service time per request}}
+$$
 
 The bot's service time is ≈ 812 ms, so **two** slots sustain 2 ÷ 0.812 ≈ **2.5 req/s**.
-At launch traffic (well under that) every request is served immediately and p99 ≈ the
-service time. But the promo pushes offered load to ~6 req/s — more than double
-capacity. Now requests arrive faster than slots free up, a backlog forms, and each new
+At launch traffic, about 1 req/s (well under that), most requests start at once, but
+random arrivals still bunch up and queue: in the island below (1 qps, 2 slots), p99 is
+about 1.9 s, more than twice the service time and already close to the SLA. But the
+promo pushes offered load to ~6 req/s — more than double capacity. Now requests arrive faster than slots free up, a backlog forms, and each new
 request waits behind the queue. The *service* is still 812 ms; the **wait** is what
 explodes, and the wait is unbounded as long as the overload persists. That is the cliff:
 
@@ -175,8 +211,8 @@ def simulate_queue(arrivals_ms, *, servers, service_ms):
 So the fix for a latency cliff is *not* a faster model — it's **more concurrency**: more
 slots (a bigger batch) or more replicas, until capacity clears the offered load. The
 catch, and the bridge to Chapter 3, is that slots aren't free: each concurrent request
-holds a KV cache in GPU memory, so batch size has a hard ceiling set by VRAM, not by
-your willingness to set it higher.
+holds a KV cache in GPU memory, so the batch has a ceiling set by the memory left over
+for KV cache, not by your willingness to set it higher.
 
 ## See it: latency under load
 
@@ -200,11 +236,13 @@ without adding hardware.
 <summary>One defensible answer</summary>
 
 - **Capacity needed** = load × service = 12 req/s × 0.6 s = **~7.2 concurrent
-  requests**, so you need at least **8 slots** to keep the queue from forming (and a
-  little headroom — running at 100% utilization means any burst tips you into backlog;
-  size for ~70% utilization, so ~10 slots).
+  requests**, so you need at least **8 slots** just to keep the queue from growing
+  without bound — and at 8 slots you run at 90% utilization, where random bursts still
+  push the tail past a 2 s SLA. Size for headroom (say ~70% utilization): 7.2 ÷ 0.7 ≈ 10.3,
+  so 10–11 slots.
 - **Need fewer without hardware**: cut service time. Shorter answers (decode is linear in
-  output length) or prompt caching to shrink prefill both raise capacity per slot — and
+  output length) or, if prompts are long, prompt caching to shrink prefill both raise
+  capacity per slot — and
   capping a verbose answer at 200 tokens can do more for p99 than another GPU.
 </details>
 </Practice>
@@ -228,10 +266,12 @@ without adding hardware.
 - **Enterprise / high traffic** — autoscaling on queue depth, separate pools for
   interactive vs batch, and p99 SLAs per tenant; capacity planning is a standing budget.
 - **Latency-sensitive (voice, trading, marketplaces)** — TTFT is the product; streaming,
-  speculative decoding, and aggressive output caps are non-negotiable.
-- **AI-assisted coding interviews** — you may be asked to estimate latency for a config
-  live; doing the prefill/decode arithmetic out loud, with assumptions stated, is the
-  signal.
+  speculative decoding, a capped reasoning budget and aggressive output caps are
+  non-negotiable.
+
+In any design or coding round, asked to estimate latency for a configuration, the signal
+is doing the prefill/decode arithmetic out loud with its assumptions stated — output
+length, reasoning budget, batch.
 
 ## Stretch: more slots, but slots cost GPUs
 

@@ -1,6 +1,6 @@
 {
   "name": "One request, span by span",
-  "note": "A trace is a tree of timed spans carrying attributes (built here with mini_prod.trace). Self-time \u2014 a span's own work, excluding children \u2014 is where the time actually went: generate (decode) is ~86% of this request, and inside retrieve, rerank dwarfs embed and search. A latency metric gives you the 868ms total; only the trace tells you which stage to optimize.",
+  "note": "A trace is a tree of timed spans carrying attributes (built here with mini_prod.trace, from span durations set by hand to be plausible, not measured). Self-time \u2014 a span's own work, excluding children \u2014 is where the time actually went: generate (decode) is ~86% of this request, and inside retrieve, rerank dwarfs embed and search. A latency metric gives you the 868ms total; only the trace tells you which stage to optimize.",
   "total_ms": 868,
   "rows": [
     {

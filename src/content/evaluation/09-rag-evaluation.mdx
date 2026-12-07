@@ -3,11 +3,13 @@ title: "RAG evaluation"
 slug: rag-evaluation
 part: 1
 chapter: 9
-description: "A retrieval-augmented system is two systems in a trenchcoat — a retriever and a generator — and a single end-to-end score hides which one failed. Retrieval metrics (precision@k, recall@k, NDCG) in mini_eval, faithfulness for the answer, and the Type-I vs Type-II hallucination split that tells you which half to fix."
+description: "A retrieval-augmented system is two systems in a trenchcoat — a retriever and a generator — and a single end-to-end score hides which one failed. Retrieval metrics (precision@k, recall@k, NDCG) in mini_eval, faithfulness for the answer, and the retrieval-miss (Type-II) vs unsupported-claim (Type-I) split that tells you which half to fix."
 freshness: literature-survey
-last_verified: 2026-06-08
+volatility: architectural-pattern
+last_verified: 2026-12-07
 tags: [evaluation, rag, retrieval, faithfulness, hallucination]
-sources: []
+sources:
+  - { tier: T1, url: "https://arxiv.org/html/2202.03629", label: "Ji et al. — Survey of Hallucination in Natural Language Generation (arXiv)" }
 draft: false
 mode: tutorial
 target: transfer
@@ -15,8 +17,8 @@ ordering: problem-first
 commitment: long-lived
 paradigms: [default]
 research_debt_addressed: |
-  RAG evaluation is asked in almost every AI-engineering interview, and the weak
-  answer is "we use RAGAS / we LLM-judge the final answer". The skill is decomposing
+  The weak answer to "how do you evaluate RAG?" is "we run an eval library / we
+  LLM-judge the final answer". The skill is decomposing
   the pipeline: grading retrieval and generation separately so a bad answer can be
   localized, and knowing the Type-I/Type-II hallucination split that makes the two
   failures have opposite fixes. This chapter builds the retrieval metrics in mini_eval
@@ -24,11 +26,12 @@ research_debt_addressed: |
 task_classes: [rag-evaluation, failure-localization]
 companion_modules: [mini-eval]
 provenance:
-  ai_tools: ["Claude Opus 4.8 (Anthropic)"]
+  ai_tools: ["Claude Opus 4.8 (Anthropic)", "Claude Opus 5.5 (Anthropic)"]
   audit_history:
     - date: 2026-06-08
       type: authored
       file: src/content/evaluation/09-rag-evaluation.mdx
+    - { date: 2026-12-07, type: corrected, file: src/content/evaluation/09-rag-evaluation.mdx }
   citation_backstop: manual
 los:
   - id: EVAL-9.1
@@ -81,7 +84,8 @@ fetched the right chunk, or because the generator had the chunk and ignored it.
 Those have **opposite fixes** — and one number can't distinguish them.
 </Pitfall>
 
-## Two systems in a trenchcoat {/* anchor: rag-decompose */}
+## Two systems in a trenchcoat
+{/* anchor: rag-decompose */}
 
 RAG is a pipeline: a **retriever** fetches candidate chunks, a **generator** writes
 an answer from them. Evaluate each stage on its own terms:
@@ -89,24 +93,27 @@ an answer from them. Evaluate each stage on its own terms:
 - **Retrieval** is a *ranking* problem (Chapter 2's cousin): did the right chunks
   come back, and near the top? Graded with precision@k, recall@k, NDCG, MRR.
 - **Generation** is a *grounding* problem: did the answer use the retrieved context
-  faithfully, and actually address the question? Graded with faithfulness, answer
-  relevance, and context precision — usually via an LLM judge (Chapter 7).
+  faithfully, and actually address the question? Graded with faithfulness and answer
+  relevance — usually via an LLM judge (Chapter 7) — with context precision/recall
+  bridging back to the retriever.
 
 Decomposing this way is the whole skill: it turns "the bot is wrong" into "retrieval
-recall@5 is 0.6, so 40% of answerable questions never get the chunk" *or* "retrieval
-is fine but faithfulness is 0.7 — the generator is adding things."
+hit@5 is 0.6, so 40% of answerable questions never get a relevant chunk" *or*
+"retrieval is fine but faithfulness is 0.7 — the generator is adding things."
 
-## Grading retrieval {/* anchor: rag-retrieval-metrics */}
+## Grading retrieval
+{/* anchor: rag-retrieval-metrics */}
 
 Retrieval returns a ranked list; you have a set of relevant chunk ids. The metrics
 from Chapter 2 carry over, now indexed by a cutoff *k* (how many chunks you feed the
 generator) — all in `mini_eval`:
 
 ```python
-from mini_eval import precision_at_k, recall_at_k, ndcg_at_k
+from mini_eval import precision_at_k, recall_at_k, hit_at_k, ndcg_at_k
 
 precision_at_k(retrieved, relevant, k=5)  # of the top 5, how many are relevant
 recall_at_k(retrieved, relevant, k=5)     # of all relevant, how many made the top 5
+hit_at_k(retrieved, relevant, k=5)        # 1 if any relevant chunk made the top 5
 ndcg_at_k(retrieved, relevant, k=5)       # rewards relevant chunks ranked *higher*
 ```
 
@@ -125,7 +132,7 @@ $$
 
 For the generated answer, the workhorse is **faithfulness**: break the answer into
 atomic claims and check each one is *supported by the retrieved context*. The score
-is the fraction grounded. Two siblings complete the picture (the core RAGAS metrics):
+is the fraction grounded. With its two siblings, that makes three checks:
 
 - **Faithfulness** — are the answer's claims grounded in the context? (catches
   hallucination)
@@ -158,27 +165,35 @@ precision versus recall?
 
 Now *explain* the two screens together. Recall climbs with *k* (you eventually catch
 all the relevant chunks) while precision sags (distractors pile in); the faithfulness
-tab shows the generator inventing the "$10 credit" — a claim grounded in *nothing*
-retrieved.
+tab checks a hand-written example answer whose "$10 credit" is grounded in *nothing*
+retrieved — the claim a generator adds when it over-reaches.
 
-## Two hallucinations, opposite fixes {/* anchor: rag-diagnose */}
+## Two hallucinations, opposite fixes
+{/* anchor: rag-diagnose */}
 
 <NoteBox title="Type I vs Type II">
 *Type-I/II* here is a mnemonic borrowed from the false-positive / false-negative
-error pair — **not** standard terminology (the hallucination literature calls these
-*intrinsic* vs *extrinsic*). The two-failure decomposition is the point, not the label.
+error pair — **not** standard terminology. The hallucination literature's own split
+is different: an *intrinsic* hallucination contradicts the source, and an
+*extrinsic* one cannot be verified from it. Both compare the output with its source,
+so both are Type-I failures here; Type-II, a faithful answer drawn from the wrong
+context, is a retrieval failure and neither. The two-failure decomposition is the
+point, not the label.
 
 - **Type-I (unfaithful):** the answer adds claims the context doesn't support (the
   "$10 credit"). Retrieval was fine; the *generator* over-reached. Fix on the
-  generation side — stricter grounding prompt, lower temperature, a faithfulness
-  guardrail.
+  generation side — stricter grounding instructions, checking each claim against
+  the retrieved chunks, and a faithfulness guardrail with its own eval. Turning down
+  sampling randomness is not the fix: an unsupported claim can be the model's single
+  most likely output, so grounding has to be checked, not sampled away.
 - **Type-II (wrong context):** the answer faithfully summarizes chunks that were the
   *wrong* ones — retrieval missed the right doc. Fix on the *retrieval* side — better
   embeddings, reranking, more recall.
 
-They pull against each other on *k*: raising *k* adds context that can fix Type-I
-(the right fact is now present) but feeds Type-II (more distractors to faithfully
-summarize). You can't tune your way out with one knob — you must measure the two
+They pull against each other on *k*: raising *k* cures Type-II misses (the right
+chunk now makes the cut) but brings in distractors, which the generator may
+faithfully summarize instead of the right chunk, or splice into claims no chunk
+supports (Type-I). You can't tune your way out with one knob — you must measure the two
 stages separately.
 </NoteBox>
 
@@ -203,21 +218,21 @@ not a generation-prompt change.
 ## How this is graded
 
 - **Technical Correctness** — you separate retrieval from generation and name the
-  right metric for each (ranked-list vs grounding), not "we use RAGAS".
+  right metric for each (ranked-list vs grounding), not "we run an eval library".
 - **Trade-off Awareness** — you reason about the precision/recall-over-*k* tension
   and how it couples to the two hallucination types.
 - **Evaluation Rigor** — the weighted dimension: you'd build a small labeled set
   (relevant chunks per query + a faithfulness rubric), measure each stage, and
   localize failures rather than scoring end-to-end.
-- **Communication** — "recall@5 is 0.6 so 40% of questions never get the chunk —
+- **Communication** — "hit@5 is 0.6, so 40% of questions never get a relevant chunk —
   that's our ceiling, fix retrieval first" beats "the answers feel off".
 
 ### Industry variation
 
 - **Customer support / docs** — faithfulness is paramount; a fluent unsupported
   answer is a trust and liability risk.
-- **Legal / medical** — Type-II (right-sounding, wrong source) is the feared failure;
-  provenance and citation-level grounding are required.
+- **Legal / medical** — Type-II (right-sounding, wrong source) is the feared failure,
+  so build provenance and citation-level grounding into the eval.
 - **Enterprise search** — retrieval recall over a huge, permissioned corpus dominates;
   access-control leakage is its own eval.
 

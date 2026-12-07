@@ -6,65 +6,65 @@
       "id": "cto-transcripts",
       "prompt": "The CTO: \"We have two years of support transcripts. Fine-tune our own model on them and delete the RAG stack?\" What's the strongest answer?",
       "candidates": [
-        "Split the claim: transcripts can teach tone and format (fine-tuning's job), but policy facts change monthly and live in documents — that's RAG's job; deleting it means the model answers from stale memorized policies",
-        "Yes — two years of data is more than the 1K-example minimum, so fine-tuning will work",
+        "Split the claim: fine-tune on the transcripts for tone and format, and keep RAG for the policy facts",
+        "Yes — two years of transcripts is plenty of examples, so fine-tuning will learn both the tone and the policies",
         "No — fine-tuning is too hard and expensive to ever beat prompting",
         "Yes, but use LoRA so it's cheaper"
       ],
-      "correct": "Split the claim: transcripts can teach tone and format (fine-tuning's job), but policy facts change monthly and live in documents — that's RAG's job; deleting it means the model answers from stale memorized policies",
-      "explanation": "Fine-tuning teaches the model HOW to respond; RAG supplies WHAT to respond with. Transcripts encode both — style (trainable) and policy facts that were true at the time (a contamination risk, not an asset: the model would confidently cite superseded policies, and the transcripts carry PII to scrub). The technologies are complementary, and the honest answer to the CTO splits the claim instead of picking a side.",
+      "correct": "Split the claim: fine-tune on the transcripts for tone and format, and keep RAG for the policy facts",
+      "explanation": "Fine-tuning teaches the model HOW to respond; RAG supplies WHAT to respond with. Transcripts encode both — style (trainable) and policy facts that were true at the time (a contamination risk, not an asset: the model would confidently cite superseded policies, and the transcripts carry PII to scrub). The technologies are complementary, and the honest answer to the CTO splits the claim instead of picking a side. Policy facts change monthly and live in documents, which is RAG's job; delete the stack and the model answers from stale memorized policies.",
       "principle": "Fine-tune for behavior; RAG for knowledge. They're complements, not competitors."
     },
     {
       "id": "knowledge-injection",
       "prompt": "\"The model doesn't know our new product's specs. Fine-tune it on the spec sheets?\"",
       "candidates": [
-        "No — fine-tuning is unreliable for injecting facts (the model may hallucinate 'learned' details), and specs change; index the sheets for retrieval instead",
+        "No — index the spec sheets for retrieval instead",
         "Yes — that's exactly what fine-tuning is for",
-        "Yes, but you'll need at least 10K spec sheets",
+        "Yes, as long as you have enough spec sheets to train on",
         "No — put the entire spec sheet in every prompt forever"
       ],
-      "correct": "No — fine-tuning is unreliable for injecting facts (the model may hallucinate 'learned' details), and specs change; index the sheets for retrieval instead",
-      "explanation": "Training on documents doesn't reliably make their facts retrievable — it nudges weights, and the model can blend memorized fragments into confident fabrications. Worse, every spec revision means retraining. Retrieval grounds answers in the current document and updates by re-indexing. The anti-pattern has a name: fine-tuning for knowledge.",
+      "correct": "No — index the spec sheets for retrieval instead",
+      "explanation": "Training on documents doesn't reliably make their facts retrievable — it nudges weights. In one controlled comparison, retrieval beat unsupervised fine-tuning at injecting knowledge, and in another study, training on facts the model didn't already know made it more prone to hallucinate. Worse, every spec revision means retraining. Retrieval grounds answers in the current document and updates by re-indexing. The anti-pattern has a name: fine-tuning for knowledge.",
       "principle": "Never fine-tune to inject facts. Facts live in an index; behavior lives in weights."
     },
     {
       "id": "format-behavior",
       "prompt": "Despite a hardened prompt and a validator, ~20% of your extraction outputs still violate the schema, and re-prompting doubles latency. You have 50K clean labeled examples. Now what?",
       "candidates": [
-        "This is the fine-tuning case: a consistent behavioral failure, abundant labeled data, and a measurable target — SFT the format in (after checking the provider's structured-output mode first, which may fix it for free)",
+        "Use the API's structured-output mode where it offers one; keep the validator; fine-tune only what survives in valid output",
+        "Fine-tune now: a consistent behavioral failure with 50K labeled examples is the textbook supervised fine-tuning case",
         "Keep iterating on the prompt — 20% just means the prompt isn't good enough yet",
-        "Switch to RAG so the model can retrieve the schema",
-        "Collect 500K more examples before doing anything"
+        "Switch to RAG so the model can retrieve the schema"
       ],
-      "correct": "This is the fine-tuning case: a consistent behavioral failure, abundant labeled data, and a measurable target — SFT the format in (after checking the provider's structured-output mode first, which may fix it for free)",
-      "explanation": "Output format is behavior, not knowledge — exactly what supervised fine-tuning changes reliably. The data exists (50K labeled examples clears the 1K–10K bar), and success is mechanically measurable (schema-valid rate). The one cheaper thing to check first: modern APIs offer constrained/structured output modes that enforce schemas at decode time — if that fixes it, the training run was never needed.",
-      "principle": "Fine-tune when the failure is behavioral, the data exists, and the win is measurable — after exhausting the free options."
+      "correct": "Use the API's structured-output mode where it offers one; keep the validator; fine-tune only what survives in valid output",
+      "explanation": "A schema violation is a shape failure. Where the API offers a structured-output mode, send the JSON Schema with the request and let constrained decoding hold the reply to it. That fixes nearly all of the 20% without a training run, and the re-prompts go with it. Keep the validator as defense in depth — a refused or truncated reply can still miss the schema, and no schema checks your business rules. Fine-tuning re-enters only if a behavioral failure survives inside valid output (wrong values, missed entities); then the 50K labeled examples become your training and evaluation set. Constrained decoding holds every completed, non-refused reply to the schema, so it removes the violations and their re-prompt latency together.",
+      "principle": "Constrain the shape at decode time; fine-tune for the behavior that constrained decoding can't fix."
     },
     {
       "id": "distill-latency",
-      "prompt": "A frontier model handles your classification task at 96% accuracy — but at 900ms and $0.008/query, and volume is exploding. You've logged 2M (input → final label) pairs. Options?",
+      "prompt": "A frontier model handles your classification task at 96% accuracy — but at 900ms per query, and the bill grows with volume, which is exploding. You've logged 2M (input → final label) pairs. Options?",
       "candidates": [
-        "Distill: fine-tune a small model on the logged input→label pairs — this is the latency/cost case for fine-tuning, with the frontier model as the teacher and your eval as the gate",
-        "Cache more aggressively — classification queries never repeat, but try anyway",
-        "RAG — retrieve similar past queries and their labels into the prompt",
+        "Distill a small model on the logged input→label pairs, gated by your eval",
+        "Cache responses aggressively, so repeat queries skip the frontier model",
+        "RAG — retrieve similar past queries and their labels into the prompt as examples",
         "Negotiate a discount with the provider"
       ],
-      "correct": "Distill: fine-tune a small model on the logged input→label pairs — this is the latency/cost case for fine-tuning, with the frontier model as the teacher and your eval as the gate",
-      "explanation": "Narrow task + huge logged dataset + cost/latency pressure is the cleanest fine-tuning case there is: a small model SFT'd on the teacher's outputs typically recovers most of the quality at a fraction of the latency and cost. The non-negotiable: a held-out eval comparing student to teacher BEFORE cutover, and monitoring after — the student won't generalize past the distribution it was taught.",
+      "correct": "Distill a small model on the logged input→label pairs, gated by your eval",
+      "explanation": "Narrow task + huge logged dataset + cost/latency pressure is the cleanest fine-tuning case there is: a small model SFT'd on the teacher's outputs can recover much of the quality at a fraction of the latency and cost. Retrieving past labels into the prompt, by contrast, still pays the frontier model's latency and bill on every query. Labels alone may not get you all the way: in one study, a 770M model trained with a large model's rationales as extra supervision beat a few-shot-prompted 540B model on one benchmark, while standard fine-tuning of the same small model struggled to match it — which is why the eval gate, not the paper, decides. The non-negotiable: a held-out eval comparing student to teacher BEFORE cutover, and monitoring after — the student won't generalize past the distribution it was taught. A response cache saves only on exact repeats, and every new query still waits 900ms.",
       "principle": "Distillation = fine-tuning for economics: a small model learns the big one's behavior on YOUR distribution."
     },
     {
       "id": "no-data",
       "prompt": "\"We want the model to reason like our senior counsel. We have five example memos.\" What do you reach for?",
       "candidates": [
-        "Prompting — five exemplars is a few-shot prompt, not a training set; fine-tuning on 5 examples teaches noise, and the funnel says no-data → prompt first",
-        "SFT with heavy data augmentation to stretch 5 into 5,000",
+        "Prompting — five memos is a few-shot prompt, not a training set",
+        "SFT with heavy data augmentation to stretch the five memos into 5,000 training examples",
         "DPO — preference pairs are stronger than examples",
         "RAG over the five memos"
       ],
-      "correct": "Prompting — five exemplars is a few-shot prompt, not a training set; fine-tuning on 5 examples teaches noise, and the funnel says no-data → prompt first",
-      "explanation": "The decision funnel is a data-availability funnel: no data → prompting; documents → RAG; 1K+ labeled examples → SFT; 5K+ preference pairs → DPO. Five memos is a beautiful few-shot prompt (and a style guide for it). Augmenting 5 examples into 5,000 manufactures the same 5 opinions with extra steps — the model overfits to phrasing, not judgment.",
+      "correct": "Prompting — five memos is a few-shot prompt, not a training set",
+      "explanation": "The decision funnel is a data-availability funnel: no data → prompting; documents → RAG; curated labeled examples of a behavioral fix → SFT; preference pairs → DPO. Five memos is a beautiful few-shot prompt (and a style guide for it). Augmenting 5 examples into 5,000 manufactures the same 5 opinions with extra steps — the model overfits to phrasing, not judgment. Fine-tuning on five examples teaches noise.",
       "principle": "Read the funnel before reaching for the trainer: the data you HAVE picks the technique."
     }
   ]

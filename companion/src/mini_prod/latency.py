@@ -18,7 +18,7 @@ three things production serving introduces that a single-request estimate misses
   generates reproducible bursty load.
 
 Stdlib-only, **for learning, not production** — bridge to real load testing (Locust,
-k6), a serving stack's own metrics (vLLM, TGI), and an APM's latency histograms.
+k6), an open-source serving engine's own metrics, and an APM's latency histograms.
 """
 
 from __future__ import annotations
@@ -63,25 +63,115 @@ def latency_summary(samples: list[float]) -> dict:
     }
 
 
+def _kv_width(hidden: int, n_heads: int | None, n_kv_heads: int | None,
+              head_dim: int | None = None) -> int:
+    """Width of one layer's K (or V) vector per token.
+
+    Full multi-head attention (both head counts ``None``) caches ``hidden`` numbers; grouped-
+    query attention caches ``n_kv_heads`` heads of size ``head_dim``, which defaults to
+    ``hidden / n_heads``. Some models set ``head_dim`` in their config so that
+    ``n_heads * head_dim != hidden``; pass it then. Multi-query attention is ``n_kv_heads=1``.
+
+    Parameters
+    ----------
+    hidden : int
+        Model width.
+    n_heads, n_kv_heads : int or None
+        Query and key/value head counts; both ``None`` for full multi-head attention.
+    head_dim : int or None, default None
+        Size of one head, when the config sets it apart from ``hidden / n_heads``.
+
+    Returns
+    -------
+    int
+        Numbers cached per token per layer for K (the same again for V).
+
+    Raises
+    ------
+    TypeError
+        A dimension is not an int (``bool`` is refused).
+    ValueError
+        A dimension is out of range, or the head counts do not divide.
+
+    Examples
+    --------
+    >>> _kv_width(4096, None, None), _kv_width(4096, 32, 8), _kv_width(4096, 32, 1)
+    (4096, 1024, 128)
+    >>> _kv_width(3072, 16, 16, head_dim=256)   # head_dim from the config, not hidden / n_heads
+    4096
+    """
+    for name, value in (("hidden", hidden), ("n_heads", n_heads), ("n_kv_heads", n_kv_heads),
+                        ("head_dim", head_dim)):
+        if value is not None and (isinstance(value, bool) or not isinstance(value, int)):
+            raise TypeError(f"{name} must be an int, got {value!r}")
+    if hidden < 1:
+        raise ValueError(f"hidden must be >= 1, got {hidden}")
+    if head_dim is not None and (n_heads is None or head_dim < 1):
+        raise ValueError(f"head_dim needs n_heads and n_kv_heads and must be >= 1, got {head_dim}")
+    if n_heads is None and n_kv_heads is None:
+        return hidden
+    if n_heads is None or n_kv_heads is None:
+        raise ValueError("give both n_heads and n_kv_heads, or neither (full multi-head)")
+    if n_heads < 1 or n_kv_heads < 1 or n_heads % n_kv_heads:
+        raise ValueError(
+            f"need n_kv_heads | n_heads, got n_heads={n_heads}, n_kv_heads={n_kv_heads}")
+    if head_dim is not None:
+        return n_kv_heads * head_dim
+    if hidden % n_heads:
+        raise ValueError(f"need n_heads | hidden (or pass head_dim), got hidden={hidden}, "
+                         f"n_heads={n_heads}")
+    return n_kv_heads * (hidden // n_heads)
+
+
 def kv_cache_gb(*, batch: int, seq_len: int, layers: int, hidden: int,
-                bytes_per: int = 2) -> float:
+                bytes_per: int = 2, n_heads: int | None = None,
+                n_kv_heads: int | None = None, head_dim: int | None = None) -> float:
     """GB of GPU memory the KV cache needs for ``batch`` concurrent requests, each
-    holding ``seq_len`` tokens: two tensors (K and V) x layers x hidden x bytes.
-    This — not compute — is what caps how many requests you can batch, and the
-    reason decode is memory-bandwidth-bound rather than ALU-bound."""
-    return 2 * batch * seq_len * layers * hidden * bytes_per / 1e9
+    holding ``seq_len`` tokens: two tensors (K and V) x layers x KV width x bytes.
+    This — not compute — is what caps how many requests you can batch; and since
+    each decode step reads the weights and this cache from memory, a larger cache
+    also slows every step.
+
+    The KV width is ``hidden`` for full multi-head attention. Under grouped-query
+    attention (the published 8B shape of arXiv 2407.21783: 32 query heads, 8 KV heads), pass
+    ``n_heads`` and ``n_kv_heads`` and the width shrinks by ``n_heads / n_kv_heads``; pass
+    ``head_dim`` when the model's config sets it apart from ``hidden / n_heads``.
+
+    Examples
+    --------
+    An 8B-class shape (32 layers, hidden 4,096, 32 query heads) at 2,048 tokens, fp16:
+
+    >>> round(kv_cache_gb(batch=1, seq_len=2048, layers=32, hidden=4096), 3)
+    1.074
+    >>> round(kv_cache_gb(batch=1, seq_len=2048, layers=32, hidden=4096,
+    ...                   n_heads=32, n_kv_heads=8), 3)
+    0.268
+    """
+    width = _kv_width(hidden, n_heads, n_kv_heads, head_dim)
+    return 2 * batch * seq_len * layers * width * bytes_per / 1e9
 
 
 def max_batch_from_memory(*, kv_budget_gb: float, seq_len: int, layers: int,
-                          hidden: int, bytes_per: int = 2) -> int:
+                          hidden: int, bytes_per: int = 2, n_heads: int | None = None,
+                          n_kv_heads: int | None = None) -> int:
     """Invert ``kv_cache_gb``: how many requests fit in ``kv_budget_gb`` of leftover
     VRAM (total minus the weights). The hard ceiling on concurrency — and the reason
-    a longer context window silently cuts your maximum batch size."""
-    per_req = kv_cache_gb(batch=1, seq_len=seq_len, layers=layers,
-                          hidden=hidden, bytes_per=bytes_per)
+    a longer context window silently cuts your maximum batch size.
+
+    Examples
+    --------
+    >>> max_batch_from_memory(kv_budget_gb=8.0, seq_len=2048, layers=32, hidden=4096)
+    7
+    >>> max_batch_from_memory(kv_budget_gb=8.0, seq_len=2048, layers=32, hidden=4096,
+    ...                       n_heads=32, n_kv_heads=8)
+    29
+    """
+    per_req = kv_cache_gb(batch=1, seq_len=seq_len, layers=layers, hidden=hidden,
+                          bytes_per=bytes_per, n_heads=n_heads, n_kv_heads=n_kv_heads)
     if per_req <= 0:
         raise ValueError("per-request KV size must be positive")
-    return int(kv_budget_gb / per_req)
+    # A budget of exactly b requests can divide to b - 1e-15; round within a part per billion.
+    return int(kv_budget_gb / per_req * (1 + 1e-9))
 
 
 def request_service_ms(*, params_b: float, input_tokens: int,

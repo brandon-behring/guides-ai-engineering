@@ -5,9 +5,16 @@ part: 1
 chapter: 5
 description: "The fastest way to a great eval number is a broken eval set. Train/eval overlap, parametric-memory leakage in RAG, adaptive overfitting from tuning on a fixed set, benchmark contamination, and the reproducibility hygiene — frozen sets, pinned versions, seeds — that makes a number mean something."
 freshness: literature-survey
-last_verified: 2026-06-08
+volatility: architectural-pattern
+last_verified: 2026-12-07
 tags: [evaluation, data-leakage, contamination, reproducibility]
-sources: []
+sources:
+  - { tier: T1, url: "https://raw.githubusercontent.com/google/BIG-bench/main/bigbench/benchmark_tasks/training_on_test_set/README.md", label: "BIG-bench — Training on the test set (task README)" }
+  - { tier: T1, url: "https://arxiv.org/abs/2311.04850", label: "Yang et al. — Rethinking Benchmark and Contamination for Language Models with Rephrased Samples (arXiv 2023)" }
+  - { tier: T1, url: "https://arxiv.org/abs/2406.19314", label: "White et al. — LiveBench: A Challenging, Contamination-Limited LLM Benchmark (arXiv 2024, rev. 2025-04-18)" }
+  - { tier: T1, url: "https://platform.claude.com/docs/en/api/versioning", label: "Anthropic — Claude API versioning (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://developers.openai.com/api/docs/guides/latest-model", label: "OpenAI — Using the latest model (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://aistudio.google.com/docs/whats-new-gemini-3.6", label: "Google AI Studio — What's new in Gemini 3.6 (accessed 2026-12-07)" }
 draft: false
 mode: tutorial
 target: transfer
@@ -22,11 +29,12 @@ research_debt_addressed: |
   result from a lucky one.
 task_classes: [data-integrity, leakage-detection]
 provenance:
-  ai_tools: ["Claude Opus 4.8 (Anthropic)"]
+  ai_tools: ["Claude Opus 4.8 (Anthropic)", "Claude Opus 5.5 (Anthropic)"]
   audit_history:
     - date: 2026-06-08
       type: authored
       file: src/content/evaluation/05-data-integrity.mdx
+    - { date: 2026-12-07, type: corrected, file: src/content/evaluation/05-data-integrity.mdx }
   citation_backstop: manual
 los:
   - id: EVAL-5.1
@@ -63,49 +71,57 @@ import leakageData from '../../data/leakage_demo.json';
 
 ## The 0.98 that means nothing
 
-A teammate is thrilled: the new eval reports **0.98**. Before you celebrate, ask the
-question that has saved more projects than any metric choice: *where did the eval
-data come from, and could the model have seen it?* More great-looking numbers die
-here than at the hands of a wrong metric.
+A teammate is thrilled: the new eval reports **0.98**. Before you celebrate, ask
+first: *where did the eval data come from, and could the model have seen it?* A
+great-looking number that fails this question means nothing, whatever the metric.
 
 Predict: name one way an eval set can produce a near-perfect score that says nothing
 about whether the model actually works.
 
-<Pitfall title="A broken eval set beats a good metric every time">
+<Pitfall title="A broken eval set defeats a good metric every time">
 You can pick the perfect metric, compute a flawless confidence interval, and still be
 completely wrong — because the eval data leaked. Integrity is upstream of everything
 else in this guide: garbage-in is unrecoverable downstream.
 </Pitfall>
 
-## The leakage modes {/* anchor: integrity-leakage */}
+## The leakage modes
+{/* anchor: integrity-leakage */}
 
 Three ways information sneaks from where it shouldn't:
 
 1. **Train/eval overlap.** Eval examples — or near-duplicates — are also in training,
-   so the score measures memorization. A *random* split is the usual culprit: it
+   so the score measures memorization. A *random* split is a common culprit: it
    scatters near-duplicate records across train and test. Split by **time** or
    **entity** *before* dedup so echoes can't straddle the boundary.
 2. **Parametric-memory leakage (RAG).** The answer is in the model's pretraining
    memory, so the generator is right even when retrieval fails — masking your
-   retrieval and faithfulness metrics (Chapter 9). Test on documents the model could
-   not have memorized: private, post-cutoff, or synthetic.
+   retrieval and faithfulness metrics (Chapter 9). Test on documents the model is
+   unlikely to have memorized: private, synthetic, or newer than its stated training
+   cutoff (a stated cutoff is a claim, not a guarantee).
 3. **Adaptive overfitting.** Every prompt you tune against a *fixed* eval set leaks a
    bit of that set into your system; after enough rounds the gains are overfitting,
    not progress. Keep a held-out **confirmation** set you touch rarely, and refresh
    the dev set.
 
-## Decontamination, concretely {/* anchor: integrity-detect */}
+## Decontamination, concretely
+{/* anchor: integrity-detect */}
 
 Detecting overlap isn't magic — it's bookkeeping:
 
 - **Exact + near-duplicate** matching (hashing, n-gram / MinHash overlap) between eval
-  and training corpora.
-- **Canary strings** planted in training data: if they surface at eval time, you have
-  a leak path.
+  and training corpora. Necessary but not sufficient: paraphrased or translated copies
+  of test items slip past string matching (Yang et al., 2023).
+- **Canary strings**: a unique marker a benchmark embeds in its own published eval
+  files. A corpus builder can drop any document that contains it, and the probability a
+  model assigns to the marker lets you probe whether it trained on the set.
+  Content that circulates without the marker (a task built from an existing public
+  dataset, or a copy reproduced without it) escapes both checks.
 - **Perturbation tests**: paraphrase or numerically alter eval items; a score that
   craters under paraphrase was memorized, not understood.
 - **Temporal holdout**: evaluate only on data created *after* the training cutoff
-  (the LiveBench idea from Chapter 8), which is contamination-proof by construction.
+  (the idea behind LiveBench, Chapter 8). That makes a set contamination-*resistant*
+  while it stays newer than the model, not contamination-proof: a stated cutoff can be
+  wrong, and later models train on the items.
 
 <NoteBox title="Leakage is the dual of contamination">
 Chapter 8's *benchmark contamination* is this same problem from the benchmark
@@ -125,15 +141,17 @@ Now *explain* the through-line: in every case the model had *seen the answer* by
 path — the same examples, its own memory, or the eval set it had been tuned against —
 so the score measured recall of that path, not capability.
 
-## Reproducibility hygiene {/* anchor: integrity-repro */}
+## Reproducibility hygiene
+{/* anchor: integrity-repro */}
 
 Even a clean eval set is worthless if you can't reproduce the number. The checklist:
 
 - **Freeze the eval set** and version it; never edit it silently between runs.
-- **Pin everything that moves**: model version/snapshot, decoding params (temperature,
-  top-p), prompt template, and library versions.
+- **Pin everything that moves**: model version/snapshot, prompt template, library
+  versions, and generation settings — sampling parameters where the API accepts them,
+  the effort or thinking level on a reasoning model.
 - **Seed** stochastic steps, and for unavoidable stochasticity (sampling, agents)
-  report **mean ± std over n runs** (Chapter 3), not one run.
+  report the mean over n runs with its confidence interval (Chapter 3), not one run.
 - **Record the config with the result** so "0.73" always carries *which model, which
   prompt, which set, which day*.
 
@@ -170,11 +188,11 @@ quarter's "the score went up" is real.
 ### Industry variation
 
 - **Finance / healthcare** — temporal leakage is the cardinal sin; splits must respect
-  time, and audited reproducibility is mandatory.
+  time, and a reviewer should be able to reproduce every number you report.
 - **Search / RAG** — parametric-memory leakage dominates; private and post-cutoff
   corpora are how you isolate retrieval.
-- **Research** — contamination disclosure and decontamination reports are now expected
-  alongside any benchmark claim.
+- **Research** — report the contamination checks you ran alongside any benchmark
+  claim.
 
 ## Stretch: you inherited the eval set
 

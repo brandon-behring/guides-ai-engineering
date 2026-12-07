@@ -5,9 +5,12 @@ part: 2
 chapter: 9
 description: "Multi-agent earns its cost in exactly three currencies — specialization, parallelism, and clean-context decomposition — and charges for it in coordination. Build the supervisor pattern (workers with least-privilege tools and single-ticket contexts), make failure isolation real (one worker's loop costs one handoff, not the run), and learn the coordination failures by name: deadlock, livelock, contention."
 freshness: literature-survey
-last_verified: 2026-06-10
+volatility: architectural-pattern
+last_verified: 2026-12-07
 tags: [llm-app-engineering, agents, multi-agent, orchestration]
-sources: []
+sources:
+  - { tier: T1, url: "https://www.anthropic.com/research/building-effective-agents", label: "Anthropic Engineering — Building effective agents (2024-12-19)" }
+  - { tier: T1, url: "https://www.anthropic.com/research/multi-agent-research-system", label: "Anthropic Engineering — How we built our multi-agent research system (2025-06-13)" }
 draft: false
 mode: tutorial
 target: transfer
@@ -16,18 +19,19 @@ commitment: long-lived
 paradigms: [default]
 research_debt_addressed: |
   Multi-agent content is where hype density peaks: crews, swarms, and org-charts of
-  agents presented as inherently better than one. The interview signal runs the
+  agents presented as inherently better than one. The engineering signal runs the
   opposite way — the senior move is questioning the premise, justifying the
   architecture in specific currencies, and knowing the distributed-systems failure
   modes it imports. This chapter builds the supervisor pattern small enough to read,
   runs a real failure-isolation trace, and prices the whole thing honestly.
 task_classes: [agent-design, system-design]
 provenance:
-  ai_tools: ["Claude Fable 5 (Anthropic)"]
+  ai_tools: ["Claude Fable 5 (Anthropic)", "Claude Opus 5.5 (Anthropic)"]
   audit_history:
     - date: 2026-06-10
       type: authored
       file: src/content/llm-app-engineering/09-multi-agent-orchestration.mdx
+    - { date: 2026-12-07, type: corrected, file: src/content/llm-app-engineering/09-multi-agent-orchestration.mdx }
   citation_backstop: manual
 los:
   - id: LAE-9.1
@@ -52,6 +56,7 @@ import Pitfall from '@brandon_m_behring/book-scaffold-astro/components/Pitfall.a
 import Practice from '@brandon_m_behring/book-scaffold-astro/components/Practice.astro';
 import OrchestraExplorer from '../../components/OrchestraExplorer.tsx';
 import orchestraData from '../../data/orchestra_demo.json';
+import DatedCallout from '../../components/DatedCallout.astro';
 
 # Multi-agent orchestration: when one loop becomes a team
 
@@ -75,8 +80,8 @@ and what are the only *kinds* of reasons that ever justify splitting one agent
 into several?
 
 <Pitfall title="An org chart is not an architecture">
-The most common multi-agent failure is using it where a single agent with
-good tools wins: a supervisor delegating to one worker is strictly slower and
+A common multi-agent failure is using it where a single agent with good tools
+wins: a supervisor delegating to one worker is strictly slower and
 more expensive than the worker alone, and a sequential chain renamed
 "planner → executor → reviewer" gains nothing from the costume. Multi-agent
 pays in exactly three currencies — **specialization** (different tools and
@@ -86,7 +91,8 @@ single-task context). If a proposal can't name which currency it's buying,
 it's buying complexity.
 </Pitfall>
 
-## The justification test {/* anchor: justify-multiagent */}
+## The justification test
+{/* anchor: justify-multiagent */}
 
 Run the queue through the three currencies. *Specialization*: policy
 questions need one read-only tool; refunds need the full toolset including a
@@ -96,18 +102,22 @@ three genuinely different jobs, three different least-privilege toolsets.
 loop is a wall-clock choice, not a necessity. *Context decomposition*: the
 stew was the bug — ticket 3's reasoning had no business in ticket 9's
 context, and the fix is structural, not a prompt tweak. The queue passes the test
-on all three. (Most proposals pass on zero.)
+on all three. A proposal can pass on none.
 
 What the architecture *costs*, name it before building: N× the loops to pay
 for and debug, a router that can itself fail, handoff contracts to design,
 and a class of coordination failures imported wholesale from distributed
-systems. The senior signal in interviews isn't knowing the patterns — it's
-asking "should this be multi-agent at all?" before drawing boxes.
+systems. The senior move isn't knowing the patterns — it's asking "should
+this be multi-agent at all?" before drawing boxes. One vendor's agent guidance makes
+the same point: start with the simplest solution that works, which may be no
+agent at all.
 
-## The supervisor pattern {/* anchor: supervisor-pattern */}
+## The supervisor pattern
+{/* anchor: supervisor-pattern */}
 
-The default topology — and usually the last one you need — is a **supervisor**:
-a router decomposes the task and assigns work; specialists execute and return;
+A sensible default topology — and often the last one you need — is a
+**supervisor** (one vendor's guidance calls it *orchestrator-workers*): a
+router decomposes the task and assigns work; specialists execute and return;
 nobody talks peer-to-peer; a synthesizer writes the ending. In
 `mini_agent.orchestrate` the whole thing is Chapter 8's parts, one level up:
 
@@ -139,11 +149,13 @@ one router's context, at linear latency cost per level), **peer-to-peer**
 (agents negotiating directly — real deadlock risk, justified only when
 bidirectional negotiation is the task), and **shared state** (parallel workers
 writing one store — bring locks; two unsynchronized writers lose one write
-silently). Frameworks package these: LangGraph when you need typed state and
-dynamic routing in production; CrewAI for fast fixed-role prototypes. Either
-way, the concepts above are what you're configuring.
+silently). Frameworks package these: graph-state orchestration frameworks
+when you need typed state and dynamic routing in production, role-based crew
+frameworks for fast fixed-role prototypes. Either way, the concepts above are
+what you're configuring.
 
-## Coordination failures, by name {/* anchor: coordination-failures */}
+## Coordination failures, by name
+{/* anchor: coordination-failures */}
 
 A multi-agent system is a small distributed system whose nodes are stochastic.
 Its failures have classical names and classical preventions:
@@ -166,8 +178,9 @@ preference. You'll watch exactly this happen in the demo's sick-day run.
 
 ## See it: triage day, and the sick day
 
-Both runs are real `run_supervisor` output. Predict, reveal the supervisor's
-lane, then open the handoffs — each worker's inner loop contains only its own
+Both runs are real `run_supervisor` output, over a scripted router and
+scripted worker policies as in Chapter 8 — the "thoughts" you'll see are
+rules, not a model's words. Predict, reveal the supervisor's lane, then open the handoffs — each worker's inner loop contains only its own
 ticket. Then switch to the sick day: the refund worker loops, the guard fires,
 and the queue survives it.
 
@@ -227,11 +240,18 @@ document.
   audit-grade handoff records; conflicting specialist results escalate to
   humans by policy, not by tie-break.
 - **Frontier-lab and research tooling** — orchestrator/worker fleets for
-  parallel exploration (search, evals, codebase sweeps), where the
-  orchestrator's job is mostly budget allocation and dedup across workers.
+  parallel exploration (search, evals, codebase sweeps): a lead agent fans
+  subtasks out to parallel workers, and budget allocation and dedup across
+  workers become the orchestrator's hard problems.
 - **Startups** — one good agent with good tools, for as long as humanly
   possible; the crew arrives when the queue's wall-clock or a genuine
   specialization split forces it, and not a sprint earlier.
+
+<DatedCallout asOf="2025-06-13" source="Anthropic Engineering" href="https://www.anthropic.com/research/multi-agent-research-system" reminder="source">
+Anthropic describes its Research feature as a multi-agent system with an
+orchestrator-worker pattern: a lead agent coordinates the process and
+delegates to specialized subagents that operate in parallel.
+</DatedCallout>
 
 ## Stretch: the exec question
 

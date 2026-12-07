@@ -6,39 +6,39 @@
       "id": "contamination",
       "prompt": "Our model scores 95% on a popular benchmark first published in 2021. Its training data runs through 2024.",
       "candidates": [
-        "Contamination — the public test set was almost certainly in the training data",
+        "Contamination: the public test set was likely in the model's training data",
         "The benchmark is too easy",
-        "We didn't report latency",
-        "The model is too large"
+        "We didn't report latency, so the score says nothing about real use",
+        "The model is too large; a bigger model always scores higher"
       ],
-      "correct": "Contamination — the public test set was almost certainly in the training data",
-      "explanation": "A public benchmark older than the training cutoff has likely leaked into pretraining, so a high score can measure memorization, not capability. Check for it with held-out or post-cutoff variants (LiveBench), canary strings, or perturbed questions.",
+      "correct": "Contamination: the public test set was likely in the model's training data",
+      "explanation": "A public benchmark older than the training cutoff may have leaked into pretraining, whole or as paraphrases that string matching misses, so a high score can measure memorization, not capability. Check for it with held-out or post-cutoff variants (sets built from questions newer than the model's training data, as the LiveBench paper describes), canary strings, or perturbed questions.",
       "principle": "A public benchmark inside the training data measures recall, not skill."
     },
     {
       "id": "saturation",
-      "prompt": "Three frontier models score 89–90% on MMLU; ours hits 90.3% — a new state of the art.",
+      "prompt": "Three frontier models score 89–90% on a saturated multiple-choice benchmark; ours hits 90.3% — a new state of the art.",
       "candidates": [
-        "Saturation — near the ceiling, 0.3 points is within noise, not a real gap",
-        "MMLU is too hard",
+        "Saturation: near the ceiling, 0.3 points is noise",
+        "The benchmark is too hard",
         "They used the wrong prompt format",
-        "The models are different sizes"
+        "The models are different sizes, so the comparison isn't fair"
       ],
-      "correct": "Saturation — near the ceiling, 0.3 points is within noise, not a real gap",
-      "explanation": "Once a benchmark saturates, the remaining headroom is label noise and ambiguous items. A 0.3-point 'SOTA' there is meaningless without a confidence interval (Chapter 3) — and probably even with one. Move to a harder or fresher benchmark.",
+      "correct": "Saturation: near the ceiling, 0.3 points is noise",
+      "explanation": "Once a benchmark saturates, part of the remaining headroom is label noise and ambiguous items: a re-annotation of MMLU estimated that 6.49% of its questions contain errors. A 0.3-point 'SOTA' there is meaningless without a confidence interval (Chapter 3) — and probably even with one. Move to a harder or fresher benchmark.",
       "principle": "Near a benchmark's ceiling, ranking is noise; switch benchmarks before you switch models."
     },
     {
       "id": "construct-validity",
       "prompt": "Our model tops the HumanEval coding leaderboard, so it's the best choice for our large production codebase.",
       "candidates": [
-        "Construct validity — short self-contained puzzles don't resemble a real codebase",
+        "Construct validity: puzzles aren't a real codebase",
         "HumanEval is contaminated",
         "The score wasn't averaged over runs",
-        "The leaderboard is outdated"
+        "The leaderboard is outdated; newer models may have overtaken it"
       ],
-      "correct": "Construct validity — short self-contained puzzles don't resemble a real codebase",
-      "explanation": "HumanEval is 164 small, self-contained function-completion problems; production work is multi-file, repo-context-heavy edits. SWE-bench (real GitHub issues) is the far closer proxy. A benchmark can be valid and still measure the wrong construct for your use.",
+      "correct": "Construct validity: puzzles aren't a real codebase",
+      "explanation": "HumanEval is 164 small, self-contained programming problems, each a function to write from its docstring; production work is multi-file, repo-context-heavy edits. A held-out set of your own repo's tasks is the closest proxy; a public repository-level benchmark comes next, once you have checked its date and how its tests were audited. Contamination is a real worry for an old public set too (one study found part of HumanEval in public pretraining data), but even a perfectly clean HumanEval score would say little about your codebase, so construct validity is the sharper reason. A benchmark can be valid and still measure the wrong construct for your use.",
       "principle": "Ask what a benchmark actually measures before trusting it for a different task."
     }
   ]

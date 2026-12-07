@@ -6,12 +6,12 @@
       "id": "no-ci",
       "prompt": "Model B scores one point higher than model A on our benchmark, so we'll ship B.",
       "candidates": [
-        "No confidence interval — a one-point lead on one run may be noise",
+        "No confidence interval: a one-point lead may be noise",
         "The benchmark is too small",
-        "B is probably slower",
-        "We didn't try a model C"
+        "B is probably slower, and latency should decide the ship call",
+        "We didn't try a model C, so B may not be the best option"
       ],
-      "correct": "No confidence interval — a one-point lead on one run may be noise",
+      "correct": "No confidence interval: a one-point lead may be noise",
       "explanation": "A one-point difference with no sense of variance is a coin-flip. Pair the comparison and bootstrap the difference (Chapter 3): if the 95% CI on B−A straddles zero, you'd be shipping noise.",
       "principle": "Never act on a model comparison without an interval on the difference."
     },
@@ -19,25 +19,25 @@
       "id": "offline-only",
       "prompt": "We passed offline evaluation at 0.88, so the feature is done — ship it and move on.",
       "candidates": [
-        "Offline is a launch gate, not a guarantee — add live guardrails and drift monitoring",
-        "0.88 is too low to ship",
-        "We should have used a different metric",
+        "Offline eval only gates launch; add live monitoring",
+        "0.88 is too low to ship; raise the offline bar and re-run the evaluation",
+        "We should have used a different metric than the one that scored 0.88",
         "We need a bigger model"
       ],
-      "correct": "Offline is a launch gate, not a guarantee — add live guardrails and drift monitoring",
-      "explanation": "A frozen offline metric can't move when production drifts (Chapter 11). Without live guardrails (override rate, latency, cost) and drift detection, a regression on real traffic is invisible until users complain.",
+      "correct": "Offline eval only gates launch; add live monitoring",
+      "explanation": "A frozen offline metric can't move when production drifts (Chapter 11). Without live guardrails (override rate, latency, cost) and drift detection, a regression on real traffic is invisible until users complain. Offline is a launch gate, not a guarantee.",
       "principle": "Evaluation is continuous: offline gates launch, monitoring keeps it honest."
     },
     {
       "id": "wrong-construct",
       "prompt": "Our customer-support RAG bot tops the MMLU leaderboard, so it's ready for customers.",
       "candidates": [
-        "MMLU doesn't measure RAG faithfulness on your docs — build a domain eval",
+        "MMLU doesn't measure faithfulness to your docs; build a domain eval",
         "MMLU is too easy",
-        "The bot needs a bigger context window",
+        "The bot needs a bigger context window to hold all the support docs",
         "Support bots don't need evaluation"
       ],
-      "correct": "MMLU doesn't measure RAG faithfulness on your docs — build a domain eval",
+      "correct": "MMLU doesn't measure faithfulness to your docs; build a domain eval",
       "explanation": "MMLU is exam trivia; a support bot's job is grounded answers from your documents. That's a construct-validity miss (Chapter 8): you need a domain eval set measuring retrieval (precision/recall@k) and faithfulness (Chapter 9), not a generic leaderboard.",
       "principle": "Evaluate the construct your system actually performs, on data that looks like its job."
     }

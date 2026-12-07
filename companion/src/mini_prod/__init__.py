@@ -8,6 +8,8 @@ rather than rebuilding them — reuse is part of the lesson. Module map:
   limits, and a deterministic queueing simulation (Ch 2–3).
 - ``mini_prod.cascade``  — the calibrated model cascade: routing policy + the
   cost/accuracy frontier, built on ``mini_rag.budget`` (Ch 4).
+- ``mini_prod.cost``     — per-task cost with prompt caching and reasoning tokens,
+  and the token growth of an agent loop (Ch 4).
 - ``mini_prod.trace``    — a span tree + self-time / attribute rollups: the
   OpenTelemetry mental model for "where did this request's time go?" (Ch 5).
 - ``mini_prod.monitor``  — sampling live traffic + a CI-gated regression gate,
@@ -31,6 +33,13 @@ from .cascade import (
     cascade_metrics,
     cascade_sweep,
     baseline,
+)
+from .cost import (
+    TokenRates,
+    CallTokens,
+    cost_breakdown_usd,
+    task_cost_usd,
+    agent_loop_calls,
 )
 from .trace import (
     Span,
@@ -67,6 +76,11 @@ __all__ = [
     "cascade_metrics",
     "cascade_sweep",
     "baseline",
+    "TokenRates",
+    "CallTokens",
+    "cost_breakdown_usd",
+    "task_cost_usd",
+    "agent_loop_calls",
     "Span",
     "flatten",
     "self_time_ms",

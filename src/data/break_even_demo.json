@@ -1,6 +1,6 @@
 {
   "name": "Self-host vs API: the break-even",
-  "note": "Crossover = monthly GPU cost \u00f7 30 \u00f7 API cost-per-query (mini_rag.budget.break_even_queries_per_day): below it the API is cheaper, above it self-hosting is. But near the line the monthly difference is small next to the cost of running your own serving stack \u2014 and latency or data-residency requirements can decide it before volume does. The number is necessary, not sufficient.",
+  "note": "Crossover = monthly GPU cost \u00f7 30 \u00f7 API cost-per-query (mini_rag.budget.break_even_queries_per_day): below it the API is cheaper, above it self-hosting is. But near the line the monthly difference is small next to the cost of running your own serving stack \u2014 and latency or data-residency requirements can decide it before volume does. The number is necessary, not sufficient. API rates: the bot's query at the low-cost and the top model of two vendors' current lineups (December 2026 price lists). Comparing against the top tier assumes your self-hosted model does the job as well as that model; the like-for-like rate is the hosted price of the open model you would run. GPU costs are illustrative, not quotes.",
   "levers": {
     "gpu": [
       1500,
@@ -8,180 +8,184 @@
       6000
     ],
     "api_rate": [
-      0.0006,
-      0.006
+      0.00025,
+      0.02
+    ],
+    "api_rate_labels": [
+      "low-cost tier",
+      "frontier tier"
     ],
     "vol": [
-      5000,
-      20000,
-      100000
+      2000,
+      10000,
+      50000
     ]
   },
   "defaults": {
     "gpu": 3000,
-    "api_rate": 0.006,
-    "vol": 20000
+    "api_rate": 0.02,
+    "vol": 10000
   },
   "combos": [
     {
       "gpu": 1500,
-      "api_rate": 0.0006,
-      "vol": 5000,
-      "crossover_qpd": 83333,
-      "api_month": 90,
+      "api_rate": 0.00025,
+      "vol": 2000,
+      "crossover_qpd": 200000,
+      "api_month": 15,
       "self_month": 1500,
       "cheaper": "api"
     },
     {
       "gpu": 1500,
-      "api_rate": 0.0006,
-      "vol": 20000,
-      "crossover_qpd": 83333,
-      "api_month": 360,
+      "api_rate": 0.00025,
+      "vol": 10000,
+      "crossover_qpd": 200000,
+      "api_month": 75,
       "self_month": 1500,
       "cheaper": "api"
     },
     {
       "gpu": 1500,
-      "api_rate": 0.0006,
-      "vol": 100000,
-      "crossover_qpd": 83333,
-      "api_month": 1800,
-      "self_month": 1500,
-      "cheaper": "self-host"
-    },
-    {
-      "gpu": 1500,
-      "api_rate": 0.006,
-      "vol": 5000,
-      "crossover_qpd": 8333,
-      "api_month": 900,
+      "api_rate": 0.00025,
+      "vol": 50000,
+      "crossover_qpd": 200000,
+      "api_month": 375,
       "self_month": 1500,
       "cheaper": "api"
     },
     {
       "gpu": 1500,
-      "api_rate": 0.006,
-      "vol": 20000,
-      "crossover_qpd": 8333,
-      "api_month": 3600,
+      "api_rate": 0.02,
+      "vol": 2000,
+      "crossover_qpd": 2500,
+      "api_month": 1200,
+      "self_month": 1500,
+      "cheaper": "api"
+    },
+    {
+      "gpu": 1500,
+      "api_rate": 0.02,
+      "vol": 10000,
+      "crossover_qpd": 2500,
+      "api_month": 6000,
       "self_month": 1500,
       "cheaper": "self-host"
     },
     {
       "gpu": 1500,
-      "api_rate": 0.006,
-      "vol": 100000,
-      "crossover_qpd": 8333,
-      "api_month": 18000,
+      "api_rate": 0.02,
+      "vol": 50000,
+      "crossover_qpd": 2500,
+      "api_month": 30000,
       "self_month": 1500,
       "cheaper": "self-host"
     },
     {
       "gpu": 3000,
-      "api_rate": 0.0006,
-      "vol": 5000,
-      "crossover_qpd": 166667,
-      "api_month": 90,
+      "api_rate": 0.00025,
+      "vol": 2000,
+      "crossover_qpd": 400000,
+      "api_month": 15,
       "self_month": 3000,
       "cheaper": "api"
     },
     {
       "gpu": 3000,
-      "api_rate": 0.0006,
-      "vol": 20000,
-      "crossover_qpd": 166667,
-      "api_month": 360,
+      "api_rate": 0.00025,
+      "vol": 10000,
+      "crossover_qpd": 400000,
+      "api_month": 75,
       "self_month": 3000,
       "cheaper": "api"
     },
     {
       "gpu": 3000,
-      "api_rate": 0.0006,
-      "vol": 100000,
-      "crossover_qpd": 166667,
-      "api_month": 1800,
+      "api_rate": 0.00025,
+      "vol": 50000,
+      "crossover_qpd": 400000,
+      "api_month": 375,
       "self_month": 3000,
       "cheaper": "api"
     },
     {
       "gpu": 3000,
-      "api_rate": 0.006,
-      "vol": 5000,
-      "crossover_qpd": 16667,
-      "api_month": 900,
+      "api_rate": 0.02,
+      "vol": 2000,
+      "crossover_qpd": 5000,
+      "api_month": 1200,
       "self_month": 3000,
       "cheaper": "api"
     },
     {
       "gpu": 3000,
-      "api_rate": 0.006,
-      "vol": 20000,
-      "crossover_qpd": 16667,
-      "api_month": 3600,
+      "api_rate": 0.02,
+      "vol": 10000,
+      "crossover_qpd": 5000,
+      "api_month": 6000,
       "self_month": 3000,
       "cheaper": "self-host"
     },
     {
       "gpu": 3000,
-      "api_rate": 0.006,
-      "vol": 100000,
-      "crossover_qpd": 16667,
-      "api_month": 18000,
+      "api_rate": 0.02,
+      "vol": 50000,
+      "crossover_qpd": 5000,
+      "api_month": 30000,
       "self_month": 3000,
       "cheaper": "self-host"
     },
     {
       "gpu": 6000,
-      "api_rate": 0.0006,
-      "vol": 5000,
-      "crossover_qpd": 333333,
-      "api_month": 90,
+      "api_rate": 0.00025,
+      "vol": 2000,
+      "crossover_qpd": 800000,
+      "api_month": 15,
       "self_month": 6000,
       "cheaper": "api"
     },
     {
       "gpu": 6000,
-      "api_rate": 0.0006,
-      "vol": 20000,
-      "crossover_qpd": 333333,
-      "api_month": 360,
+      "api_rate": 0.00025,
+      "vol": 10000,
+      "crossover_qpd": 800000,
+      "api_month": 75,
       "self_month": 6000,
       "cheaper": "api"
     },
     {
       "gpu": 6000,
-      "api_rate": 0.0006,
-      "vol": 100000,
-      "crossover_qpd": 333333,
-      "api_month": 1800,
+      "api_rate": 0.00025,
+      "vol": 50000,
+      "crossover_qpd": 800000,
+      "api_month": 375,
       "self_month": 6000,
       "cheaper": "api"
     },
     {
       "gpu": 6000,
-      "api_rate": 0.006,
-      "vol": 5000,
-      "crossover_qpd": 33333,
-      "api_month": 900,
+      "api_rate": 0.02,
+      "vol": 2000,
+      "crossover_qpd": 10000,
+      "api_month": 1200,
       "self_month": 6000,
       "cheaper": "api"
     },
     {
       "gpu": 6000,
-      "api_rate": 0.006,
-      "vol": 20000,
-      "crossover_qpd": 33333,
-      "api_month": 3600,
+      "api_rate": 0.02,
+      "vol": 10000,
+      "crossover_qpd": 10000,
+      "api_month": 6000,
       "self_month": 6000,
-      "cheaper": "api"
+      "cheaper": "tie"
     },
     {
       "gpu": 6000,
-      "api_rate": 0.006,
-      "vol": 100000,
-      "crossover_qpd": 33333,
-      "api_month": 18000,
+      "api_rate": 0.02,
+      "vol": 50000,
+      "crossover_qpd": 10000,
+      "api_month": 30000,
       "self_month": 6000,
       "cheaper": "self-host"
     }

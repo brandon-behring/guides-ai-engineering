@@ -3,9 +3,10 @@ title: "Why evaluation is the scarce skill"
 slug: why-evaluation
 part: 1
 chapter: 0
-description: "Model training is commoditizing; knowing whether a system actually works is not. Why evaluation is the highest-leverage AI-engineering skill of 2025–26, what interviews test, and the four-dimension lens this guide grades you against."
+description: "Anyone can call a strong model; knowing whether the system built around it works is the scarce part. Why evaluation stays a high-leverage skill, what interviews test, and the four-dimension lens this guide grades you against."
 freshness: literature-survey
-last_verified: 2026-06-03
+volatility: stable-principle
+last_verified: 2026-12-07
 tags: [orientation, evaluation, scope]
 sources: []
 draft: false
@@ -17,17 +18,23 @@ paradigms: [default]
 research_debt_addressed: |
   Most public material on LLM evaluation is a metric catalogue (BLEU, ROUGE,
   faithfulness, an LLM-as-judge prompt) divorced from the decision the metric
-  serves. Interview demand research (2025–26) is consistent: candidates fail not
-  for missing a metric name but for failing to reason about *what* to measure,
-  *why*, and *how it breaks* — and for never naming a monitoring failure mode.
+  serves. The gap this guide targets is not a missing metric name but failing to
+  reason about *what* to measure, *why*, and *how it breaks* — and never naming a
+  monitoring failure mode.
   This chapter reframes evaluation as a decision discipline and sets the
   four-dimension rubric the rest of the guide grades against.
 task_classes: [orientation]
 companion_modules: [mini-eval]
+provenance:
+  ai_tools: ["Claude Opus 4.8 (Anthropic)", "Claude Opus 5.5 (Anthropic)"]
+  audit_history:
+    - { date: 2026-06-04, type: authored, file: src/content/evaluation/00-why-evaluation.mdx }
+    - { date: 2026-12-07, type: corrected, file: src/content/evaluation/00-why-evaluation.mdx }
+  citation_backstop: manual
 los:
   - id: EVAL-0.1
     bloom: explain
-    statement: "Explain why evaluation is high-leverage as model training commoditizes, and why 'how did you measure it?' has become a gating interview question."
+    statement: "Explain why evaluation stays high-leverage when anyone can call a strong model, and why 'how did you measure it?' is the question a strong answer has to survive."
     anchor: eval-why-scarce
     threshold: true
   - id: EVAL-0.2
@@ -42,38 +49,56 @@ los:
     threshold: false
 ---
 
+import YouWillLearn from '@brandon_m_behring/book-scaffold-astro/components/YouWillLearn.astro';
+import Pitfall from '@brandon_m_behring/book-scaffold-astro/components/Pitfall.astro';
+import Practice from '@brandon_m_behring/book-scaffold-astro/components/Practice.astro';
+import ScenarioQuiz from '../../components/ScenarioQuiz.tsx';
+import whyEvaluationData from '../../data/why_evaluation_demo.json';
+
 # Why evaluation is the scarce skill
 
-You can rent a frontier model with a single API call. You cannot rent the
-judgment to know whether the system you built around it actually works. As
-model *training* commoditizes, the scarce, durable, and — increasingly —
-*interview-gating* skill is **evaluation**: deciding what "good" means for a
-real system, measuring it honestly, and knowing how the measurement itself can
-lie.
+<YouWillLearn prerequisites="None — this chapter orients the guide.">
+- Why **evaluation** stays the scarce skill when anyone can call a strong model.
+- **Error taxonomy before metrics**: name the failures, then pick the numbers.
+- The **four-dimension rubric** every chapter grades you on.
+</YouWillLearn>
 
-This guide treats evaluation as a **decision discipline**, not a metric
-catalogue. That framing is deliberate, and it is what the rest of the guide is
-built to teach. {/* anchor: eval-why-scarce */}
+## "I built a RAG bot" is not an answer
 
-## "I built a RAG bot" is no longer an answer
-
-A recurring pattern in 2025–26 AI-engineering interviews: a candidate describes
+A familiar interview moment: a candidate describes
 a retrieval-augmented system in fluent detail — chunking, embeddings, a vector
 store, a reranker — and the interviewer asks one question that ends the loop:
 
 > "How did you know it was good?"
 
-The strong answers are not longer metric lists. They are a *diagnosis*: which
-failures matter for this product, which offline metric and which online signal
-track each one, which guardrail catches the expensive mistake, and what you
-would monitor in production to catch the metric drifting out from under you. The
-weak answers name a tool ("LLM-as-judge") and stop.
+Predict: before reading on, write down the three things a strong answer to that
+question names.
 
-That gap — naming a measurement vs. reasoning about it — is one of the most
-common reasons otherwise-strong candidates fail these rounds. This guide is
-organized to close it.
+<Pitfall title="Naming a tool is not an evaluation">
+"We used LLM-as-judge" names a measurement. It doesn't say what failure the
+measurement catches, how you know the judge is right, or what you'd watch in
+production. That gap is what this guide closes.
+</Pitfall>
+
+## Judgment is the part you can't rent
+{/* anchor: eval-why-scarce */}
+
+You can rent a frontier model with a single API call. You cannot rent the
+judgment to know whether the system you built around it actually works. The
+durable skill is **evaluation**: deciding what "good" means for a real system,
+measuring it honestly, and knowing how the measurement itself can lie.
+
+The strong answers to "How did you know it was good?" are not longer metric
+lists. They are a *diagnosis*: which failures matter for this product, which
+offline metric and which online signal track each one, which guardrail catches
+the expensive mistake, and what you would monitor in production to catch the
+metric drifting out from under you. The weak answers name a tool and stop.
+
+That gap — naming a measurement vs. reasoning about it — is why this guide treats
+evaluation as a **decision discipline**, not a metric catalogue.
 
 ## Error taxonomy before metrics
+{/* anchor: eval-error-taxonomy-first */}
 
 The first move in evaluation is **not** choosing a metric. It is naming the
 failures you care about. A fraud classifier that is "99% accurate" can be
@@ -83,7 +108,7 @@ RAG system with excellent retrieval recall can still hallucinate when the
 retrieved context is irrelevant.
 
 In each case the metric was not the problem — the *unexamined choice* of metric
-was. So the discipline starts here: {/* anchor: eval-error-taxonomy-first */}
+was. So the discipline starts here:
 
 1. **Enumerate the failures that would actually hurt** — for this system, for
    this user, for this business.
@@ -92,42 +117,103 @@ was. So the discipline starts here: {/* anchor: eval-error-taxonomy-first */}
 3. **Then** decide how you will know the measurement has stopped being valid.
 
 Every chapter that follows applies this order to a different evaluation surface:
-classification metrics and the threshold trade-off, calibration, data integrity
-and benchmark contamination, reference-free evaluation, LLM-as-judge and its
-biases, benchmark literacy, RAG evaluation, agentic/task evaluation, and
-production monitoring.
+classification metrics and the threshold trade-off, confidence intervals,
+calibration, data integrity, reference-based vs reference-free grading,
+LLM-as-judge and its biases, benchmark literacy, RAG evaluation, agentic/task
+evaluation, production monitoring, and a capstone that assembles them.
 
 ## The four-dimension rubric
+{/* anchor: eval-four-dim-rubric */}
 
-Interview demand research across many companies converges on a small set of
-dimensions that distinguish strong answers from weak ones — and they map almost
-one-to-one onto how this guide grades you. We use them as the **assessment
-spine** of every chapter: {/* anchor: eval-four-dim-rubric */}
+This guide grades every answer on four dimensions. They are this series'
+synthesis across published reports of AI-engineering interviews, not any one
+company's rubric, and we use them as the **assessment spine** of every chapter:
 
 - **Technical Correctness** — the mechanism is stated precisely; terms are not
   confused; edge cases are handled.
 - **Trade-off Awareness** — you name costs *and* benefits, know when *not* to
   use a technique, and compare to alternatives.
 - **Evaluation Rigor** — you pair an offline metric with an online signal, a
-  guardrail, *and* a named failure mode to monitor. (This is the dimension most
-  candidates under-serve, and the one this guide weights most heavily.)
+  guardrail, *and* a named failure mode to monitor. (This guide weights it most
+  heavily.)
 - **Communication** — structured (problem → approach → trade-off → eval),
   within a time budget, using precise vocabulary, asking clarifying questions.
 
 Each chapter ends by checking your answer against these four. Master them on
-evaluation and they transfer: they are the same four dimensions that decide
-LLM-application, production, and system-design rounds.
+evaluation and they transfer: the other guides in this series grade
+LLM-application, production, and system-design answers on the same four.
 
 ## How to read this guide
 
 You will build a small evaluation library — `mini-eval` — chapter by chapter:
 metrics, confidence intervals, calibration, a mock-model LLM-as-judge harness,
 and a tiny RAG evaluator. It is deliberately minimal and clearly labelled *for
-learning, not production*; each chapter closes by bridging what you built to the
-production tools (`eval-toolkit`, RAGAS). You learn the mechanism by building it,
-so you can explain it cold — which is exactly what Technical Correctness and
-Evaluation Rigor demand under interview pressure.
+learning, not production*; the capstone (Chapter 12) points you to the
+production evaluation libraries that do the same job at scale, such as the
+author's [`eval-toolkit`](https://github.com/brandon-behring/eval-toolkit). You
+learn the mechanism by building it, so you can explain it cold — which is
+exactly what Technical Correctness and Evaluation Rigor demand under interview
+pressure.
 
-Next: **Chapter 1 — The evaluation mindset**, where we turn "error taxonomy
-before metrics" into a repeatable habit on three contrasting systems that all
-look fine and fail differently.
+## See it
+
+Three candidates answer "How did you know it was good?" Each answer is true as
+far as it goes. **Predict** the part of a strong answer each one leaves out
+before you reveal it.
+
+<ScenarioQuiz client:visible data={whyEvaluationData} />
+
+Now *explain* the pattern: none of the three is wrong about its number. Each
+stops one step short of a diagnosis: a measurement nobody validated, an offline
+score with nothing watching production, a signal chosen before anyone named the
+failure it had to catch.
+
+<Practice id="why-eval-answer" difficulty={1}>
+You built a tool that summarizes customer calls for account managers. Answer
+"How did you know it was good?" in one paragraph, the way this chapter describes
+a strong answer.
+
+<details>
+<summary>One defensible answer</summary>
+
+**Failures first:** the summaries that hurt drop a commitment the customer was
+promised, or invent one that was never made. **Offline:** a labeled set of calls
+with the commitments marked; score how many commitments each summary keeps and
+how many of its claims the transcript doesn't support (faithfulness, Chapter 9),
+using a judge checked against human labels (Chapter 7). **Online:** how often
+account managers edit a summary or go back to the call, trended weekly.
+**Monitor:** the call mix shifting (a new product, a new kind of call), and when
+it does, label a fresh sample (Chapter 11).
+</details>
+</Practice>
+
+## How this is graded
+
+- **Technical Correctness** — you can say what each measurement you name
+  actually measures, not just its name.
+- **Trade-off Awareness** — you choose measurements from the failures that
+  matter for this product, not from a catalogue, and say what each one misses.
+- **Evaluation Rigor** — the weighted dimension here, as across the guide: your
+  answer pairs an offline metric with an online signal, a guardrail and a named
+  failure mode to monitor.
+- **Communication** — "the failure we feared was X; we measured it with Y
+  offline and Z live, and we watch W" beats a list of tools.
+
+### Industry variation
+
+- **Startups** — a first eval can be a few dozen labeled examples and a thumbs
+  signal; the error taxonomy is what keeps that small set pointed at the
+  failures that matter.
+- **Enterprise / regulated** — "how did you know?" includes how you would show
+  it to an auditor: a frozen, versioned eval set and documented monitoring.
+- **Frontier labs / research** — the question extends to whether a public
+  benchmark still measures anything at all (Chapter 8).
+
+## Stretch: grade your own last project
+
+Pick the last ML or LLM system you shipped or studied and answer "How did you
+know it was good?" in three sentences. Which of the four parts — the failures,
+the offline metric, the online signal, the monitored failure mode — could you
+not fill in? (That missing part is where to start. **Chapter 1 — The evaluation
+mindset** turns "error taxonomy before metrics" into a repeatable habit on three
+contrasting systems that all look fine and fail differently.)

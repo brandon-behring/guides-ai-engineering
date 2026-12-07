@@ -5,9 +5,18 @@ part: 2
 chapter: 7
 description: "The two budgets every production RAG system answers to — milliseconds and dollars — and the instrumentation that keeps it honest. Latency anatomy (TTFT vs decode, and why output length is the forgotten multiplier), token economics (caching, cascades, the self-host break-even), and observability that watches the knowledge boundary, not just the GPUs."
 freshness: literature-survey
-last_verified: 2026-06-10
+volatility: architectural-pattern
+last_verified: 2026-12-07
 tags: [llm-app-engineering, rag, production, latency, cost, observability]
-sources: []
+sources:
+  - { tier: T1, url: "https://arxiv.org/html/2309.06180", label: "Kwon et al. — Efficient memory management for LLM serving with PagedAttention (SOSP 2023, arXiv 2309.06180)" }
+  - { tier: T1, url: "https://ar5iv.labs.arxiv.org/html/2001.08361", label: "Kaplan et al. — Scaling Laws for Neural Language Models (arXiv 2020)" }
+  - { tier: T1, url: "https://platform.claude.com/docs/en/about-claude/pricing.md", label: "Anthropic — Pricing (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://developers.openai.com/api/docs/pricing.md", label: "OpenAI — API pricing (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md", label: "Anthropic — Prompt caching (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://developers.openai.com/api/docs/guides/prompt-caching.md", label: "OpenAI — Prompt caching (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://arxiv.org/abs/2305.05176", label: "Chen, Zaharia & Zou — FrugalGPT: How to Use Large Language Models While Reducing Cost and Improving Performance (2023)" }
+  - { tier: T1, url: "https://arxiv.org/abs/2406.18665", label: "Ong et al. — RouteLLM: Learning to Route LLMs with Preference Data (2024)" }
 draft: false
 mode: tutorial
 target: transfer
@@ -15,20 +24,20 @@ ordering: problem-first
 commitment: long-lived
 paradigms: [default]
 research_debt_addressed: |
-  Production LLM content splits into serving-infrastructure deep dives (vLLM flags,
-  quantization formats) and vague "monitor your model" advice, leaving a gap where
-  the working engineer lives: the back-of-envelope latency and cost arithmetic that
-  decides architectures, and the observability that catches quality failures APM
-  can't see. "No production experience" and "ignoring ops/cost" are top documented
-  interview failure modes; this chapter is the antidote, with the arithmetic built
-  and tested in the companion.
+  Production LLM content splits into serving-infrastructure deep dives (serving-engine
+  flags, quantization formats) and vague "monitor your model" advice, leaving a gap
+  where the working engineer lives: the back-of-envelope latency and cost arithmetic
+  that decides architectures, and the observability that catches quality failures APM
+  can't see. This chapter fills that gap, with the arithmetic built and tested in the
+  companion.
 task_classes: [production-design, cost-latency-analysis]
 provenance:
-  ai_tools: ["Claude Fable 5 (Anthropic)"]
+  ai_tools: ["Claude Fable 5 (Anthropic)", "Claude Opus 5.5 (Anthropic)"]
   audit_history:
     - date: 2026-06-10
       type: authored
       file: src/content/llm-app-engineering/07-rag-in-production.mdx
+    - { date: 2026-12-07, type: corrected, file: src/content/llm-app-engineering/07-rag-in-production.mdx }
   citation_backstop: manual
 los:
   - id: LAE-7.1
@@ -53,12 +62,13 @@ import Pitfall from '@brandon_m_behring/book-scaffold-astro/components/Pitfall.a
 import Practice from '@brandon_m_behring/book-scaffold-astro/components/Practice.astro';
 import BudgetExplorer from '../../components/BudgetExplorer.tsx';
 import budgetData from '../../data/budget_demo.json';
+import DatedCallout from '../../components/DatedCallout.astro';
 
 # RAG in production: latency, cost, and what to watch
 
 <YouWillLearn prerequisites="Chapters 4–6 — the pipeline, its eval, and the upgrades that added stages to it. Comfortable with arithmetic.">
-- **Latency anatomy**: TTFT versus decode, why output length is the multiplier everyone forgets, and the estimates you can do before building.
-- **Token economics**: what a query costs, the levers in order of leverage — caching, cascades, routing — and the self-host break-even.
+- **Latency anatomy**: TTFT versus decode, why output length is the multiplier that's easy to forget, and the estimates you can do before building.
+- **Token economics**: what a query costs, the levers in the order a team pulls them — caches, cascades, right-sized defaults — and the self-host break-even.
 - **Observability beyond APM**: per-stage traces, cost-per-request, and watching the *knowledge boundary* — the failure your dashboards can't see.
 </YouWillLearn>
 
@@ -87,17 +97,22 @@ The failures that hurt are invisible to APM; you have to instrument for them
 on purpose.
 </Pitfall>
 
-## Where the milliseconds go {/* anchor: latency-anatomy */}
+## Where the milliseconds go
+{/* anchor: latency-anatomy */}
 
 A RAG request's latency is a sum you can write down: retrieval stages (embed,
 search, rerank — tens of milliseconds each), then the model's two phases.
-**Prefill** processes the whole input at once — compute-bound, roughly *1ms
-per billion parameters per 1K input tokens*. **Decode** generates one token at
-a time — memory-bandwidth-bound, roughly *0.5ms per token per billion
-parameters*, self-hosted on a modern accelerator with quantized weights
-(expect 2–4× slower on older fp16 setups). Those constants are estimates to
-be replaced by measurement, but the *structure* is the lesson, and the
-structure says:
+**Prefill** processes the whole input at once and is compute-bound: about
+$2 \times \text{params} \times \text{input tokens}$ floating-point operations,
+divided by the FLOP/s your accelerator actually sustains. **Decode** generates
+one token at a time and is memory-bandwidth-bound: on a single stream every
+token reads every weight once (and the KV cache, small next to the weights at
+short contexts), so ms per token ≈ weight bytes ÷ memory bandwidth — which is why storing weights in two bytes instead of one doubles
+it. The companion rounds these into constants — *1ms per billion parameters
+per 1K input tokens* for prefill, *0.5ms per token per billion parameters* for
+decode, which assume about 2 PFLOP/s sustained and, with 16-bit weights, 4 TB/s
+of memory bandwidth (Kaplan et al., 2020, for the operation count). They are assumptions to be replaced by measurement, but the
+*structure* is the lesson, and the structure says:
 
 $$
 \text{latency} \approx \underbrace{\text{stages}}_{\sim 100\text{ms}}
@@ -105,23 +120,24 @@ $$
 + \underbrace{\text{ms/token} \times \text{output}}_{\text{the multiplier}}
 $$
 
-Decode dominates. Generating 500 tokens costs 25× the generation time of 20 —
-which is why the single most common estimation error is quoting "model
-latency" without stating the output length. `mini_rag.budget` encodes the
-arithmetic (`prefill_ms`, `decode_ms`, `rag_request_budget`), and the worked
-example from the companion's tests: an 8B model with 1,500 input tokens
-prefills in ~12ms and decodes 200 output tokens in ~800ms. The answer *is*
-the latency.
+Unless the prompt is enormous, decode dominates: generating 500 tokens costs
+25× the generation time of 20 — which is why a common estimation error is quoting "model latency" without
+stating the output length. `mini_rag.budget` encodes the arithmetic
+(`prefill_ms`, `decode_ms`, `rag_request_budget`), and the worked example from
+the companion's tests, at its assumed constants: an 8B model with 1,500 input
+tokens prefills in ~12ms and decodes 200 output tokens in ~800ms. The answer
+*is* the latency.
 
 Two practical consequences. **Streaming** changes what users feel: time to
-first token (TTFT = stages + prefill) is the perceived wait, so a 5-second
-total can feel like 600ms — which is why chat products stream and batch
+first token (TTFT = stages + prefill, plus the reasoning phase on a reasoning
+model) is the perceived wait, so a 5-second total can feel like 600ms — which is why chat products stream and batch
 pipelines don't care. And **every Chapter 6 upgrade was a latency line item**:
 expansion multiplied retrieval calls, the reranker added its pass; the
 `RequestBudget` ledger is how you keep each stage accountable instead of
 discovering the sum in an incident.
 
-## Where the dollars go {/* anchor: token-economics */}
+## Where the dollars go
+{/* anchor: token-economics */}
 
 The bill is the same arithmetic in different units:
 $(\text{in} \times r_{\text{in}} + \text{out} \times r_{\text{out}})/10^6$.
@@ -132,37 +148,73 @@ most of your input bill for a recall gain you should be measuring anyway.
 
 The levers, in the order a sane team pulls them:
 
-1. **Caching.** A response cache turns repeat questions into free answers —
-   a 30% hit rate is a 30% discount on the whole bill (`effective_cost_usd`).
-   Embedding caches and provider prompt-caching (shared system-prompt
-   prefixes) stack on top. Cheapest lever, pull it first. Caveat: hits help
-   the *bill* and the average, not the p95 — misses still pay full latency.
-2. **Model cascades** — the biggest single lever. Route the easy 70% to a
-   small model, escalate the rest: `cascade_cost_usd(0.7, cheap, expensive)`
-   typically cuts costs 3–5× with small quality loss. The catch is the
-   routing signal: a cascade is only as good as the small model's *calibration*
-   (a confidently-wrong cheap model never escalates — the Evaluation guide's
-   calibration chapter is suddenly a cost-engineering tool).
+1. **Caching — two different caches.** A *response cache* (yours) turns
+   repeat questions into free answers — a 30% hit rate is a 30% discount on
+   the whole bill (`effective_cost_usd`). Caveat: its hits help the *bill* and
+   the average but barely move the p95 — misses still pay full latency. A *provider
+   prompt cache* is a different mechanism: the provider keeps an
+   already-processed prompt prefix (system prompt, instructions, a shared
+   document) and reuses it for the next call that starts with the same
+   prefix, so the cached input is billed at a fraction of the base input rate
+   *and* skips reprocessing — it cuts TTFT on every request that reuses it,
+   response-cache misses included. Put the stable parts of the prompt first
+   so the prefix matches. Embedding caches stack on both. Cheapest levers;
+   pull them first.
+2. **Model cascades.** Route the easy fraction $f$ to a small model and
+   escalate the rest: `cascade_cost_usd(0.7, cheap, expensive)`. As a fraction
+   of the all-large bill, a router that picks the tier before any model runs
+   costs $f/R + (1 - f)$, where $R$ is the per-query price ratio between the
+   tiers; a cascade whose small model answers first and escalates on its own low
+   confidence also pays the small model on escalated queries, $1/R + (1 - f)$.
+   Both assume queries cost alike; when they do not, read $f$ as the kept
+   queries' share of the all-large bill. Either way no cascade can cut the bill by more than $1/(1-f)$, however cheap
+   the small model. At $f = 0.7$ and the
+   demo's 80× tier ratio, that is about a 3.2× cut. Published cascades and
+   routers report large cuts at matched quality (up to 98% in one study, over
+   2× in some cases in another), but the $f$ your small model actually earns
+   is the number to measure. The catch is the routing signal: a cascade is
+   only as good as the small model's *calibration* (a confidently-wrong cheap
+   model never escalates — the Evaluation guide's calibration chapter is
+   suddenly a cost-engineering tool).
 3. **Right-size the defaults.** Max output tokens, k, prompt length — each
    trimmed against the golden set, not against vibes.
 4. **Self-host vs API** — last, because it's a step change in operational
    burden. The break-even is arithmetic
-   (`break_even_queries_per_day(gpu_monthly, api_cost_per_query)`): a
-   ~$864/month GPU against a $0.002/query API breaks even around 14,400
-   queries/day. Below that, the API is cheaper than your idle GPU; far above
-   it, self-hosting (with vLLM-class serving and quantization) wins big. And
-   two non-cost trumps override the math entirely: hard latency floors
-   (network round-trips) and **data residency** — if the data can't leave,
-   the decision was never about money.
+   (`break_even_queries_per_day(gpu_monthly, api_cost_per_query)`): a GPU
+   costing $G$ a month against an API costing $c$ per query breaks even at
+   $G / (30c)$ queries a day. Below that, the API is cheaper than your idle
+   GPU; far above it, self-hosting (a continuous-batching inference server,
+   quantized weights) wins. Price $c$ at the tier you would actually route to:
+   with tiers the callout's 80× apart, the break-even against the cheap tier is 80× the
+   volume of the break-even against the frontier tier. And two non-cost trumps
+   override the math entirely: hard latency floors (network round-trips) and
+   **data residency** — if the data can't leave, the decision was never about
+   money.
 
-## Watching the knowledge boundary {/* anchor: production-observability */}
+<DatedCallout asOf="2026-12-07" accessed source="Anthropic and OpenAI pricing pages" href="https://platform.claude.com/docs/en/about-claude/pricing.md" reminder="source">
+At standard rates for short prompts, Anthropic's latest-models lineup runs from
+Claude Fable 5.2 at \$8 / \$40 per million input / output tokens down to Claude
+Haiku 5.5 at \$0.10 / \$0.50, and the flagship and the cost-sensitive model that
+[OpenAI's models page](https://developers.openai.com/api/docs/models) recommends,
+gpt-6.2-astra and gpt-6-luna, list at the same two rate pairs on
+[its pricing page](https://developers.openai.com/api/docs/pricing.md): 80× apart,
+with output priced at 5× input in both tiers. Both price lists also carry older
+and specialised models outside that range.
+Prompt-cache reads bill at 2.5–10% of the base input rate at Anthropic,
+depending on the model, and at 5–10% on those two OpenAI models; a 5-minute
+cache write costs 1.25× base input at Anthropic. The budget demo below uses
+the two rate pairs.
+</DatedCallout>
+
+## Watching the knowledge boundary
+{/* anchor: production-observability */}
 
 The Evaluation guide's production chapter covers the eval machinery — online
 metrics, drift, guardrails. Here is the *builder's* instrumentation list, the
 things to emit from code you own:
 
 - **Traces, per stage.** Chapter 4's `RagTrace` is the local form; production
-  is the same thing as OpenTelemetry spans — embed, search, rerank, generate,
+  is the same thing as distributed-tracing spans — embed, search, rerank, generate,
   each with attributes (chunk count, scores, token counts). Metrics tell you
   *something* is slow; the trace tells you *which stage*.
 - **Cost-per-request, not just total cost.** Total spend spikes for two very
@@ -189,40 +241,49 @@ One support bot, 10,000 queries/day, a 2-second SLA. Commit to a prediction —
 which single lever change cuts the monthly bill most from the default — then
 pull them. Watch three things: the decode bar as you change answer length;
 what the cascade does to cost versus what it *fails* to do to p95 (the
-escalated path still pays full latency); and the corner of the grid where the
-bill reads $45/month — then ask what that config trades away.
+escalated path still pays full latency); and the cheapest corner of the grid —
+small model, k = 2, 50-token answers, the highest cache rate — then ask what
+that config trades away.
 
 <BudgetExplorer client:visible data={budgetData} />
 
 <Practice id="cost-cut-architecture" difficulty={3}>
-Your transaction-review bot runs everything on a frontier model: 10K
-queries/day, ~1,760 tokens/query, $2,400/month, p95 2.1s (just over the 2s
-SLA). Mandate: cut cost 60% (to ≤$960/month) without breaking the SLA. You
-have a mini-tier API model, the frontier API model, and one 24GB GPU
-($864/month if run 24/7). Design it, with arithmetic.
+Your transaction-review bot runs everything on a frontier-tier model: 10K
+queries/day, ~1,300 input + ~450 output tokens per query, a monthly bill
+$B$, p95 2.1s (just over the 2s SLA). Mandate: cut cost 60% (to ≤ $0.4B$)
+without breaking the SLA. You have the same vendor's cheapest tier, 80× cheaper
+per token (the ratio in the callout above), the frontier model, and one 24GB
+GPU whose 24/7 running cost is about a third of today's bill ($G \approx 0.35B$).
+Design it, with arithmetic.
 
 <details>
 <summary>One defensible answer</summary>
 
-- **Attribute the spend first**: $2,400 / 300K queries/month = $0.008/query —
-  consistent with ~1,300 input + ~450 output tokens at frontier rates. Output
-  tokens are over half the bill: cap answer length where the product allows.
-- **Tier the traffic** (the cascade is the lever): classify queries cheaply;
-  route the ~80% that are lookups/FAQ to the mini-tier model
-  (~$0.0005/query), keep the frontier model for the ~20% that are genuinely
-  hard (~$0.008). Blended: 0.8 × 0.0005 + 0.2 × 0.008 ≈ $0.002/query ≈
-  **$600/month** — under target with room for the router's own cost.
-- **Add a response cache** for repeated compliance questions (support traffic
-  repeats heavily; even 30% hits → ~$420/month) — and it helps the SLA's
-  *average*, though not p95.
-- **Decline the GPU**: at tier-1's residual volume the break-even
-  ($864/month ÷ 30 days ÷ $0.0005/query ≈ 58K queries/day) is nowhere close;
-  the GPU only re-enters on data-residency or hard-latency grounds, which
-  weren't in the mandate.
-- **Verify the SLA side**: the mini-tier model decodes faster, so 80% of
-  traffic gets *quicker*; re-measure p95 on the escalated 20% and cap their
-  output length — the calibration of the router gets validated on the golden
-  set before any of this ships.
+- **Attribute the spend first**: with output priced at 5× input, 450 output
+  tokens cost as much as 2,250 input tokens, against 1,300 actual input
+  tokens — output is ~63% of the bill. Cap answer length where the product
+  allows.
+- **Tier the traffic** (a router is the lever): classify queries cheaply;
+  route the ~80% that are lookups/FAQ to the cheapest tier and keep the
+  frontier model for the ~20% that are genuinely hard. With the tiers 80×
+  apart the blend costs $0.8/80 + 0.2 = 0.21$ of the bill — a **79% cut**, under
+  target with room for the router's own cost. Note the floor: even a free
+  small model leaves $0.2B$; the escalated fraction caps the savings.
+- **Add the caches**: a response cache for repeated compliance questions
+  (30% hits → $0.7 \times 0.21 \approx 0.15$ of the original bill) helps the
+  *average* but barely moves p95; a provider prompt cache on the shared system
+  prompt and instructions cuts input price and TTFT on every call, the
+  escalated ones included.
+- **Decline the GPU**: tier-1's whole traffic now costs about
+  $0.8/80 = 1\%$ of the original bill, and the GPU would cost about 35% of
+  it — 35× more than the API traffic it would replace. Its break-even,
+  $G/(30\,c_{\text{cheap}})$, is about 280,000 cheap-tier queries a day
+  against the 8,000 you route there. It re-enters only on data-residency or
+  hard-latency grounds, which weren't in the mandate.
+- **Verify the SLA side**: if the cheap tier decodes faster (the demo assumes
+  it does; measure yours), 80% of traffic gets *quicker*; re-measure p95 on
+  the escalated 20% and cap their output length — the calibration of the
+  router gets validated on the golden set before any of this ships.
 </details>
 </Practice>
 
@@ -231,15 +292,17 @@ have a mini-tier API model, the frontier API model, and one 24GB GPU
 - **Technical Correctness** — you decompose latency into stages + prefill +
   decode × output, and you can do the cost and break-even arithmetic unaided.
 - **Trade-off Awareness** — this chapter's weighted dimension: every lever
-  with its catch (cache helps the bill not the p95; cascades need calibration;
-  self-hosting trades dollars for ops; residency overrides all of it).
+  with its catch (a response cache helps the bill more than the p95; a prompt
+  cache cuts price and TTFT only on a repeated prefix; cascades need
+  calibration; self-hosting trades dollars for ops; residency overrides all
+  of it).
 - **Evaluation Rigor** — cost cuts are validated against the golden set like
   any other config change, and quality monitoring samples *live* traffic
   because offline sets can't see new topics.
-- **Communication** — "decode dominates: 200-token answers at 40 tok/s is 5s
-  before retrieval even starts — we either stream, shorten, or downsize the
-  model for easy queries; here's the blended cost" beats "we should optimize
-  inference."
+- **Communication** — "decode dominates: at the 40 tokens/s the demo assumes
+  for the large model, a 200-token answer is 5s of decode alone, not counting
+  retrieval and prefill — we either stream, shorten, or downsize the model for
+  easy queries; here's the blended cost" beats "we should optimize inference."
 
 ### Industry variation
 

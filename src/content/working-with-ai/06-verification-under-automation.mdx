@@ -3,9 +3,10 @@ title: "Verification under automation"
 slug: verification-under-automation
 part: 4
 chapter: 6
-description: "Executing AI code on the example you were handed is the weakest possible evidence — it's the case most likely to pass. Verification is running the output against the standard you preregistered: the boundaries, the invariants, the adversarial cases. This chapter closes the loop's solo stages — prompt, review, run, confirm — and turns a failure into a precise debugging prompt instead of prompt-roulette."
+description: "Executing AI code on the example you were handed is the weakest possible evidence — it's the case most likely to pass. Verification is running the output against the standard you preregistered: the boundaries, the invariants, the adversarial cases. This chapter closes the loop's five solo stages with the run against the gate — and turns a failure into a precise debugging prompt instead of prompt-roulette."
 freshness: literature-survey
-last_verified: 2026-06-14
+volatility: stable-principle
+last_verified: 2026-12-07
 tags: [ai-assisted-coding, verification, testing, debugging, evaluation]
 sources: []
 draft: false
@@ -15,19 +16,20 @@ ordering: problem-first
 commitment: long-lived
 paradigms: [default]
 research_debt_addressed: |
-  The documented AI-assisted rubric weights verification & debugging (prompt → review →
-  run → confirm) as a core dimension, and the visible failure mode is stopping at "it ran."
-  Public material conflates running with verifying. This chapter draws the line: a happy-path
+  This series' rubric treats verification & debugging (prompt → review → run → confirm) as a
+  core dimension of AI-assisted work, and the visible failure mode is stopping at "it ran."
+  Running and verifying are easy to conflate. This chapter draws the line: a happy-path
   run is a demo, verification is passing the preregistered gate, and debugging AI output means
   feeding the verification result back as a precise prompt rather than re-rolling. It closes
   the five solo loop stages before communication (which runs through all of them).
 task_classes: [verification, debugging]
 provenance:
-  ai_tools: ["Claude Opus 4.8 (Anthropic)"]
+  ai_tools: ["Claude Opus 4.8 (Anthropic)", "Claude Opus 5.5 (Anthropic)"]
   audit_history:
     - date: 2026-06-14
       type: authored
       file: src/content/working-with-ai/06-verification-under-automation.mdx
+    - { date: 2026-12-07, type: corrected, file: src/content/working-with-ai/06-verification-under-automation.mdx }
   citation_backstop: manual
 los:
   - id: WAI-6.1
@@ -67,19 +69,18 @@ A candidate gets the AI's solution, runs it on the sample input the problem prov
 right answer, and says "done" — eight minutes, green. The interviewer types one more input: an
 empty list. It throws. The candidate's confidence evaporates, and so does the signal.
 
-Predict, before reading on: **what's the gap between what the candidate did and verification?** The
-sample input is the case the code is *most* likely to handle — it's the one everybody, including the
-model, designed for. Running it proves almost nothing.
+Predict, before reading on: **what's the gap between what the candidate did and verification?**
 
 <Pitfall title="Ran once ≠ verified">
-Executing AI code on the example you already have is the weakest evidence there is: that case was
-the target of both the prompt and the model's training prior. Verification is running the output
-against the standard you committed *before* you saw it — the boundaries, the invariants, the
-adversarial inputs. With AI the temptation is sharper, because the output looks finished sooner, so
-"it ran" arrives while you're still impressed.
+Executing AI code on the example you already have is the weakest evidence there is: that case is
+the one the prompt described, the one everybody, including the model, designed for. Verification is
+running the output against the standard you committed *before* you saw it — the boundaries, the
+invariants, the adversarial inputs. With AI the temptation is sharper, because the output looks
+finished sooner, so "it ran" arrives while you're still impressed.
 </Pitfall>
 
-## "It ran" is not "it works" {/* anchor: ran-vs-verified */}
+## "It ran" is not "it works"
+{/* anchor: ran-vs-verified */}
 
 Two claims hide inside "it works," and they're miles apart. *It ran* means one input produced a
 plausible output once — a demo. *It's verified* means the output passes the gate you preregistered:
@@ -93,7 +94,8 @@ have *less* implicit knowledge of where it's weak than you would for your own co
 should least trust is exactly the one that feels most convincing. The discipline is to refuse "it
 ran" as a stopping point, every time, and go to the gate.
 
-## Verify against the gate {/* anchor: the-gate */}
+## Verify against the gate
+{/* anchor: the-gate */}
 
 The gate is your preregistration, executed: run the committed tests, check each invariant, and add
 the cases you turned up while reading (Ch 5). It is **binary** — the output passes the gate or it
@@ -109,7 +111,8 @@ until the gate is green for real. **Predict** the right call in each case:
 The through-line: a run against the handed-down example proves the least, an independent
 preregistered standard proves the point, and the gap between them is where shipped-vs-demoed lives.
 
-## Debugging AI output {/* anchor: debugging-ai */}
+## Debugging AI output
+{/* anchor: debugging-ai */}
 
 When the gate fails, you have a choice that separates the people who use AI well from the people it
 uses. The weak move is blind re-prompting — "it's broken, please fix" — which throws away the one
@@ -172,9 +175,9 @@ precise re-prompt — not a re-roll.
 
 You've now closed the five solo stages: clarify, preregister, prompt, review, run. A candidate can
 do all five flawlessly and still get a no, because the sixth stage — explaining — runs through all of
-them and is where the most offers are actually lost. Before the next chapter: think back over the
+them, and without it an observer sees your actions but none of the reasoning behind them. Before the next chapter: think back over the
 limiter you just built and verified. How much of your *reasoning* would an interviewer have seen if
 you'd done all of it without narrating?
 
 Next: **Chapter 7 — Communication while you delegate**, the weighted dimension of the whole guide, and
-the one most strong candidates underweight.
+one that is easy to underweight when the code is going well.

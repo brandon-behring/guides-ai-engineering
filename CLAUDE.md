@@ -33,6 +33,10 @@ never-reintroduce list; they do not read each other's drafts. The plan of record
      are `volatility: feature-surface`.
    - Durable prose names no model, no product version and no price. It states the mechanism and the
      judgment, which survive the next release.
+   - The line between a durable name and a dated one: long-lived open infrastructure that the
+     reader already runs or builds on (a database, its vector extension, an index library, a
+     protocol, a paper's own system) may be named in durable prose. A vendor, a hosted product, a
+     fast-moving framework or a model is dated, and goes in a callout.
    - `scripts/check_dated_names.py` enforces this for the listed company and model names.
 4. **Vendor balance.** A claim about how something works, made in a vendor-neutral chapter, cites at
    least two vendors or a primary paper. Claude-specific depth is linked to `claude-books`
@@ -74,7 +78,8 @@ Every chapter, in this order:
 1. `<YouWillLearn prerequisites="…">` with three bullets that mirror the learning objectives.
 2. A productive-failure opener: a concrete scenario and a "Predict:" prompt.
 3. `<Pitfall title="…">`.
-4. Principle sections, each a `##` heading carrying an anchor comment `{/* anchor: <slug> */}`. Code
+4. Principle sections, each a `##` heading with an anchor comment `{/* anchor: <slug> */}` on the
+   line below it (on the heading line itself, the comment prints in the table of contents). Code
    or KaTeX only where it carries load; companion code is shown as Python.
 5. One island demo with `client:visible` and frozen data: computed from companion code, or a
    hand-authored `ScenarioQuiz`.
@@ -123,6 +128,9 @@ los:
 - **Source tiers:** T1 official primary (vendor docs, the paper, the company's own page), T2
   reputable secondary (major press, a survey's own report), T3 practitioner or community, T4
   conjecture. A T3 or T4 source never carries a claim alone.
+- **Sources render.** `src/lib/remark-chapter-sources.mjs` closes every chapter with its `sources:`
+  list, and fails the build on a row without an https `url` or a `label`. Write the `label` for a
+  reader: publisher or authors, title, date.
 - **LOS id prefixes:** `EVAL-`, `LAE-`, `PAS-`, `WAI-`, `LOOP-` (interview-loops), `AGE-`
   (agent-engineering), `LLMF-` (llm-foundations), then `<chapter>.<n>`.
 - **Volatility:** a chapter is as volatile as its most volatile durable claim. Chapters whose
@@ -145,9 +153,11 @@ process is unchanged.
     read, and you add `accessed`, so the callout prints "Accessed" instead of "As of".
   - `source` names the publisher.
   - `href` is an https URL that is in the guide's evidence ledger.
+  - `reminder` is `recruiter` (the default) for a company's hiring rules, or `source` for any other
+    perishable fact, such as a benchmark, a product or a price. It chooses the closing line.
 - **Fails the build:** a malformed or impossible date, a date later than the build, a blank source,
   or a non-https link.
-- **Prints:** the date, the source, and a reminder to confirm the current rules with the recruiter.
+- **Prints:** the date, the source, and the closing line `reminder` chooses.
 - **Names.** Company and model names are allowed inside it and nowhere else in chapter prose,
   chapter titles, descriptions, learning objectives or demo JSON. `scripts/check_dated_names.py`
   enforces the names listed in `scripts/freshness/dated_names.tsv`; add a name there when a chapter
@@ -163,6 +173,14 @@ process is unchanged.
 - **Authored:** hand-write `src/data/<name>_demo.json` in `ScenarioQuiz`'s shape
   (`{name, note, items:[{id, prompt, candidates[], correct, explanation, principle}]}`). A wrong
   candidate may state a misconception; the explanation, principle and correct answer may not.
+  - Write the correct answer first; `ScenarioQuiz` shows the candidates in a seeded order per
+    item, so position gives nothing away.
+  - Keep the correct answer about as long as the others. Its justification goes in
+    `explanation`, or length becomes the cue.
+  - No candidate carries its own verdict ("— irrelevant", "— a testable spec"). A candidate
+    may give its own reasoning, true or mistaken; the verdict belongs to the explanation.
+  - A computed demo's `note` says what is computed, what is authored and what is assumed, and
+    the island renders it.
 
 ## Commands
 
@@ -171,15 +189,16 @@ npm ci && npm run build                          # astro build + validate (LOS�
 python3 companion/tests/test_mini_eval.py        # and test_mini_rag / test_mini_agent / test_mini_prod
 python3 scripts/build_demo_data.py               # regenerate computed demo JSON
 python3 -m unittest discover -s scripts/freshness -v   # tests of both lints
-python3 scripts/freshness/known_false.py --baseline scripts/freshness/known_false_baseline.tsv
-python3 scripts/check_dated_names.py --baseline scripts/freshness/dated_names_baseline.tsv
+python3 scripts/freshness/known_false.py         # a statement already found false
+python3 scripts/check_dated_names.py             # a dated name outside <DatedCallout>
+python3 -m unittest discover -s scripts/research -v   # evidence-ledger tools
+python3 scripts/research/check_chapter_sources.py     # every cited URL is in the ledger
 ```
 
-Until Wave 1 lands, both lints run with a baseline of the existing chapters' known hits
-(`scripts/freshness/*_baseline.tsv`), and CI (`.github/workflows/fact-lint.yml`) runs them the same
-way. A new hit fails. A baseline entry that no longer occurs also fails, so the list can only shrink.
-For the name lint, `--shrink-baseline` lowers the counts; it never raises one. Wave 1 empties and
-deletes both baselines, and drops the `--baseline` flags from CI.
+CI (`.github/workflows/fact-lint.yml`) runs both lints, the ledger-tool tests and the citation
+check on every pull request, with no baseline: since Wave 1 corrected the June chapters, any hit
+fails. When you add a known-false row or a name row, run the two lints over the whole repository
+first: a new row can match old text in a guide you are not editing.
 
 ## Branches, commits, pull requests
 

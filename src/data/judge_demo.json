@@ -74,5 +74,5 @@
     }
   ],
   "position_flip_rate": 0.333,
-  "note": "A is the higher-quality answer in every pair. Watch the verdict."
+  "note": "The judge is mini_eval's simulated PairwiseJudge with a set position bias and length bonus, not a model; the answers and their quality scores are hand-written. A is the higher-quality answer in every pair."
 }

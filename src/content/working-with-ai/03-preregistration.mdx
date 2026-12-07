@@ -3,11 +3,13 @@ title: "Preregistration: commit the target before you prompt"
 slug: preregistration
 part: 4
 chapter: 3
-description: "Borrowed from science, where you register your hypothesis and analysis before seeing the data so the data can't rationalize you. In AI-assisted work the 'data' is the model's output: decide what 'right' means — the interface, the invariants, the tests — before you prompt, so the output is gated against a standard instead of becoming the standard. This is the durable, tool-version-proof skill: governance over automation, not prompt theater."
+description: "Borrowed from science, where you register your hypothesis and analysis before you know the outcome, so the data can't rationalize you. In AI-assisted work the 'data' is the model's output: decide what 'right' means — the interface, the invariants, the tests — before you prompt, so the output is gated against a standard instead of becoming the standard. This is the durable, tool-version-proof skill: governance over automation, not prompt theater."
 freshness: literature-survey
-last_verified: 2026-06-14
+volatility: stable-principle
+last_verified: 2026-12-07
 tags: [ai-assisted-coding, preregistration, testing, governance, evaluation]
-sources: []
+sources:
+  - { tier: T1, url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5856500/", label: "Nosek, Ebersole, DeHaven, Mellor — The preregistration revolution, PNAS 115(11) (2018)" }
 draft: false
 mode: tutorial
 target: transfer
@@ -15,20 +17,20 @@ ordering: problem-first
 commitment: long-lived
 paradigms: [default]
 research_debt_addressed: |
-  The design frontier of AI-assisted-coding assessment is "preregistration, not prompt
-  theater" — committing your theory (files, invariants, tests) before invoking the model,
-  which tests governance over automation rather than prompt fluency, and is durable across
-  tool and model versions. No public guide operationalizes it. This chapter does: the
-  science analogy (theory before data), exactly what to preregister, and why doing so is
+  This guide's thesis is preregistration, not prompt theater: commit your theory (files,
+  invariants, tests) before invoking the model. That shows governance over automation rather
+  than prompt fluency, and it is durable across tool and model versions. This chapter
+  operationalizes it: the science analogy (theory before data), exactly what to preregister, and why doing so is
   what makes later reading and verification tractable. It is the intellectual core of the
   guide.
 task_classes: [test-design, specification, governance]
 provenance:
-  ai_tools: ["Claude Opus 4.8 (Anthropic)"]
+  ai_tools: ["Claude Opus 4.8 (Anthropic)", "Claude Opus 5.5 (Anthropic)"]
   audit_history:
     - date: 2026-06-14
       type: authored
       file: src/content/working-with-ai/03-preregistration.mdx
+    - { date: 2026-12-07, type: corrected, file: src/content/working-with-ai/03-preregistration.mdx }
   citation_backstop: manual
 los:
   - id: WAI-3.1
@@ -83,23 +85,27 @@ output arrives fluent and complete-looking, so the pull to write confirmatory te
 stronger. The fix isn't more tests — it's *earlier* ones.
 </Pitfall>
 
-## Theory before data {/* anchor: theory-before-data */}
+## Theory before data
+{/* anchor: theory-before-data */}
 
 Science had this exact problem and named the cure. Given freedom to choose your hypothesis and
-analysis *after* seeing the data, you'll unconsciously fit a story to the noise — so rigorous
-fields **preregister**: you commit the hypothesis and the analysis plan before the data exists,
-and the data either confirms it or doesn't. The commitment removes your ability to rationalize.
+analysis *after* seeing the data, you'll unconsciously fit a story to the noise — the circular
+reasoning of generating a hypothesis from the data and then testing it on the same data. The
+cure is to **preregister**: commit the hypothesis and the analysis plan before you know the
+outcome, and the data either confirms it or doesn't (Nosek et al., 2018). The commitment limits
+your ability to rationalize.
 
 AI-assisted coding has the same structure with the roles relabeled. The model's output is the
 "data." If you decide what "right" means *after* seeing the output, the output anchors your
 judgment — it looks reasonable, so your standard quietly shrinks to "what it did." Preregistration
 flips the order: **decide the standard before you prompt**, and the output is measured against it
-instead of defining it. This is the single highest-leverage habit in the guide, because it's what
+instead of defining it. This is the habit the rest of the loop leans on, because it's what
 makes the *next* two stages — reading (Ch 5) and verification (Ch 6) — into checklists instead of
 vibes. You can't read "against the spec" or verify "against the gate" if the spec and the gate
 were written by the code.
 
-## What to preregister {/* anchor: what-to-preregister */}
+## What to preregister
+{/* anchor: what-to-preregister */}
 
 Preregistration is fast — a few minutes, not a design doc. You commit three things, in rough
 order of leverage:
@@ -118,23 +124,24 @@ case below:
 
 <ScenarioQuiz client:visible data={preregData} />
 
-The pattern: the best thing to preregister is the invariant that guards the failure mode the
-AI's fluent happy-path code is most likely to skip — ragged rows, double writes, the empty case.
+The pattern: the best thing to preregister is the invariant that guards the failure a happy-path
+implementation can skip — ragged rows, double writes, the empty case.
 
-## Preregistration as governance {/* anchor: governance */}
+## Preregistration as governance
+{/* anchor: governance */}
 
 Step back and name what this is. You are directing a fast, capable, occasionally
 confidently-wrong collaborator against a standard *you* set in advance, so its output is **gated,
 not trusted**. That is governance over automation — and it is the part of this skill that does not
 expire. Models change, tools change, the prompt syntax changes; "decide the standard before you
-delegate, then hold the output to it" survives every one of those changes. It is why this is the
-chapter the interview frontier actually targets: "preregistration, not prompt theater" is a test
-of whether you govern the tool or perform with it.
+delegate, then hold the output to it" survives every one of those changes. It is this guide's
+thesis in four words — preregistration, not prompt theater — and in an interview it shows
+whether you govern the tool or perform with it.
 
 The interview signal is a single sentence you can say out loud: *"Before I prompt, I'm committing
 these two invariants and a test for the empty case, so I'm checking its output against them rather
 than eyeballing it."* That sentence demonstrates rigor, gives the interviewer your standard to
-follow, and pre-empts the most common failure they're watching for.
+follow, and pre-empts the after-the-fact test they're watching for.
 
 <Practice id="preregister-a-limiter" difficulty={2}>
 Task: implement a rate limiter — at most N requests per time window, per user. **Before prompting**,

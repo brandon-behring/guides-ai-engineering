@@ -5,9 +5,11 @@ part: 1
 chapter: 4
 description: "A model can rank risk perfectly and still lie about probabilities — saying 90% on a batch it gets right 60% of the time. Discrimination vs calibration, reliability diagrams, ECE and Brier built in mini_eval, and why a calibrated probability is the product when a human acts on it."
 freshness: literature-survey
-last_verified: 2026-06-08
+volatility: stable-principle
+last_verified: 2026-12-07
 tags: [evaluation, calibration, reliability, probability]
-sources: []
+sources:
+  - { tier: T1, url: "https://arxiv.org/abs/1706.04599", label: "Guo et al. — On Calibration of Modern Neural Networks (arXiv 2017)" }
 draft: false
 mode: tutorial
 target: transfer
@@ -23,11 +25,12 @@ research_debt_addressed: |
 task_classes: [calibration, probability-quality]
 companion_modules: [mini-eval]
 provenance:
-  ai_tools: ["Claude Opus 4.8 (Anthropic)"]
+  ai_tools: ["Claude Opus 4.8 (Anthropic)", "Claude Opus 5.5 (Anthropic)"]
   audit_history:
     - date: 2026-06-08
       type: authored
       file: src/content/evaluation/04-calibration-reliability.mdx
+    - { date: 2026-12-07, type: corrected, file: src/content/evaluation/04-calibration-reliability.mdx }
   citation_backstop: manual
 los:
   - id: EVAL-4.1
@@ -82,7 +85,8 @@ policy in the group — and AUC 0.95 is, as the saying goes, a marketing asset, 
 production-ready model.
 </Pitfall>
 
-## Two different questions {/* anchor: cal-rank-vs-calibrate */}
+## Two different questions
+{/* anchor: cal-rank-vs-calibrate */}
 
 A probabilistic classifier is judged on two independent axes:
 
@@ -97,7 +101,8 @@ depends on how the output is used** (Chapter 1): a queue that only needs orderin
 can ignore calibration; a price, a risk a doctor acts on, or a confidence used to
 *route* (auto-resolve vs escalate) lives or dies by it.
 
-## Measuring the gap {/* anchor: cal-ece-brier */}
+## Measuring the gap
+{/* anchor: cal-ece-brier */}
 
 Bin predictions by their stated probability; in each bin compare the **mean
 confidence** to the **empirical accuracy** (how often the event actually happened).
@@ -132,8 +137,8 @@ same direction — which is exactly the shape you'll see below: the curve saggin
 
 ## See it
 
-Two models on the same outcomes: one calibrated, one overconfident (same ranking,
-sharpened probabilities). **Predict**: for the overconfident model, will its 0.9-bin
+Two models on the same outcomes: one calibrated, one overconfident (nearly the same
+ranking, sharpened probabilities). **Predict**: for the overconfident model, will its 0.9-bin
 sit on the diagonal, above it, or below?
 
 <ReliabilityExplorer client:visible data={calibrationData} />
@@ -141,16 +146,21 @@ sit on the diagonal, above it, or below?
 Now *explain* the picture. The calibrated model's bins hug the diagonal (ECE near
 0.02); the overconfident model bows **below** the line at high confidence — when it
 says 0.9 the event happens far less often — and its ECE is several times worse,
-even though both models rank identically and have nearly the same Brier score.
+even though both models rank nearly the same way and have nearly the same Brier score.
 Brier blends calibration and discrimination; **ECE isolates the calibration gap**,
 which is why you report both.
 
-<NoteBox title="The fix is usually cheap">
-Overconfidence rarely means retraining. **Temperature scaling** (divide the logits
-by a single learned scalar $T$ — here $T>1$, softening an overconfident model) or **Platt scaling** fits one or
-two parameters on a held-out set and pulls the curve back to the diagonal — without
-touching the ranking. Calibrate *after* you're happy with discrimination, on data
-the model didn't train on.
+<NoteBox title="The fix is often cheap">
+For a classifier that outputs logits, overconfidence often needs no retraining.
+**Platt scaling** fits a logistic curve to the scores; **temperature scaling** is its
+one-parameter variant (divide the logits by a single learned scalar $T$ — here $T>1$,
+softening an overconfident model). Guo et al. (2017) found modern neural networks
+poorly calibrated and temperature scaling surprisingly effective on most of the image
+and document classification datasets they tested. Either fits one or two parameters
+on a held-out set and pulls the curve toward the diagonal without touching the
+ranking. Calibrate *after* you're happy with discrimination, on data the model didn't
+train on. An LLM's stated confidence ("I'm 90% sure") has no logits to rescale; check
+it with the same reliability diagram before you trust it.
 </NoteBox>
 
 <Practice id="cal-diagnose" difficulty={2}>
@@ -174,8 +184,8 @@ Either way, AUC was the wrong place to look.
 
 ## How this is graded
 
-- **Technical Correctness** — you separate discrimination from calibration and know
-  AUC says nothing about the latter; you can define ECE and Brier.
+- **Technical Correctness** — the weighted dimension here: you separate
+  discrimination from calibration and know AUC says nothing about the latter; you can define ECE and Brier.
 - **Trade-off Awareness** — you tie *which* axis matters to how the output is used,
   and you know calibration is a post-hoc fit, not a reason to retrain.
 - **Evaluation Rigor** — you reach for a reliability diagram + ECE, not a single
@@ -186,8 +196,8 @@ Either way, AUC was the wrong place to look.
 
 ### Industry variation
 
-- **Insurance / lending** — the probability *is* the price; calibration and fairness
-  are first-class, often audited, metrics.
+- **Insurance / lending** — the probability *is* the price, so calibration and
+  fairness are first-class metrics.
 - **Healthcare** — a risk a clinician acts on must be calibrated *and* recall-heavy;
   an overconfident screen is dangerous in both directions.
 - **Routing / agents** — a confidence used to auto-resolve vs escalate must be

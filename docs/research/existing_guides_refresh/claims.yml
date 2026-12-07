@@ -1,0 +1,2224 @@
+# Perishable claims the guides make or must correct, each with verbatim excerpts of cached pages.
+# Edit this file; then run: python3 scripts/research/build_ledger.py docs/research/existing_guides_refresh
+# (writes evidence_ledger.yml + claim_graph.jsonl), then /citation-audit on this folder.
+# Chapter ids are <guide>/<file stem>. CORRECTIONS.md entries are named in `family` as cNN.
+# Excerpts are byte-exact spans of the CACHED text, so inline markup is kept as captured
+# (vendor pages set parameter names in <code>...</code>). CORRECTIONS.md quotes the visible text.
+
+schema_version: 1
+topic: existing_guides_refresh
+claims:
+  - id: claim_swebv_stopped_reporting
+    text: "OpenAI stopped reporting SWE-bench Verified scores and recommended that other model developers stop too."
+    family: benchmarks c1 c11
+    chapters: [evaluation/08-benchmark-literacy]
+    evidence:
+      - url: https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/
+        excerpt: "This is why we have stopped reporting SWE-bench Verified scores, and we recommend that other model developers do so too."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+  - id: claim_swebv_flawed_tests
+    text: "OpenAI audited a 27.6% subset of SWE-bench Verified, problems that models often failed to solve, and found that at least 59.4% of the audited problems have flawed test cases."
+    family: benchmarks c1
+    chapters: [evaluation/08-benchmark-literacy, evaluation/06-reference-based-vs-free]
+    evidence:
+      - url: https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/
+        excerpt: "We audited a 27.6% subset of the dataset that models often failed to solve"
+        occurrence: 1
+        source_type: blog
+        source_quality: official
+      - url: https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/
+        excerpt: "at least 59.4% of the audited problems have flawed test cases"
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+  - id: claim_swebench_pro_v2_repaired
+    text: "SWE-Bench Pro V2 repaired or retired 480 of the 731 tasks."
+    family: benchmarks c1
+    chapters: [evaluation/08-benchmark-literacy]
+    evidence:
+      - url: https://arxiv.org/abs/2610.24206
+        excerpt: "repaired or retired 480 of the 731 tasks"
+        occurrence: 1
+        source_type: paper
+        source_quality: primary
+  - id: claim_sampling_params_effort
+    text: "Anthropic, OpenAI and Google each set a reasoning model's depth with an effort or thinking level (Anthropic's effort parameter, OpenAI's reasoning.effort, Gemini's default thinking level). Anthropic's API version 2026-10-21 rejects temperature, top_p and top_k with a 400 error; OpenAI says to omit temperature in Responses requests to its latest model; and starting with Gemini 3.6 Flash and Gemini 3.5 Flash-Lite, Google deprecates the sampling parameters and its API ignores them."
+    family: sampling c2
+    chapters: [llm-app-engineering/04-rag-end-to-end, evaluation/05-data-integrity]
+    evidence:
+      - url: https://platform.claude.com/docs/en/api/versioning
+        excerpt: 'The <code>temperature</code>, <code>top_p</code>, and <code>top_k</code> request parameters are removed. A request that sends any of them returns a 400 error on every model.'
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/api/versioning
+        excerpt: 'Migrating to API version 2026-10-21</a> shows how to upgrade.'
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/build-with-claude/effort
+        excerpt: "Control how many tokens Claude uses when responding with the effort parameter, trading off between response thoroughness and token efficiency."
+        occurrence: 4
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/latest-model
+        excerpt: 'Use <code>reasoning.effort</code> in Responses or <code>reasoning_effort</code> in Chat Completions.'
+        source_type: api
+        source_quality: official
+      - url: https://aistudio.google.com/docs/whats-new-gemini-3.6
+        excerpt: "Starting with Gemini 3.6 Flash and Gemini 3.5 Flash-Lite, the following API changes apply to these models and all future Gemini model releases."
+        source_type: api
+        source_quality: official
+      - url: https://aistudio.google.com/docs/whats-new-gemini-3.6
+        excerpt: "| Model | Model ID | Default thinking level | Pricing | Description |"
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/latest-model
+        excerpt: 'For Responses requests, omit <code>temperature</code>, <code>top_p</code>, and <code>top_logprobs</code>'
+        source_type: api
+        source_quality: official
+      - url: https://aistudio.google.com/docs/whats-new-gemini-3.6
+        excerpt: '**Sampling parameter deprecation**: `temperature`, `top_p`, and `top_k` are deprecated. The API ignores these parameters and returns an error in future model generations.'
+        source_type: api
+        source_quality: official
+  - id: claim_mcp_current_revision
+    text: "The current MCP protocol version is 2026-07-28, and that revision made MCP stateless by removing the initialize handshake."
+    family: mcp c3
+    chapters: [llm-app-engineering/08-agents-tool-use]
+    evidence:
+      - url: https://modelcontextprotocol.io/specification/versioning
+        excerpt: 'The <strong>current</strong> protocol version is <a href="/specification/2026-07-28/" class="link"><strong>2026-07-28</strong></a>.'
+        source_type: standard
+        source_quality: official
+      - url: https://modelcontextprotocol.io/specification/2026-07-28/changelog
+        excerpt: 'Make MCP stateless: remove the <code>initialize</code>/<code>notifications/initialized</code> handshake.'
+        source_type: standard
+        source_quality: official
+  - id: claim_mcp_deprecated_not_removed
+    text: "MCP 2026-07-28 deprecated Roots, Sampling and Logging, which remain functional for a deprecation window of at least twelve months; Dynamic Client Registration remains available."
+    family: mcp c13
+    chapters: [llm-app-engineering/08-agents-tool-use]
+    evidence:
+      - url: https://modelcontextprotocol.io/specification/2026-07-28/changelog
+        excerpt: "These features remain fully functional during the deprecation window"
+        occurrence: 1
+        source_type: standard
+        source_quality: official
+      - url: https://modelcontextprotocol.io/specification/2026-07-28/changelog
+        excerpt: "a minimum\ntwelve-month deprecation window"
+        source_type: standard
+        source_quality: official
+      - url: https://modelcontextprotocol.io/specification/2026-07-28/changelog
+        excerpt: "It remains available for backwards compatibility with authorization servers that do\nnot support Client ID Metadata Documents."
+        source_type: standard
+        source_quality: official
+  - id: claim_anthropic_team_coding_phaseout
+    text: "A newsletter interview with an Anthropic engineer reports that the engineer's team phased out the coding interview after strong candidates kept failing it, and is experimenting with interviews conducted together with coding agents. It describes one team."
+    family: interview-loops c9
+    chapters: []
+    evidence:
+      - url: https://newsletter.pragmaticengineer.com/p/how-anthropic-builds-software-in
+        excerpt: "Katelyn’s team phased out the coding interview after strong candidates kept failing it."
+        occurrence: 1
+        source_type: blog
+        source_quality: secondary
+      - url: https://newsletter.pragmaticengineer.com/p/how-anthropic-builds-software-in
+        excerpt: "In the absence of a set replacement, the team is actively experimenting with interviews conducted together with coding agents."
+        occurrence: 1
+        source_type: blog
+        source_quality: secondary
+  - id: claim_anthropic_team_level
+    text: "Anthropic's interview changes are team-level: one hiring manager stopped asking candidates to do coding interviews, while Anthropic's published candidate guidance still says no AI assistance unless indicated."
+    family: interview-loops c9
+    chapters: [llm-app-engineering/12-interview-craft-transfer]
+    evidence:
+      - url: https://felixrieseberg.com/hunger-beats-tenure-advice-for-junior-engineers/
+        excerpt: "As a hiring manager at Anthropic, I stopped asking candidates to do them."
+        source_type: blog
+        source_quality: primary
+      - url: https://www.anthropic.com/candidate-ai-guidance
+        excerpt: "This is all you–no AI assistance unless we indicate otherwise."
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+  - id: claim_google_pilot_not_rollout
+    text: "Secondary reports say Google expanded its AI-assisted interview pilot, but Google has not described it as a completed company-wide rollout."
+    family: interview-loops c10
+    chapters: [working-with-ai/01-what-interviewers-test, llm-app-engineering/12-interview-craft-transfer]
+    evidence:
+      - url: https://www.tekedia.com/google-expands-ai-powered-hiring-tests-making-ai-fluency-mandatory-for-software-engineers/
+        excerpt: "Google has not described the programme as a completed company-wide rollout"
+        source_type: blog
+        source_quality: secondary
+  - id: claim_greenhouse_us_63
+    text: "In Greenhouse's survey, nearly two-thirds of US job seekers (63%) say they have already experienced an AI interview."
+    family: interview-loops c12
+    chapters: []
+    evidence:
+      - url: https://www.greenhouse.com/blog/2026-candidate-ai-interview-report
+        excerpt: "nearly two-thirds of US job seekers (63%) say they’ve already experienced one."
+        source_type: vendor
+        source_quality: primary
+  - id: claim_forced_tool_choice_opus
+    text: "On Claude Opus 5.5, forcing a tool call with tool_choice any or tool is rejected, while Claude's tool-use docs say Haiku 5.5, a model with thinking on by default, accepts forced tool use."
+    family: tool-use c14
+    chapters: [llm-app-engineering/01-prompt-engineering-discipline]
+    evidence:
+      - url: https://platform.claude.com/docs/en/models/opus-5-5/migration-guide
+        excerpt: 'Forcing a tool call with <code>{&quot;type&quot;: &quot;any&quot;}</code> or <code>{&quot;type&quot;: &quot;tool&quot;, &quot;name&quot;: &quot;...&quot;}</code> is rejected.'
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/implement-tool-use.md
+        excerpt: "models with thinking on by default, such as Claude Opus 5 and Claude Haiku 5.5, accept it"
+        source_type: api
+        source_quality: official
+  - id: claim_metr_doubling
+    text: "METR estimates time horizons doubling roughly every 3.61 months (95% CI 2.08-4.94). For tasks scored higher than any human had reached in its data, it extrapolated how long humans would need; it calls those estimates quite speculative, and finds the trends fairly robust to them."
+    family: agents c15
+    chapters: []
+    evidence:
+      - url: https://metr.org/blog/2026-11-20-q4-2026-capability-update/
+        excerpt: "time horizons are doubling roughly every 3.61 months (95% CI 2.08-4.94), or 110 days"
+        source_type: blog
+        source_quality: primary
+      - url: https://metr.org/blog/2026-11-20-q4-2026-capability-update/
+        excerpt: "Overall, we consider these estimates quite speculative."
+        source_type: blog
+        source_quality: primary
+      - url: https://metr.org/blog/2026-11-20-q4-2026-capability-update/
+        excerpt: "we find the trends are fairly robust"
+        source_type: blog
+        source_quality: primary
+      - url: https://metr.org/blog/2026-11-20-q4-2026-capability-update/
+        excerpt: "For some tasks, we wanted difficulty estimates for scores higher than any human had reached in the data we relied on."
+        source_type: blog
+        source_quality: primary
+  - id: claim_price_tier_ratio_80x
+    text: "In Anthropic's and OpenAI's current lineups (Anthropic's latest-models table; the flagship and the cost-sensitive model OpenAI's models page recommends) the top model lists at $8 / $40 per million input / output tokens and the low-cost model at $0.10 / $0.50 (standard rate, short prompts): an 80x ratio. Both price lists also carry older and specialised models outside that range."
+    family: cost c4
+    chapters: [production-ai-systems/04-cost-engineering, llm-app-engineering/07-rag-in-production, production-ai-systems/10-self-host-vs-api]
+    evidence:
+      - url: https://platform.claude.com/docs/en/about-claude/pricing.md
+        excerpt: "| Claude Fable 5.2 | $8 / MTok | $10 / MTok | $16 / MTok | $0.20 / MTok<sup>1</sup> | $40 / MTok |"
+        source_type: vendor
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/about-claude/pricing.md
+        excerpt: "| Claude Haiku 5.5 (for prompts up to 100,000 tokens) | $0.10 / MTok | $0.125 / MTok | $0.20 / MTok | $0.01 / MTok | $0.50 / MTok |"
+        source_type: vendor
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/pricing.md
+        excerpt: "| gpt-6.2-astra | $8.00 | $40.00 | $0.40 | $10.00 | $20.00 |"
+        occurrence: 1
+        source_type: vendor
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/pricing.md
+        excerpt: "| gpt-6-luna | $0.10 | $0.50 | $0.01 | $0.125 | $0.25 |"
+        occurrence: 1
+        source_type: vendor
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/about-claude/models/overview.md
+        excerpt: "| Feature | Claude Fable 5.2 | Claude Opus 5.5 | Claude Sonnet 5.5 | Claude Haiku 5.5 |"
+        source_type: vendor
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/about-claude/models/overview.md
+        excerpt: "| [Pricing](https://platform.claude.com/docs/en/about-claude/pricing) | $8 / input MTok, $40 / output MTok | $4 / input MTok, $20 / output MTok | $2 / input MTok, $10 / output MTok | From $0.10 / input MTok, From $0.50 / output MTok |"
+        source_type: vendor
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/models
+        excerpt: "use <span data-catalogue-slot=\"main\"><a href=\"/api/docs/models/gpt-6.2-astra\" class=\"_TextLink_ssta1_1\" data-underline=\"always\">GPT-6.2 Astra</a></span>, our flagship model for complex reasoning and coding"
+        source_type: vendor
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/models
+        excerpt: "or <span data-catalogue-slot=\"cost\"><a href=\"/api/docs/models/gpt-6-luna\" class=\"_TextLink_ssta1_1\" data-underline=\"always\">GPT-6 Luna</a></span> for cost-sensitive, high-volume workloads"
+        source_type: vendor
+        source_quality: official
+  - id: claim_prompt_cache_pricing
+    text: "Prompt-cache reads are billed at a small fraction of the base input rate (0.025x to 0.1x at Anthropic; 5% to 10% on OpenAI's flagship and cost-sensitive models), and a short-lived cache write at 1.25x base input at both."
+    family: cost caching
+    chapters: [production-ai-systems/04-cost-engineering, llm-app-engineering/07-rag-in-production]
+    evidence:
+      - url: https://platform.claude.com/docs/en/about-claude/pricing.md
+        excerpt: "| 5-minute cache write | 1.25x base input price | Cache valid for 5 minutes |"
+        source_type: vendor
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/about-claude/pricing.md
+        excerpt: "| Claude Fable 5.2 and Claude Mythos 5.2 | 0.025x | $0.20 USD |"
+        source_type: vendor
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/about-claude/pricing.md
+        excerpt: "| Claude Opus 5.5 | 0.05x | $0.20 USD |"
+        source_type: vendor
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/about-claude/pricing.md
+        excerpt: "| All other models | 0.1x |"
+        source_type: vendor
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/pricing.md
+        excerpt: "| gpt-6.2-astra | $8.00 | $40.00 | $0.40 | $10.00 | $20.00 |"
+        occurrence: 1
+        source_type: vendor
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/pricing.md
+        excerpt: "| gpt-6-luna | $0.10 | $0.50 | $0.01 | $0.125 | $0.25 |"
+        occurrence: 1
+        source_type: vendor
+        source_quality: official
+  - id: claim_reasoning_billed_as_output
+    text: "Reasoning (thinking) tokens are billed as output tokens at Anthropic, OpenAI and Google; Anthropic and OpenAI bill them even when the reasoning itself is not returned."
+    family: cost reasoning
+    chapters: [production-ai-systems/04-cost-engineering, production-ai-systems/10-self-host-vs-api]
+    evidence:
+      - url: https://developers.openai.com/api/docs/guides/reasoning
+        excerpt: "are billed as <a href=\"https://openai.com/api/pricing\">output\ntokens"
+        source_type: api
+        source_quality: official
+      - url: https://ai.google.dev/gemini-api/docs/thinking
+        excerpt: "response pricing is the sum of output\ntokens and thinking tokens"
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/build-with-claude/thinking.md
+        excerpt: "the tokens Claude spends reasoning are billed as output tokens, even when the thinking text isn’t returned to you"
+        source_type: api
+        source_quality: official
+
+  - id: claim_reasoning_carryover_varies
+    text: "Whether a model's earlier reasoning is sent back as context on later turns differs by model; OpenAI changed the default with GPT-5.6."
+    family: agents context
+    chapters: [production-ai-systems/04-cost-engineering, production-ai-systems/01-deploying-ai-safely]
+    evidence:
+      - url: https://developers.openai.com/api/docs/guides/reasoning
+        excerpt: "GPT-5.6 models instead default to rendering available reasoning from earlier turns"
+        source_type: api
+        source_quality: official
+  - id: claim_gqa_definition
+    text: "Grouped-query attention uses more than one but fewer key-value heads than query heads, shrinking the KV cache by the ratio of the two."
+    family: serving kv-cache
+    chapters: [production-ai-systems/03-throughput-levers]
+    evidence:
+      - url: https://arxiv.org/abs/2305.13245
+        excerpt: "introduce grouped-query attention (GQA), a generalization of multi-query attention which uses an intermediate (more than one, less than number of query heads) number of key-value heads"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+  - id: claim_llama3_8b_shape
+    text: "The Llama 3 8B model has 32 layers, model dimension 4,096, 32 attention heads and 8 key/value heads (grouped-query attention)."
+    family: serving kv-cache
+    chapters: [production-ai-systems/03-throughput-levers]
+    evidence:
+      - url: https://arxiv.org/html/2407.21783
+        excerpt: "Layers</td>\n<td id=\"S3.T3.3.2.2\" class=\"ltx_td ltx_align_center ltx_border_t\">32</td>\n<td id=\"S3.T3.3.2.3\" class=\"ltx_td ltx_align_center ltx_border_t\">80</td>\n<td id=\"S3.T3.3.2.4\" class=\"ltx_td ltx_align_center ltx_border_t\">126</td></tr>\n<tr id=\"S3.T3.3.3\" class=\"ltx_tr\">\n<td id=\"S3.T3.3.3.1\" class=\"ltx_td ltx_align_left ltx_border_r\">Model Dimension</td>\n<td id=\"S3.T3.3.3.2\" class=\"ltx_td ltx_align_center\">4,096"
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/html/2407.21783
+        excerpt: "Attention Heads</td>\n<td id=\"S3.T3.3.5.2\" class=\"ltx_td ltx_align_center\">32</td>\n<td id=\"S3.T3.3.5.3\" class=\"ltx_td ltx_align_center\">64</td>\n<td id=\"S3.T3.3.5.4\" class=\"ltx_td ltx_align_center\">128</td></tr>\n<tr id=\"S3.T3.3.6\" class=\"ltx_tr\">\n<td id=\"S3.T3.3.6.1\" class=\"ltx_td ltx_align_left ltx_border_r\">Key/Value Heads</td>\n<td id=\"S3.T3.3.6.2\" class=\"ltx_td ltx_align_center\">8</td>\n<td id=\"S3.T3.3.6.3\" class=\"ltx_td ltx_align_center\">8</td>\n<td id=\"S3.T3.3.6.4\" class=\"ltx_td ltx_align_center\">8"
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/html/2407.21783
+        excerpt: "grouped query attention"
+        source_type: paper
+        source_quality: primary
+  - id: claim_mla_kv_reduction
+    text: "DeepSeek-V2, the paper that introduced multi-head latent attention, reports a KV cache 93.3% smaller than DeepSeek 67B's; the comparison is between the two models, which differ in more than attention."
+    family: serving kv-cache
+    chapters: [production-ai-systems/03-throughput-levers]
+    evidence:
+      - url: https://arxiv.org/abs/2405.04434
+        excerpt: "Compared with DeepSeek 67B, DeepSeek-V2 achieves"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2405.04434
+        excerpt: "reduces the KV cache by 93.3%"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2405.04434
+        excerpt: "Multi-head Latent Attention (MLA)"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+  - id: claim_pagedattention_waste
+    text: "PagedAttention (vLLM) manages the KV cache in pages and reports near-zero waste in KV cache memory."
+    family: serving kv-cache
+    chapters: [production-ai-systems/03-throughput-levers]
+    evidence:
+      - url: https://arxiv.org/abs/2309.06180
+        excerpt: "near-zero waste in KV cache memory"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+  - id: claim_pass_hat_k
+    text: "tau-bench introduced pass^k, which measures whether an agent succeeds on all k trials of a task, and found agents quite inconsistent (pass^8 below 25% in retail)."
+    family: agent-eval
+    chapters: [evaluation/10-agentic-task-eval]
+    evidence:
+      - url: https://arxiv.org/abs/2406.12045
+        excerpt: "We also propose a new metric (pass^k) to evaluate the reliability of agent behavior over multiple trials."
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2406.12045
+        excerpt: "are quite inconsistent (pass^8 &lt;25% in retail)"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+  - id: claim_swebench_pro_v2_saturation
+    text: "On the 642 SWE-Bench Pro V2 tasks frontier agents resolve up to 99.4%; a 51-task Hard split spreads systems from 52.9% to 98.0%."
+    family: benchmarks
+    chapters: [evaluation/08-benchmark-literacy]
+    evidence:
+      - url: https://arxiv.org/abs/2610.24206
+        excerpt: "On the 642 V2 tasks frontier agents resolve up to 99.4% while other systems stay clearly separated, and a 51-task Hard split spreads systems from 52.9% to 98.0%."
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+  - id: claim_lost_in_the_middle
+    text: "Model performance can degrade when relevant information sits in the middle of a long context rather than at its beginning or end."
+    family: long-context
+    chapters: [llm-app-engineering/02-retrieval-101, llm-app-engineering/00-why-llm-app-engineering]
+    evidence:
+      - url: https://arxiv.org/abs/2307.03172
+        excerpt: "significantly degrades when models must access relevant information in the middle of long contexts, even for explicitly long-context models"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+  - id: claim_ruler_effective_context
+    text: "Models that pass the vanilla needle-in-a-haystack test still drop sharply on harder long-context tasks as length grows; RULER evaluated 17 long-context models, all claiming 32K tokens or more, and found that only half held up at 32K."
+    family: long-context
+    chapters: [llm-app-engineering/02-retrieval-101, llm-app-engineering/00-why-llm-app-engineering]
+    evidence:
+      - url: https://arxiv.org/abs/2404.06654
+        excerpt: "Despite achieving nearly perfect accuracy in the vanilla NIAH test, almost all models exhibit large performance drops as the context length increases."
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2404.06654
+        excerpt: "only half of them can maintain satisfactory performance at the length of 32K"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2404.06654
+        excerpt: "We evaluate 17 long-context LMs with 13 representative tasks in RULER."
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+  - id: claim_wai_anthropic_ai_unless_indicated
+    text: "Anthropic's candidate guidance (last updated 2025-07-10) says live interviews and take-home assessments are done without AI assistance unless Anthropic indicates otherwise, and gives 'You may use Claude for this coding challenge' as an example of saying so."
+    family: interview-loops c9
+    chapters: [working-with-ai/00-why-working-with-ai, llm-app-engineering/12-interview-craft-transfer]
+    evidence:
+      - url: https://www.anthropic.com/candidate-ai-guidance
+        excerpt: "This is all you–no AI assistance unless we indicate otherwise."
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://www.anthropic.com/candidate-ai-guidance
+        excerpt: "Complete these without Claude unless we indicate otherwise."
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://www.anthropic.com/candidate-ai-guidance
+        excerpt: "You may use Claude for this coding challenge"
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+  - id: claim_wai_google_75_new_code
+    text: "Google's CEO wrote in April 2026 that 75% of all new code at Google is AI-generated and approved by engineers, up from 50% the previous fall."
+    family: interview-loops c6
+    chapters: [working-with-ai/00-why-working-with-ai]
+    evidence:
+      - url: https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/cloud-next-2026-sundar-pichai/
+        excerpt: "Today, 75% of all new code at Google is now AI-generated and approved by engineers, up from 50% last fall."
+        occurrence: 1
+        source_type: vendor
+        source_quality: official
+  - id: claim_wai_canva_ai_expected
+    text: "Canva expects backend, machine-learning and frontend engineering candidates to use AI tools in its technical interviews, and redesigned its questions to be more complex, ambiguous and realistic, so that they cannot be solved with a single prompt."
+    family: interview-loops
+    chapters: [working-with-ai/04-strategic-prompting, working-with-ai/01-what-interviewers-test, llm-app-engineering/12-interview-craft-transfer]
+    evidence:
+      - url: https://canva.dev/blog/engineering/yes-you-can-use-ai-in-our-interviews
+        excerpt: "we now expect Backend,\nMachine Learning and Frontend engineering candidates to use AI tools"
+        occurrence: 1
+        source_type: blog
+        source_quality: official
+      - url: https://canva.dev/blog/engineering/yes-you-can-use-ai-in-our-interviews
+        excerpt: "we redesigned our questions to be more complex, ambiguous, and realistic"
+        occurrence: 1
+        source_type: blog
+        source_quality: official
+      - url: https://canva.dev/blog/engineering/yes-you-can-use-ai-in-our-interviews
+        excerpt: "be solved with a\nsingle prompt; they require iterative thinking, requirement clarification, and good decision-making"
+        occurrence: 1
+        source_type: blog
+        source_quality: official
+  - id: claim_wai_canva_assesses
+    text: "Canva's AI-assisted interview evaluates, among other questions, how well candidates break down complex, ambiguous requirements and whether they can identify and fix issues in AI-generated code; Canva calls reading, understanding and improving AI-generated code a critical skill."
+    family: interview-loops c8
+    chapters: [working-with-ai/01-what-interviewers-test, working-with-ai/05-reading-ai-code]
+    evidence:
+      - url: https://canva.dev/blog/engineering/yes-you-can-use-ai-in-our-interviews
+        excerpt: "How well do they break down complex, ambiguous requirements?"
+        occurrence: 1
+        source_type: blog
+        source_quality: official
+      - url: https://canva.dev/blog/engineering/yes-you-can-use-ai-in-our-interviews
+        excerpt: "Can they identify and fix issues in AI-generated code?"
+        occurrence: 1
+        source_type: blog
+        source_quality: official
+      - url: https://canva.dev/blog/engineering/yes-you-can-use-ai-in-our-interviews
+        excerpt: "With AI tools generating initial code, a critical skill is\nthe ability to read, understand, and improve that code."
+        occurrence: 1
+        source_type: blog
+        source_quality: official
+      - url: https://canva.dev/blog/engineering/yes-you-can-use-ai-in-our-interviews
+        excerpt: "engineering work involves far more code reading and comprehension than writing code from\nscratch"
+        occurrence: 1
+        source_type: blog
+        source_quality: official
+  - id: claim_wai_jane_street_campus_trial
+    text: "Jane Street began trialing new interview kinds in its campus onsites in summer 2026, focused on software design, verifying the quality, structure and intention of code, and using LLMs to produce code; most of its rounds remain traditional coding interviews without LLM assistance. It says that as generating code has become arguably cheaper than ever, other parts of the job have come to matter even more, among them making sure what got built is actually correct."
+    family: interview-loops
+    chapters: [working-with-ai/01-what-interviewers-test]
+    evidence:
+      - url: https://blog.janestreet.com/software-engineering-interviews-are-changing-a-little/
+        excerpt: "So this summer we started trialing some new kinds of interviews in our onsites for campus\ncandidates."
+        occurrence: 1
+        source_type: blog
+        source_quality: official
+      - url: https://blog.janestreet.com/software-engineering-interviews-are-changing-a-little/
+        excerpt: "on verifying the quality, structure, and intention of code, and on\nusing LLMs to produce code"
+        occurrence: 1
+        source_type: blog
+        source_quality: official
+      - url: https://blog.janestreet.com/software-engineering-interviews-are-changing-a-little/
+        excerpt: "Most rounds will continue to be traditional coding\ninterviews, conducted without LLM assistance."
+        occurrence: 1
+        source_type: blog
+        source_quality: official
+      - url: https://blog.janestreet.com/software-engineering-interviews-are-changing-a-little/
+        excerpt: "other parts of the job have come to matter even more: taste about what to build, choosing\nabstractions that last, and making sure what got built is actually correct"
+        occurrence: 1
+        source_type: blog
+        source_quality: official
+      - url: https://blog.janestreet.com/software-engineering-interviews-are-changing-a-little/
+        excerpt: "As generating code has become arguably cheaper than ever"
+        occurrence: 1
+        source_type: blog
+        source_quality: official
+  - id: claim_wai_google_code_comprehension_pilot
+    text: "A secondary report (Tekedia, 2026-10-20, citing documents reviewed by Business Insider) says Google's updated hiring framework includes a new code-comprehension interview in which candidates can use Gemini as an assistant, and that Google says the changes remain part of a pilot."
+    family: interview-loops c10
+    chapters: [working-with-ai/01-what-interviewers-test, llm-app-engineering/12-interview-craft-transfer]
+    evidence:
+      - url: https://www.tekedia.com/google-expands-ai-powered-hiring-tests-making-ai-fluency-mandatory-for-software-engineers/
+        excerpt: "updated hiring framework includes a new “code comprehension” interview designed to assess"
+        occurrence: 1
+        source_type: blog
+        source_quality: secondary
+      - url: https://www.tekedia.com/google-expands-ai-powered-hiring-tests-making-ai-fluency-mandatory-for-software-engineers/
+        excerpt: "Candidates can use Gemini as an assistant during the interview"
+        occurrence: 1
+        source_type: blog
+        source_quality: secondary
+      - url: https://www.tekedia.com/google-expands-ai-powered-hiring-tests-making-ai-fluency-mandatory-for-software-engineers/
+        excerpt: "the changes remain part of a pilot programme"
+        occurrence: 1
+        source_type: blog
+        source_quality: secondary
+  - id: claim_wai_preregistration_definition
+    text: "Preregistration of an analysis plan commits to the analytic steps without advance knowledge of the outcomes; it guards against the circular reasoning of generating a hypothesis from data and then testing it on the same data (Nosek et al., PNAS 2018)."
+    family: methods
+    chapters: [working-with-ai/03-preregistration]
+    evidence:
+      - url: https://pmc.ncbi.nlm.nih.gov/articles/PMC5856500/
+        excerpt: "Preregistration of an analysis plan is committing to analytic steps without advance knowledge of the research outcomes."
+        occurrence: 1
+        source_type: paper
+        source_quality: primary
+      - url: https://pmc.ncbi.nlm.nih.gov/articles/PMC5856500/
+        excerpt: "generating a hypothesis based on observing data, and then evaluating the validity of the hypothesis based on the same data"
+        occurrence: 1
+        source_type: paper
+        source_quality: primary
+  - id: claim_wai_ai_assistant_overconfidence
+    text: "In a user study (Perry et al., CCS 2023), participants with access to an AI code assistant wrote significantly less secure code than those without, and were more likely to believe they had written secure code; participants who trusted the AI less and engaged more with their prompts produced code with fewer vulnerabilities."
+    family: human-factors
+    chapters: [working-with-ai/05-reading-ai-code]
+    evidence:
+      - url: https://arxiv.org/abs/2211.03622
+        excerpt: "wrote significantly less secure code than those without access"
+        occurrence: 1
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2211.03622
+        excerpt: "participants with access to an AI assistant were more likely to believe they wrote secure code than those without access to the AI assistant"
+        occurrence: 1
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2211.03622
+        excerpt: "participants who trusted the AI less and engaged more with the language and format of their prompts"
+        occurrence: 1
+        source_type: paper
+        source_quality: primary
+  # --- Ch 4: calibration ---
+  - id: claim_eval_temperature_scaling
+    text: "Guo et al. (2017) found modern neural networks poorly calibrated and, on image and document classification datasets, found temperature scaling (a single-parameter variant of Platt scaling) surprisingly effective on most datasets."
+    family: calibration
+    chapters: [evaluation/04-calibration-reliability]
+    evidence:
+      - url: https://arxiv.org/abs/1706.04599
+        excerpt: "We discover that modern neural networks, unlike those from a decade ago, are poorly calibrated."
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/1706.04599
+        excerpt: "temperature scaling -- a single-parameter variant of Platt Scaling -- is surprisingly effective at calibrating predictions"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+  # --- Ch 6: reference metrics, verifiers ---
+  - id: claim_eval_neural_mt_metrics
+    text: "The WMT22 Metrics Shared Task (English-German, English-Russian, Chinese-English) found neural learned metrics superior and overlap metrics such as BLEU and chrF poorly correlated with human ratings; COMET is one such learned metric."
+    family: reference-metrics
+    chapters: [evaluation/06-reference-based-vs-free]
+    evidence:
+      - url: https://aclanthology.org/2022.wmt-1.2/
+        excerpt: "The results demonstrate the superiority of neural-based learned metrics and demonstrate again that overlap metrics like Bleu, spBleu or chrf correlate poorly with human ratings."
+        occurrence: 1
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2009.09025
+        excerpt: "obtains new state-of-the-art levels of correlation with human judgements"
+        occurrence: 4
+        source_type: paper
+        source_quality: primary
+  - id: claim_eval_self_preference
+    text: "Self-preference bias: an LLM evaluator scores its own outputs higher than others' outputs while human annotators judge them of equal quality."
+    family: llm-judge
+    chapters: [evaluation/06-reference-based-vs-free, evaluation/07-llm-as-judge, working-with-ai/10-evaluating-ai-output]
+    evidence:
+      - url: https://arxiv.org/abs/2404.13076
+        excerpt: "where an LLM evaluator scores its own outputs higher than"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2404.13076
+        excerpt: "while human annotators consider them of equal quality"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+  # --- Ch 7: LLM-as-judge ---
+  - id: claim_eval_judge_biases
+    text: "LLM judges show position, verbosity and self-enhancement biases, and a judge's ranking of two responses can be changed by swapping their order."
+    family: llm-judge
+    chapters: [evaluation/07-llm-as-judge, working-with-ai/10-evaluating-ai-output]
+    evidence:
+      - url: https://arxiv.org/abs/2306.05685
+        excerpt: "We examine the usage and limitations of LLM-as-a-judge, including position, verbosity, and self-enhancement biases"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2305.17926
+        excerpt: "the quality ranking of candidate responses can be easily hacked by simply altering their order of appearance in the context"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+  - id: claim_eval_position_swap
+    text: "Balanced position calibration aggregates a judge's results across answer orders to set the final score."
+    family: llm-judge
+    chapters: [evaluation/07-llm-as-judge]
+    evidence:
+      - url: https://arxiv.org/abs/2305.17926
+        excerpt: "Balanced Position Calibration, which aggregates results across various orders to determine the final score"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+  - id: claim_eval_length_control
+    text: "A preference for longer outputs persists in automated evaluators; length control improves a judged metric's robustness to verbosity manipulation."
+    family: llm-judge
+    chapters: [evaluation/07-llm-as-judge]
+    evidence:
+      - url: https://arxiv.org/abs/2404.04475
+        excerpt: "Even simple, known confounders such as preference for longer outputs remain in existing automated evaluation metrics."
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2404.04475
+        excerpt: "Length-controlling not only improves the robustness of the metric to manipulations in model verbosity"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+  # --- Ch 8: the benchmark table ---
+  - id: claim_eval_mmlu_scope
+    text: "MMLU tests multitask accuracy over 57 tasks, from elementary mathematics to law."
+    family: benchmarks
+    chapters: [evaluation/08-benchmark-literacy]
+    evidence:
+      - url: https://arxiv.org/abs/2009.03300
+        excerpt: "The test covers 57 tasks including elementary mathematics, US history, computer science, law, and more."
+        occurrence: 4
+        source_type: paper
+        source_quality: primary
+  - id: claim_eval_mmlu_label_errors
+    text: "A re-annotation of MMLU estimated that 6.49% of its questions contain errors, and found errors in 57% of the analysed Virology questions."
+    family: benchmarks
+    chapters: [evaluation/08-benchmark-literacy]
+    evidence:
+      - url: https://arxiv.org/abs/2406.04127
+        excerpt: "We estimate that 6.49% of MMLU questions contain errors."
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2406.04127
+        excerpt: "we find that 57% of the analysed questions in the Virology subset contain errors"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+  - id: claim_eval_mmlu_saturated
+    text: "The authors of Humanity's Last Exam (first posted January 2025) built it because benchmarks are not keeping pace in difficulty: LLMs exceed 90% accuracy on popular benchmarks such as MMLU."
+    family: benchmarks saturation
+    chapters: [evaluation/08-benchmark-literacy]
+    evidence:
+      - url: https://arxiv.org/abs/2501.14249
+        excerpt: "benchmarks are not keeping pace in difficulty"
+        occurrence: 4
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2501.14249
+        excerpt: "LLMs now achieve over 90\\% accuracy on popular benchmarks like MMLU"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+  - id: claim_eval_hle_scope
+    text: "Humanity's Last Exam has 2,500 questions across dozens of subjects."
+    family: benchmarks
+    chapters: [evaluation/08-benchmark-literacy]
+    evidence:
+      - url: https://arxiv.org/abs/2501.14249
+        excerpt: "HLE consists of 2,500 questions across dozens of subjects, including mathematics, humanities, and the natural sciences."
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+  - id: claim_eval_gpqa_scope
+    text: "GPQA is 448 expert-written multiple-choice questions in biology, physics and chemistry, with a stricter Diamond subset selected by expert agreement and non-expert failure."
+    family: benchmarks
+    chapters: [evaluation/08-benchmark-literacy]
+    evidence:
+      - url: https://arxiv.org/abs/2311.12022
+        excerpt: "a challenging dataset of 448 multiple-choice questions written by domain experts in biology, physics, and chemistry"
+        occurrence: 4
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/pdf/2311.12022
+        excerpt: "Include this Q in the DIAMOND set because"
+        occurrence: 1
+        source_type: paper
+        source_quality: primary
+  - id: claim_eval_humaneval_scope
+    text: "HumanEval measures functional correctness of programs synthesized from docstrings, on 164 original programming problems with unit tests."
+    family: benchmarks
+    chapters: [evaluation/08-benchmark-literacy]
+    evidence:
+      - url: https://arxiv.org/abs/2107.03374
+        excerpt: "On HumanEval, a new evaluation set we release to measure functional correctness for synthesizing programs from docstrings"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/pdf/2107.03374
+        excerpt: "164originalprogrammingproblems"
+        occurrence: 1
+        source_type: paper
+        source_quality: primary
+  - id: claim_eval_paraphrase_contamination
+    text: "String-matching decontamination misses paraphrased or translated test items, and one study found 8-18% of HumanEval overlapping two public pre-training sets."
+    family: benchmarks contamination
+    chapters: [evaluation/05-data-integrity, evaluation/08-benchmark-literacy]
+    evidence:
+      - url: https://arxiv.org/abs/2311.04850
+        excerpt: "simple variations of test data (e.g., paraphrasing, translation) can easily bypass these decontamination measures"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2311.04850
+        excerpt: "we identified that 8-18\\% of the HumanEval benchmark overlaps"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+  - id: claim_eval_swebench_scope
+    text: "SWE-bench gives a model a codebase and a real GitHub issue and asks it to edit the codebase to resolve the issue; the original set has 2,294 problems from 12 Python repositories."
+    family: benchmarks
+    chapters: [evaluation/08-benchmark-literacy]
+    evidence:
+      - url: https://arxiv.org/abs/2310.06770
+        excerpt: "Given a codebase along with a description of an issue to be resolved, a language model is tasked with editing the codebase to address the issue."
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2310.06770
+        excerpt: "software engineering problems drawn from real GitHub issues and corresponding pull requests across"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+  - id: claim_eval_swebv_contaminated
+    text: "OpenAI's February 2026 post says SWE-bench Verified is increasingly contaminated."
+    family: benchmarks c1
+    chapters: [evaluation/08-benchmark-literacy]
+    evidence:
+      - url: https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/
+        excerpt: "SWE-bench Verified is increasingly contaminated."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+  - id: claim_eval_terminal_bench
+    text: "Terminal-Bench 2.0 is 89 hard tasks in terminal environments, each with its own environment, a human-written solution and tests for verification."
+    family: benchmarks agents
+    chapters: [evaluation/08-benchmark-literacy]
+    evidence:
+      - url: https://arxiv.org/abs/2601.11868
+        excerpt: "a carefully curated hard benchmark composed of 89 tasks in computer terminal environments inspired by problems from real workflows"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2601.11868
+        excerpt: "Each task features a unique environment, human-written solution, and comprehensive tests for verification."
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+  - id: claim_eval_tau2_dual_control
+    text: "tau2-bench tests agents in a dual-control environment where agent and simulated user both act with tools, and agents score markedly lower there than when the user does not act."
+    family: benchmarks agents
+    chapters: [evaluation/08-benchmark-literacy]
+    evidence:
+      - url: https://arxiv.org/abs/2506.07982
+        excerpt: "where both agent and user make use of tools to act in a shared, dynamic environment"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2506.07982
+        excerpt: "our experiments show significant performance drops when agents shift from no-user to dual-control"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+  - id: claim_eval_osworld_scope
+    text: "OSWorld is 369 computer tasks in real web and desktop applications, each checked by a custom execution-based evaluation script."
+    family: benchmarks agents
+    chapters: [evaluation/08-benchmark-literacy]
+    evidence:
+      - url: https://arxiv.org/abs/2404.07972
+        excerpt: "we create a benchmark of 369 computer tasks involving real web and desktop apps in open domains, OS file I/O, and workflows spanning multiple applications"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2404.07972
+        excerpt: "a custom execution-based evaluation script for reliable, reproducible evaluation"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+  - id: claim_eval_gdpval_scope
+    text: "GDPval covers work activities of 44 occupations across 9 sectors of US GDP; a gold subset of 220 tasks is open-sourced."
+    family: benchmarks
+    chapters: [evaluation/08-benchmark-literacy]
+    evidence:
+      - url: https://arxiv.org/abs/2510.04374
+        excerpt: "GDPval covers the majority of U.S. Bureau of Labor Statistics Work Activities for 44 occupations across the top 9 sectors contributing to U.S. GDP"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2510.04374
+        excerpt: "we open-source a gold subset of 220 tasks"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+  - id: claim_eval_arena_bradley_terry
+    text: "Chatbot Arena ranks models from crowdsourced pairwise votes using Bradley-Terry coefficients; earlier versions of its interface reported Elo scores, which it replaced because BT coefficients are better for statistical estimation."
+    family: benchmarks preference
+    chapters: [evaluation/08-benchmark-literacy]
+    evidence:
+      - url: https://arxiv.org/abs/2403.04132
+        excerpt: "Our methodology employs a pairwise comparison approach and leverages input from a diverse user base through crowdsourcing."
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/html/2403.04132
+        excerpt: "A standard score function in this setting is the vector of Bradley-Terry (BT) coefficients"
+        occurrence: 1
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/html/2403.04132
+        excerpt: "previous evolutions of our online interface have reported different ranking scores, such as the Elo score"
+        occurrence: 1
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/html/2403.04132
+        excerpt: "We made this change because the BT coefficients are better for the purpose of statistical estimation."
+        occurrence: 1
+        source_type: paper
+        source_quality: primary
+  - id: claim_eval_arena_renamed
+    text: "The platform previously known as Chatbot Arena now calls itself Arena, formerly LMArena."
+    family: benchmarks preference
+    chapters: []
+    evidence:
+      - url: https://lmarena.ai/about
+        excerpt: "Arena (formerly LMArena)"
+        occurrence: 1
+        source_type: leaderboard
+        source_quality: official
+      - url: https://lmarena.ai/about
+        excerpt: "The platform, previously known as Chatbot Arena"
+        occurrence: 1
+        source_type: leaderboard
+        source_quality: official
+  - id: claim_eval_mtbench
+    text: "MT-bench is a multi-turn question set introduced with the paper that examined LLM-as-a-judge biases."
+    family: benchmarks llm-judge
+    chapters: [evaluation/08-benchmark-literacy]
+    evidence:
+      - url: https://arxiv.org/abs/2306.05685
+        excerpt: "MT-bench, a multi-turn question set"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+  - id: claim_eval_helm_scope
+    text: "HELM measures 7 metrics, including calibration, robustness and fairness, for each of 16 core scenarios."
+    family: benchmarks
+    chapters: [evaluation/08-benchmark-literacy]
+    evidence:
+      - url: https://arxiv.org/abs/2211.09110
+        excerpt: "We measure 7 metrics (accuracy, calibration, robustness, fairness, bias, toxicity, and efficiency) for each of 16 core scenarios"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+  - id: claim_eval_livebench
+    text: "LiveBench is designed to resist test-set contamination with frequently updated questions from recent sources, added and updated monthly, and scored against objective ground truth."
+    family: benchmarks contamination
+    chapters: [evaluation/05-data-integrity, evaluation/08-benchmark-literacy]
+    evidence:
+      - url: https://arxiv.org/abs/2406.19314
+        excerpt: "designed to be resistant to both test set contamination and the pitfalls of LLM judging and human crowdsourcing"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2406.19314
+        excerpt: "contains frequently-updated questions from recent information sources"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2406.19314
+        excerpt: "Questions are added and updated on a monthly basis"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2406.19314
+        excerpt: "scores answers automatically according to objective ground-truth values"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+  - id: claim_eval_goodhart_original
+    text: "Goodhart's law as originally formulated: any observed statistical regularity will tend to collapse once pressure is placed upon it for control purposes (quoted by Manheim and Garrabrant, 2018)."
+    family: benchmarks goodhart
+    chapters: [evaluation/08-benchmark-literacy]
+    evidence:
+      - url: https://arxiv.org/html/1803.04585
+        excerpt: "any observed statistical regularity will tend to collapse once pressure is placed upon it for control purposes."
+        occurrence: 1
+        source_type: paper
+        source_quality: secondary
+  # --- Ch 9: hallucination terms ---
+  - id: claim_eval_intrinsic_extrinsic
+    text: "In the hallucination literature, an intrinsic hallucination contradicts the source content and an extrinsic hallucination cannot be verified from it; both compare output to its source."
+    family: rag-eval hallucination
+    chapters: [evaluation/09-rag-evaluation]
+    evidence:
+      - url: https://arxiv.org/html/2202.03629
+        excerpt: "The generated output that contradicts the source content."
+        occurrence: 1
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/html/2202.03629
+        excerpt: "The generated output that cannot be verified from the source content"
+        occurrence: 1
+        source_type: paper
+        source_quality: primary
+  # --- Ch 10: agent metrics ---
+  - id: claim_eval_pass_estimators
+    text: "pass@k is the chance that at least one of k i.i.d. trials succeeds and pass^k the chance that all k succeed, averaged across tasks; from n trials with c successes both have unbiased estimators."
+    family: agent-eval
+    chapters: [evaluation/10-agentic-task-eval]
+    evidence:
+      - url: https://arxiv.org/html/2406.12045
+        excerpt: "the community has defined the pass@k (pass at k) metric as the chance that at least one out of"
+        occurrence: 1
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/html/2406.12045
+        excerpt: "pass^k (pass hat k), defined as the chance that <span id=\"S3.p7.1.4\" class=\"ltx_text ltx_font_italic\">all"
+        occurrence: 1
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/html/2406.12045
+        excerpt: "task trials are successful, averaged across tasks"
+        occurrence: 1
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/html/2406.12045
+        excerpt: "unbiased estimates for pass^k and pass@k would be"
+        occurrence: 1
+        source_type: paper
+        source_quality: primary
+  - id: claim_eval_canary_strings
+    text: "BIG-bench files carry a canary GUID so that researchers can filter its tasks out of training data; the string also makes it possible to probe whether a model trained on them, from the probability the model assigns to it. Task content can circulate without the canary, from external datasets or reproductions."
+    family: benchmarks contamination
+    chapters: [evaluation/05-data-integrity]
+    evidence:
+      - url: https://raw.githubusercontent.com/google/BIG-bench/main/bigbench/benchmark_tasks/training_on_test_set/README.md
+        excerpt: "The purpose of this canary string is to allow researchers to better filter BIG-bench tasks\nout of the training data for large language models."
+        source_type: benchmark
+        source_quality: primary
+      - url: https://raw.githubusercontent.com/google/BIG-bench/main/bigbench/benchmark_tasks/training_on_test_set/README.md
+        excerpt: "This canary string also makes it possible to probe whether a language model was trained on BIG-bench tasks,\nby evaluating the probability the model assigns to the canary string."
+        source_type: benchmark
+        source_quality: primary
+      - url: https://raw.githubusercontent.com/google/BIG-bench/main/bigbench/benchmark_tasks/training_on_test_set/README.md
+        excerpt: "Content in tasks may be present on the internet without the canary string or git hashes -- for instance because tasks use external datasets, or because portions of tasks have been reproduced without the canary."
+        source_type: benchmark
+        source_quality: primary
+  # --- Ch 1: moving aliases, pinned ids, retirement schedules ---
+  - id: claim_pas_latest_alias_hot_swapped
+    text: "Google's `latest` model alias is hot-swapped with every new release of a model variation, after a 2-week notice, and Google advises most production apps to use a specific stable model."
+    family: deploy model-versions
+    chapters: [production-ai-systems/01-deploying-ai-safely]
+    evidence:
+      - url: https://ai.google.dev/gemini-api/docs/models
+        excerpt: "This alias will get hot-swapped with\nevery new release of a specific model variation."
+        source_type: api
+        source_quality: official
+      - url: https://ai.google.dev/gemini-api/docs/models
+        excerpt: "2-week notice"
+        source_type: api
+        source_quality: official
+      - url: https://ai.google.dev/gemini-api/docs/models
+        excerpt: "Most\nproduction apps should use a specific stable model."
+        source_type: api
+        source_quality: official
+  - id: claim_pas_pinned_model_ids
+    text: "Anthropic's dateless model IDs are their own pinned snapshots; for older models the alias is a pointer that resolves to a dated ID."
+    family: deploy model-versions
+    chapters: [production-ai-systems/01-deploying-ai-safely]
+    evidence:
+      - url: https://platform.claude.com/docs/en/about-claude/models/overview.md
+        excerpt: "Dateless IDs are their own pinned snapshot"
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/about-claude/models/overview.md
+        excerpt: "the alias is a convenience pointer that resolves to the dated ID"
+        source_type: api
+        source_quality: official
+  - id: claim_pas_model_retirement_schedules
+    text: "Hosted model versions are retired on announced schedules: Anthropic gives at least 60 days' notice before retiring a publicly released model, and a model OpenAI has deprecated stays usable until its shutdown date."
+    family: deploy model-versions
+    chapters: [production-ai-systems/01-deploying-ai-safely, production-ai-systems/10-self-host-vs-api]
+    evidence:
+      - url: https://platform.claude.com/docs/en/about-claude/model-deprecations.md
+        excerpt: "For publicly released models, Anthropic gives at least 60 days’ notice before retirement."
+        source_type: policy
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/deprecations.md
+        excerpt: "OpenAI has announced the model's retirement. You can still use it until its shutdown date."
+        source_type: policy
+        source_quality: official
+  # --- Ch 2: phases of a request ---
+  - id: claim_pas_prefill_decode_phases
+    text: "An LLM request has a compute-intensive prompt (prefill) phase and a memory-intensive token-generation (decode) phase; each decode step moves the full model parameters out of high-bandwidth memory, and Splitwise runs the two phases on separate machines."
+    family: serving latency
+    chapters: [production-ai-systems/02-latency-anatomy, production-ai-systems/03-throughput-levers]
+    evidence:
+      - url: https://arxiv.org/abs/2311.18677
+        excerpt: "a compute-intensive prompt computation, and a memory-intensive token generation"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2401.10774
+        excerpt: "each step necessitates moving the full model parameters from High-Bandwidth Memory (HBM) to the accelerator"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2311.18677
+        excerpt: "we propose splitting the two phases of a LLM inference request on to separate machines"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+  - id: claim_pas_reasoning_before_answer
+    text: "Reasoning models generate their reasoning before the answer: OpenAI, Anthropic and Google each document reasoning that precedes the model's response."
+    family: serving latency reasoning
+    chapters: [production-ai-systems/02-latency-anatomy]
+    evidence:
+      - url: https://developers.openai.com/api/docs/guides/reasoning
+        excerpt: "Reasoning models</strong> use internal reasoning tokens before producing a response."
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/build-with-claude/thinking.md
+        excerpt: "That up-front thinking arrives in `thinking` content blocks ahead of the response"
+        source_type: api
+        source_quality: official
+      - url: https://ai.google.dev/gemini-api/docs/thinking
+        excerpt: "When you use a thinking model, Gemini reasons internally before responding."
+        source_type: api
+        source_quality: official
+  # --- Ch 3: throughput levers ---
+  - id: claim_pas_orca_iteration_scheduling
+    text: "Orca (OSDI 2022) introduced iteration-level scheduling, which schedules execution one model iteration at a time instead of one request at a time, because under request-level batching finished requests cannot return and new requests wait for the whole batch."
+    family: serving batching
+    chapters: [production-ai-systems/03-throughput-levers]
+    evidence:
+      - url: https://www.usenix.org/conference/osdi22/presentation/yu
+        excerpt: "we propose iteration-level scheduling, a new scheduling mechanism that schedules execution at the granularity of iteration (instead of request)"
+        source_type: paper
+        source_quality: primary
+      - url: https://www.usenix.org/conference/osdi22/presentation/yu
+        excerpt: "requests that have finished earlier than other requests in a batch cannot return to the client, while newly arrived requests have to wait until the current batch completely finishes"
+        source_type: paper
+        source_quality: primary
+  - id: claim_pas_prefix_kv_reuse
+    text: "A shared prompt prefix need not be recomputed: PagedAttention shares KV cache within and across requests, and Anthropic's and OpenAI's prompt caching resume from a cached prefix, cutting processing time and cost."
+    family: serving kv-cache caching
+    chapters: [production-ai-systems/03-throughput-levers]
+    evidence:
+      - url: https://arxiv.org/abs/2309.06180
+        excerpt: "flexible sharing of KV cache within and across requests"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md
+        excerpt: "Prompt caching optimizes your API usage by letting the API resume from specific prefixes in your prompts. This significantly reduces processing time and costs for repetitive tasks or prompts with consistent elements."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/prompt-caching
+        excerpt: "Reduce the time spent processing input before the response starts."
+        source_type: api
+        source_quality: official
+  - id: claim_pas_mla_latent_vector
+    text: "Multi-head latent attention compresses the KV cache into a latent vector."
+    family: serving kv-cache
+    chapters: [production-ai-systems/03-throughput-levers]
+    evidence:
+      - url: https://arxiv.org/abs/2405.04434
+        excerpt: "compressing the Key-Value (KV) cache into a latent vector"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+  - id: claim_pas_speculative_exact
+    text: "Speculative decoding samples from an autoregressive model faster, by computing several tokens in parallel, without changing its outputs."
+    family: serving decoding
+    chapters: [production-ai-systems/03-throughput-levers]
+    evidence:
+      - url: https://arxiv.org/abs/2211.17192
+        excerpt: "an algorithm to sample from autoregressive models faster without any changes to the outputs, by computing several tokens in parallel"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+  - id: claim_pas_draft_heads
+    text: "Drafting need not use a separate model: Medusa adds extra decoding heads that predict several subsequent tokens in parallel, to avoid acquiring and maintaining a separate draft model."
+    family: serving decoding
+    chapters: [production-ai-systems/03-throughput-levers]
+    evidence:
+      - url: https://arxiv.org/abs/2401.10774
+        excerpt: "augments LLM inference by adding extra decoding heads to predict multiple subsequent tokens in parallel"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2401.10774
+        excerpt: "the challenges associated with acquiring and maintaining a separate draft model"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+  # --- Ch 5: observability signals ---
+  - id: claim_pas_otel_signals
+    text: "OpenTelemetry supports traces, metrics, logs and baggage as its signals."
+    family: observability
+    chapters: [production-ai-systems/05-observability-stack]
+    evidence:
+      - url: https://opentelemetry.io/docs/concepts/signals/
+        excerpt: "OpenTelemetry currently supports:</p><ul><li><a href=traces>Traces</a></li><li><a href=metrics>Metrics</a></li><li><a href=logs>Logs</a></li><li><a href=baggage>Baggage"
+        source_type: standard
+        source_quality: official
+  # --- Ch 8: prompt injection ---
+  - id: claim_pas_owasp_llm01
+    text: "OWASP's 2025 Top 10 for LLM applications lists prompt injection as LLM01:2025, says indirect injection arrives through external sources such as websites or files, and says it is unclear whether fool-proof prevention exists."
+    family: security injection
+    chapters: [production-ai-systems/08-guardrails]
+    evidence:
+      - url: https://genai.owasp.org/llmrisk/llm01-prompt-injection/
+        excerpt: "LLM01:2025 Prompt Injection"
+        occurrence: 1
+        source_type: standard
+        source_quality: official
+      - url: https://genai.owasp.org/llmrisk/llm01-prompt-injection/
+        excerpt: "Indirect prompt injections occur when an LLM accepts input from external sources, such as websites or files."
+        source_type: standard
+        source_quality: official
+      - url: https://genai.owasp.org/llmrisk/llm01-prompt-injection/
+        excerpt: "it is unclear if there are fool-proof methods of prevention for prompt injection"
+        source_type: standard
+        source_quality: official
+  - id: claim_pas_owasp_llm08
+    text: "OWASP's 2025 list includes LLM08:2025 Vector and Embedding Weaknesses: weaknesses in how vectors and embeddings are generated, stored or retrieved can be exploited to inject harmful content, manipulate outputs or reach sensitive information."
+    family: security rag
+    chapters: [production-ai-systems/08-guardrails]
+    evidence:
+      - url: https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/
+        excerpt: "LLM08:2025 Vector and Embedding Weaknesses"
+        occurrence: 2
+        source_type: standard
+        source_quality: official
+      - url: https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/
+        excerpt: "can be exploited by malicious actions (intentional or unintentional) to inject harmful content, manipulate model outputs, or access sensitive information"
+        source_type: standard
+        source_quality: official
+  - id: claim_pas_single_stream_injection
+    text: "An LLM cannot tell which parts of a concatenated prompt came from which source; spotlighting, a delimiting defence, cut indirect-injection success from over 50% to under 2% in its authors' experiments with GPT-family models, a reduction rather than a guarantee."
+    family: security injection
+    chapters: [production-ai-systems/08-guardrails]
+    evidence:
+      - url: https://arxiv.org/abs/2403.14720
+        excerpt: "the LLM is unable to distinguish which sections of prompt belong to various input sources"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2403.14720
+        excerpt: "spotlighting reduces the attack success rate from greater than {50}\\% to below {2}\\%"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2403.14720
+        excerpt: "Using GPT-family models, we find that spotlighting reduces"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+  - id: claim_pas_instruction_hierarchy
+    text: "LLMs often give system prompts the same priority as untrusted text; the instruction-hierarchy method trains models to ignore lower-privileged instructions, so role priority is learned behaviour."
+    family: security injection
+    chapters: [production-ai-systems/08-guardrails]
+    evidence:
+      - url: https://arxiv.org/abs/2404.13208
+        excerpt: "LLMs often consider system prompts (e.g., text from an application developer) to be the same priority as text from untrusted users and third parties"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2404.13208
+        excerpt: "teaches LLMs to selectively ignore lower-privileged instructions"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+  - id: claim_pas_control_flow_isolation
+    text: "CaMeL extracts the control and data flow from the trusted query so that untrusted data the LLM retrieves can never change the program flow."
+    family: security injection
+    chapters: [production-ai-systems/08-guardrails]
+    evidence:
+      - url: https://arxiv.org/abs/2503.18813
+        excerpt: "the untrusted data retrieved by the LLM can never impact the program flow"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+  - id: claim_forward_pass_flops
+    text: "A transformer's forward pass takes roughly 2N add-multiply operations per token for N non-embedding parameters (plus a context-dependent attention term), the factor of two coming from multiply-accumulate."
+    family: serving latency
+    chapters: [production-ai-systems/02-latency-anatomy, llm-app-engineering/07-rag-in-production]
+    evidence:
+      - url: https://ar5iv.labs.arxiv.org/html/2001.08361
+        excerpt: "Evaluating a forward pass of the Transformer involves roughly"
+        source_type: paper
+        source_quality: primary
+      - url: https://ar5iv.labs.arxiv.org/html/2001.08361
+        excerpt: "add-multiply operations, where the factor of two comes from the multiply-accumulate operation used in matrix multiplication."
+        source_type: paper
+        source_quality: primary
+  - id: claim_lae_context_window_1m
+    text: "Anthropic lists a 1M-token context window for its four latest Claude models, and Google's Gemini 4 models share a single 1M-token (1,048,576) context window across input, thinking and output."
+    family: long-context
+    chapters: [llm-app-engineering/00-why-llm-app-engineering, llm-app-engineering/02-retrieval-101]
+    evidence:
+      - url: https://platform.claude.com/docs/en/about-claude/models/overview.md
+        excerpt: "| [Context window](https://platform.claude.com/docs/en/build-with-claude/context-windows) | 1M tokens | 1M tokens | 1M tokens | 1M tokens |"
+        source_type: api
+        source_quality: official
+      - url: https://ai.google.dev/gemini-api/docs/thinking
+        excerpt: "For Gemini 4 models (`gemini-4-carbon`, `gemini-4-argon`, `gemini-4-neon`, and `gemini-4-hydrogen`), keep the following context and output limits in mind"
+        source_type: vendor
+        source_quality: official
+      - url: https://ai.google.dev/gemini-api/docs/thinking
+        excerpt: "Input, thinking, and output tokens share a single 1M-token context window (`1,048,576` tokens)."
+        source_type: api
+        source_quality: official
+  - id: claim_lae_long_context_vs_rag
+    text: "In one benchmark study, long-context models given enough resources outperformed RAG on average, while RAG kept a large cost advantage."
+    family: long-context rag
+    chapters: [llm-app-engineering/00-why-llm-app-engineering]
+    evidence:
+      - url: https://arxiv.org/abs/2407.16833
+        excerpt: "Results reveal that when resourced sufficiently, LC consistently outperforms RAG in terms of average performance. However, RAG&#39;s significantly lower cost remains a distinct advantage."
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+  - id: claim_lae_prompt_cache_latency
+    text: "Provider prompt caching reuses an already-processed prompt prefix, cutting both input cost and the processing time before the response starts (Anthropic and OpenAI docs)."
+    family: cost caching latency
+    chapters: [llm-app-engineering/07-rag-in-production, llm-app-engineering/00-why-llm-app-engineering, production-ai-systems/04-cost-engineering]
+    evidence:
+      - url: https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md
+        excerpt: "This significantly reduces processing time and costs for repetitive tasks or prompts with consistent elements."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/prompt-caching.md
+        excerpt: "Reduce the time spent processing input before the response starts."
+        source_type: api
+        source_quality: official
+  - id: claim_lae_rag_reduces_not_removes
+    text: "Retrieval augmentation substantially reduces knowledge hallucination, but does not remove it: commercial RAG-based legal research tools still hallucinated 17% to 33% of the time in a preregistered evaluation."
+    family: rag hallucination
+    chapters: [llm-app-engineering/00-why-llm-app-engineering, llm-app-engineering/04-rag-end-to-end]
+    evidence:
+      - url: https://arxiv.org/abs/2104.07567
+        excerpt: "substantially reduce the well-known problem of knowledge hallucination in state-of-the-art chatbots"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2405.20362
+        excerpt: "While hallucinations are reduced relative to general-purpose chatbots (GPT-4), we find that the AI research tools made by LexisNexis (Lexis+ AI) and Thomson Reuters (Westlaw AI-Assisted Research and Ask Practical Law AI) each hallucinate between 17% and 33% of the time."
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+  - id: claim_lae_rag_provenance_update
+    text: "The RAG paper presents an explicit retrieval memory as a way to address provenance and updating a model's world knowledge, and found RAG models generated more factual language than a parametric-only baseline."
+    family: rag
+    chapters: [llm-app-engineering/04-rag-end-to-end]
+    evidence:
+      - url: https://arxiv.org/abs/2005.11401
+        excerpt: "providing provenance for their decisions and updating their world knowledge remain open research problems. Pre-trained models with a differentiable access mechanism to explicit non-parametric memory can overcome this issue"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2005.11401
+        excerpt: "RAG models generate more specific, diverse and factual language than a state-of-the-art parametric-only seq2seq baseline"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+  - id: claim_lae_finetune_knowledge
+    text: "In one controlled comparison RAG consistently outperformed unsupervised fine-tuning for knowledge injection; in another, fine-tuning examples that introduce new knowledge, once learned, linearly increased the model's tendency to hallucinate."
+    family: fine-tuning knowledge
+    chapters: [llm-app-engineering/00-why-llm-app-engineering, llm-app-engineering/10-finetune-vs-rag-vs-prompt]
+    evidence:
+      - url: https://arxiv.org/abs/2312.05934
+        excerpt: "RAG consistently outperforms it, both for existing knowledge encountered during training and entirely new knowledge"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2312.05934
+        excerpt: "LLMs struggle to learn new factual information through unsupervised fine-tuning"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2405.05904
+        excerpt: "as the examples with new knowledge are eventually learned, they linearly increase the model&#39;s tendency to hallucinate"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+  - id: claim_lae_structured_outputs_constrain
+    text: "Anthropic, OpenAI and Google each offer a structured-output mode that constrains the model's output to a supplied JSON Schema (constrained decoding)."
+    family: structured-output
+    chapters: [llm-app-engineering/01-prompt-engineering-discipline, llm-app-engineering/10-finetune-vs-rag-vs-prompt]
+    evidence:
+      - url: https://platform.claude.com/docs/en/build-with-claude/structured-outputs.md
+        excerpt: "Structured outputs guarantee schema-compliant responses through constrained decoding"
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/structured-outputs.md
+        excerpt: "Structured Outputs constrains completed, non-refusal model output to your supplied"
+        source_type: api
+        source_quality: official
+      - url: https://ai.google.dev/gemini-api/docs/structured-output
+        excerpt: "You can configure Gemini models to generate responses that adhere to a provided\nJSON Schema."
+        source_type: api
+        source_quality: official
+  - id: claim_lae_structured_outputs_still_validate
+    text: "Schema-constrained output still needs application-side checks: refusals and truncated responses may not match the schema, and the schema does not express business rules or semantic correctness."
+    family: structured-output
+    chapters: [llm-app-engineering/01-prompt-engineering-discipline]
+    evidence:
+      - url: https://developers.openai.com/api/docs/guides/structured-outputs.md
+        excerpt: "Your application still needs to handle refusals, incomplete responses, and API errors, and validate any business rules that the schema does not express."
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/build-with-claude/structured-outputs.md
+        excerpt: "The output might be incomplete and not match your schema."
+        source_type: api
+        source_quality: official
+      - url: https://ai.google.dev/gemini-api/docs/structured-output
+        excerpt: "While output is syntactically correct JSON, always validate\n  values in your application."
+        source_type: api
+        source_quality: official
+  - id: claim_lae_strict_tool_arguments
+    text: "Anthropic and OpenAI offer a strict mode for tool definitions that makes tool-call arguments follow the tool's schema rather than best effort."
+    family: tool-use structured-output
+    chapters: [llm-app-engineering/08-agents-tool-use, llm-app-engineering/01-prompt-engineering-discipline]
+    evidence:
+      - url: https://platform.claude.com/docs/en/build-with-claude/structured-outputs.md
+        excerpt: "Guarantee schema validation on tool names and inputs."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/function-calling.md
+        excerpt: "Setting `strict` to `true` will ensure function calls reliably adhere to the function schema, instead of being best effort."
+        source_type: api
+        source_quality: official
+  - id: claim_lae_forced_tool_choice_models
+    text: "Claude's tool-use docs list forced tool choice (any or tool) as returning a 400 error on several of the newest models, Opus 5.5 and Sonnet 5.5 among them, while Haiku 5.5 accepts it, and point to strict tool use or structured outputs instead."
+    family: tool-use c14
+    chapters: [llm-app-engineering/01-prompt-engineering-discipline]
+    evidence:
+      - url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/implement-tool-use.md
+        excerpt: "Claude Opus 5.5, Claude Sonnet 5.5, Claude Fable 5.1, and [Claude Mythos 5.1](https://platform.claude.com/docs/en/models/mythos-5-1/overview) | `any` and `tool` return a 400 error."
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/implement-tool-use.md
+        excerpt: "models with thinking on by default, such as Claude Opus 5 and Claude Haiku 5.5, accept it"
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/implement-tool-use.md
+        excerpt: "`auto` with [strict tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use) to guarantee schema-valid tool inputs, or [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) when you need a response in a fixed JSON shape."
+        source_type: api
+        source_quality: official
+  - id: claim_lae_persona_effect
+    text: "A role in the system prompt shapes behavior and tone, but in a study of 162 personas and 2,410 factual questions adding a persona did not improve accuracy over no persona."
+    family: prompting
+    chapters: [llm-app-engineering/01-prompt-engineering-discipline]
+    evidence:
+      - url: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/extended-thinking-tips.md
+        excerpt: "Setting a role in the system prompt focuses Claude’s behavior and tone for your use case."
+        source_type: api
+        source_quality: official
+      - url: https://arxiv.org/abs/2311.10054
+        excerpt: "adding personas in system prompts does not improve model performance across a range of questions compared to the control setting where no persona is added"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+  - id: claim_lae_mteb_no_winner
+    text: "On the MTEB benchmark no single text-embedding method dominated across all tasks."
+    family: retrieval embeddings
+    chapters: [llm-app-engineering/02-retrieval-101]
+    evidence:
+      - url: https://arxiv.org/abs/2210.07316
+        excerpt: "We find that no particular text embedding method dominates across all tasks."
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+  - id: claim_lae_hnsw_log_scaling
+    text: "HNSW searches a layered proximity graph starting from the upper layer, which gives logarithmic complexity scaling."
+    family: retrieval ann
+    chapters: [llm-app-engineering/02-retrieval-101]
+    evidence:
+      - url: https://arxiv.org/abs/1603.09320
+        excerpt: "Starting search from the upper layer together with utilizing the scale separation boosts the performance compared to NSW and allows a logarithmic complexity scaling."
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+  - id: claim_lae_hnsw_ef_tradeoff
+    text: "HNSW's search-time candidate-list size (ef in hnswlib, hnsw.ef_search in pgvector) trades recall for speed: a higher value is more accurate but slower."
+    family: retrieval ann
+    chapters: [llm-app-engineering/02-retrieval-101]
+    evidence:
+      - url: https://raw.githubusercontent.com/nmslib/hnswlib/master/ALGO_PARAMS.md
+        excerpt: "Higher ```ef```\nleads to more accurate but slower search."
+        source_type: repo
+        source_quality: official
+      - url: https://raw.githubusercontent.com/pgvector/pgvector/master/README.md
+        excerpt: "Specify the size of the dynamic candidate list for search (40 by default)"
+        source_type: repo
+        source_quality: official
+      - url: https://raw.githubusercontent.com/pgvector/pgvector/master/README.md
+        excerpt: "A higher value provides better recall at the cost of speed."
+        source_type: repo
+        source_quality: official
+  - id: claim_lae_hnsw_memory
+    text: "hnswlib estimates the HNSW graph's memory at roughly M * 8-10 bytes per stored element."
+    family: retrieval ann
+    chapters: [llm-app-engineering/02-retrieval-101]
+    evidence:
+      - url: https://raw.githubusercontent.com/nmslib/hnswlib/master/ALGO_PARAMS.md
+        excerpt: "The parameter also determines the algorithm's memory \nconsumption, which is roughly ```M * 8-10``` bytes per stored element."
+        source_type: repo
+        source_quality: official
+  - id: claim_lae_exact_search_recall
+    text: "Exact (flat) nearest-neighbor search guarantees exact results, i.e. perfect recall; pgvector does exact search unless an approximate index is added."
+    family: retrieval ann
+    chapters: [llm-app-engineering/02-retrieval-101]
+    evidence:
+      - url: https://raw.githubusercontent.com/pgvector/pgvector/master/README.md
+        excerpt: "By default, pgvector performs exact nearest neighbor search, which provides perfect recall."
+        source_type: repo
+        source_quality: official
+      - url: https://github.com/facebookresearch/faiss/wiki/Guidelines-to-choose-an-index
+        excerpt: "The only index that can guarantee exact results is the IndexFlatL2 or IndexFlatIP."
+        source_type: repo
+        source_quality: official
+  - id: claim_lae_chunking_recall_spread
+    text: "One published evaluation of chunking strategies found some strategies outperforming others by up to 9% in recall, and default settings of some popular strategies performing relatively poorly."
+    family: chunking
+    chapters: [llm-app-engineering/03-chunking-document-representation]
+    evidence:
+      - url: https://research.trychroma.com/evaluating-chunking
+        excerpt: "We demonstrate that the choice of chunking strategy can have a significant impact on retrieval performance, with some strategies outperforming others by up to 9% in recall."
+        occurrence: 4
+        source_type: vendor
+        source_quality: primary
+      - url: https://research.trychroma.com/evaluating-chunking
+        excerpt: "Notably, we find that default settings for certain popular chunking strategies can lead to relatively poor performance."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+  - id: claim_lae_reasoning_models_no_cot_prompt
+    text: "OpenAI says prompting its reasoning models to think step by step is unnecessary, and Anthropic says Claude calibrates its thinking with the effort parameter and query complexity."
+    family: sampling reasoning c2
+    chapters: []
+    evidence:
+      - url: https://developers.openai.com/api/docs/guides/reasoning-best-practices.md
+        excerpt: "Since these models perform reasoning internally, prompting them to \"think step by step\" or \"explain your reasoning\" is unnecessary."
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/extended-thinking-tips.md
+        excerpt: "Claude calibrates its thinking based on two factors: the `effort` parameter and query complexity."
+        source_type: api
+        source_quality: official
+  - id: claim_lae_seven_failure_points
+    text: "An experience report from three RAG case studies catalogued seven failure points to consider when designing a RAG system."
+    family: rag
+    chapters: [llm-app-engineering/04-rag-end-to-end]
+    evidence:
+      - url: https://arxiv.org/abs/2401.05856
+        excerpt: "We share the lessons learned and present 7 failure points to consider when designing a RAG system."
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+  - id: claim_lae_ragas
+    text: "Ragas is a framework of metrics for reference-free evaluation of RAG pipelines, scoring retrieval and faithfulness without ground-truth human annotations."
+    family: rag-evaluation
+    chapters: [llm-app-engineering/05-evaluating-rag]
+    evidence:
+      - url: https://arxiv.org/abs/2309.15217
+        excerpt: "We introduce Ragas (Retrieval Augmented Generation Assessment), a framework for reference-free evaluation of Retrieval Augmented Generation (RAG) pipelines."
+        occurrence: 4
+        source_type: paper
+        source_quality: primary
+  - id: claim_lae_beir_rerank
+    text: "On the BEIR zero-shot retrieval benchmark, re-ranking and late-interaction models achieved the best average performance, at high computational cost."
+    family: retrieval reranking
+    chapters: [llm-app-engineering/06-advanced-rag]
+    evidence:
+      - url: https://arxiv.org/abs/2104.08663
+        excerpt: "re-ranking and late-interaction-based models on average achieve the best zero-shot performances, however, at high computational costs"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+  - id: claim_lae_rrf_k60
+    text: "Reciprocal Rank Fusion scores each document by summing 1/(k + rank) across rankings, with k = 60 fixed in a pilot and found near-optimal."
+    family: retrieval hybrid
+    chapters: [llm-app-engineering/06-advanced-rag]
+    evidence:
+      - url: https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf
+        excerpt: "where k = 60 was fixed during a pilot investigation"
+        source_type: paper
+        source_quality: primary
+      - url: https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf
+        excerpt: "indicated that k = 60 was near-optimal"
+        source_type: paper
+        source_quality: primary
+  - id: claim_lae_hyde
+    text: "HyDE has a language model write a hypothetical document for the query, embeds it, and retrieves real documents near that embedding."
+    family: retrieval query-rewriting
+    chapters: [llm-app-engineering/06-advanced-rag]
+    evidence:
+      - url: https://arxiv.org/abs/2212.10496
+        excerpt: "Given a query, HyDE first zero-shot instructs an instruction-following language model (e.g. InstructGPT) to generate a hypothetical document."
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2212.10496
+        excerpt: "This vector identifies a neighborhood in the corpus embedding space, where similar real documents are retrieved based on vector similarity."
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+  - id: claim_lae_self_rag
+    text: "Self-RAG trains a model to retrieve on demand and to critique retrieved passages and its own output with special reflection tokens."
+    family: rag advanced
+    chapters: [llm-app-engineering/06-advanced-rag]
+    evidence:
+      - url: https://arxiv.org/abs/2310.11511
+        excerpt: "Our framework trains a single arbitrary LM that adaptively retrieves passages on-demand, and generates and reflects on retrieved passages and its own generations using special tokens, called reflection tokens."
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+  - id: claim_lae_crag
+    text: "CRAG adds a lightweight retrieval evaluator that grades retrieved documents and triggers different retrieval actions, using web search to extend retrieval."
+    family: rag advanced
+    chapters: [llm-app-engineering/06-advanced-rag]
+    evidence:
+      - url: https://arxiv.org/abs/2401.15884
+        excerpt: "a lightweight retrieval evaluator is designed to assess the overall quality of retrieved documents for a query, returning a confidence degree based on which different knowledge retrieval actions can be triggered"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2401.15884
+        excerpt: "large-scale web searches are utilized as an extension for augmenting the retrieval results"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+  - id: claim_lae_adaptive_rag
+    text: "Adaptive-RAG routes each query to no retrieval, single-step or iterative retrieval using a smaller LM trained to classify query complexity."
+    family: rag advanced
+    chapters: [llm-app-engineering/06-advanced-rag]
+    evidence:
+      - url: https://arxiv.org/abs/2403.14403
+        excerpt: "this selection process is operationalized with a classifier, which is a smaller LM trained to predict the complexity level of incoming queries"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+  - id: claim_lae_graphrag
+    text: "GraphRAG uses an LLM to build an entity knowledge graph from the source documents and pregenerate community summaries, targeting global questions about a whole corpus that conventional RAG fails on."
+    family: rag advanced
+    chapters: [llm-app-engineering/06-advanced-rag]
+    evidence:
+      - url: https://arxiv.org/abs/2404.16130
+        excerpt: "first, to derive an entity knowledge graph from the source documents, then to pregenerate community summaries for all groups of closely related entities"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2404.16130
+        excerpt: "RAG fails on global questions directed at an entire text corpus"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+  - id: claim_lae_cascades_cut_cost
+    text: "Published LLM cascades and routers cut cost at matched quality: FrugalGPT reported up to 98% cost reduction while matching the best single model, and RouteLLM over 2x cost reduction in certain cases."
+    family: cost cascades
+    chapters: [llm-app-engineering/07-rag-in-production]
+    evidence:
+      - url: https://arxiv.org/abs/2305.05176
+        excerpt: "FrugalGPT can match the performance of the best individual LLM (e.g. GPT-4) with up to 98% cost reduction"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2406.18665
+        excerpt: "our approach significantly reduces costs-by over 2 times in certain cases-without compromising the quality of responses"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+  - id: claim_lae_react
+    text: "ReAct has a language model generate reasoning traces and task-specific actions in an interleaved manner."
+    family: agents
+    chapters: [llm-app-engineering/08-agents-tool-use]
+    evidence:
+      - url: https://arxiv.org/abs/2210.03629
+        excerpt: "we explore the use of LLMs to generate both reasoning traces and task-specific actions in an interleaved manner"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+  - id: claim_lae_reflexion_lats
+    text: "Reflexion agents reflect verbally on task feedback and keep the reflections in memory for later trials; LATS integrates Monte Carlo Tree Search with LM value functions and self-reflection."
+    family: agents
+    chapters: [llm-app-engineering/08-agents-tool-use]
+    evidence:
+      - url: https://arxiv.org/abs/2303.11366
+        excerpt: "Reflexion agents verbally reflect on task feedback signals, then maintain their own reflective text in an episodic memory buffer to induce better decision-making in subsequent trials."
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2310.04406
+        excerpt: "we integrate Monte Carlo Tree Search into LATS to enable LMs as agents, along with LM-powered value functions and self-reflections"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+  - id: claim_lae_tool_descriptions_matter
+    text: "Anthropic calls detailed tool descriptions by far the most important factor in tool performance; OpenAI advises clear, detailed function names and parameter descriptions, saying when (and when not) to use each function, and enums to prevent invalid states."
+    family: tool-use
+    chapters: [llm-app-engineering/08-agents-tool-use]
+    evidence:
+      - url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/implement-tool-use.md
+        excerpt: "**Provide extremely detailed descriptions.** This is by far the most important factor in tool performance."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/function-calling.md
+        excerpt: "Write clear and detailed function names, parameter descriptions, and instructions."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/function-calling.md
+        excerpt: "Use the system prompt to describe when (and when not) to use each function."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/function-calling.md
+        excerpt: "**Use enums** and object structure to prevent invalid states."
+        source_type: api
+        source_quality: official
+  - id: claim_lae_tool_poisoning
+    text: "A tool poisoning attack embeds malicious instructions in MCP tool descriptions, which the model sees but users typically do not."
+    family: mcp security
+    chapters: [llm-app-engineering/08-agents-tool-use]
+    evidence:
+      - url: https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks
+        excerpt: "A Tool Poisoning Attack occurs when malicious instructions are embedded within MCP tool descriptions that are invisible to users but visible to AI models."
+        source_type: blog
+        source_quality: primary
+  - id: claim_lae_mcp_aaif
+    text: "In December 2025 MCP's maintainers announced that Anthropic was donating MCP to the Agentic AI Foundation, a directed fund under the Linux Foundation."
+    family: mcp
+    chapters: [llm-app-engineering/08-agents-tool-use]
+    evidence:
+      - url: https://blog.modelcontextprotocol.io/posts/2025-12-09-mcp-joins-agentic-ai-foundation/
+        excerpt: "Anthropic is donating MCP to the Agentic AI Foundation, a directed fund under the Linux Foundation."
+        occurrence: 1
+        source_type: standard
+        source_quality: official
+  - id: claim_lae_mcp_stateless_requests
+    text: "MCP revision 2026-07-28 removed protocol-level sessions and the Mcp-Session-Id header, and every request now carries its protocol version and client capabilities."
+    family: mcp
+    chapters: [llm-app-engineering/08-agents-tool-use]
+    evidence:
+      - url: https://modelcontextprotocol.io/specification/2026-07-28/changelog
+        excerpt: "Remove protocol-level sessions and the <code>Mcp-Session-Id</code> header from the Streamable HTTP transport."
+        source_type: standard
+        source_quality: official
+      - url: https://modelcontextprotocol.io/specification/2026-07-28/changelog
+        excerpt: "Every request now carries its protocol version and client capabilities in"
+        occurrence: 1
+        source_type: standard
+        source_quality: official
+  - id: claim_lae_orchestrator_workers
+    text: "Anthropic's agent guidance recommends the simplest solution that works, possibly no agent at all, and describes an orchestrator-workers pattern in which a central LLM breaks down tasks, delegates them to workers and synthesizes the results; its Research system uses that pattern with parallel subagents."
+    family: agents multi-agent
+    chapters: [llm-app-engineering/09-multi-agent-orchestration]
+    evidence:
+      - url: https://www.anthropic.com/engineering/building-effective-agents
+        excerpt: "we recommend finding the simplest solution possible, and only increasing complexity when needed. This might mean not building agentic systems at all."
+        occurrence: 1
+        source_type: blog
+        source_quality: official
+      - url: https://www.anthropic.com/engineering/building-effective-agents
+        excerpt: "In the orchestrator-workers workflow, a central LLM dynamically breaks down tasks, delegates them to worker LLMs, and synthesizes their results."
+        occurrence: 1
+        source_type: blog
+        source_quality: official
+      - url: https://www.anthropic.com/engineering/multi-agent-research-system
+        excerpt: "Our Research system uses a multi-agent architecture with an orchestrator-worker pattern, where a lead agent coordinates the process while delegating to specialized subagents that operate in parallel."
+        occurrence: 1
+        source_type: blog
+        source_quality: official
+  - id: claim_lae_lora_qlora
+    text: "LoRA freezes the pretrained weights and trains small low-rank matrices, cutting trainable parameters 10,000-fold for GPT-3 175B; QLoRA fine-tuned a 65B model on a single 48GB GPU."
+    family: fine-tuning
+    chapters: [llm-app-engineering/10-finetune-vs-rag-vs-prompt]
+    evidence:
+      - url: https://arxiv.org/abs/2106.09685
+        excerpt: "Compared to GPT-3 175B fine-tuned with Adam, LoRA can reduce the number of trainable parameters by 10,000 times and the GPU memory requirement by 3 times."
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2305.14314
+        excerpt: "reduces memory usage enough to finetune a 65B parameter model on a single 48GB GPU"
+        occurrence: 4
+        source_type: paper
+        source_quality: primary
+  - id: claim_lae_distillation_small_model
+    text: "In Distilling Step-by-Step, a fine-tuned 770M T5 model outperformed few-shot prompted 540B PaLM on one benchmark using 80% of the available data."
+    family: fine-tuning distillation
+    chapters: []
+    evidence:
+      - url: https://arxiv.org/abs/2305.02301
+        excerpt: "our finetuned 770M T5 model outperforms the few-shot prompted 540B PaLM model using only 80% of available data on a benchmark"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+  - id: claim_lae_preference_bias
+    text: "Human and preference-model judgments sometimes prefer convincing sycophantic answers over correct ones, and optimizing against preference models can trade truthfulness for sycophancy."
+    family: fine-tuning preference
+    chapters: [llm-app-engineering/10-finetune-vs-rag-vs-prompt]
+    evidence:
+      - url: https://arxiv.org/abs/2310.13548
+        excerpt: "both humans and preference models (PMs) prefer convincingly-written sycophantic responses over correct ones a non-negligible fraction of the time"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2310.13548
+        excerpt: "Optimizing model outputs against PMs also sometimes sacrifices truthfulness in favor of sycophancy."
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+  - id: claim_lae_sft_example_counts
+    text: "Vendor fine-tuning guides start small: OpenAI sees improvements from 50-100 examples and recommends starting with 50; Google recommends starting with 100, scaling up to thousands if needed, and says dataset quality matters far more than quantity."
+    family: fine-tuning
+    chapters: [llm-app-engineering/10-finetune-vs-rag-vs-prompt]
+    evidence:
+      - url: https://developers.openai.com/api/docs/guides/supervised-fine-tuning.md
+        excerpt: "We see improvements from fine-tuning on 50–100 examples, but the right number for you varies greatly and depends on the use case"
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/supervised-fine-tuning.md
+        excerpt: "We recommend starting with 50 well-crafted demonstrations"
+        source_type: api
+        source_quality: official
+      - url: https://docs.cloud.google.com/vertex-ai/generative-ai/docs/models/gemini-supervised-tuning-prepare
+        excerpt: "You can scale up to thousands of examples if\nneeded."
+        source_type: api
+        source_quality: official
+      - url: https://docs.cloud.google.com/vertex-ai/generative-ai/docs/models/gemini-supervised-tuning-prepare
+        excerpt: "For best results, we recommend\nthat you start with 100 examples."
+        source_type: api
+        source_quality: official
+      - url: https://docs.cloud.google.com/vertex-ai/generative-ai/docs/models/gemini-supervised-tuning-prepare
+        excerpt: "The quality of the dataset is far more important than the quantity."
+        source_type: api
+        source_quality: official
+  - id: claim_lae_tuned_models_tied_to_base
+    text: "OpenAI says its fine-tuned models remain available only until their base model shuts down, and that it is winding down its fine-tuning platform."
+    family: fine-tuning lifecycle
+    chapters: [llm-app-engineering/10-finetune-vs-rag-vs-prompt]
+    evidence:
+      - url: https://developers.openai.com/api/docs/guides/supervised-fine-tuning.md
+        excerpt: "Fine-tuned models remain available for inference until their base model shuts\n  down."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/supervised-fine-tuning.md
+        excerpt: "OpenAI is winding down the fine-tuning platform."
+        source_type: api
+        source_quality: official
+  - id: claim_wai_perry_study_scope
+    text: "Perry et al. describe their study as the first large-scale user study of how users interact with an AI code assistant on a variety of security-related tasks; the assistant was based on the codex-davinci-002 model, and the paper was first submitted to arXiv on 7 Nov 2022."
+    family: human-factors
+    chapters: [working-with-ai/05-reading-ai-code]
+    evidence:
+      - url: https://arxiv.org/abs/2211.03622
+        excerpt: "We conduct the first large-scale user study examining how users interact with an AI Code assistant to solve a variety of security related tasks"
+        occurrence: 4
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2211.03622
+        excerpt: "codex-davinci-002 model wrote significantly less secure code"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2211.03622
+        excerpt: "Submitted on 7 Nov 2022"
+        occurrence: 1
+        source_type: paper
+        source_quality: primary
+  # --- Ch 2, 4, 10: the current Anthropic thinking page replaces the legacy extended-thinking page ---
+  - id: claim_pas_thinking_billed_as_output
+    text: "Reasoning tokens are billed as output tokens even when the reasoning is not returned: Anthropic bills the tokens Claude spends thinking as output even when the thinking text isn't returned, and OpenAI bills reasoning tokens, which are not visible via the API, as output tokens."
+    family: cost reasoning
+    chapters: [production-ai-systems/04-cost-engineering, production-ai-systems/10-self-host-vs-api]
+    evidence:
+      - url: https://platform.claude.com/docs/en/build-with-claude/thinking.md
+        excerpt: "the tokens Claude spends reasoning are billed as output tokens, even when the thinking text isn’t returned to you"
+        occurrence: 1
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/reasoning
+        excerpt: "While reasoning tokens are not visible via the API, they still occupy space in\nthe model’s context window and are billed as <a href=\"https://openai.com/api/pricing\">output\ntokens"
+        occurrence: 1
+        source_type: api
+        source_quality: official
+  - id: claim_pas_thinking_before_answer
+    text: "Anthropic's thinking page says Claude's thinking arrives in thinking content blocks ahead of the response."
+    family: serving latency reasoning
+    chapters: [production-ai-systems/02-latency-anatomy]
+    evidence:
+      - url: https://platform.claude.com/docs/en/build-with-claude/thinking.md
+        excerpt: "That up-front thinking arrives in `thinking` content blocks ahead of the response"
+        occurrence: 1
+        source_type: api
+        source_quality: official
+  # --- Ch 4: when a prefix is cached ---
+  - id: claim_pas_prompt_cache_conditions
+    text: "Whether a prompt prefix is cached depends on the API: Anthropic's Messages API caches only when the request opts in with cache_control, and Anthropic and OpenAI each cache a prefix only once it reaches a minimum cacheable length."
+    family: cost caching
+    chapters: [production-ai-systems/04-cost-engineering]
+    evidence:
+      - url: https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md
+        excerpt: "Opt in with `cache_control`, at the top level or on blocks."
+        occurrence: 1
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md
+        excerpt: "the minimum cacheable prompt length is:"
+        occurrence: 1
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/prompt-caching.md
+        excerpt: "A prompt prefix must meet the model's **minimum cacheable token length** before it can be cached."
+        occurrence: 1
+        source_type: api
+        source_quality: official
+  # --- Ch 8: OWASP's 2026 list ---
+  - id: claim_pas_owasp_2026_list
+    text: "OWASP's 2026 Top 10 for LLM applications lists LLM01:2026 Prompt Injection and LLM09:2026 Vector and Embedding Weaknesses."
+    family: security injection rag
+    chapters: [production-ai-systems/08-guardrails]
+    evidence:
+      - url: https://genai.owasp.org/top-10-for-llm-applications-2026/
+        excerpt: "2026 Top 10 Critical Security Risks for LLM Applications"
+        occurrence: 1
+        source_type: standard
+        source_quality: official
+      - url: https://genai.owasp.org/top-10-for-llm-applications-2026/
+        excerpt: "LLM01:2026 Prompt Injection"
+        occurrence: 1
+        source_type: standard
+        source_quality: official
+      - url: https://genai.owasp.org/top-10-for-llm-applications-2026/
+        excerpt: "LLM09:2026 Vector and Embedding Weaknesses"
+        occurrence: 1
+        source_type: standard
+        source_quality: official
+  - id: claim_pas_owasp_llm01_2026
+    text: "OWASP's LLM01:2026 entry counts content the model ingests from an external source, such as a web page, a document or a retrieved RAG passage, as indirect prompt injection, and says that because LLMs make no architectural distinction between instructions and data no reliable prevention mechanism exists today."
+    family: security injection
+    chapters: [production-ai-systems/08-guardrails]
+    evidence:
+      - url: https://genai.owasp.org/llm2026/llm012026-prompt-injection/
+        excerpt: "The model ingests content from an external source (a web page, a document, an email, a tool response, a retrieved RAG passage"
+        occurrence: 1
+        source_type: standard
+        source_quality: official
+      - url: https://genai.owasp.org/llm2026/llm012026-prompt-injection/
+        excerpt: "Prompt injection is intrinsic to current generative AI: LLMs make no architectural distinction between instructions and data, and their behavior is stochastic, so no reliable prevention mechanism exists today"
+        occurrence: 1
+        source_type: standard
+        source_quality: official
+  - id: claim_pas_owasp_llm09_2026
+    text: "OWASP's LLM09:2026 Vector and Embedding Weaknesses says that whenever similarity search sits between a data source and the prompt, the embedding layer becomes part of the application's trust boundary."
+    family: security rag
+    chapters: [production-ai-systems/08-guardrails]
+    evidence:
+      - url: https://genai.owasp.org/llm2026/llm092026-vector-and-embedding-weaknesses/
+        excerpt: "LLM09:2026 Vector and Embedding Weaknesses"
+        occurrence: 1
+        source_type: standard
+        source_quality: official
+      - url: https://genai.owasp.org/llm2026/llm092026-vector-and-embedding-weaknesses/
+        excerpt: "Whenever similarity search sits between a data source and the prompt, the embedding layer becomes part of the application"
+        occurrence: 1
+        source_type: standard
+        source_quality: official
+  - id: claim_decode_reads_kv_cache
+    text: "In autoregressive generation each new token depends on the key and value vectors of all previous tokens in the sequence, which serving systems cache as the KV cache; the token-by-token phase underutilizes GPU computation and is memory-bound."
+    family: serving
+    chapters: [production-ai-systems/02-latency-anatomy, llm-app-engineering/07-rag-in-production]
+    evidence:
+      - url: https://arxiv.org/html/2309.06180
+        excerpt: "the generation process of each new token depends on all the <em id=\"S2.SS2.p2.1.1\" class=\"ltx_emph ltx_font_italic\">previous tokens</em> in that sequence, specifically their key and value vectors."
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/html/2309.06180
+        excerpt: "In this sequential generation process, the key and value vectors of existing tokens are often cached for generating future tokens, known as <em id=\"S2.SS2.p2.1.2\" class=\"ltx_emph ltx_font_italic\">KV cache</em>."
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/html/2309.06180
+        excerpt: "As a result, this phase severely underutilizes GPU computation and becomes memory-bound, being responsible for most portion of the latency of a single request."
+        source_type: paper
+        source_quality: primary
+  # --- New facts the review asked for ---
+  - id: claim_lae_openai_ft_wind_down_dates
+    text: "OpenAI is winding down its fine-tuning platform: eligible existing customers can create training jobs until December 15, 2026, after which no organization can create new self-serve fine-tuning jobs; fine-tuned models keep serving until their base model shuts down, and the guide gives January 14, 2027 for gpt-4.1-2025-04-14, gpt-4.1-mini-2025-04-14 and their fine-tuned versions."
+    family: fine-tuning vendor-lifecycle
+    chapters: [llm-app-engineering/10-finetune-vs-rag-vs-prompt]
+    evidence:
+      - url: https://developers.openai.com/api/docs/guides/supervised-fine-tuning.md
+        excerpt: "OpenAI is winding down the fine-tuning platform."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/supervised-fine-tuning.md
+        excerpt: "Eligible existing customers can create training jobs\n  until December 15, 2026, unless the base model shuts down earlier."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/supervised-fine-tuning.md
+        excerpt: "Fine-tuned models remain available for inference until their base model shuts\n  down."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/supervised-fine-tuning.md
+        excerpt: "`gpt-4.1-2025-04-14`, `gpt-4.1-mini-2025-04-14`, and their fine-tuned versions\n  shut down on [January 14,\n  2027]"
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/deprecations.md
+        excerpt: "Dec 15, 2026 | Starting on this date, no organization can create new self-serve fine-tuning jobs."
+        source_type: policy
+        source_quality: official
+  - id: claim_lae_distillation_needs_rationales
+    text: "In Distilling Step-by-Step, a 770M T5 model fine-tuned with LLM rationales as additional supervision outperformed the few-shot prompted 540B PaLM model on one benchmark using 80% of the data, while standard fine-tuning of the same T5 model struggled to match it even with 100% of the dataset; the method also beat standard distillation with fewer examples."
+    family: fine-tuning distillation
+    chapters: [llm-app-engineering/10-finetune-vs-rag-vs-prompt]
+    evidence:
+      - url: https://arxiv.org/abs/2305.02301
+        excerpt: "Our method extracts LLM rationales as additional supervision for training small models within a multi-task framework."
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2305.02301
+        excerpt: "our finetuned 770M T5 model outperforms the few-shot prompted 540B PaLM model using only 80% of available data on a benchmark, whereas standard finetuning the same T5 model struggles to match even by using 100% of the dataset"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2305.02301
+        excerpt: "compared to both finetuning and distillation, our mechanism achieves better performance with much fewer labeled/unlabeled training examples"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+  - id: claim_lae_reasoning_prompt_general_not_prescriptive
+    text: "For reasoning models, prompting them to think step by step is unnecessary (OpenAI), and a general instruction such as 'think thoroughly' often produces better reasoning than a hand-written step-by-step plan, with thinking depth calibrated by the effort setting and query complexity (Anthropic)."
+    family: sampling reasoning c2
+    chapters: [llm-app-engineering/04-rag-end-to-end]
+    evidence:
+      - url: https://developers.openai.com/api/docs/guides/reasoning-best-practices.md
+        excerpt: "Since these models perform reasoning internally, prompting them to \"think step by step\" or \"explain your reasoning\" is unnecessary."
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md
+        excerpt: "Prefer general instructions over prescriptive steps"
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md
+        excerpt: "A prompt such as “think thoroughly” often produces better reasoning than a hand-written step-by-step plan."
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md
+        excerpt: "Claude calibrates its thinking based on two factors: the `effort` parameter and query complexity."
+        source_type: api
+        source_quality: official
+  - id: claim_lae_one_manager_dropped_coding_round
+    text: "In October 2026 one Anthropic hiring manager wrote that the traditional coding interview had been laid to rest and that they had stopped asking candidates to do them."
+    family: interview-loops c9
+    chapters: [llm-app-engineering/12-interview-craft-transfer]
+    evidence:
+      - url: https://felixrieseberg.com/hunger-beats-tenure-advice-for-junior-engineers/
+        excerpt: "This month, I laid the traditional coding interview to rest."
+        source_type: blog
+        source_quality: primary
+      - url: https://felixrieseberg.com/hunger-beats-tenure-advice-for-junior-engineers/
+        excerpt: "As a hiring manager at Anthropic, I stopped asking candidates to do them."
+        source_type: blog
+        source_quality: primary
+  # --- Pages that moved (301/307/308). The same excerpts, read at the new URL on 2026-12-07.
+  # Each supersedes the old-URL evidence of the claims.yml claim named in its comment.
+  # supersedes claim_lae_forced_tool_choice_models (implement-tool-use.md -> define-tools.md)
+  - id: claim_lae_forced_tool_choice_define_tools
+    text: "Anthropic's tool-definition docs say forced tool use (tool_choice any or tool) returns a 400 error on Claude Fable 5.2, Mythos 5.2, Opus 5.5, Sonnet 5.5, Fable 5.1 and Mythos 5.1, while models with thinking on by default such as Claude Haiku 5.5 accept it; the docs point to auto with strict tool use, or structured outputs, instead."
+    family: tool-use c14
+    chapters: [llm-app-engineering/01-prompt-engineering-discipline]
+    evidence:
+      - url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools.md
+        excerpt: "Claude Opus 5.5, Claude Sonnet 5.5, Claude Fable 5.1, and [Claude Mythos 5.1](https://platform.claude.com/docs/en/models/mythos-5-1/overview) | `any` and `tool` return a 400 error."
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools.md
+        excerpt: "models with thinking on by default, such as Claude Opus 5 and Claude Haiku 5.5, accept it"
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools.md
+        excerpt: "`auto` with [strict tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use) to guarantee schema-valid tool inputs, or [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) when you need a response in a fixed JSON shape."
+        source_type: api
+        source_quality: official
+  # supersedes claim_lae_tool_descriptions_matter (implement-tool-use.md -> define-tools.md)
+  - id: claim_lae_tool_descriptions_define_tools
+    text: "Anthropic's tool docs call detailed tool descriptions by far the most important factor in tool performance."
+    family: tool-use
+    chapters: [llm-app-engineering/08-agents-tool-use]
+    evidence:
+      - url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools.md
+        excerpt: "**Provide extremely detailed descriptions.** This is by far the most important factor in tool performance."
+        source_type: api
+        source_quality: official
+  # supersedes the extended-thinking-tips.md evidence of claim_lae_persona_effect
+  - id: claim_lae_role_sets_tone_best_practices
+    text: "Anthropic's prompting best practices say a role in the system prompt focuses the model's behavior and tone for the use case."
+    family: prompting
+    chapters: [llm-app-engineering/01-prompt-engineering-discipline]
+    evidence:
+      - url: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md
+        excerpt: "Setting a role in the system prompt focuses Claude’s behavior and tone for your use case."
+        source_type: api
+        source_quality: official
+  # supersedes the ai.google.dev evidence of claim_lae_structured_outputs_constrain and
+  # claim_lae_structured_outputs_still_validate (ai.google.dev -> aistudio.google.com)
+  - id: claim_lae_gemini_structured_output_aistudio
+    text: "Google's Gemini API docs say Gemini models can be configured to generate responses that adhere to a provided JSON Schema, and that the values should still be validated in the application."
+    family: structured-output
+    chapters: [llm-app-engineering/01-prompt-engineering-discipline, llm-app-engineering/10-finetune-vs-rag-vs-prompt]
+    evidence:
+      - url: https://aistudio.google.com/docs/structured-output
+        excerpt: "You can configure Gemini models to generate responses that adhere to a provided\nJSON Schema."
+        source_type: api
+        source_quality: official
+      - url: https://aistudio.google.com/docs/structured-output
+        excerpt: "always validate\n  values in your application."
+        source_type: api
+        source_quality: official
+  # supersedes the about-claude/models/overview.md and ai.google.dev/thinking evidence of
+  # claim_lae_context_window_1m
+  - id: claim_lae_context_window_1m_moved
+    text: "Anthropic's four latest models (Claude Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5) each list a 1M-token context window, and Google's Gemini 4 models share a single 1,048,576-token window across input, thinking and output."
+    family: long-context
+    chapters: [llm-app-engineering/00-why-llm-app-engineering, llm-app-engineering/02-retrieval-101]
+    evidence:
+      - url: https://platform.claude.com/docs/en/models/overview.md
+        excerpt: "| Feature | Claude Fable 5.2 | Claude Opus 5.5 | Claude Sonnet 5.5 | Claude Haiku 5.5 |"
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/models/overview.md
+        excerpt: "| [Context window](https://platform.claude.com/docs/en/build-with-claude/context-windows) | 1M tokens | 1M tokens | 1M tokens | 1M tokens |"
+        source_type: api
+        source_quality: official
+      - url: https://aistudio.google.com/docs/thinking
+        excerpt: "For Gemini 4 models (`gemini-4-carbon`, `gemini-4-argon`, `gemini-4-neon`, and `gemini-4-hydrogen`), keep the following context and output limits in mind"
+        source_type: api
+        source_quality: official
+      - url: https://aistudio.google.com/docs/thinking
+        excerpt: "Input, thinking, and output tokens share a single 1M-token context window (`1,048,576` tokens)."
+        source_type: api
+        source_quality: official
+  # supersedes the specification/versioning evidence of claim_mcp_current_revision
+  - id: claim_lae_mcp_current_revision_moved
+    text: "The current MCP protocol version is 2026-07-28."
+    family: mcp c3
+    chapters: [llm-app-engineering/08-agents-tool-use]
+    evidence:
+      - url: https://modelcontextprotocol.io/docs/2026-07-28/learn/versioning
+        excerpt: "The <strong>current</strong> protocol version is <a href=\"/specification/2026-07-28/\" class=\"link\"><strong>2026-07-28</strong></a>."
+        source_type: standard
+        source_quality: official
+  # supersedes the anthropic.com/engineering evidence of claim_lae_orchestrator_workers
+  - id: claim_lae_orchestrator_workers_moved
+    text: "Anthropic's agent guidance recommends the simplest solution that works, possibly no agentic system at all, and names an orchestrator-workers workflow; its Research system uses an orchestrator-worker pattern in which a lead agent delegates to parallel subagents."
+    family: agents multi-agent
+    chapters: [llm-app-engineering/09-multi-agent-orchestration]
+    evidence:
+      - url: https://www.anthropic.com/research/building-effective-agents
+        excerpt: "we recommend finding the simplest solution possible, and only increasing complexity when needed. This might mean not building agentic systems at all."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://www.anthropic.com/research/building-effective-agents
+        excerpt: "In the orchestrator-workers workflow, a central LLM dynamically breaks down tasks, delegates them to worker LLMs, and synthesizes their results."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://www.anthropic.com/research/multi-agent-research-system
+        excerpt: "Our Research system uses a multi-agent architecture with an orchestrator-worker pattern, where a lead agent coordinates the process while delegating to specialized subagents that operate in parallel."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+  # --- Ch 6, Ch 8: the scope of OpenAI's SWE-bench Verified audit ---
+  - id: claim_eval_swebv_audit_subset
+    text: "OpenAI audited a 27.6% subset of SWE-bench Verified, problems that models often failed to solve, and found that at least 59.4% of the audited problems have flawed test cases."
+    family: benchmarks c1
+    chapters: [evaluation/08-benchmark-literacy, evaluation/06-reference-based-vs-free]
+    evidence:
+      - url: https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/
+        excerpt: "We audited a 27.6% subset of the dataset that models often failed to solve"
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/
+        excerpt: "at least 59.4% of the audited problems have flawed test cases"
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+  # --- Ch 8: the Arena about page moved to arena.ai ---
+  - id: claim_eval_arena_about_arena_ai
+    text: "The platform previously known as Chatbot Arena now calls itself Arena, formerly LMArena (about page at arena.ai)."
+    family: benchmarks preference
+    chapters: [evaluation/08-benchmark-literacy]
+    evidence:
+      - url: https://arena.ai/about
+        excerpt: "Arena (formerly LMArena)"
+        occurrence: 1
+        source_type: leaderboard
+        source_quality: official
+      - url: https://arena.ai/about
+        excerpt: "The platform, previously known as Chatbot Arena"
+        occurrence: 1
+        source_type: leaderboard
+        source_quality: official
+  # --- Ch 8: agent benchmarks version fast ---
+  - id: claim_eval_terminal_bench_versions
+    text: "Terminal-Bench 2.1 (2026-05-06) fixed issues in 28 of the 89 Terminal-Bench 2.0 tasks; 3.0 (2026-07-30) expands on 2.1 with more challenging tasks, and its first release has 74 tasks; 4.0 (2026-08-28) calibrates task resources, implements task fixes and removes saturated tasks; the news page lists a 4.1 release dated 2026-11-09."
+    family: benchmarks agents churn
+    chapters: [evaluation/08-benchmark-literacy]
+    evidence:
+      - url: https://www.tbench.ai/news/terminal-bench-2-1
+        excerpt: "We're releasing Terminal-Bench 2.1 to fix issues in 28 of the 89 tasks in Terminal-Bench 2.0."
+        occurrence: 1
+        source_type: benchmark
+        source_quality: primary
+      - url: https://www.tbench.ai/news/terminal-bench-3-0
+        excerpt: "Terminal-Bench 3.0 expands on Terminal-Bench 2.1 with more challenging tasks across a wider distribution of valuable work."
+        occurrence: 1
+        source_type: benchmark
+        source_quality: primary
+      - url: https://www.tbench.ai/news/terminal-bench-3-0
+        excerpt: "Our first release contains <a href=\"https://github.com/harbor-framework/terminal-bench-3#task-distribution\" rel=\"noreferrer noopener\" target=\"_blank\">74 tasks across 7 domains</a>."
+        occurrence: 1
+        source_type: benchmark
+        source_quality: primary
+      - url: https://www.tbench.ai/news/terminal-bench-4-0
+        excerpt: "Terminal-Bench 4.0 calibrates task resources (time, CPU, memory), implements task fixes, and removes saturated tasks."
+        occurrence: 1
+        source_type: benchmark
+        source_quality: primary
+      - url: https://www.tbench.ai/news
+        excerpt: "Terminal-Bench 2.1</h2><time dateTime=\"2026-05-06"
+        occurrence: 1
+        source_type: benchmark
+        source_quality: primary
+      - url: https://www.tbench.ai/news
+        excerpt: "Terminal-Bench 3.0</h2><time dateTime=\"2026-07-30"
+        occurrence: 1
+        source_type: benchmark
+        source_quality: primary
+      - url: https://www.tbench.ai/news
+        excerpt: "Terminal-Bench 4.0</h2><time dateTime=\"2026-08-28"
+        occurrence: 1
+        source_type: benchmark
+        source_quality: primary
+      - url: https://www.tbench.ai/news
+        excerpt: "Terminal-Bench 4.1</h2><time dateTime=\"2026-11-09"
+        occurrence: 1
+        source_type: benchmark
+        source_quality: primary
+  - id: claim_eval_tau_bench_versions
+    text: "The tau2-bench repository's README lists tau3-bench (v1.0), which added voice full-duplex evaluation, the banking_knowledge domain and 75+ task fixes, as the previous release, and says tau-bench 2.0 English scores are not comparable with the 1.x leaderboard."
+    family: benchmarks agents churn
+    chapters: [evaluation/08-benchmark-literacy]
+    evidence:
+      - url: https://raw.githubusercontent.com/sierra-research/tau2-bench/main/README.md
+        excerpt: "τ³-bench added voice full-duplex evaluation, the `banking_knowledge` domain and\n75+ task fixes"
+        occurrence: 1
+        source_type: benchmark
+        source_quality: primary
+      - url: https://raw.githubusercontent.com/sierra-research/tau2-bench/main/README.md
+        excerpt: "so 2.0 scores are not\ncomparable with the 1.x leaderboard"
+        occurrence: 1
+        source_type: benchmark
+        source_quality: primary
+  - id: claim_eval_osworld_2
+    text: "OSWorld 2.0 (arXiv, submitted 2026-06-28, revised 2026-07-13) is a benchmark of 108 long-horizon computer-use workflows, built because existing computer-use benchmarks fail to capture the realism, complexity and long-horizon demands of real-world computer use."
+    family: benchmarks agents churn
+    chapters: [evaluation/08-benchmark-literacy]
+    evidence:
+      - url: https://arxiv.org/abs/2606.29537
+        excerpt: "We introduce OSWorld 2.0, a benchmark of 108 long-horizon computer-use workflows across everyday and professional tasks"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2606.29537
+        excerpt: "Existing computer-use benchmarks fail to capture the realism, complexity, and long-horizon demands of real-world computer use"
+        occurrence: 4
+        source_type: paper
+        source_quality: primary

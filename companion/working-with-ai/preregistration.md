@@ -28,7 +28,7 @@ _One-sentence statement of what you're building._
 
 | Input | Expected | Why it matters |
 |-------|----------|----------------|
-| _empty_ | _e.g. `[]`_ | boundary the AI tends to skip |
+| _empty_ | _e.g. `[]`_ | boundary a happy path can skip |
 | _touching / adjacent_ | … | the off-by-one zone |
 | _nested / duplicate_ | … | the case the example omits |
 | _out-of-order / malformed_ | … | the messy-input reality |

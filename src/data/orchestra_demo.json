@@ -1,6 +1,6 @@
 {
   "name": "One supervisor, three specialists",
-  "note": "Both runs are real run_supervisor output over scripted router/policies. Expand a handoff to read the worker's inner loop \u2014 each worker's context contains ONLY its own ticket.",
+  "note": "Both runs are real run_supervisor output over scripted router/policies. Expand a handoff to read the worker's inner loop.",
   "workers": [
     {
       "name": "policy_worker",

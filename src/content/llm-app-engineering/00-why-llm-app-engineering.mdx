@@ -1,13 +1,24 @@
 ---
-title: "Why LLM application engineering is the scarce skill"
+title: "Why the engineering around the model is the job"
 slug: why-llm-app-engineering
 part: 2
 chapter: 0
-description: "Calling a frontier model is one line; turning that call into a system someone can rely on is the job. The LLM-app stack — model, retrieval, orchestration, evaluation — what each layer owns, why integration (not training) is the interview-tested skill, and the three shortcuts that look like the answer and aren't."
+description: "Calling a frontier model is one line; turning that call into a system someone can rely on is the job. The LLM-app stack — model, retrieval, orchestration, evaluation — what each layer owns, why integration, not training, is the skill that makes a model call reliable, and the three shortcuts that look like the answer and aren't."
 freshness: literature-survey
-last_verified: 2026-06-09
+volatility: architectural-pattern
+last_verified: 2026-12-07
 tags: [orientation, llm-app-engineering, rag, scope]
-sources: []
+sources:
+  - { tier: T1, url: "https://arxiv.org/abs/2307.03172", label: "Liu et al. — Lost in the Middle: How Language Models Use Long Contexts (2023)" }
+  - { tier: T1, url: "https://arxiv.org/abs/2404.06654", label: "Hsieh et al. — RULER: What's the Real Context Size of Your Long-Context Language Models? (2024)" }
+  - { tier: T1, url: "https://arxiv.org/abs/2407.16833", label: "Li et al. — Retrieval Augmented Generation or Long-Context LLMs? (2024)" }
+  - { tier: T1, url: "https://platform.claude.com/docs/en/models/overview.md", label: "Anthropic — Models overview (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md", label: "Anthropic — Prompt caching (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://developers.openai.com/api/docs/guides/prompt-caching.md", label: "OpenAI — Prompt caching (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://arxiv.org/abs/2312.05934", label: "Ovadia et al. — Fine-Tuning or Retrieval? Comparing Knowledge Injection in LLMs (2023)" }
+  - { tier: T1, url: "https://arxiv.org/abs/2405.05904", label: "Gekhman et al. — Does Fine-Tuning LLMs on New Knowledge Encourage Hallucinations? (2024)" }
+  - { tier: T1, url: "https://arxiv.org/abs/2104.07567", label: "Shuster et al. — Retrieval Augmentation Reduces Hallucination in Conversation (2021)" }
+  - { tier: T1, url: "https://arxiv.org/abs/2405.20362", label: "Magesh et al. — Hallucination-Free? Assessing the Reliability of Leading AI Legal Research Tools (2024)" }
 draft: false
 mode: explanation
 target: transfer
@@ -16,24 +27,24 @@ commitment: long-lived
 paradigms: [default]
 research_debt_addressed: |
   Public material on building with LLMs is a pile of disconnected recipes — a
-  LangChain quickstart, a "chat with your PDF" demo, a prompt-tips listicle —
-  divorced from the system the recipe serves. Interview demand (2025–26) is
-  consistent: candidates can wire a demo but fail to say which layer a production
-  failure lives in, or to defend retrieval vs. a longer context vs. fine-tuning on
-  cost, latency, and freshness. This chapter frames the LLM-app stack and the
+  framework quickstart, a "chat with your PDF" demo, a prompt-tips listicle —
+  divorced from the system the recipe serves. A wired-up demo does not say which
+  layer a production failure lives in, or defend retrieval vs. a longer context vs.
+  fine-tuning on cost, latency, and freshness. This chapter frames the LLM-app stack and the
   judgment that composes it, and sets the four-dimension rubric the guide grades against.
 task_classes: [orientation]
 provenance:
-  ai_tools: ["Claude Opus 4.8 (Anthropic)"]
+  ai_tools: ["Claude Opus 4.8 (Anthropic)", "Claude Opus 5.5 (Anthropic)"]
   audit_history:
     - date: 2026-06-09
       type: authored
       file: src/content/llm-app-engineering/00-why-llm-app-engineering.mdx
+    - { date: 2026-12-07, type: corrected, file: src/content/llm-app-engineering/00-why-llm-app-engineering.mdx }
   citation_backstop: manual
 los:
   - id: LAE-0.1
     bloom: explain
-    statement: "Explain why building reliable systems on top of models — not training them — is the scarce, interview-tested skill, and why 'I called the API' is not an answer."
+    statement: "Explain why reliability comes from the system built around a model — not from training the model — and why 'I called the API' is not an answer."
     anchor: why-app-eng-scarce
     threshold: true
   - id: LAE-0.2
@@ -43,7 +54,7 @@ los:
     threshold: true
   - id: LAE-0.3
     bloom: analyze
-    statement: "Diagnose why three tempting shortcuts — stuff the context, fine-tune for facts, 'RAG ends hallucination' — fail, and what each one is avoiding."
+    statement: "Diagnose why three tempting shortcuts — stuff the context, fine-tune for facts, 'RAG ends hallucination' — fail as defaults, what each one is avoiding, and when long context is worth measuring against retrieval."
     anchor: app-myths
     threshold: true
 ---
@@ -53,11 +64,12 @@ import Pitfall from '@brandon_m_behring/book-scaffold-astro/components/Pitfall.a
 import Practice from '@brandon_m_behring/book-scaffold-astro/components/Practice.astro';
 import ScenarioQuiz from '../../components/ScenarioQuiz.tsx';
 import llmClaimsData from '../../data/llm_claims_demo.json';
+import DatedCallout from '../../components/DatedCallout.astro';
 
-# Why LLM application engineering is the scarce skill
+# Why the engineering around the model is the job
 
 <YouWillLearn prerequisites="You can call an LLM API and write a basic prompt. No ML background needed.">
-- Why the engineering *around* the model — not the model — is the scarce skill.
+- Why the engineering *around* the model — not the model — is where reliability comes from.
 - The **LLM-app stack**: model, retrieval, orchestration, evaluation — and what each layer owns.
 - Why three tempting shortcuts (stuff the context, fine-tune for facts, "RAG ends hallucination") fail.
 </YouWillLearn>
@@ -68,27 +80,30 @@ A weekend prototype: a chatbot that answers questions over your company's docs.
 You paste three documents into the prompt and it feels like magic — it cites the
 right policy, in plain language, instantly. You demo it; everyone's sold.
 
-Then the real corpus shows up: **5,000 documents.** They don't fit in the prompt.
-The fraction that does makes every call slow and expensive, and the bot starts
+Then the real corpus shows up: **5,000 documents** — millions of tokens, more
+than a million-token context window holds (a callout later in this chapter gives
+current sizes). Pasting the
+fraction that fits makes every call slow and expensive, and the bot starts
 confidently answering from documents it never actually saw.
 
 Predict, before reading on: name the *first* thing you would change — and notice
 that "use a bigger model" isn't on the list.
 
 <Pitfall title="'I called the API' is not a system">
-Calling the model is the easy 10%. The engineering is everything around it: getting
+Calling the model is the easy part. The engineering is everything around it: getting
 the *right* context in front of the model, constraining its output into something
 the rest of your code can trust, handling the calls that fail or wander, and knowing
 — with a number — whether the whole thing actually works. A demo skips all four. A
 product can't.
 </Pitfall>
 
-## Why this is the scarce skill {/* anchor: why-app-eng-scarce */}
+## Why the system around the model is the job
+{/* anchor: why-app-eng-scarce */}
 
-You can rent a frontier model with one API call, and the models keep getting better
+You can rent a capable model with one API call, and the models keep getting better
 on their own. What you cannot rent is the judgment to assemble a *reliable system*
-around one. As model training commoditizes, that assembly — integration and
-evaluation — is the scarce, durable skill, and increasingly the one interviews gate on.
+around one: integration and evaluation. That assembly is what you build, and it is
+what a design round probes.
 
 The tell is a single question after a candidate describes a slick LLM feature:
 
@@ -99,14 +114,15 @@ through a *stack*: which context the model needs and how to retrieve it, how to 
 the output parseable, where the call can fail, and how you'd measure that it works.
 This guide is built to make that stack second nature.
 
-## The LLM-app stack {/* anchor: app-stack */}
+## The LLM-app stack
+{/* anchor: app-stack */}
 
-Almost every production LLM feature is the same four layers. The skill is composing
+A production LLM feature can be read as four layers. The skill is composing
 them — and knowing which layer a failure lives in.
 
 | Layer | Owns | This guide |
 | --- | --- | --- |
-| **Model** | the raw capability — a frontier API call | rentable; commoditizing; not your moat |
+| **Model** | the raw capability — a frontier API call | rentable; not your moat |
 | **Retrieval** | getting the *right* context in front of the model | Ch 2–7 (embeddings, chunking, RAG) |
 | **Orchestration** | control flow around the call — prompts, structured output, tools, agents, retries | Ch 1, 8–9 |
 | **Evaluation** | knowing it works, and catching drift | the whole Evaluation guide; bridged in Ch 5 |
@@ -117,11 +133,14 @@ measured whether answers were grounded). Diagnosing a failure to the right layer
 half of senior LLM-app work; the other half is choosing how to fix it without
 breaking a different layer.
 
-## Three tempting shortcuts {/* anchor: app-myths */}
+## Three tempting shortcuts
+{/* anchor: app-myths */}
 
 Each of these is a real plan a smart engineer proposes to *avoid* building the stack.
-Each fails for the same underlying reason — retrieval, orchestration, and evaluation
-aren't optional. **Predict** the sharpest reason each breaks before you reveal it.
+As a default, each fails for the same underlying reason — retrieval, orchestration,
+and evaluation aren't optional — though the first, you'll see, is a trade-off to
+measure rather than a pure mistake. **Predict** the sharpest reason each breaks
+before you reveal it.
 
 <ScenarioQuiz client:visible data={llmClaimsData} />
 
@@ -129,6 +148,25 @@ Now *explain* the pattern: every shortcut tries to skip a layer. "Stuff the cont
 skips retrieval; "fine-tune for facts" confuses the orchestration question (behavior)
 with the retrieval question (knowledge); "RAG ends hallucination" skips evaluation.
 The rest of this guide builds each layer you'd otherwise be tempted to skip.
+
+"Stuff the context" deserves a precise answer, because long context is a
+trade-off, not a myth. Context windows of about a million tokens exist (see the
+callout). What limits stuffing them is three costs that grow with every input
+token: the bill, the latency, and measured recall — models can miss a fact placed
+in the middle of a long context, and harder long-context tasks degrade as inputs
+grow even when a simple needle-in-a-haystack test passes. Provider prompt caching
+changes the first two for a prefix that repeats across calls, since a cached prefix
+is cheaper and faster to reuse; it does nothing for recall. When the corpus is
+larger than the window, changes per question, or must be cited, retrieval keeps
+each call small. When it fits and repeats, measure long context against
+retrieval on your own questions — one study found well-resourced long-context
+models ahead of retrieval on average, with retrieval far cheaper.
+
+<DatedCallout asOf="2026-12-07" accessed source="Anthropic, Models overview" href="https://platform.claude.com/docs/en/models/overview.md" reminder="source">
+Anthropic's models overview lists a 1M-token context window for each of its four
+latest models (Claude Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5). Window sizes
+change with each release; read the current page before sizing a design.
+</DatedCallout>
 
 <Practice id="sketch-the-stack" difficulty={1}>
 A product manager asks for "an assistant that answers customer questions from our
@@ -152,18 +190,20 @@ Naming the order-status **tool** as orchestration, not retrieval, is the senior 
 
 ## How this is graded
 
-This guide grades you — and so do interviews — on four dimensions. We'll return to
-them at the end of every chapter:
+This guide grades you on four dimensions, and we'll return to them at the end of
+every chapter:
 
 - **Technical Correctness** — you can name the four layers and place a given failure in
   the right one, rather than blaming "the model."
-- **Trade-off Awareness** — you weigh retrieval vs. a longer context vs. fine-tuning on
-  cost, latency, and freshness, not on what's fashionable.
+- **Trade-off Awareness** — this chapter's weighted dimension: you weigh retrieval vs. a
+  longer context vs. fine-tuning on cost, latency, and freshness, not on what's
+  fashionable.
 - **Evaluation Rigor** — you treat "does it work?" as something to *measure* (grounding,
   task success), not assert.
 - **Communication** — "I'd retrieve the top-k relevant chunks rather than grow the
-  context, because cost and latency scale with tokens and recall sags in long contexts"
-  is the one sentence that signals seniority.
+  context, because cost and latency scale with tokens and measured recall can sag on
+  long inputs — and I'd test that on our questions" is the one sentence that signals
+  seniority.
 
 ### Industry variation
 

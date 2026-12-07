@@ -3,11 +3,13 @@ title: "Capstone: design an LLM application, under interview conditions"
 slug: system-design-capstone
 part: 2
 chapter: 11
-description: "Forty-five minutes, one sentence: 'Design a customer-support AI for a mid-size bank.' The capstone assembles the whole guide into the 5-step framework that drives an AI system-design interview — problem framing, architecture, deep dive, trade-offs, eval — with a worked bank-bot mock, a diagnose-the-gap drill, and the four-dimension rubric as your scorecard."
+description: "One clock, one sentence: 'Design a customer-support AI for a mid-size bank.' The capstone assembles the whole guide into this guide's 5-step framework for a time-boxed AI system-design round — problem framing, architecture, deep dive, trade-offs, eval — with a worked bank-bot mock, a diagnose-the-gap drill, and the four-dimension rubric as your scorecard."
 freshness: literature-survey
-last_verified: 2026-06-10
+volatility: stable-principle
+last_verified: 2026-12-07
 tags: [llm-app-engineering, system-design, capstone, rubric]
-sources: []
+sources:
+  - { tier: T1, url: "https://canva.dev/blog/engineering/yes-you-can-use-ai-in-our-interviews", label: "Canva Engineering — Yes, you can use AI in our interviews (2025-06-11)" }
 draft: false
 mode: tutorial
 target: transfer
@@ -23,16 +25,17 @@ research_debt_addressed: |
   made explicit — so the assembly is practiced, not assumed.
 task_classes: [system-design, rubric-self-assessment]
 provenance:
-  ai_tools: ["Claude Fable 5 (Anthropic)"]
+  ai_tools: ["Claude Fable 5 (Anthropic)", "Claude Opus 5.5 (Anthropic)"]
   audit_history:
     - date: 2026-06-10
       type: authored
       file: src/content/llm-app-engineering/11-system-design-capstone.mdx
+    - { date: 2026-12-07, type: corrected, file: src/content/llm-app-engineering/11-system-design-capstone.mdx }
   citation_backstop: manual
 los:
   - id: LAE-11.1
     bloom: design
-    statement: "Drive a 45-minute AI system-design interview with the 5-step framework — problem framing, high-level architecture, component deep dive, trade-offs and failure modes, eval and production — on a realistic time budget."
+    statement: "Drive a time-boxed AI system-design round with the 5-step framework — problem framing, high-level architecture, component deep dive, trade-offs and failure modes, eval and production — on a realistic time budget."
     anchor: five-steps
     threshold: true
   - id: LAE-11.2
@@ -58,37 +61,39 @@ import capstoneData from '../../data/capstone_design_demo.json';
 # Capstone: design an LLM application, under interview conditions
 
 <YouWillLearn prerequisites="Chapters 1–10 — this chapter assembles them.">
-- The **5-step framework** that drives the 45 minutes — with the time budget that keeps it honest, and a worked bank-bot mock that runs it end to end.
+- The **5-step framework** that drives a time-boxed round — with the time budget that keeps it honest, and a worked bank-bot mock that runs it end to end.
 - **Trade-off articulation** as the senior signal, and the **four-dimension rubric** as your explicit scorecard.
 - **Gap diagnosis**: spotting the missing step in a partial design answer — the grading view of the same framework.
 </YouWillLearn>
 
-## Forty-five minutes, one sentence
+## One clock, one sentence
 
 The interviewer smiles and says it: *"Design a customer-support AI for a
 mid-size bank."* Whiteboard marker in your hand. Everything from this guide is
 relevant — prompts, retrieval, chunking, eval, budgets, agents, the
-fine-tuning question — and that's precisely the trap: you know forty-five
-minutes of material per *chapter*, and you have forty-five minutes total.
+fine-tuning question — and that's precisely the trap: you know a round's
+worth of material per *chapter*, and this mock gives you forty-five minutes
+for all of it.
 
 Predict: what do you spend the first five minutes on — and what should the
 interviewer hear *before* any architecture word like "RAG" or "agent" leaves
 your mouth?
 
 <Pitfall title="You have to earn the right to draw boxes">
-The most common system-design failure is structural, not technical: jumping to
-architecture. "I'd use a frontier model with a vector DB" as an opener signals
-the exact jumping-without-clarifying failure that rejects more candidates than
-any knowledge gap. The bank sentence is deliberately underspecified — what
+A common system-design failure is structural, not technical: jumping to
+architecture. "I'd use a frontier model with a vector DB" as an opener shows
+knowledge with no problem pinned down to apply it to. The bank sentence is deliberately underspecified — what
 does "support" cover? can the bot see account data? what's the hallucination
 tolerance? what scale, what latency? — and asking is not stalling. Asking *is*
 the demonstration.
 </Pitfall>
 
-## The five steps are this guide, in order {/* anchor: five-steps */}
+## The five steps are this guide, in order
+{/* anchor: five-steps */}
 
 The framework that drives the conversation — and the chapters that armed each
-step:
+step. The minutes budget the forty-five-minute mock; scale them to the round
+you're given:
 
 1. **Problem framing** (~5 min) — inputs, outputs, scale, latency SLO, the
    *feared failure*, success metrics. Chapter 1's prompt-as-spec instinct,
@@ -112,7 +117,8 @@ step:
    (Ch 10).
 
 <NoteBox title="Say the structure out loud">
-Narrating the framework is itself scored: "Before I design anything, let me
+Narrating the framework lets the interviewer follow, and grade, your
+structure: "Before I design anything, let me
 pin down requirements — then I'll sketch the architecture, go deep on the
 riskiest component, walk the trade-offs, and close with how we'd know it
 works." The interviewer now has a map of your next forty minutes, and you've
@@ -121,7 +127,7 @@ One flexibility rule: when the interviewer points at a component, the
 framework yields — depth on request beats coverage on rails.
 </NoteBox>
 
-## A worked mock {/* the synthesis */}
+## A worked mock
 
 <WorkedExample id="capstone-bank-bot" title="The bank bot with zero hallucination tolerance">
 **Framing:** customers ask about balances, transactions, fees, and product
@@ -149,7 +155,7 @@ the conversation and retrieved context handed over (Ch 9's front desk).
 
 **Trade-offs:** strictness vs escalation rate — strict validation means more
 human handoffs and zero fabrications; for a regulated domain the asymmetry is
-overwhelming (one hallucinated fee can cost more than a year of escalations),
+overwhelming (one hallucinated fee can outweigh many escalations),
 so: design for zero hallucinations *first*, then optimize the escalation rate
 down. Validation latency (+~200ms) vs compliance risk — same asymmetry, same
 call. Model tier per intent — Chapter 7's cascade, with the escalated path
@@ -163,16 +169,18 @@ review of flags, SLOs with burn-rate alerts. Every prompt or retrieval change
 re-runs the golden set in CI.
 </WorkedExample>
 
-## The senior sentence {/* anchor: tradeoff-talk */}
+## The senior sentence
+{/* anchor: tradeoff-talk */}
 
-The highest-signal moment in the whole interview is one sentence shape:
+A high-signal moment in the whole round is one sentence shape:
 
 > "I chose **X** over **Y** because the requirement is **Z** — and if Z
 > changed, I'd reconsider."
 
 "Strict validation over relaxed, because the feared failure is regulatory —
 if this were an internal tool, I'd flip it." "pgvector over a dedicated store,
-because we're at 200K chunks on existing Postgres — past ~5M, I'd revisit."
+because we're at 200K chunks on existing Postgres — if measured latency or
+recall breaks the budget, I'd revisit."
 That shape demonstrates all four rubric dimensions at once: a correct
 mechanism, a genuine tension, a requirement-anchored decision, and clean
 communication. Two cautions from Chapter 10's discipline: only articulate
@@ -183,7 +191,8 @@ Awareness** (every choice priced), **Evaluation Rigor** (Step 5 volunteered,
 gates named), **Communication** (the interviewer can follow the map). Score
 your own mock against those four before anyone else does.
 
-## See it: diagnose the gap {/* anchor: diagnose-gap */}
+## See it: diagnose the gap
+{/* anchor: diagnose-gap */}
 
 Five design-answer excerpts, each with one critical gap. Name the gap and the
 step or dimension it violates before revealing — this is the grading view of
@@ -201,7 +210,7 @@ data sensitivity, and escalation paths are different enough that copying the
 worked example won't survive contact.)
 
 <details>
-<summary>What a strong run includes</summary>
+<summary>One defensible answer</summary>
 
 - **Framing** that surfaces the domain's teeth: PHI handling and data
   residency (Ch 7's trump card), clinical-advice boundaries (the bot
@@ -254,9 +263,9 @@ worked example won't survive contact.)
 
 You can design the system. But the interview itself is a *system* too — a
 loop with phases, failure modes, and an evaluator whose rubric you now know.
-And one phase has changed shape recently: the coding rounds where an AI
-assistant sits next to you, and what's graded is how you *direct and verify*
-it — clarify, decompose, prompt, review, test, explain. What does deliberate
+And at some employers one phase now takes a new shape (Chapter 12's callouts
+have the dated details): coding rounds where an AI assistant sits next to you, and what gets assessed is how you *direct and
+verify* it — clarify, decompose, prompt, review, test, explain. What does deliberate
 practice for that loop look like, and how do you transfer everything this
 guide built to questions you've never seen? That's Chapter 12 — interview
 craft and transfer — the last chapter, about the meta-skill.

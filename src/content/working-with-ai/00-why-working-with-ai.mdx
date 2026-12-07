@@ -5,9 +5,12 @@ part: 4
 chapter: 0
 description: "The AI wrote the feature, it compiles, the tests pass — and the interviewer's next question ends the loop: why is it built this way, and what breaks on the input nobody tested? Working with AI is a distinct skill from coding and from prompting: the bottleneck moved from producing code to governing, verifying, and explaining code you didn't type. This chapter frames the loop the rest of the guide builds."
 freshness: literature-survey
-last_verified: 2026-06-14
+volatility: stable-principle
+last_verified: 2026-12-07
 tags: [orientation, ai-assisted-coding, judgment, communication]
-sources: []
+sources:
+  - { tier: T1, url: "https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/cloud-next-2026-sundar-pichai/", label: "Google — Cloud Next '26: Momentum and innovation at Google scale (2026-04-22)" }
+  - { tier: T1, url: "https://www.anthropic.com/candidate-ai-guidance", label: "Anthropic — How to collaborate with Claude during our hiring process (updated 2025-07-10)" }
 draft: false
 mode: explanation
 target: transfer
@@ -15,21 +18,19 @@ ordering: problem-first
 commitment: long-lived
 paradigms: [default]
 research_debt_addressed: |
-  Public material on "using AI to code" is either tool marketing or hot takes about
-  productivity multipliers; almost none of it answers what AI-assisted-coding
-  interviews (Meta, Google, Canva — 2025–26) actually score: can you direct, verify,
-  and account for code you didn't write, out loud, under time pressure? The demand
-  evidence is blunt — "rely solely on prompting → you fail," and communication is the
-  #1 documented rejection cause (~40–45%). This chapter frames working-with-AI as a
-  distinct skill and introduces the loop — clarify, preregister, prompt, review, run,
-  explain — the rest of the guide builds stage by stage.
+  When a round or a team allows an AI assistant, producing code stops being the question.
+  What is left to judge is whether you can direct, verify, and account for code you didn't
+  write, out loud, under time pressure — and prompt fluency alone does not show that. This
+  chapter frames working-with-AI as a distinct skill and introduces the loop — clarify,
+  preregister, prompt, review, run, explain — the rest of the guide builds stage by stage.
 task_classes: [orientation]
 provenance:
-  ai_tools: ["Claude Opus 4.8 (Anthropic)"]
+  ai_tools: ["Claude Opus 4.8 (Anthropic)", "Claude Opus 5.5 (Anthropic)"]
   audit_history:
     - date: 2026-06-14
       type: authored
       file: src/content/working-with-ai/00-why-working-with-ai.mdx
+    - { date: 2026-12-07, type: corrected, file: src/content/working-with-ai/00-why-working-with-ai.mdx }
   citation_backstop: manual
 los:
   - id: WAI-0.1
@@ -54,10 +55,11 @@ import Pitfall from '@brandon_m_behring/book-scaffold-astro/components/Pitfall.a
 import Practice from '@brandon_m_behring/book-scaffold-astro/components/Practice.astro';
 import ScenarioQuiz from '../../components/ScenarioQuiz.tsx';
 import aiMythsData from '../../data/ai_productivity_myths_demo.json';
+import DatedCallout from '../../components/DatedCallout.astro';
 
 # Why working with AI is its own engineering skill
 
-<YouWillLearn prerequisites="You can build and ship software with an AI assistant (Claude Code, Copilot, Cursor, or similar). This guide is about doing it the way interviews — and real teams — now judge.">
+<YouWillLearn prerequisites="You can build and ship software with an AI coding assistant, in the editor or in the terminal. This guide is about doing it the way interviews — and real teams — now judge.">
 - Why working with AI is a **distinct skill** from coding and from prompting — and why "faster output" isn't the thing being judged.
 - The **working-with-AI loop**: clarify, preregister, prompt, review, run, explain — and what each stage owns.
 - Why three AI-productivity myths ("it compiles and passes", "I'm 5× faster", "prompting is the skill") fail.
@@ -65,9 +67,9 @@ import aiMythsData from '../../data/ai_productivity_myths_demo.json';
 
 ## The interview that ended on one question
 
-You're in a 2026-style coding round. You're allowed — expected — to use an AI assistant.
-The prompt is a multi-file feature: parse a messy input format, transform it, and expose it
-through a small API. You describe it to the model, it produces a clean implementation, the
+You're in a coding round, and before you start you ask the question that comes first: may I use
+an AI assistant? Rules are set round by round, and this round says yes. The prompt is a
+multi-file feature: parse a messy input format, transform it, and expose it through a small API. You describe it to the model, it produces a clean implementation, the
 provided tests go green. Twelve minutes in, you feel great.
 
 Then the interviewer asks two questions. *"Why did you structure the transform as a
@@ -85,13 +87,20 @@ they ship its output and inherit its blind spots. Engineers who thrive treat it 
 tireless **junior** whose every line they direct, review, and own. Same tool; opposite skill.
 </Pitfall>
 
-## The shift {/* anchor: the-shift */}
+## The shift
+{/* anchor: the-shift */}
 
 For a decade the scarce thing was producing correct code: typing it, recalling the API,
-wiring it together. Assistants made that cheap — by 2026 AI-generated code is a large and growing
-share of new code at major shops (Google reported ~75% internally in 2026 — a figure that will date). When
-production gets cheap, value moves to whatever is *still* hard: deciding what to build,
-**knowing whether what came back is right**, and making both legible to other people.
+wiring it together. Assistants made that cheap. When production gets cheap, value moves to
+whatever is *still* hard: deciding what to build, **knowing whether what came back is right**,
+and making both legible to other people.
+
+<DatedCallout reminder="source" asOf="2026-04-22" source="Google blog (Cloud Next '26 keynote post)" href="https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/cloud-next-2026-sundar-pichai/">
+Google's CEO wrote that "75% of all new code at Google is now AI-generated and approved by
+engineers, up from 50% last fall." That is one company's figure, by its own count, and it
+covers new code only. Note the three words before the comparison: *approved by engineers* — the
+step that stays with a person, and the one this guide is about.
+</DatedCallout>
 
 That relocation is why working with AI is its **own** skill, distinct on two sides:
 
@@ -100,14 +109,14 @@ That relocation is why working with AI is its **own** skill, distinct on two sid
   and verifying, not out-typing the machine.
 - **It is not just prompting.** Prompt fluency gets you a plausible draft. It does nothing for
   the judgment to decide the draft is correct, the rigor to prove it, or the words to explain
-  it. "Rely solely on prompting → you fail" is a reported quote from how one major employer
-  (Meta's AI-assisted round) describes its bar.
+  it. A round that sees only your prompting has seen none of what it needs to judge.
 
 So the work is **governance over automation**: directing a capable, fast, occasionally
 confidently-wrong collaborator, and staying accountable for the result. The rest of this guide
 is the discipline of doing that well — and the structure it follows is a loop.
 
-## The working-with-AI loop {/* anchor: the-loop */}
+## The working-with-AI loop
+{/* anchor: the-loop */}
 
 Working with AI well is one loop with six stages. The skill — and the interview signal — is
 knowing which stage owns a given failure, and which stage's absence let it through. Five stages
@@ -130,12 +139,13 @@ continuously, would have surfaced both gaps out loud while there was still time.
 failures live at "the model wrote bad code." The model wrote *fine* code. The engineering was
 missing around it.
 
-**Explain** gets singled out because it is both the stage candidates most often skip and the
-**#1 documented reason strong candidates are rejected** (~40–45% of failures trace to
-communication). It is this guide's weighted dimension, and it is woven through every chapter
+**Explain** gets singled out because it is easily dropped under pressure, and because it is the
+stage that makes the other five visible: an observer sees your actions, but sees your reasoning
+only if you say it. It is this guide's weighted dimension, and it is woven through every chapter
 rather than saved for the end.
 
-## Three AI-productivity myths {/* anchor: ai-myths */}
+## Three AI-productivity myths
+{/* anchor: ai-myths */}
 
 Each of these is a real position a capable engineer takes in their first months of going
 all-in on an assistant — and each one quietly outsources a judgment the engineer still owns.
@@ -164,11 +174,11 @@ sentence of justification each):
 1. **Review** — comprehension is non-negotiable; if you can't explain a line, you haven't
    reviewed it, you've only accepted it.
 2. **Clarify** — a clarifying question (or a one-line restatement to confirm) before any prompt
-   would have caught the misread; jumping-without-understanding is a top failure mode.
+   would have caught the misread; jumping in before understanding is what made it expensive.
 3. **Preregister** (and **run**) — committing the empty-input invariant and a test for it before
    prompting turns the boundary into a gate the model has to satisfy.
 4. **Explain** — correctness you can't make legible reads, under time pressure, as luck;
-   narration is scored as much as the result.
+   narration is part of what is scored.
 
 If you also said "explain underlies all four" — yes. Thinking aloud is how the other gaps
 surface while there's still time to fix them.
@@ -177,7 +187,7 @@ surface while there's still time to fix them.
 
 ## How this is graded
 
-The same four dimensions as the rest of the series — with their working-with-AI accents. (Each chapter tags the dimension it most builds as *(weighted)*; **Communication** is the guide-wide weighted dimension — the #1 documented failure mode — so it recurs.)
+The same four dimensions as the rest of the series — this series' own synthesis, not any employer's published rubric — with their working-with-AI accents. (Each chapter tags the dimension it most builds as *(weighted)*; **Communication** is the guide-wide weighted dimension, so it recurs.)
 
 - **Technical Correctness** — you can still reason about code you didn't type: you name the
   invariant that breaks, not "it looked fine." The craft amplifies real understanding; it
@@ -195,15 +205,23 @@ The same four dimensions as the rest of the series — with their working-with-A
 
 - **Startups** — AI velocity is prized, but the senior tell is *gating* it (a review pass and a
   test gate) so speed compounds into leverage instead of debt.
-- **Big tech** — AI-assisted coding is now mainstream interview ground (Meta's CoderPad rounds,
-  Google's code-comprehension pilot — both 2025–26); system design assumes LLM integration with
-  cost/latency budgets, and comprehension of AI output is assessed directly.
+- **Big tech** — where a round allows an assistant, it can test comprehension of the
+  assistant's output directly; system-design prompts may include an LLM component with cost and
+  latency budgets.
 - **Regulated (fintech, health)** — provenance and accountability for AI-written code are
   first-order: who reviewed it, what it was tested against, who owns the bug when it ships.
-- **Frontier labs** — some rounds *ban* AI to test raw ability; others assume it. The durable
-  skill — governing automation — transfers either way, which is why this guide anchors there.
+- **Frontier labs** — rules are set per round: one round may forbid an assistant to test
+  unaided reasoning while the next provides one, so ask before you start. The durable skill —
+  governing automation — transfers either way, which is why this guide anchors there.
 
-## Stretch: the one-line answer
+<DatedCallout asOf="2025-07-10" source="Anthropic candidate AI guidance" href="https://www.anthropic.com/candidate-ai-guidance">
+Anthropic's guidance for candidates says of live interviews: "This is all you–no AI assistance
+unless we indicate otherwise." Take-home assessments are likewise done without its assistant
+unless stated, and the page gives "You may use Claude for this coding challenge" as an example of
+how it says so. The company sets the default and says when a round is an exception.
+</DatedCallout>
+
+## Stretch: the three-sentence answer
 
 "The AI wrote it — how do you know it's right?" The junior answer is "the tests pass." Sketch
 the senior answer in three sentences that walk the loop. (Hint: you *clarified* the spec and
@@ -211,5 +229,5 @@ the senior answer in three sentences that walk the loop. (Hint: you *clarified* 
 the diff and *ran* it against exactly those; and you were *explaining* your reasoning the whole
 time, so any gap surfaced while it was cheap to fix.)
 
-Next: **Chapter 1 — What interviewers actually test**, where the four things an AI-assisted
-round scores map directly onto the rubric every chapter grades against.
+Next: **Chapter 1 — What interviewers actually test**, where the four things an observer can see
+you do in an AI-assisted round become the rubric every chapter grades against.

@@ -33,7 +33,7 @@
       "key": "happy",
       "label": "Happy path",
       "question": "How long after purchase can I request a refund?",
-      "predict": "Four chunks compete. Which one ranks #1, and will the answer carry a citation?",
+      "predict": "Three chunks score above zero. Which one ranks #1, and will the answer carry a citation?",
       "variants": [
         {
           "label": "k=4 \u00b7 budget 200",
@@ -71,7 +71,7 @@
       "key": "junk",
       "label": "Retrieval failure",
       "question": "Can I get my money back?",
-      "predict": "No corpus chunk shares a meaningful word with this query (Ch 2's paraphrase miss). Will the pipeline abstain \u2014 or answer anyway?",
+      "predict": "The chunk that answers this (the 30-day rule) shares no word with the query \u2014 Ch 2's paraphrase miss. Will the pipeline abstain, or answer anyway?",
       "variants": [
         {
           "label": "no similarity floor",
@@ -101,7 +101,7 @@
             "supported": true,
             "source_chunk": 0
           },
-          "verdict": "Failure point 1 \u2014 retrieval. Nothing answers this query, but shared filler words (\"can\", \"i\") gave three chunks real nonzero scores, and the pipeline confidently assembled junk. The generator then did its job on garbage: it quoted support-team boilerplate. Similarity is not relevance."
+          "verdict": "Failure point 1 \u2014 retrieval. The 30-day rule never ranked, because it shares no word with the query, while incidental shared words (\"can\", \"money\", \"back\") gave three other chunks real nonzero scores, and the pipeline confidently assembled the wrong context. The generator then did its job on it: it quoted support-team boilerplate. Similarity is not relevance."
         },
         {
           "label": "floor = 0.12",
@@ -131,7 +131,7 @@
             "supported": false,
             "source_chunk": -1
           },
-          "verdict": "The similarity floor turned all-junk retrieval into honest emptiness, and the missing-context rule fired: \"I don't know\" beats confident boilerplate. 0.12 is not a magic number \u2014 you calibrate the floor against a golden set (Chapter 5)."
+          "verdict": "The similarity floor turned wrong-context retrieval into honest emptiness, and the missing-context rule fired: \"I don't know\" beats confident boilerplate. 0.12 is not a magic number \u2014 you calibrate the floor against a golden set (Chapter 5)."
         }
       ]
     },

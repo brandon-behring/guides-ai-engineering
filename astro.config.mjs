@@ -18,6 +18,7 @@ import {
   researchPortfolioStyle,
   defineStyle,
 } from '@brandon_m_behring/book-scaffold-astro';
+import remarkChapterSources from './src/lib/remark-chapter-sources.mjs';
 
 const guidesFamilyStyle = defineStyle({
   name: 'guides-family',
@@ -32,4 +33,10 @@ export default await defineBookConfig({
   // scaffold's auto-injected `/`; suppress the injection so the routes
   // don't collide (scaffold #129 escape hatch).
   routes: { landing: false },
+  // Tables (remark-gfm): @astrojs/mdx 5 adds remark-gfm only when `markdown.gfm` is truthy, and
+  // Astro 6.4 leaves it unset, so without this line every Markdown table renders as text. Astro
+  // marks the option deprecated; remove it once the scaffold enables GFM itself.
+  // remarkChapterSources closes each chapter with the sources its frontmatter cites; the
+  // scaffold's chapter layout does not render them (src/lib/remark-chapter-sources.mjs).
+  markdown: { gfm: true, remarkPlugins: [remarkChapterSources] },
 });

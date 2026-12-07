@@ -46,6 +46,7 @@ export default function ChunkingExplorer({ data }: { data: Data }) {
         <strong>Chunking explorer</strong>
         <span style={{ opacity: 0.65, fontSize: 12 }}>question: “{data.query}”</span>
       </div>
+      <p style={{ margin: '6px 0 0', fontSize: 12.5, opacity: 0.8 }}>{data.note}</p>
       <p style={{ fontSize: 13, margin: '8px 0 4px' }}>
         The answer lives in one sentence: <em>“{data.fact}…”</em>. Cut the document, retrieve the
         top chunk for the question, and check: did <strong>“{data.limit_phrase}”</strong> survive in it?

@@ -20,11 +20,11 @@ What is not a hit:
 - a line carrying ``names-ok: <reason>`` in an MDX comment, for a durable use such as a paper title
   (``{/* names-ok: paper title */}``). The reason is required.
 
-``--baseline FILE`` holds ``path<TAB>id<TAB>count`` rows: hits tolerated in chapters written
-before the lint existed. A file fails when it has more hits for a name than its row allows, and a
-row fails as stale when the file now has fewer, so the baseline can only shrink.
-``--shrink-baseline`` rewrites the file with the lower counts and never raises one. Wave 1 of the
-rebuild empties the baseline.
+``--baseline FILE`` holds ``path<TAB>id<TAB>count`` rows: tolerated hits. A file fails when it has
+more hits for a name than its row allows, and a row fails as stale when the file now has fewer, so a
+baseline can only shrink. ``--shrink-baseline`` rewrites the file with the lower counts and never
+raises one. The repository needs none since Wave 1 (2026-12-07); the option stays for bringing in a
+corpus written before the lint.
 
 Exit codes: 0 clean; 1 a hit beyond the baseline, or a stale baseline row; 2 the name list, the
 baseline or a scanned folder is missing or malformed.

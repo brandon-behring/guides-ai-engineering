@@ -5,9 +5,19 @@ part: 2
 chapter: 4
 description: "Assemble the full RAG pipeline and own every stage of it: retrieval feeds a budgeted context assembly, a grounded prompt wraps the survivors, and a generator answers — or abstains. Build it with a per-stage trace, learn the four failure points (retrieval, context window, extraction, generation), and diagnose upstream-first instead of blaming the model."
 freshness: literature-survey
-last_verified: 2026-06-10
+volatility: architectural-pattern
+last_verified: 2026-12-07
 tags: [llm-app-engineering, rag, grounding, pipelines]
-sources: []
+sources:
+  - { tier: T1, url: "https://arxiv.org/abs/2005.11401", label: "Lewis et al. — Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (2020)" }
+  - { tier: T1, url: "https://arxiv.org/abs/2104.07567", label: "Shuster et al. — Retrieval Augmentation Reduces Hallucination in Conversation (2021)" }
+  - { tier: T1, url: "https://arxiv.org/abs/2405.20362", label: "Magesh et al. — Hallucination-Free? Assessing the Reliability of Leading AI Legal Research Tools (2024)" }
+  - { tier: T1, url: "https://arxiv.org/abs/2401.05856", label: "Barnett et al. — Seven Failure Points When Engineering a Retrieval Augmented Generation System (2024)" }
+  - { tier: T1, url: "https://developers.openai.com/api/docs/guides/reasoning-best-practices.md", label: "OpenAI — Reasoning best practices (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md", label: "Anthropic — Prompting best practices (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://platform.claude.com/docs/en/api/versioning", label: "Anthropic — API versioning (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://developers.openai.com/api/docs/guides/latest-model", label: "OpenAI — Using the latest model (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://aistudio.google.com/docs/whats-new-gemini-3.6", label: "Google AI Studio — What's new in Gemini 3.6 (accessed 2026-12-07)" }
 draft: false
 mode: tutorial
 target: transfer
@@ -17,17 +27,18 @@ paradigms: [default]
 research_debt_addressed: |
   RAG is usually shown as a 20-line happy path — retrieve, paste, generate — with the
   failure analysis left as production folklore. Engineers then debug wrong answers by
-  prompt-tweaking the last stage, when most failures happen upstream in glue code they
-  own. This chapter builds the pipeline with the trace as a first-class output, makes
+  prompt-tweaking the last stage, when the failure often happened upstream in glue code
+  they own. This chapter builds the pipeline with the trace as a first-class output, makes
   three failure modes happen on real runs, and installs the four-failure-points
   framework as the debugging discipline.
 task_classes: [rag, pipeline-design]
 provenance:
-  ai_tools: ["Claude Fable 5 (Anthropic)"]
+  ai_tools: ["Claude Fable 5 (Anthropic)", "Claude Opus 5.5 (Anthropic)"]
   audit_history:
     - date: 2026-06-10
       type: authored
       file: src/content/llm-app-engineering/04-rag-end-to-end.mdx
+    - { date: 2026-12-07, type: corrected, file: src/content/llm-app-engineering/04-rag-end-to-end.mdx }
   citation_backstop: manual
 los:
   - id: LAE-4.1
@@ -52,6 +63,7 @@ import Pitfall from '@brandon_m_behring/book-scaffold-astro/components/Pitfall.a
 import Practice from '@brandon_m_behring/book-scaffold-astro/components/Practice.astro';
 import RagPipelineExplorer from '../../components/RagPipelineExplorer.tsx';
 import pipelineData from '../../data/rag_pipeline_demo.json';
+import DatedCallout from '../../components/DatedCallout.astro';
 
 # RAG end-to-end: retrieve, assemble, ground, generate
 
@@ -84,16 +96,19 @@ would you log to catch this class of bug before users do?
 When a RAG answer is wrong, the reflex is to tune the prompt or upgrade the
 model — the visible, glamorous last stage. But RAG is not a model. It's a
 pipeline of decisions you own: what was retrieved, what fit the budget, what
-the prompt demanded. Most wrong answers are manufactured upstream and merely
+the prompt demanded. A wrong answer is often manufactured upstream and merely
 *delivered* by the generator. Debug the pipe before re-negotiating with the
 model.
 </Pitfall>
 
-## The pipeline is code you own {/* anchor: pipeline-you-own */}
+## The pipeline is code you own
+{/* anchor: pipeline-you-own */}
 
 RAG exists because models have a knowledge cutoff and an imagination: grounding
-answers in retrieved documents fixes staleness and squeezes out fabrication.
-The mechanism is five stages — and in `mini_rag.pipeline` each one returns its
+answers in retrieved documents lets you update knowledge without retraining and
+reduces fabrication — it does not remove it.
+The mechanism is four stages (the similarity floor rides on retrieval) — and in
+`mini_rag.pipeline` each one returns its
 intermediate state, because the intermediates are where the bugs live:
 
 ```python
@@ -126,7 +141,8 @@ differently: a small `k` loses facts before ranking ends, a small budget loses
 them after, and a missing floor lets junk *in* — the next section makes that
 one bite.
 
-## Grounding: removing the freedom to improvise {/* anchor: grounding */}
+## Grounding: removing the freedom to improvise
+{/* anchor: grounding */}
 
 The prompt is Chapter 1's spec applied to RAG — every clause deletes a degree
 of freedom:
@@ -163,26 +179,46 @@ draw the line between "answer" and "I don't know" — and both must be
 real, nonzero scores. You'll watch an uncalibrated pipeline confidently quote
 boilerplate in the demo below.
 
-## The four failure points {/* anchor: four-failure-points */}
+## The four failure points
+{/* anchor: four-failure-points */}
 
-Every wrong RAG answer traces to one of four places. Learn the symptoms and
+A wrong RAG answer usually traces to one of four places — a compression of the
+seven failure points one engineering study catalogued. Learn the symptoms and
 the pipe debugs itself:
 
 | # | Failure point | Symptom | First fixes |
 |---|---|---|---|
 | 1 | **Retrieval** | context is irrelevant or empty; answer says "based on the context" about the wrong thing | chunking, hybrid search, query expansion, the floor |
 | 2 | **Context window** | the right chunk was retrieved but the answer misses it | rerank before assembly, raise/spend the budget smarter, fewer-but-better chunks |
-| 3 | **Answer extraction** | the right chunk is *in* the context; the answer still misses the detail | tighter instructions ("extract specifically…"), citations, chain-of-thought |
-| 4 | **Generation** | the answer contradicts or invents beyond the context | grounding rules, lower temperature, few-shot "not found" examples |
+| 3 | **Answer extraction** | the right chunk is *in* the context; the answer still misses the detail | tighter instructions ("extract specifically…"), citations; on a reasoning model, a higher effort or thinking setting, not a "think step by step" prompt |
+| 4 | **Generation** | the answer contradicts or invents beyond the context | grounding rules, quote-then-answer citations, few-shot "not found" examples, a groundedness check before the answer ships |
 
 Two disciplines turn the table into practice. **Diagnose before fixing** — a
 "30% wrong answers" system is almost never one cause; measure each stage
 (retrieval precision, coverage, groundedness) and read the numbers *together*
-like a dashboard, not a scorecard. And **fix upstream first** — practitioner
-postmortems consistently attribute the majority of RAG failures to retrieval,
-usually wearing a generation costume: if the right document never reached the
-context, no prompt engineering can save the answer, and an upstream fix
-cascades (better retrieval reduces hallucination *and* vagueness downstream).
+like a dashboard, not a scorecard. And **fix upstream first** — check retrieval
+before the generator, because a retrieval failure often wears a generation
+costume: if the right document never reached the context, no prompt
+engineering can save the answer, and an upstream fix cascades (better retrieval
+reduces hallucination *and* vagueness downstream).
+
+The generation row has no "lower the temperature" fix in it, on purpose:
+sampling parameters are leaving the reasoning-model APIs (see the callout). The
+depth knob a reasoning model does offer — an effort or thinking level — is row
+3's lever, not a grounding fix, and on such a model a prompt that spells out
+step-by-step reasoning is unnecessary: a general instruction to think thoroughly
+often does better than a hand-written plan. Grounding failures are fixed with
+retrieval, instructions, validation, and evals.
+
+<DatedCallout asOf="2026-12-07" accessed source="Anthropic, API versioning" href="https://platform.claude.com/docs/en/api/versioning" reminder="source">
+Sampling parameters are leaving the reasoning-model APIs. Anthropic's API
+version 2026-10-21 rejects `temperature`, `top_p` and `top_k` with a 400 error
+on every model; [OpenAI](https://developers.openai.com/api/docs/guides/latest-model)
+tells Responses callers of its latest model to omit `temperature` and `top_p`;
+[Google's release notes for Gemini 3.6](https://aistudio.google.com/docs/whats-new-gemini-3.6)
+deprecate all three, saying the API ignores them and will return an error in future model
+generations.
+</DatedCallout>
 
 ## See it: one pipeline, three traces
 

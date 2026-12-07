@@ -17,7 +17,6 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import check_dated_names as cdn  # noqa: E402
 
-BASELINE = Path(__file__).resolve().with_name("dated_names_baseline.tsv")
 
 
 def load_tests(
@@ -153,11 +152,8 @@ class ScopeTests(unittest.TestCase):
 
 
 class BaselineTests(unittest.TestCase):
-    def test_repository_is_within_its_baseline(self) -> None:
-        names = cdn.load_names()
-        baseline = cdn.load_baseline(BASELINE, {n.id for n in names})
-        over, stale = cdn.compare(cdn.scan(cdn.REPO, names), baseline)
-        self.assertEqual((over, stale), ([], []))
+    def test_repository_has_no_hit(self) -> None:
+        self.assertEqual(cdn.scan(cdn.REPO, cdn.load_names()), [])
 
     def test_malformed_and_unknown_rows_are_errors(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

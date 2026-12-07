@@ -14,7 +14,7 @@ from mini_eval import (  # noqa: E402
     bootstrap_ci, paired_diff_ci, permutation_test,
     brier_score, reliability_curve, expected_calibration_error,
     precision_at_k, recall_at_k, reciprocal_rank, ndcg_at_k,
-    pass_at_k, mean_pass_at_k,
+    pass_at_k, mean_pass_at_k, pass_hat_k, mean_pass_hat_k,
     Response, PairwiseJudge, position_flip_rate, judge_accuracy,
 )
 
@@ -189,6 +189,50 @@ def test_reciprocal_rank_and_ndcg_order():
     perfect = ndcg_at_k(["a", "b", "c"], {"a", "b"}, 3)     # relevant ranked first
     worse = ndcg_at_k(["c", "b", "a"], {"a", "b"}, 3)       # relevant ranked last
     assert abs(perfect - 1.0) < 1e-9 and worse < perfect    # NDCG rewards ordering
+
+
+def test_pass_hat_k_bounds_and_unbiasedness():
+    from math import comb
+    # k = 1 agrees with pass@1; pass^k never exceeds pass@k; both edges hold
+    for n in range(1, 12):
+        for c in range(0, n + 1):
+            assert abs(pass_hat_k(n, c, 1) - c / n) < 1e-12
+            for k in range(1, n + 1):
+                assert pass_hat_k(n, c, k) <= pass_at_k(n, c, k) + 1e-12
+            assert pass_hat_k(n, n, n) == 1.0
+    # Unbiased: averaging the estimate over Binomial(n, p) success counts gives p**k exactly
+    for n, k, p in [(10, 3, 0.35), (8, 8, 0.9), (5, 2, 0.5)]:
+        expected = sum(comb(n, c) * p**c * (1 - p) ** (n - c) * pass_hat_k(n, c, k)
+                       for c in range(n + 1))
+        assert abs(expected - p**k) < 1e-12
+    assert abs(mean_pass_hat_k([(4, 4), (4, 2)], 2) - 7 / 12) < 1e-12
+    for bad in [(0, 0, 1), (5, 6, 1), (5, 2, 0), (5, 2, 6)]:
+        try:
+            pass_hat_k(*bad)
+        except ValueError:
+            continue
+        raise AssertionError(f"pass_hat_k{bad} should raise")
+    for bad in [(True, 1, 1), (10, True, 1), (10, 2, 1.0)]:
+        try:
+            pass_hat_k(*bad)
+        except TypeError:
+            continue
+        raise AssertionError(f"pass_hat_k{bad} should raise TypeError")
+    try:
+        mean_pass_hat_k([], 1)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("an empty suite should raise")
+    # the edges need no binomials, so huge n is instant
+    assert pass_hat_k(100_000, 0, 50_000) == 0.0 and pass_hat_k(100_000, 100_000, 50_000) == 1.0
+
+
+def test_agent_doctests_pass():
+    import doctest
+    from mini_eval import agent
+    result = doctest.testmod(agent)
+    assert result.attempted >= 4 and result.failed == 0, result
 
 
 def test_pass_at_k_basic_and_monotonic():

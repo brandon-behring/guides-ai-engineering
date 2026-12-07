@@ -3,11 +3,15 @@ title: "What interviewers actually test"
 slug: what-interviewers-test
 part: 4
 chapter: 1
-description: "Two candidates, the same problem, the same AI, the same correct final code — one passes, one fails. The artifact isn't the assessment. AI-assisted rounds score four things the model can't do for you: strategic clarification, comprehension, verification, and communication — which map exactly onto the series' four-dimension rubric, with the stakes raised because the typing no longer proves you understood anything."
+description: "Two candidates, the same problem, the same AI, the same correct final code — one passes, one fails. The artifact isn't the assessment. This series scores an AI-assisted round on four things the model can't do for you — strategic clarification, comprehension, verification, and communication (the series' own synthesis, not an employer's rubric), which map onto its four-dimension rubric, with the stakes raised because the typing no longer proves you understood anything."
 freshness: literature-survey
-last_verified: 2026-06-14
+volatility: stable-principle
+last_verified: 2026-12-07
 tags: [orientation, ai-assisted-coding, rubric, assessment, communication]
-sources: []
+sources:
+  - { tier: T1, url: "https://canva.dev/blog/engineering/yes-you-can-use-ai-in-our-interviews", label: "Canva Engineering — Yes, You Can Use AI in Our Interviews. In fact, we insist (2025-06-11)" }
+  - { tier: T1, url: "https://blog.janestreet.com/software-engineering-interviews-are-changing-a-little/", label: "Jane Street — Our software engineering interviews are changing (a little) (2026-11-02)" }
+  - { tier: T2, url: "https://www.tekedia.com/google-expands-ai-powered-hiring-tests-making-ai-fluency-mandatory-for-software-engineers/", label: "Tekedia, reporting Business Insider (secondary) — Google expands AI-powered hiring tests (2026-10-20)" }
 draft: false
 mode: explanation
 target: transfer
@@ -15,27 +19,28 @@ ordering: problem-first
 commitment: long-lived
 paradigms: [default]
 research_debt_addressed: |
-  Candidates prepping for AI-assisted rounds optimize for producing working code —
-  the one thing interviewers already assume the AI can do. The documented assessment
-  rubrics (Meta, Google, Canva — 2025–26) score four other things: strategic
-  prompting/clarification, genuine code comprehension, verification & debugging, and
-  communication during automation. This chapter maps those onto the series' standing
+  In an assisted round, working code is the baseline, not the differentiator, yet it is
+  easy to prepare as if producing it were the test. This series scores four other things:
+  strategic prompting/clarification, genuine code comprehension, verification & debugging,
+  and communication during automation. They are the series' own synthesis, not any
+  employer's published rubric. This chapter maps them onto the series' standing
   4-dim rubric (Technical Correctness · Trade-off Awareness · Evaluation Rigor ·
   Communication) and explains why automating the typing *raises* the bar on the last
   three rather than lowering it — you can no longer hide weak understanding behind the
   act of writing code.
 task_classes: [orientation, self-assessment]
 provenance:
-  ai_tools: ["Claude Opus 4.8 (Anthropic)"]
+  ai_tools: ["Claude Opus 4.8 (Anthropic)", "Claude Opus 5.5 (Anthropic)"]
   audit_history:
     - date: 2026-06-14
       type: authored
       file: src/content/working-with-ai/01-what-interviewers-test.mdx
+    - { date: 2026-12-07, type: corrected, file: src/content/working-with-ai/01-what-interviewers-test.mdx }
   citation_backstop: manual
 los:
   - id: WAI-1.1
     bloom: explain
-    statement: "Name the four dimensions an AI-assisted-coding round assesses (strategic clarification, comprehension, verification & debugging, communication) and map each onto the series' four-dimension rubric."
+    statement: "Name the four dimensions this series uses to score an AI-assisted-coding round (strategic clarification, comprehension, verification & debugging, communication) and map each onto the series' four-dimension rubric."
     anchor: the-mapping
     threshold: true
   - id: WAI-1.2
@@ -55,11 +60,12 @@ import Pitfall from '@brandon_m_behring/book-scaffold-astro/components/Pitfall.a
 import Practice from '@brandon_m_behring/book-scaffold-astro/components/Practice.astro';
 import ScenarioQuiz from '../../components/ScenarioQuiz.tsx';
 import interviewSignalData from '../../data/interview_signal_demo.json';
+import DatedCallout from '../../components/DatedCallout.astro';
 
 # What interviewers actually test
 
-<YouWillLearn prerequisites="Chapter 0 — that working with AI means governing, verifying, and explaining code you didn't type. This chapter is what an interview scores when you do.">
-- The **four dimensions** an AI-assisted round assesses — and how each maps onto the series' four-dim rubric.
+<YouWillLearn prerequisites="Chapter 0 — that working with AI means governing, verifying, and explaining code you didn't type. This chapter is what an AI-assisted round can observe when you do, and how this series scores it.">
+- The **four dimensions** this series uses to score an AI-assisted round — and how each maps onto the series' four-dim rubric.
 - Why moving the typing to the AI **raises** the bar on comprehension, verification, and communication.
 - How to **read the signal**: spot which dimension a behaviour exposes, even when the final code is correct.
 </YouWillLearn>
@@ -81,19 +87,22 @@ Predict, before reading on: **the artifacts are identical — so what, exactly, 
 interviewer measure that came out opposite?** Whatever it was, it wasn't the code.
 
 <Pitfall title="The code is the artifact, not the assessment">
-Candidates optimize for producing working code. Interviewers already assume the AI can
-produce working code — that's the premise of the format. What's scored is everything the AI
+It's tempting to optimize for producing working code. In an assisted round, working code is the
+baseline, not the differentiator: the assistant can produce it. What's scored is everything the AI
 *can't* do for you: framing the problem, understanding the result, deciding it's actually
 right, and making all of that legible in real time. Optimize for the artifact and you compete
 on the one axis the room has already conceded.
 </Pitfall>
 
-## The mapping {/* anchor: the-mapping */}
+## The mapping
+{/* anchor: the-mapping */}
 
-Across the documented AI-assisted rounds (Meta, Google, Canva), four things are consistently assessed. They
-are not new — they are the series' standing four-dimension rubric, wearing work clothes:
+Whatever rubric a given employer uses, the format fixes what any interviewer can observe: with the
+code supplied by the assistant, only four things differed between the two candidates. This series
+scores those four. They are its own synthesis, not any employer's rubric, and they are not new —
+they are the series' standing four-dimension rubric, wearing work clothes:
 
-| AI-assisted round assesses… | …which is the rubric dimension | The behaviour that scores it |
+| The series scores… | …which is the rubric dimension | The behaviour that scores it |
 | --- | --- | --- |
 | **Strategic clarification** — aim before you delegate | **Trade-off Awareness** | restating the problem, confirming an ambiguity, choosing one-shot vs decompose out loud |
 | **Code comprehension** — reason about code you didn't type | **Technical Correctness** | naming the invariant that breaks, explaining *why* the AI's design fits |
@@ -106,7 +115,16 @@ run → explain) is simply the rubric run forward in time. Clarify scores trade-
 review scores comprehension; preregister-and-run score rigor; explain runs the whole way and
 scores communication.
 
-## Why the stakes rise {/* anchor: stakes-rise */}
+<DatedCallout asOf="2025-06-11" source="Canva Engineering Blog" href="https://canva.dev/blog/engineering/yes-you-can-use-ai-in-our-interviews">
+Canva, which expects backend, machine-learning and frontend candidates to use AI tools in its
+technical interviews, published the questions its AI-assisted round evaluates. Two of them are
+"How well do they break down complex, ambiguous requirements?" and "Can they identify and fix
+issues in AI-generated code?" They line up with clarification and with comprehension plus
+verification above. The list is Canva's own, not this series' rubric.
+</DatedCallout>
+
+## Why the stakes rise
+{/* anchor: stakes-rise */}
 
 Here is the counter-intuitive part, and the reason these rounds are *harder*, not easier.
 
@@ -116,18 +134,26 @@ couldn't get it running without minimal verification. The labour itself was evid
 
 Automate the typing and that floor disappears. You can now ship a correct-looking solution
 with **zero** comprehension, **zero** verification, and **zero** spoken reasoning — fast.
-So the interview moved to test exactly the part the automation cannot supply. The model
-raised the floor on production and, in doing so, made the floor on *judgment* something you
-now have to put there deliberately. "Rely solely on prompting → you fail" is not a warning
-about prompt quality; it is the rubric telling you that the three dimensions writing used to
-guarantee are now yours to demonstrate on purpose.
+So an assisted round can only learn about you from the part the automation cannot supply. The
+model raised the floor on production and, in doing so, made the floor on *judgment* something
+you now have to put there deliberately. Prompting well is not the bar: the three dimensions
+writing used to guarantee are now yours to demonstrate on purpose.
+
+<DatedCallout asOf="2026-11-02" source="Jane Street blog" href="https://blog.janestreet.com/software-engineering-interviews-are-changing-a-little/">
+Jane Street wrote that as generating code has become "arguably cheaper than ever", "other parts
+of the job have come to matter even more: taste about what to build, choosing abstractions that
+last, and making sure what got built is actually correct." In summer 2026 it began trialing new rounds in **campus**
+onsites that focus partly "on verifying the quality, structure, and intention of code, and on
+using LLMs to produce code". Most rounds, it says, will remain traditional coding interviews
+without LLM assistance.
+</DatedCallout>
 
 This is also why **Communication is the weighted dimension** of this guide. With the typing
 gone, narration is the interviewer's main window into whether comprehension and verification
-actually happened — and across the whole demand baseline, failure to communicate is the
-single most common reason strong candidates are rejected.
+actually happened.
 
-## Reading the signal {/* anchor: reading-the-signal */}
+## Reading the signal
+{/* anchor: reading-the-signal */}
 
 The skill this chapter builds is diagnostic: given a behaviour where the **final code is
 fine**, name the dimension it exposes. **Predict** each before you reveal it.
@@ -157,7 +183,7 @@ most improves both at once.
 - **Single loop change: preregister.** Before prompting, write the invariants and a test or two
   that define "right," and state them out loud. That one move installs a real standard (rigor),
   hands you something to narrate (communication), and the act of defining the cases deepens
-  comprehension. One stage, three dimensions — which is why the loop chapters open with it.
+  comprehension. One stage, three dimensions — which is why it gets its own chapter (Ch 3), right after clarify.
 
 If you said "add tests after the fact," note the difference: tests written *after* you've seen
 the AI's output tend to ratify it; tests written *before* constrain it.
@@ -180,22 +206,29 @@ checklist someone else holds:
 
 ### Industry variation
 
-- **Frontier labs** — comprehension and correctness dominate; some rounds *ban* the assistant
-  to test reasoning from first principles, so the technical-correctness column is unforgiving.
-- **Big tech** — all four, with comprehension assessed *explicitly* (Google's code-comprehension
-  round) and trade-off communication central to the system-design portion.
+- **Frontier labs** — where a round forbids the assistant to test reasoning from first
+  principles, the technical-correctness column is unforgiving. Rules are set per round
+  (Chapter 0), so ask.
+- **Big tech** — all four, with comprehension sometimes given a round of its own and trade-off
+  communication central to the system-design portion.
 - **Startups** — trade-off awareness and velocity: "have you shipped?" rewards aiming correctly
   and fast, which is clarification plus rigor under time pressure.
-- **Regulated (fintech, health)** — evaluation rigor and provenance are weighted hardest; "how
+- **Regulated (fintech, health)** — evaluation rigor and provenance carry extra weight; "how
   do you audit AI-written code?" is a verification question wearing a compliance hat.
+
+<DatedCallout asOf="2026-10-20" source="Tekedia, reporting Business Insider (secondary)" href="https://www.tekedia.com/google-expands-ai-powered-hiring-tests-making-ai-fluency-mandatory-for-software-engineers/">
+A secondary report, based on internal documents reviewed by Business Insider, says Google's
+updated hiring framework includes a new "code comprehension" interview in which candidates can
+use Gemini as an assistant. Google says the changes remain part of a pilot.
+</DatedCallout>
 
 ## Stretch: turn the rubric on your own loop
 
 You now know the four dimensions and that the loop is how you hit them. Before the next
 chapter, do the honest version: which dimension is *your* weakest under time pressure, and
 which single loop stage — clarify, preregister, review, run, explain — would move it most?
-Most people find their weakest dimension and their most-skipped stage are the same one. That
-overlap is your highest-leverage practice for the rest of the guide.
+If your weakest dimension and your most-skipped stage coincide, that overlap is your practice
+target for the rest of the guide.
 
-Next: **Chapter 2 — Clarify before you code**, where the loop starts and the cheapest habit in
-AI-assisted work — pinning the real problem before you prompt — earns the most.
+Next: **Chapter 2 — Clarify before you code**, where the loop starts with a cheap habit that has
+an outsized payoff: pinning the real problem before you prompt.

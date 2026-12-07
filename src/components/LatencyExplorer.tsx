@@ -25,7 +25,7 @@ type Data = {
 };
 
 const fmtMs = (x: number) =>
-  x >= 10000 ? Math.round(x / 1000).toLocaleString() + 's' : Math.round(x).toLocaleString() + 'ms';
+  x >= 10000 ? Math.round(x / 1000).toLocaleString('en-US') + 's' : Math.round(x).toLocaleString('en-US') + 'ms';
 
 export default function LatencyExplorer({ data }: { data: Data }) {
   const [revealed, setRevealed] = useState(false);
@@ -70,9 +70,9 @@ export default function LatencyExplorer({ data }: { data: Data }) {
       {!revealed ? (
         <div>
           <p style={{ fontSize: 13, margin: '10px 0' }}>
-            <strong>Predict first:</strong> a promo has 6×'d traffic to {data.defaults.qps} qps.
+            <strong>Predict first:</strong> a promo has raised traffic to {data.defaults.qps} qps.
             On {data.defaults.servers} serving slots with {data.defaults.output}-token answers, p99
-            is <strong>{fmtMs(def.p99)}</strong> — the SLA is 2s. Which <em>single</em> lever
+            is <strong>{fmtMs(def.p99)}</strong> — the SLA is {data.sla_ms / 1000}s. Which <em>single</em> lever
             rescues p99: more serving slots, shorter answers, or less traffic?
           </p>
           <button style={{ ...btn(true), padding: '6px 14px' }} onClick={() => setRevealed(true)}>
@@ -105,7 +105,7 @@ export default function LatencyExplorer({ data }: { data: Data }) {
             {metric('p50', fmtMs(combo.p50))}
             {metric('p95', fmtMs(combo.p95))}
             {metric('p99', fmtMs(combo.p99), combo.sla_ok ? '#16a34a' : '#dc2626')}
-            {metric('SLA (p99 ≤ 2s)', combo.sla_ok ? 'PASS' : 'MISS', combo.sla_ok ? '#16a34a' : '#dc2626')}
+            {metric(`SLA (p99 ≤ ${data.sla_ms / 1000}s)`, combo.sla_ok ? 'PASS' : 'MISS', combo.sla_ok ? '#16a34a' : '#dc2626')}
           </div>
 
           <p style={{ margin: '8px 0 0', fontSize: 13, opacity: 0.85 }}>{data.note}</p>
