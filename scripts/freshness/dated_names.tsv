@@ -1,6 +1,7 @@
 # Company and model names that may appear in chapter prose or demo JSON only inside <DatedCallout>.
 # pattern: Python regex, CASE-SENSITIVE (proper nouns), matched line by line by scripts/check_dated_names.py.
-# kind: company | model | product. Add a name here when a chapter starts naming it.
+# kind: company | model | product | law (a statute or rule whose duties or dates change). Add a name
+# here when a chapter starts naming it.
 id	pattern	kind	note
 anthropic	\bAnthropic\b	company	
 openai	\bOpenAI\b	company	
@@ -27,7 +28,7 @@ mistral	\bMistral\b	company	Company and its models.
 cohere	\bCohere\b	company	Capitalized: the company, not the verb.
 deepseek	\bDeepSeek\b	company	Company and its models; a paper title in a Cite is allowed via names-ok.
 zapier	\bZapier\b	company	
-hiring-platforms	\bHackerRank\b|\bCoderPad\b|\bCodility\b|\bKarat\b|\bGreenhouse\b|\bGlassdoor\b|\bLevels\.fyi\b|\bLightcast\b	company	Hiring platforms and survey publishers.
+hiring-platforms	\bHackerRank\b|\bCoderPad\b|\bCodility\b|\bKarat\b|\bGreenhouse\b|\bGlassdoor\b|\bLevels\.fyi\b|\bLightcast\b|\bCodeSignal\b|\bHire[Vv]ue\b|\bMercor\b|\bmicro1\b|\bCheckr\b|\binterviewing\.io\b|\bDice\b|\bIndeed Hiring Lab\b|\bIndeed\'s\b|\bTeamblind\b|\bBlind\'s\b|\bFabric\b	company	Hiring platforms and survey publishers.
 analyst-firms	\bGartner\b|\bForrester\b|\bMcKinsey\b	company	
 claude	\bClaude\b	model	Includes Claude Code.
 gpt	\bChatGPT\b|\bGPT-?(?:[4-9]|\d{2})	model	GPT-4 and later; GPT-2 and GPT-3 are historical papers.
@@ -48,5 +49,8 @@ claude-model-id	\bclaude-(?:opus|sonnet|haiku|fable|mythos|instant|\d)	model	Low
 observability-products	\bArize\b|\bLangSmith\b|\bBraintrust\b|\bEvidently\b|\bLangfuse\b	product	Tracing and eval platforms; name the category instead.
 gpt-api-ids	\bgpt-\d	model	Lower-case API ids, which the capitalised gpt row misses. URLs are skipped.
 vector-db-vendors	\bPinecone\b|\bWeaviate\b|\bQdrant\b|\bMilvus\b	product	Vector-database products; teach the index and the trade-off.
-llm-frameworks	\bLangChain\b|\bLangGraph\b|\bCrewAI\b|\bLlamaIndex\b	product	Fast-moving application frameworks.
-press-secondary	\bTechRadar\b|\bTekedia\b	company	Publishers of secondary reports; cite them inside a callout, labelled secondary.
+llm-frameworks	\bLangChain\b|\bLangGraph\b|\bCrewAI\b|\bLlamaIndex\b|\bPyTorch\b	product	Fast-moving application frameworks.
+press-secondary	\bTechRadar\b|\bTekedia\b|\bTechCrunch\b|\bITPro\b|\bAOL\b|\bPragmatic Engineer\b|\bFortune\b|\bPR Wire\b|\bFirst Round Review\b|\bFirst Round\'s\b	company	Publishers of secondary reports; cite them inside a callout, labelled secondary.
+hiring-employers	\bAnysphere\b|\bApplied Intuition\b|\bAssembled\b(?=\'s| says| asks| post| blog)|\bBlackRock\b|\bCerebras\b|\bElicit\b|\bGitLab\b|\bMercury\b|\bNew Relic\b|\bRed Hat\b|\bSnowflake\b|\bSonar\b|\bWayfair\b|\bWTW\b|\bY Combinator\b|\bPalantir\b|\bIronclad\b|\bElevenLabs\b|\bTolan\b|\bPortola\b	company	Employers whose candidate pages or hiring posts Guide 5 cites. A sentence that opens with the verb Elicit needs rewording or names-ok.
+hiring-products	\bChakra\b|\bCosmo\b|\bZara\b|\bNextGen\b|\bProctor Mode\b|\bSkills Intelligence\b|\bCoderPad Qualify\b|\bAI Assist\b|\bAgent OS\b|\bColab\b|\bZoom\b(?! (?:in|out)\b)	product	Hiring-platform and meeting products. "AI fluency" stays durable.
+hiring-law	\bLocal Law 144\b|\bVideo Interview Act\b|\bAI Act\b|\bDigital Omnibus\b|\bHuman Rights Act\b	law	Statutes on AI in hiring; their duties and effective dates change. Name them inside a callout with reminder="source".

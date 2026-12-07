@@ -55,6 +55,7 @@ class NameListTests(unittest.TestCase):
         head = "\t".join(cdn.COLUMNS)
         with self.assertRaisesRegex(ValueError, "kind must be"):
             cdn.parse_names(f"{head}\nx\tX\tperson\t\n")
+        self.assertEqual(cdn.parse_names(f"{head}\nx\tX\tlaw\t\n")[0].kind, "law")
         with self.assertRaisesRegex(ValueError, "bad pattern"):
             cdn.parse_names(f"{head}\nx\t(X\tcompany\t\n")
         with self.assertRaisesRegex(ValueError, "duplicate id"):
@@ -77,6 +78,14 @@ class PatternTests(unittest.TestCase):
             "Perplexity's guide says": "perplexity-co",
             "with Copilot, Cursor, or": "coding-products",
             "a CoderPad round": "hiring-platforms",
+            "Indeed's data shows": "hiring-platforms",
+            "TechCrunch reported": "press-secondary",
+            "Elicit says it asks": "hiring-employers",
+            "Assembled says": "hiring-employers",
+            "a Chakra session": "hiring-products",
+            "on Zoom so it is recorded": "hiring-products",
+            "New York City's Local Law 144": "hiring-law",
+            "the EU AI Act lists": "hiring-law",
         }
         for text, nid in caught.items():
             self.assertIn(nid, hit_ids(text), text)
@@ -90,6 +99,11 @@ class PatternTests(unittest.TestCase):
             "GPT-3 showed in-context learning.",
             "a meta-analysis, an apple, a sonnet",
             "O(1) lookups",
+            "Indeed, the round changed.",
+            "Assembled context goes first.",
+            "Zoom in on the failing stage.",
+            "Blind check of the corrections.",
+            "a first round review of the code",
         ):
             self.assertEqual(hit_ids(text), [], text)
 

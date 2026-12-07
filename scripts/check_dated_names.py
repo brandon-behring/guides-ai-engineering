@@ -42,7 +42,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 NAMES = REPO / "scripts" / "freshness" / "dated_names.tsv"
 COLUMNS = ("id", "pattern", "kind", "note")
-KINDS = frozenset({"company", "model", "product"})
+KINDS = frozenset({"company", "model", "product", "law"})
 SKIPPED_FRONTMATTER_KEYS = frozenset({"sources", "provenance"})
 NON_CHAPTER_DIRS = frozenset({"frontmatter"})
 OPEN_TAG = re.compile(r"<DatedCallout\b")

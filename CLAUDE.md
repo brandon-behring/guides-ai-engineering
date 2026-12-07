@@ -158,10 +158,11 @@ process is unchanged.
 - **Fails the build:** a malformed or impossible date, a date later than the build, a blank source,
   or a non-https link.
 - **Prints:** the date, the source, and the closing line `reminder` chooses.
-- **Names.** Company and model names are allowed inside it and nowhere else in chapter prose,
-  chapter titles, descriptions, learning objectives or demo JSON. `scripts/check_dated_names.py`
-  enforces the names listed in `scripts/freshness/dated_names.tsv`; add a name there when a chapter
-  starts naming it.
+- **Names.** Company, product and model names, and the names of statutes on AI in hiring (whose
+  duties and dates change), are allowed inside it and nowhere else in chapter prose, chapter
+  titles, descriptions, learning objectives or demo JSON. `scripts/check_dated_names.py` enforces
+  the names listed in `scripts/freshness/dated_names.tsv` (kinds `company`, `product`, `model`,
+  `law`); add a name there when a chapter starts naming it.
   - Not checked: the frontmatter keys `sources` and `provenance`, `import` lines, and URLs.
   - A durable use, such as a paper title ("DeepSeek-V2 introduced MLA"), carries
     `{/* names-ok: <reason> */}` on the same line. The reason is required.
