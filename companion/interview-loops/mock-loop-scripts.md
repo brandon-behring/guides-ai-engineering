@@ -18,15 +18,28 @@
   questions the script lets you answer, give no hint it does not list, and keep every reaction and
   all feedback for the end of the day.
 
+**Two sets of prompts.** Where a script has both, its **full-mock prompts** are systems the
+guide's chapters have not worked through: use them on loop days. Its **single-round practice**
+prompts match examples the guide works through, so a candidate who has read it knows their
+answers: use them in weeks 2 and 3 of Ch 12's plan, one round at a time, and never in a loop. A
+script with one set (1, 2, 3, 4, 8, 9) uses it on loop days; for single-round practice, use the
+chapter's own Practice instead.
+
 ## Before the day
 
 - [ ] The candidate has sent you the rounds their target role's loop holds (Ch 1), and you have
       chosen four or five scripts and a running order together (below).
-- [ ] For each script you have chosen one prompt and read its facts card, if it has one. The
-      candidate has not seen the prompts.
-- [ ] For scripts 1 and 2: the candidate's machine has a clean copy of this repository with the
-      companion tests passing (`python3 companion/tests/test_mini_rag.py` and
-      `python3 companion/tests/test_mini_agent.py`). The prompts use its teaching libraries.
+- [ ] For each script you have chosen one full-mock prompt and read its facts card, if it has one.
+      The candidate has not seen the prompts. For a second loop, choose prompts the first did not
+      use; where a script runs out, write one in the same shape, on a system the candidate has not
+      worked.
+- [ ] For script 1: the candidate's machine has a clean copy of this repository with the companion
+      tests passing (`python3 companion/tests/test_mini_rag.py`,
+      `python3 companion/tests/test_mini_agent.py` and `python3 companion/tests/test_mini_eval.py`).
+      The prompts use its teaching libraries.
+- [ ] For script 2's code reading: you have copied the function and planted its bug in a separate
+      document. The candidate keeps the repository closed for the whole round, since their copy
+      holds the original.
 - [ ] For script 3: you sent the take-home brief at least two days before, and you have the
       candidate's code, README and disclosure note by the evening before.
 - [ ] Recording is set up: screen and audio for every round. For AI-allowed rounds the candidate
@@ -54,13 +67,18 @@ present but late or weak, **2** clear and unprompted. Write one line of evidence
 a quote or a timestamp. A score without evidence does not go in the grid. The four dimensions are
 the series' own rubric (Working with AI, Ch 1), not an employer's published one.
 
-- The candidate grades the day again from the recording, with
-  [`transcript-self-review.md`](./transcript-self-review.md) for the AI-allowed rounds and Working
-  with AI's [`review-rubric.md`](../working-with-ai/review-rubric.md) for the work in every round.
-- Where your score and theirs differ by two points, the recording decides, and it decides for what
-  an observer could see or hear.
-- Count Communication twice in any total, as both sheets do. The total compares one loop with the
-  next; the candidate rehearses the **lowest line**, not the total (Ch 12).
+- **One dimension counts twice in each row:** the one the round's chapter weights, named at the top
+  of each script. A row is five cells, 0 to 10, and five rounds total 50. Working with AI's
+  [`review-rubric.md`](../working-with-ai/review-rubric.md) always doubles Communication; this grid,
+  like [`transcript-self-review.md`](./transcript-self-review.md), doubles the round's own.
+- The candidate grades the day again from the recording, with the transcript self-review for the
+  AI-allowed rounds and the review rubric for the work in every round. The transcript self-review
+  scores three lines per dimension (0–6); a dimension enters its grid cell as its lowest line, not
+  its sum.
+- **Where your score and theirs differ at all,** by one point or by two, the recording decides, and
+  it decides for what an observer could see or hear.
+- The total compares one loop with the next; the candidate rehearses the **lowest line**, not the
+  total (Ch 12).
 
 ## The running order of a full mock loop
 
@@ -76,6 +94,8 @@ the series' own rubric (Working with AI, Ch 1), not an employer's published one.
 | 5 | Project deep dive and behavioral | 9 | AI-free | 45 |
 | | Debrief (below) | | | 30 |
 
+About four and a half hours of rounds and breaks; about five with the debrief.
+
 **Rules for the order.**
 
 - **Alternate the rules** wherever the candidate's map lets you, so most rounds begin with a switch.
@@ -85,23 +105,24 @@ the series' own rubric (Working with AI, Ch 1), not an employer's published one.
 - **A second loop changes the order**, and uses fresh prompts. Move the round that scored lowest to
   a different slot: that is how the candidate tells fatigue from difficulty.
 
-**Swaps, to match the candidate's map (Ch 1).** Keep the alternation when you swap.
+**Swaps, to match the candidate's map (Ch 1).** Each swap keeps the alternation.
 
 | If the map holds | Swap in | For |
 |---|---|---|
 | An eval-design round | Script 6 (AI-free) | Slot 3 |
-| A decomposition case or customer role-play | Script 8 (AI-free) | Slot 3 or 4 |
-| A take-home and its defense | Script 3 | Slot 2 |
-| An AI-conducted interview | Script 4 | Slot 1, before the live coding |
+| A decomposition case or customer role-play | Script 8 (AI-free) | Slot 3 |
+| A take-home and its defense | Script 3 | Slot 2; read part two of its rule as "you may use your assistant as you did at home" |
+| An AI-conducted interview | Script 4 (AI-free for the candidate) | Slot 1, in place of the live coding. If the map holds both, the live coding takes slot 3 or 5, in place of the AI-free round the map weights least |
 
-**A half loop** (Ch 12, week 3) is slots 1 to 3: three rounds, one break, at least one switch.
+**A half loop** (Ch 12, week 3) is the rules call and slots 1 to 3: three rounds, one break, two
+switches.
 
 ---
 
 ## Script 1 — Agentic coding round (Ch 3)
 
 **Rule:** AI-allowed. **Time:** 60 minutes: 5 for the rule and the prompt, 45 of work, 10 for the
-walk-through.
+walk-through. **Counts twice in the grid:** Evaluation Rigor.
 
 **Setup.** The candidate's machine, a clean copy of this repository, the candidate's own coding
 assistant or agent, the screen shared, recording on.
@@ -128,8 +149,8 @@ assistant or agent, the screen shared, recording on.
    it.
 
 **You may answer:** questions about the requirement, briefly, as a product owner would ("Tags are
-set when a document is added; a document can have several"). For questions about the code, say:
-"What does the code tell you?"
+given with each document when the index is built; a document can have several"). For questions
+about the code, say: "What does the code tell you?"
 
 **At minute 30,** if no test exists yet, write down the time. Say nothing.
 
@@ -147,9 +168,11 @@ this?" · "What breaks first if there are a hundred times more documents?"
 ## Script 2 — AI-free round: live coding and code reading (Ch 4)
 
 **Rule:** AI-free. **Time:** 45 minutes: 5 for the rule, 25 of live coding, 15 of code reading.
+**Counts twice in the grid:** Technical Correctness.
 
 **Setup.** A plain editor with no assistant and inline completion off, or a shared document if the
-round allows no running. Say which. Recording on.
+round allows no running. Say which. The candidate's copy of this repository stays closed. Recording
+on.
 
 **Read aloud.**
 
@@ -173,9 +196,10 @@ round allows no running. Say which. Recording on.
 
 **Code reading.** Before the day, copy one function from the companion libraries that the
 candidate has not read, such as `chunk_fixed` in `companion/src/mini_rag/chunk.py` or `dcg_at_k` in
-`companion/src/mini_eval/retrieval.py`, and change one line to plant a bug: a range that stops one
-short, a `<` for a `<=`, the wrong variable in a sum. Read aloud: "Here's a function. Without
-running it, tell me what it does, how you'd test it, and whether anything is wrong."
+`companion/src/mini_eval/retrieval.py`, into a separate document, and change one line to plant a
+bug: a range that stops one short, a `<` for a `<=`, the wrong variable in a sum. Show the candidate
+that document, not the repository. Read aloud: "Here's a function. Without running it, tell me what
+it does, how you'd test it, and whether anything is wrong."
 
 | Dimension | Watch for |
 |---|---|
@@ -187,8 +211,9 @@ running it, tell me what it does, how you'd test it, and whether anything is wro
 ## Script 3 — Take-home and defense (Ch 5)
 
 **Rules:** the build is AI-allowed; the defense round has three parts with their own rules, below.
-**Time:** the build, at home, at most three hours; the defense, 45 minutes: 5 for the rules, 10 of
-walk-through, 10 of explaining lines, 10 of extension, 10 of review.
+**Time:** the build, at home, at most three hours; the defense, 45 minutes: 5 for the rules, then
+the three parts: 20 of walk-through (with the two lines you ask the candidate to explain), 10 of
+extension, 10 of review. **Counts twice in the grid:** Communication.
 
 **The brief** (send at least two days before).
 
@@ -203,7 +228,7 @@ one from a part the note says was delegated, one from the grouping logic itself.
 about thirty lines against their code with two problems in it: one that is wrong (a threshold
 compared the wrong way, an off-by-one), and one that the tests would not catch.
 
-**Read aloud.**
+**Read aloud.** In slot 2 of a loop, the AI-allowed slot, read the first choice in the brackets.
 
 > "This round has three parts with different rules. First, walk me through your tool and your
 > note, with no AI. Second, I'll ask for a change: you [may use your assistant as you did at home /
@@ -227,7 +252,7 @@ your data." · "A group of forty tickets was wrong yesterday. Show me how you'd 
 
 **Rule:** the format is scripted questions, with answers scored afterwards from the transcript. The
 candidate's own AI use is not allowed in this round. **Time:** 30 minutes: 3 for the notice, then
-five questions of about five minutes each.
+five questions of about five minutes each. **Counts twice in the grid:** Communication.
 
 **Setup.** You play a scripted interviewer: camera off or face still, a timer the candidate can
 see, every question and follow-up read word for word. No nods, no "great", no hints. Recording on.
@@ -242,7 +267,8 @@ see, every question and follow-up read word for word. No nods, no "great", no hi
 
 Pause for questions. Answer them plainly; note whether the candidate asked any.
 
-**Questions** (all five, in order; about two and a half minutes for each answer).
+**Questions** (all five, in order; about two and a half minutes for each answer). For a second
+run, write five new questions of the same kinds and keep the follow-ups.
 
 1. "Describe a system you built that used a language model. What did it do, and how did you know it
    worked?"
@@ -265,31 +291,71 @@ time limit, say "Thank you. Next question," even mid-sentence.
 
 ## Script 5 — LLM system-design round (Ch 7)
 
-**Rule:** AI-free in the sample running order. **Time:** 45 minutes: 5 for the rule and the
-prompt, 35 of design, 5 for the candidate's questions.
+**Rule:** AI-free in the sample running order. If the candidate's map says their design round
+allows an assistant, read the AI-allowed choice instead, and watch that the requirements, the
+feared failure and the choice of deep dive stay the candidate's own. **Time:** 45 minutes: 5 for
+the rule and the prompt, 35 of design, 5 for the candidate's questions. **Counts twice in the
+grid:** Trade-off Awareness.
 
-**Setup.** A whiteboard or a drawing tool, no assistant, recording on.
+**Setup.** A whiteboard or a drawing tool, no assistant unless the rule allows one, recording on.
 
 **Read aloud.**
 
-> "This round is AI-free. I'll give you a problem to design a system for. There's no single right
-> answer; ask me anything you need to know, and I'll answer what I can. You have thirty-five
+> "This round is [AI-free / AI-allowed: you may use an assistant to look things up or draft, and
+> tell me what you take from it]. I'll give you a problem to design a system for. There's no single
+> right answer; ask me anything you need to know, and I'll answer what I can. You have thirty-five
 > minutes, then time for your questions. Tell me the rule back, then tell me when you're ready."
 
-**Prompts** (choose one).
+**Full-mock prompts** (choose one; each has its own facts card, and you reveal a fact only when
+asked for it).
 
-1. **Policy assistant.** "Design an assistant that answers employees' questions about travel,
+1. **Repair assistant.** "Design an assistant for about three hundred technicians who repair
+   commercial refrigeration units at customers' sites. A technician enters the unit's model, its
+   fault code and what they see, and gets the likely causes and the repair steps."
+   *Facts card:* about two thousand questions a day, in working hours, busiest on hot afternoons;
+   answers wanted within ten seconds; the sources are about four hundred service manuals (PDFs, many
+   steps shown only in diagrams) and ten years of technicians' repair notes, never checked; about
+   one site in five has no mobile signal; a wrong step on the refrigerant or electrical side can
+   injure the technician; the data must stay in the company's own cloud account; the budget allows
+   roughly one large-model call per question; nobody has labelled anything, but every closed job
+   records the part that fixed it.
+2. **Questionnaire drafts.** "Design a feature that drafts answers to the security questionnaires
+   customers send our sales team, for a security engineer to approve or edit before anything goes
+   back."
+   *Facts card:* about forty questionnaires a month, each of one to three hundred questions; drafts
+   wanted within a working day of a questionnaire arriving; the sources are about two hundred past
+   questionnaires with the answers sent, and the current security policies, and a past answer goes
+   stale when a policy changes; the failure feared most is a confident "yes" about a control the
+   company does not have, which becomes a promise in a contract; the engineer spends about four
+   hours on a questionnaire today and wants it under one; the documents must stay in the company's
+   own cloud account; nobody has labelled anything.
+3. **Complaint flags.** "Design a pipeline that reads the notes agents write after each customer
+   call at an energy supplier, and flags the calls that are formal complaints, which the supplier
+   must log and answer by a deadline."
+   *Facts card:* about thirty thousand notes a week, with flags wanted by the next morning; about
+   one call in fifty is a complaint; the compliance team owns the definition of a complaint, and it
+   runs to two pages; a missed complaint costs far more than a false flag, which a person clears in
+   about a minute; the notes are short, hurried and full of abbreviations; the data must stay in the
+   company's own cloud account; the budget allows roughly one small-model call per note, not a
+   large one; nobody has labelled any notes, but last year's logged complaints can be matched to
+   their calls.
+
+**Single-round practice prompts** (weeks 2 and 3 only; they match examples the guide works
+through).
+
+4. **Policy assistant.** "Design an assistant that answers employees' questions about travel,
    expense and leave policy from about three thousand documents that change every week. A wrong
    answer about money matters more than a slow one."
-2. **Reply drafter.** "Design a feature that drafts replies to customer emails for a support team
+5. **Reply drafter.** "Design a feature that drafts replies to customer emails for a support team
    of forty agents, who approve or edit every draft before it goes out."
-3. **Invoice fields.** "Design a pipeline that pulls the supplier, the dates, the totals and the
+6. **Invoice fields.** "Design a pipeline that pulls the supplier, the dates, the totals and the
    line items from about fifty thousand scanned invoices a month for an accounts-payable team."
 
-**Facts card** (reveal a fact only when asked for it): the traffic or volume is as stated, with a
-peak at the start of each month; answers are wanted within a few seconds (prompts 1 and 2) or by
-the next morning (prompt 3); the documents must stay in the company's own cloud account; the budget
-allows roughly one large-model call per request, not five; nobody has labelled any data yet.
+*Facts card for 4 to 6:* about two thousand questions a day (4), about fifteen hundred emails a
+day (5), or the fifty thousand invoices a month as stated (6), each with a peak at the start of the
+month; answers wanted within a few seconds (4 and 5) or by the next morning (6); the documents must
+stay in the company's own cloud account; the budget allows roughly one large-model call per
+request, not five; nobody has labelled any data yet.
 
 **Probes** (ask at most three, at natural points): "How would you know this works before launch?
 And after?" · "What fails first, and how would you see it?" · "Roughly what does one request cost,
@@ -305,7 +371,7 @@ and what would you cut first?" · "What changes if traffic is ten times higher?"
 ## Script 6 — Eval-design round (Ch 8)
 
 **Rule:** AI-free. **Time:** 45 minutes: 5 for the rule and the prompt, 35 of design, 5 for the
-candidate's questions.
+candidate's questions. **Counts twice in the grid:** Evaluation Rigor.
 
 **Read aloud.**
 
@@ -313,20 +379,35 @@ candidate's questions.
 > you need. You have thirty-five minutes, then time for your questions. Tell me the rule back, then
 > tell me when you're ready."
 
-**Prompts** (choose one).
+**Full-mock prompts** (choose one; reveal a fact from its card only when asked).
 
-1. **Ship or not.** "Our reply-drafting feature (script 5, prompt 2) launches in four weeks. Design
+1. **Reads better.** "A team wants to replace the prompt behind a meeting-summary feature with one
+   that 'reads better'. Design the comparison that decides."
+   *Facts card:* the feature summarizes about three thousand internal meetings a week from their
+   transcripts; the summaries are read mostly by people who missed the meeting, for its decisions
+   and action items; about four hundred past meetings have both a transcript and notes a person
+   took; the old prompt has been live for six months, and about one reader in twenty clicks a
+   thumbs-up or thumbs-down; the failure feared most is an action item given to the wrong person,
+   or a decision reported that was never made; "reads better" comes from three product managers
+   who each read ten summaries.
+2. **Check the judge.** "A team proposes an LLM judge to grade how well tickets are routed to five
+   queues. Design how you'd check the judge before anyone trusts its scores."
+   *Facts card:* about four thousand tickets a day; ten thousand past tickets with the queue each
+   one ended in, after any re-routing, which is close to a label but includes agents' own mistakes;
+   each queue's owner can label for two hours a week; the costliest misroute is a billing dispute
+   sent to general questions, where it waits two days; the judge would grade a daily sample of the
+   router's choices; today, misroutes are counted from the re-routing log.
+
+**Single-round practice prompt** (weeks 2 and 3 only; it matches an example the guide works
+through).
+
+3. **Ship or not.** "Our reply-drafting feature (script 5, prompt 5) launches in four weeks. Design
    the evaluation that decides whether it ships, and the one that tells us it has got worse after
    launch."
-2. **Reads better.** "A team wants to replace the prompt behind a meeting-summary feature with one
-   that 'reads better'. Design the comparison that decides."
-3. **Check the judge.** "A team proposes an LLM judge to grade how well tickets are routed to five
-   queues. Design how you'd check the judge before anyone trusts its scores."
-
-**Facts card** (reveal only when asked): two thousand past tickets with the agents' final replies,
-and no labels; two support leads can label for three hours a week each; the failure the business
-fears most is a confident wrong promise of a refund; the team today checks quality by reading
-twenty replies on Fridays.
+   *Facts card:* two thousand past tickets with the agents' final replies, and no labels; two
+   support leads can label for three hours a week each; the failure the business fears most is a
+   confident wrong promise of a refund; the team today checks quality by reading twenty replies on
+   Fridays.
 
 **Probes** (at most three): "How many examples, and why that many?" · "Who labels, and how would you
 know they agree?" · "What result would stop the launch?" · "How would you know the judge is right?"
@@ -343,11 +424,11 @@ know they agree?" · "What result would stop the launch?" · "How would you know
 **Rule:** AI-allowed in the sample running order: the candidate may use an assistant to help read
 the evidence you hand over. If the running order makes it AI-free, say so instead. **Time:** 45
 minutes: 5 for the rule and the symptom, 30 of diagnosis, 10 for the fix and how to stop it coming
-back.
+back. **Counts twice in the grid:** Technical Correctness.
 
 **How it runs.** You hold the facts card. Reveal one fact at a time, and only when the candidate
-asks for evidence that would show it ("Can I see the trace of one failing run?"). A vague request
-("What's wrong with it?") gets "What would you want to look at?"
+asks for evidence that would show it ("Can I see the trace of one failing run?"). A vague request ("What's
+wrong with it?") gets "What would you want to look at?"
 
 **Read aloud.**
 
@@ -356,9 +437,46 @@ asks for evidence that would show it ("Can I see the trace of one failing run?")
 > you what it shows. Find the cause, then tell me the fix and how you'd stop it coming back. Tell me
 > the rule back, then tell me when you're ready."
 
-**Cases** (choose one; read the symptom aloud, keep the facts card).
+**Full-mock cases** (choose one; read the symptom aloud, keep the facts card).
 
-1. **The looping agent.** Symptom: "An agent that books meeting rooms runs until its step limit on
+1. **Inflated totals.** Symptom: "An assistant that answers analysts' questions by writing SQL
+   against our sales warehouse has, since last Tuesday, reported revenue by region about a fifth
+   too high. Its counts of orders are still right."
+   *Facts card:* (a) for revenue, the query it writes joins orders to the shipments table and sums
+   each order's total; (b) since a warehouse change last Tuesday, an order shipped in parts has one
+   shipments row per part, where before every order had one; (c) the table descriptions in the
+   assistant's prompt are written by hand and still say "one row per order"; (d) the model, the
+   prompt template and the code have not changed; (e) the order counts count distinct order ids,
+   so extra rows leave them unchanged; (f) every revenue question in the evaluation set was written
+   before the change, on orders shipped in one part.
+   *Cause:* the data changed under a stale description. The join now repeats an order once per
+   part, and the sum counts its total each time; nothing in the model changed.
+2. **Doubled bill.** Symptom: "The cost per conversation of our online shop's chat assistant has
+   doubled in two weeks. Traffic is flat, and nobody has complained about the answers."
+   *Facts card:* (a) model calls per conversation rose from about three to about six; (b) the extra
+   calls are retries, which the code makes when a reply fails to parse as JSON, and nothing counts
+   them; (c) the replies that fail stop mid-sentence at the output token limit; (d) two weeks ago
+   the product-search tool began returning up to fifty products instead of ten, and the assistant's
+   reply describes every product it is given; (e) the retry sends the whole conversation again with
+   "describe at most five products", and that reply fits.
+   *Cause:* a tool change made replies longer than the output limit. The cut-off JSON fails to
+   parse, and a silent retry doubles the calls; users see the retry's answer, so quality looks
+   unchanged.
+3. **Translated names.** Symptom: "Our pipeline that translates help-centre articles into German
+   and Japanese has started translating the product's feature names, which must stay in English.
+   Readers are searching for features that don't exist."
+   *Facts card:* (a) only articles published or edited since the 3rd are affected; (b) the pipeline
+   loads a glossary of names that must not be translated and puts it into the prompt; (c) on the
+   3rd, a cleanup moved the glossary file to a new folder; (d) the loader returns an empty glossary
+   when the file is missing, and logs nothing; (e) with an empty glossary, the prompt's glossary
+   section is blank, so it reads as if no names are protected; (f) the pipeline's checks cover
+   length and formatting, not names.
+   *Cause:* a missing file loaded silently as empty. The model translated the names because
+   nothing told it not to; the model and the prompt were never at fault.
+
+**Single-round practice cases** (weeks 2 and 3 only; they match Ch 9's own three cases).
+
+4. **The looping agent.** Symptom: "An agent that books meeting rooms runs until its step limit on
    about one request in ten. Users see 'Sorry, something went wrong.'"
    *Facts card:* (a) a failing run's trace shows the room-search tool called eight times, each time
    with the query reworded, each returning an empty list; (b) the tool expects times in UTC, and
@@ -367,7 +485,7 @@ asks for evidence that would show it ("Can I see the trace of one failing run?")
    repeats get past it; (e) the tool returns an empty list with no reason.
    *Cause:* the time-zone mismatch, made worse by a tool that does not say why it found nothing and
    a guard that misses reworded repeats.
-2. **Right document, wrong answer.** Symptom: "Our policy assistant answers questions about the
+5. **Right document, wrong answer.** Symptom: "Our policy assistant answers questions about the
    hotel limit with last year's figure. The trace shows the right policy document retrieved first."
    *Facts card:* (a) the document holds both the old table and the current one, with the old one
    under a heading that says it is superseded; (b) chunks are cut at a fixed word count, and the
@@ -376,7 +494,7 @@ asks for evidence that would show it ("Can I see the trace of one failing run?")
    context and says nothing about versions or dates.
    *Cause:* chunking that separates a table from its heading, and a budget that drops the current
    table.
-3. **Regression after a model swap.** Symptom: "After the extraction step moved to a newer model,
+6. **Regression after a model swap.** Symptom: "After the extraction step moved to a newer model,
    the share of invoices with the right due date on our regression set fell from 96% to 89%. Every
    other field held."
    *Facts card:* (a) the failures are invoices that write the day before the month; (b) the new
@@ -395,7 +513,8 @@ asks for evidence that would show it ("Can I see the trace of one failing run?")
 ## Script 8 — Decomposition case and customer role-play (Ch 10)
 
 **Rule:** AI-free. **Time:** 45 minutes: 5 for the rule, 25 of discovery and decomposition with
-the customer, 10 of customer pushback, 5 to close.
+the customer, 10 of customer pushback, 5 to close. **Counts twice in the grid:** Trade-off
+Awareness.
 
 **How it runs.** You play the customer for the whole round. Reveal a fact on the customer card
 only when a question would bring it out. Speak as the customer would: about the business, not the
@@ -437,8 +556,8 @@ could do this with no setup." · "What happens when it gets one wrong?"
 
 ## Script 9 — Project deep dive and behavioral (Ch 11)
 
-**Rule:** AI-free. **Time:** 45 minutes: 25 of deep dive, 15 of behavioral, 5 for the
-candidate's questions.
+**Rule:** AI-free. **Time:** 45 minutes: 5 for the rule, 25 of deep dive, 10 of behavioral, 5 for
+the candidate's questions. **Counts twice in the grid:** Communication.
 
 **Setup.** The candidate names the project a day ahead; read anything public about it. Recording
 on.
@@ -449,13 +568,12 @@ on.
 > about how you work, then your questions for me. Tell me the rule back, then tell me when you're
 > ready."
 
-**Deep-dive probes** (in order, skipping what is already covered): "Give me the two-minute version:
-the problem, what you built, what changed." · "Draw the system." · "Why this design, and not
-[the obvious alternative]?" · "What broke, and how did you find out?" · "How did you know it
-worked? What number moved, from what to what?" · "Which part was yours?" · "What would you do
-differently now?"
+**Deep-dive probes** (in order, skipping what is already covered): "Give me the short version: the
+problem, the decision, what changed." · "Draw the system." · "Why this design, and not [the obvious
+alternative]?" · "What broke, and how did you find out?" · "How did you know it worked? What number
+moved, from what to what?" · "Which part was yours?" · "What would you do differently now?"
 
-**Behavioral prompts** (choose two).
+**Behavioral prompts** (choose two; in a second loop, the other two).
 
 1. "Tell me about a time a tool's output, or a colleague's, looked right and was wrong. How did you
    find out?"
@@ -472,21 +590,24 @@ thought about this role.
 | Technical Correctness | Details that hold up when probed; no claim the candidate retreats from |
 | Trade-off Awareness | The alternative named, with the reason it lost |
 | Evaluation Rigor | Impact with a baseline, a change and how it was measured |
-| Communication | The point first; about two minutes, then a checkpoint; their own part said plainly, neither inflated nor hidden |
+| Communication | The point first: a headline in about thirty seconds, then a menu; units of a minute or so; their own part said plainly, neither inflated nor hidden |
 
 ---
 
 ## After the loop: the grid
 
-Fill one row per round as each round ends. Communication counts twice in the total.
+Fill one row per round as each round ends. In the **Doubled** column, write the dimension named at
+the top of the round's script: Technical Correctness for scripts 2 and 7, Evaluation Rigor for 1
+and 6, Trade-off Awareness for 5 and 8, Communication for 3, 4 and 9. The row adds the four cells
+and the doubled one again.
 
-| Slot | Round | Rule | Technical Correctness | Trade-off Awareness | Evaluation Rigor | Communication (×2) | Evidence for the lowest cell |
-|---|---|---|---|---|---|---|---|
-| 1 | | | | | | | |
-| 2 | | | | | | | |
-| 3 | | | | | | | |
-| 4 | | | | | | | |
-| 5 | | | | | | | |
+| Slot | Round | Rule | Technical Correctness | Trade-off Awareness | Evaluation Rigor | Communication | Doubled | Row (0–10) | Evidence for the lowest cell |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | | | | | | | | | |
+| 2 | | | | | | | | | |
+| 3 | | | | | | | | | |
+| 4 | | | | | | | | | |
+| 5 | | | | | | | | | |
 
 Total: ___ / 50 for five rounds (___ / 40 for four). Compare it with the last loop's, then put it
 aside.
@@ -496,8 +617,8 @@ aside.
 - **One cell** — a gap in that round. Rehearse the moment from its chapter.
 - **A column** — one dimension low across rounds of both rules. A habit: rehearse it in every round
   type.
-- **A slope** — the last slots low on every dimension. Fatigue, or weak rounds placed late: run the
-  next loop in a new order to tell them apart.
+- **A slope** — scores that fall down the day, on every dimension or on one. Fatigue, or weak
+  rounds placed late: run the next loop in a new order to tell them apart.
 - **A seam** — the first minutes after each switch low, the rest fine. Rehearse the sixty-second
   routine.
 
@@ -512,5 +633,5 @@ moment, not the whole round.
       waits for the recording.
 - [ ] Say whether the candidate asked about the unclear rule, and whether the sixty-second routine
       happened at each switch.
-- [ ] The candidate grades the recording the next morning, compares with your grid, and settles any
-      two-point difference from the recording.
+- [ ] The candidate grades the recording the next morning, compares with your grid, and settles
+      every difference, of one point or two, from the recording.

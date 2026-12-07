@@ -3,7 +3,7 @@ title: "The mock loop: running the rounds together"
 slug: mock-loop-capstone
 part: 5
 chapter: 12
-description: "The capstone: run four or five rounds back to back with a partner, switching between AI-allowed and AI-free rules as a real loop can; grade the day round by round on the four dimensions and rehearse the lowest line, not the total; and follow a four-week plan that runs from the round map to two full mock loops."
+description: "The capstone: run four or five rounds back to back with a partner, switching between AI-allowed and AI-free rules as a real loop can; grade the day round by round on the four dimensions and rehearse the lowest line, not the total; and follow a four-week plan whose baseline sets each round's gap, whose middle weeks are sized by weight times gap, and which ends in two full mock loops."
 freshness: literature-survey
 volatility: feature-surface
 last_verified: 2026-12-07
@@ -28,6 +28,7 @@ provenance:
   ai_tools: ["Claude Opus 5.5 (Anthropic)"]
   audit_history:
     - { date: 2026-12-07, type: authored, file: src/content/interview-loops/12-mock-loop-capstone.mdx }
+    - { date: 2026-12-07, type: revised, file: src/content/interview-loops/12-mock-loop-capstone.mdx, note: "Wave 2 review fixes" }
   citation_backstop: manual
 los:
   - id: LOOP-12.1
@@ -37,12 +38,12 @@ los:
     threshold: true
   - id: LOOP-12.2
     bloom: analyze
-    statement: "Grade a mock loop round by round on the four dimensions, with a line of evidence for each score, and find the lowest line and its shape (one round, one dimension, late in the day, or just after a switch) instead of reading the total."
+    statement: "Grade a mock loop round by round on the four dimensions, counting each round's own weighted dimension twice and giving a line of evidence for each score, and find the lowest line and its shape (one round, one dimension, falling down the day, or just after a switch) instead of reading the total."
     anchor: grade-the-loop
     threshold: true
   - id: LOOP-12.3
     bloom: design
-    statement: "Build a four-week preparation plan that moves from the round map and each round's rules, through single-round practice, to two full mock loops, with each week's focus set by the previous week's lowest line."
+    statement: "Build a four-week preparation plan in which a week-1 baseline sets each round's gap, weeks 2 and 3 are sized by Chapter 1's weight-times-gap rule, and the lowest line steers from week 3 on, through two full mock loops."
     anchor: four-week-plan
     threshold: true
 ---
@@ -55,10 +56,10 @@ import loopData from '../../data/loops_mock_loop_capstone_demo.json';
 
 # The mock loop: running the rounds together
 
-<YouWillLearn prerequisites="Chapters 2–11, each round on its own, and Chapter 1's map of the rounds your target role's loop holds. This chapter runs those rounds together.">
+<YouWillLearn prerequisites="Chapters 2–11, each round on its own, and Chapter 1's map of the rounds your target role's loop holds and its rule for spending preparation hours. This chapter runs those rounds together.">
 - How to **run a mock loop**: four or five rounds back to back with a partner, each round's rule stated at its start and switched as a real loop can switch it.
-- How to **grade the loop**: four dimensions per round, a line of evidence for each score, and the **lowest line** and its shape instead of the total.
-- A **four-week plan**: from the round map and the rules of each round, through single rounds, to two full mock loops.
+- How to **grade the loop**: four dimensions per round, the round's own weighted dimension counted twice, a line of evidence for each score, and the **lowest line** and its shape instead of the total.
+- A **four-week plan**: a baseline that sets each round's gap, single rounds sized by weight times gap, and two full mock loops steered by the lowest line.
 </YouWillLearn>
 
 ## The day that undid the practice
@@ -66,15 +67,15 @@ import loopData from '../../data/loops_mock_loop_capstone_demo.json';
 Here is an illustration, not an account of anyone's loop. You have spent three weeks on the rounds
 of this guide, one at a time, each on a fresh morning. In the agentic coding round you write the
 test before the first prompt and narrate every change you accept. In the system-design round you
-say how you would know the design works before anyone asks. Your project story is timed at three
-minutes and ends with a question to the interviewer. Each round, alone, went well.
+say how you would know the design works before anyone asks. Your project headline is timed at
+thirty seconds and ends with a menu of where to go deeper. Each round, alone, went well.
 
 Then a friend runs you through a mock loop: five rounds in one afternoon. Round 2 is the agentic
 round, and it goes well; the assistant drafts your tests and you check them aloud. Round 3 is
 system design without AI, and it starts five minutes later. Asked how you would know the design
 works, you say "we'd generate an eval set" and move on to latency. Round 5 is the project deep
-dive, four hours into the day. The three-minute story runs to nine, with no question at the end,
-and your partner cuts in twice to find the decision the project turned on.
+dive, four hours into the day. The thirty-second headline becomes nine minutes of background
+before the decision arrives, with no menu at the end, and your partner cuts in twice to find it.
 
 Predict: every one of these rounds went well on its own. **What broke on the loop day that no
 single-round session could have shown you, and what would you change about how you practise?**
@@ -99,12 +100,20 @@ partner who has never sat the round can run it from the script. Two partners are
 in a real loop each round has its own interviewer, and a fresh face at round 4 is part of what you
 are rehearsing.
 
+The scripts keep two sets of prompts apart. **Full-mock prompts** are systems this guide has not
+worked through, and they are for the loop days. Prompts that match a chapter's own examples are
+marked for **single-round practice** in weeks 2 and 3. A loop run on a prompt you have already
+worked tests your memory of the answer, not the round.
+
 Four decisions make it a loop and not five practice sessions in a row.
 
 **Choose the rounds from your map.** [Chapter 1](/ai-engineering/chapters/interview-loops/loop-map-by-role/)
 maps which rounds your target role's loop weights. Take four or five of them, with at least one
 AI-allowed and one AI-free round, and include the round you most want to avoid. If a take-home is
-in your map, you build it in the days before and the loop holds its defense.
+in your map, you build it in the days before and the loop holds its defense. Then plan your
+stories for the day, the task [Chapter 11](/ai-engineering/chapters/interview-loops/deep-dive-and-behavioral/)
+ends on: assign each story to the round where it fits best, so that no two interviewers hear the
+same one unless they ask for it, and choose your deep-dive project and its backup.
 
 **Order them so the rules switch.** Alternate AI-allowed and AI-free rounds wherever the map lets
 you, so that most rounds begin with a switch. In your first loop, put your weakest round in one of
@@ -150,40 +159,55 @@ These timings are this guide's practice settings, not any company's schedule.
 | 4 | [Debug the LLM app](/ai-engineering/chapters/interview-loops/debug-the-llm-app-round/) (Ch 9) | AI-allowed | 45 |
 | | Break | | 10 |
 | 5 | [Deep dive and behavioral](/ai-engineering/chapters/interview-loops/deep-dive-and-behavioral/) (Ch 11) | AI-free | 45 |
+| | Debrief: the partner's scores, round by round | | 30 |
 
-That is about four and a half hours. Swap rounds to match your map: the
+That is about four and a half hours of rounds and breaks, and about five with the debrief. Swap
+rounds to match your map, and keep the alternation when you do: the
 [eval-design round](/ai-engineering/chapters/interview-loops/eval-design-round/) (Ch 8) or the
 [decomposition case and customer role-play](/ai-engineering/chapters/interview-loops/fde-decomposition-and-customer-sim/)
-(Ch 10) for slot 3 or 4; the [take-home defense](/ai-engineering/chapters/interview-loops/take-home-and-defense/)
-(Ch 5) for slot 2; a simulated [AI-conducted interview](/ai-engineering/chapters/interview-loops/ai-conducted-interviews/)
-(Ch 6) as the first round, if your loop holds one. Keep the alternation when you swap.
+(Ch 10) for slot 3, since both run AI-free; the [take-home defense](/ai-engineering/chapters/interview-loops/take-home-and-defense/)
+(Ch 5) for slot 2, with the change it asks for made under the AI-allowed rule; and a simulated
+[AI-conducted interview](/ai-engineering/chapters/interview-loops/ai-conducted-interviews/) (Ch 6),
+with your own AI use not allowed, for slot 1 in place of the live coding.
 
 ## Grade the loop on the rubric
 {/* anchor: grade-the-loop */}
 
 Grade the loop as a grid: one row per round, one column per dimension. The four dimensions are the
 series' own rubric, a synthesis and not any employer's published one: Technical Correctness,
-Trade-off Awareness, Evaluation Rigor and Communication. Score each cell 0 to 2, as the companion
-sheets do: **0** absent, **1** present but late or weak, **2** clear and unprompted. Every score
-carries one line of evidence, a quote or a timestamp from the recording. A score without one is a
-mood.
+Trade-off Awareness, Evaluation Rigor and Communication. Score each cell 0 to 2, the scale the
+companion sheets use for each of their lines: **0** absent, **1** present but late or weak, **2**
+clear and unprompted. Every score carries one line of evidence, a quote or a timestamp from the
+recording. A score without one is a mood.
+
+Each row counts one dimension twice: the one its round's chapter weights. That is Technical
+Correctness for the AI-free round and the debugging round, Evaluation Rigor for the agentic coding
+and eval-design rounds, Trade-off Awareness for system design and the decomposition case, and
+Communication for the take-home defense, the AI-conducted interview and the deep dive. A row is
+then five cells, 0 to 10, and five rounds total 50. Communication is this chapter's own weighted
+dimension, because it is the habit that crosses every round, but the grid does not double it by
+default: each row stands for one round, graded on that round's terms.
 
 Two people grade. Your partner scores each round at its end, from the watch list in its script.
 You score the day again the next morning from the recording, with the
 [transcript self-review](https://github.com/brandon-behring/guides-ai-engineering/blob/main/companion/interview-loops/transcript-self-review.md)
 for the AI-allowed rounds and Working with AI's
 [review rubric](https://github.com/brandon-behring/guides-ai-engineering/blob/main/companion/working-with-ai/review-rubric.md)
-for the work in every round. Where the two of you differ by two points, the recording decides, and
-it decides for what an observer could see or hear. A check you ran silently in your head scores
-like no check, because the interviewer of a real round has only what you showed.
+for the work in every round. The transcript self-review scores three lines per dimension; a
+dimension enters its grid cell as its lowest line, not its sum. Wherever your score and your
+partner's differ, by one point or by two, the recording decides, and it decides for what an
+observer could see or hear. A check you ran silently in your head scores like no check, because the
+interviewer of a real round has only what you showed.
 
 ### Find the lowest line, not the total
 
-Both sheets give a total, with Communication counted twice, and the total is useful for one thing:
-comparing this loop with your last. It is useless for deciding what to practise. Each round of a
-real loop has its own interviewer, who grades the round they watched, so a strong agentic round
-does nothing for the system-design round, which someone else is grading. A grid that totals 42 of 50 with one
-0 in it is a grid with one round that went badly, averaged into a number that looks fine.
+Each sheet gives a total, and they double different things: Working with AI's review rubric
+always doubles Communication, while the transcript self-review doubles the round's own weighted
+dimension, as the grid does. A total is useful for one thing: comparing this loop with your last.
+It is useless for deciding what to practise. Each round of a real loop has its own interviewer, who
+grades the round they watched, so a strong agentic round does nothing for the system-design round,
+which someone else is grading. A grid that totals 42 of 50 with one 0 in it is a grid with one
+round that went badly, averaged into a number that looks fine.
 
 So read the grid for its lowest cell, then for the shape the low cells make:
 
@@ -191,7 +215,7 @@ So read the grid for its lowest cell, then for the shape the low cells make:
 |---|---|---|
 | **One cell:** a single low score | A gap in that round | That round's moment, from its chapter |
 | **A column:** one dimension low across rounds of both rules | A habit, not a round | The habit, in every round type |
-| **A slope:** the last slots low on every dimension | Fatigue, or weak rounds placed late | The next loop in a new order, to tell the two apart |
+| **A slope:** scores that fall down the day, on every dimension or on one | Fatigue, or weak rounds placed late | The next loop in a new order, to tell the two apart |
 | **A seam:** the first minutes after each switch low, the rest fine | The switch | The sixty-second routine |
 
 Then find the first moment in the recording where the lowest line went wrong, and rehearse that
@@ -212,40 +236,56 @@ check, and the grade is read for the lowest line, at the moment it broke.
 ## The four-week plan
 {/* anchor: four-week-plan */}
 
-Four weeks, a few hours a week and two loop days. Every session leaves something you can grade
-afterwards, a recording, a transcript or a scored sheet, because practice you cannot grade cannot
-tell you what to practise next. The plan below is the default; from week 2 on, the last week's
-lowest line can move hours from one row to another.
+Four weeks and two loop days. Every session leaves something you can grade afterwards, a
+recording, a transcript or a scored sheet, because practice you cannot grade cannot tell you what
+to practise next. Two rules size the weeks. Week 1's baseline sets each round's gap, and weeks 2
+and 3 share their sessions by
+[Chapter 1's weight-times-gap rule](/ai-engineering/chapters/interview-loops/loop-map-by-role/).
+From week 3 on, the lowest line steers what you rehearse inside those sessions.
 
-| Week | Focus | Chapters | What it leaves behind |
-|---|---|---|---|
-| 1 | Map, rules and a baseline | 1, 2, then one short session of each round in your map | A round map, a filled round-rules checklist, a baseline score per round |
-| 2 | The coding rounds | 3, 4, 5 | Two agentic transcripts graded, an AI-free session graded, a take-home with its disclosure note, defended |
-| 3 | The AI-engineering rounds and the person | 7, 8, 9, 10 if your map holds it, 11, and 6 if your loop has an AI-conducted round | One graded session per round, then a half loop: three rounds back to back with one switch |
-| 4 | Two loops | All of your map | Two full grids, and the difference between them |
+| Week | Focus | Sized by | What it leaves behind | Hours, about |
+|---|---|---|---|---|
+| 1 | Map, rules and a baseline | One timed attempt at each round in your map | A round map, a filled round-rules checklist, a baseline row and a gap per round | 9 |
+| 2 | Single rounds | Chapter 1's rule, on week 1's gaps | About five graded sessions, two days with a switch, and a take-home with its disclosure note if your map holds one | 8–11 |
+| 3 | Single rounds, then a half loop | Chapter 1's rule, on re-measured gaps; the lowest line picks the moments | About three graded sessions, then a half loop graded as a grid | 11–13 |
+| 4 | Two loops | The first loop's lowest line | Two full grids, and the difference between them | 21 |
+
+The hours are for a five-round map at the scripts' timings. They count every session, the time to
+grade each recording (about the recording's own length), and
+[Chapter 4's routine of short unaided sessions](/ai-engineering/chapters/interview-loops/the-ai-free-round/),
+which runs through all four weeks. Reading the chapters is on top, and a take-home adds up to three
+hours of building before each defense. If that is more than you have, take sessions out of weeks 2
+and 3, by the same rule, and keep the loops: they are the only part of the plan that tests the day.
 
 **Week 1: map, rules, baseline.** Read your target loop with Chapter 1's map, and fill the
 round-rules checklist for every round you expect (Chapter 2). Then run each round in your map
-once, short and recorded, and score it. This is a baseline per round, not yet a loop. Start a daily
-twenty-minute AI-free session ([Chapter 4](/ai-engineering/chapters/interview-loops/the-ai-free-round/))
-that runs through all four weeks: unaided skill is kept by use, not by a burst in the last week.
+once, at its script's timing and recorded, and grade it as a row of the grid. This is a baseline
+per round, not yet a loop. Each row sets that round's gap for Chapter 1's rule: 2 minus the row's
+lowest cell, or 3 for a round you could not finish. Start Chapter 4's routine this week: unaided
+skill is kept by use, not by a burst in the last week.
 
-**Week 2: the coding rounds.** Two agentic sessions graded with the transcript self-review, one
-AI-free live-coding and code-reading session, and a take-home built under its rules, with the
-disclosure note, then defended and extended with your partner. On two days, run an AI-allowed and
-an AI-free session back to back with the sixty-second routine between them: the first practice of
-the switch.
+**Week 2: single rounds.** Split the single-round sessions of weeks 2 and 3, about eight for a
+five-round map, across your rounds with Chapter 1's rule and week 1's gaps, and run about five of
+them this week. Each is one round from its script, on a prompt marked for single-round practice (or
+the chapter's own Practice), graded from the recording; the transcript self-review grades the
+AI-allowed ones. Where the week holds both kinds of round, run an AI-allowed and an AI-free session
+back to back on two of its days, with the sixty-second routine between them: the first practice of
+the switch. If your map holds a take-home, build one this week under its rules, with the disclosure
+note, and have your partner run its defense.
 
-**Week 3: the AI-engineering rounds and the person.** One graded session each of system design,
-eval design and debugging; the decomposition case if your map holds it; the deep dive and two
-behavioral prompts; and the simulated AI-conducted format if your loop has one. End the week with a
-half loop: three rounds back to back, one switch, graded as a grid.
+**Week 3: single rounds, then a half loop.** Re-measure first, as Chapter 1 advises: each round
+you practised in week 2 has a newer row, its gap follows from that row the same way, and the
+remaining sessions follow the new gaps. From here the lowest line steers: inside each round's
+sessions, rehearse the moment where its lowest line broke, not the whole round. End the week with a
+half loop, slots 1 to 3 of the running order: three rounds with one break and two switches, graded
+as a grid.
 
-**Week 4: two loops.** Day 1, the full mock loop. Day 2, grade it, partner first, recording second.
-Days 3 to 5, rehearse the lowest line, at its moment. Day 6 or 7, a second full loop with fresh
-prompts and a new order: move the round that scored lowest to a different slot, which is how you
-tell fatigue from difficulty. Compare the two grids. The difference between them is the result of
-the month, and the lowest line of the second grid is the first thing you rehearse next.
+**Week 4: two loops.** Day 1, the full mock loop, on full-mock prompts. Day 2, grade it, partner
+first, recording second. Days 3 to 5, rehearse the lowest line at its moment, three ten-minute
+rehearsals a day. Day 6 or 7, a second full loop with fresh prompts and a new order: move the round
+that scored lowest to a different slot, which is how you tell fatigue from difficulty. Compare the
+two grids. The difference between them is the result of the month, and the lowest line of the
+second grid is the first thing you rehearse next.
 
 **When the real loop is sooner.** With ten days, keep the shape and cut the middle: the map and the
 rules checklist on day 1, a baseline of your two weakest rounds, one full mock loop by day 5, the
@@ -253,7 +293,7 @@ lowest line rehearsed after it, and the last day before the real loop kept light
 
 <Practice id="read-a-loop-grid" difficulty={3}>
 Your first mock loop came back with this grid (an illustration; scores 0 to 2, evidence lines from
-the partner's notes):
+the partner's notes; each row counts its round's weighted dimension twice):
 
 | Slot | Round (rule) | Technical Correctness | Trade-off Awareness | Evaluation Rigor | Communication |
 |---|---|---|---|---|---|
@@ -275,19 +315,23 @@ change the second half of week 4 to match.
 <summary>One defensible answer</summary>
 
 - **Two low lines, two shapes.** Evaluation Rigor is a **column**: below 2 in four of five rounds,
-  under both rules, so it is a habit, not a round. Communication is a **slope**: 2, 2, 1, 1, 0 down
-  the day, which is fatigue or the deep dive's own difficulty; this grid cannot say which.
-- **Not the total.** Counting Communication twice, the grid totals 34 of 50, which reads as a
-  decent day and points nowhere.
+  under both rules, so it is a habit, not a round. Communication is a **slope** on one dimension:
+  2, 2, 1, 1, 0 down the day, which is fatigue or the deep dive's own difficulty; this grid cannot
+  say which.
+- **Not the total.** Counting each round's weighted dimension twice (Technical Correctness in
+  slots 1 and 4, Evaluation Rigor in slot 2, Trade-off Awareness in slot 3, Communication in
+  slot 5), the rows come to 9, 8, 7, 6 and 4: 34 of 50, which reads as a decent day and points
+  nowhere.
 - **Rehearse first: the standard before the work.** The column spans four rounds, so one habit
   fixed moves four cells. The moment is slot 3, minute 38: rehearse saying, at the start of the
   design, how you would know it works (what the eval set holds, who labels it, what number would
   stop the launch), then the same move at the start of a debugging case (the evidence that would
   refute your first theory) and of an agentic task (the test, before the first prompt).
-- **Then separate the slope.** In the second loop, move the deep dive to slot 2 and the live
-  coding, which held a 2, to slot 5. If the deep dive's Communication recovers early, the cause was fatigue: rehearse the deep dive late, with a
-  two-minute timer and a checkpoint question, and keep a reset routine in the breaks. If it stays
-  low early, the story itself needs work, from Chapter 11.
+- **Then separate the slope.** In the second loop, swap slots 1 and 5: the deep dive opens the day
+  and the live coding, which held a 2, closes it. The order stays AI-free, AI-allowed, AI-free,
+  AI-allowed, AI-free. If the deep dive's Communication recovers early, the cause was fatigue:
+  rehearse the deep dive late, with a thirty-second headline and a checkpoint question, and keep a
+  reset routine in the breaks. If it stays low early, the story itself needs work, from Chapter 11.
 - **Week 4, days 3 to 7:** three days on the standard-first move across round types, ten-minute
   rehearsals at the moment and not whole rounds; one deep-dive rehearsal under a timer; then the
   second loop in the new order, with fresh prompts, graded the same way.
@@ -296,21 +340,19 @@ change the second half of week 4 to match.
 
 ## How this is graded
 
-The capstone is graded on the day as a whole, by what each round's interviewer could see:
-
 - **Technical Correctness** — the work in the last round is as correct as in the first: boundaries
   checked, claims accurate under probing, nothing accepted that you cannot explain, at the fourth
   hour as at the first.
 - **Trade-off Awareness** — the running order and the rehearsal plan are chosen on purpose: the
   weak round goes late to be tested, the second loop is reordered to separate fatigue from
-  difficulty, and the hours of the next week go where the grid points.
+  difficulty, and the sessions of weeks 2 and 3 go where weight times gap points.
 - **Evaluation Rigor** — every score in the grid carries a line of evidence from the recording,
-  self-grades are checked against the partner's, and a change of plan follows from the grid, not
-  from how the day felt.
-- **Communication** *(weighted)* — the dimension that crosses every round: the rule said back at
-  each switch, intent stated before the work, checkpoints offered and decisions narrated, as clearly
-  in round 5 as in round 1. A loop is where a quiet habit gets tired, and this is the habit the
-  capstone exists to keep.
+  every difference between the two graders is settled from it, and a change of plan follows from
+  the grid, not from how the day felt.
+- **Communication** — this chapter's weighted dimension: the rule said back at each switch, intent
+  stated before the work, checkpoints offered and decisions narrated, as clearly in round 5 as in
+  round 1. It is the habit that crosses every round, a loop is where a quiet habit gets tired, and
+  keeping it is what the capstone exists for.
 
 ### Industry variation
 
@@ -322,8 +364,8 @@ The capstone is graded on the day as a whole, by what each round's interviewer c
   sign-off on every output), so the mock rehearses designing inside the constraint rather than
   bolting it on when asked.
 - **Big tech** — where the loop is long and every round has its own interviewer and rubric,
-  stamina is the test: run all five rounds, keep a weak round late on purpose, and keep the daily
-  AI-free session going, since an AI-free round can fall anywhere in a long day.
+  stamina is the test: run all five rounds, keep a weak round late on purpose, and keep Chapter 4's
+  routine of short unaided sessions going, since an AI-free round can fall anywhere in a long day.
 - **Frontier labs** — where the rules can differ from team to team, fill the round-rules checklist
   per round rather than per company, and rehearse a deep dive you can defend at research depth:
   what you tried, what failed, and what the evidence was.
