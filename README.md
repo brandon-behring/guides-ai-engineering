@@ -2,13 +2,16 @@
 
 The **AI-native dimensions of AI engineering** — company-agnostic, interview-prep-led
 guides for engineers moving into AI-native roles. **Read it live →
-[guides-ai-engineering.brandon-m-behring.workers.dev](https://guides-ai-engineering.brandon-m-behring.workers.dev)**
-(mounts at `guides.brandon-behring.dev/ai-engineering/` once the hub path proxy ships). Part
-of the [guides](https://github.com/brandon-behring/guides) hub.
+[guides.brandon-behring.dev/ai-engineering/](https://guides.brandon-behring.dev/ai-engineering/)**.
+Part of the [guides](https://github.com/brandon-behring/guides) hub.
 
-Multi-guide repo: each guide is an Astro **content collection**. Built with
-[`@brandon_m_behring/book-scaffold-astro`](https://github.com/brandon-behring/book-scaffold-astro)
-(v4.14.2).
+Multi-guide repo: each guide is a folder of chapters under `src/content/<guide>/`. Built with
+[`@brandon_m_behring/book-scaffold-astro`](https://github.com/brandon-behring/book-scaffold-astro).
+
+**Being rebuilt (December 2026).** The four guides below were written in June 2026 and are being
+corrected, sourced and extended with three new guides (AI interview loops, agent engineering, LLM
+foundations). Plan of record: [`docs/plans/active/2026-12-07_late-2026-rebuild.md`](docs/plans/active/2026-12-07_late-2026-rebuild.md);
+writing rules: [`CLAUDE.md`](CLAUDE.md); corrections: [`CORRECTIONS.md`](CORRECTIONS.md).
 
 ## What makes these different
 
@@ -29,11 +32,15 @@ Multi-guide repo: each guide is an Astro **content collection**. Built with
 
 | Guide | Status |
 | --- | --- |
-| **Evaluation & benchmarking** (`src/content/evaluation/`) | **complete** — 13 chapters, independently reviewed; `mini_eval` companion |
-| **LLM application engineering** (`src/content/llm-app-engineering/`) | **complete** — 13 chapters, independently reviewed; `mini_rag` + `mini_agent` companions |
-| **Production AI systems** (`src/content/production-ai-systems/`) | **complete** — 13 chapters, independently reviewed; `mini_prod` companion |
+| **Evaluation & benchmarking** (`src/content/evaluation/`) | 13 chapters, AI-reviewed 2026-06-08; `mini_eval` companion |
+| **LLM application engineering** (`src/content/llm-app-engineering/`) | 13 chapters, AI-reviewed 2026-06-10; `mini_rag` + `mini_agent` companions |
+| **Production AI systems** (`src/content/production-ai-systems/`) | 13 chapters, AI-reviewed 2026-06-13; `mini_prod` companion |
+| **Working with AI** (`src/content/working-with-ai/`) | 13 chapters, AI-reviewed 2026-06-14; workflow artifacts in `companion/working-with-ai/` |
 
-(Craft and working-with-AI guides to follow.)
+"AI-reviewed" means the chapters were checked by AI reviewer agents that had no part in writing
+them, against the research of the time (findings in `docs/REVIEW_FINDINGS_<date>.md`). It is not an
+independent human review, and it did not check claims against cached primary sources; the December
+rebuild adds that check.
 
 ## Layout
 
@@ -41,7 +48,7 @@ Multi-guide repo: each guide is an Astro **content collection**. Built with
 src/content/<guide>/       chapters (MDX), one folder per guide
 src/components/            Preact island demos (ThresholdExplorer, JudgeBiasExplorer, …)
 src/data/                  demo JSON — computed (see scripts/) or hand-authored (quizzes)
-companion/                 build-your-own companion libs (mini_eval, mini_rag) + tests
+companion/                 build-your-own companion libs (mini_eval, mini_rag, mini_agent, mini_prod) + tests
 scripts/build_demo_data.py generates the computed demo JSON from the companion libs
 ```
 
@@ -54,6 +61,8 @@ npm run build                    # production build
 python3 companion/tests/test_mini_eval.py   # companion correctness tests
 python3 companion/tests/test_mini_rag.py    # companion correctness tests
 python3 companion/tests/test_mini_agent.py  # companion correctness tests
+python3 companion/tests/test_mini_prod.py   # companion correctness tests
+python3 scripts/freshness/known_false.py --baseline scripts/freshness/known_false_baseline.tsv  # known-false lint
 python3 scripts/build_demo_data.py          # regenerate computed demo data
 ```
 
