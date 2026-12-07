@@ -41,6 +41,13 @@ jobs:
         run: python3 -m unittest discover -s scripts/research -v
       - name: Chapter citations are in the evidence ledger
         run: python3 scripts/research/check_chapter_sources.py
+      # The June evaluation chapters predate the shape in CLAUDE.md (inline anchors), so they are
+      # not checked here; every guide written to the shape is.
+      - name: Chapter shape (front matter, LOS anchors, section order, quiz data)
+        run: >-
+          python3 scripts/research/check_chapter_shape.py
+          src/content/llm-app-engineering/*.mdx src/content/production-ai-systems/*.mdx
+          src/content/working-with-ai/*.mdx src/content/interview-loops/*.mdx
       - name: Demo data matches its generator (islands import the committed JSON)
         run: python3 scripts/build_demo_data.py && git diff --exit-code src/data
       - uses: actions/setup-node@v6
