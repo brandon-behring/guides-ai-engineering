@@ -77,8 +77,7 @@ The first gets a sprawling folk regex that rejects the team's own `user+tag@` ad
 same model, same minute.
 
 Predict, before reading on: **the model didn't get smarter for the second engineer — so where did
-the difference come from?** It came from which of them supplied the specification, and which left
-it to the model to guess.
+the difference come from?**
 
 <Pitfall title="A prompt is a specification, not a wish">
 A vague prompt doesn't get a vague answer — it gets a *confident* answer built on the model's
@@ -86,7 +85,8 @@ defaults: an interpretation the model picks for you, which may be nothing like y
 written down for the model. The skill that lasts isn't the incantation — it's having a spec to hand over.
 </Pitfall>
 
-## Prompt as spec {/* anchor: prompt-as-spec */}
+## Prompt as spec
+{/* anchor: prompt-as-spec */}
 
 If you did Chapter 3, the hard part of prompting is already done. The prompt should carry your
 clarified problem and your preregistered invariants and constraints — that *is* the precise prompt.
@@ -95,11 +95,12 @@ spec and asking the model to invent one.
 
 This is also why chasing prompt "tricks" is a trap. Phrasings, magic words, and tool-specific
 syntax drift with every model release; "supply the specification the model would otherwise guess"
-is true of every model, this year and next. When a prompt underperforms, the durable fix is almost
-never a cleverer sentence — it's a missing piece of spec. Ask what decision you left to the
-model's defaults, and put it in the prompt.
+is true of every model, this year and next. When a prompt underperforms, look first for a missing
+piece of spec, not a cleverer sentence. Ask what decision you left to the model's defaults, and
+put it in the prompt.
 
-## Decompose or one-shot? {/* anchor: decompose */}
+## Decompose or one-shot?
+{/* anchor: decompose */}
 
 The main judgment call at this stage is granularity: ask for the whole thing at once, or break it
 up? The heuristic is about **architecture content**, not size:
@@ -129,7 +130,8 @@ thinking, requirement clarification, and good decision-making."
 The thread: state the spec, decompose where architecture lives, and steer at the prompt rather than
 patching the output.
 
-## Constraints and context {/* anchor: constraints-context */}
+## Constraints and context
+{/* anchor: constraints-context */}
 
 A precise prompt supplies two things beyond the goal. **Context**: the interfaces and types it must
 match, the invariants from your preregistration, a representative example. **Constraints**: the

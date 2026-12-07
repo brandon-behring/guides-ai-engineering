@@ -70,18 +70,18 @@ back with fourteen changed files, and the happy path works. The interviewer (or 
 at a file you didn't know was in scope and asks what one change does. You can't say — you've never
 seen it.
 
-Predict, before reading on: **at what scale did the loop break?** Not at "the agent is bad" — the code
-mostly works. It broke when the work exceeded what you could preregister and review *per unit*, and
-you were still using single-function habits on a repo-sized change.
+Predict, before reading on: **at what scale did the loop break?**
 
 <Pitfall title="An agent doesn't change the loop — it changes what you can hold">
 Everything from Chapters 2–8 still applies: clarify, preregister, prompt, review, run, explain. What
 changes is capacity. You cannot read every line of a fourteen-file change or hold it all in your head,
-so the per-line habits silently stop covering the work. The failure isn't the agent; it's applying
-single-unit governance to a multi-unit task and assuming the coverage carried over. It didn't.
+so the per-line habits silently stop covering the work. The failure isn't the agent — the code mostly
+works; it's applying single-unit governance to a multi-unit task and assuming the coverage carried
+over. It didn't.
 </Pitfall>
 
-## The loop at repo scale {/* anchor: loop-at-scale */}
+## The loop at repo scale
+{/* anchor: loop-at-scale */}
 
 The fix is not a different loop — it's the same six stages applied to **units of work instead of lines
 of code**. You clarify and preregister the *whole* task up front (the plan, the interfaces between
@@ -96,7 +96,8 @@ verify *that unit* before the next. Two stages get promoted:
 
 Same discipline, coarser grain. The skill is choosing the grain.
 
-## Scope and checkpoints {/* anchor: scope-checkpoints */}
+## Scope and checkpoints
+{/* anchor: scope-checkpoints */}
 
 Carving the task is the move. Break an agentic job into units each small enough to review and verify on
 its own, with an explicit checkpoint between them. The highest-leverage version: when the agent will do
@@ -113,7 +114,8 @@ move in each case:
 The thread: gate the pattern on one unit, hold the agent to the committed scope, and never let a change
 grow past what your checkpoints can cover.
 
-## Governing what you can't read {/* anchor: govern-not-read */}
+## Governing what you can't read
+{/* anchor: govern-not-read */}
 
 Sometimes the change is genuinely too large to read every line — and reading all of it isn't the senior
 move anyway; it doesn't scale and it spends your attention uniformly when risk isn't uniform. Govern by
@@ -167,7 +169,7 @@ trades against risk:
 - **Big tech** — agentic changes land in huge repos behind CI and code review; blast radius and review
   culture make checkpointing and seam review worth their cost.
 - **Regulated (fintech, health)** — every unit needs accountability; an agent can't leave files no one
-  can explain, so per-checkpoint review is also a provenance requirement.
+  can explain, so where an audit applies, per-checkpoint review is also a provenance requirement.
 - **Frontier labs** — agents on research code; checkpoint the *method* (is the experiment still valid?),
   not only whether the code runs.
 
@@ -179,4 +181,4 @@ harness. Before the next chapter: if an agent generated 200 outputs (or 500 test
 them when reading even a fraction isn't enough?
 
 Next: **Chapter 10 — Evaluating AI-assisted output**, where verification scales into evaluation, and this
-guide meets the evaluation discipline of Guide #1.
+guide meets the evaluation discipline of the Evaluation guide (Guide #1).

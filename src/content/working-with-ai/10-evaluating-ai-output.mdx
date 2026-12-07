@@ -3,12 +3,14 @@ title: "Evaluating AI-assisted output"
 slug: evaluating-ai-output
 part: 4
 chapter: 10
-description: "When AI produces output at volume — code across a repo, or generations as a feature — reading samples is the happy-path trap at scale. You need a standard you can run automatically: a golden set, properties, a gate. For deterministic code that's a test suite in CI; for non-deterministic generative output it's measured quality (metrics or an LLM judge) over samples — which is the evaluation discipline of Guide #1, pointed at the AI's output you're now responsible for. Preregistration grown up into a standing eval."
+description: "When AI produces output at volume — code across a repo, or generations as a feature — reading samples is the happy-path trap at scale. You need a standard you can run automatically: a golden set, properties, a gate. For deterministic code that's a test suite in CI; for non-deterministic generative output it's measured quality (metrics or an LLM judge) over samples — which is the evaluation discipline of the Evaluation guide (Guide #1), pointed at the AI's output you're now responsible for. Preregistration grown up into a standing eval."
 freshness: literature-survey
 volatility: stable-principle
 last_verified: 2026-12-07
 tags: [ai-assisted-coding, evaluation, golden-set, llm-judge, scale]
-sources: []
+sources:
+  - { tier: T1, url: "https://arxiv.org/abs/2306.05685", label: "Zheng et al. — Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena (arXiv 2023)" }
+  - { tier: T1, url: "https://arxiv.org/abs/2404.13076", label: "Panickssery et al. — LLM Evaluators Recognize and Favor Their Own Generations (arXiv 2024)" }
 draft: false
 mode: tutorial
 target: transfer
@@ -70,31 +72,34 @@ A team uses AI to generate 200 product descriptions. They spot-check five, the f
 ship all 200. Thirty of them have a subtly wrong attribute or a claim the product can't make. The five
 they read were, of course, the five most likely to be fine.
 
-Predict, before reading on: **what would have caught the thirty?** Not reading more samples — you'd
-have to read nearly all of them to be sure. The answer is a different kind of check: a standard you can
-run over *everything*, automatically.
+Predict, before reading on: **what would have caught the thirty?**
 
 <Pitfall title="Spot-checking doesn't scale; evaluation does">
 Per-item reading (Chapter 5) is the right tool for what you can actually read. At volume — many files,
 many generations, an AI feature serving users — reading a sample is the happy-path trap one level up:
-the samples you pick are biased toward fine, and the rare bad output hides in the part you didn't read.
-The scaled tool isn't more reading; it's a runnable standard — a golden set, properties, a gate.
+a small sample easily misses the rare bad output, and samples picked by eye drift toward the ones that
+look fine. Reading more samples won't fix it — you'd have to read nearly all of them to be sure. The
+scaled tool isn't more reading; it's a standard you can run over *everything*, automatically — a
+golden set, properties, a gate.
 </Pitfall>
 
-## When reading doesn't scale {/* anchor: reading-doesnt-scale */}
+## When reading doesn't scale
+{/* anchor: reading-doesnt-scale */}
 
 There's a threshold. Below it — a function, a small change — you verify by comprehension plus a handful
 of preregistered tests. Above it — a fourteen-file refactor, 200 generations, a feature that produces
-output for every user — you cannot read your way to confidence, and trying to is both infeasible and
-biased. The shift is from **comprehension to measurement**: from "I read it and it's right" to "it
-passes a standard I can run over all of it."
+output for every user — you cannot read your way to confidence: reading everything is infeasible, and
+any sample you can afford to read can miss the rare failure. The shift is from **comprehension to
+measurement**: from "I read it and it's right" to "it passes a standard I can run over all of it."
 
-This is not a new idea in the series — it's the silent-failure problem from Guide #3 (the system can be
-confidently wrong while looking fine) and the evaluation discipline from Guide #1 (you measure quality,
-you don't assume it), now pointed at output *you produced with AI and are responsible for*. Working with
-AI at scale doesn't escape evaluation; it requires it.
+This is not a new idea in the series — it's the silent-failure problem from the Production AI Systems
+guide (Guide #3; the system can be confidently wrong while looking fine) and the evaluation discipline
+from the Evaluation guide (Guide #1; you measure quality, you don't assume it), now pointed at output
+*you produced with AI and are responsible for*. Working with AI at scale doesn't escape evaluation; it
+requires it.
 
-## Build the gate: golden sets for AI output {/* anchor: golden-sets */}
+## Build the gate: golden sets for AI output
+{/* anchor: golden-sets */}
 
 The gate is a standard you can run automatically over the whole output. Its shape depends on the output:
 
@@ -114,14 +119,17 @@ golden set for one unit; evaluation is a golden set for the whole output. **Pred
 The pattern: at volume, build a gate you can run on everything, and spend scarce human reading on what
 the gate flags.
 
-## Evaluating non-deterministic output {/* anchor: nondeterministic */}
+## Evaluating non-deterministic output
+{/* anchor: nondeterministic */}
 
 The hardest case is when the AI's output isn't a fixed function but a **generative feature** — answers,
 summaries, code suggestions that vary per run. You can't assert exact equality, because there's no single
 right string. You evaluate **properties and quality** instead: groundedness, correctness, format,
-safety — measured with metrics or an **LLM judge** over a sampled set, exactly as Guide #1 teaches. One
-honest note, consistent with this series' demo policy: you evaluate over samples and report measured
-quality; you don't fabricate a single "the AI said X" output and call it verified.
+safety, measured with metrics or an **LLM judge** over a sampled set. A judge has biases of its own
+(position, verbosity, and a tendency to score its own outputs above others' that humans rate as
+equal), so debias it as the Evaluation guide's LLM-as-judge chapter shows, and don't let the model
+that generated the output grade it. One honest note: you evaluate over samples and report measured
+quality; one hand-picked output that looked right is an anecdote, not a verification.
 
 This is the moment working-with-AI fully becomes LLM evaluation. If your AI-assisted work *is* shipping a
 generative feature, the skill you need is the whole of Guide #1 — and the bridge runs both ways: the

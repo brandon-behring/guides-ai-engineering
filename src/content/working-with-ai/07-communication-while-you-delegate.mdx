@@ -3,7 +3,7 @@ title: "Communication while you delegate"
 slug: communication-while-you-delegate
 part: 4
 chapter: 7
-description: "The loop's sixth stage, and the easiest to underweight — it runs through all the others rather than coming last. When you wrote every line, the code was a trace of your thinking; now the AI writes the lines, so the code traces its thinking and yours is invisible unless you voice it. Silent competence reads as luck. Narration is the interviewer's main window into the comprehension and verification that automation hid — which is why communication is this guide's weighted dimension."
+description: "The loop's sixth stage, and easy to underweight when the code is going well — it runs through all the others rather than coming last. When you wrote every line, the code was a trace of your thinking; now the AI writes the lines, so the code traces its thinking and yours is invisible unless you voice it. Silent competence reads as luck. Narration is the interviewer's main window into the comprehension and verification that automation hid — which is why communication is this guide's weighted dimension."
 freshness: literature-survey
 volatility: stable-principle
 last_verified: 2026-12-07
@@ -69,9 +69,7 @@ precisely, read the output against the spec, and verify against the gate. Both f
 verified code. One narrated the whole way; the other worked head-down and presented the result at
 the end. The narrator gets the hire signal. The silent one gets the no.
 
-Predict, before reading on: **if the engineering was identical, why does silence lose?** The
-interviewer can only grade what they can see — and with the AI doing the typing, there's almost
-nothing to see *except* what you say.
+Predict, before reading on: **if the engineering was identical, why does silence lose?**
 
 <Pitfall title="Silent competence reads as luck">
 When you wrote every line by hand, the code was a partial trace of your reasoning — to produce it,
@@ -81,7 +79,8 @@ read as "focused"; it reads as "got a lucky prompt," because the one piece of ev
 understood and checked the result — your narration — is missing.
 </Pitfall>
 
-## Why silence fails now {/* anchor: silence-fails */}
+## Why silence fails now
+{/* anchor: silence-fails */}
 
 This is the sharpest consequence of the "stakes rise" argument from Chapter 1, so it's worth stating
 exactly. Communication used to be a *secondary* signal: the code carried much of the evidence, and
@@ -95,20 +94,21 @@ that the engineering happened**. That is why it is this guide's weighted dimensi
 engineered well in silence can still be cut — not because they couldn't engineer, but because, with
 the typing gone, the interviewer had no way to tell whether they had.
 
-## What to narrate {/* anchor: what-to-narrate */}
+## What to narrate
+{/* anchor: what-to-narrate */}
 
 The fear is that narrating means a constant monologue — "now I'm writing a for loop." That's noise,
 and it's exhausting. Narrate **decisions, not actions**. The loop hands you the script: every stage
 is a moment of judgment worth one sentence.
 
 - **Lead with intent and the pivotal trade-off.** "A duplicate here means same person, different
-  email, so I'm matching on normalized name+email." The decision that determines correctness, first.
+  email, so I'm fuzzy-matching on name and email, not exact rows." The decision that determines correctness, first.
 - **Voice the standard before you prompt.** "I'm committing these two invariants and an empty-case
   test, so I can check the output against them." Rigor, made audible.
 - **Say how you verified, unprompted.** "It passes the boundary and the multi-user case, so the
   per-user invariant holds." The signal that separates shipped from demoed.
 
-Lead with the target, estimate and decide out loud, raise evaluation before you're asked. Mechanical
+Lead with the target, commit the standard out loud, and say how you verified before you're asked. Mechanical
 narration of keystrokes adds nothing; one sentence per judgment makes your whole loop legible.
 **Predict** the strongest line in each case:
 
@@ -117,7 +117,8 @@ narration of keystrokes adds nothing; one sentence per judgment makes your whole
 The pattern: the winning line always carries a *decision and its reason*, never just an action or a
 bare assertion.
 
-## Narrate the AI collaboration {/* anchor: narrate-collaboration */}
+## Narrate the AI collaboration
+{/* anchor: narrate-collaboration */}
 
 There's one kind of narration unique to working with AI, and it's among the most valuable sentences you
 can say: voice your *relationship with the tool*. What you delegated and why, what you're checking, and
@@ -180,8 +181,8 @@ and a "seemed to get lucky."
 ## Stretch: the costume of competence
 
 Done well, narration is the signal. But narration can also be *performed* — fluent, confident talk
-over code you didn't actually read or verify. That's not communication; it's one of the anti-patterns,
-and one follow-up question can expose the gap between fluent narration and real understanding. Before the next chapter: what one question could an interviewer ask to tell genuine
+over code you didn't actually read or verify. That's not communication; it's the costume the next chapter's
+anti-patterns wear, and one follow-up question can expose the gap between fluent narration and real understanding. Before the next chapter: what one question could an interviewer ask to tell genuine
 narration from performed confidence?
 
 Next: **Chapter 8 — Anti-patterns**, where the failure modes wear the costume of the virtues, and

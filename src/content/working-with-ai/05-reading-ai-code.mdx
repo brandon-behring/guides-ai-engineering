@@ -3,7 +3,7 @@ title: "Reading AI-generated code"
 slug: reading-ai-code
 part: 4
 chapter: 5
-description: "Comprehension is the loop stage automation can't do for you, and reading code you didn't write is harder than reading your own — you must reconstruct intent from output instead of building it as you go. Worse, AI code arrives fluent — clean, idiomatic, well-commented — whether or not it's correct, and that polish invites trust it hasn't earned: in one user study, people with an AI assistant wrote less secure code and were more likely to believe it secure. The discipline is active reading against the spec you committed, hardest exactly where the code looks cleanest."
+description: "Comprehension is the loop stage automation can't do for you, and reading code you didn't write is harder than writing it — you must reconstruct intent from output instead of building it as you go. Worse, AI code arrives fluent — clean, idiomatic, well-commented — whether or not it's correct, and that polish can invite trust it hasn't earned. One user study on security tasks found a related gap: people with an AI assistant wrote less secure code yet were more likely to believe it secure. The discipline is active reading against the spec you committed, hardest exactly where the code looks cleanest."
 freshness: literature-survey
 volatility: stable-principle
 last_verified: 2026-12-07
@@ -21,9 +21,9 @@ research_debt_addressed: |
   Where a round allows an assistant, reading and understanding its output can be assessed
   directly, and the failure this guide calls "failing while the code looks fine" is
   reliance: accepting fluent output without understanding it. Reading AI code is not
-  trivial, and fluent output makes it harder: in a user study, participants with an AI
-  assistant wrote less secure code yet were more likely to believe it secure. This chapter names the fluency trap, frames reading as a distinct
-  trainable skill, and ties it back to preregistration: the committed spec is what turns
+  trivial, and fluent output can make it harder. A user study on security tasks found a related
+  gap: participants with an AI assistant wrote less secure code yet were more likely to believe
+  it secure. This chapter names the fluency trap, frames reading as a distinct trainable skill, and ties it back to preregistration: the committed spec is what turns
   "does this look reasonable?" into a checklist.
 task_classes: [code-comprehension, review]
 provenance:
@@ -37,7 +37,7 @@ provenance:
 los:
   - id: WAI-5.1
     bloom: explain
-    statement: "Explain why reading code you didn't write is harder than reading your own — you reconstruct intent from output rather than building the mental model as you write — and why this comprehension debt is now a first-class skill."
+    statement: "Explain why reading code you didn't write is harder than writing it — you reconstruct intent from output rather than building the mental model as you write — and why this comprehension debt is now a first-class skill."
     anchor: reading-is-hard
     threshold: true
   - id: WAI-5.2
@@ -63,7 +63,7 @@ import DatedCallout from '../../components/DatedCallout.astro';
 
 <YouWillLearn prerequisites="Chapter 4 — you can hand the model a precise spec. This chapter is about understanding what it hands back.">
 - Why reading code you didn't write is **harder** than writing it — the comprehension debt.
-- The **fluency trap**: why polished AI output suppresses your scrutiny, and the tells that cut through it.
+- The **fluency trap**: why polished AI output can lower your scrutiny, and the tells that cut through it.
 - How to **read against the spec** you preregistered, so comprehension is a checklist, not a vibe.
 </YouWillLearn>
 
@@ -75,8 +75,7 @@ is an off-by-one on a boundary you didn't trace — and it shipped *because* the
 read, not despite it.
 
 Predict, before reading on: **why was this bug harder to catch than the same bug in a tangle of
-messy code?** The messiness of bad code makes you slow down and scrutinize. The polish of AI code
-does the opposite — and that's the trap this whole chapter is about.
+messy code?**
 
 <Pitfall title="Fluent code reads as correct code">
 An AI can produce syntactically clean, idiomatic, well-commented code whether or not it is
@@ -86,7 +85,8 @@ nicer it looks, the less you are inclined to scrutinize, exactly when you should
 You have to read against the spec, not for style.
 </Pitfall>
 
-## Reading is harder than writing {/* anchor: reading-is-hard */}
+## Reading is harder than writing
+{/* anchor: reading-is-hard */}
 
 When you write code, you build the mental model as you go — every line is a decision you made, so
 you understand it by construction. When you read code you didn't write, that's reversed: you have
@@ -107,7 +107,8 @@ tools generating initial code, a critical skill is the ability to read, understa
 that code."
 </DatedCallout>
 
-## The fluency trap {/* anchor: fluency-trap */}
+## The fluency trap
+{/* anchor: fluency-trap */}
 
 Be precise about the danger. Looking like correct code and being correct code are different
 properties, and generated code can have the first without the second. Often plausible and correct
@@ -115,11 +116,13 @@ coincide; the trap is the gap, and the gap is invisibly smooth. The most
 dangerous code an AI gives you is not the obviously-broken kind (you'll catch that); it's the kind
 clean enough that you stop reading.
 
-One version of this has been measured, for security. In a controlled user study, participants with
-access to an AI code assistant wrote significantly less secure code than those without one, and
-were *more* likely to believe they had written secure code. The participants who trusted the
-assistant less, and engaged more with their prompts, produced fewer vulnerabilities (Perry et al.,
-2023). More confidence, less security: the fluency trap, measured.
+A related gap has been measured, for security. In a large-scale user study on security tasks, first
+reported in 2022 and run with an AI code assistant built on a model of that time, participants with
+access to the assistant wrote significantly less secure code than those without one, and were
+*more* likely to believe they had written secure code. The participants who trusted the assistant
+less, and engaged more with their prompts, produced fewer vulnerabilities (Perry et al., 2023).
+More confidence, less security: what the fluency trap predicts, though the study measured security
+and confidence, not the code's polish.
 
 Concrete tells that something fluent deserves a harder look:
 
@@ -133,7 +136,8 @@ Concrete tells that something fluent deserves a harder look:
 The rule of thumb: **read hardest where the code looks cleanest**, because that's where your
 scrutiny drops and the model's confidence is least earned.
 
-## Read against the spec {/* anchor: read-against-spec */}
+## Read against the spec
+{/* anchor: read-against-spec */}
 
 The antidote to "does this look reasonable?" is "does this match what I committed?" Your
 preregistration (Ch 3) is the checklist: read the code against each invariant and each boundary
@@ -187,8 +191,8 @@ reason about correctness in code you didn't type:
 
 - **Startups** — you can't read everything; read the risky part (the core invariant, the boundary) and
   let the cosmetic rest go.
-- **Big tech** — large-scale review culture assumes you own what you approve, and where a round allows
-  an assistant, reading its output can be the very thing tested.
+- **Big tech** — large-scale review culture assumes you own what you approve; reading AI output is that
+  same review, applied to code no one on the team typed.
 - **Regulated (fintech, health)** — reading *is* sign-off: approving AI-written code means you accept
   accountability for it, so comprehension is a compliance act, not a courtesy.
 - **Frontier labs** — reading AI-written research code for subtle method bugs (a wrong axis, a leaked

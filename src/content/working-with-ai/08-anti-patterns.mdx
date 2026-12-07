@@ -69,19 +69,18 @@ import antipatternsData from '../../data/antipatterns_demo.json';
 A candidate moves fast and looks great: prompts fluently, accepts the output, ships, everything's
 green, and they talk confidently the entire time. It reads like a star performance. They get a no.
 
-Predict, before reading on: **what did the interviewer see that the candidate didn't?** The speed
-was ungoverned, the green was happy-path, and the confident talk was narration of a process with no
-committed standard underneath. Every signal that looked like a virtue was its look-alike
-anti-pattern — and the follow-up question is what told them apart.
+Predict, before reading on: **what did the interviewer see that the candidate didn't?**
 
 <Pitfall title="The anti-patterns look like the virtues">
 Speed looks like skill. Confidence looks like comprehension. A passing demo looks like verification.
 The AI-assisted anti-patterns are dangerous *because* they wear the costume of the good behaviours —
-which is how "looked great, got a no" happens. The skill of this chapter is telling
-the costume from the real thing, in others and in yourself.
+ungoverned speed, happy-path green, confident talk with no committed standard underneath — which is
+how "looked great, got a no" happens, and a follow-up question is what tells them apart. The skill
+of this chapter is telling the costume from the real thing, in others and in yourself.
 </Pitfall>
 
-## The four anti-patterns {/* anchor: four-antipatterns */}
+## The four anti-patterns
+{/* anchor: four-antipatterns */}
 
 Each has a behavioural tell, and each is a loop stage skipped:
 
@@ -97,7 +96,8 @@ Each has a behavioural tell, and each is a loop stage skipped:
 The unifying diagnosis: **an anti-pattern is a loop stage you skipped, dressed up as productivity.**
 That's also the cure — name the missing stage and put it back.
 
-## Contrasting cases {/* anchor: contrasting-cases */}
+## Contrasting cases
+{/* anchor: contrasting-cases */}
 
 The teaching move is to put each anti-pattern beside the virtue it imitates, because the difference
 is never the surface behaviour — it's whether a committed standard and real comprehension sit behind
@@ -117,10 +117,11 @@ it:
 In every pair the observable action is identical; only the committed standard behind it differs. That
 is the whole diagnostic.
 
-## Why they're rewarded short-term {/* anchor: short-term-reward */}
+## Why they're rewarded short-term
+{/* anchor: short-term-reward */}
 
 The reason these are hard to resist is that they *work* — at first. Copy-pasted code runs; the
-prompt-theater output passes the demo; the trusted model is usually right; the fast feature ships.
+prompt-theater output passes the demo; the trusted model was right the last few times; the fast feature ships.
 The cost is deferred to a later moment: the boundary input in production, the follow-up question you
 can't answer, the incident with no provenance. By the time the bill arrives, the behaviour has been
 reinforced many times.
@@ -170,8 +171,8 @@ isn't just how you do the work — it's your defense against the failure modes t
   debt (skip the polish, never skip the gate on the core).
 - **Big tech** — prompt theater fails code review, and automation bias in a scaled system turns one
   unchecked output into a wide blast radius.
-- **Regulated (fintech, health)** — automation bias plus no provenance is a compliance failure, not
-  just a bug; "the AI decided" names no one who checked, so it answers nothing in an audit.
+- **Regulated (fintech, health)** — where an audit applies, automation bias plus no provenance is a
+  compliance failure, not just a bug; "the AI decided" names no one who checked, so it answers nothing in an audit.
 - **Frontier labs** — copy-paste automation of AI-written research code produces subtle method bugs
   (a wrong axis, a leaked label) that run cleanly and invalidate results.
 

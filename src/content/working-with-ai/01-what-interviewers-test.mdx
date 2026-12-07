@@ -3,7 +3,7 @@ title: "What interviewers actually test"
 slug: what-interviewers-test
 part: 4
 chapter: 1
-description: "Two candidates, the same problem, the same AI, the same correct final code — one passes, one fails. The artifact isn't the assessment. This series scores an AI-assisted round on four things the model can't do for you — strategic clarification, comprehension, verification, and communication — its own synthesis, which maps onto the series' four-dimension rubric, with the stakes raised because the typing no longer proves you understood anything."
+description: "Two candidates, the same problem, the same AI, the same correct final code — one passes, one fails. The artifact isn't the assessment. This series scores an AI-assisted round on four things the model can't do for you — strategic clarification, comprehension, verification, and communication (the series' own synthesis, not an employer's rubric), which map onto its four-dimension rubric, with the stakes raised because the typing no longer proves you understood anything."
 freshness: literature-survey
 volatility: stable-principle
 last_verified: 2026-12-07
@@ -64,7 +64,7 @@ import DatedCallout from '../../components/DatedCallout.astro';
 
 # What interviewers actually test
 
-<YouWillLearn prerequisites="Chapter 0 — that working with AI means governing, verifying, and explaining code you didn't type. This chapter is what an interview scores when you do.">
+<YouWillLearn prerequisites="Chapter 0 — that working with AI means governing, verifying, and explaining code you didn't type. This chapter is what an AI-assisted round can observe when you do, and how this series scores it.">
 - The **four dimensions** this series uses to score an AI-assisted round — and how each maps onto the series' four-dim rubric.
 - Why moving the typing to the AI **raises** the bar on comprehension, verification, and communication.
 - How to **read the signal**: spot which dimension a behaviour exposes, even when the final code is correct.
@@ -94,11 +94,13 @@ right, and making all of that legible in real time. Optimize for the artifact an
 on the one axis the room has already conceded.
 </Pitfall>
 
-## The mapping {/* anchor: the-mapping */}
+## The mapping
+{/* anchor: the-mapping */}
 
-This series scores an AI-assisted round on four things. They are the series' own synthesis, not
-any employer's published rubric, and they are not new — they are the series' standing
-four-dimension rubric, wearing work clothes:
+Whatever rubric a given employer uses, the format fixes what any interviewer can observe: with the
+code supplied by the assistant, only four things differed between the two candidates. This series
+scores those four. They are its own synthesis, not any employer's rubric, and they are not new —
+they are the series' standing four-dimension rubric, wearing work clothes:
 
 | The series scores… | …which is the rubric dimension | The behaviour that scores it |
 | --- | --- | --- |
@@ -121,7 +123,8 @@ issues in AI-generated code?" They line up with clarification and with comprehen
 verification above. The list is Canva's own, not this series' rubric.
 </DatedCallout>
 
-## Why the stakes rise {/* anchor: stakes-rise */}
+## Why the stakes rise
+{/* anchor: stakes-rise */}
 
 Here is the counter-intuitive part, and the reason these rounds are *harder*, not easier.
 
@@ -137,19 +140,20 @@ you now have to put there deliberately. Prompting well is not the bar: the three
 writing used to guarantee are now yours to demonstrate on purpose.
 
 <DatedCallout asOf="2026-11-02" source="Jane Street blog" href="https://blog.janestreet.com/software-engineering-interviews-are-changing-a-little/">
-Jane Street wrote that as generating code got cheaper, "other parts of the job have come to
-matter even more: taste about what to build, choosing abstractions that last, and making sure
-what got built is actually correct." In summer 2026 it began trialing new rounds in **campus**
+Jane Street wrote that as generating code has become "arguably cheaper than ever", "other parts
+of the job have come to matter even more: taste about what to build, choosing abstractions that
+last, and making sure what got built is actually correct." In summer 2026 it began trialing new rounds in **campus**
 onsites that focus partly "on verifying the quality, structure, and intention of code, and on
-using LLMs to produce code". Most of its rounds remain traditional coding interviews without
-LLM assistance.
+using LLMs to produce code". Most rounds, it says, will remain traditional coding interviews
+without LLM assistance.
 </DatedCallout>
 
 This is also why **Communication is the weighted dimension** of this guide. With the typing
 gone, narration is the interviewer's main window into whether comprehension and verification
 actually happened.
 
-## Reading the signal {/* anchor: reading-the-signal */}
+## Reading the signal
+{/* anchor: reading-the-signal */}
 
 The skill this chapter builds is diagnostic: given a behaviour where the **final code is
 fine**, name the dimension it exposes. **Predict** each before you reveal it.
@@ -179,7 +183,7 @@ most improves both at once.
 - **Single loop change: preregister.** Before prompting, write the invariants and a test or two
   that define "right," and state them out loud. That one move installs a real standard (rigor),
   hands you something to narrate (communication), and the act of defining the cases deepens
-  comprehension. One stage, three dimensions — which is why the loop chapters open with it.
+  comprehension. One stage, three dimensions — which is why it gets its own chapter (Ch 3), right after clarify.
 
 If you said "add tests after the fact," note the difference: tests written *after* you've seen
 the AI's output tend to ratify it; tests written *before* constrain it.

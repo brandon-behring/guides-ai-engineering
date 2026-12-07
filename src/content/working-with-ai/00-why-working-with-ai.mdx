@@ -87,7 +87,8 @@ they ship its output and inherit its blind spots. Engineers who thrive treat it 
 tireless **junior** whose every line they direct, review, and own. Same tool; opposite skill.
 </Pitfall>
 
-## The shift {/* anchor: the-shift */}
+## The shift
+{/* anchor: the-shift */}
 
 For a decade the scarce thing was producing correct code: typing it, recalling the API,
 wiring it together. Assistants made that cheap. When production gets cheap, value moves to
@@ -97,7 +98,8 @@ and making both legible to other people.
 <DatedCallout reminder="source" asOf="2026-04-22" source="Google blog (Cloud Next '26 keynote post)" href="https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/cloud-next-2026-sundar-pichai/">
 Google's CEO wrote that "75% of all new code at Google is now AI-generated and approved by
 engineers, up from 50% last fall." That is one company's figure, by its own count, and it
-covers new code only. Note the last three words before the comparison: *approved by engineers*.
+covers new code only. Note the three words before the comparison: *approved by engineers* — the
+step that stays with a person, and the one this guide is about.
 </DatedCallout>
 
 That relocation is why working with AI is its **own** skill, distinct on two sides:
@@ -113,7 +115,8 @@ So the work is **governance over automation**: directing a capable, fast, occasi
 confidently-wrong collaborator, and staying accountable for the result. The rest of this guide
 is the discipline of doing that well — and the structure it follows is a loop.
 
-## The working-with-AI loop {/* anchor: the-loop */}
+## The working-with-AI loop
+{/* anchor: the-loop */}
 
 Working with AI well is one loop with six stages. The skill — and the interview signal — is
 knowing which stage owns a given failure, and which stage's absence let it through. Five stages
@@ -136,11 +139,13 @@ continuously, would have surfaced both gaps out loud while there was still time.
 failures live at "the model wrote bad code." The model wrote *fine* code. The engineering was
 missing around it.
 
-**Explain** gets singled out because it is the stage most easily dropped under pressure, and
-the only one an observer cannot see you do unless you do it out loud. It is this guide's
-weighted dimension, and it is woven through every chapter rather than saved for the end.
+**Explain** gets singled out because it is easily dropped under pressure, and because it is the
+stage that makes the other five visible: an observer sees your actions, but sees your reasoning
+only if you say it. It is this guide's weighted dimension, and it is woven through every chapter
+rather than saved for the end.
 
-## Three AI-productivity myths {/* anchor: ai-myths */}
+## Three AI-productivity myths
+{/* anchor: ai-myths */}
 
 Each of these is a real position a capable engineer takes in their first months of going
 all-in on an assistant — and each one quietly outsources a judgment the engineer still owns.
@@ -213,10 +218,10 @@ The same four dimensions as the rest of the series — this series' own synthesi
 Anthropic's guidance for candidates says of live interviews: "This is all you–no AI assistance
 unless we indicate otherwise." Take-home assessments are likewise done without its assistant
 unless stated, and the page gives "You may use Claude for this coding challenge" as an example of
-how it says so. The default is set by the company, and the exception by the round.
+how it says so. The company sets the default and says when a round is an exception.
 </DatedCallout>
 
-## Stretch: the one-line answer
+## Stretch: the three-sentence answer
 
 "The AI wrote it — how do you know it's right?" The junior answer is "the tests pass." Sketch
 the senior answer in three sentences that walk the loop. (Hint: you *clarified* the spec and
@@ -224,5 +229,5 @@ the senior answer in three sentences that walk the loop. (Hint: you *clarified* 
 the diff and *ran* it against exactly those; and you were *explaining* your reasoning the whole
 time, so any gap surfaced while it was cheap to fix.)
 
-Next: **Chapter 1 — What interviewers actually test**, where the four things this series scores
-in an AI-assisted round map directly onto the rubric every chapter grades against.
+Next: **Chapter 1 — What interviewers actually test**, where the four things an observer can see
+you do in an AI-assisted round become the rubric every chapter grades against.

@@ -3,7 +3,7 @@ title: "Clarify before you code"
 slug: clarify-before-you-code
 part: 4
 chapter: 2
-description: "The loop's first stage and its highest return. An AI assistant amplifies your aim — including when it's wrong — and, unless you ask it to question the request, often picks an interpretation and proceeds where a human collaborator would push back. So the discipline of pinning the real problem before you prompt, once shared with a teammate, is now entirely yours: a twenty-second question against an hour of confidently solving the wrong problem."
+description: "The loop's first stage and its highest return. An AI assistant amplifies your aim — including when it's wrong — and, unless you ask it to question the request, can pick an interpretation and proceed where a human collaborator would push back. So the discipline of pinning the real problem before you prompt, once shared with a teammate, is now entirely yours: a twenty-second question against an hour of confidently solving the wrong problem."
 freshness: literature-survey
 volatility: architectural-pattern
 last_verified: 2026-12-07
@@ -18,7 +18,7 @@ paradigms: [default]
 research_debt_addressed: |
   "Ask clarifying questions" is interview advice that is easy to nod at and hard to
   operationalize, and AI assistance makes the failure worse: unless asked to question the
-  request, the model often proceeds on a vague or wrong one that a human teammate would have
+  request, the model can proceed on a vague or wrong one that a human teammate would have
   challenged, so a misaimed solution is now fast and polished. Jumping in without
   understanding the problem is the costly failure. This chapter makes clarification concrete
   — what to clarify, how to do it when there's no one to ask, and how to use the AI itself
@@ -35,7 +35,7 @@ provenance:
 los:
   - id: WAI-2.1
     bloom: explain
-    statement: "Explain why clarification is the highest-ROI stage of the loop in AI-assisted work — the cost asymmetry between a quick question and an hour spent confidently solving the wrong problem, made sharper because the AI can produce a misaimed solution fast, often without asking."
+    statement: "Explain why clarification is the highest-ROI stage of the loop in AI-assisted work — the cost asymmetry between a quick question and an hour spent confidently solving the wrong problem, made sharper because the AI can produce a misaimed solution fast, without asking."
     anchor: wrong-aim
     threshold: true
   - id: WAI-2.2
@@ -75,19 +75,20 @@ Except the list has the same person three times — once as `jane@work.com`, onc
 function kept all three. The AI didn't make a mistake; it solved the problem you actually gave
 it, fast and well.
 
-Predict, before reading on: **at what moment was this outcome decided?** Not while coding — the
-code is fine. It was decided at a question you didn't ask, before a single line existed.
+Predict, before reading on: **at what moment was this outcome decided?**
 
 <Pitfall title="The AI amplifies your aim, including when it's wrong">
 A human collaborator handed a vague request pushes back: "wait, what do you mean by duplicate?"
-An assistant, unless you ask it to question the request, often doesn't. It infers a reasonable
-interpretation and executes it confidently. The
-shared act of *aiming* — which a teammate used to participate in — is now entirely yours, and
-the tool's speed means a wrong aim reaches "looks done" faster than ever. Velocity multiplies
-whatever direction you point it.
+An assistant need not: it can infer a reasonable interpretation and execute it confidently, and
+unless you ask it to question the request, you can't count on the pushback. So the outcome was
+decided at a question you didn't ask, before a single line existed. The shared act of *aiming* —
+which a teammate used to participate in — is now entirely yours, and the tool's speed means a
+wrong aim reaches "looks done" faster than ever. Velocity multiplies whatever direction you
+point it.
 </Pitfall>
 
-## The cost of a confident wrong aim {/* anchor: wrong-aim */}
+## The cost of a confident wrong aim
+{/* anchor: wrong-aim */}
 
 Clarification has one of the best cost asymmetries in engineering, and AI widens it. The price of
 asking is one sentence and a few seconds. The price of *not* asking is everything downstream of
@@ -105,7 +106,8 @@ In an interview this is doubly true: clarification is the behaviour that scores 
 Awareness** in this series' rubric, and asking the question is itself signal, visible before any
 code exists.
 
-## What to clarify {/* anchor: what-to-clarify */}
+## What to clarify
+{/* anchor: what-to-clarify */}
 
 Not all clarification is equal. A question about the language or a variable name signals that you
 don't know where the risk is. The high-value move is to find the **one term or requirement the
@@ -132,14 +134,14 @@ instead of a silent guess, and the isolation limits the blast radius if you gues
 The pattern: in each one, several questions are *useful* but exactly one resolves the ambiguity
 the whole design hangs on. Aiming is choosing that one.
 
-## Clarify with the AI, not just the human {/* anchor: clarify-with-ai */}
+## Clarify with the AI, not just the human
+{/* anchor: clarify-with-ai */}
 
 Here's the move that turns the assistant from a liability into an asset at this stage: clarify
 *with* it before you ask it to build. Prompt it to **restate the problem**, **enumerate edge
 cases**, and **list the assumptions it's about to make** — *before* "now implement it." Asked
-this way, a model will often surface the dedup-key ambiguity or the missing staleness policy,
-which is exactly the thinking you want done early. The asking is the point: invite the model to
-question the request before you ask it to build.
+this way, a model can surface the dedup-key ambiguity or the missing staleness policy, which is
+exactly the thinking you want done early.
 
 The discipline is ownership. The AI's restatement is a *draft of the spec*, not the spec. You
 read its enumerated assumptions and decide which to accept, which to override, and which to
@@ -189,7 +191,7 @@ judgment. That is the whole skill of this stage.
 - **Big tech** — in system-design rounds, clarification *is* the opening: scale, SLAs, read/write
   ratios. Pin these before you draw a single box.
 - **Regulated (fintech, health)** — clarify the compliance constraint up front (PII handling,
-  auditability); it's frequently the binding requirement that reshapes the whole design.
+  auditability); it can be the binding requirement that reshapes the whole design.
 - **Frontier labs** — clarify the actual research question and its evaluation before optimizing
   anything; "what would make this experiment conclusive?" beats a fast wrong metric.
 
