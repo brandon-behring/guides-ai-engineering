@@ -6,51 +6,51 @@
       "id": "silent-solver",
       "prompt": "A candidate reads the system-design prompt, says \"okay, give me a minute,\" and works silently on the whiteboard for six minutes, producing a correct architecture. What did those six minutes cost?",
       "candidates": [
-        "Everything the interviewer can grade: silence is indistinguishable from being lost, the reasoning and trade-offs never became visible, and the interviewer can't steer toward what they wanted to assess",
+        "Everything gradable — the reasoning stayed invisible",
         "Nothing — correct architecture is the only deliverable",
         "A few style points, recoverable with a good summary",
         "The whiteboard marker dried out"
       ],
-      "correct": "Everything the interviewer can grade: silence is indistinguishable from being lost, the reasoning and trade-offs never became visible, and the interviewer can't steer toward what they wanted to assess",
-      "explanation": "An interviewer can grade only what they can see. The interview's actual product is your visible reasoning: narrated structure, trade-offs spoken as they're weighed, checkpoints that let the interviewer redirect. A silent right answer scores like a guessed one.",
+      "correct": "Everything gradable — the reasoning stayed invisible",
+      "explanation": "An interviewer can grade only what they can see. The interview's actual product is your visible reasoning: narrated structure, trade-offs spoken as they're weighed, checkpoints that let the interviewer redirect. A silent right answer scores like a guessed one. Silence is indistinguishable from being lost, and the interviewer can't steer toward what they wanted to assess.",
       "principle": "Think aloud structurally: narrate the plan, the options, and the choice — the reasoning IS the deliverable."
     },
     {
       "id": "paste-and-pray",
       "prompt": "In an AI-assisted coding round, a candidate prompts the assistant, gets ~200 lines, pastes them in, runs the tests (green), and says \"done.\" The interviewer asks why a particular helper function handles the empty case the way it does. The candidate doesn't know. How is this scored?",
       "candidates": [
-        "As a failure — the round assesses verification and comprehension under automation; shipping code you can't explain or defend is the anti-pattern, green tests or not",
+        "As a failure — they can't explain what they shipped",
         "As a pass — the tests are green and that's what tests are for",
         "As neutral — the assistant wrote it, so the assistant defends it",
         "As a pass if the candidate offers to refactor it"
       ],
-      "correct": "As a failure — the round assesses verification and comprehension under automation; shipping code you can't explain or defend is the anti-pattern, green tests or not",
-      "explanation": "Across the documented AI-assisted rounds, four things are consistently assessed — this series' synthesis, not any one company's published rubric: strategic prompting, genuine code comprehension, verification-and-debugging, and communication while automating. Prompt fluency alone is not what the round judges. The visible failure mode even has a shape: 200 pasted lines, a feeling of productivity, and nothing you can defend — failing while the code looks fine.",
+      "correct": "As a failure — they can't explain what they shipped",
+      "explanation": "This series grades AI-assisted work on four things — its own synthesis, not any employer's published rubric: strategic prompting, genuine code comprehension, verification-and-debugging, and communication while automating. Prompt fluency alone is not what the round judges. The visible failure mode even has a shape: 200 pasted lines, a feeling of productivity, and nothing you can defend — failing while the code looks fine. The round assesses verification and comprehension under automation: shipping code you can't explain or defend is the anti-pattern, green tests or not.",
       "principle": "You own every line you ship, whoever wrote it. Review and verify like the author you now are."
     },
     {
       "id": "preregister",
       "prompt": "Same round, different candidate. Before touching the AI, they say: \"My theory: the bug is in the pagination offset; I expect the fix in fetch_page, and this failing test should flip first.\" Then they prompt. Why does this beat diving straight into prompting?",
       "candidates": [
-        "They preregistered a falsifiable theory — now the AI's output gets checked against a prediction instead of accepted on vibes, demonstrating governance over the tool rather than dependence on it",
-        "It doesn't — it wastes a minute the AI could have used",
+        "It gives them a prediction to check the AI's output against",
+        "It doesn't — it wastes a minute the AI could have spent on the fix",
         "It's mainly politeness toward the interviewer",
         "It guarantees the AI gives a better answer"
       ],
-      "correct": "They preregistered a falsifiable theory — now the AI's output gets checked against a prediction instead of accepted on vibes, demonstrating governance over the tool rather than dependence on it",
-      "explanation": "Committing to a theory — which files, which invariants, which test flips — before invoking the assistant turns its output into evidence for or against your model of the system. If the AI's fix lands somewhere your theory didn't predict, that's a signal to understand before accepting. The alternative — prompting first and judging the output by feel — shows dependence on the tool; this is the durable skill that survives every tool version.",
+      "correct": "It gives them a prediction to check the AI's output against",
+      "explanation": "They preregistered a falsifiable theory. Committing to a theory — which files, which invariants, which test flips — before invoking the assistant turns its output into evidence for or against your model of the system. If the AI's fix lands somewhere your theory didn't predict, that's a signal to understand before accepting. The alternative — prompting first and judging the output by feel — shows dependence on the tool; this is the durable skill that survives every tool version.",
       "principle": "Preregister, then prompt: commit to what you expect so the output can actually be verified."
     },
     {
       "id": "honest-bridge",
       "prompt": "Asked \"how would you tune HNSW parameters for this workload?\", a candidate who has never tuned HNSW says: \"I haven't tuned HNSW specifically — here's how I'd approach it: it trades recall against latency, so I'd benchmark recall@10 on our golden set across ef_search values against the p95 budget.\" Strong or weak?",
       "candidates": [
-        "Strong — an honest gap, immediately bridged with the right structure (the trade-off, the measurement, the constraint); this is what transfer looks like under pressure",
+        "Strong — an honest gap, bridged with the right structure",
         "Weak — admitting any gap is disqualifying at senior levels",
         "Weak — they should have improvised parameter values confidently",
         "Neutral — the interviewer will just move on"
       ],
-      "correct": "Strong — an honest gap, immediately bridged with the right structure (the trade-off, the measurement, the constraint); this is what transfer looks like under pressure",
+      "correct": "Strong — an honest gap, bridged with the right structure",
       "explanation": "Bluffing specifics gets probed and collapses; bare 'I don't know' leaves points on the table. The bridge pattern — name the gap, then map the unseen thing onto a structure you do own (here: a tunable trading recall for latency, measured on a golden set against an SLO) — converts every stretch question into a demonstration of how you'd learn. That mapping skill is trained, not innate: it's what every chapter's stretch problem was for.",
       "principle": "Bridge, don't bluff: name the gap, then map the unknown onto a structure you own."
     },
@@ -58,13 +58,13 @@
       "id": "no-numbers",
       "prompt": "Behavioral round: \"Tell me about an AI system you shipped.\" The candidate gives a fluent two-minute story — problem, approach, launch — with zero numbers: no scale, no metric movement, no cost, no eval result. What's the gap?",
       "candidates": [
-        "Unquantified impact: without baseline → intervention → measured movement (and how it was measured), the story is unverifiable narrative — and it invites the one follow-up you can't answer: how do you know?",
+        "Unquantified impact: no baseline and no measured movement",
         "The story was too short",
         "Behavioral rounds don't expect numbers",
         "The candidate should have name-dropped the model vendor"
       ],
-      "correct": "Unquantified impact: without baseline → intervention → measured movement (and how it was measured), the story is unverifiable narrative — and it invites the one follow-up you can't answer: how do you know?",
-      "explanation": "Strong behavioral answers about AI systems are eval stories wearing a narrative: here's the metric that defined success, the baseline, what I changed, what moved, and how I knew the movement was real (the same golden-set discipline as Chapter 5). 'Deflection went from 31% to 47% on a 400-ticket golden set, holding junk-answer rate flat' survives any follow-up; 'it worked great' invites one.",
+      "correct": "Unquantified impact: no baseline and no measured movement",
+      "explanation": "Strong behavioral answers about AI systems are eval stories wearing a narrative: here's the metric that defined success, the baseline, what I changed, what moved, and how I knew the movement was real (the same golden-set discipline as Chapter 5). 'Deflection went from 31% to 47% on a 400-ticket golden set, holding junk-answer rate flat' survives any follow-up; 'it worked great' invites one. Without baseline → intervention → measured movement, and how it was measured, the story is unverifiable, and it invites the one follow-up you can't answer: how do you know?",
       "principle": "Quantify the story: baseline, change, measured movement, and how you measured — or it didn't happen."
     }
   ]

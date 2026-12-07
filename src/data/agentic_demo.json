@@ -6,39 +6,39 @@
       "id": "scope-migration",
       "prompt": "You need an agent to migrate 30 call-sites to a new API. Best first move?",
       "candidates": [
-        "Have it do one representative call-site end-to-end, review and verify that, then let it batch the rest against the verified pattern — gate the pattern before it's applied 30 times",
+        "Verify one call-site end-to-end, then let it batch the rest",
         "Let it do all 30 at once and review the final diff — fastest",
-        "Do all 30 by hand; agents can't be trusted with migrations",
+        "Do all 30 by hand; agents can't be trusted with migrations like this",
         "Let it run and only check that the tests pass at the end"
       ],
-      "correct": "Have it do one representative call-site end-to-end, review and verify that, then let it batch the rest against the verified pattern — gate the pattern before it's applied 30 times",
-      "explanation": "Gating the pattern on one unit before fanning out catches a systematic error once instead of 30 times, while reviewing 30 files at once is exactly where comprehension collapses.",
+      "correct": "Verify one call-site end-to-end, then let it batch the rest",
+      "explanation": "Gating the pattern on one unit before fanning out catches a systematic error once instead of 30 times, while reviewing 30 files at once is exactly where comprehension collapses. The rest are then batched against the verified pattern.",
       "principle": "Verify the pattern on one unit before the agent applies it to many."
     },
     {
       "id": "scope-creep",
       "prompt": "Mid-refactor, the agent proposes to also 'clean up' unrelated code it noticed. Right move?",
       "candidates": [
-        "Hold it to scope: 'stay within the auth refactor; list the other cleanups separately and I'll decide' — uncontrolled scope creep is where agent changes become unreviewable",
+        "Hold it to scope, and have it list the other cleanups for you to decide on",
         "Let it — more cleanup is always good",
-        "Let it, as long as the tests still pass afterward",
+        "Let it, as long as the tests still pass and the extra changes are small",
         "Abandon the agent and start the whole thing over manually"
       ],
-      "correct": "Hold it to scope: 'stay within the auth refactor; list the other cleanups separately and I'll decide' — uncontrolled scope creep is where agent changes become unreviewable",
-      "explanation": "Scope discipline at checkpoints keeps the change reviewable and the preregistration meaningful. Letting an agent expand scope is how you end with files you can't account for.",
+      "correct": "Hold it to scope, and have it list the other cleanups for you to decide on",
+      "explanation": "Scope discipline at checkpoints keeps the change reviewable and the preregistration meaningful. Letting an agent expand scope is how you end with files you can't account for. Passing tests don't make the extra changes reviewable: have it list the other cleanups, and you decide on them separately.",
       "principle": "Hold the agent to the scope you committed; surface extras, don't absorb them."
     },
     {
       "id": "cant-read-all",
       "prompt": "An agent changed 14 files; you can't carefully read all of them. How do you govern it?",
       "candidates": [
-        "Read the seams (the changed interfaces/contracts) deeply, run the preregistered gate over the whole change, and deep-read the 2–3 riskiest files while sampling the rest — govern by contract + gate + risk-weighted reading",
-        "Read all 14 files line by line, however long it takes",
-        "Trust it if the tests pass — that's what tests are for",
+        "Deep-read the seams and riskiest 2–3 files, sample the rest, run the gate",
+        "Read all 14 files line by line, however long it takes — anything less is a rubber stamp",
+        "Trust it if the full test suite passes — that's exactly what tests are for",
         "Reject the whole change because you can't read all of it"
       ],
-      "correct": "Read the seams (the changed interfaces/contracts) deeply, run the preregistered gate over the whole change, and deep-read the 2–3 riskiest files while sampling the rest — govern by contract + gate + risk-weighted reading",
-      "explanation": "At scale you govern by interfaces, the gate, and risk-weighted sampling — a defensible practice when you can't read every line. Reading everything doesn't scale; trusting tests alone misses what they don't cover.",
+      "correct": "Deep-read the seams and riskiest 2–3 files, sample the rest, run the gate",
+      "explanation": "At scale you govern by interfaces, the gate, and risk-weighted sampling — a defensible practice when you can't read every line. Reading everything doesn't scale; trusting tests alone misses what they don't cover. The seams are the changed interfaces and contracts; the gate is the one you preregistered, run over the whole change.",
       "principle": "When you can't read every line, govern the seams, the gate, and the riskiest units."
     }
   ]

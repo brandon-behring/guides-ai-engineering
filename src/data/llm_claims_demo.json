@@ -1,44 +1,44 @@
 {
-  "name": "Spot the LLM-app myth",
+  "name": "Spot the shortcut that skips a layer",
   "note": "Each line is a plausible plan for building an LLM feature. Pick the sharpest reason it breaks before you commit to it.",
   "items": [
     {
       "id": "stuff-the-context",
       "prompt": "Our knowledge base is 5,000 documents. We'll just paste them all into the prompt so the model always has full context.",
       "candidates": [
-        "Cost, latency and recall — every call re-reads millions of tokens, which is slow and pricey, and measured recall can sag on long inputs",
+        "Context limits, cost, latency and recall",
         "The model isn't smart enough to read that much",
         "You just need a bigger model",
         "The documents would have to be PDFs"
       ],
-      "correct": "Cost, latency and recall — every call re-reads millions of tokens, which is slow and pricey, and measured recall can sag on long inputs",
-      "explanation": "A 5,000-document corpus is millions of tokens, and every input token is processed and billed on every call, so a giant prompt raises latency and cost. Accuracy can suffer too: models can miss facts placed in the middle of a long context, and harder long-context tasks degrade as inputs grow. Long context is a trade-off, not a myth — provider prompt caching can discount a prefix that repeats across calls, and one study found well-resourced long-context models ahead of retrieval on average, with retrieval far cheaper. Retrieval (RAG) fetches only the few relevant chunks per query, which keeps each call small and citable. That is why retrieval, not a giant prompt, is the backbone of this guide.",
+      "correct": "Context limits, cost, latency and recall",
+      "explanation": "A 5,000-document corpus is millions of tokens — more than a million-token context window holds — and every input token that does fit is processed and billed on every call, so a giant prompt raises latency and cost. Accuracy can suffer too: models can miss facts placed in the middle of a long context, and harder long-context tasks degrade as inputs grow. Long context is a trade-off, not a myth — provider prompt caching can discount a prefix that repeats across calls, and one study found well-resourced long-context models ahead of retrieval on average, with retrieval far cheaper. Retrieval (RAG) fetches only the few relevant chunks per query, which keeps each call small and citable. That is why retrieval, not a giant prompt, is the backbone of this guide.",
       "principle": "Retrieve the relevant few; don't stuff the irrelevant many."
     },
     {
       "id": "finetune-for-facts",
       "prompt": "Our assistant doesn't know our internal policies, so we'll fine-tune the model on our policy PDFs to teach it the facts.",
       "candidates": [
-        "Fine-tuning shapes style and format but injects facts poorly — and it goes stale the moment a policy changes; retrieval is the right tool for changing knowledge",
-        "Fine-tuning is simply too expensive to attempt",
+        "Fine-tuning injects facts poorly and goes stale; use retrieval",
+        "Fine-tuning is simply too expensive to attempt for a policy assistant",
         "You'd need far more GPUs than you have",
         "PDFs can't be used as fine-tuning data"
       ],
-      "correct": "Fine-tuning shapes style and format but injects facts poorly — and it goes stale the moment a policy changes; retrieval is the right tool for changing knowledge",
-      "explanation": "Fine-tuning shapes behavior, tone, and output structure; it is a poor and stale way to inject a knowledge base that changes. In controlled comparisons, retrieval beat fine-tuning at injecting knowledge, and fine-tuning on facts the model didn't already know made it more prone to hallucinate. Retrieval keeps facts external, fresh, and citable. Reach for fine-tuning for how the model should respond — not for which documents it should know. (We make this decision explicit in the fine-tune-vs-RAG chapter.)",
+      "correct": "Fine-tuning injects facts poorly and goes stale; use retrieval",
+      "explanation": "Fine-tuning shapes behavior, tone, and output structure; it is a poor and stale way to inject a knowledge base that changes. In one controlled comparison, retrieval beat unsupervised fine-tuning at injecting knowledge, and in another study, fine-tuning on facts the model didn't already know made it more prone to hallucinate. Retrieval keeps facts external, fresh, and citable. Reach for fine-tuning for how the model should respond — not for which documents it should know. (We make this decision explicit in the fine-tune-vs-RAG chapter.)",
       "principle": "Fine-tune for behavior; retrieve for knowledge."
     },
     {
       "id": "rag-kills-hallucination",
       "prompt": "Once we add RAG, the model will stop hallucinating — it can only use the retrieved documents.",
       "candidates": [
-        "No — retrieval can miss the answer, and the generator can still add claims the context never supported; you have to measure faithfulness, not assume it",
+        "No — retrieval can miss, and generation can still add unsupported claims",
         "Correct — RAG always grounds the answer",
-        "Hallucination is unfixable, so it doesn't matter",
+        "Hallucination is unfixable, so adding RAG doesn't change anything",
         "You'd need a second model to check the first"
       ],
-      "correct": "No — retrieval can miss the answer, and the generator can still add claims the context never supported; you have to measure faithfulness, not assume it",
-      "explanation": "RAG reduces but does not remove hallucination: retrieval can fail to surface the answer, and the generator can introduce unsupported claims even with good context — commercial RAG-based research tools have been measured hallucinating on a sizable share of queries. You still measure faithfulness and groundedness (that is the Evaluation guide, Ch 9). RAG changes the failure modes; it doesn't delete them.",
+      "correct": "No — retrieval can miss, and generation can still add unsupported claims",
+      "explanation": "RAG reduces but does not remove hallucination: retrieval can fail to surface the answer, and the generator can introduce unsupported claims even with good context — commercial RAG-based legal research tools have been measured hallucinating on a sizable share of queries. You still measure faithfulness and groundedness (that is the Evaluation guide, Ch 9). RAG changes the failure modes; it doesn't delete them.",
       "principle": "RAG moves the failure modes; only evaluation tells you they're gone."
     }
   ]

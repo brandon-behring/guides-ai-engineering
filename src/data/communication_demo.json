@@ -6,39 +6,39 @@
       "id": "lead-with-intent",
       "prompt": "You're about to ask the AI to implement the dedup. What's the strongest thing to say first?",
       "candidates": [
-        "'Before I prompt: a duplicate here means the same person, possibly with a different email — so I'm matching on normalized name + email, not exact rows, and I'll commit that as the invariant.' — leads with the decision that determines correctness",
-        "'Now I'm going to write a prompt for the dedup function.' — narrates the action, not the reasoning",
+        "'Duplicate means same person, so I'm fuzzy-matching name and email, not exact rows.'",
+        "'Now I'm going to write a prompt for the dedup function, then run the tests.'",
         "Say nothing; let the code speak for itself once it's done",
-        "'This should be easy — dedup is a common task.' — confidence with no content"
+        "'This should be easy; dedup is a common task, so the AI will have seen it.'"
       ],
-      "correct": "'Before I prompt: a duplicate here means the same person, possibly with a different email — so I'm matching on normalized name + email, not exact rows, and I'll commit that as the invariant.' — leads with the decision that determines correctness",
-      "explanation": "Leading with the pivotal decision shows trade-off awareness and comprehension before any code exists. Narrating the mechanical action ('now I'll write a prompt') conveys nothing gradable, and silence conveys less.",
+      "correct": "'Duplicate means same person, so I'm fuzzy-matching name and email, not exact rows.'",
+      "explanation": "Leading with the pivotal decision shows trade-off awareness and comprehension before any code exists. Narrating the mechanical action ('now I'll write a prompt') conveys nothing gradable, and silence conveys less. Commit that definition as the invariant before you prompt. Calling the task easy asserts confidence and says nothing about what a duplicate is.",
       "principle": "Narrate the decision that determines correctness, not the action you're taking."
     },
     {
       "id": "narrate-override",
       "prompt": "The AI returned a parser. You'll accept most of it but check the ragged-row case yourself. Best narration?",
       "candidates": [
-        "'I'll take its happy-path parsing, but I'm verifying the ragged-row handling myself — that's the failure this kind of code usually hides.' — voices what you delegated, what you're checking, and why",
-        "'Looks good.' — accepts without showing any judgment",
-        "'The AI is usually reliable for parsers.' — defers to the tool instead of governing it",
+        "'I'll take its happy path but verify the ragged rows myself.'",
+        "'Looks good to me; the structure is clean and it handles the sample file.'",
+        "'The AI is usually reliable for parsers, so I'll accept it as is.'",
         "Silently scroll through it and move on"
       ],
-      "correct": "'I'll take its happy-path parsing, but I'm verifying the ragged-row handling myself — that's the failure this kind of code usually hides.' — voices what you delegated, what you're checking, and why",
-      "explanation": "Voicing the delegate/verify split is governance over automation made audible — a strong signal in an AI-assisted round, because it shows you direct the tool rather than trust it.",
+      "correct": "'I'll take its happy path but verify the ragged rows myself.'",
+      "explanation": "Voicing the delegate/verify split is governance over automation made audible — a strong signal in an AI-assisted round, because it shows you direct the tool rather than trust it. Say why, too: ragged rows are the failure this kind of code can hide. 'Looks good' shows no judgment about where this parser could fail, and 'usually reliable' hands the decision to the tool.",
       "principle": "Say what you delegated, what you're checking, and why — that's governance out loud."
     },
     {
       "id": "vague-to-specific",
       "prompt": "The interviewer asks 'is it robust?' You realize 'robust' is vague. Best move?",
       "candidates": [
-        "Make it specific out loud: 'Define robust as handling empty input, malformed rows, and 10x the expected size without degrading — let me check it against those three.' — converts a vague word into testable criteria in real time",
-        "'Yes, it's robust.' — accepts the vague frame and asserts",
-        "'I think so?' — hedges without adding information",
-        "'The AI wrote it to be robust.' — defers the definition to the tool"
+        "'Robust: empty input, malformed rows, 10x the usual size — I'll check those.'",
+        "'Yes, it's robust; it handled every input I tried during development, even the big files.'",
+        "'I think so? It seemed fine on the examples I ran.'",
+        "'The AI wrote it to be robust, and it added error handling throughout.'"
       ],
-      "correct": "Make it specific out loud: 'Define robust as handling empty input, malformed rows, and 10x the expected size without degrading — let me check it against those three.' — converts a vague word into testable criteria in real time",
-      "explanation": "Rewriting vague into specific is a communication skill the rubric rewards — and the loaded word is often the test. It demonstrates rigor at the same time, by turning an adjective into a checklist.",
+      "correct": "'Robust: empty input, malformed rows, 10x the usual size — I'll check those.'",
+      "explanation": "Rewriting vague into specific is a communication skill the rubric rewards — and the loaded word is often the test. It demonstrates rigor at the same time, by turning an adjective into a checklist. Answering 'yes' accepts the vague word, a hedge adds no information, and pointing at the AI leaves the definition to the tool.",
       "principle": "When a vague word appears, replace it with testable criteria out loud."
     }
   ]

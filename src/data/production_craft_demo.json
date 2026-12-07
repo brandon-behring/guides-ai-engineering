@@ -6,39 +6,39 @@
       "id": "lead-with-slos",
       "prompt": "'Design an AI feature that answers customer questions from our docs.' Where does a strong candidate begin?",
       "candidates": [
-        "With requirements and SLOs — expected volume, latency target, cost ceiling, quality bar — and the clarifying questions to pin them down, before naming a single component",
+        "With requirements and SLOs, before naming a single component",
         "By naming the stack: a vector DB, an embedding model, and an orchestration framework",
         "By describing the most advanced retrieval technique they know",
         "By asking what model the interviewer prefers"
       ],
-      "correct": "With requirements and SLOs — expected volume, latency target, cost ceiling, quality bar — and the clarifying questions to pin them down, before naming a single component",
-      "explanation": "Leading with requirements and SLOs in a design round shows you solve for stated targets, not for the tools you happen to know. The weak version jumps to components — a stack list answers a question nobody asked yet. The senior opens by establishing what 'good' means, then derives the design.",
+      "correct": "With requirements and SLOs, before naming a single component",
+      "explanation": "Leading with requirements and SLOs in a design round shows you solve for stated targets, not for the tools you happen to know. The weak version jumps to components — a stack list answers a question nobody asked yet. The senior opens by establishing what 'good' means, then derives the design. That means expected volume, a latency target, a cost ceiling and a quality bar, plus the clarifying questions that pin them down.",
       "principle": "Open with requirements and SLOs; the interviewer is watching whether you define 'good' before you build."
     },
     {
       "id": "estimate-unprompted",
       "prompt": "Mid-design, you're asked 'how would you serve this at scale?' What separates a senior answer?",
       "candidates": [
-        "Estimating the numbers unprompted — service time from prefill/decode, capacity = slots ÷ service, a rough monthly bill — and only then choosing serving and cost levers against the SLOs",
+        "Estimating capacity and cost out loud, unprompted",
         "Saying 'we'd use an API and it would autoscale' and moving on",
         "Naming as many serving technologies as possible",
         "Deferring all numbers to a future load test"
       ],
-      "correct": "Estimating the numbers unprompted — service time from prefill/decode, capacity = slots ÷ service, a rough monthly bill — and only then choosing serving and cost levers against the SLOs",
-      "explanation": "Estimating compute, memory, and cost without being prompted (Chapter 2's arithmetic, Chapter 4's bill) shows you reason about feasibility from first principles, not by reaching for a managed service and hoping. 'It'll autoscale' is the answer of someone who hasn't sized a deployment; the back-of-envelope is the answer of someone who has.",
+      "correct": "Estimating capacity and cost out loud, unprompted",
+      "explanation": "Estimating compute, memory, and cost without being prompted (Chapter 2's arithmetic, Chapter 4's bill) shows you reason about feasibility from first principles, not by reaching for a managed service and hoping. 'It'll autoscale' is the answer of someone who hasn't sized a deployment; the back-of-envelope is the answer of someone who has. Say it out loud: service time from prefill/decode, capacity = slots ÷ service, a rough monthly bill, and only then the serving and cost levers, chosen against the SLOs.",
       "principle": "Estimate latency, capacity, and cost out loud and unprompted — it's the senior tell that you've actually operated systems."
     },
     {
       "id": "eval-before-asked",
       "prompt": "A candidate finishes a strong architecture but never mentions how they'd know it works in production. What's the gap?",
       "candidates": [
-        "They skipped the evaluate stage — a senior answer raises, unprompted, how quality is measured live (sampled eval-in-prod, a regression gate, a drift monitor), because 'how do you know it still works' is the question production exists to answer",
+        "They skipped evaluation: no word on how quality is measured live",
         "Nothing — a clean architecture speaks for itself",
         "They should have added more components to the diagram",
         "They should have picked a bigger model to be safe"
       ],
-      "correct": "They skipped the evaluate stage — a senior answer raises, unprompted, how quality is measured live (sampled eval-in-prod, a regression gate, a drift monitor), because 'how do you know it still works' is the question production exists to answer",
-      "explanation": "Bringing up evaluation and monitoring before being asked counters the read that you have no production experience, or that you ignore ops, cost and eval — it signals you've watched a system in production and know launch isn't the finish line. An architecture with no answer to 'how do you know it still works' is a demo, not a production design.",
+      "correct": "They skipped evaluation: no word on how quality is measured live",
+      "explanation": "Bringing up evaluation and monitoring before being asked counters the read that you have no production experience, or that you ignore ops, cost and eval — it signals you've watched a system in production and know launch isn't the finish line. An architecture with no answer to 'how do you know it still works' is a demo, not a production design. A senior answer raises it unprompted: sampled eval-in-prod, a regression gate, a drift monitor.",
       "principle": "Raise eval-in-prod and monitoring unprompted; 'how do you know it still works' is the question that separates shipped from demoed."
     }
   ]
