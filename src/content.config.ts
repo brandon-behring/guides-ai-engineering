@@ -1,26 +1,23 @@
 /**
  * src/content.config.ts — guides-ai-engineering content collections.
  *
- * Multi-guide repo: each guide is a content collection under src/content/<guide>/.
- * Evaluation is the first guide. Adding a guide = add a collection here + its
- * content dir + a route (see src/pages/). The chapter schema extends the
- * scaffold's `researchPortfolioChapterSchema` with the v0.2 pedagogical-metadata
- * fields (mode/target/ordering/los/load_targets/paradigms/...), carried over
- * from the guides-experimentation pilot.
+ * book-scaffold-astro v5 corpus mode (Recipe 21): `defineBookSchemas({ corpus })` builds the
+ * `chapters` collection over src/content/<guide>/ for exactly the guides in src/book-corpus.ts,
+ * with ids `<guide>/<slug>` and URLs /chapters/<guide>/<slug>/. Folders that are not registered
+ * guides (frontmatter/) are never chapters. Slugs need only be unique within a guide.
  *
- * NOTE (multi-guide routing): one `chapters` collection over ./src/content, so every
- * guide's chapters (src/content/<guide>/*.mdx) share it. A `generateId` (below) namespaces
- * each id by its guide folder, so the scaffold route serves /chapters/<guide>/<slug>/ and
- * slugs only need to be unique *within* a guide. (Without it, Astro's glob keys ids off the
- * frontmatter `slug` and routes flat at /chapters/<slug>/, forcing globally-unique slugs.)
- * The `!frontmatter/**` guard keeps the frontmatter collection out of `chapters`. The shared
- * /chapters/ index still lists all guides mixed; a per-guide index/landing waits on scaffold
- * #15 (multibook, deferred post-v4.x).
+ * The scaffold's research-portfolio chapter schema is extended here with the v0.2
+ * pedagogical-metadata fields (mode/target/ordering/los/load_targets/paradigms/...), carried
+ * over from the guides-experimentation pilot. `defineCollection` returns its config object, so
+ * the corpus collection is reused as is and only its schema is replaced.
  */
 import { defineCollection, z } from 'astro:content';
-import { glob } from 'astro/loaders';
 import { researchPortfolioChapterSchema } from '@brandon_m_behring/book-scaffold-astro';
-import { frontmatterCollection } from '@brandon_m_behring/book-scaffold-astro/schemas';
+import {
+  defineBookSchemas,
+  frontmatterCollection,
+} from '@brandon_m_behring/book-scaffold-astro/schemas';
+import { corpus } from './book-corpus';
 
 /** v0.2 chapter-metadata extensions (per guides design doc; see hub). */
 const v02ChapterExtensions = z.object({
@@ -64,21 +61,10 @@ const v02ChapterExtensions = z.object({
     .optional(),
 });
 
+const scaffold = defineBookSchemas({ corpus }).collections;
+
 const chapters = defineCollection({
-  loader: glob({
-    pattern: ['**/*.{md,mdx}', '!**/_*', '!frontmatter/**'],
-    base: './src/content',
-    // Namespace each chapter's id (hence its URL) by its guide folder so guides can
-    // share slugs: id -> "<guide>/<slug>", served at /chapters/<guide>/<slug>/. Astro's
-    // glob keys ids off frontmatter `slug` by default (which would be flat, /chapters/<slug>/,
-    // forcing globally-unique slugs); this restores the per-guide URL prefix with no custom
-    // route. `entry` is the file path relative to base, e.g. "evaluation/00-why-evaluation.mdx".
-    generateId: ({ entry, data }) => {
-      const guide = entry.split('/')[0];
-      const slug = (data && data.slug) || entry.replace(/\.[^.]+$/, '').split('/').pop();
-      return `${guide}/${slug}`;
-    },
-  }),
+  ...scaffold.chapters,
   schema: researchPortfolioChapterSchema.merge(v02ChapterExtensions),
 });
 
@@ -91,4 +77,4 @@ const frontmatter = frontmatterCollection(
   })
 );
 
-export const collections = { chapters, frontmatter };
+export const collections = { ...scaffold, chapters, frontmatter };

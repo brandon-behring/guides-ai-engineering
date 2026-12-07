@@ -1,0 +1,22 @@
+---
+/**
+ * /print/ — kept so the v4 URL still answers. In v5 corpus mode each guide has
+ * its own print view at /<guide>/print/ (the scaffold no longer builds one
+ * whole-site print page). This page lists them from the corpus manifest.
+ */
+import Base from '@brandon_m_behring/book-scaffold-astro/layouts/Base.astro';
+import { corpus } from '../book-corpus';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<Base title="Print view" description="Print view of each AI Engineering guide.">
+  <article class="prose">
+    <h1>Print view</h1>
+    <p>Each guide has its own print view, with every chapter on one page:</p>
+    <ul>
+      {corpus.books.map((book) => (
+        <li><a href={`${base}${book.id}/print/`}>{book.title}</a></li>
+      ))}
+    </ul>
+  </article>
+</Base>

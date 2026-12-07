@@ -13,6 +13,7 @@ dist-pdf/
 # of dump->JSON->island and the build needs it.
 src/data/labels.json
 src/data/references.json
+src/data/sources.json
 
 # Python
 __pycache__/

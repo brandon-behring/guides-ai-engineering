@@ -18,6 +18,7 @@ import {
   researchPortfolioStyle,
   defineStyle,
 } from '@brandon_m_behring/book-scaffold-astro';
+import { corpus } from './src/book-corpus.ts';
 
 const guidesFamilyStyle = defineStyle({
   name: 'guides-family',
@@ -32,4 +33,7 @@ export default await defineBookConfig({
   // scaffold's auto-injected `/`; suppress the injection so the routes
   // don't collide (scaffold #129 escape hatch).
   routes: { landing: false },
+  // v5 corpus mode (Recipe 21): one manifest of the guides, shared with
+  // src/content.config.ts. It owns the /chapters/<guide>/<slug>/ routes.
+  corpus,
 });

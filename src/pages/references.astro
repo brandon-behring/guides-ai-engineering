@@ -1,0 +1,22 @@
+---
+/**
+ * /references/ — kept so the v4 URL still answers. In v5 corpus mode each guide
+ * has its own reference list at /<guide>/references/. This page lists them from
+ * the corpus manifest.
+ */
+import Base from '@brandon_m_behring/book-scaffold-astro/layouts/Base.astro';
+import { corpus } from '../book-corpus';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<Base title="References" description="Reference list of each AI Engineering guide.">
+  <article class="prose">
+    <h1>References</h1>
+    <p>Each guide keeps its own reference list:</p>
+    <ul>
+      {corpus.books.map((book) => (
+        <li><a href={`${base}${book.id}/references/`}>{book.title}</a></li>
+      ))}
+    </ul>
+  </article>
+</Base>
