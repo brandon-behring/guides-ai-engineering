@@ -6,13 +6,13 @@
       "id": "csv-parser",
       "prompt": "Task: parse a CSV file into records. What's the most valuable invariant to preregister before prompting?",
       "candidates": [
-        "Every output record has exactly the header's field count, and malformed rows are surfaced, not silently dropped — the failure the AI's happy-path parser is most likely to paper over",
+        "Every output record has exactly the header's field count, and malformed rows are surfaced, not silently dropped — the failure a happy-path parser can paper over",
         "The function should be named parse_csv",
         "It should use the standard library csv module",
         "It should finish in under one second"
       ],
-      "correct": "Every output record has exactly the header's field count, and malformed rows are surfaced, not silently dropped — the failure the AI's happy-path parser is most likely to paper over",
-      "explanation": "Invariants should target the silent-failure surface (dropped or merged rows on ragged input), which is exactly what a fluent happy-path implementation tends to skip. Naming, module choice, and speed are details, not the contract.",
+      "correct": "Every output record has exactly the header's field count, and malformed rows are surfaced, not silently dropped — the failure a happy-path parser can paper over",
+      "explanation": "Invariants should target the silent-failure surface (dropped or merged rows on ragged input), which is what a happy-path implementation can skip. Naming, module choice, and speed are details, not the contract.",
       "principle": "Preregister the invariant that guards the failure the happy path hides."
     },
     {

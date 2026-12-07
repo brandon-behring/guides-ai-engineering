@@ -25,8 +25,8 @@
         "Communication — they only needed to type and talk faster"
       ],
       "correct": "Strategic clarification (Trade-off Awareness) — they delegated before pinning the problem; one clarifying question, or a restated assumption, would have aimed the whole effort correctly",
-      "explanation": "The most expensive AI-assisted mistake is a confident solution to the wrong problem — automation makes producing it fast and polished. Clarifying is the loop's first stage and cheap insurance; interviewers specifically watch whether you confirm the target before you delegate.",
-      "principle": "Polished output aimed at the wrong target is the costliest thing AI makes easy."
+      "explanation": "A costly AI-assisted mistake is a confident solution to the wrong problem — automation makes producing it fast and polished. Clarifying is the loop's first stage and cheap insurance, and confirming the target before you delegate is visible signal.",
+      "principle": "Polished output aimed at the wrong target is one of the costliest things AI makes easy."
     },
     {
       "id": "given-tests-only",

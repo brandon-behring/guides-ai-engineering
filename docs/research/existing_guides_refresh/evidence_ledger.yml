@@ -303,12 +303,19 @@ entries:
     evidence_role_strength: full
     extraction_method: verbatim_match
     link_confidence: 0.95
-    excerpt_anchor:
+    excerpt_anchor: &id001
       cache_id: cache_1b49317284525d1f
       text_path_offset:
       - 22150
       - 22214
       sha256_of_span: 68d573ca61d7bfdf1d16b8a842e8aa3fdbf3e3a6d502d45b41ed9b6a8958215b
+  - claim_id: claim_wai_anthropic_ai_unless_indicated
+    field_path: claims[claim_wai_anthropic_ai_unless_indicated].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor: *id001
   excerpt: This is all you–no AI assistance unless we indicate otherwise.
   rights_status: private_use
 - evidence_id: ev_existing_guides_refresh_0014
@@ -490,7 +497,7 @@ entries:
     evidence_role_strength: full
     extraction_method: verbatim_match
     link_confidence: 0.95
-    excerpt_anchor: &id001
+    excerpt_anchor: &id002
       cache_id: cache_c78ae71a88b175da
       text_path_offset:
       - 665
@@ -502,7 +509,7 @@ entries:
     evidence_role_strength: full
     extraction_method: verbatim_match
     link_confidence: 0.95
-    excerpt_anchor: *id001
+    excerpt_anchor: *id002
   excerpt: '| gpt-6.2-astra | $8.00 | $40.00 | $0.40 | $10.00 | $20.00 |'
   rights_status: private_use
 - evidence_id: ev_existing_guides_refresh_0022
@@ -1024,4 +1031,531 @@ entries:
       - 13936
       sha256_of_span: c7e941fd3c246d1a6a20cd946f5959d74e34e27f119d98cc080a1c6c03c31cb4
   excerpt: only half of them can maintain satisfactory performance at the length of 32K
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0043
+  source_url: https://www.anthropic.com/candidate-ai-guidance
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_1b49317284525d1f
+  supports:
+  - claim_id: claim_wai_anthropic_ai_unless_indicated
+    field_path: claims[claim_wai_anthropic_ai_unless_indicated].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_1b49317284525d1f
+      text_path_offset:
+      - 21428
+      - 21487
+      sha256_of_span: 70cb7a1416994ca09cb07cb3e0a563751244797374ff8651d591951bf33f47eb
+  excerpt: Complete these without Claude unless we indicate otherwise.
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0044
+  source_url: https://www.anthropic.com/candidate-ai-guidance
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_1b49317284525d1f
+  supports:
+  - claim_id: claim_wai_anthropic_ai_unless_indicated
+    field_path: claims[claim_wai_anthropic_ai_unless_indicated].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_1b49317284525d1f
+      text_path_offset:
+      - 21599
+      - 21643
+      sha256_of_span: 0a105df67e86e68b7f0a2c85e78b0f03b3309fd1b3e3aa8117f34fe3f57f938c
+  excerpt: You may use Claude for this coding challenge
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0045
+  source_url: https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/cloud-next-2026-sundar-pichai/
+  source_type: vendor
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_1aae88d2153770b4
+  supports:
+  - claim_id: claim_wai_google_75_new_code
+    field_path: claims[claim_wai_google_75_new_code].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_1aae88d2153770b4
+      text_path_offset:
+      - 397683
+      - 397789
+      sha256_of_span: 588d883c5a78cde7766c1b661cc0273a68c10512e465ce389a520ee73a4be493
+  excerpt: Today, 75% of all new code at Google is now AI-generated and approved by engineers, up from
+    50% last fall.
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0046
+  source_url: https://canva.dev/blog/engineering/yes-you-can-use-ai-in-our-interviews
+  source_type: blog
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_accf722a2756721c
+  supports:
+  - claim_id: claim_wai_canva_ai_expected
+    field_path: claims[claim_wai_canva_ai_expected].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_accf722a2756721c
+      text_path_offset:
+      - 37161
+      - 37252
+      sha256_of_span: f03a4138307e522b42dce99ce8d532d1d574aba3e59ac80da2706329e47bfb83
+  excerpt: 'we now expect Backend,
+
+    Machine Learning and Frontend engineering candidates to use AI tools'
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0047
+  source_url: https://canva.dev/blog/engineering/yes-you-can-use-ai-in-our-interviews
+  source_type: blog
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_accf722a2756721c
+  supports:
+  - claim_id: claim_wai_canva_ai_expected
+    field_path: claims[claim_wai_canva_ai_expected].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_accf722a2756721c
+      text_path_offset:
+      - 43763
+      - 43835
+      sha256_of_span: 0e292bed0bea3d122428ce6e25c17c3357f513aca8d92204cf09a931ddb43231
+  excerpt: we redesigned our questions to be more complex, ambiguous, and realistic
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0048
+  source_url: https://canva.dev/blog/engineering/yes-you-can-use-ai-in-our-interviews
+  source_type: blog
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_accf722a2756721c
+  supports:
+  - claim_id: claim_wai_canva_ai_expected
+    field_path: claims[claim_wai_canva_ai_expected].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_accf722a2756721c
+      text_path_offset:
+      - 43954
+      - 44070
+      sha256_of_span: eb376a837620d99127c8c152a6f49941a7debf3b44f0289a316a49b55c22295f
+  excerpt: 'be solved with a
+
+    single prompt; they require iterative thinking, requirement clarification, and good decision-making'
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0049
+  source_url: https://canva.dev/blog/engineering/yes-you-can-use-ai-in-our-interviews
+  source_type: blog
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_accf722a2756721c
+  supports:
+  - claim_id: claim_wai_canva_assesses
+    field_path: claims[claim_wai_canva_assesses].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_accf722a2756721c
+      text_path_offset:
+      - 45948
+      - 46008
+      sha256_of_span: ecd38fdd8c8073766dffc1c11cdbabfd294cd6df2e7937535ea83324005464ee
+  excerpt: How well do they break down complex, ambiguous requirements?
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0050
+  source_url: https://canva.dev/blog/engineering/yes-you-can-use-ai-in-our-interviews
+  source_type: blog
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_accf722a2756721c
+  supports:
+  - claim_id: claim_wai_canva_assesses
+    field_path: claims[claim_wai_canva_assesses].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_accf722a2756721c
+      text_path_offset:
+      - 46430
+      - 46484
+      sha256_of_span: 574c3e6ff1eaf7246a103f78bce8a39a6f67825876737500b570a6274a95652a
+  excerpt: Can they identify and fix issues in AI-generated code?
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0051
+  source_url: https://canva.dev/blog/engineering/yes-you-can-use-ai-in-our-interviews
+  source_type: blog
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_accf722a2756721c
+  supports:
+  - claim_id: claim_wai_canva_assesses
+    field_path: claims[claim_wai_canva_assesses].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_accf722a2756721c
+      text_path_offset:
+      - 43091
+      - 43205
+      sha256_of_span: a9d37dc45a4ea488d1e2d97f360b54339c741db1885b92271b1ac7ff28b92f5a
+  excerpt: 'With AI tools generating initial code, a critical skill is
+
+    the ability to read, understand, and improve that code.'
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0052
+  source_url: https://canva.dev/blog/engineering/yes-you-can-use-ai-in-our-interviews
+  source_type: blog
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_accf722a2756721c
+  supports:
+  - claim_id: claim_wai_canva_assesses
+    field_path: claims[claim_wai_canva_assesses].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_accf722a2756721c
+      text_path_offset:
+      - 42822
+      - 42918
+      sha256_of_span: 0448c8d4152998723f2121294616c30d666e07d2653ff0c9c62387a7ce7e8575
+  excerpt: 'engineering work involves far more code reading and comprehension than writing code from
+
+    scratch'
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0053
+  source_url: https://blog.janestreet.com/software-engineering-interviews-are-changing-a-little/
+  source_type: blog
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_a73630e5518447c5
+  supports:
+  - claim_id: claim_wai_jane_street_campus_trial
+    field_path: claims[claim_wai_jane_street_campus_trial].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_a73630e5518447c5
+      text_path_offset:
+      - 13018
+      - 13119
+      sha256_of_span: 69fea71afd619f636c36ebc9300477428358081285457003d67ef164a029322c
+  excerpt: 'So this summer we started trialing some new kinds of interviews in our onsites for campus
+
+    candidates.'
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0054
+  source_url: https://blog.janestreet.com/software-engineering-interviews-are-changing-a-little/
+  source_type: blog
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_a73630e5518447c5
+  supports:
+  - claim_id: claim_wai_jane_street_campus_trial
+    field_path: claims[claim_wai_jane_street_campus_trial].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_a73630e5518447c5
+      text_path_offset:
+      - 13219
+      - 13312
+      sha256_of_span: d8fca6f38dc157f8b01d195e742b4dfc1767f105ab835f5aba6f7d240c0fe332
+  excerpt: 'on verifying the quality, structure, and intention of code, and on
+
+    using LLMs to produce code'
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0055
+  source_url: https://blog.janestreet.com/software-engineering-interviews-are-changing-a-little/
+  source_type: blog
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_a73630e5518447c5
+  supports:
+  - claim_id: claim_wai_jane_street_campus_trial
+    field_path: claims[claim_wai_jane_street_campus_trial].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_a73630e5518447c5
+      text_path_offset:
+      - 13315
+      - 13411
+      sha256_of_span: 5aaa8269183fd41da801ce435473a3cf49d30d471b309f9f827bafa110240725
+  excerpt: 'Most rounds will continue to be traditional coding
+
+    interviews, conducted without LLM assistance.'
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0056
+  source_url: https://blog.janestreet.com/software-engineering-interviews-are-changing-a-little/
+  source_type: blog
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_a73630e5518447c5
+  supports:
+  - claim_id: claim_wai_jane_street_campus_trial
+    field_path: claims[claim_wai_jane_street_campus_trial].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_a73630e5518447c5
+      text_path_offset:
+      - 12824
+      - 12988
+      sha256_of_span: 2eaab10e57d5c5465c135278101c41ce0947bfaa8e9820f3f87612b4aab2952d
+  excerpt: 'other parts of the job have come to matter even more: taste about what to build, choosing
+
+    abstractions that last, and making sure what got built is actually correct'
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0057
+  source_url: https://www.tekedia.com/google-expands-ai-powered-hiring-tests-making-ai-fluency-mandatory-for-software-engineers/
+  source_type: blog
+  source_quality: secondary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_fe45df7a7b4813ff
+  supports:
+  - claim_id: claim_wai_google_code_comprehension_pilot
+    field_path: claims[claim_wai_google_code_comprehension_pilot].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_fe45df7a7b4813ff
+      text_path_offset:
+      - 215175
+      - 215268
+      sha256_of_span: ad4ab90041bb361a436d736b93c8c04377799a2ad114d00774adbd0448492af8
+  excerpt: updated hiring framework includes a new “code comprehension” interview designed to assess
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0058
+  source_url: https://www.tekedia.com/google-expands-ai-powered-hiring-tests-making-ai-fluency-mandatory-for-software-engineers/
+  source_type: blog
+  source_quality: secondary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_fe45df7a7b4813ff
+  supports:
+  - claim_id: claim_wai_google_code_comprehension_pilot
+    field_path: claims[claim_wai_google_code_comprehension_pilot].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_fe45df7a7b4813ff
+      text_path_offset:
+      - 216262
+      - 216324
+      sha256_of_span: 0cfe6a53f61b4e6a94f413ac4ba943b4b70a73823ec673971bfc6eb8ab49bb94
+  excerpt: Candidates can use Gemini as an assistant during the interview
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0059
+  source_url: https://www.tekedia.com/google-expands-ai-powered-hiring-tests-making-ai-fluency-mandatory-for-software-engineers/
+  source_type: blog
+  source_quality: secondary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_fe45df7a7b4813ff
+  supports:
+  - claim_id: claim_wai_google_code_comprehension_pilot
+    field_path: claims[claim_wai_google_code_comprehension_pilot].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_fe45df7a7b4813ff
+      text_path_offset:
+      - 212757
+      - 212801
+      sha256_of_span: ec11a1ec70c774dd4d79f797f69e0bb93ac16edf7c2d5d90c5b3be734d9c3fe2
+  excerpt: the changes remain part of a pilot programme
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0060
+  source_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC5856500/
+  source_type: paper
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_5cb8df7872bdb3ca
+  supports:
+  - claim_id: claim_wai_preregistration_definition
+    field_path: claims[claim_wai_preregistration_definition].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_5cb8df7872bdb3ca
+      text_path_offset:
+      - 64952
+      - 65071
+      sha256_of_span: c555eb206f617cbcf006d6b0497a2b637e4bc27862978fa47fbc7bba38466b59
+  excerpt: Preregistration of an analysis plan is committing to analytic steps without advance knowledge
+    of the research outcomes.
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0061
+  source_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC5856500/
+  source_type: paper
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_5cb8df7872bdb3ca
+  supports:
+  - claim_id: claim_wai_preregistration_definition
+    field_path: claims[claim_wai_preregistration_definition].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_5cb8df7872bdb3ca
+      text_path_offset:
+      - 53086
+      - 53208
+      sha256_of_span: fae7f739de7f3abd8af75c04fc4736c506b54c17c68b531dcdf535fca67ce93a
+  excerpt: generating a hypothesis based on observing data, and then evaluating the validity of the hypothesis
+    based on the same data
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0062
+  source_url: https://arxiv.org/abs/2211.03622
+  source_type: paper
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_e0cb1192fc687c42
+  supports:
+  - claim_id: claim_wai_ai_assistant_overconfidence
+    field_path: claims[claim_wai_ai_assistant_overconfidence].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_e0cb1192fc687c42
+      text_path_offset:
+      - 2663
+      - 2725
+      sha256_of_span: 9637b5f1a5dcc8ccd81ccd099492df3c58f71b33bb2850ba33886758d77b7e08
+  excerpt: wrote significantly less secure code than those without access
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0063
+  source_url: https://arxiv.org/abs/2211.03622
+  source_type: paper
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_e0cb1192fc687c42
+  supports:
+  - claim_id: claim_wai_ai_assistant_overconfidence
+    field_path: claims[claim_wai_ai_assistant_overconfidence].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_e0cb1192fc687c42
+      text_path_offset:
+      - 2741
+      - 2881
+      sha256_of_span: 4c8627a1f0c606f6f325424d8046bb7980e053da9b1d3fa6eda657a47190f138
+  excerpt: participants with access to an AI assistant were more likely to believe they wrote secure code
+    than those without access to the AI assistant
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0064
+  source_url: https://arxiv.org/abs/2211.03622
+  source_type: paper
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_e0cb1192fc687c42
+  supports:
+  - claim_id: claim_wai_ai_assistant_overconfidence
+    field_path: claims[claim_wai_ai_assistant_overconfidence].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_e0cb1192fc687c42
+      text_path_offset:
+      - 2909
+      - 3008
+      sha256_of_span: 9a061f2b5837683d4e206b1f5df2a3ac368387164086c28c47bb28f51620c6bc
+  excerpt: participants who trusted the AI less and engaged more with the language and format of their
+    prompts
   rights_status: private_use

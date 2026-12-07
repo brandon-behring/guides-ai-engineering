@@ -3,9 +3,10 @@ title: "Clarify before you code"
 slug: clarify-before-you-code
 part: 4
 chapter: 2
-description: "The loop's first stage and its highest return. An AI assistant amplifies your aim — including when it's wrong — and never pushes back on a vague request the way a human collaborator would. So the discipline of pinning the real problem before you prompt, once shared with a teammate, is now entirely yours: a twenty-second question against an hour of confidently solving the wrong problem."
+description: "The loop's first stage and its highest return. An AI assistant amplifies your aim — including when it's wrong — and, unless you ask it to question the request, often picks an interpretation and proceeds where a human collaborator would push back. So the discipline of pinning the real problem before you prompt, once shared with a teammate, is now entirely yours: a twenty-second question against an hour of confidently solving the wrong problem."
 freshness: literature-survey
-last_verified: 2026-06-14
+volatility: architectural-pattern
+last_verified: 2026-12-07
 tags: [ai-assisted-coding, clarification, problem-framing, communication]
 sources: []
 draft: false
@@ -15,25 +16,26 @@ ordering: problem-first
 commitment: long-lived
 paradigms: [default]
 research_debt_addressed: |
-  "Ask clarifying questions" is interview advice everyone nods at and few operationalize,
-  and AI assistance makes the failure worse: the model complies confidently with a vague
-  or wrong request that a human teammate would have challenged, so a misaimed solution is
-  now fast and polished. The second-most-common documented interview failure mode is
-  jumping in without understanding the problem. This chapter makes clarification concrete
+  "Ask clarifying questions" is interview advice that is easy to nod at and hard to
+  operationalize, and AI assistance makes the failure worse: unless asked to question the
+  request, the model often proceeds on a vague or wrong one that a human teammate would have
+  challenged, so a misaimed solution is now fast and polished. Jumping in without
+  understanding the problem is the costly failure. This chapter makes clarification concrete
   — what to clarify, how to do it when there's no one to ask, and how to use the AI itself
   as a clarification partner without letting its restatement quietly become the spec.
 task_classes: [problem-framing, clarification]
 provenance:
-  ai_tools: ["Claude Opus 4.8 (Anthropic)"]
+  ai_tools: ["Claude Opus 4.8 (Anthropic)", "Claude Opus 5.5 (Anthropic)"]
   audit_history:
     - date: 2026-06-14
       type: authored
       file: src/content/working-with-ai/02-clarify-before-you-code.mdx
+    - { date: 2026-12-07, type: corrected, file: src/content/working-with-ai/02-clarify-before-you-code.mdx }
   citation_backstop: manual
 los:
   - id: WAI-2.1
     bloom: explain
-    statement: "Explain why clarification is the highest-ROI stage of the loop in AI-assisted work — the cost asymmetry between a quick question and an hour spent confidently solving the wrong problem, made sharper because the AI produces a misaimed solution fast and without pushback."
+    statement: "Explain why clarification is the highest-ROI stage of the loop in AI-assisted work — the cost asymmetry between a quick question and an hour spent confidently solving the wrong problem, made sharper because the AI can produce a misaimed solution fast, often without asking."
     anchor: wrong-aim
     threshold: true
   - id: WAI-2.2
@@ -78,7 +80,8 @@ code is fine. It was decided at a question you didn't ask, before a single line 
 
 <Pitfall title="The AI amplifies your aim, including when it's wrong">
 A human collaborator handed a vague request pushes back: "wait, what do you mean by duplicate?"
-An assistant doesn't. It infers a reasonable interpretation and executes it confidently. The
+An assistant, unless you ask it to question the request, often doesn't. It infers a reasonable
+interpretation and executes it confidently. The
 shared act of *aiming* — which a teammate used to participate in — is now entirely yours, and
 the tool's speed means a wrong aim reaches "looks done" faster than ever. Velocity multiplies
 whatever direction you point it.
@@ -86,7 +89,7 @@ whatever direction you point it.
 
 ## The cost of a confident wrong aim {/* anchor: wrong-aim */}
 
-Clarification has the best cost asymmetry in all of engineering, and AI widens it. The price of
+Clarification has one of the best cost asymmetries in engineering, and AI widens it. The price of
 asking is one sentence and a few seconds. The price of *not* asking is everything downstream of
 a wrong assumption — the design, the implementation, the tests you wrote to confirm it, and the
 time to discover the mismatch — all of which the AI helped you produce *faster*, so there's more
@@ -99,8 +102,8 @@ When solving the wrong problem is slow and painful, the pain is a (late, expensi
 it's fast and pleasant, nothing warns you. So the discipline has to move to the front, on purpose.
 
 In an interview this is doubly true: clarification is the behaviour that scores **Trade-off
-Awareness**, and skipping it is the second-most-common reason strong candidates are cut. The
-interviewer is often *watching for the question* as much as the answer.
+Awareness** in this series' rubric, and asking the question is itself signal, visible before any
+code exists.
 
 ## What to clarify {/* anchor: what-to-clarify */}
 
@@ -116,8 +119,8 @@ whole solution pivots on** and resolve that. A working checklist, fastest payoff
 - **The binding constraint** — latency, memory, a dependency you may/may not use, an SLA.
 
 How to deliver it: **restate the problem in your own words, then ask one targeted question.**
-The restatement alone catches half of all misunderstandings, and it shows the interviewer your
-model of the problem. When there's no one to ask — a timed take-home, an automated round —
+The restatement gives the other person a chance to say "no, that's not it" before anything is
+built, and it shows the interviewer your model of the problem. When there's no one to ask — a timed take-home, an automated round —
 **narrate the assumption and isolate it**: "relevance isn't defined, so I'll assume recency-weighted
 and keep the scoring function swappable." An un-answerable ambiguity then becomes visible judgment
 instead of a silent guess, and the isolation limits the blast radius if you guessed wrong.
@@ -133,9 +136,10 @@ the whole design hangs on. Aiming is choosing that one.
 
 Here's the move that turns the assistant from a liability into an asset at this stage: clarify
 *with* it before you ask it to build. Prompt it to **restate the problem**, **enumerate edge
-cases**, and **list the assumptions it's about to make** — *before* "now implement it." A good
-model will surface the dedup-key ambiguity or the missing staleness policy on its own, which is
-exactly the thinking you want done early.
+cases**, and **list the assumptions it's about to make** — *before* "now implement it." Asked
+this way, a model will often surface the dedup-key ambiguity or the missing staleness policy,
+which is exactly the thinking you want done early. The asking is the point: invite the model to
+question the request before you ask it to build.
 
 The discipline is ownership. The AI's restatement is a *draft of the spec*, not the spec. You
 read its enumerated assumptions and decide which to accept, which to override, and which to
@@ -183,7 +187,7 @@ judgment. That is the whole skill of this stage.
 - **Startups** — clarify *scope* fast: the highest-value question is often "what's the smallest
   version that's actually useful?" so AI velocity ships the right MVP, not a polished wrong one.
 - **Big tech** — in system-design rounds, clarification *is* the opening: scale, SLAs, read/write
-  ratios. Jumping to boxes before pinning these is the classic cut.
+  ratios. Pin these before you draw a single box.
 - **Regulated (fintech, health)** — clarify the compliance constraint up front (PII handling,
   auditability); it's frequently the binding requirement that reshapes the whole design.
 - **Frontier labs** — clarify the actual research question and its evaluation before optimizing

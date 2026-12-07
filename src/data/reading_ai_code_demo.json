@@ -1,6 +1,6 @@
 {
   "name": "Find the plausible-but-wrong",
-  "note": "AI code is fluent by construction — clean, idiomatic, well-commented — whether or not it's right. Read against your spec, not for style. Pick the real issue, not the red herring.",
+  "note": "AI code can be fluent — clean, idiomatic, well-commented — whether or not it's right. Read against your spec, not for style. Pick the real issue, not the red herring.",
   "items": [
     {
       "id": "clean-but-wrong-spec",
@@ -12,19 +12,19 @@
         "Nothing — it passes the sample input cleanly"
       ],
       "correct": "It implements exact-match dedup, not the fuzzy match your spec requires — fluent, idiomatic, and solving the wrong problem you'd already clarified against",
-      "explanation": "The code is clean and wrong-by-spec. Reading against your preregistered definition of 'duplicate' catches what a style-skim sails past, because the polish actively suppresses skepticism.",
+      "explanation": "The code is clean and wrong-by-spec. Reading against your preregistered definition of 'duplicate' catches what a style-skim sails past, because polish invites trust it hasn't earned.",
       "principle": "Read against the spec you committed, not against whether the code looks nice."
     },
     {
       "id": "boundary-first",
       "prompt": "An AI-written average(nums) is clean and correct on every example. What do you check first?",
       "candidates": [
-        "The empty-input case — average([]) divides by zero; clean code on the happy path tells you nothing about the boundary, which is exactly where AI output skips",
+        "The empty-input case — average([]) divides by zero; clean code on the happy path tells you nothing about the boundary, which is where happy-path code goes unchecked",
         "Whether it uses sum() or a manual loop — a style preference",
         "Whether the parameter is called nums or numbers",
         "Nothing — averaging is too simple to contain a bug"
       ],
-      "correct": "The empty-input case — average([]) divides by zero; clean code on the happy path tells you nothing about the boundary, which is exactly where AI output skips",
+      "correct": "The empty-input case — average([]) divides by zero; clean code on the happy path tells you nothing about the boundary, which is where happy-path code goes unchecked",
       "explanation": "Boundaries are the comprehension priority. Happy-path fluency is no evidence about the empty, the huge, or the malformed input — go there first when you read AI output.",
       "principle": "When you read AI code, go to the boundary first — that's where fluency hides the gap."
     },

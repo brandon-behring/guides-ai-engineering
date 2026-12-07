@@ -12,7 +12,8 @@ enough of its wording to search for; the corrected form; and the evidence that d
   backwards; entries below cite them where a June fix was incomplete or regressed.
 - **Forward only.** Dated records (review findings, research notes, plans) keep the wording of their
   date. Where an entry lists pages under "Not yet corrected", those pages still carry the old claim
-  and wait for the wave named there.
+  and wait for the wave named there; "Corrected" lists the pages a wave fixed, with the line numbers
+  the old text had.
 - **Evidence lines** quote the source page word for word, without its markup. Each quote was found
   in a copy of the page fetched on the date given and cached under `~/Claude/research_cache`
   (topic `existing_guides_refresh`); Wave 1 enters those copies in the evidence ledger.
@@ -28,9 +29,9 @@ The digest writers read before writing. Old form → what to say instead.
 | "Lower the temperature" as a fix for grounding or hallucination | Current reasoning models steer depth with an effort or thinking level; fix grounding with retrieval, instructions, validation and evals | C2 |
 | MCP "is being standardized" | MCP has a dated current revision (2026-07-28) and is hosted by the Agentic AI Foundation | C3 |
 | Prices quoted in durable prose ($0.15/$0.60, $2.50/$10) | Tier ratios inside a dated callout, read from the vendor's pricing page | C4 |
-| "~40–45% of failures across the demand baseline"; "the single most common reason"; "#1 documented reason" | No ranked statistic without a cited source | C5 |
+| "~40–45% of failures across the demand baseline"; "the single most common reason"; "#1 documented reason"; "where the most offers are lost" | No ranked statistic without a cited source | C5 |
 | "a majority of new code at large shops is AI-generated" | One company's figure, dated and cited, inside a callout | C6 |
-| "Rely solely on prompting → you fail" called "a direct quote" | A paraphrase from a secondary report, attributed as such | C7 |
+| "Rely solely on prompting → you fail", quoted from any employer | No source carries it; state the point (prompt fluency alone is not what is judged) as the guide's own | C7 |
 | "The documented rubrics (Meta, Google, Canva)" | The four dimensions are a synthesis across secondary reports | C8 |
 | "Anthropic replaced its coding interview" | At least two Anthropic hiring teams dropped the coding round in late 2026; the published candidate guidance still says no AI in live interviews unless stated | C9 |
 | Google's Gemini-assisted round went "company-wide" | Business Insider (Oct 2026, secondary) reported it had expanded beyond its first teams; Google still calls it a pilot | C10 |
@@ -39,6 +40,8 @@ The digest writers read before writing. Old form → what to say instead.
 | "Forced tool_choice was removed on the newest models" | Rejected on Opus 5.5 and Sonnet 5.5; Haiku 5.5 still accepts `any` and `tool` | C14 |
 | A METR time horizon without its interval | The point estimate with METR's 95% interval, and METR's caveat scoped as METR scopes it | C15 |
 | "72% of recruiting leaders require in-person rounds (Gartner)" | Do not cite; found only secondhand | C16 |
+| Skipping clarification is the "second-most-common" failure; restating "catches half of all misunderstandings" | No ranking and no rate; the restatement lets the other person correct you before anything is built | C17 |
+| "Preregistration, not prompt theater" as the field's or the "frontier's" position | This guide's own thesis, stated as such | C18 |
 
 ## 2026-12-07 — Corrections found by the rebuild's research, guides 1–4
 
@@ -120,35 +123,46 @@ Found by the repository audit and the source-by-source fact check of the plannin
   review"); `docs/REVIEW_FINDINGS_2026-06-08.md` item 9 (superlatives "sourced only to the (private,
   unciteable) demand research"); `~/Claude/guides/docs/research/role_demand_and_interview_signals/_independent_baseline_2026-06-03.md:36-38`
   (no URL).
-- **Lint:** `forty-five-demand-baseline`, `single-most-common-reason`, `number-one-documented-reason`.
-- **Not yet corrected (Wave 1):** `working-with-ai/00-why-working-with-ai.mdx:23,134`;
+- **Lint:** `forty-five-demand-baseline`, `single-most-common-reason`, `number-one-documented-reason`,
+  `most-offers-lost`.
+- **Corrected (Wave 1):** the figure and every ranking are removed from
+  `working-with-ai/00-why-working-with-ai.mdx:23,133,134,167,180`;
   `working-with-ai/01-what-interviewers-test.mdx:127-128`;
-  `working-with-ai/07-communication-while-you-delegate.mdx:6,18-19,94-95` (line 6 is the
-  `description`); `llm-app-engineering/12-interview-craft-transfer.mdx:36` (learning objective
-  LAE-12.1) and `:76-78`; `src/data/interview_craft_demo.json:15`.
+  `working-with-ai/06-verification-under-automation.mdx:174-175,179-180`;
+  `working-with-ai/07-communication-while-you-delegate.mdx:6,18-19,94-96` (line 6 is the
+  `description`). No source for the ~50-hire review was looked for: the guide's argument does not
+  need the number.
+- **Not yet corrected (Wave 1):** `llm-app-engineering/12-interview-craft-transfer.mdx:36` (learning
+  objective LAE-12.1) and `:76-78`; `src/data/interview_craft_demo.json:15`.
 
 ### C6 — "A majority of new code at large shops"
 
 - **Was:** "by 2026 a majority of new code at large shops is AI-generated (Google reported ~75%
   internally; see the callout below)". No callout existed.
-- **Now:** Guide 4's June review rewrote it to "a large and growing share of new code at major shops
-  (Google reported ~75% internally in 2026 — a figure that will date)"; that fix reached `main`
-  only on 2026-12-07 (cherry-pick of `02e66df`). The ~75% figure still has no cached source: Wave 1
-  caches it and moves it into a dated callout, or removes it.
-- **Evidence:** `docs/REVIEW_FINDINGS_2026-06-14.md` M1, M2.
+- **Now:** One company's figure, for new code only, inside a dated callout that quotes it: Google's
+  CEO wrote on 2026-04-22 that 75% of all new code at Google is AI-generated and approved by
+  engineers. "Major shops" and "large shops" are gone.
+- **Evidence:** `docs/REVIEW_FINDINGS_2026-06-14.md` M1, M2; and "Today, 75% of all new code at
+  Google is now AI-generated and approved by engineers, up from 50% last fall." —
+  [Google blog, Cloud Next '26](https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/cloud-next-2026-sundar-pichai/)
 - **Lint:** `majority-new-code`, `phantom-callout`.
-- **Not yet corrected (Wave 1):** the ~75% figure at `working-with-ai/00-why-working-with-ai.mdx:92`.
+- **Corrected (Wave 1):** `working-with-ai/00-why-working-with-ai.mdx:91-92`, now a callout.
 
 ### C7 — "Rely solely on prompting → you fail" is not a direct quote
 
 - **Was:** "\"Rely solely on prompting → you fail\" is a direct quote from how one frontier employer
   describes its bar."
-- **Now:** The arrow form is a paraphrase from a secondary report about Meta's AI-assisted round.
-  Guide 4's review changed it to "a reported quote from how one major employer (Meta's AI-assisted
-  round) describes its bar"; Wave 1 checks that wording against the cached report and moves the
-  company name into a dated callout.
-- **Evidence:** `docs/REVIEW_FINDINGS_2026-06-14.md` M3.
+- **Now:** No source carries the line. Guide 4's review had changed it to "a reported quote from how
+  one major employer (Meta's AI-assisted round) describes its bar"; Wave 1 looked for the report and
+  found neither a Meta page nor a quotable report, only interview-prep blogs. Do not quote it.
+  State the durable point, that prompt fluency alone is not what a round judges, as the guide's own.
+- **Evidence:** `docs/REVIEW_FINDINGS_2026-06-14.md` M3; a web search of 2026-12-07 (Wave 1
+  working-with-ai report) found no T1 or T2 page carrying the line.
 - **Lint:** `direct-quote-prompting`.
+- **Corrected (Wave 1):** `working-with-ai/00-why-working-with-ai.mdx:21-22,103-104`;
+  `working-with-ai/01-what-interviewers-test.mdx:121-122`.
+- **Not yet corrected (Wave 1):** `llm-app-engineering/12-interview-craft-transfer.mdx:126-127`;
+  `src/data/interview_craft_demo.json:28`.
 
 ### C8 — The four dimensions are a synthesis, not three published rubrics
 
@@ -157,10 +171,13 @@ Found by the repository audit and the source-by-source fact check of the plannin
   four dimensions are this series' synthesis across secondary reports, not each company's published
   rubric. Company names move into dated callouts.
 - **Evidence:** `docs/REVIEW_FINDINGS_2026-06-14.md` m1.
-- **Lint:** `documented-rubrics`.
-- **Not yet corrected (Wave 1):** the frontmatter of `working-with-ai/01-what-interviewers-test.mdx:19-20`
-  ("The documented assessment rubrics (Meta, Google, Canva — 2025–26) score four other things");
-  `src/data/interview_craft_demo.json:28`.
+- **Lint:** `documented-rubrics`, `documented-ai-rubric`.
+- **Corrected (Wave 1):** `working-with-ai/00-why-working-with-ai.mdx:19-20,214-215`;
+  `working-with-ai/01-what-interviewers-test.mdx:6,19-20,38,62,93` (company names removed; a Canva
+  callout shows Canva's own list); `working-with-ai/06-verification-under-automation.mdx:18-19`;
+  `working-with-ai/12-interview-craft-transfer.mdx:137-139`; `companion/working-with-ai/review-rubric.md:3`;
+  `companion/working-with-ai/README.md:11-12`; `src/data/capstone_round_demo.json`.
+- **Not yet corrected (Wave 1):** `src/data/interview_craft_demo.json:28`.
 
 ## 2026-12-07 — Research leads corrected before any writing
 
@@ -180,6 +197,9 @@ guides will cover the same ground.
   - "phased out the coding interview" (describing one hiring team) — [The Pragmatic Engineer, 2026-11-25](https://newsletter.pragmaticengineer.com/p/how-anthropic-builds-software-in)
   - "This is all you–no AI assistance unless we indicate otherwise." — [Anthropic, candidate AI guidance](https://www.anthropic.com/candidate-ai-guidance) ("Last updated Jul 10, 2025")
 - **Lint:** `anthropic-replaced-coding`.
+- **Corrected (Wave 1):** `working-with-ai/00-why-working-with-ai.mdx:68` said that in a "2026-style"
+  round you are "allowed — expected — to use an AI assistant"; it now says rules are set round by
+  round, with Anthropic's guidance in a callout.
 
 ### C10 — Google's Gemini-assisted round is a pilot that expanded, not a company-wide rollout
 
@@ -252,3 +272,34 @@ guides will cover the same ground.
   fact check could find.
 - **Evidence:** [Checkr, hiring-hoax survey 2026](https://checkr.com/resources/articles/hiring-hoax-manager-survey-2026)
 - **Lint:** `gartner-72-in-person`.
+
+## 2026-12-07 — Corrections found in Wave 1
+
+Found while correcting the four existing guides against the evidence ledger
+(`docs/research/existing_guides_refresh/`). Each writer's report is in that folder's `staging/`.
+
+### C17 — Clarification's ranking and its rate
+
+- **Was:** "The second-most-common documented interview failure mode is jumping in without
+  understanding the problem" (`working-with-ai/02-clarify-before-you-code.mdx:21-22`); "skipping it
+  is the second-most-common reason strong candidates are cut" (`:102`); "The restatement alone
+  catches half of all misunderstandings" (`:119`).
+- **Now:** No ranking and no rate. Asking the question is itself signal, and the restatement gives
+  the other person a chance to say "no, that's not it" before anything is built.
+- **Evidence:** as for C5, the ranking traces to the private demand research
+  (`_gather_new_topics_2026-06-03.md`, no URL) and `docs/REVIEW_FINDINGS_2026-06-14.md`
+  ("clarification = #2 failure"). No source was found for either the ranking or the rate.
+- **Lint:** `second-most-common-failure`, `half-of-misunderstandings`.
+- **Corrected (Wave 1):** the three lines above.
+
+### C18 — "Preregistration, not prompt theater" is this guide's phrase
+
+- **Was:** "The design frontier of AI-assisted-coding assessment is 'preregistration, not prompt
+  theater'" (`working-with-ai/03-preregistration.mdx:18-19`); "the chapter the interview frontier
+  actually targets" (`:130-132`).
+- **Now:** The guide's own thesis, stated as the guide's. Preregistration itself is defined from
+  its source (Nosek et al., PNAS 2018).
+- **Evidence:** the phrase appears only in the owner's research notes (`_gather_new_topics_2026-06-03.md`,
+  no URL); a web search for it on 2026-12-07 found no use anywhere. Recorded as an absence.
+- **Lint:** `design-frontier-prompt-theater`.
+- **Corrected (Wave 1):** the two lines above.

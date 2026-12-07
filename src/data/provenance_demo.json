@@ -32,14 +32,14 @@
       "id": "regulated",
       "prompt": "In a regulated system (fintech/health), what does accountability for AI-written code require beyond 'it works'?",
       "candidates": [
-        "An explicit record — what was AI-generated, what it was tested against, who reviewed and approved it — provenance as documentation, because 'the model decided' is not an acceptable audit answer",
+        "An explicit record — what was AI-generated, what it was tested against, who reviewed and approved it — provenance as documentation, because 'the model decided' names no one who checked",
         "Nothing extra; if it passes the tests it's compliant",
         "A disclaimer noting that AI was used in development",
         "The vendor of the AI tool is accountable, not you"
       ],
-      "correct": "An explicit record — what was AI-generated, what it was tested against, who reviewed and approved it — provenance as documentation, because 'the model decided' is not an acceptable audit answer",
-      "explanation": "Regulated contexts require documented provenance: the generation, the testing, and the approval chain. Passing tests alone, disclaimers, and vendor-blame don't satisfy accountability.",
-      "principle": "In regulated systems, accountability requires documented provenance, not just a green build."
+      "correct": "An explicit record — what was AI-generated, what it was tested against, who reviewed and approved it — provenance as documentation, because 'the model decided' names no one who checked",
+      "explanation": "Where an audit applies, accountability rests on a record: the generation, the testing, and the approval chain. Passing tests alone, disclaimers, and vendor-blame don't satisfy accountability.",
+      "principle": "In an audited system, accountability rests on documented provenance, not just a green build."
     }
   ]
 }

@@ -3,9 +3,10 @@ title: "Interview craft & transfer: the whole loop in one room"
 slug: interview-craft-transfer
 part: 4
 chapter: 12
-description: "The capstone: the whole skill run at once, under interview conditions, on a problem you haven't seen. Time pressure and an observer make the two highest-value stages — clarify/preregister and explain — the first to drop, so the craft is rehearsing the loop until it survives. A worked mock round, annotated against the four-dimension rubric, then a self-assessment you can run on your own attempt. The loop and the rubric are problem-independent — that's what transfers."
+description: "The capstone: the whole skill run at once, under interview conditions, on a problem you haven't seen. Time pressure and an observer tend to make the two quiet stages — clarify/preregister and explain — the first to drop, so the craft is rehearsing the loop until it survives. A worked mock round, annotated against the four-dimension rubric, then a self-assessment you can run on your own attempt. The loop and the rubric are problem-independent — that's what transfers."
 freshness: literature-survey
-last_verified: 2026-06-14
+volatility: stable-principle
+last_verified: 2026-12-07
 tags: [ai-assisted-coding, interview-craft, transfer, capstone, rubric]
 sources: []
 draft: false
@@ -16,24 +17,25 @@ commitment: long-lived
 paradigms: [default]
 research_debt_addressed: |
   A guide on a skill has to end by demonstrating transfer: the whole loop applied at once,
-  under realistic interview conditions, to an unseen problem — not a recap. The documented
-  failure under pressure is reverting to jumping-in (skip clarify/preregister) and going
-  silent (skip explain), the two highest-value stages. This capstone provides a worked mock
+  under realistic interview conditions, to an unseen problem — not a recap. The failure it
+  targets is reverting under pressure to jumping in (skipping clarify/preregister) and going
+  silent (skipping explain). This capstone provides a worked mock
   AI-assisted round annotated against the four-dimension rubric, plus a self-assessment tool,
   and makes the transfer claim explicit: the loop and rubric are problem-independent. It
   mirrors the series' craft-and-transfer capstone pattern.
 task_classes: [interview-craft, self-assessment, transfer]
 provenance:
-  ai_tools: ["Claude Opus 4.8 (Anthropic)"]
+  ai_tools: ["Claude Opus 4.8 (Anthropic)", "Claude Opus 5.5 (Anthropic)"]
   audit_history:
     - date: 2026-06-14
       type: authored
       file: src/content/working-with-ai/12-interview-craft-transfer.mdx
+    - { date: 2026-12-07, type: corrected, file: src/content/working-with-ai/12-interview-craft-transfer.mdx }
   citation_backstop: manual
 los:
   - id: WAI-12.1
     bloom: analyze
-    statement: "Explain why time pressure and observation make clarify/preregister and explain the first stages to drop, and why rehearsing the loop until it is automatic is the craft the capstone builds."
+    statement: "Explain why time pressure and observation tend to make clarify/preregister and explain the first stages to drop, and why rehearsing the loop until it is automatic is the craft the capstone builds."
     anchor: mock-round
     threshold: true
   - id: WAI-12.2
@@ -57,7 +59,7 @@ import capstoneData from '../../data/capstone_round_demo.json';
 # Interview craft & transfer: the whole loop in one room
 
 <YouWillLearn prerequisites="The whole guide — the loop (Ch 2–6), communication (Ch 7), the anti-patterns (Ch 8), scale (Ch 9–11). This capstone runs all of it at once.">
-- Why the loop's **highest-value stages drop first** under pressure — and why the craft is rehearsal.
+- Why the loop's **quiet stages drop first** under pressure — and why the craft is rehearsal.
 - A **worked mock round** on an unseen problem, annotated against the four-dimension rubric.
 - How to **grade yourself** — and why the loop and rubric **transfer** to any AI-assisted problem.
 </YouWillLearn>
@@ -68,12 +70,12 @@ You've learned the whole skill. Now it's a real round: a problem you haven't see
 clock, and someone watching. Predict, before reading on: **which parts of the loop will you actually
 drop in the first five minutes?**
 
-For almost everyone the answer is the same two — and they're the two that score the most. Under
+The two most at risk are the quiet ones, and the rest of the round depends on them. Under
 pressure you jump straight to prompting (skipping clarify and preregister) and you go quiet
 (skipping explain), because producing code *feels* like progress and talking feels like a tax. You
 drop exactly the stages that separate a hire from a "seemed to get lucky."
 
-<Pitfall title="Under observation, the highest-value stages drop first">
+<Pitfall title="Under observation, the quiet stages drop first">
 Time pressure and an audience push you toward visible activity — typing, output, motion — and away
 from the quiet, high-value moves: confirming the problem, committing a standard, and narrating your
 reasoning. So the craft of this capstone isn't new knowledge; it's *rehearsal*. You practice the loop
@@ -83,7 +85,7 @@ what you remember you should have done afterward.
 
 ## The mock round {/* anchor: mock-round */}
 
-Here is a realistic prompt, of the deliberately-ambiguous kind the harder rounds use:
+Here is a realistic prompt, deliberately ambiguous:
 
 > *"You're given a messy export of meeting time-ranges — some overlap, some touch, some are out of
 > order, the format is inconsistent. Write a function that merges them into a clean set of
@@ -135,9 +137,9 @@ the companion's `review-rubric.md` is this turned into a checklist:
 
 And the transfer claim, made plain: you were never memorizing solutions. The **loop is
 problem-independent** — clarify, preregister, prompt, review, run, explain works on the merge problem,
-on a problem you'll see next week, on one that doesn't exist yet. The rubric is what's scored on *any*
+on a problem you'll see next week, on one that doesn't exist yet. The rubric applies to *any*
 AI-assisted task. That's why this skill transfers where a bank of memorized answers doesn't: you learned
-a process, and the process is the thing the interview — and the job — actually tests.
+a process, and the process is what carries into the interview and the job.
 
 <Practice id="run-the-capstone" difficulty={3}>
 Run the full mock round yourself on a fresh prompt: *"Given a messy list of `[start, end]` intervals,
@@ -176,14 +178,14 @@ The capstone grades on all four dimensions equally, because the skill is running
 
 ### Industry variation
 
-- **Frontier labs** — some rounds ban the assistant to test raw reasoning; the loop minus the prompt stage
-  still applies (clarify, commit invariants, review, run, explain), so it transfers even there.
-- **Big tech** — the explicit comprehension round and the system-design conversation are this capstone in
-  two halves; narration carries both.
+- **Frontier labs** — where a round forbids the assistant to test unaided reasoning, the loop minus the
+  prompt stage still applies (clarify, commit invariants, review, run, explain), so it transfers even there.
+- **Big tech** — a round that tests comprehension of AI output and a system-design conversation are this
+  capstone in two halves; narration carries both.
 - **Startups** — a collaborative pair or take-home; the craft is making your loop legible async, in a PR
   or a short write-up.
-- **Regulated (fintech, health)** — the round probes verification and ownership hardest; lead with the gate
-  and the provenance.
+- **Regulated (fintech, health)** — expect verification and ownership to carry extra weight; lead with the
+  gate and the provenance.
 
 ## You've finished the guide — now lower the stakes
 

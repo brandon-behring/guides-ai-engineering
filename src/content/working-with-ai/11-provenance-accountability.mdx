@@ -5,7 +5,8 @@ part: 4
 chapter: 11
 description: "You can delegate the typing, not the accountability. The moment you ship or approve AI output, you own it as if you'd written it — 'the AI wrote it' is not an explanation, an excuse, or an audit answer. Provenance is how you make that ownership real: what was AI-generated, what it was reviewed and tested against, who approved it. For your own work the loop itself is your provenance — the ability to explain and defend the code; for teams and regulated systems it becomes an explicit record."
 freshness: literature-survey
-last_verified: 2026-06-14
+volatility: stable-principle
+last_verified: 2026-12-07
 tags: [ai-assisted-coding, accountability, provenance, audit, ownership]
 sources: []
 draft: false
@@ -17,18 +18,18 @@ paradigms: [default]
 research_debt_addressed: |
   As AI writes more production code, "who owns the bug?" becomes a first-order question, and
   "the AI wrote it" is a tempting non-answer that fails in postmortems, code review, and audits.
-  Regulated sectors increasingly require provenance for AI-assisted code. Public discussion
-  treats this as a tooling/labeling problem; it's really an accountability principle. This
+  Provenance is less a tooling or labeling problem than an accountability principle. This
   chapter establishes approval-as-ownership, defines provenance for both individual and
   institutional work, and frames it as the institutional cure for the automation-bias
   anti-pattern from Chapter 8.
 task_classes: [accountability, communication]
 provenance:
-  ai_tools: ["Claude Opus 4.8 (Anthropic)"]
+  ai_tools: ["Claude Opus 4.8 (Anthropic)", "Claude Opus 5.5 (Anthropic)"]
   audit_history:
     - date: 2026-06-14
       type: authored
       file: src/content/working-with-ai/11-provenance-accountability.mdx
+    - { date: 2026-12-07, type: corrected, file: src/content/working-with-ai/11-provenance-accountability.mdx }
   citation_backstop: manual
 los:
   - id: WAI-11.1
@@ -82,14 +83,14 @@ as much as you like) and demanding (the result is yours).
 
 The principle is one line: **accepting AI output is authoring it**, for every purpose that matters —
 correctness, review, blame, audit. The tool's involvement changes how the code was produced, not who is
-responsible for it. This is why "the AI wrote it" fails everywhere it's tried: in a postmortem it reads
-as deflection, in code review it doesn't survive a follow-up question, in an audit it isn't an acceptable
-answer.
+responsible for it. This is why "the AI wrote it" doesn't survive a postmortem, a review, or an audit: in
+a postmortem it reads as deflection, in code review it doesn't survive a follow-up question, and in an
+audit it names no one who checked.
 
 Read positively, the principle is liberating. You don't have to limit your use of AI to defend your work
 — you have to be able to *stand behind the result*. That reframes the entire guide: the loop isn't
 bureaucratic caution, it's what lets you delegate aggressively and still own the output with a straight
-face. The interview signal is simple and rare: take ownership of AI-assisted work without hedging. A
+face. The interview signal is simple: take ownership of AI-assisted work without hedging. A
 candidate who says "I built this; here's how I know it's right" beats one who says "well, the AI generated
 most of it" every time — same code, opposite signal.
 
@@ -123,8 +124,8 @@ The principle is easy to state and hard exactly where it matters:
   comprehension and verification have to be real, not rubber-stamped.
 - **An agent's multi-file change** — you governed by seams and gate (Ch 9), so your provenance is the
   scoping, the checkpoints, and what each was verified against — not a claim to have read every line.
-- **A regulated, high-stakes system** — provenance must be documented, because accountability is external
-  and audited; the record is the deliverable.
+- **A regulated, high-stakes system** — accountability is external: someone outside the team may ask who
+  approved a change and what it was tested against, so the record is the deliverable.
 - **A bug whose origin is "the model"** — the hardest temptation, and the cleanest test: the accountable
   move is to own it, show what you checked, name what you missed, and fix the process.
 
@@ -172,8 +173,8 @@ the work out loud:
   it" is the bar, and it's on you.
 - **Big tech** — provenance lives in PR descriptions and review records; ownership in a large team means
   your name on the approval means something.
-- **Regulated (fintech, health)** — documented provenance is mandatory; the generation, testing, and
-  approval chain is an audit artifact, and "the AI decided" fails compliance.
+- **Regulated (fintech, health)** — where an audit applies, the generation, testing, and approval chain
+  is what gets examined, and "the AI decided" names no one who checked.
 - **Frontier labs** — accountability for AI-assisted *research*: reproducibility and method provenance, so a
   result built with AI help can still be trusted and rebuilt.
 

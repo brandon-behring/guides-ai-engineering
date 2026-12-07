@@ -25,7 +25,7 @@
         "No question is needed; an in-memory dict cache always works"
       ],
       "correct": "'Can responses go stale, and for how long?' Without a freshness/eviction policy a cache is a correctness bug waiting to ship — that requirement dictates TTL, invalidation, and whether in-memory even works",
-      "explanation": "The hard part of caching is invalidation, not storage. Without the staleness requirement the candidate is guessing at the one decision that makes a cache correct or dangerous — and the AI will happily produce a confident, stale-by-design cache.",
+      "explanation": "The hard part of caching is invalidation, not storage. Without the staleness requirement the candidate is guessing at the one decision that makes a cache correct or dangerous — and the AI can produce a confident, stale-by-design cache.",
       "principle": "For a cache, the staleness policy is the spec; the storage is a detail."
     },
     {

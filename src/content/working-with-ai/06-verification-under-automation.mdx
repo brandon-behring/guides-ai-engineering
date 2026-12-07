@@ -5,7 +5,8 @@ part: 4
 chapter: 6
 description: "Executing AI code on the example you were handed is the weakest possible evidence — it's the case most likely to pass. Verification is running the output against the standard you preregistered: the boundaries, the invariants, the adversarial cases. This chapter closes the loop's solo stages — prompt, review, run, confirm — and turns a failure into a precise debugging prompt instead of prompt-roulette."
 freshness: literature-survey
-last_verified: 2026-06-14
+volatility: stable-principle
+last_verified: 2026-12-07
 tags: [ai-assisted-coding, verification, testing, debugging, evaluation]
 sources: []
 draft: false
@@ -15,19 +16,20 @@ ordering: problem-first
 commitment: long-lived
 paradigms: [default]
 research_debt_addressed: |
-  The documented AI-assisted rubric weights verification & debugging (prompt → review →
-  run → confirm) as a core dimension, and the visible failure mode is stopping at "it ran."
-  Public material conflates running with verifying. This chapter draws the line: a happy-path
+  This series' rubric treats verification & debugging (prompt → review → run → confirm) as a
+  core dimension of AI-assisted work, and the visible failure mode is stopping at "it ran."
+  Running and verifying are easy to conflate. This chapter draws the line: a happy-path
   run is a demo, verification is passing the preregistered gate, and debugging AI output means
   feeding the verification result back as a precise prompt rather than re-rolling. It closes
   the five solo loop stages before communication (which runs through all of them).
 task_classes: [verification, debugging]
 provenance:
-  ai_tools: ["Claude Opus 4.8 (Anthropic)"]
+  ai_tools: ["Claude Opus 4.8 (Anthropic)", "Claude Opus 5.5 (Anthropic)"]
   audit_history:
     - date: 2026-06-14
       type: authored
       file: src/content/working-with-ai/06-verification-under-automation.mdx
+    - { date: 2026-12-07, type: corrected, file: src/content/working-with-ai/06-verification-under-automation.mdx }
   citation_backstop: manual
 los:
   - id: WAI-6.1
@@ -72,8 +74,8 @@ sample input is the case the code is *most* likely to handle — it's the one ev
 model, designed for. Running it proves almost nothing.
 
 <Pitfall title="Ran once ≠ verified">
-Executing AI code on the example you already have is the weakest evidence there is: that case was
-the target of both the prompt and the model's training prior. Verification is running the output
+Executing AI code on the example you already have is the weakest evidence there is: that case is
+the one the prompt described. Verification is running the output
 against the standard you committed *before* you saw it — the boundaries, the invariants, the
 adversarial inputs. With AI the temptation is sharper, because the output looks finished sooner, so
 "it ran" arrives while you're still impressed.
@@ -172,9 +174,9 @@ precise re-prompt — not a re-roll.
 
 You've now closed the five solo stages: clarify, preregister, prompt, review, run. A candidate can
 do all five flawlessly and still get a no, because the sixth stage — explaining — runs through all of
-them and is where the most offers are actually lost. Before the next chapter: think back over the
+them, and without it an observer sees none of the other five. Before the next chapter: think back over the
 limiter you just built and verified. How much of your *reasoning* would an interviewer have seen if
 you'd done all of it without narrating?
 
 Next: **Chapter 7 — Communication while you delegate**, the weighted dimension of the whole guide, and
-the one most strong candidates underweight.
+the easiest one to underweight when the code is going well.

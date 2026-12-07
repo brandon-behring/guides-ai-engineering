@@ -25,7 +25,7 @@
         "Silently scroll through it and move on"
       ],
       "correct": "'I'll take its happy-path parsing, but I'm verifying the ragged-row handling myself — that's the failure this kind of code usually hides.' — voices what you delegated, what you're checking, and why",
-      "explanation": "Voicing the delegate/verify split is governance over automation made audible — the single strongest signal in an AI-assisted round, because it shows you direct the tool rather than trust it.",
+      "explanation": "Voicing the delegate/verify split is governance over automation made audible — a strong signal in an AI-assisted round, because it shows you direct the tool rather than trust it.",
       "principle": "Say what you delegated, what you're checking, and why — that's governance out loud."
     },
     {

@@ -5,7 +5,8 @@ part: 4
 chapter: 8
 description: "The named failure modes of AI-assisted work are dangerous precisely because they mimic the virtues: speed looks like skill, confidence looks like comprehension, a passing demo looks like verification. Copy-paste automation, prompt theater, automation bias, and the velocity trap each feel productive and often pass the immediate check — then fail the follow-up question or the boundary input. Each is a skipped loop stage wearing a costume; telling the anti-pattern from its look-alike virtue is the skill, and the loop is the cure."
 freshness: literature-survey
-last_verified: 2026-06-14
+volatility: stable-principle
+last_verified: 2026-12-07
 tags: [ai-assisted-coding, anti-patterns, automation-bias, judgment]
 sources: []
 draft: false
@@ -15,7 +16,8 @@ ordering: problem-first
 commitment: long-lived
 paradigms: [default]
 research_debt_addressed: |
-  The signature AI-assisted failure is "failing while the code looks fine" — copy-pasting
+  This guide's name for the characteristic AI-assisted failure is "failing while the code
+  looks fine" — copy-pasting
   output you can't defend, tuning prompts until a handed-down test passes, trusting the model
   over your own check, optimizing output speed over defensibility. These anti-patterns are
   rewarded short-term (the demo runs, the feature ships) and punished exactly where interviews
@@ -23,11 +25,12 @@ research_debt_addressed: |
   against the virtue it mimics, and shows that each is a skipped loop stage — so the loop (Ch 2–7) is the antidote.
 task_classes: [diagnosis, self-assessment]
 provenance:
-  ai_tools: ["Claude Opus 4.8 (Anthropic)"]
+  ai_tools: ["Claude Opus 4.8 (Anthropic)", "Claude Opus 5.5 (Anthropic)"]
   audit_history:
     - date: 2026-06-14
       type: authored
       file: src/content/working-with-ai/08-anti-patterns.mdx
+    - { date: 2026-12-07, type: corrected, file: src/content/working-with-ai/08-anti-patterns.mdx }
   citation_backstop: manual
 los:
   - id: WAI-8.1
@@ -74,7 +77,7 @@ anti-pattern — and the follow-up question is what told them apart.
 <Pitfall title="The anti-patterns look like the virtues">
 Speed looks like skill. Confidence looks like comprehension. A passing demo looks like verification.
 The AI-assisted anti-patterns are dangerous *because* they wear the costume of the good behaviours —
-which is why "looked great, got a no" is such a common outcome. The skill of this chapter is telling
+which is how "looked great, got a no" happens. The skill of this chapter is telling
 the costume from the real thing, in others and in yourself.
 </Pitfall>
 
@@ -124,8 +127,8 @@ reinforced many times.
 
 Interviews exist, in part, to **compress that timeline**. The follow-up question ("what does this do
 on empty input?"), the un-one-shottable problem, the request to explain a line — each pulls the
-deferred cost into the room, in minutes instead of months. That's why these anti-patterns are a
-favorite probe: they're invisible on the happy path and obvious one question past it. Resisting them
+deferred cost into the room, in minutes instead of months. That's why these anti-patterns make a
+natural probe: they're invisible on the happy path and obvious one question past it. Resisting them
 means valuing the deferred cost *now* — which is exactly the judgment the loop encodes.
 
 <Practice id="name-the-antipattern" difficulty={2}>
@@ -168,7 +171,7 @@ isn't just how you do the work — it's your defense against the failure modes t
 - **Big tech** — prompt theater fails code review, and automation bias in a scaled system turns one
   unchecked output into a wide blast radius.
 - **Regulated (fintech, health)** — automation bias plus no provenance is a compliance failure, not
-  just a bug; "the AI decided" is not an acceptable audit answer.
+  just a bug; "the AI decided" names no one who checked, so it answers nothing in an audit.
 - **Frontier labs** — copy-paste automation of AI-written research code produces subtle method bugs
   (a wrong axis, a leaked label) that run cleanly and invalidate results.
 

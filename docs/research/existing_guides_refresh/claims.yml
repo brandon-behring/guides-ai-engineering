@@ -89,7 +89,7 @@ claims:
   - id: claim_anthropic_team_level
     text: "Anthropic's interview changes are team-level: one hiring manager stopped asking candidates to do coding interviews, while Anthropic's published candidate guidance still says no AI assistance unless indicated."
     family: interview-loops c9
-    chapters: [working-with-ai/00-why-working-with-ai]
+    chapters: []
     evidence:
       - url: https://felixrieseberg.com/hunger-beats-tenure-advice-for-junior-engineers/
         excerpt: "As a hiring manager at Anthropic, I stopped asking candidates to do them."
@@ -103,7 +103,7 @@ claims:
   - id: claim_google_pilot_not_rollout
     text: "Secondary reports say Google expanded its AI-assisted interview pilot, but Google has not described it as a completed company-wide rollout."
     family: interview-loops c10
-    chapters: [working-with-ai/00-why-working-with-ai, working-with-ai/05-reading-ai-code]
+    chapters: [working-with-ai/01-what-interviewers-test]
     evidence:
       - url: https://www.tekedia.com/google-expands-ai-powered-hiring-tests-making-ai-fluency-mandatory-for-software-engineers/
         excerpt: "Google has not described the programme as a completed company-wide rollout"
@@ -311,5 +311,160 @@ claims:
       - url: https://arxiv.org/abs/2404.06654
         excerpt: "only half of them can maintain satisfactory performance at the length of 32K"
         occurrence: 3
+        source_type: paper
+        source_quality: primary
+  - id: claim_wai_anthropic_ai_unless_indicated
+    text: "Anthropic's candidate guidance (last updated 2025-07-10) says live interviews and take-home assessments are done without AI assistance unless Anthropic indicates otherwise, and gives 'You may use Claude for this coding challenge' as an example of saying so."
+    family: interview-loops c9
+    chapters: [working-with-ai/00-why-working-with-ai]
+    evidence:
+      - url: https://www.anthropic.com/candidate-ai-guidance
+        excerpt: "This is all you–no AI assistance unless we indicate otherwise."
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://www.anthropic.com/candidate-ai-guidance
+        excerpt: "Complete these without Claude unless we indicate otherwise."
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://www.anthropic.com/candidate-ai-guidance
+        excerpt: "You may use Claude for this coding challenge"
+        occurrence: 1
+        source_type: policy
+        source_quality: official
+  - id: claim_wai_google_75_new_code
+    text: "Google's CEO wrote in April 2026 that 75% of all new code at Google is AI-generated and approved by engineers, up from 50% the previous fall."
+    family: interview-loops c6
+    chapters: [working-with-ai/00-why-working-with-ai]
+    evidence:
+      - url: https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/cloud-next-2026-sundar-pichai/
+        excerpt: "Today, 75% of all new code at Google is now AI-generated and approved by engineers, up from 50% last fall."
+        occurrence: 1
+        source_type: vendor
+        source_quality: official
+  - id: claim_wai_canva_ai_expected
+    text: "Canva expects backend, machine-learning and frontend engineering candidates to use AI tools in its technical interviews, and redesigned its questions to be more complex, ambiguous and realistic, so that they cannot be solved with a single prompt."
+    family: interview-loops
+    chapters: [working-with-ai/04-strategic-prompting, working-with-ai/01-what-interviewers-test]
+    evidence:
+      - url: https://canva.dev/blog/engineering/yes-you-can-use-ai-in-our-interviews
+        excerpt: "we now expect Backend,\nMachine Learning and Frontend engineering candidates to use AI tools"
+        occurrence: 1
+        source_type: blog
+        source_quality: official
+      - url: https://canva.dev/blog/engineering/yes-you-can-use-ai-in-our-interviews
+        excerpt: "we redesigned our questions to be more complex, ambiguous, and realistic"
+        occurrence: 1
+        source_type: blog
+        source_quality: official
+      - url: https://canva.dev/blog/engineering/yes-you-can-use-ai-in-our-interviews
+        excerpt: "be solved with a\nsingle prompt; they require iterative thinking, requirement clarification, and good decision-making"
+        occurrence: 1
+        source_type: blog
+        source_quality: official
+  - id: claim_wai_canva_assesses
+    text: "Canva's AI-assisted interview evaluates, among other questions, how well candidates break down complex, ambiguous requirements and whether they can identify and fix issues in AI-generated code; Canva calls reading, understanding and improving AI-generated code a critical skill."
+    family: interview-loops c8
+    chapters: [working-with-ai/01-what-interviewers-test, working-with-ai/05-reading-ai-code]
+    evidence:
+      - url: https://canva.dev/blog/engineering/yes-you-can-use-ai-in-our-interviews
+        excerpt: "How well do they break down complex, ambiguous requirements?"
+        occurrence: 1
+        source_type: blog
+        source_quality: official
+      - url: https://canva.dev/blog/engineering/yes-you-can-use-ai-in-our-interviews
+        excerpt: "Can they identify and fix issues in AI-generated code?"
+        occurrence: 1
+        source_type: blog
+        source_quality: official
+      - url: https://canva.dev/blog/engineering/yes-you-can-use-ai-in-our-interviews
+        excerpt: "With AI tools generating initial code, a critical skill is\nthe ability to read, understand, and improve that code."
+        occurrence: 1
+        source_type: blog
+        source_quality: official
+      - url: https://canva.dev/blog/engineering/yes-you-can-use-ai-in-our-interviews
+        excerpt: "engineering work involves far more code reading and comprehension than writing code from\nscratch"
+        occurrence: 1
+        source_type: blog
+        source_quality: official
+  - id: claim_wai_jane_street_campus_trial
+    text: "Jane Street began trialing new interview kinds in its campus onsites in summer 2026, focused on software design, verifying the quality, structure and intention of code, and using LLMs to produce code; most of its rounds remain traditional coding interviews without LLM assistance. It says that as generating code got cheaper, making sure what got built is correct came to matter more."
+    family: interview-loops
+    chapters: [working-with-ai/01-what-interviewers-test]
+    evidence:
+      - url: https://blog.janestreet.com/software-engineering-interviews-are-changing-a-little/
+        excerpt: "So this summer we started trialing some new kinds of interviews in our onsites for campus\ncandidates."
+        occurrence: 1
+        source_type: blog
+        source_quality: official
+      - url: https://blog.janestreet.com/software-engineering-interviews-are-changing-a-little/
+        excerpt: "on verifying the quality, structure, and intention of code, and on\nusing LLMs to produce code"
+        occurrence: 1
+        source_type: blog
+        source_quality: official
+      - url: https://blog.janestreet.com/software-engineering-interviews-are-changing-a-little/
+        excerpt: "Most rounds will continue to be traditional coding\ninterviews, conducted without LLM assistance."
+        occurrence: 1
+        source_type: blog
+        source_quality: official
+      - url: https://blog.janestreet.com/software-engineering-interviews-are-changing-a-little/
+        excerpt: "other parts of the job have come to matter even more: taste about what to build, choosing\nabstractions that last, and making sure what got built is actually correct"
+        occurrence: 1
+        source_type: blog
+        source_quality: official
+  - id: claim_wai_google_code_comprehension_pilot
+    text: "A secondary report (Tekedia, 2026-10-20, citing documents reviewed by Business Insider) says Google's updated hiring framework includes a new code-comprehension interview in which candidates can use Gemini as an assistant, and that Google says the changes remain part of a pilot."
+    family: interview-loops c10
+    chapters: [working-with-ai/01-what-interviewers-test]
+    evidence:
+      - url: https://www.tekedia.com/google-expands-ai-powered-hiring-tests-making-ai-fluency-mandatory-for-software-engineers/
+        excerpt: "updated hiring framework includes a new “code comprehension” interview designed to assess"
+        occurrence: 1
+        source_type: blog
+        source_quality: secondary
+      - url: https://www.tekedia.com/google-expands-ai-powered-hiring-tests-making-ai-fluency-mandatory-for-software-engineers/
+        excerpt: "Candidates can use Gemini as an assistant during the interview"
+        occurrence: 1
+        source_type: blog
+        source_quality: secondary
+      - url: https://www.tekedia.com/google-expands-ai-powered-hiring-tests-making-ai-fluency-mandatory-for-software-engineers/
+        excerpt: "the changes remain part of a pilot programme"
+        occurrence: 1
+        source_type: blog
+        source_quality: secondary
+  - id: claim_wai_preregistration_definition
+    text: "Preregistration of an analysis plan commits to the analytic steps without advance knowledge of the outcomes; it guards against the circular reasoning of generating a hypothesis from data and then testing it on the same data (Nosek et al., PNAS 2018)."
+    family: methods
+    chapters: [working-with-ai/03-preregistration]
+    evidence:
+      - url: https://pmc.ncbi.nlm.nih.gov/articles/PMC5856500/
+        excerpt: "Preregistration of an analysis plan is committing to analytic steps without advance knowledge of the research outcomes."
+        occurrence: 1
+        source_type: paper
+        source_quality: primary
+      - url: https://pmc.ncbi.nlm.nih.gov/articles/PMC5856500/
+        excerpt: "generating a hypothesis based on observing data, and then evaluating the validity of the hypothesis based on the same data"
+        occurrence: 1
+        source_type: paper
+        source_quality: primary
+  - id: claim_wai_ai_assistant_overconfidence
+    text: "In a user study (Perry et al., CCS 2023), participants with access to an AI code assistant wrote significantly less secure code than those without, and were more likely to believe they had written secure code; participants who trusted the AI less and engaged more with their prompts produced code with fewer vulnerabilities."
+    family: human-factors
+    chapters: [working-with-ai/05-reading-ai-code]
+    evidence:
+      - url: https://arxiv.org/abs/2211.03622
+        excerpt: "wrote significantly less secure code than those without access"
+        occurrence: 1
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2211.03622
+        excerpt: "participants with access to an AI assistant were more likely to believe they wrote secure code than those without access to the AI assistant"
+        occurrence: 1
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2211.03622
+        excerpt: "participants who trusted the AI less and engaged more with the language and format of their prompts"
+        occurrence: 1
         source_type: paper
         source_quality: primary

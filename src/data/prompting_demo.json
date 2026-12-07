@@ -38,7 +38,7 @@
         "Accept the dependency; the AI usually knows best"
       ],
       "correct": "Put it in the prompt as an explicit negative constraint: 'use only the standard library; do not add dependencies' — close the gap at the source",
-      "explanation": "The AI fills unstated gaps with common defaults (popular libraries). A negative constraint in the prompt closes the gap once; fixing the output by hand every time is rework you chose.",
+      "explanation": "The AI can fill unstated gaps with defaults, such as a popular library. A negative constraint in the prompt closes the gap once; fixing the output by hand every time is rework you chose.",
       "principle": "Steer at the prompt, not the output — state the constraints you care about, including the negatives."
     }
   ]

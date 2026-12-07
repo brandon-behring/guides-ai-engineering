@@ -12,7 +12,7 @@
         "Let it run and only check that the tests pass at the end"
       ],
       "correct": "Have it do one representative call-site end-to-end, review and verify that, then let it batch the rest against the verified pattern — gate the pattern before it's applied 30 times",
-      "explanation": "Gating the pattern on one unit before fanning out catches a systematic error 30x cheaper, while reviewing 30 files at once is exactly where comprehension collapses.",
+      "explanation": "Gating the pattern on one unit before fanning out catches a systematic error once instead of 30 times, while reviewing 30 files at once is exactly where comprehension collapses.",
       "principle": "Verify the pattern on one unit before the agent applies it to many."
     },
     {
@@ -38,7 +38,7 @@
         "Reject the whole change because you can't read all of it"
       ],
       "correct": "Read the seams (the changed interfaces/contracts) deeply, run the preregistered gate over the whole change, and deep-read the 2–3 riskiest files while sampling the rest — govern by contract + gate + risk-weighted reading",
-      "explanation": "At scale you govern by interfaces, the gate, and risk-weighted sampling — the senior real-world practice. Reading everything doesn't scale; trusting tests alone misses what they don't cover.",
+      "explanation": "At scale you govern by interfaces, the gate, and risk-weighted sampling — a defensible practice when you can't read every line. Reading everything doesn't scale; trusting tests alone misses what they don't cover.",
       "principle": "When you can't read every line, govern the seams, the gate, and the riskiest units."
     }
   ]

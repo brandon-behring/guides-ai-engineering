@@ -737,3 +737,62 @@ entries:
   extraction_status: ok
   published_online: 2024-03-07
   http_last_modified: Mon, 24 Aug 2026 21:31:04 GMT
+- cache_id: cache_accf722a2756721c
+  source_url: https://canva.dev/blog/engineering/yes-you-can-use-ai-in-our-interviews
+  fetched_at: 2026-12-07
+  record_type: capture
+  content_type: text/html
+  bytes: 78894
+  sha256: accf722a2756721c65165d9bd039221d85f87ef33669a9dffd01594ae4777cff
+  raw_path: blobs/sha256/accf722a2756721c65165d9bd039221d85f87ef33669a9dffd01594ae4777cff
+  text_path: text/sha256/accf722a2756721c65165d9bd039221d85f87ef33669a9dffd01594ae4777cff.txt
+  metadata_path: metadata/sha256/accf722a2756721c65165d9bd039221d85f87ef33669a9dffd01594ae4777cff.json
+  restricted: false
+  rights_status: private_use
+  extraction_status: ok
+  published_online: 2025-06-11
+  http_last_modified: Mon, 07 Dec 2026 05:03:05 GMT
+- cache_id: cache_1aae88d2153770b4
+  source_url: https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/cloud-next-2026-sundar-pichai/
+  fetched_at: 2026-12-07
+  record_type: capture
+  content_type: text/html
+  bytes: 435103
+  sha256: 1aae88d2153770b446631111ce9976584a01576aeba57504c4cfc351446dc374
+  raw_path: blobs/sha256/1aae88d2153770b446631111ce9976584a01576aeba57504c4cfc351446dc374
+  text_path: text/sha256/1aae88d2153770b446631111ce9976584a01576aeba57504c4cfc351446dc374.txt
+  metadata_path: metadata/sha256/1aae88d2153770b446631111ce9976584a01576aeba57504c4cfc351446dc374.json
+  restricted: false
+  rights_status: private_use
+  extraction_status: stub
+  extraction_warnings:
+    - "JS-shell stub detected (no Playwright escalation): contains JS-required marker '<noscript>'"
+  published_online: 2026-04-22
+- cache_id: cache_5cb8df7872bdb3ca
+  source_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC5856500/
+  fetched_at: 2026-12-07
+  record_type: capture
+  content_type: text/html
+  bytes: 196972
+  sha256: 5cb8df7872bdb3ca753eb530b859a1ffb80f10b38892ab8bff53dfe6f439abd8
+  raw_path: blobs/sha256/5cb8df7872bdb3ca753eb530b859a1ffb80f10b38892ab8bff53dfe6f439abd8
+  text_path: text/sha256/5cb8df7872bdb3ca753eb530b859a1ffb80f10b38892ab8bff53dfe6f439abd8.txt
+  metadata_path: metadata/sha256/5cb8df7872bdb3ca753eb530b859a1ffb80f10b38892ab8bff53dfe6f439abd8.json
+  restricted: false
+  rights_status: private_use
+  extraction_status: ok
+- cache_id: cache_e0cb1192fc687c42
+  source_url: https://arxiv.org/abs/2211.03622
+  fetched_at: 2026-12-07
+  record_type: capture
+  content_type: text/html
+  bytes: 43014
+  sha256: e0cb1192fc687c42262a304ddcd38a9a1865b4e5e4779aaaae9d06497eb05f7a
+  raw_path: blobs/sha256/e0cb1192fc687c42262a304ddcd38a9a1865b4e5e4779aaaae9d06497eb05f7a
+  text_path: text/sha256/e0cb1192fc687c42262a304ddcd38a9a1865b4e5e4779aaaae9d06497eb05f7a.txt
+  metadata_path: metadata/sha256/e0cb1192fc687c42262a304ddcd38a9a1865b4e5e4779aaaae9d06497eb05f7a.json
+  restricted: false
+  rights_status: private_use
+  extraction_status: ok
+  published_online: 2022-11-07
+  http_last_modified: Mon, 24 Aug 2026 20:11:05 GMT

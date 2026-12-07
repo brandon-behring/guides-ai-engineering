@@ -3,9 +3,10 @@ title: "Agentic workflows: governing what you can't read"
 slug: agentic-workflows
 part: 4
 chapter: 9
-description: "The loop scales from a single function to multi-file, agent-driven work — and an agent doesn't change the loop, it changes what you can hold in your head. You can no longer read every line, so governance shifts from per-line review to per-checkpoint review: scope the work into units small enough to preregister and verify, gate between them, and govern the seams, the gate, and the riskiest units rather than every line. This is what the un-one-shottable interview problems are built to test."
+description: "The loop scales from a single function to multi-file, agent-driven work — and an agent doesn't change the loop, it changes what you can hold in your head. You can no longer read every line, so governance shifts from per-line review to per-checkpoint review: scope the work into units small enough to preregister and verify, gate between them, and govern the seams, the gate, and the riskiest units rather than every line. A problem built to resist one-shot prompting tests exactly this."
 freshness: literature-survey
-last_verified: 2026-06-14
+volatility: architectural-pattern
+last_verified: 2026-12-07
 tags: [ai-assisted-coding, agents, multi-file, governance, scale]
 sources: []
 draft: false
@@ -15,20 +16,20 @@ ordering: problem-first
 commitment: long-lived
 paradigms: [default]
 research_debt_addressed: |
-  Agentic coding tools that act across a whole repo are now mainstream, and the harder
-  modern rounds (Canva's "complex, ambiguous, realistic", un-one-shottable problems) probe
-  whether a candidate can govern autonomous, multi-file work — not just one function. Public
-  material is tool-demo hype. This chapter scales the loop to repo level: the plan as
+  Coding agents can act across a whole repository, and a problem built to resist one-shot
+  prompting probes whether a candidate can govern autonomous, multi-file work — not just one
+  function. This chapter scales the loop to repo level: the plan as
   preregistration, checkpoints as gates, and governance-by-contract for changes too large to
   read line by line. It deliberately teaches the durable governance discipline rather than a
   specific agent's UI.
 task_classes: [agentic-workflow, governance, scoping]
 provenance:
-  ai_tools: ["Claude Opus 4.8 (Anthropic)"]
+  ai_tools: ["Claude Opus 4.8 (Anthropic)", "Claude Opus 5.5 (Anthropic)"]
   audit_history:
     - date: 2026-06-14
       type: authored
       file: src/content/working-with-ai/09-agentic-workflows.mdx
+    - { date: 2026-12-07, type: corrected, file: src/content/working-with-ai/09-agentic-workflows.mdx }
   citation_backstop: manual
 los:
   - id: WAI-9.1
@@ -103,8 +104,7 @@ something repetitive (migrate 30 call-sites, update every handler), have it do *
 end-to-end**, review and verify that, then let it apply the verified pattern to the rest. You gate the
 pattern *before* it's stamped thirty times — catching a systematic error once instead of thirty times.
 
-The un-one-shottable problems in modern rounds (Canva's deliberately ambiguous, realistic tasks) are
-built to reward exactly this: they can't be vibe-prompted in a single shot, so they reveal whether you
+Problems built to resist one-shot prompting (Chapter 4) reward exactly this: they can't be vibe-prompted in a single shot, so they reveal whether you
 can decompose a problem into verifiable pieces and hold the line on scope. **Predict** the governing
 move in each case:
 
@@ -127,7 +127,7 @@ four levers instead:
   sample the rest. Attention follows risk.
 - **Plan adherence.** Did the agent do what you scoped — and only that? Scope creep is unreviewed change.
 
-This is how senior engineers actually review large AI-assisted changes, and naming it out loud is the
+This is a defensible way to review large AI-assisted changes, and naming it out loud is the
 interview signal for agentic competence: you govern the change, you don't pretend to have read it all.
 
 <Practice id="scope-an-agent" difficulty={2}>
@@ -165,7 +165,7 @@ trades against risk:
 - **Startups** — agents are a velocity multiplier; the discipline is gating the *pattern* before it's
   applied broadly, so one systematic mistake doesn't propagate across the codebase.
 - **Big tech** — agentic changes land in huge repos behind CI and code review; blast radius and review
-  culture make checkpointing and seam-review mandatory, not optional.
+  culture make checkpointing and seam review worth their cost.
 - **Regulated (fintech, health)** — every unit needs accountability; an agent can't leave files no one
   can explain, so per-checkpoint review is also a provenance requirement.
 - **Frontier labs** — agents on research code; checkpoint the *method* (is the experiment still valid?),
