@@ -1,0 +1,84 @@
+{
+  "name": "Eval-design moments",
+  "note": "Six moments from evaluation rounds, written for practice; none is any company's interview question. The numbers in the items are invented for the scenario. Pick the move a strong answer makes.",
+  "items": [
+    {
+      "id": "first-sentence",
+      "prompt": "The interviewer asks how you would evaluate a feature that summarizes long support tickets for the engineer who picks each one up. What do you say first?",
+      "candidates": [
+        "Who reads the summaries, what they do next, and which omission or error hurts them",
+        "An overlap score against summaries that engineers have written by hand",
+        "A model judge that scores each summary from one to five for quality",
+        "A thumbs-up button on every summary, with the rate tracked each week"
+      ],
+      "correct": "Who reads the summaries, what they do next, and which omission or error hurts them",
+      "explanation": "Each of the other answers measures something; only this one finds out what to measure. An engineer picking up a ticket needs the steps to reproduce, the customer's environment and what has been tried already. A summary that drops one of them fails however fluent it reads, and neither an overlap score nor a generic quality score will notice. Starting from the reader turns 'quality' into properties a check can test, and says which cases the labelled set must cover. Feedback buttons are a useful signal later, but a sparse and skewed one to start from.",
+      "principle": "Define success with the user before you name a metric: the metric measures the definition."
+    },
+    {
+      "id": "judge-agreement",
+      "prompt": "On sixty labelled items, your judge agrees with the expert labels 70% of the time. The two experts agree with each other 72% of the time. What next?",
+      "candidates": [
+        "Fix the rubric: people disagree about as often as the judge does",
+        "Swap in a larger judge model until agreement passes ninety percent",
+        "Accept the judge, since 70% is close to what the experts achieve",
+        "Drop the experts and use the judge, which at least is consistent"
+      ],
+      "correct": "Fix the rubric: people disagree about as often as the judge does",
+      "explanation": "Agreement between people is the ceiling for any judge. When experts agree only 72% of the time, the definition of a good answer is ambiguous, and no judge can match labels that disagree with each other. Tighten the rubric, re-label, and measure both agreements again. A larger judge cannot beat the ceiling; accepting the judge ratifies an undefined target; and a consistent judge applied to an ambiguous rubric consistently measures its own taste.",
+      "principle": "Measure people against people before you measure the judge against people."
+    },
+    {
+      "id": "first-set",
+      "prompt": "You have a week before the first release decision for a new assistant. Which labelled set do you build first?",
+      "candidates": [
+        "A hundred real questions, stratified by case, labelled by two domain experts",
+        "Five thousand questions that a model writes and then labels on its own",
+        "The public benchmark whose topic is closest to the product's domain",
+        "None yet: launch to a small group and learn from what users report"
+      ],
+      "correct": "A hundred real questions, stratified by case, labelled by two domain experts",
+      "explanation": "A small set of real inputs, chosen to cover the cases that matter and labelled by people who know the domain, is the specification the release gate runs on, and it grows from every failure found later. A set a model writes and labels inherits that model's blind spots twice, once in the questions and once in the labels. A public benchmark measures someone else's task. Launching without a set leaves nothing to catch the first regression.",
+      "principle": "Start with a small labelled set of real cases: it is the specification, not a sample of convenience."
+    },
+    {
+      "id": "no-judge",
+      "prompt": "A feature reads supplier invoices and writes the total, the due date and the supplier's name into a database. How do you score it?",
+      "candidates": [
+        "Exact match on each field against labelled invoices, with no model judge",
+        "A model judge that rates how well each extraction matches its invoice",
+        "An overlap score between the extracted text and the invoice's text",
+        "A count of the rows the database rejects for a malformed value"
+      ],
+      "correct": "Exact match on each field against labelled invoices, with no model judge",
+      "explanation": "Each field has one right value, so a code check against labels is the measure: free of judge biases, cheap enough to run on every change, and only as sound as the labels behind it. A judge adds cost and its own errors to a question code can answer. Overlap gives partial credit to a total with one wrong digit. Rejected rows catch malformed values but not a well-formed wrong total, which is the failure that costs money.",
+      "principle": "Where correctness is checkable, check it with code; keep the judge for what code cannot decide."
+    },
+    {
+      "id": "ship-or-not",
+      "prompt": "On the same 100 items, the new prompt scores 81% and the current one 78%. The team wants to ship today. What do you say?",
+      "candidates": [
+        "Not on this alone: compute a paired interval; three points may be noise",
+        "Ship it: a three-point gain on a hundred items is a clear improvement",
+        "Don't ship: any change of less than five points is noise by default",
+        "Ship it if the model judge also prefers the new prompt's answers"
+      ],
+      "correct": "Not on this alone: compute a paired interval; three points may be noise",
+      "explanation": "Both prompts ran on the same items, so compare them paired: what matters is how many items flipped each way, and a net gain of three on a hundred items can come from a handful of flips. Compute the interval on the difference and apply the rule agreed before the run. A fixed five-point rule ignores both the set's size and the pairing, and a judge's preference adds a second unchecked measure instead of settling the first.",
+      "principle": "Decide with an interval and a rule agreed in advance, not with a point estimate."
+    },
+    {
+      "id": "after-launch",
+      "prompt": "The feature is live. How will you know next month whether its quality has held?",
+      "candidates": [
+        "Score a stratified daily sample with the validated judge; alert on the interval",
+        "Rerun the offline suite each night, since it covers the cases that matter",
+        "Track the thumbs-up rate, which users give for free on every answer",
+        "Have the judge score every response and alert on any daily drop"
+      ],
+      "correct": "Score a stratified daily sample with the validated judge; alert on the interval",
+      "explanation": "The offline suite stays fixed while traffic changes, so it cannot see a shift in what users ask. A sample of live traffic, stratified so the hard segments are not drowned out and scored with the judge you validated, measures quality on what users actually send, and alerting on the interval keeps sampling noise from paging anyone. Thumbs are sparse and skewed toward strong feelings, a proxy to check rather than the measure. Scoring everything costs more than it tells you, and alerting on any drop alerts on noise.",
+      "principle": "Offline is a gate, not a guarantee: watch a calibrated sample of live traffic."
+    }
+  ]
+}

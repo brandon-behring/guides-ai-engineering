@@ -1,0 +1,359 @@
+---
+title: "The LLM system-design round: spend the clock where the risk is"
+slug: llm-system-design-round
+part: 5
+chapter: 7
+description: "A design round for a system with a model inside it. The kinds of prompt these rounds use, how to run the clock from requirements to a baseline, a success measure, failure modes, cost and latency and the next iteration, and the concerns a strong answer raises before anyone asks. The round grades where you spend your time as much as what you know."
+freshness: literature-survey
+volatility: feature-surface
+last_verified: 2026-12-07
+tags: [interview-loops, system-design, llm-applications, trade-offs, interview-craft]
+sources:
+  - { tier: T1, url: "https://interviewresources.perplexity.ai/system-design/", label: "Perplexity — System Design Interview: Candidate Guide (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://www.databricks.com/sites/default/files/2025-04/engineering-careers-site-interview-prep-april-2025-002.pdf", label: "Databricks — Engineering interview prep guide, back-end software engineer section (PDF, April 2025)" }
+  - { tier: T1, url: "https://www.appliedintuition.com/engineering-blog/hiring-engineers-age-of-agents", label: "Applied Intuition — Hiring engineers for the age of agents (2026-07-22)" }
+  - { tier: T1, url: "https://www.cerebras.ai/blog/hiring-engineers-for-an-ai-native-world", label: "Cerebras — AI-Native Engineering Interviews at Cerebras (2026-07-09)" }
+  - { tier: T1, url: "https://sierra.ai/blog/the-ai-native-interview", label: "Sierra — The AI-native interview (2026-04-22)" }
+draft: true
+mode: tutorial
+target: transfer
+ordering: problem-first
+commitment: long-lived
+paradigms: [default]
+research_debt_addressed: |
+  Design-round preparation tends to teach architectures to recite: draw the retrieval pipeline,
+  name the components, go deep on the one you know. A design round for a system with a model
+  inside it grades something else: whether you find where this system fails, measure it and
+  price it before the clock runs out. This chapter teaches the round itself (the kinds of
+  prompt, how to spend the time, what a strong answer raises unprompted) and leaves design depth
+  to the two capstones it links. The company pages it quotes describe system design in general;
+  none describes a separate round for LLM systems, so the archetypes are this guide's own
+  grouping.
+task_classes: [system-design, interview-craft]
+provenance:
+  ai_tools: ["Claude Opus 5.5 (Anthropic)"]
+  audit_history:
+    - { date: 2026-12-07, type: authored, file: src/content/interview-loops/07-llm-system-design-round.mdx }
+  citation_backstop: manual
+los:
+  - id: LOOP-7.1
+    bloom: analyze
+    statement: "Classify a design prompt into an archetype (grounded assistant, agent that acts, pipeline at volume, draft for a person, conversational product, platform piece), name its feared failure and where the risk lives, and keep the design driven by the requirements you uncover rather than the archetype's usual diagram."
+    anchor: prompt-archetypes
+    threshold: true
+  - id: LOOP-7.2
+    bloom: design
+    statement: "Run a design round's clock (requirements, a baseline, the success measure, failure modes and the deep dive, cost and latency, iteration) with checkpoints that hold for any round length, and re-price only the affected decisions when the interviewer changes the premise."
+    anchor: running-the-clock
+    threshold: true
+  - id: LOOP-7.3
+    bloom: explain
+    statement: "Raise evaluation, failure handling, cost, latency, safety and permissions, change and observability unprompted, each tied to a requirement as a choice with a price rather than recited as a checklist."
+    anchor: first-class-concerns
+    threshold: true
+---
+
+import YouWillLearn from '@brandon_m_behring/book-scaffold-astro/components/YouWillLearn.astro';
+import Pitfall from '@brandon_m_behring/book-scaffold-astro/components/Pitfall.astro';
+import Practice from '@brandon_m_behring/book-scaffold-astro/components/Practice.astro';
+import ScenarioQuiz from '../../components/ScenarioQuiz.tsx';
+import DatedCallout from '../../components/DatedCallout.astro';
+import designRoundData from '../../data/loops_llm_system_design_round_demo.json';
+
+# The LLM system-design round: spend the clock where the risk is
+
+<YouWillLearn prerequisites="LLM App Engineering Ch 11 or Production AI Systems Ch 11: you can design a retrieval-backed assistant or an agent when nobody is timing you. This chapter is about the round in which somebody is.">
+- How to **recognize the archetype** of a design prompt and the failure it implies, without fitting the problem to a memorized architecture.
+- How to **run the clock**: requirements, a baseline, a success measure, failure modes, cost and latency, the next iteration, and what to do when the interviewer moves the premise.
+- Which concerns a strong answer **raises unprompted** (evaluation, failure handling, cost, latency, safety, change), each as a priced choice rather than a checklist.
+</YouWillLearn>
+
+## Thirty-five minutes on the vector store
+
+The prompt is one sentence: *design an assistant that answers employees' questions from the
+company's internal policy documents.* The candidate has the boxes up in five minutes: documents,
+a chunker, an embedding model, a vector store, a model, an answer. Then the interviewer asks how
+the store would scale, and the candidate is on home ground. Index types and their recall against
+latency, sharding, filters by department, re-indexing when a document changes: thirty-five
+minutes, all of it accurate.
+
+The clock runs out there. Nobody has said how anyone would know an answer was right, what one
+answer costs, or what happens when the model quotes a policy that was replaced last month. (The
+scenario is an illustration written for this chapter.)
+
+Predict: every sentence about the vector store was correct. Which of the four dimensions
+(Technical Correctness, Trade-off Awareness, Evaluation Rigor, Communication) can the
+interviewer's notes score above the bottom, and what would they have needed to hear to score the
+rest?
+
+<Pitfall title="Depth chosen by comfort, not by risk">
+A deep dive is a decision, and the round grades the decision. Thirty-five minutes on the
+component you know best tells the interviewer where you are comfortable. It does not tell them
+whether you can find where this system breaks. Here the feared failure is a confident answer from
+a superseded policy, and the store can be flawless while that answer ships. Correct depth in the
+wrong place earns some Technical Correctness and leaves the other three dimensions with no
+evidence at all.
+</Pitfall>
+
+## The prompt archetypes
+{/* anchor: prompt-archetypes */}
+
+Design prompts are short on purpose: the missing detail is what you are meant to ask for. Before
+you ask, recognize the kind of system you have been handed. The kind tells you where its feared
+failure lives, which tells you what to ask first and where your deep dive will go.
+
+The grouping below is this guide's own, by the shape of the system. It is not any company's list
+of questions.
+
+| Archetype | What the prompt sounds like | The feared failure | Where the risk lives |
+|---|---|---|---|
+| **Grounded assistant** | Answer questions from our documents, help center or policies | A fluent answer the sources do not support, or one a newer source contradicts | Retrieval quality, freshness, citations, abstention |
+| **Agent that acts** | Let it book, refund, file or change things for the user | An action taken on a wrong belief, or with more permission than the user has | Tool permissions, confirmation before writes, step and spend limits |
+| **Pipeline at volume** | Extract, classify or route a large stream of items | A small error rate multiplied by volume, unseen, and a bill that grows with it | A labelled set, structured output and validation, cost per item, throughput |
+| **Draft for a person** | Draft replies or summaries that someone edits and sends | Drafts that take longer to fix than to write, or that a busy reviewer approves unread | Acceptance and edit rates, the wait, how review is designed |
+| **Conversational product** | A chat assistant for a large consumer audience | Latency and cost per conversation at peak; harmful output at scale | Serving, caching, routing between model sizes, safety filters, memory |
+| **Platform piece** | A gateway, evaluation service or serving layer that other teams build on | One failure becoming every team's: an outage, a quota, an unannounced model change | Fallback and routing, quotas, versioning, observability |
+
+Some rounds start a step earlier, from a customer's problem rather than a named system, and part
+of the question is whether a model belongs in it at all. That case is
+[Chapter 10's](/ai-engineering/chapters/interview-loops/fde-decomposition-and-customer-sim/).
+
+Two judgments are tested in the first minutes.
+
+- **Recognition.** Say which archetype you think this is and which failure you will design
+  against, out loud, so the interviewer can correct you before you build on it. Many prompts are
+  two archetypes at once; name both.
+- **Restraint.** The archetype tells you where to look, not what to draw. A prompt that sounds
+  like a grounded assistant can turn out, two questions later, to need one customer's live account
+  data, which is a tool call behind a permission check, not a retrieval problem. The design
+  follows the requirements you uncover, not the archetype's usual diagram.
+
+<DatedCallout asOf="2026-12-07" accessed source="Perplexity interview resources" href="https://interviewresources.perplexity.ai/system-design/">
+Perplexity's candidate guide to its system design interviews lists the dimensions it evaluates
+them on. Among them: problem framing; whether you fit the architecture to the problem, or try to
+fit the problem to "a prememorized template"; how well you reason quantitatively about scale and
+bottlenecks; and how flexibly you react to new information and changing requirements.
+</DatedCallout>
+
+The company pages quoted in this chapter describe system design rounds in general, not a round
+reserved for systems with a model inside. What makes a design round an LLM design round is its
+prompt.
+
+## Running the clock
+{/* anchor: running-the-clock */}
+
+You will not cover everything, and trying to is its own failure: breadth recited at speed leaves
+no time for the one place the system breaks. Running the clock means deciding before you start
+what must be on the board when time runs out, and checking it as you go.
+
+[LLM App Engineering's capstone](/ai-engineering/chapters/llm-app-engineering/system-design-capstone/)
+gives a five-step framework with a minute budget for a forty-five-minute mock. Here the same
+ground is cut into six moves for a live round, whose length, premise and steering you do not
+control. Each move has a checkpoint stated as a share of the round, so it holds whatever the
+length, and something it must leave on the board.
+
+1. **Requirements** (the first tenth or so). Who uses it, how many, what a correct output is, what
+   a wrong one costs, how long a user will wait, what data it may see. *Leaves on the board:* a
+   few numbers, the constraints, and one sentence naming the feared failure.
+2. **A baseline** (by about a quarter). The simplest system that could meet the requirements, in
+   a sentence and a few boxes: retrieve a handful of passages, answer only from them with
+   citations, abstain otherwise. A baseline is something you could build and measure this week,
+   and it gives every later component a reason to exist: "I add a reranker because the baseline's
+   failure is this." *Leaves:* a design you could build.
+3. **How you would know** (straight after the baseline, in a sentence or two). The success
+   measure and the set you would measure it on: "groundedness and correct abstention on a few
+   hundred real employee questions, labelled by the policy team." Said here, it lets you choose
+   the deep dive by where the measure is most at risk. The full plan comes at the close, or is the
+   whole round ([Chapter 8](/ai-engineering/chapters/interview-loops/eval-design-round/)).
+   *Leaves:* the measure, the set and the bar.
+4. **Failure modes and the deep dive** (the middle third or more). Walk the baseline against the
+   feared failure and go deep where it breaks: one or two components, not five. Estimates beat
+   adjectives: items a day, tokens a request, seconds a user waits. *Leaves:* the riskiest
+   component, designed properly.
+5. **Cost and latency** (priced as each component lands, totalled before the end). Cost per
+   request and per day at the stated volume, as a formula if you have no prices; what each
+   addition costs; which lever you would pull if the total is too high, such as a smaller model
+   for easy requests, caching, or a shorter context. *Leaves:* the bill as a formula, and its
+   largest term.
+6. **Iteration** (the last tenth). What you would change first once the measure runs, and what
+   result would change your mind. *Leaves:* an ordered next step.
+
+Say the plan in one breath at the start. As an illustration: *"I'll pin down requirements, sketch
+the simplest thing that could work, say how we'd measure it, go deep where it's most likely to
+fail, price it, and finish with what I'd change first."* The interviewer now knows where you are
+at every minute, and can tell you when to skip ahead. When they point at a component, follow
+them: as the capstone puts it, depth on request beats coverage on rails.
+
+<DatedCallout asOf="2026-12-07" accessed source="Perplexity interview resources" href="https://interviewresources.perplexity.ai/system-design/">
+Perplexity's candidate guide says its system design interviews typically last 45 to 60 minutes,
+live, with one or two interviewers. Typically the interviewer states the premise and you fill in
+details together over the interview; there is no single correct solution. The guide tells
+candidates that covering the full scope of a question is not required, and that complexity is not
+quality: Perplexity cares more about whether you apply what you know "in sound, high-judgment
+ways" than about breadth.
+</DatedCallout>
+
+**When the interviewer moves the premise.** Plan for it: ten times the traffic, a constraint from
+legal, a new kind of user. The clock yields to the change. Starting again from the top spends the
+time you need; parking the change and carrying on leaves the design wrong. The strong response
+names which earlier decisions the change touches, re-prices those, and keeps the rest. An
+illustration: *"If the data can't leave our network, the hosted model is out. That turns
+per-token cost into capacity we pay for whether we use it or not, and adds operations work.
+Retrieval and the evaluation plan don't change."*
+
+<DatedCallout asOf="2026-12-07" accessed source="Databricks interview-prep guide (PDF)" href="https://www.databricks.com/sites/default/files/2025-04/engineering-careers-site-interview-prep-april-2025-002.pdf">
+Databricks's engineering interview-prep guide, a PDF filed in April 2025, describes the
+Architecture interview in its back-end software engineer section as high-level design of
+end-to-end systems "from database to UI". It expects strong technical judgment and clear
+articulation of trade-offs, and the ability to design robust, scalable solutions while
+collaboratively defining requirements and justifying your decisions.
+</DatedCallout>
+
+A baseline you could build matters more where the design is followed by a build. Ask how each
+round runs before the day ([Chapter 2](/ai-engineering/chapters/interview-loops/rules-of-the-round/)),
+including whether AI is allowed in the build.
+
+<DatedCallout asOf="2026-07-22" source="Applied Intuition engineering blog" href="https://www.appliedintuition.com/engineering-blog/hiring-engineers-age-of-agents">
+In a July 2026 post, Applied Intuition says its onsite now opens with a 45-minute system design
+question, usually derived from a problem the company has had to solve. The candidate then has two
+hours to build a working prototype of that design with any AI model and any framework, and demos
+it to a panel of engineers: what they built, the decisions they made, and what they would do
+differently.
+</DatedCallout>
+
+## First-class concerns
+{/* anchor: first-class-concerns */}
+
+A design with a model inside has concerns that a strong answer raises before anyone asks, because
+they are where such systems fail. Raising them is not the test. A list recited at minute forty is
+a checklist, and a checklist shows memory. The test is whether each concern arrives tied to a
+requirement, as a choice with a price.
+
+| Concern | The question you answer unprompted | The trade-off it carries |
+|---|---|---|
+| **Evaluation** | How would we know it works, before launch and after? | Labelling effort and judge cost, against confidence in the number |
+| **Failure handling** | What does it do when the model is wrong or unsure? | Each abstention or hand-off costs a person's time; each guess risks the feared failure |
+| **Cost** | What does one request cost, and a day's traffic? | A larger model, a longer context or a second pass, against the bill |
+| **Latency** | What does the user wait for, and for how long? | Retrieval, reranking, tool calls and checks each add time; streaming changes how the wait feels |
+| **Safety and permissions** | What can it see and do, and for whom? | Retrieved text and tool output are untrusted input; acting with the user's permissions and no more can cost features |
+| **Change** | What happens when the model, a prompt or the index changes? | A regression suite and a rollback path cost time on every change, and save the bad day |
+| **Observability** | When an answer is wrong, can we tell which stage failed? | Tracing every stage costs storage, and care with private data |
+
+The sentence that carries a concern is the one LLM App Engineering's capstone calls the senior
+sentence: *I chose X over Y because the requirement is Z, and if Z changed I would reconsider.*
+[Production AI Systems' capstone](/ai-engineering/chapters/production-ai-systems/system-design-capstone/)
+makes the same move for failure modes, naming the mechanism that bounds each one. Neither needs
+re-teaching here; what the round adds is timing.
+
+- **Evaluation and failure handling by the halfway point.** They shape the deep dive, so they
+  cannot wait for the close.
+- **Cost and latency as each component lands.** A reranker is proposed with its milliseconds and
+  its share of the bill, not priced in a lump at the end.
+- **Change and observability at the close**, as part of what you would build before launch.
+
+Tied to a requirement, a concern sounds like this (an illustration): *"Because a wrong policy
+answer is the failure we fear, the model answers only from retrieved passages and abstains below
+a relevance floor. That will send some questions to the HR team, so I'd measure that rate and
+tune the floor against it, rather than guess."* One sentence carries the feared failure, the
+mechanism, its price and how it would be measured.
+
+<DatedCallout asOf="2026-07-09" source="Cerebras blog" href="https://www.cerebras.ai/blog/hiring-engineers-for-an-ai-native-world">
+In a July 2026 post on adapting its interviews to AI use, Cerebras says a production discussion
+shows whether a candidate can see beyond a prototype to reliability, security, observability,
+scale and maintainability. It says its system design and behavioral interviews continue to
+examine what a coding assistant cannot substitute for: leadership, collaboration, ownership,
+technical depth and the ability to make decisions in context.
+</DatedCallout>
+
+<DatedCallout asOf="2026-04-22" source="Sierra blog" href="https://sierra.ai/blog/the-ai-native-interview">
+In an April 2026 post, Sierra says it replaced its coding phone screen with a system design
+interview, because the harder and more relevant problem is getting software into production in a
+scalable way.
+</DatedCallout>
+
+## See it: where do the next five minutes go?
+
+Five moments in one forty-five-minute round on one prompt. At each, choose where the next five
+minutes go before you reveal the answer.
+
+<ScenarioQuiz client:visible data={designRoundData} />
+
+The pattern across all five: the next five minutes go to whatever the feared failure needs that
+is not yet on the board, whether that is a requirement, a measure, a component or a price.
+
+<Practice id="design-round-clock-plan" difficulty={3}>
+A forty-five-minute prompt: *design an assistant for an online retailer that reads incoming
+customer emails, answers order-status questions on its own, and drafts replies to everything else
+for a support agent to edit and send.* Before you design anything, write your clock plan: the
+archetype or archetypes and the feared failure, three requirement questions, a baseline in one
+sentence, the success measure, the component you expect to go deep on and why, the cost formula,
+and the first thing you would change.
+
+<details>
+<summary>One defensible answer</summary>
+
+- **Archetypes and the feared failure.** Two systems in one: an agent that acts (it reads order
+  data and replies on its own) and a draft for a person. The feared failure is the automatic path
+  telling a customer something false about their order, or anything about someone else's.
+- **Requirement questions.** How many emails a day, and what share ask about order status? Is an
+  order looked up through the sender's verified account or from an order number typed in the
+  email (the permission question)? How soon must a reply go out?
+- **Baseline.** Classify each email. For order status from a verified sender, call the order
+  system and fill a fixed template with its fields. For everything else, retrieve similar resolved
+  tickets and help-center passages and draft a reply for the agent.
+- **Success measure.** On a few hundred real, labelled emails: precision of the "order status"
+  class (a false one is what sends a wrong automatic reply), factual accuracy of automatic replies
+  against the order system, and for drafts, the share agents send with light edits.
+- **Deep dive.** The gate on the automatic path: the classifier's threshold, matching the sender
+  to the order, and what happens below the threshold (the email becomes a draft). That is where
+  the feared failure lives; the drafting side fails softly because a person reads every draft.
+- **Cost.** Emails per day × (classification cost + share drafted × drafting cost), with
+  classification on a small model. Drafting is the term to price first, because it is the one
+  that runs a larger model over long context.
+- **First change.** Once the measure runs, tune the threshold against the false-automatic rate,
+  accepting more drafts for fewer wrong automatic replies, and say what rate would justify
+  widening the automatic path.
+
+</details>
+</Practice>
+
+## How this is graded
+
+- **Trade-off Awareness** *(weighted)* — every component arrives with the requirement it serves
+  and its price; the deep dive is chosen by where the feared failure lives; when the premise
+  moves, you re-price the decisions it touches instead of starting over.
+- **Technical Correctness** — the mechanisms you name work as you say: retrieval cannot rescue an
+  answer whose source is stale, an agent acts with the user's permissions and no more, and the
+  terms of your cost formula add up at the stated volume.
+- **Evaluation Rigor** — a success measure and a labelled set are on the board soon after the
+  baseline, and the bar for launch is stated before the design is finished.
+- **Communication** — you say the plan at the start, checkpoint as you go and follow the
+  interviewer when they point, so they always know where you are on the clock.
+
+### Industry variation
+
+- **Startups** — the baseline is close to what you would ship next month; the cost per request
+  and what one engineer can build weigh as much as scale.
+- **Enterprise and regulated** — data boundaries, permissions, audit and human review are
+  requirements from the first minute; a design that sends data outside an approved boundary fails
+  however good the rest of it is.
+- **Big tech and consumer scale** — quantitative reasoning about peak traffic, tail latency and
+  cost at volume carries the round, and platform pieces such as a shared gateway or evaluation
+  service are fair game as prompts.
+- **Frontier labs and AI-native product companies** — the model changes under you, so expect
+  questions on evaluating across model versions, routing between model sizes, and what you would
+  build so that a model swap is safe.
+
+## Stretch: when the whole round is the evaluation
+
+In this chapter evaluation was one move among six: a sentence after the baseline and a plan at
+the close. Now suppose the interviewer says the system already exists, it is in production, and
+the team cannot agree whether it is any good: spend the whole hour on how you would find out.
+
+Your sentence about "groundedness on a few hundred labelled questions" now has to become a plan.
+Who labels, and against what definition of correct? Can a model grade it, and how would you know
+that model agrees with people? What result would stop a release? How would you watch it after
+launch? Before the next chapter, write that plan for the policy assistant in this chapter's
+opener.
+
+Next: **Chapter 8 — the eval-design round**, where the measure is the whole design.
