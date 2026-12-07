@@ -95,7 +95,8 @@ your smoke test never covered. The blast radius is identical to a code change; t
 it that way.
 </Pitfall>
 
-## Every change is a release {/* anchor: change-is-a-release */}
+## Every change is a release
+{/* anchor: change-is-a-release */}
 
 Classical deploy safety watches *your* commits. AI deploy safety has to watch a wider
 set of changes, because three things can alter your system's behavior without a commit
@@ -130,7 +131,8 @@ and a model OpenAI has deprecated stays usable until its shutdown date
 ([deprecations](https://developers.openai.com/api/docs/deprecations.md)).
 </DatedCallout>
 
-## The rollout ladder {/* anchor: rollout-ladder */}
+## The rollout ladder
+{/* anchor: rollout-ladder */}
 
 Four mechanisms, each buying a distinct thing. They stack — a serious change uses all
 four — but you should be able to say what each one is *for*:
@@ -167,16 +169,18 @@ def answer(question: str, context: str) -> str:
         return fallback_answer(question)                 # cached / cheaper / honest "I don't know"
 ```
 
-## Gate on quality, not on green {/* anchor: gate-on-quality */}
+## Gate on quality, not on green
+{/* anchor: gate-on-quality */}
 
 Chapter 0's lesson was that infra dashboards watch the request, not the answer — so a
 deploy can be "healthy" (200s, fast) and still be worse. That means the promotion
 decision cannot be "the canary's error rate is flat." It has to be a **quality gate**:
 rerun the golden set against the new version and refuse to promote on a regression.
 
-This is where deploy hands off to the Evaluation guide. The golden set — a few dozen
-labelled cases covering the long tail you fear — is the same artifact you built there;
-here it becomes the *gate* on every promotion, including the provider's upgrade you
+This is where deploy hands off to evaluation. The golden set — a few dozen labeled
+cases covering the long tail you fear — is the one you built in the LLM App Engineering
+guide (Chapter 3) and keep frozen and versioned as the Evaluation guide's Chapter 5
+teaches; here it becomes the *gate* on every promotion, including the provider's upgrade you
 shadowed. Shadow produces the new version's answers; the golden set scores them;
 promotion is blocked if the score drops. No green dashboard substitutes for that
 rerun, because the dashboard cannot see the dimension that moved.
@@ -243,7 +247,7 @@ quality gate.
   explanation for a behavior change.
 
 In any design or coding round on this material, the signal is the same: asked how you
-would ship a model swap, you name shadow, gate, canary and flag, in that order.
+would ship a model swap, you name shadow, gate, canary, flag and fallback, in that order.
 
 ## Stretch: the change was safe, but the system fell over anyway
 

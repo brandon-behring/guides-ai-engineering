@@ -81,35 +81,37 @@ Predict, before reading on: two candidates know the same production material. **
 things does the senior-sounding one do that the other doesn't** — before being asked?
 
 <Pitfall title="Knowing it is not signaling it">
-The cruelest interview failure is knowing the material and not getting credit for it, because
+A painful interview failure is knowing the material and not getting credit for it, because
 the signals of seniority are things you have to *volunteer*. Wait to be asked about cost and
 you read as someone who doesn't think about it; skip the SLOs and you read as someone who
 draws boxes; never mention evaluation and you read as someone who ships demos. When an
-otherwise-strong candidate reads as having "no real production experience" or as having
-"ignored ops, cost, and eval," the cause is often a *signaling* failure, not a knowledge
-gap.
+otherwise-strong candidate reads as having no real production experience, or as having
+ignored ops, cost and eval, the cause can be a *signaling* failure, not a knowledge gap.
 </Pitfall>
 
-## The signals interviewers read {/* anchor: the-signals */}
+## The signals interviewers read
+{/* anchor: the-signals */}
 
 Three behaviors separate the senior read from the junior one, each volunteered, not extracted:
 
 - **Lead with requirements and SLOs.** Before architecture, state the targets — scale,
-  latency, cost, quality (Ch 11). Counters "draws boxes without knowing the problem."
+  latency, cost, quality (Ch 11). Counters the read that you draw boxes without knowing
+  the problem.
 - **Estimate cost and latency unprompted.** Do the back-of-envelope out loud — service time
   from prefill/decode, capacity = slots ÷ service, a rough monthly bill (Ch 2, 4). Counters
-  "no sense of feasibility or cost." The senior estimates compute, memory, and cost without
-  being asked.
+  the read that you have no sense of feasibility or cost. The senior estimates compute,
+  memory, and cost without being asked.
 - **Raise evaluation before you're asked.** Bring up how you'd know it works in production —
   sampled eval-in-prod, a regression gate, a drift monitor (Ch 6–7) — unprompted. Counters
-  "ignored eval," and answers the question this whole guide is built around.
+  the read that you ignored eval, and answers the question this whole guide is built around.
 
 A fourth, quieter signal ties them together: **naming the silent failure first** when asked
 about risk (Ch 0). "It might go down" is true of any service; "answers could decay silently
-while the dashboards stay green, so we monitor quality on live traffic" is the sentence only
-someone who has run an AI system in production says.
+while the dashboards stay green, so we monitor quality on live traffic" is the sentence that
+shows you have run one.
 
-## Transfer the loop {/* anchor: transfer-the-loop */}
+## Transfer the loop
+{/* anchor: transfer-the-loop */}
 
 The interviewer will invent a system you've never built — a voice agent, a code-review bot, a
 fraud-explanation tool — to test whether you have a *method* or just memorized one
@@ -130,9 +132,10 @@ Take "design a real-time voice assistant," cold:
 You didn't re-derive anything; you walked the five stages and asked which dominates for *this*
 system. That's transfer, and it's what the novel prompt is testing.
 
-## Weak to strong {/* anchor: weak-to-strong */}
+## Weak to strong
+{/* anchor: weak-to-strong */}
 
-The most useful drill is rewriting your own answers. The move is always the same: replace
+A useful drill is rewriting your own answers. The move is always the same: replace
 vague-and-component-first with targets-and-mechanism.
 
 - **Weak:** "I'd use a good model and add caching to make it cheaper."
@@ -195,18 +198,24 @@ mechanisms (cascade, sampled eval, drift monitor), and a clear answer to "how do
 - **Frontier / high scale** — estimates and serving efficiency dominate; the bar is composing
   the loop cleanly and reasoning about cost-per-query at scale.
 
-In a round where you write and verify code live, narrate the contract, the test, and how
-you'd eval it — the same habits, now demonstrated in code.
+In a round where you write and verify code live, narrate the contract and tests you'd hold
+the code to (the Working with AI guide, Chapter 3) and how you'd evaluate it — the same
+three signals, now demonstrated in code.
 
-## The question that started the guide
+## Stretch: the question that started the guide
 
 Chapter 0 opened with the sentence that ends a weak interview: *"Your dashboards are green —
 how do you know your AI feature still works?"* You now have the answer, and it's a walk
 through the loop: *changes — yours and the provider's — pass a golden-set gate before full
 traffic; live traffic is sampled and scored continuously, with drift tests on rolling windows;
 when quality does break, guardrails and degradation modes bound the blast radius while you
-attribute the cause.* Three sentences, and each one is a chapter you can defend.
+attribute the cause.* Three clauses, and each one is a block of chapters you can defend.
 
 That's the whole guide: production is where AI systems live or die, the loop is how you keep
 them alive, and the craft is making it legible. Take the loop to whatever you build next — and
-to whatever whiteboard you're handed.
+to whatever whiteboard you're handed. As a last stretch, give the same three-clause answer for
+a system you haven't built — the voice assistant from "Transfer the loop" — and notice which
+clause changes most.
+
+Next: the **Working with AI** guide (Part 4), where the round hands you an AI assistant and the
+same habits — targets first, verification before trust — apply to code you didn't write.

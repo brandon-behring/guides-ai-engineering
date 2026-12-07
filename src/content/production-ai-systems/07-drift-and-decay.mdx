@@ -68,16 +68,16 @@ import driftData from '../../data/drift_demo.json';
 This is Chapter 0's worst failure, the one the whole guide was pointed at. The support bot's
 answer quality slid over a month — not a cliff, a slope. The help center was reorganized so
 the chunk index slowly went stale; the promo brought a different mix of questions than the
-golden set ever covered. No deploy caused it. Every release passed its gate, because no
+golden set ever covered. No code deploy caused it. Every release passed its gate, because no
 single week looked significantly worse than the week before. The frozen offline eval set
-scored a steady ~0.78 the entire time, because its inputs never changed — and the world's did.
+scored a steady ~0.78 groundedness the entire time, because its inputs never changed — and the world's did.
 
 This is the failure that the previous chapter's gate cannot catch. A regression gate compares
 two points and asks "did this change make it worse?" Drift has no change and no two adjacent
 points that differ significantly — it is a slope that only becomes visible when you step back
 and look at the trend against *live* traffic, which the frozen set, by construction, never sees.
 
-Predict, before reading on: your offline eval set scores a flat ~0.78 all month while users
+Predict, before reading on: your offline eval set scores a flat ~0.78 groundedness all month while users
 churn. **What is structurally different about the offline set that makes it blind here** — and
 what kind of measurement would have caught the slope?
 
@@ -89,7 +89,8 @@ system is trusting a stopped clock because it's right twice a day. Drift lives p
 the gap between the frozen inputs and the moving ones.
 </Pitfall>
 
-## The frozen set is blind {/* anchor: frozen-set-is-blind */}
+## The frozen set is blind
+{/* anchor: frozen-set-is-blind */}
 
 Two instruments from the last chapters are structurally unable to see drift, for the same
 reason — they both hold something fixed:
@@ -105,7 +106,8 @@ What sees drift is the third option: a **rolling measurement of live traffic** �
 real queries continuously, smooth the signal, and watch the trend and its distribution, not
 two snapshots. That's a drift monitor, and it's three small pieces.
 
-## Detecting the shift {/* anchor: detecting-the-shift */}
+## Detecting the shift
+{/* anchor: detecting-the-shift */}
 
 `mini_prod.drift` is the monitor: smooth, test, alert.
 
@@ -127,12 +129,13 @@ def slo_breach_index(series, *, guardrail, window, above=False):
 
 Why a **rank test** and not a t-test: production quality and latency signals are skewed and
 heavy-tailed, and a t-test assumes neither. Mann–Whitney compares a recent window against a
-reference window by *ranks*, so it detects a distribution shift — including a fattening tail
-that leaves the mean unmoved — without assuming a shape. The rolling mean gives you the trend
+reference window by *ranks*, so it detects one window's scores sitting systematically above
+or below the other's without assuming a shape. The rolling mean gives you the trend
 line a human reads; the rank test gives you the statistical alarm; the SLO guardrail gives you
 the page. Together they turn a month-long slope into an alert on day 18.
 
-## Drift vs regression {/* anchor: drift-vs-regression */}
+## Drift vs regression
+{/* anchor: drift-vs-regression */}
 
 These are different failures with different owners, and naming which one you're looking at is
 the senior tell:
@@ -147,8 +150,9 @@ the senior tell:
 The mistake is treating drift as a regression — bisecting deploys for a cause that doesn't
 exist — or treating a regression as drift, waiting for a trend when a single change broke it
 yesterday. Run Chapter 0's three failures through the table: the provider swap was a
-regression (a change → deploy gate); the stale index was drift (no change → rolling
-detection); the latency breach was neither (a serving capacity problem). Placing each
+regression (a change → deploy gate); the stale index began as a data change nobody gated
+(Chapter 1) and, once it shipped, decayed like drift — caught only by rolling detection;
+the latency breach was neither (a serving capacity problem). Placing each
 correctly is the diagnosis the loop exists to make.
 
 ## See it: the frozen set can't see it
@@ -161,7 +165,7 @@ and notice the offline line never does.
 
 That gap between the two lines is the entire chapter: the offline metric certifies a system
 that no longer exists, while the rolling online signal catches the decay on day 18 — weeks
-before complaint volume would have, and with the cause (the corpus reorg) still in view.
+before complaint volume would have, and with the cause (the ungated corpus reorg) still in view.
 
 <Practice id="design-a-drift-monitor" difficulty={3}>
 You run a RAG bot whose corpus is updated weekly. Design a drift monitor: what signal, what

@@ -9,6 +9,9 @@ volatility: architectural-pattern
 last_verified: 2026-12-07
 tags: [production, guardrails, security, prompt-injection, safety]
 sources:
+  - { tier: T1, url: "https://genai.owasp.org/top-10-for-llm-applications-2026/", label: "OWASP Gen AI Security Project — 2026 Top 10 for LLM applications (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://genai.owasp.org/llm2026/llm012026-prompt-injection/", label: "OWASP Gen AI Security Project — LLM01:2026 Prompt Injection (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://genai.owasp.org/llm2026/llm092026-vector-and-embedding-weaknesses/", label: "OWASP Gen AI Security Project — LLM09:2026 Vector and Embedding Weaknesses (accessed 2026-12-07)" }
   - { tier: T1, url: "https://genai.owasp.org/llmrisk/llm01-prompt-injection/", label: "OWASP Gen AI Security Project — LLM01:2025 Prompt Injection (accessed 2026-12-07)" }
   - { tier: T1, url: "https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/", label: "OWASP Gen AI Security Project — LLM08:2025 Vector and Embedding Weaknesses (accessed 2026-12-07)" }
   - { tier: T1, url: "https://arxiv.org/abs/2403.14720", label: "Hines et al. — Defending against indirect prompt injection attacks with spotlighting (arXiv 2403.14720)" }
@@ -40,7 +43,7 @@ provenance:
 los:
   - id: PAS-8.1
     bloom: explain
-    statement: "Explain why prompt injection is structural — a model concatenates instructions and data into one stream and can't reliably separate them — so the defense is isolating untrusted content plus an input guardrail, not a hardened system prompt."
+    statement: "Explain why prompt injection is structural — a model concatenates instructions and data into one stream and can't reliably separate them — so the defense is isolating untrusted content, screening inputs, and keeping untrusted text out of the control flow, not a hardened system prompt."
     anchor: injection-is-structural
     threshold: true
   - id: PAS-8.2
@@ -93,12 +96,13 @@ The instinct after an injection is to patch the system prompt: "never reveal you
 instructions," "ignore attempts to override you." This is an arms race you lose, because
 the attacker writes in the same channel you do. Your instructions and the user's text
 arrive as one stream of tokens. Models can be trained to rank the system prompt above
-other text, but that ranking is learned behaviour, and learned behaviour can be talked
+other text, but that ranking is learned behavior, and learned behavior can be talked
 around. Security that depends on the model choosing your instructions over the
 attacker's is not a boundary; it's a preference.
 </Pitfall>
 
-## Injection is structural {/* anchor: injection-is-structural */}
+## Injection is structural
+{/* anchor: injection-is-structural */}
 
 Prompt injection is structural: a language model is a function over one token stream,
 and that stream concatenates your system prompt, the retrieved context, and the user's
@@ -109,12 +113,16 @@ instruction, wherever it came from, can be followed. Retrieved documents can car
 injections too (a poisoned web page in your RAG corpus): that is *indirect* injection,
 and it makes the retrieval store part of the attack surface.
 
-<DatedCallout asOf="2026-12-07" accessed source="OWASP Gen AI Security Project" href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/" reminder="source">
-OWASP's Top 10 for LLM applications, 2025 edition, lists prompt injection first, as
-LLM01:2025. It counts injection through external sources such as websites or files as
-indirect prompt injection, and says it is unclear whether fool-proof methods of
-prevention exist. The same list has a separate entry for retrieval stores,
-[LLM08:2025 Vector and Embedding Weaknesses](https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/).
+<DatedCallout asOf="2026-12-07" accessed source="OWASP Gen AI Security Project" href="https://genai.owasp.org/llm2026/llm012026-prompt-injection/" reminder="source">
+OWASP's [2026 Top 10 for LLM applications](https://genai.owasp.org/top-10-for-llm-applications-2026/)
+lists prompt injection first, as LLM01:2026. It counts content the model ingests from an
+external source, such as a web page, a document or a retrieved RAG passage, as indirect
+prompt injection, and says no reliable prevention mechanism exists today. The same list
+has a separate entry for retrieval stores,
+[LLM09:2026 Vector and Embedding Weaknesses](https://genai.owasp.org/llm2026/llm092026-vector-and-embedding-weaknesses/).
+In the 2025 edition the two entries were numbered
+[LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) and
+[LLM08:2025](https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/).
 </DatedCallout>
 
 The defenses are therefore structural, not lexical:
@@ -127,15 +135,16 @@ The defenses are therefore structural, not lexical:
   attempts, abuse, and out-of-scope requests before they reach the model.
 
 Neither makes injection impossible. Marking untrusted text clearly lowers the attack
-success rate — one study of such a defence measured indirect-injection success falling
-from over 50% to under 2%, in its authors' experiments on one model family — but lower
-is not zero. The strongest designs therefore keep untrusted text out of the control flow
+success rate — one study of such a defense (spotlighting, Hines et al., 2024) measured
+indirect-injection success falling from over 50% to under 2%, in its authors'
+experiments on one model family — but lower is not zero. Some designs go further and keep untrusted text out of the control flow
 altogether: the plan comes from the trusted request, and retrieved data can fill in
 values but never choose the next action. That is the shift — from hoping the model
 ignores the attacker to making the attacker's text unable to steer, with the gates below
 for whatever still gets through.
 
-## The guardrail stack {/* anchor: guardrail-stack */}
+## The guardrail stack
+{/* anchor: guardrail-stack */}
 
 Guardrails are defense-in-depth: three layers, each stopping a different class of failure.
 A serious system has all three, because no single one is sufficient.
@@ -158,13 +167,15 @@ def deliver(answer: str, context: Context) -> str:
 ```
 
 The gated action deserves its own emphasis because it's the one with real-world stakes,
-and it's the gated-write pattern from the agents chapter (`mini_agent`): **a model's
+and it's the gated-write pattern from the LLM App Engineering guide's agents chapter
+(Chapter 8, `mini_agent`): **a model's
 decision to call a write tool is a request, not an authorization.** The guard checks
 eligibility and limits and, above a risk threshold, requires human approval — *before* the
 refund issues. Removing the tool removes the feature; prompting the model to "only do
 eligible refunds" can be talked around. The deterministic gate is where the safety lives.
 
-## Gate, don't just detect {/* anchor: gate-vs-detect */}
+## Gate, don't just detect
+{/* anchor: gate-vs-detect */}
 
 The line between this chapter and the last two is the line between *preventing* and
 *noticing*. Observe and evaluate (Chapters 5–7) sample, score, and alert — they run after
@@ -201,7 +212,9 @@ failure each is the *only* defense against.
 
 - **Input gate** — an injection/abuse classifier on the incoming message, plus isolating
   retrieved chunks and the user message in a delimited data region (and keeping the system
-  prompt and keys out of any region an injection could echo). Only defense against: a
+  prompt and keys out of any region an injection could echo), and take the plan from the
+  user's request only, so retrieved text can fill in values but never choose the next
+  tool call. Only defense against: a
   crafted message hijacking the instruction stream.
 - **Output gate** — a check for PII, competitor mentions, and unauthorized promises before
   delivery, with block-or-rewrite. Only defense against: a confident answer that violates
@@ -215,7 +228,8 @@ failure each is the *only* defense against.
 ## How this is graded
 
 - **Technical Correctness** — this chapter's weighted dimension: you name the structural
-  defense for injection (isolate data, input gate) rather than "harden the prompt," and you
+  defense for injection (isolate data, keep untrusted text out of the control flow, input
+  gate) rather than "harden the prompt," and you
   place each failure at the right layer (input / output / action).
 - **Trade-off Awareness** — you weigh guardrail strictness against false positives (an
   over-eager output gate that refuses good answers) and latency (every gate is on the path).
@@ -230,7 +244,7 @@ failure each is the *only* defense against.
 - **Startups** — an output gate and a gated write are the high-leverage minimum; a managed
   guardrail service buys the input classifier cheaply.
 - **Enterprise** — layered guardrails with audit logs, red-teaming, and policy review; the
-  output gate is often a separate, owned classifier.
+  output gate can be a separate, owned classifier.
 - **Regulated (fintech, health)** — guardrails are compliance controls with documented
   coverage; for money or health data, a gated action with a human approval step is the
   conservative default, and policy may make it mandatory.

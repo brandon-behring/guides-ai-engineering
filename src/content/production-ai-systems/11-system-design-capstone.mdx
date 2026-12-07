@@ -76,7 +76,7 @@ Predict, before reading on: you have a fixed clock and a vague prompt. **What is
 thing out of your mouth** — and what makes it the senior move rather than the junior one?
 
 <Pitfall title="Drawing boxes before you know the targets">
-A common system-design failure is solving before you know what you're solving for:
+The failure to avoid is solving before you know what you're solving for:
 naming components, defaulting to the frontier model, sketching a diagram — all before
 establishing scale, latency, cost, and quality targets. Every one of those choices is
 *derivable* from requirements you haven't gathered yet, so leading with them means defending
@@ -84,7 +84,8 @@ arbitrary decisions for the rest of the round. Requirements first isn't process 
 it's what makes every later choice defensible.
 </Pitfall>
 
-## Lead with requirements and SLOs {/* anchor: requirements-first */}
+## Lead with requirements and SLOs
+{/* anchor: requirements-first */}
 
 The method is four moves, and the first two are the whole game:
 
@@ -106,7 +107,8 @@ Said out loud: "Before I draw anything — who's asking, how many, how sensitive
 correct? Let me propose SLOs: p95 under 3s, groundedness ≥ 0.9, data stays in our VPC. Now
 the architecture follows." That opening is what the rest of the answer is built on.
 
-## Defend the trade-offs {/* anchor: the-trade-offs */}
+## Defend the trade-offs
+{/* anchor: the-trade-offs */}
 
 A design is a set of choices, and a senior candidate defends each against an SLO rather than
 defaulting. For the policy bot:
@@ -127,7 +129,8 @@ defaulting. For the policy bot:
 Every one of these is "I chose X *because* SLO Y," which is the sentence a design round
 rewards.
 
-## Anticipate the failure modes {/* anchor: failure-modes */}
+## Anticipate the failure modes
+{/* anchor: failure-modes */}
 
 Close by naming how it breaks and what bounds each break — and lead with the AI-specific one:
 
@@ -202,7 +205,8 @@ failure modes you'd call out first.
   loop is assumed and the bar is how cleanly you compose it.
 
 In a round that also asks you to write and *verify* a piece of the design live, the
-contract-and-test habit (and naming how you'd eval it) carries over unchanged.
+Working with AI guide's habit carries over unchanged: state the contract and its tests
+before you prompt (its Chapter 3), and say how you'd evaluate the result.
 
 ## Stretch: you can design it — now you have to tell the story
 

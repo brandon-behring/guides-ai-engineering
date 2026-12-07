@@ -13,7 +13,9 @@ sources:
   - { tier: T1, url: "https://developers.openai.com/api/docs/pricing.md", label: "OpenAI — API pricing (accessed 2026-12-07)" }
   - { tier: T1, url: "https://developers.openai.com/api/docs/guides/reasoning", label: "OpenAI — Reasoning models guide (accessed 2026-12-07)" }
   - { tier: T1, url: "https://ai.google.dev/gemini-api/docs/thinking", label: "Google AI for Developers — Gemini thinking (accessed 2026-12-07)" }
-  - { tier: T1, url: "https://platform.claude.com/docs/en/build-with-claude/extended-thinking.md", label: "Anthropic — Extended thinking (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://platform.claude.com/docs/en/build-with-claude/thinking.md", label: "Anthropic — Thinking (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md", label: "Anthropic — Prompt caching (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://developers.openai.com/api/docs/guides/prompt-caching.md", label: "OpenAI — Prompt caching guide (accessed 2026-12-07)" }
 draft: false
 mode: tutorial
 target: transfer
@@ -69,9 +71,10 @@ import cascadeData from '../../data/cascade_demo.json';
 # Cost engineering — routing, cascades, caching economics
 
 <YouWillLearn prerequisites="Chapter 3 — throughput tuning lowered cost-per-token but not enough. You can do the prefill/decode token arithmetic.">
-- How to **decompose the bill** — per-query token cost × volume, or an agent task's turns, cache hits and reasoning — and estimate which lever moves it most.
+- How to **decompose the bill** — per-query token cost × volume — and estimate which lever moves it most.
 - Why a **cascade** only saves money when its routing signal is **calibrated**.
 - Why every cost decision needs a **stated accuracy floor** that you verify, not assume.
+- What an **agent task** costs — the context re-sent every turn, the prompt cache that flattens it, and reasoning billed as output.
 </YouWillLearn>
 
 ## The 4× bill
@@ -100,7 +103,8 @@ reported without what it did to quality is not an optimization; it's an unmeasur
 trade, and in production the quality side is the silent one (Chapter 0).
 </Pitfall>
 
-## The bill and its levers {/* anchor: the-bill */}
+## The bill and its levers
+{/* anchor: the-bill */}
 
 The bill is arithmetic. One call costs input and output tokens at the model's per-million
 rates, and the monthly bill is that times volume. A current bill carries two more lines:
@@ -123,18 +127,19 @@ def task_cost_usd(calls, rates):
 ```
 
 For the bot — 1,500 input and 200 output tokens per query, 10K queries a day, no
-reasoning — only the first and last lines are non-zero, and the bill is set by the gap
-between the cheapest and the most expensive model tier. That gap is the whole
-opportunity:
+reasoning — only the first and last lines are non-zero, and what you can save is set by
+the gap between a vendor's low-cost and top model tiers. That gap is the whole opportunity:
 
 <DatedCallout asOf="2026-12-07" accessed source="Anthropic pricing" href="https://platform.claude.com/docs/en/about-claude/pricing.md" reminder="source">
-On both Anthropic's and [OpenAI's](https://developers.openai.com/api/docs/pricing.md) price
-lists, the most expensive current model costs \$8 per million input tokens and \$40 per
-million output tokens, and the cheapest \$0.10 and \$0.50 (standard rate, short prompts):
-an **80×** ratio at both. At those rates the bot's query costs \$0.02 on the frontier tier
+In Anthropic's current lineup (its [latest-models table](https://platform.claude.com/docs/en/about-claude/models/overview.md))
+and in [OpenAI's](https://developers.openai.com/api/docs/pricing.md) (the flagship and the
+cost-sensitive model its [models page](https://developers.openai.com/api/docs/models)
+recommends), the top model costs \$8 per million input tokens and \$40 per million output
+tokens, and the low-cost model \$0.10 and \$0.50 (standard rate, short prompts): an **80×**
+ratio at both. Both price lists also carry older and specialised models outside that range. At those rates the bot's query costs \$0.02 on the frontier tier
 and \$0.00025 on the cheapest — about **\$6,000** a month against **\$75** at 10,000
 queries a day. Prompt-cache reads bill at 0.025× to 0.1× of the base input rate at
-Anthropic and at 5% to 10% of it on OpenAI's listed rates; a short-lived cache write bills
+Anthropic and at 5% to 10% of it on those two OpenAI models; a short-lived cache write bills
 at 1.25× base input at both.
 </DatedCallout>
 
@@ -145,11 +150,17 @@ Four levers act on the bill:
   bounded — you still pay frontier rates on every token you keep.
 - **The cascade** — route the easy majority to the cheap model and escalate only the
   hard queries to the frontier one. It attacks the *rate*, not the token count, so when
-  tier prices differ by an order of magnitude or more it is often the largest lever —
-  compute it for your mix.
-- **Prompt caching** — a prompt prefix the provider has seen recently (the system prompt,
+  tier prices differ by an order of magnitude or more it can cut the bill a long way —
+  but never by more than 1/(1 − f), where f is the fraction you keep cheap. Compute it
+  for your mix.
+- **Prompt caching** — a prompt prefix written to the provider's cache (the system prompt,
   the tool definitions, a long document) is billed at the cache-read rate instead of the
-  input rate. The tokens are still sent and still counted; what falls is their price.
+  input rate when a later request repeats it. Whether a prefix gets cached depends on the
+  API — it is opt-in on some, and only a prefix above a minimum length qualifies — so read
+  your provider's caching page. The tokens are still sent and still counted; what falls is
+  their price — and, because the provider resumes from the cached prefix instead of
+  reprocessing it, time to first token falls with it (Chapter 3's prefix caching is the
+  self-hosted form of the same idea).
   It is a rate lever too, and it matters most where the same prefix is re-sent many
   times — which is exactly what an agent does (below).
 - **The response cache** — don't call any model for a question you've already answered.
@@ -157,26 +168,35 @@ Four levers act on the bill:
 
 The cascade is where the leverage and the danger both live, so it gets the next section.
 
-## A cascade is only as good as its routing signal {/* anchor: calibrated-routing */}
+## A cascade is only as good as its routing signal
+{/* anchor: calibrated-routing */}
 
 A cascade needs a per-query decision: handle this on the cheap model, or escalate? You
-route on a confidence signal against a threshold, and `mini_rag.budget` blends the cost:
+route on a confidence signal against a threshold, and `mini_rag.budget` blends the cost.
+When the signal is the cheap model's own confidence, the cheap model has already answered
+every query by the time you decide, so an escalated query pays for both:
 
 ```python
 def route_cheap(confidence, threshold):
     return confidence >= threshold        # keep cheap if confident; else escalate
 
-def cascade_cost_usd(easy_fraction, cost_easy, cost_hard):
-    """Blended per-query cost: the cheap fraction at the cheap rate, the rest escalated."""
-    return easy_fraction * cost_easy + (1 - easy_fraction) * cost_hard
+def cascade_cost_usd(easy_fraction, cost_easy, cost_hard, *, small_answers_first=False):
+    """Blended per-query cost; a router pays one model, a cascade pays the cheap one always."""
+    escalated = (1 - easy_fraction) * cost_hard
+    if small_answers_first:
+        return cost_easy + escalated
+    return easy_fraction * cost_easy + escalated
 ```
 
-Route 70% to the cheap model and the blended cost drops toward the cheap tier — *if* the
-70% you kept are genuinely the easy ones. That "if" is the entire chapter. The savings
+Keep 70% on the cheap model and, at the tier prices in the callout above, the bill falls
+to about 31% of frontier-only: the 30% you escalate still pays frontier rates, which is why no cascade
+can cut the bill by more than 1/(1 − f) — *if* the 70% you kept are genuinely the easy
+ones. That "if" is the entire chapter. The savings
 are only real when the confidence signal is **calibrated** — when high confidence
 actually means the cheap model is right. Route on a signal that doesn't track
 correctness and you keep the hard queries on the cheap model precisely because it's
-*confidently* wrong about them: all of the savings, none of the quality.
+*confidently* wrong about them: some of the savings, and the quality loss lands on
+exactly the hard queries.
 
 The diagnostic is **escalation precision** — of the queries you escalated, how many the
 cheap model would actually have gotten wrong. A calibrated signal escalates the right
@@ -184,7 +204,8 @@ ones (high precision); a miscalibrated one escalates noise (low precision), payi
 frontier calls it didn't need while leaving hard queries on the cheap model. Calibration
 was the Evaluation guide's subject; here it's the hinge of the cost decision.
 
-## Cost with a floor {/* anchor: cost-with-a-floor */}
+## Cost with a floor
+{/* anchor: cost-with-a-floor */}
 
 So the cost decision is never "what's cheapest" — it's "what's cheapest *while holding
 accuracy at or above a stated floor*." That makes cost engineering a gated change, the
@@ -208,7 +229,8 @@ The senior sentence is two-sided: "the cascade cut the bill by three-quarters **
 held golden-set accuracy within a point of frontier; the cache takes another 30% off
 **with** a TTL so stale policies expire." Cost and floor, always together.
 
-## What an agent task costs {/* anchor: agent-task-cost */}
+## What an agent task costs
+{/* anchor: agent-task-cost */}
 
 Everything so far priced one call per query. An agent is a loop: every turn sends the
 system prompt, the tool definitions and every earlier turn back to the model, then adds
@@ -252,8 +274,9 @@ result in and a 300-token tool call out. Three facts fall out:
   model; when it is, it joins the re-sent prefix and the square grows faster.
 
 <DatedCallout asOf="2026-12-07" accessed source="Anthropic pricing" href="https://platform.claude.com/docs/en/about-claude/pricing.md" reminder="source">
-Priced by `cost_breakdown_usd` at the frontier rates in the callout above (cache reads at
-0.025× and short-lived cache writes at 1.25× the input rate), this task's input side costs
+Priced by `mini_prod.cost.cost_breakdown_usd` (`task_cost_usd` split by billing line) at
+Anthropic's top-tier rates in the callout above (cache reads at 0.025× and short-lived
+cache writes at 1.25× the input rate), this task's input side costs
 \$0.06 for one turn, \$1.25 for ten and \$8.06 for thirty without the cache, and
 \$0.075, \$0.26 and \$0.79 with it. Reasoning at 3,000 tokens a turn adds \$0.12 a turn:
 \$3.60 of the \$4.75 that thirty cached turns cost in all.
@@ -276,10 +299,14 @@ above.)
 Read the gap: with a **calibrated** signal you hold ~frontier accuracy at a fraction of
 the cost and escalations are almost all warranted. At the default threshold it keeps
 about three-quarters of queries on the cheap model, scores 0.98 against frontier-only's
-0.977, and cuts the bill by about three-quarters. With a **miscalibrated** one, every
-threshold pays more for less: at the same threshold it keeps fewer than two in five
+0.977 (the cheap model is right on a few queries the frontier model misses), and cuts the
+bill by about three-quarters. With a **miscalibrated** one, at the
+same threshold it keeps fewer than two in five
 queries cheap, costs more than twice as much as the calibrated cascade, drops accuracy
-to 0.885, and escalation precision collapses. Same cascade, same prices — the only
+to 0.885, and escalation precision collapses. Compare the two curves at equal cost rather
+than at equal threshold: the calibrated cascade matches or beats the miscalibrated one at
+every price, because what you buy with each escalation is a query the cheap model would
+have got wrong. Same cascade, same prices — the only
 difference is whether the routing signal tracks correctness.
 
 <Practice id="design-a-cost-plan" difficulty={3}>
@@ -323,7 +350,7 @@ verify the floor before shipping.
 
 ### Industry variation
 
-- **Startups** — a hand-tuned threshold and a simple exact-match cache is often the whole
+- **Startups** — a hand-tuned threshold and a simple exact-match cache can be the whole
   cost program, and it's enough; the discipline is stating the floor, not the tooling.
 - **Enterprise / high volume** — routing is a tuned classifier with cost-per-query and
   accuracy as tracked, owned metrics; caches are layered (exact then semantic) with
@@ -343,5 +370,5 @@ are visible by default. A cascade silently slipping to a miscalibrated signal, a
 serving stale answers, p99 creeping back up — you only know if the system is emitting the
 right signals and something is watching them. So the loop turns from *serving* to
 *observing*: what do you instrument, and how do you see the one dimension infra
-telemetry can't? (That's **Chapter 5 — the observability stack**, and the start of the
-evaluate half of the loop.)
+telemetry can't? (That's **Chapter 5 — the observability stack**, the observe stage that
+the evaluate half is built on.)

@@ -9,11 +9,12 @@ volatility: architectural-pattern
 last_verified: 2026-12-07
 tags: [production, latency, serving, performance]
 sources:
+  - { tier: T1, url: "https://arxiv.org/html/2309.06180", label: "Kwon et al. — Efficient memory management for LLM serving with PagedAttention (SOSP 2023, arXiv 2309.06180)" }
   - { tier: T1, url: "https://ar5iv.labs.arxiv.org/html/2001.08361", label: "Kaplan et al. — Scaling Laws for Neural Language Models (arXiv 2020)" }
   - { tier: T1, url: "https://arxiv.org/abs/2311.18677", label: "Patel et al. — Splitwise: Efficient generative LLM inference using phase splitting (arXiv 2311.18677)" }
   - { tier: T1, url: "https://arxiv.org/abs/2401.10774", label: "Cai et al. — Medusa: Simple LLM inference acceleration framework with multiple decoding heads (arXiv 2401.10774)" }
   - { tier: T1, url: "https://developers.openai.com/api/docs/guides/reasoning", label: "OpenAI — Reasoning models guide (accessed 2026-12-07)" }
-  - { tier: T1, url: "https://platform.claude.com/docs/en/build-with-claude/extended-thinking.md", label: "Anthropic — Extended thinking (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://platform.claude.com/docs/en/build-with-claude/thinking.md", label: "Anthropic — Thinking (accessed 2026-12-07)" }
   - { tier: T1, url: "https://ai.google.dev/gemini-api/docs/thinking", label: "Google AI for Developers — Gemini thinking (accessed 2026-12-07)" }
   - { tier: T1, url: "https://developers.openai.com/api/docs/guides/prompt-caching", label: "OpenAI — Prompt caching guide (accessed 2026-12-07)" }
 draft: false
@@ -74,8 +75,8 @@ import latencyData from '../../data/latency_demo.json';
 
 The promo lands. Traffic on the support bot jumps 6×, concentrated in business hours.
 Nothing about the model changed — same id, same prompt, same answer length. Yet every
-morning between 9 and 10, p99 latency triples and blows through the 2-second SLA, then
-recovers by lunch.
+morning between 9 and 10, p99 latency goes from under 2 seconds to over a minute, far past
+the 2-second SLA, then recovers by lunch.
 
 The instinct is "the model got slow" or "we need a bigger GPU." Both are wrong, and an
 interviewer is listening for whether you know why. Per-request latency is *identical* to
@@ -93,12 +94,13 @@ is exactly the statistic that smooths the tail away. Report percentiles or repor
 nothing.
 </Pitfall>
 
-## Where the time goes {/* anchor: prefill-vs-decode */}
+## Where the time goes
+{/* anchor: prefill-vs-decode */}
 
 One LLM call has two phases with different physics. The prompt is processed all at
 once, which is compute-intensive; the output is generated one token at a time, and each
-step has to move the whole model's weights out of GPU memory, which makes it
-memory-bound. You can estimate both before building anything — and `mini_rag.budget`
+step has to move the whole model's weights, and the KV cache built so far, out of GPU
+memory, which makes it memory-bound. You can estimate both before building anything — and `mini_rag.budget`
 encodes two rules of thumb for them:
 
 ```python
@@ -122,8 +124,9 @@ Each constant hides an assumption about the hardware, and you can recover it. A 
 pass costs roughly 2 operations per parameter per token (Kaplan et al., 2020), so this
 prompt's prefill is about 2 × 8 × 10⁹ × 1,500 = 2.4 × 10¹³ operations; doing that in
 12 ms means sustaining 2 × 10¹⁵ operations a second. Each decode step reads every
-weight once, so at 16-bit precision (2 bytes a parameter) 0.5 ms per token per billion
-parameters means reading memory at 4 TB/s. Compare both rates with what your hardware
+weight once (and the KV cache, which at short contexts is small next to the weights), so
+at 16-bit precision (2 bytes a parameter) 0.5 ms per token per billion parameters means
+reading memory at 4 TB/s. Compare both rates with what your hardware
 sustains, not its peak: where it sustains less, the estimate grows in proportion. Three
 consequences fall out of the shape, whatever the constants:
 
@@ -148,7 +151,8 @@ precision, batching, prompt caching and the serving stack all move the constants
 the *structure* — prefill once, decode per token, reasoning before the answer — is what
 lets you answer "how slow will 500-token answers be?" without deploying anything.
 
-## Latency is a distribution {/* anchor: latency-is-a-distribution */}
+## Latency is a distribution
+{/* anchor: latency-is-a-distribution */}
 
 You don't serve one request; you serve thousands, and they don't all take the same
 time. The honest report is a distribution, summarized at the tail:
@@ -171,18 +175,22 @@ gap between them *is* the story — a tight distribution means predictable servi
 tail means a queue forming or a few pathological inputs (very long answers, retries).
 "What's your p99 and how far is it from p50?" is a question with a great deal of signal.
 
-## A spike is a queue, not a slow model {/* anchor: spike-is-a-queue */}
+## A spike is a queue, not a slow model
+{/* anchor: spike-is-a-queue */}
 
 Here is the resolution to the 9 a.m. cliff. A GPU serves some number of requests
 concurrently — call them **serving slots** (a batch). The throughput one deployment can
 sustain is simple arithmetic:
 
-$$\text{capacity (req/s)} = \frac{\text{serving slots}}{\text{service time per request}}$$
+$$
+\text{capacity (req/s)} = \frac{\text{serving slots}}{\text{service time per request}}
+$$
 
 The bot's service time is ≈ 812 ms, so **two** slots sustain 2 ÷ 0.812 ≈ **2.5 req/s**.
-At launch traffic (well under that) every request is served immediately and p99 ≈ the
-service time. But the promo pushes offered load to ~6 req/s — more than double
-capacity. Now requests arrive faster than slots free up, a backlog forms, and each new
+At launch traffic, about 1 req/s (well under that), most requests start at once, but
+random arrivals still bunch up and queue: in the island below (1 qps, 2 slots), p99 is
+about 1.9 s, more than twice the service time and already close to the SLA. But the
+promo pushes offered load to ~6 req/s — more than double capacity. Now requests arrive faster than slots free up, a backlog forms, and each new
 request waits behind the queue. The *service* is still 812 ms; the **wait** is what
 explodes, and the wait is unbounded as long as the overload persists. That is the cliff:
 
@@ -228,11 +236,13 @@ without adding hardware.
 <summary>One defensible answer</summary>
 
 - **Capacity needed** = load × service = 12 req/s × 0.6 s = **~7.2 concurrent
-  requests**, so you need at least **8 slots** to keep the queue from forming (and a
-  little headroom — running at 100% utilization means any burst tips you into backlog;
-  size for ~70% utilization, so ~10 slots).
+  requests**, so you need at least **8 slots** just to keep the queue from growing
+  without bound — and at 8 slots you run at 90% utilization, where random bursts still
+  push the tail past a 2 s SLA. Size for headroom (say ~70% utilization): 7.2 ÷ 0.7 ≈ 10.3,
+  so 10–11 slots.
 - **Need fewer without hardware**: cut service time. Shorter answers (decode is linear in
-  output length) or prompt caching to shrink prefill both raise capacity per slot — and
+  output length) or, if prompts are long, prompt caching to shrink prefill both raise
+  capacity per slot — and
   capping a verbose answer at 200 tokens can do more for p99 than another GPU.
 </details>
 </Practice>

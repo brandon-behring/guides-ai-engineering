@@ -91,7 +91,8 @@ you didn't predict in advance ("why is *this* request slow," "what did the model
 when it gave *that* answer") and the system can answer it. Metrics alone can't.
 </Pitfall>
 
-## The four pillars {/* anchor: four-pillars */}
+## The four pillars
+{/* anchor: four-pillars */}
 
 Classical observability is taught as three pillars — metrics, logs and traces, the
 signals the OpenTelemetry standard is built to carry — and AI serving needs a fourth.
@@ -111,7 +112,8 @@ are the fourth pillar**: the only one that watches quality, and the one this gui
 evaluate stage (Chapters 6–7) is built on. "We have observability" without evals means
 "we can see everything except whether it works."
 
-## Reading a trace {/* anchor: reading-a-trace */}
+## Reading a trace
+{/* anchor: reading-a-trace */}
 
 The trace is the pillar that turns "p99 is high" into "rerank is the problem." A trace is
 a tree of **spans** — timed units of work carrying attributes — and the reading that
@@ -135,13 +137,14 @@ def rollup_by_attribute(root, key):
 ```
 
 Run it on a support-bot request and the 868 ms total decomposes: **generate ≈ 86%**
-(decode, exactly Chapter 2's prediction), retrieve ≈ 13% — and *inside* retrieve, rerank
+(decode, as Chapter 2's arithmetic predicted), retrieve ≈ 13% — and *inside* retrieve, rerank
 dwarfs embed and search. That last fact is invisible to any metric; only the trace, with
 its per-stage self-time, says "optimize rerank, not embed." The `request` span itself has
 near-zero self-time — it's a wrapper — which is the distinction the reading turns on: a
 big *total* duration on a parent doesn't mean the work happened there.
 
-## The right pillar for the question {/* anchor: pillar-for-the-question */}
+## The right pillar for the question
+{/* anchor: pillar-for-the-question */}
 
 Diagnosis is choosing the pillar that answers the question you actually have:
 

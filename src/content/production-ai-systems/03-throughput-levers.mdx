@@ -69,7 +69,7 @@ import throughputData from '../../data/throughput_levers_demo.json';
 # Throughput & efficiency levers — quantization, batching, speculation
 
 <YouWillLearn prerequisites="Chapter 2 — capacity = slots ÷ service time, and the fix for a spike is more concurrency. You know prefill from decode.">
-- Why batch size is **memory-bound** — the KV-cache ceiling — and how context length shrinks it.
+- Why batch size is **memory-bound** — the KV-cache ceiling — how context length shrinks it, and how grouped-query attention cheapens it.
 - **Three levers** (quantization, continuous batching, speculative decoding) and the bottleneck each attacks.
 - How to **match the lever to the bottleneck**, and what each one costs.
 </YouWillLearn>
@@ -77,16 +77,17 @@ import throughputData from '../../data/throughput_levers_demo.json';
 ## Serving 6× on the same GPU
 
 Chapter 2 ended with a fix and a catch. The fix: serve the promo's load with more
-concurrency. The catch: you try to raise the batch from 8 to 16 and the GPU runs out of
-memory. Meanwhile its compute meters sit at 40% — you have spare math and no spare
+concurrency. The catch: with the server reserving a 4,096-token context for each
+request, you try to raise the batch from 8 to 16 and the GPU runs out of memory. Meanwhile its compute meters sit at 40% — you have spare math and no spare
 memory. "Add concurrency" turns out to have a wall, and the wall is VRAM.
 
 The naive read is "buy more GPUs." Sometimes that's the answer, but it's the most
 expensive one, and an interviewer wants to know whether you can get more out of the
 hardware you have first. To do that you need to know *what* is full — and for LLM
-serving, the thing that fills up is almost never what beginners guess.
+serving, the thing that fills up is not the compute.
 
-Predict, before reading on: batch 8 fits and batch 16 OOMs, with compute at 40%. **What
+Predict, before reading on: at 4,096 tokens of context, batch 8 fits and batch 16 OOMs,
+with compute at 40%. **What
 is actually full, and what would you free to fit a bigger batch?**
 
 <Pitfall title="Just turn the batch size up">
@@ -97,7 +98,8 @@ high and you don't get more throughput; you get an out-of-memory crash. Batch si
 memory budget, not a free dial.
 </Pitfall>
 
-## The memory ceiling on batching {/* anchor: kv-memory-ceiling */}
+## The memory ceiling on batching
+{/* anchor: kv-memory-ceiling */}
 
 Decode is memory-bound (Chapter 2): every step reads the weights, and it also reads
 the **KV cache**. Every token a request has processed leaves a key and a value vector in
@@ -133,17 +135,18 @@ leaves ~8 GB for KV cache. At a 2,048-token context one request's KV cache is
   ~1.07 GB and the batch would stop at **7**. Grouped-query attention, which shares each
   key/value head across a group of query heads, cuts the cache by the ratio of the two
   head counts — here 4× — before you touch the server. Multi-head latent attention goes
-  further: it compresses the KV cache into a latent vector, and the model that
-  introduced it reports a KV cache 93.3% smaller than its team's earlier 67B model.
+  further: it compresses the KV cache into a latent vector. The DeepSeek-V2 paper, which {/* names-ok: paper title, sources row DeepSeek-AI arXiv 2405.04434 */}
+  introduced it, reports a KV cache 93.3% smaller than DeepSeek 67B's — a comparison {/* names-ok: model named in the DeepSeek-V2 paper's abstract */}
+  between two models that differ in more than their attention.
 - **Longer context costs batch.** Double the context to 4,096 tokens and per-request KV
   doubles to ~0.54 GB, so the max batch *halves* to **14**. That is this chapter's
-  opening wall: at 4,096 tokens a batch of 8 fits and a batch of 16 does not. A "bigger
-  context window" is also a throughput cut — the kind of coupling interviews reward you
-  for seeing.
+  opening wall: with 4,096 tokens reserved per request, a batch of 8 fits and a batch of
+  16 does not. A "bigger context window" is also a throughput cut.
 - **Free the memory and the batch grows.** Anything that shrinks the weights or packs
   the KV cache tighter raises the ceiling. Which is the first lever.
 
-## Three levers, three bottlenecks {/* anchor: three-levers */}
+## Three levers, three bottlenecks
+{/* anchor: three-levers */}
 
 Three levers do most of the work on a fixed GPU, and the skill is knowing that they
 attack *different* limits — they are not interchangeable "make it faster" knobs:
@@ -159,8 +162,9 @@ attack *different* limits — they are not interchangeable "make it faster" knob
   admit a waiting request in its place. Attacks the **utilization** bottleneck: a static
   batch idles on its longest member while short requests sit done. The idea was
   introduced as *iteration-level scheduling* by the Orca serving system (OSDI 2022). {/* names-ok: research system named in its paper's title */}
-  A later paper, PagedAttention, keeps each request's KV cache in fixed-size pages so
-  memory is not lost to fragmentation, and reports near-zero waste in KV cache memory.
+  A later paper, PagedAttention, manages each request's KV cache in pages, borrowing
+  virtual memory's paging from operating systems, so memory is not lost to
+  fragmentation; it reports near-zero waste in KV cache memory.
   Cost: scheduler complexity (you adopt an open-source serving engine rather than build
   one).
 - **Speculative decoding** — a cheap drafter (a small model, or extra prediction heads
@@ -177,7 +181,8 @@ prefill runs once instead of once per request; hosted APIs sell the same idea as
 caching (Chapter 4). And because prefill is compute-intensive while decode is
 memory-intensive, some serving systems run the two phases on separate machines.
 
-## Matching the lever to the bottleneck {/* anchor: lever-for-the-bottleneck */}
+## Matching the lever to the bottleneck
+{/* anchor: lever-for-the-bottleneck */}
 
 The mistake is applying a lever to a limit it doesn't touch — quantizing when the GPU is
 idle on scheduling, or adding speculative decoding to a memory-bound batch. **Diagnose
@@ -192,7 +197,8 @@ first**:
 
 And always name the cost, because every lever has one: quantization risks quality,
 batching trades a little per-request latency for throughput, speculation wastes compute
-on mispredicts. A lever named without its cost is a benchmark claim, not an engineering
+on mispredicts, and a prefix cache holds memory that pays off only when the prefix
+really repeats. A lever named without its cost is a benchmark claim, not an engineering
 decision.
 
 ## See it: which lever?
@@ -203,12 +209,14 @@ diagnosis before the fix for each — the symptom in the prompt names the limit.
 <ScenarioQuiz client:visible data={throughputData} />
 
 The throughline: there is no "make it faster" button. There is a memory limit, a
-utilization limit, and a decode-step limit, and a different lever for each — the senior
+utilization limit, a decode-step limit and, when requests share a prefix, repeated
+prefill — and a different lever for each — the senior
 move is reading the symptom to the right one.
 
 <Practice id="diagnose-and-lever" difficulty={3}>
-Your bot serves an 8B model in 16-bit precision on a 24 GB GPU. You're holding p99 today, but a
-product change is about to triple the average prompt length (more retrieved context).
+Your bot serves the 8B shape above in 16-bit precision on a 24 GB GPU, at about 2,048
+tokens of context per request. You're holding p99 today, but a product change is about to
+triple the context per request (more retrieved context).
 What breaks first, and which lever do you reach for — with its cost?
 
 <details>

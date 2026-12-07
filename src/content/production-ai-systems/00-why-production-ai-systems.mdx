@@ -67,19 +67,21 @@ import productionMythsData from '../../data/production_myths_demo.json';
 ## The launch that worked
 
 Pick up the support bot from the LLM-app-engineering guide: retrieval over the help
-center, a gated order-status tool, a golden set it scored 0.92 on. It launches.
-Week one is great.
+center, a gated order-status tool, a golden set on which it scored 0.92 answer accuracy.
+It launches. Week one is great.
 
 Three weeks later, three things have happened that nobody planned a meeting about: a
-promo **10×'d traffic** and p99 latency quietly crossed the SLA; the help center got
+promo **6×'d traffic** and p99 latency quietly crossed the SLA; the help center got
 **reorganized** and a third of the chunk index now points at stale sections; and the
 model provider **updated the hosted model**, which now refuses two phrasings your
 golden set never covered. Cost is up 4×. The bot answers confidently from the stale
 sections. Every dashboard is green.
 
 Predict, before reading on: **which of those three would your current setup catch,
-and how many days later?** Infra alerts catch the latency breach; the other two need
-quality measurement to be seen at all — and the latency one is the cheapest of the three.
+and how many days later?** Only the latency breach is visible to infra telemetry at
+all, and only if something alerts on p99 rather than the mean — which is why it crossed
+quietly here. The other two are invisible to every dashboard you have: without quality
+measurement you hear about them from users, days or weeks later, if at all.
 
 <Pitfall title="A working AI system is a snapshot, not a state">
 "It works" was certified against one traffic distribution, one corpus, one model
@@ -89,7 +91,8 @@ HTTP layer keeps succeeding while the answers stop being right. Production AI
 engineering is the discipline of noticing.
 </Pitfall>
 
-## The silent failure {/* anchor: silent-failure */}
+## The silent failure
+{/* anchor: silent-failure */}
 
 Classical reliability engineering watches the **request**: did it return, how fast,
 with what status code. For an LLM feature, every one of those signals can be healthy
@@ -109,7 +112,8 @@ second one. The tell is one question:
 Weak answers re-describe the dashboards. Strong answers describe a **loop** that
 keeps re-certifying quality against live traffic — which is the rest of this chapter.
 
-## The production loop {/* anchor: production-loop */}
+## The production loop
+{/* anchor: production-loop */}
 
 Production AI work is one loop with five stages. The skill — and the interview
 signal — is knowing which stage owns a given failure, and which stage's absence let
@@ -124,18 +128,20 @@ it through.
 | **Respond** | the bad day — guardrails, incidents, degradation modes | Ch 8–9 |
 
 Run the support bot's three failures through it. The latency breach lives at
-**serve** (capacity and batching under 10× load). The stale-index failure lives at
+**serve** (capacity and batching under 6× load). The stale-index failure lives at
 **evaluate** — a corpus change should have re-run the golden set and failed a gate.
 The provider-update refusals live at **deploy** — an upstream model version is a
 *change*, and changes go through the same shadow-then-promote machinery as your own
 code. None of them lives at "the model got worse," which is where teams without the
 loop file everything.
 
-Two stages get a chapter block each because they carry the most machinery: **serve**
-(latency, throughput and cost) and **evaluate** (the silent failure above). The judgment chapter (Ch 10), capstone
-(Ch 11), and craft chapter (Ch 12) then make the loop demonstrable in an interview.
+**Serve** gets three chapters because it carries the most machinery (latency, throughput
+and cost); **evaluate** (the silent failure above) and **respond** get two each. The
+judgment chapter (Ch 10), capstone (Ch 11), and craft chapter (Ch 12) then make the loop
+demonstrable in an interview.
 
-## Three post-launch myths {/* anchor: prod-myths */}
+## Three post-launch myths
+{/* anchor: prod-myths */}
 
 Each of these is a real position a competent team takes the week after a successful
 launch — and each one is a decision to skip a stage of the loop. **Predict** the
@@ -155,7 +161,7 @@ Four production incidents. For each, name the production-loop stage that **owns 
 fix** (one sentence of justification each):
 
 1. A prompt tweak shipped Friday doubles the refusal rate; nobody notices until Tuesday.
-2. p99 latency triples every day between 9 and 10 a.m.
+2. p99 latency blows through the SLA every day between 9 and 10 a.m.
 3. The bot starts recommending a competitor's product for one query phrasing.
 4. Answer quality has been sliding for a month; no single change explains it.
 
@@ -180,9 +186,9 @@ every other stage sees anything at all (Ch 5).
 
 The same four dimensions as the rest of the series — with their production accents:
 
-- **Technical Correctness** — you place a failure at the right loop stage and name the
-  mechanism (canary gate, batching, output guardrail, drift window), rather than
-  saying "add monitoring" to everything.
+- **Technical Correctness** — this chapter's weighted dimension: you place a failure at
+  the right loop stage and name the mechanism (canary gate, batching, output guardrail,
+  drift window), rather than saying "add monitoring" to everything.
 - **Trade-off Awareness** — you weigh detection cost against failure cost: sampling
   rates, eval spend per query, when a startup's monitoring debt is rational.
 - **Evaluation Rigor** — you treat "still works" as a measured, continuously

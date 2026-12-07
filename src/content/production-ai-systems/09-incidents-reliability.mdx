@@ -89,7 +89,8 @@ moving fast. A target you can't measure and will inevitably break is worse than 
 one you manage.
 </Pitfall>
 
-## SLOs and error budgets {/* anchor: slo-error-budget */}
+## SLOs and error budgets
+{/* anchor: slo-error-budget */}
 
 A **Service Level Objective** is the target: "99.9% of requests succeed," "p99 < 2s,"
 or — for an AI system — "groundedness ≥ 0.70 on sampled traffic." Its shadow is the
@@ -104,7 +105,8 @@ healthy. So the reliability targets that matter here are written against the fou
 groundedness, refusal rate, escalation precision. "Is it up?" and "is it right?" each get
 their own SLO and their own budget.
 
-## Degradation modes and runbooks {/* anchor: degradation-and-runbooks */}
+## Degradation modes and runbooks
+{/* anchor: degradation-and-runbooks */}
 
 Two controls turn a failure into a managed event:
 
@@ -128,7 +130,8 @@ RUNBOOK — quality alert: groundedness SLO breached
   4. ROOT-CAUSE  (after mitigation) bisect the change; add a regression case to the gate
 ```
 
-## Mitigate, then fix {/* anchor: mitigate-then-fix */}
+## Mitigate, then fix
+{/* anchor: mitigate-then-fix */}
 
 The ordering that matters under stress: **stop the bleeding before you find the
 cause.** Mitigation (flip a flag, roll back, fall back to the backup model) bounds the
