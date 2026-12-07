@@ -192,12 +192,44 @@ def missing_chapters(claims: list[dict[str, Any]], content_root: Path) -> list[s
     return problems
 
 
+def merged_manifest(paths: list[Path], out: Path) -> Path:
+    """Write the entries of several cache manifests, which must share a cache_root, to *out*.
+
+    Examples
+    --------
+    >>> import tempfile
+    >>> d = Path(tempfile.mkdtemp())
+    >>> _ = (d / "a.yml").write_text("cache_root: /c\\nentries:\\n- {cache_id: a}\\n")
+    >>> _ = (d / "b.yml").write_text("cache_root: /c\\nentries:\\n- {cache_id: b}\\n")
+    >>> m = yaml.safe_load(merged_manifest([d / "a.yml", d / "b.yml"], d / "m.yml").read_text())
+    >>> [e["cache_id"] for e in m["entries"]], m["cache_root"]
+    (['a', 'b'], '/c')
+    """
+    docs = []
+    for path in paths:
+        if not path.is_file():
+            raise ValueError(f"cache manifest not found: {path}")
+        docs.append(yaml.safe_load(path.read_text(encoding="utf-8")) or {})
+    roots = {str(d.get("cache_root")) for d in docs}
+    if len(roots) != 1:
+        raise ValueError(f"manifests disagree on cache_root: {sorted(roots)}")
+    merged = dict(docs[0])
+    merged["entries"] = [e for d in docs for e in (d.get("entries") or [])]
+    out.write_text(yaml.safe_dump(merged, sort_keys=False, allow_unicode=True), encoding="utf-8")
+    return out
+
+
 def build(
-    folder: Path, today: str, content_root: Path | None = None
+    folder: Path,
+    today: str,
+    content_root: Path | None = None,
+    claims_path: Path | None = None,
+    manifest_path: Path | None = None,
 ) -> tuple[dict[str, Any], list[dict[str, Any]]]:
     """Return (evidence ledger, claim records) for *folder*; raise ValueError listing all problems.
 
     With *content_root*, every chapter id a claim names must be a chapter file under it.
+    *claims_path* and *manifest_path* default to the folder's claims.yml and cache_manifest.yml.
 
     Examples
     --------
@@ -209,8 +241,8 @@ def build(
     >>> ledger["schema_version"], ledger["entries"], records
     (3, [], [])
     """
-    claims_doc = load_claims(folder / "claims.yml")
-    manifest_path = folder / "cache_manifest.yml"
+    claims_doc = load_claims(claims_path or folder / "claims.yml")
+    manifest_path = manifest_path or folder / "cache_manifest.yml"
     by_url = load_manifest(manifest_path)
     topic = claims_doc["topic"]
     entries: dict[tuple[str, str, int], dict[str, Any]] = {}
@@ -285,6 +317,49 @@ def build(
     return ledger, records
 
 
+def check_staging(args: argparse.Namespace) -> int:
+    """Anchor every excerpt of a staging claims file; print a summary or every problem.
+
+    Returns 0 when every excerpt anchors, every chapter exists (with --content-root) and no id
+    repeats one in the folder's claims.yml; otherwise 2. Writes nothing.
+
+    Examples
+    --------
+    >>> import tempfile
+    >>> d = Path(tempfile.mkdtemp())
+    >>> _ = (d / "claims.yml").write_text("schema_version: 1\\ntopic: t\\nclaims: []\\n")
+    >>> _ = (d / "cache_manifest.yml").write_text("cache_root: /c\\nentries: []\\n")
+    >>> _ = (d / "s.yml").write_text("schema_version: 1\\ntopic: t\\nclaims: []\\n")
+    >>> ns = argparse.Namespace(folder=d, check=d / "s.yml", extra_manifest=[], date="x",
+    ...                         content_root=None)
+    >>> check_staging(ns)
+    check: 0 claims, 0 evidence entries, 0 anchored links in s.yml
+    0
+    """
+    import tempfile
+
+    try:
+        main_ids = {c["id"] for c in load_claims(args.folder / "claims.yml").get("claims") or []}
+        staged = load_claims(args.check).get("claims") or []
+        clashes = sorted(main_ids & {c["id"] for c in staged})
+        if clashes:
+            raise ValueError(f"ids already in claims.yml: {', '.join(clashes)}")
+        with tempfile.TemporaryDirectory() as tmp:
+            manifest = merged_manifest(
+                [args.folder / "cache_manifest.yml", *args.extra_manifest], Path(tmp) / "m.yml"
+            )
+            ledger, records = build(args.folder, args.date, args.content_root, args.check, manifest)
+    except ValueError as exc:
+        print(f"check: {exc}", file=sys.stderr)
+        return 2
+    links = sum(len(e["supports"]) for e in ledger["entries"])
+    print(
+        f"check: {len(records)} claims, {len(ledger['entries'])} evidence entries, "
+        f"{links} anchored links in {args.check.name}"
+    )
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     """Build and write the ledger and claim graph for a folder; print a summary or every problem.
 
@@ -302,7 +377,24 @@ def main(argv: list[str] | None = None) -> int:
         default=None,
         help="check that each claim's chapters exist as <root>/<id>.mdx (e.g. src/content)",
     )
+    parser.add_argument(
+        "--check",
+        type=Path,
+        default=None,
+        metavar="CLAIMS",
+        help="check a staging claims file instead (anchors only; writes nothing). Its ids must "
+        "not repeat claims.yml's",
+    )
+    parser.add_argument(
+        "--extra-manifest",
+        type=Path,
+        action="append",
+        default=[],
+        help="with --check: a staging cache manifest to search besides cache_manifest.yml",
+    )
     args = parser.parse_args(argv)
+    if args.check is not None:
+        return check_staging(args)
     try:
         ledger, records = build(args.folder, args.date, args.content_root)
     except ValueError as exc:

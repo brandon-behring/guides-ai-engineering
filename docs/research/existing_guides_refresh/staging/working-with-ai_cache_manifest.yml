@@ -1,0 +1,6 @@
+# Staging cache manifest for working-with-ai (Wave 1). The integrator merges it into cache_manifest.yml.
+schema_version: 2
+topic: existing_guides_refresh
+generated_at: 2026-12-07
+cache_root: ~/Claude/research_cache
+entries:

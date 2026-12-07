@@ -144,6 +144,57 @@ class BuildTests(unittest.TestCase):
             ledger, _ = bl.build(Path(tmp), "2026-12-07", content)
         self.assertEqual(len(ledger["entries"]), 1)
 
+    def test_check_mode_uses_staging_manifest_and_rejects_repeated_ids(self) -> None:
+        with make_folder([claim("claim_a", "Intro.")]) as tmp:
+            root = Path(tmp)
+            page = "<p>Staged page text.</p>"
+            digest = hashlib.sha256(page.encode()).hexdigest()
+            (root / f"cache/text/sha256/{digest}.txt").write_text(page, encoding="utf-8")
+            staging = {
+                "schema_version": 2,
+                "cache_root": str(root / "cache"),
+                "entries": [
+                    {
+                        "cache_id": f"cache_{digest[:16]}",
+                        "source_url": "https://example.com/b",
+                        "fetched_at": "2026-12-07",
+                        "text_path": f"text/sha256/{digest}.txt",
+                    }
+                ],
+            }
+            (root / "staging.yml").write_text(yaml.safe_dump(staging), encoding="utf-8")
+            good = {
+                "schema_version": 1,
+                "topic": "t",
+                "claims": [
+                    claim("claim_b", "Staged page text.", url="https://example.com/b"),
+                    claim("claim_c", "Intro."),
+                ],
+            }
+            (root / "good.yml").write_text(yaml.safe_dump(good), encoding="utf-8")
+            bad = {"schema_version": 1, "topic": "t", "claims": [claim("claim_a", "Intro.")]}
+            (root / "bad.yml").write_text(yaml.safe_dump(bad), encoding="utf-8")
+            before = sorted(p.name for p in root.iterdir())
+            out, err = io.StringIO(), io.StringIO()
+            with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+                ok = bl.main(
+                    [
+                        tmp,
+                        "--check",
+                        str(root / "good.yml"),
+                        "--extra-manifest",
+                        str(root / "staging.yml"),
+                    ]
+                )
+                no_extra = bl.main([tmp, "--check", str(root / "good.yml")])
+                clash = bl.main([tmp, "--check", str(root / "bad.yml")])
+            after = sorted(p.name for p in root.iterdir())
+        self.assertEqual((ok, no_extra, clash), (0, 2, 2))
+        self.assertIn("2 claims, 2 evidence entries", out.getvalue())
+        self.assertIn("not in cache_manifest.yml", err.getvalue())
+        self.assertIn("ids already in claims.yml: claim_a", err.getvalue())
+        self.assertEqual(before, after)
+
 
 class ClaimsFileTests(unittest.TestCase):
     def check(self, claims: list[dict], message: str) -> None:

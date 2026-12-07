@@ -36,7 +36,27 @@ from mini_prod import (  # noqa: E402
     cascade_sweep, baseline,
     Span, span_rows, rollup_by_attribute, slowest_span, self_time_ms,
     total_duration_ms, rolling_mean, slo_breach_index,
+    TokenRates, CallTokens, task_cost_usd, cost_breakdown_usd, agent_loop_calls,
 )
+
+# Demo rates in dollars per million tokens: the cheapest and the most expensive model on the
+# Anthropic and OpenAI price lists read 2026-12-07, which agree on input and output ($0.10 /
+# $0.50 and $8 / $40; ledger claim_price_tier_ratio_80x). Cache rates are Anthropic's 5-minute
+# write and hit prices for the same two tiers (claim_prompt_cache_pricing). Prices move; the
+# 80x gap between tiers is the lesson, and chapters cite the price list in a <DatedCallout>.
+SMALL_RATES = TokenRates(input=0.10, output=0.50, cache_read=0.01, cache_write=0.125)
+FRONTIER_RATES = TokenRates(input=8.00, output=40.00, cache_read=0.20, cache_write=10.00)
+
+
+def call_cost(rates: TokenRates, input_tokens: int, output_tokens: int) -> float:
+    """Dollar cost of one uncached call with no reasoning tokens.
+
+    Examples
+    --------
+    >>> round(call_cost(FRONTIER_RATES, 1500, 200), 6)
+    0.02
+    """
+    return task_cost_usd([CallTokens(input=input_tokens, output=output_tokens)], rates)
 
 # The ACME refund policy — shared by the Ch 3 chunking demo and the Ch 4
 # pipeline demo (continuity: same document, deeper failure modes).
@@ -802,9 +822,9 @@ def budget_demo() -> dict:
     CHUNK_TOKENS, PROMPT_TOKENS, QUESTION_TOKENS = 300, 150, 50
     MODELS = {
         "small": {"label": "small (mini-tier)", "ttft_ms": 250.0, "tok_per_s": 150.0,
-                  "rate_in": 0.15, "rate_out": 0.60},
+                  "rates": SMALL_RATES},
         "large": {"label": "large (frontier)", "ttft_ms": 550.0, "tok_per_s": 40.0,
-                  "rate_in": 2.50, "rate_out": 10.00},
+                  "rates": FRONTIER_RATES},
     }
     CASCADE_EASY = 0.7                # fraction routed to the small model
 
@@ -824,8 +844,7 @@ def budget_demo() -> dict:
             return ttft, decode
 
         def cost(mkey: str) -> float:
-            m = MODELS[mkey]
-            return api_cost_usd(input_tokens, output, m["rate_in"], m["rate_out"])
+            return call_cost(MODELS[mkey]["rates"], input_tokens, output)
 
         if model == "cascade":
             # p95 is the escalated (slow) path; cost is the blended average
@@ -851,11 +870,13 @@ def budget_demo() -> dict:
 
     return {
         "name": "Two budgets: milliseconds and dollars",
-        "note": ("Latency and cost computed by mini_rag.budget; per-model TTFT and "
-                 "tokens/sec are representative API-class constants (the structure is "
-                 "the lesson — measure your own provider). Cache hits affect the bill, "
-                 "not the p95 (misses still pay full latency). Cascade p95 = the "
-                 "escalated path; cascade cost = the 70/30 blend."),
+        "note": ("Latency from mini_rag.budget, cost from mini_prod.task_cost_usd; "
+                 "per-model TTFT and tokens/sec are representative API-class constants "
+                 "(the structure is the lesson — measure your own provider). Rates are "
+                 "the cheapest and the most expensive tier of two vendors' December 2026 "
+                 "price lists, 80x apart. The cache lever is a response cache: hits "
+                 "affect the bill, not the p95 (misses still pay full latency). Cascade "
+                 "p95 = the escalated path; cascade cost = the 70/30 blend."),
         "qpd": QPD, "sla_ms": SLA_MS,
         "levers": {
             "output": outputs, "k": ks,
@@ -1133,8 +1154,8 @@ def cascade_demo() -> dict:
     rng = random.Random(23)
     n = 600
     INPUT, OUTPUT = 1500, 200
-    cost_easy = api_cost_usd(INPUT, OUTPUT, 0.15, 0.60)      # mini-tier $/MTok
-    cost_hard = api_cost_usd(INPUT, OUTPUT, 2.50, 10.00)     # frontier $/MTok
+    cost_easy = call_cost(SMALL_RATES, INPUT, OUTPUT)
+    cost_hard = call_cost(FRONTIER_RATES, INPUT, OUTPUT)
     QPD = 10_000
 
     cheap_correct, hard_correct, conf_cal, conf_mis = [], [], [], []
@@ -1175,7 +1196,8 @@ def cascade_demo() -> dict:
         "name": "A cascade is only as good as its routing signal",
         "note": ("600 simulated labelled queries (no fabricated model output): cheap "
                  "model ~97% on easy / ~25% on hard, frontier ~97% on both. Costs from "
-                 "mini_rag.budget.api_cost_usd at stated API-class rates; the routed "
+                 "mini_prod.task_cost_usd at the cheapest and the most expensive tier of "
+                 "two vendors' December 2026 price lists (80x apart); the routed "
                  "system credits the cheap model on kept queries and the frontier on "
                  "escalated ones. Calibrated confidence tracks correctness; "
                  "miscalibrated is uniform noise. Read the gap between the two."),
@@ -1185,7 +1207,42 @@ def cascade_demo() -> dict:
         "calibrated": pack(cascade_sweep(confidences=conf_cal, **common)),
         "miscalibrated": pack(cascade_sweep(confidences=conf_mis, **common)),
         "default_threshold": 0.6,
+        "agent_loop": agent_loop_costs(),
     }
+
+
+def agent_loop_costs() -> dict:
+    """What one agent task costs at frontier rates as turns, caching and reasoning vary.
+
+    An agent re-sends its whole context every turn: a 6,000-token system prompt with tool
+    definitions, then per turn a 1,500-token tool result in and a 300-token tool call out.
+    Rows cross turns {1, 10, 30} x prompt cache {off, on} x reasoning {0, 3,000} tokens per
+    turn (reasoning not carried into later turns). Computed by mini_prod.agent_loop_calls and
+    cost_breakdown_usd.
+
+    Examples
+    --------
+    >>> rows = agent_loop_costs()["rows"]
+    >>> [r for r in rows if r["turns"] == 1 and not r["cached"] and r["reasoning"] == 0][0]["usd"]
+    0.072
+    """
+    shape = dict(system_tokens=6000, step_input_tokens=1500, step_output_tokens=300)
+    rows = []
+    for turns in (1, 10, 30):
+        for cached in (False, True):
+            for reasoning in (0, 3000):
+                calls = agent_loop_calls(turns=turns, reasoning_tokens=reasoning,
+                                         cached=cached, **shape)
+                lines = cost_breakdown_usd(calls, FRONTIER_RATES)
+                rows.append({
+                    "turns": turns, "cached": cached, "reasoning": reasoning,
+                    "prompt_tokens": sum(c.prompt_tokens for c in calls),
+                    "usd": round(lines["total"], 4),
+                    "usd_input_side": round(lines["input"] + lines["cache_read"]
+                                            + lines["cache_write"], 4),
+                    "usd_reasoning": round(lines["reasoning"], 4),
+                })
+    return {"shape": shape, "rates": "frontier tier", "rows": rows}
 
 
 def trace_demo() -> dict:
