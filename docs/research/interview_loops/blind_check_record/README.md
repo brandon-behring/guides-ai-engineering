@@ -64,4 +64,7 @@ python3 scripts/research/blind_check.py verify $A --out ROUND2 --manifest $M --e
 python3 scripts/research/blind_check.py verify $A --out ROUND3 --manifest $M --entries L06
 ```
 
-Result on 2026-12-07: 6/6, 2/2 and 1/1. All 9 corrections pass; 7 statements accepted on review.
+Result on 2026-12-07: 6/6, 2/2 and 1/1. All 9 corrections pass; 6 statements accepted on review
+(L03 and L09 old claims, L07's passage, and the other answers of L04, L05 and L06). The commit that
+added this record (eafe655) says 7: it counted a row for L06's old claim from rounds 1 and 2, which
+the deciding round never used (its checker contradicted that claim), and which was then removed.

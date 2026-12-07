@@ -22,12 +22,6 @@ entries:
       Round 1. The checker's reason names the overreach C12 removed: the 63% is for US respondents
       (1,200 of 2,950 surveyed), and the old claim drops the US scope and states a self-report as
       a fact about all job seekers.
-  - id: L06
-    statement_sha256: "b123b63fcd9a28dd4eb5b161a30041eda9944aa6b46af26127cc7945d82e06dd"
-    kind: old
-    accepted_because: >-
-      Rounds 1 and 2. The checker's reason names the overreach C45 removed: two companies say you will be
-      questioned on the work, and the old claim widens that to every company that publishes rules.
   - id: L09
     statement_sha256: "7e91122e274168915d554d5b5ffe0e003b4de9ef7d91f02e49aa696cd8cfc1c4"
     kind: old
