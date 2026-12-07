@@ -35,11 +35,12 @@ check (correct answer longest in 1, 1 and 2 of 6 items, by at most 2 characters)
   No longer: meta_ai_assistant_expected, meta_tools_inside_environment, cerebras_question_design.
 - Ch 4 cites: applied_intuition_loop, applied_intuition_signal_split, perplexity_ai_free_calibration,
   sonar_ai_free_reason_and_take_home, anthropic_live_question_not_ai_resistant, snowflake_no_ai,
-  codility_posture_question, surv_karat_us_cohorts, karat_candidate_rules, microsoft_code_of_conduct,
+  codility_posture_question, surv_karat_us_cohorts, microsoft_code_of_conduct,
   surv_iio_algorithmic_stay, jane_street_campus_trial.
   No longer: perplexity_hands_on_no_ai, perplexity_mixed_loop, sonar_stages, codility_candidate_ai_rules,
-  sierra_screen_and_debugging, surv_karat_ai_prohibited. (anthropic_perf_take_home_allows_ai never
-  cited by Ch 4.)
+  sierra_screen_and_debugging, surv_karat_ai_prohibited, karat_candidate_rules (the fixer listed it as
+  cited; the chapter no longer links its page, checked by the integrator). (anthropic_perf_take_home_allows_ai
+  never cited by Ch 4.)
 - Ch 5 cites: datadog_take_home_defense, sonar_ai_free_reason_and_take_home,
   anthropic_perf_take_home_allows_ai, anthropic_perf_take_home_redesign, elicit_take_home_treadmill,
   perplexity_spike_round_rules, perplexity_spike_round_recorded_graded, sierra_ai_native_onsite,

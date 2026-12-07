@@ -72,6 +72,9 @@ The digest writers read before writing. Old form → what to say instead.
 | "Companies that publish rules" for a take-home all say you will defend it | Several companies that allow AI on a take-home say so; the evidence is the pages quoted | C45 |
 | People's agreement with each other is "the ceiling" for a judge | It is the reference to read the judge against: in one MT-Bench setup a model judge agreed with people more often than people agreed with each other | C46 |
 | "Both sheets" count Communication twice | Working with AI's rubric doubles Communication; the transcript self-review doubles the round's weighted dimension | C47 |
+| The laws on AI in hiring "have in common" that the candidate is told AI is used, and what it assesses, before use | They differ on notice before use, explanation, human review or opt-out, who carries the duty and from when; each callout gives its own text's answers | C48 |
+| Forward-deployed postings "share" discovery, scoping and evaluation | That combination is this guide's synthesis; not every posting names evaluation | C49 |
+| Forward-deployed loops or the customer role-play "test" a stated skill, as fact | No company publishes the loop; label it as this guide's synthesis from postings | C50 |
 
 ## 2026-12-07 — Corrections found by the rebuild's research, guides 1–4
 
@@ -931,3 +934,69 @@ unless an entry names another.
 - **Corrected (Wave 2 review):** `interview-loops/12-mock-loop-capstone.mdx:183`;
   `companion/interview-loops/mock-loop-scripts.md:70` and the "Counts twice in the grid" line of
   each round.
+
+### C48 — The laws on AI in hiring do not share one notice rule
+
+- **Was:** "Notice what the texts have in common, because that is the durable part: the candidate is
+  told that AI is used, and what it assesses, before it is used rather than during the round."
+  (Wave 2 draft of `interview-loops/06-ai-conducted-interviews.mdx:418-419`.)
+- **Now:** The texts do not share one rule. They differ on whether the candidate must be told before
+  the tool is used, and told what it assesses; whether an explanation is owed, and only after an
+  adverse decision; whether a person, a review or an opt-out is available; whether the duty falls
+  on the employer or the vendor; and from what date. Each callout states its own text's answers.
+- **Evidence:**
+  - Illinois's Human Rights Act requires notice that AI is used, and leaves the rest to rules: "an
+    employee that the employer is using artificial intelligence for the purposes described in
+    paragraph (1)" and "rules on the circumstances and conditions that require notice, the time
+    period for providing notice, and the means for providing notice" —
+    [775 ILCS 5/2-102](https://www.ilga.gov/Documents/legislation/ilcs/documents/077500050K2-102.htm)
+    (ledger claim `claim_plat_illinois_ihra_ai_notice`)
+  - The EU AI Act's duty is to inform people that they are subject to the system, and only from
+    2027-12-02 for recruitment systems: "deployers of high-risk AI systems referred to in Annex III
+    that make decisions or assist in making decisions related to natural persons shall inform the
+    natural persons that they are subject to the use of the high-risk AI system" —
+    [Article 26](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-26); "2 December 2027 as
+    regards AI systems classified as high-risk pursuant to Article 6(2) and Annex III" —
+    [Article 113](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-113)
+    (`claim_plat_eu_deployer_inform`)
+- **Lint:** `laws-share-notice-rule`.
+- **Corrected (Wave 2 review):** `interview-loops/06-ai-conducted-interviews.mdx`, the paragraph after
+  the law callouts.
+
+### C49 — Forward-deployed postings do not all name evaluation
+
+- **Was:** "What the postings share is the combination this chapter's rounds probe: discovery with a
+  customer, scoping under trade-offs, and evaluation as the evidence that the work landed." (Wave 2
+  draft of `interview-loops/10-fde-decomposition-and-customer-sim.mdx:276-279`.)
+- **Now:** The combination the chapter practises is this guide's synthesis from postings like these,
+  not a description any one of them gives of a round. Some postings name evaluation; the Palantir
+  posting cited stresses working beside customers on their toughest issues and does not mention it.
+- **Evidence:**
+  - "You will measure success through production adoption, measurable workflow impact, and
+    eval-driven feedback that changes product and model roadmaps." — [OpenAI, Forward Deployed
+    Engineer posting](https://openai.com/careers/forward-deployed-engineer-(fde)-sf-san-francisco/)
+    (ledger claim `claim_role_openai_fde_posting`)
+  - "FDSEs work side by side with our customers, rapidly understanding their toughest issues" —
+    [Palantir, Forward Deployed Software Engineer posting](https://jobs.lever.co/palantir/7ea66860-ae93-4139-9388-b7284cb33f37)
+    (`claim_role_palantir_fdse_posting`). The cached posting has no match for "evaluat", "scop",
+    "measur" or "metric".
+- **Lint:** none. The old sentence has no fixed wording worth a pattern; C50's row covers the
+  stronger form.
+- **Corrected (Wave 2 review):** `interview-loops/10-fde-decomposition-and-customer-sim.mdx:254-257`.
+
+### C50 — What a forward-deployed loop tests is this guide's synthesis
+
+- **Was:** "Loops for forward-deployed and other customer-facing engineering roles test whether you
+  find the problem before you solve it" (the chapter's `description`), "The customer role-play is
+  built to see whether you find the problem before you solve it", "It tests whether a customer would
+  trust you in a room" and "these rounds exist to see how you choose" (Wave 2 draft of
+  `interview-loops/10-fde-decomposition-and-customer-sim.mdx:6, 79, 165, 337`).
+- **Now:** No company in this guide's evidence publishes its loop for forward-deployed roles. What
+  such a loop is likely to probe is this guide's synthesis from role postings, and the chapter says
+  so wherever it states it.
+- **Evidence:** The Interview Loops ledger holds no page that publishes a forward-deployed interview
+  loop; its postings describe the job, not the rounds. The draft itself said "No company in this
+  guide's evidence publishes its loop for forward-deployed roles".
+- **Lint:** `fde-loop-tests-as-fact`.
+- **Corrected (Wave 2 review):** the `description`, the Pitfall, the role-play section and the
+  grading section of `interview-loops/10-fde-decomposition-and-customer-sim.mdx`.

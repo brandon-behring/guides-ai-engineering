@@ -10717,6 +10717,29 @@ entries:
   excerpt: refrain from utilizing large language models to compose your responses
   rights_status: private_use
 - evidence_id: ev_interview_loops_0443
+  source_url: https://talent.docs.mercor.com/support/ai-interview
+  source_type: vendor
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_67a7ec47add26b50
+  supports:
+  - claim_id: claim_plat_mercor_ai_interview
+    field_path: claims[claim_plat_mercor_ai_interview].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_67a7ec47add26b50
+      text_path_offset:
+      - 170461
+      - 170528
+      sha256_of_span: 824c525065e1b9c00caff38d8c1f805b3f48ac35bc3b90c2dce4359c61ff44f2
+  excerpt: Mercor uses AI to efficiently match experts with projects at scale.
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0444
   source_url: https://www.micro1.ai/ai-interview-guide
   source_type: vendor
   source_quality: primary
@@ -10740,7 +10763,7 @@ entries:
   excerpt: At micro1, every candidate goes through an AI-powered interview designed to assess real-world
     skills in a fair, fast, and structured way.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0444
+- evidence_id: ev_interview_loops_0445
   source_url: https://www.micro1.ai/ai-interview-guide
   source_type: vendor
   source_quality: primary
@@ -10763,7 +10786,7 @@ entries:
       sha256_of_span: 208504650ab2bb9b0d5a3750213ae1e25c41aa6c4ef6172a8dfb6fcb3bd3bdbf
   excerpt: A conversational interview with our AI recruiter, Zara.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0445
+- evidence_id: ev_interview_loops_0446
   source_url: https://www.micro1.ai/ai-interview-guide
   source_type: vendor
   source_quality: primary
@@ -10786,7 +10809,7 @@ entries:
       sha256_of_span: 3f2dde5778c177b766aede93b709edad1a4a34c9518b954f466b546fea730097
   excerpt: Open-ended technical questions based on your chosen role.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0446
+- evidence_id: ev_interview_loops_0447
   source_url: https://www.micro1.ai/ai-interview-guide
   source_type: vendor
   source_quality: primary
@@ -10809,7 +10832,7 @@ entries:
       sha256_of_span: 5a86dde30165c29cda82b89fcaba6eaf772f8da6b0d1f828e5f595c432edec26
   excerpt: Scenario-based questions to evaluate how you think, problem-solve, and communicate.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0447
+- evidence_id: ev_interview_loops_0448
   source_url: https://www.micro1.ai/ai-interview-guide
   source_type: vendor
   source_quality: primary
@@ -10832,7 +10855,7 @@ entries:
       sha256_of_span: b96d640b0add7c5e846ebe7c70636cd3b3ce4655027c564ea6e3908f8e2e0645
   excerpt: A real-time result indicating whether you meet micro1’s global certification criteria.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0448
+- evidence_id: ev_interview_loops_0449
   source_url: https://www.ilga.gov/Legislation/ILCS/Articles?ActID=4015&ChapterID=68
   source_type: policy
   source_quality: official
@@ -10857,7 +10880,7 @@ entries:
     analysis of the applicant-submitted videos shall do all of the following when considering applicants
     for positions based in Illinois before asking applicants to submit video interviews:'
   rights_status: private_use
-- evidence_id: ev_interview_loops_0449
+- evidence_id: ev_interview_loops_0450
   source_url: https://www.ilga.gov/Legislation/ILCS/Articles?ActID=4015&ChapterID=68
   source_type: policy
   source_quality: official
@@ -10880,7 +10903,7 @@ entries:
       sha256_of_span: 3d635d34386313b7ae7ae10e0196214496b529b39691065858c9e62a5135ccc1
   excerpt: Notify each applicant before the interview that
   rights_status: private_use
-- evidence_id: ev_interview_loops_0450
+- evidence_id: ev_interview_loops_0451
   source_url: https://www.ilga.gov/Legislation/ILCS/Articles?ActID=4015&ChapterID=68
   source_type: policy
   source_quality: official
@@ -10904,7 +10927,7 @@ entries:
   excerpt: artificial intelligence may be used to analyze the applicant's video interview and consider
     the applicant's fitness for the position.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0451
+- evidence_id: ev_interview_loops_0452
   source_url: https://www.ilga.gov/Legislation/ILCS/Articles?ActID=4015&ChapterID=68
   source_type: policy
   source_quality: official
@@ -10928,7 +10951,7 @@ entries:
   excerpt: the interview explaining how the artificial intelligence works and what general types of characteristics
     it uses to evaluate applicants.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0452
+- evidence_id: ev_interview_loops_0453
   source_url: https://www.ilga.gov/Legislation/ILCS/Articles?ActID=4015&ChapterID=68
   source_type: policy
   source_quality: official
@@ -10951,7 +10974,7 @@ entries:
       sha256_of_span: 48a346bff44d5953403c055db143981a4c1488cb6d98d662c2c2b40104a6e317
   excerpt: Obtain, before the interview, consent from the
   rights_status: private_use
-- evidence_id: ev_interview_loops_0453
+- evidence_id: ev_interview_loops_0454
   source_url: https://www.ilga.gov/Legislation/ILCS/Articles?ActID=4015&ChapterID=68
   source_type: policy
   source_quality: official
@@ -10975,7 +10998,7 @@ entries:
   excerpt: applicant to be evaluated by the artificial intelligence program  as described in the information
     provided.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0454
+- evidence_id: ev_interview_loops_0455
   source_url: https://www.ilga.gov/Legislation/ILCS/Articles?ActID=4015&ChapterID=68
   source_type: policy
   source_quality: official
@@ -10999,7 +11022,7 @@ entries:
   excerpt: An employer may not use artificial intelligence to evaluate applicants who have not consented
     to the use of artificial intelligence analysis.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0455
+- evidence_id: ev_interview_loops_0456
   source_url: https://www.ilga.gov/Legislation/ILCS/Articles?ActID=4015&ChapterID=68
   source_type: policy
   source_quality: official
@@ -11022,7 +11045,7 @@ entries:
       sha256_of_span: e43b22f08c518ca976250f8188e2a7c573216c7d0e7ee1ba3827f039650ee94b
   excerpt: '(Source: P.A. 101-260, eff. 1-1-20</font></code><code><font size="2" face="Courier New">.)'
   rights_status: private_use
-- evidence_id: ev_interview_loops_0456
+- evidence_id: ev_interview_loops_0457
   source_url: https://www.ilga.gov/Legislation/ILCS/Articles?ActID=4015&ChapterID=68
   source_type: policy
   source_quality: official
@@ -11046,7 +11069,7 @@ entries:
   excerpt: An employer may not share applicant videos, except with persons whose expertise or technology
     is necessary in order to evaluate an applicant's fitness for a position.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0457
+- evidence_id: ev_interview_loops_0458
   source_url: https://www.ilga.gov/Legislation/ILCS/Articles?ActID=4015&ChapterID=68
   source_type: policy
   source_quality: official
@@ -11071,7 +11094,7 @@ entries:
     delete an applicant's interviews and instruct any other persons who received copies of the applicant
     video interviews to also delete the videos, including all electronically generated backup copies.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0458
+- evidence_id: ev_interview_loops_0459
   source_url: https://www.ilga.gov/Legislation/ILCS/Articles?ActID=4015&ChapterID=68
   source_type: policy
   source_quality: official
@@ -11096,7 +11119,7 @@ entries:
     to determine whether an applicant will be selected for an in-person interview must collect and report
     the following demographic data:'
   rights_status: private_use
-- evidence_id: ev_interview_loops_0459
+- evidence_id: ev_interview_loops_0460
   source_url: https://www.ilga.gov/Legislation/ILCS/Articles?ActID=4015&ChapterID=68
   source_type: policy
   source_quality: official
@@ -11120,7 +11143,7 @@ entries:
   excerpt: The demographic data collected under subsection (a) must be reported to the Department of Commerce
     and Economic Opportunity annually by December 31.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0460
+- evidence_id: ev_interview_loops_0461
   source_url: https://www.ilga.gov/Legislation/ILCS/Articles?ActID=4015&ChapterID=68
   source_type: policy
   source_quality: official
@@ -11146,7 +11169,7 @@ entries:
     New">&nbsp;&nbsp;&nbsp;&nbsp;</font></code></td><td><div align="justify"><code><font size="2" face="Courier
     New">hired
   rights_status: private_use
-- evidence_id: ev_interview_loops_0461
+- evidence_id: ev_interview_loops_0462
   source_url: https://www.ilga.gov/Legislation/ILCS/Articles?ActID=4015&ChapterID=68
   source_type: policy
   source_quality: official
@@ -11170,7 +11193,7 @@ entries:
   excerpt: The Department must analyze the data reported and report to the Governor and General Assembly
     by July 1 of each year whether the data discloses a racial bias in the use of artificial intelligence.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0462
+- evidence_id: ev_interview_loops_0463
   source_url: https://www.ilga.gov/Legislation/ILCS/Articles?ActID=4015&ChapterID=68
   source_type: policy
   source_quality: official
@@ -11193,7 +11216,7 @@ entries:
       sha256_of_span: df18bcb50a3e10ac07f6ad91d464e0dc1a074c4f571795f049fc6d9c2e9e6485
   excerpt: '(Source: P.A. 102-47, eff. 1-1-22</font></code><code><font size="2" face="Courier New">.)'
   rights_status: private_use
-- evidence_id: ev_interview_loops_0463
+- evidence_id: ev_interview_loops_0464
   source_url: https://www.ilga.gov/Documents/legislation/ilcs/documents/077500050K2-102.htm
   source_type: policy
   source_quality: official
@@ -11216,7 +11239,7 @@ entries:
       sha256_of_span: 7592dbc66b7165dcfd12d0d0c87dd89ebaa7d0b19b544d013b5e218508dc00cb
   excerpt: (L) Use of artificial intelligence.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0464
+- evidence_id: ev_interview_loops_0465
   source_url: https://www.ilga.gov/Documents/legislation/ilcs/documents/077500050K2-102.htm
   source_type: policy
   source_quality: official
@@ -11239,7 +11262,7 @@ entries:
       sha256_of_span: 989e241d0e2679c5275ea4b05af07d775cc6505e7f75f21e5e5c025a72cf5a7a
   excerpt: (1) With respect to recruitment, hiring,
   rights_status: private_use
-- evidence_id: ev_interview_loops_0465
+- evidence_id: ev_interview_loops_0466
   source_url: https://www.ilga.gov/Documents/legislation/ilcs/documents/077500050K2-102.htm
   source_type: policy
   source_quality: official
@@ -11264,7 +11287,7 @@ entries:
     to discrimination on the basis of protected classes under this Article or to use zip codes as a proxy
     for protected classes under this Article.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0466
+- evidence_id: ev_interview_loops_0467
   source_url: https://www.ilga.gov/Documents/legislation/ilcs/documents/077500050K2-102.htm
   source_type: policy
   source_quality: official
@@ -11288,7 +11311,7 @@ entries:
   excerpt: an employee that the employer is using artificial intelligence for the purposes described in
     paragraph (1).
   rights_status: private_use
-- evidence_id: ev_interview_loops_0467
+- evidence_id: ev_interview_loops_0468
   source_url: https://www.ilga.gov/Documents/legislation/ilcs/documents/077500050K2-102.htm
   source_type: policy
   source_quality: official
@@ -11312,7 +11335,7 @@ entries:
   excerpt: rules on the circumstances and conditions that require notice, the time period for providing
     notice, and the means for providing notice
   rights_status: private_use
-- evidence_id: ev_interview_loops_0468
+- evidence_id: ev_interview_loops_0469
   source_url: https://www.ilga.gov/Documents/legislation/ilcs/documents/077500050K2-102.htm
   source_type: policy
   source_quality: official
@@ -11335,7 +11358,7 @@ entries:
       sha256_of_span: cdd89a32ace6f7fd342b6cc0b2cd70d4f0f8ef688f47e2f3045800c54356b2ba
   excerpt: 103-804, eff. 1-1-26
   rights_status: private_use
-- evidence_id: ev_interview_loops_0469
+- evidence_id: ev_interview_loops_0470
   source_url: https://www.nyc.gov/site/dca/about/automated-employment-decision-tools.page
   source_type: policy
   source_quality: official
@@ -11361,7 +11384,7 @@ entries:
     has been subject to a bias audit within one year of the use of the tool, information about the bias
     audit is publicly available, and certain notices have been provided to employees or job candidates.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0470
+- evidence_id: ev_interview_loops_0471
   source_url: https://www.nyc.gov/site/dca/about/automated-employment-decision-tools.page
   source_type: policy
   source_quality: official
@@ -11384,7 +11407,7 @@ entries:
       sha256_of_span: db020ae2723b8f7d0b00e714a2084aedbad2846e854b42f973e79db881cf37e9
   excerpt: DCWP will begin enforcement of this law and rule on July 5, 2023.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0471
+- evidence_id: ev_interview_loops_0472
   source_url: https://www.nyc.gov/assets/dca/downloads/pdf/about/DCWP-AEDT-FAQ.pdf
   source_type: policy
   source_quality: official
@@ -11407,7 +11430,7 @@ entries:
       sha256_of_span: 47b80dd9beac59b24c6e83d9728a224062e1904d1ddb4070df5c2a5832d77934
   excerpt: 06/29/2023
   rights_status: private_use
-- evidence_id: ev_interview_loops_0472
+- evidence_id: ev_interview_loops_0473
   source_url: https://www.nyc.gov/assets/dca/downloads/pdf/about/DCWP-AEDT-FAQ.pdf
   source_type: policy
   source_quality: official
@@ -11430,7 +11453,7 @@ entries:
       sha256_of_span: 88a409a0dbf07d8063821c20aa68f707c06e72727e933c9cff27b99b95af797f
   excerpt: Uses machine learning, statistical modeling, data analytics, or artificial intelligence.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0473
+- evidence_id: ev_interview_loops_0474
   source_url: https://www.nyc.gov/assets/dca/downloads/pdf/about/DCWP-AEDT-FAQ.pdf
   source_type: policy
   source_quality: official
@@ -11453,7 +11476,7 @@ entries:
       sha256_of_span: c626fc0d300a2eb006097fb087c728b905a762ab2cb31ea88171d4d1f1470de2
   excerpt: Helps employers and employment agencies make employment decisions.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0474
+- evidence_id: ev_interview_loops_0475
   source_url: https://www.nyc.gov/assets/dca/downloads/pdf/about/DCWP-AEDT-FAQ.pdf
   source_type: policy
   source_quality: official
@@ -11476,7 +11499,7 @@ entries:
       sha256_of_span: e2989f170ad6e077ccf4dc503f27badd923c1b3a91c9ce5d7cacf317678a6cee
   excerpt: Substantially assists or replaces discretionary decision-making.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0475
+- evidence_id: ev_interview_loops_0476
   source_url: https://www.nyc.gov/assets/dca/downloads/pdf/about/DCWP-AEDT-FAQ.pdf
   source_type: policy
   source_quality: official
@@ -11499,7 +11522,7 @@ entries:
       sha256_of_span: 83d3215f5e91bf3f61cb9f8d3ad3e950e00b30e06c0437eeff2eaea4cc8ec1d9
   excerpt: The Law defines employment decision more broadly to include screening.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0476
+- evidence_id: ev_interview_loops_0477
   source_url: https://www.nyc.gov/assets/dca/downloads/pdf/about/DCWP-AEDT-FAQ.pdf
   source_type: policy
   source_quality: official
@@ -11522,7 +11545,7 @@ entries:
       sha256_of_span: af5e9ee29383fe5e7562459e6c5e86da46febe852889b93dfcc5984c842958b8
   excerpt: The job location is an office in NYC, at least part time.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0477
+- evidence_id: ev_interview_loops_0478
   source_url: https://www.nyc.gov/assets/dca/downloads/pdf/about/DCWP-AEDT-FAQ.pdf
   source_type: policy
   source_quality: official
@@ -11550,7 +11573,7 @@ entries:
 
     assess.'
   rights_status: private_use
-- evidence_id: ev_interview_loops_0478
+- evidence_id: ev_interview_loops_0479
   source_url: https://www.nyc.gov/assets/dca/downloads/pdf/about/DCWP-AEDT-FAQ.pdf
   source_type: policy
   source_quality: official
@@ -11573,7 +11596,7 @@ entries:
       sha256_of_span: 9e30fc99c4017adcce0cc8553adb81b474253c5abf033d066a3f2fccbc817b0c
   excerpt: Include in the notice instructions to request a reasonable accommodation under other laws.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0479
+- evidence_id: ev_interview_loops_0480
   source_url: https://www.nyc.gov/assets/dca/downloads/pdf/about/DCWP-AEDT-FAQ.pdf
   source_type: policy
   source_quality: official
@@ -11596,7 +11619,7 @@ entries:
       sha256_of_span: c0ea50bd224dffac3b0b61283d128555d40058b92cac05735e0ce159d1dbbf0c
   excerpt: Provide the notice 10 business days before using an AEDT.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0480
+- evidence_id: ev_interview_loops_0481
   source_url: https://www.nyc.gov/assets/dca/downloads/pdf/about/DCWP-AEDT-FAQ.pdf
   source_type: policy
   source_quality: official
@@ -11621,7 +11644,7 @@ entries:
 
     on the employment section of their website'
   rights_status: private_use
-- evidence_id: ev_interview_loops_0481
+- evidence_id: ev_interview_loops_0482
   source_url: https://www.nyc.gov/assets/dca/downloads/pdf/about/DCWP-AEDT-FAQ.pdf
   source_type: policy
   source_quality: official
@@ -11644,7 +11667,7 @@ entries:
       sha256_of_span: d919e10402b709bf9f3a8df7938db848770ed41669b94d0b6ec03c78aea95aae
   excerpt: A bias audit is an impartial evaluation by an independent auditor.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0482
+- evidence_id: ev_interview_loops_0483
   source_url: https://www.nyc.gov/assets/dca/downloads/pdf/about/DCWP-AEDT-FAQ.pdf
   source_type: policy
   source_quality: official
@@ -11667,7 +11690,7 @@ entries:
       sha256_of_span: 9e803ab0d2884d9518d06cf42cab4058c9fb0d16435af14f1758bbc1adf39881
   excerpt: the impact ratio across sex categories, race/ethnicity categories, and intersectional categories
   rights_status: private_use
-- evidence_id: ev_interview_loops_0483
+- evidence_id: ev_interview_loops_0484
   source_url: https://www.nyc.gov/assets/dca/downloads/pdf/about/DCWP-AEDT-FAQ.pdf
   source_type: policy
   source_quality: official
@@ -11693,7 +11716,7 @@ entries:
 
     require any specific actions based on the results of a bias audit.'
   rights_status: private_use
-- evidence_id: ev_interview_loops_0484
+- evidence_id: ev_interview_loops_0485
   source_url: https://www.nyc.gov/assets/dca/downloads/pdf/about/DCWP-AEDT-FAQ.pdf
   source_type: policy
   source_quality: official
@@ -11716,7 +11739,7 @@ entries:
       sha256_of_span: 4fc21335493047bba52550d397b214054987222ba5db637fac34c98e58942ae3
   excerpt: Do employers and employment agencies have to publicly share the results of a bias audit?
   rights_status: private_use
-- evidence_id: ev_interview_loops_0485
+- evidence_id: ev_interview_loops_0486
   source_url: https://www.nyc.gov/assets/dca/downloads/pdf/about/DCWP-AEDT-FAQ.pdf
   source_type: policy
   source_quality: official
@@ -11739,7 +11762,7 @@ entries:
       sha256_of_span: a999364f19b1c84a767316d19eba2275199f7df1660fb1ceca4be284e44f4f05
   excerpt: A summary of the results of the most recent bias audit.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0486
+- evidence_id: ev_interview_loops_0487
   source_url: https://www.nyc.gov/assets/dca/downloads/pdf/about/DCWP-AEDT-FAQ.pdf
   source_type: policy
   source_quality: official
@@ -11762,7 +11785,7 @@ entries:
       sha256_of_span: 551d65a167b336a97570c1f1ed207f45040c661042b53b8373734863615ed7a8
   excerpt: The vendor that created the AEDT is not responsible for a bias audit of the tool.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0487
+- evidence_id: ev_interview_loops_0488
   source_url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/annex-3
   source_type: policy
   source_quality: official
@@ -11786,7 +11809,7 @@ entries:
   excerpt: AI systems intended to be used for the recruitment or selection of natural persons, in particular
     to place targeted job advertisements, to analyse and filter job applications, and to evaluate candidates;
   rights_status: private_use
-- evidence_id: ev_interview_loops_0488
+- evidence_id: ev_interview_loops_0489
   source_url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-26
   source_type: policy
   source_quality: official
@@ -11810,7 +11833,7 @@ entries:
   excerpt: The text displayed here is based on the </em><a class="Hyperlink SCXW35575263 BCX0" href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727"
     target="_blank"><em>EUR-Lex consolidated version of the AI Act as at 27 July 2026</em></a><em>.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0489
+- evidence_id: ev_interview_loops_0490
   source_url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-113
   source_type: policy
   source_quality: official
@@ -11834,7 +11857,7 @@ entries:
   excerpt: The text displayed here is based on the </em><a class="Hyperlink SCXW35575263 BCX0" href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727"
     target="_blank"><em>EUR-Lex consolidated version of the AI Act as at 27 July 2026</em></a><em>.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0490
+- evidence_id: ev_interview_loops_0491
   source_url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-113
   source_type: policy
   source_quality: official
@@ -11855,12 +11878,24 @@ entries:
       - 71070
       - 71452
       sha256_of_span: b4ad90f182e8773f6fc8e78a15c1431b432d915dafd1685c79bf406d37d07f30
+  - claim_id: claim_cur_eu_art113a_chapter2_exceptions
+    field_path: claims[claim_cur_eu_art113a_chapter2_exceptions].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_750059a79402e928
+      text_path_offset:
+      - 71070
+      - 71452
+      sha256_of_span: b4ad90f182e8773f6fc8e78a15c1431b432d915dafd1685c79bf406d37d07f30
   excerpt: identify passages containing additions or amendments to the </em><a class="Hyperlink SCXW35575263
     BCX0" href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng" target="_blank"><em>original AI Act</em></a><em>
     made by the </em><a class="Hyperlink SCXW35575263 BCX0" href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L_202601744"
     target="_blank"><em>Digital Omnibus on AI
   rights_status: private_use
-- evidence_id: ev_interview_loops_0491
+- evidence_id: ev_interview_loops_0492
   source_url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-113
   source_type: policy
   source_quality: official
@@ -11883,7 +11918,7 @@ entries:
       sha256_of_span: 1977fa0cc941c59610ca0dac3003bd681cd7ff7dc68a41957cf2952b5943e673
   excerpt: 'Section 1: Classification of AI Systems as High-Risk'
   rights_status: private_use
-- evidence_id: ev_interview_loops_0492
+- evidence_id: ev_interview_loops_0493
   source_url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-113
   source_type: policy
   source_quality: official
@@ -11906,7 +11941,7 @@ entries:
       sha256_of_span: ca64c055d2e2944197d2e437f02151335eefc7380d8f055659e78a79f891395c
   excerpt: 'Section 2: Requirements for High-Risk AI Systems'
   rights_status: private_use
-- evidence_id: ev_interview_loops_0493
+- evidence_id: ev_interview_loops_0494
   source_url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-113
   source_type: policy
   source_quality: official
@@ -11929,7 +11964,7 @@ entries:
       sha256_of_span: 6b19dc0264f40c2bd0bb420d6e591de2133a930be2122b3d0c8d5d64d791631f
   excerpt: 'Section 3: Obligations of Providers and Deployers of High-Risk AI Systems and Other Parties'
   rights_status: private_use
-- evidence_id: ev_interview_loops_0494
+- evidence_id: ev_interview_loops_0495
   source_url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-113
   source_type: policy
   source_quality: official
@@ -11950,10 +11985,22 @@ entries:
       - 73175
       - 73278
       sha256_of_span: d325f5ef7d9c132b39f54ee3d1d1c5151d61365e47a945ed446c2e4d6d9174d1
+  - claim_id: claim_cur_eu_art50_application_date
+    field_path: claims[claim_cur_eu_art50_application_date].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_750059a79402e928
+      text_path_offset:
+      - 73175
+      - 73278
+      sha256_of_span: d325f5ef7d9c132b39f54ee3d1d1c5151d61365e47a945ed446c2e4d6d9174d1
   excerpt: 'Chapter&nbsp;III, Sections&nbsp;1, 2, and 3, with the exception of Article&nbsp;6(5), shall
     apply from:'
   rights_status: private_use
-- evidence_id: ev_interview_loops_0495
+- evidence_id: ev_interview_loops_0496
   source_url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-113
   source_type: policy
   source_quality: official
@@ -11986,10 +12033,34 @@ entries:
       - 73435
       - 73555
       sha256_of_span: 4cb32e2a64b90414b127f90a1f0ae56e8d0a097e82fa01c75ef2a56e4d47b31f
+  - claim_id: claim_cur_eu_art50_application_date
+    field_path: claims[claim_cur_eu_art50_application_date].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_750059a79402e928
+      text_path_offset:
+      - 73435
+      - 73555
+      sha256_of_span: 4cb32e2a64b90414b127f90a1f0ae56e8d0a097e82fa01c75ef2a56e4d47b31f
+  - claim_id: claim_cur_eu_art111_2_legacy_high_risk
+    field_path: claims[claim_cur_eu_art111_2_legacy_high_risk].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_750059a79402e928
+      text_path_offset:
+      - 73435
+      - 73555
+      sha256_of_span: 4cb32e2a64b90414b127f90a1f0ae56e8d0a097e82fa01c75ef2a56e4d47b31f
   excerpt: 2&nbsp;December 2027 as regards AI systems classified as high-risk pursuant to Article&nbsp;6(2)
     and Annex&nbsp;III; and
   rights_status: private_use
-- evidence_id: ev_interview_loops_0496
+- evidence_id: ev_interview_loops_0497
   source_url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-113
   source_type: policy
   source_quality: official
@@ -12024,7 +12095,7 @@ entries:
       sha256_of_span: cc9c0b29ec327dd2589a4f53a31e35e3af337fb48e9fcd100732ea3be05be163
   excerpt: Chapters&nbsp;I&nbsp;and II shall apply from 2&nbsp;February 2025
   rights_status: private_use
-- evidence_id: ev_interview_loops_0497
+- evidence_id: ev_interview_loops_0498
   source_url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-26
   source_type: policy
   source_quality: official
@@ -12049,7 +12120,7 @@ entries:
     are employers shall inform workers’ representatives and the affected workers that they will be subject
     to the use of the high-risk AI system.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0498
+- evidence_id: ev_interview_loops_0499
   source_url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-26
   source_type: policy
   source_quality: official
@@ -12074,7 +12145,7 @@ entries:
     making decisions related to natural persons shall inform the natural persons that they are subject
     to the use of the high-risk AI system
   rights_status: private_use
-- evidence_id: ev_interview_loops_0499
+- evidence_id: ev_interview_loops_0500
   source_url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-5
   source_type: policy
   source_quality: official
@@ -12100,7 +12171,7 @@ entries:
     except where the use of the AI system is intended to be put in place or into the market for medical
     or safety reasons;
   rights_status: private_use
-- evidence_id: ev_interview_loops_0500
+- evidence_id: ev_interview_loops_0501
   source_url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-86
   source_type: policy
   source_quality: official
@@ -12125,7 +12196,7 @@ entries:
     output from a high-risk AI system listed in Annex III, with the exception of systems listed under
     point 2 thereof
   rights_status: private_use
-- evidence_id: ev_interview_loops_0501
+- evidence_id: ev_interview_loops_0502
   source_url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-86
   source_type: policy
   source_quality: official
@@ -12149,7 +12220,7 @@ entries:
   excerpt: and which produces legal effects or similarly significantly affects that person in a way that
     they consider to have an adverse impact on their health, safety or fundamental rights
   rights_status: private_use
-- evidence_id: ev_interview_loops_0502
+- evidence_id: ev_interview_loops_0503
   source_url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-86
   source_type: policy
   source_quality: official
@@ -12173,7 +12244,7 @@ entries:
   excerpt: shall have the right to obtain from the deployer clear and meaningful explanations of the role
     of the AI system in the decision-making procedure and the main elements of the decision taken
   rights_status: private_use
-- evidence_id: ev_interview_loops_0503
+- evidence_id: ev_interview_loops_0504
   source_url: https://karat.com/engineering-interview-trends-2026/
   source_type: vendor
   source_quality: primary
@@ -12198,7 +12269,7 @@ entries:
     leaders across the U.S., India, and China</a> to understand how organizations are addressing this
     shift.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0504
+- evidence_id: ev_interview_loops_0505
   source_url: https://karat.com/engineering-interview-trends-2026/
   source_type: vendor
   source_quality: primary
@@ -12221,7 +12292,7 @@ entries:
       sha256_of_span: 3099a2b283b81f9926471224f92d1ea739f34f5546071141b75b4357e6389048
   excerpt: We found that <strong>over half (62%) of organizations still prohibit AI use in technical interviews</strong>.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0505
+- evidence_id: ev_interview_loops_0506
   source_url: https://connect.karat.com/hubfs/2025-2026-AI-Workforce-Transformation-Report.pdf
   source_type: vendor
   source_quality: primary
@@ -12246,7 +12317,7 @@ entries:
 
     across the U.S., India, and China reveal:'
   rights_status: private_use
-- evidence_id: ev_interview_loops_0506
+- evidence_id: ev_interview_loops_0507
   source_url: https://connect.karat.com/hubfs/2025-2026-AI-Workforce-Transformation-Report.pdf
   source_type: vendor
   source_quality: primary
@@ -12271,7 +12342,7 @@ entries:
 
     candidates to use AI in interviews.'
   rights_status: private_use
-- evidence_id: ev_interview_loops_0507
+- evidence_id: ev_interview_loops_0508
   source_url: https://karat.com/engineering-interview-trends-2026/
   source_type: vendor
   source_quality: primary
@@ -12295,7 +12366,7 @@ entries:
   excerpt: tech leaders estimate that <strong>over half of candidates use AI despite being instructed
     not to
   rights_status: private_use
-- evidence_id: ev_interview_loops_0508
+- evidence_id: ev_interview_loops_0509
   source_url: https://connect.karat.com/hubfs/2025-2026-AI-Workforce-Transformation-Report.pdf
   source_type: vendor
   source_quality: primary
@@ -12320,7 +12391,7 @@ entries:
 
     using AI despite being instructed not to.'
   rights_status: private_use
-- evidence_id: ev_interview_loops_0509
+- evidence_id: ev_interview_loops_0510
   source_url: https://karat.com/engineering-interview-trends-2026/
   source_type: vendor
   source_quality: primary
@@ -12343,7 +12414,7 @@ entries:
       sha256_of_span: 93d85630161ebb5d7d82cb69a7674beda35a5ae7e981d4928b6b9a465f422f91
   excerpt: Our data found that <strong>71% of leaders say AI is making technical skills harder to assess</strong>.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0510
+- evidence_id: ev_interview_loops_0511
   source_url: https://connect.karat.com/hubfs/2025-AI-Workforce-Transformation-Highlights.pdf
   source_type: vendor
   source_quality: primary
@@ -12366,7 +12437,7 @@ entries:
       sha256_of_span: 3e145bb30cea160b7d6597b1d2626223d9f263ffa517405df2e76238977a2f69
   excerpt: Karat’s latest survey of 400 senior engineering leaders
   rights_status: private_use
-- evidence_id: ev_interview_loops_0511
+- evidence_id: ev_interview_loops_0512
   source_url: https://connect.karat.com/hubfs/2025-AI-Workforce-Transformation-Highlights.pdf
   source_type: vendor
   source_quality: primary
@@ -12389,7 +12460,7 @@ entries:
       sha256_of_span: 7a0c68717c090db43e9dfbfde2354bd9c986a9b921957e536523cf8393418d13
   excerpt: 'Human + AI: 33% of organizations'
   rights_status: private_use
-- evidence_id: ev_interview_loops_0512
+- evidence_id: ev_interview_loops_0513
   source_url: https://connect.karat.com/hubfs/2025-AI-Workforce-Transformation-Highlights.pdf
   source_type: vendor
   source_quality: primary
@@ -12412,7 +12483,7 @@ entries:
       sha256_of_span: f7bfc4d0fbe58809415bde3c59e1a79cfbefd80bf11e51a2d404686975c7bcf9
   excerpt: 'Human-only: 45% of organizations'
   rights_status: private_use
-- evidence_id: ev_interview_loops_0513
+- evidence_id: ev_interview_loops_0514
   source_url: https://connect.karat.com/hubfs/2025-AI-Workforce-Transformation-Highlights.pdf
   source_type: vendor
   source_quality: primary
@@ -12435,7 +12506,7 @@ entries:
       sha256_of_span: 72e8d6035087b161f6719f88e23025e72793388bcbf15a4cdfd9b512bfd035ca
   excerpt: using live interviews where AI use is
   rights_status: private_use
-- evidence_id: ev_interview_loops_0514
+- evidence_id: ev_interview_loops_0515
   source_url: https://connect.karat.com/hubfs/2025-AI-Workforce-Transformation-Highlights.pdf
   source_type: vendor
   source_quality: primary
@@ -12458,7 +12529,7 @@ entries:
       sha256_of_span: dd00cd00e021836bde768ec7b412534a4cf4a901cf48a785a05e0a262f4ee294
   excerpt: 'Non-human: 22% of organizations in'
   rights_status: private_use
-- evidence_id: ev_interview_loops_0515
+- evidence_id: ev_interview_loops_0516
   source_url: https://connect.karat.com/hubfs/2025-AI-Workforce-Transformation-Highlights.pdf
   source_type: vendor
   source_quality: primary
@@ -12481,7 +12552,7 @@ entries:
       sha256_of_span: 8debeaf44cf0a0dbac4ba0a1320456057b4642daa33bbb8d627a7d2bed8ba52f
   excerpt: code tests and take home projects that
   rights_status: private_use
-- evidence_id: ev_interview_loops_0516
+- evidence_id: ev_interview_loops_0517
   source_url: https://connect.karat.com/hubfs/2025-AI-Workforce-Transformation-Highlights.pdf
   source_type: vendor
   source_quality: primary
@@ -12504,7 +12575,7 @@ entries:
       sha256_of_span: 83a7b08b48224c12853d39504ca89467169f3906950a9ef6c3c44498f1e4e368
   excerpt: do not include human interviewers
   rights_status: private_use
-- evidence_id: ev_interview_loops_0517
+- evidence_id: ev_interview_loops_0518
   source_url: https://connect.karat.com/hubfs/2025-2026-AI-Workforce-Transformation-Report.pdf
   source_type: vendor
   source_quality: primary
@@ -12527,7 +12598,7 @@ entries:
       sha256_of_span: f2692ff5c5bc8e2adca471f13ab5e5e3e778dc2835abb3e81fa7f3683618a9e4
   excerpt: 'Human + AI: 33% of Human-only: 45% of Non-human: 22% of'
   rights_status: private_use
-- evidence_id: ev_interview_loops_0518
+- evidence_id: ev_interview_loops_0519
   source_url: https://karat.com/engineering-interview-trends-2026/
   source_type: vendor
   source_quality: primary
@@ -12551,7 +12622,7 @@ entries:
   excerpt: Human + AI interviews</a> combine a live interviewer with an environment where candidates are
     allowed and expected to use AI tools.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0519
+- evidence_id: ev_interview_loops_0520
   source_url: https://karat.com/engineering-interview-trends-2026/
   source_type: vendor
   source_quality: primary
@@ -12575,7 +12646,7 @@ entries:
   excerpt: Chinese companies are nearly 2x more likely to allow AI in live interviews</strong>, and less
     likely to use take-home projects and automated tests.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0520
+- evidence_id: ev_interview_loops_0521
   source_url: https://karat.com/engineering-interview-trends-2026/
   source_type: vendor
   source_quality: primary
@@ -12599,7 +12670,7 @@ entries:
   excerpt: As the <strong>hiring signal from take-home projects and automated tests degrades the fastest
     </strong>under AI, live interviews are now more valuable
   rights_status: private_use
-- evidence_id: ev_interview_loops_0521
+- evidence_id: ev_interview_loops_0522
   source_url: https://karat.com/technical-interviews-ai-era/
   source_type: vendor
   source_quality: primary
@@ -12622,7 +12693,7 @@ entries:
       sha256_of_span: 390dd7cabfe628d70086dfae3fa7f88988c6623f189ba661fe18d41fd6ca94fb
   excerpt: we’ve seen a five-fold increase in cheating detection rates</a> over the past two years.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0522
+- evidence_id: ev_interview_loops_0523
   source_url: https://coderpad.io/survey-reports/coderpad-state-of-tech-hiring-2026/
   source_type: vendor
   source_quality: primary
@@ -12645,7 +12716,7 @@ entries:
       sha256_of_span: 742f8a15d07b7d789511c67ca5601bb43473f24961e3ab17c9fb6f251d780f54
   excerpt: For the ninth consecutive year, CoderPad has surveyed the developer and recruiter communities
   rights_status: private_use
-- evidence_id: ev_interview_loops_0523
+- evidence_id: ev_interview_loops_0524
   source_url: https://coderpad.io/survey-reports/coderpad-state-of-tech-hiring-2026/
   source_type: vendor
   source_quality: primary
@@ -12669,7 +12740,7 @@ entries:
   excerpt: The State of Tech Hiring survey for 2026 collected responses from approximately 650 participants
     globally across two key stakeholders in the technical hiring process
   rights_status: private_use
-- evidence_id: ev_interview_loops_0524
+- evidence_id: ev_interview_loops_0525
   source_url: https://coderpad.io/survey-reports/coderpad-state-of-tech-hiring-2026/
   source_type: vendor
   source_quality: primary
@@ -12692,7 +12763,7 @@ entries:
       sha256_of_span: f6eaa6675092505f59e2df6942d8e45aae01de0465ef29da7ad6ad6f603e4193
   excerpt: 'We asked recruiters and hiring leaders: <em>is AI allowed during your interviews and assessments?'
   rights_status: private_use
-- evidence_id: ev_interview_loops_0525
+- evidence_id: ev_interview_loops_0526
   source_url: https://coderpad.io/survey-reports/coderpad-state-of-tech-hiring-2026/
   source_type: vendor
   source_quality: primary
@@ -12715,7 +12786,7 @@ entries:
       sha256_of_span: cd03ecdcdfabb1c9e630ee33a8ea7937f1fc8de1276b9fe9601869ee43abea67
   excerpt: 34% ban AI entirely
   rights_status: private_use
-- evidence_id: ev_interview_loops_0526
+- evidence_id: ev_interview_loops_0527
   source_url: https://coderpad.io/survey-reports/coderpad-state-of-tech-hiring-2026/
   source_type: vendor
   source_quality: primary
@@ -12738,7 +12809,7 @@ entries:
       sha256_of_span: 7b3b5e61b4923caa41382afebc150b6cb5f4f7a8179c330b2c300ad7f0239a00
   excerpt: Allowed with constraints</td><td>29%
   rights_status: private_use
-- evidence_id: ev_interview_loops_0527
+- evidence_id: ev_interview_loops_0528
   source_url: https://coderpad.io/survey-reports/coderpad-state-of-tech-hiring-2026/
   source_type: vendor
   source_quality: primary
@@ -12761,7 +12832,7 @@ entries:
       sha256_of_span: d55691cf8b5f4ca7d12d543093fa44e86487b86bc55ec7ec7ec9036ae085f584
   excerpt: Allowed broadly</td><td>17%
   rights_status: private_use
-- evidence_id: ev_interview_loops_0528
+- evidence_id: ev_interview_loops_0529
   source_url: https://coderpad.io/survey-reports/coderpad-state-of-tech-hiring-2026/
   source_type: vendor
   source_quality: primary
@@ -12784,7 +12855,7 @@ entries:
       sha256_of_span: 25b6da6a69589df553adacc9baf533cb1cc42070a11d1faf4d6ef11a890475bb
   excerpt: 46% allow it (broadly or with constraints)
   rights_status: private_use
-- evidence_id: ev_interview_loops_0529
+- evidence_id: ev_interview_loops_0530
   source_url: https://coderpad.io/survey-reports/coderpad-state-of-tech-hiring-2026/
   source_type: vendor
   source_quality: primary
@@ -12807,7 +12878,7 @@ entries:
       sha256_of_span: 86fd5da8b274ddf93e34b81c7e42a7ca8c6d8366f5b5bd699ecfbf99a3d67d2b
   excerpt: 20% decide case by case
   rights_status: private_use
-- evidence_id: ev_interview_loops_0530
+- evidence_id: ev_interview_loops_0531
   source_url: https://coderpad.io/survey-reports/coderpad-state-of-tech-hiring-2026/
   source_type: vendor
   source_quality: primary
@@ -12830,7 +12901,7 @@ entries:
       sha256_of_span: 7da976c0292b8210e69c706088ae71d680c62fea75033a1f0dfc55d71fd37aaf
   excerpt: Cheating remains a chief concern among technical recruiters
   rights_status: private_use
-- evidence_id: ev_interview_loops_0531
+- evidence_id: ev_interview_loops_0532
   source_url: https://coderpad.io/survey-reports/coderpad-state-of-tech-hiring-2026/
   source_type: vendor
   source_quality: primary
@@ -12853,7 +12924,7 @@ entries:
       sha256_of_span: 685cfe2135149fe1f9b5e6cb1368a51b34456cd7becb18a4b72921007df35dc4
   excerpt: What is your top cheating concern in 2026?
   rights_status: private_use
-- evidence_id: ev_interview_loops_0532
+- evidence_id: ev_interview_loops_0533
   source_url: https://coderpad.io/survey-reports/coderpad-state-of-tech-hiring-2026/
   source_type: vendor
   source_quality: primary
@@ -12876,7 +12947,7 @@ entries:
       sha256_of_span: c959b9902c61e28ebab61ea33d2d5ec3eae8f5306c46722530bf771ca5e84942
   excerpt: Agent-generated solutions</td><td>52%
   rights_status: private_use
-- evidence_id: ev_interview_loops_0533
+- evidence_id: ev_interview_loops_0534
   source_url: https://coderpad.io/survey-reports/coderpad-state-of-tech-hiring-2026/
   source_type: vendor
   source_quality: primary
@@ -12899,7 +12970,7 @@ entries:
       sha256_of_span: 3ddcb2068b7b3e1dd379989e7561a5fea666ca365f6715788885e95a82d962db
   excerpt: Identity fraud</td><td>20%
   rights_status: private_use
-- evidence_id: ev_interview_loops_0534
+- evidence_id: ev_interview_loops_0535
   source_url: https://coderpad.io/survey-reports/coderpad-state-of-tech-hiring-2026/
   source_type: vendor
   source_quality: primary
@@ -12923,7 +12994,7 @@ entries:
   excerpt: AI-generated solutions weren’t a category in our last survey. Now, they’re the top concern
     among technical recruiters.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0535
+- evidence_id: ev_interview_loops_0536
   source_url: https://coderpad.io/survey-reports/coderpad-state-of-tech-hiring-2026/
   source_type: vendor
   source_quality: primary
@@ -12946,7 +13017,7 @@ entries:
       sha256_of_span: 1b76939078621d32fbf8f8b5b2b2f5d4eac0b637b9eda18df8a6b1c69b16b592
   excerpt: If AI is allowed, which signals prove real skill?
   rights_status: private_use
-- evidence_id: ev_interview_loops_0536
+- evidence_id: ev_interview_loops_0537
   source_url: https://coderpad.io/survey-reports/coderpad-state-of-tech-hiring-2026/
   source_type: vendor
   source_quality: primary
@@ -12969,7 +13040,7 @@ entries:
       sha256_of_span: 23262a2a2aa8739255b366cd84b58f4f7d2fb4c61a862b836ecd987342529ff3
   excerpt: Our survey results reveal the signals hiring leaders are seeking
   rights_status: private_use
-- evidence_id: ev_interview_loops_0537
+- evidence_id: ev_interview_loops_0538
   source_url: https://coderpad.io/survey-reports/coderpad-state-of-tech-hiring-2026/
   source_type: vendor
   source_quality: primary
@@ -12992,7 +13063,7 @@ entries:
       sha256_of_span: d8298702032616f9b256b50a4d06cfce593128669c2d92a6d28831cb2529f4ae
   excerpt: Catches &amp; fixes AI mistakes</td><td>66%
   rights_status: private_use
-- evidence_id: ev_interview_loops_0538
+- evidence_id: ev_interview_loops_0539
   source_url: https://coderpad.io/survey-reports/coderpad-state-of-tech-hiring-2026/
   source_type: vendor
   source_quality: primary
@@ -13015,7 +13086,7 @@ entries:
       sha256_of_span: 3e97582cb0fd503e4999ca4d62bdba67d1d1e68f9e82323f79dc040c9984b170
   excerpt: Explains trade-offs and correctness</td><td>56%
   rights_status: private_use
-- evidence_id: ev_interview_loops_0539
+- evidence_id: ev_interview_loops_0540
   source_url: https://coderpad.io/survey-reports/coderpad-state-of-tech-hiring-2026/
   source_type: vendor
   source_quality: primary
@@ -13038,7 +13109,7 @@ entries:
       sha256_of_span: 0e8121a8ee06579522814aa14b8944e05e691d37366dbe88695d272d731b52d3
   excerpt: Which assessment formats best reflect on-the-job ability?
   rights_status: private_use
-- evidence_id: ev_interview_loops_0540
+- evidence_id: ev_interview_loops_0541
   source_url: https://coderpad.io/survey-reports/coderpad-state-of-tech-hiring-2026/
   source_type: vendor
   source_quality: primary
@@ -13061,7 +13132,7 @@ entries:
       sha256_of_span: 5d9d5f9c85198843bc5c8eec78470cb89a757181f3f0ed9ff38479a6260b0632
   excerpt: Developers</td><td>Recruiters
   rights_status: private_use
-- evidence_id: ev_interview_loops_0541
+- evidence_id: ev_interview_loops_0542
   source_url: https://coderpad.io/survey-reports/coderpad-state-of-tech-hiring-2026/
   source_type: vendor
   source_quality: primary
@@ -13084,7 +13155,7 @@ entries:
       sha256_of_span: d4e15e9d10d0f58b53fceb674fc1fdf6d8a17475bc7747c83da28d463e808ec2
   excerpt: Technical discussion</td><td>56%</td><td>60%
   rights_status: private_use
-- evidence_id: ev_interview_loops_0542
+- evidence_id: ev_interview_loops_0543
   source_url: https://coderpad.io/survey-reports/coderpad-state-of-tech-hiring-2026/
   source_type: vendor
   source_quality: primary
@@ -13107,7 +13178,7 @@ entries:
       sha256_of_span: 0009dd72148e625883eb541e75603958a59c1b76c6f1e8b8e1a73953c6a45aca
   excerpt: Live coding interviews</td><td>43%</td><td>60%
   rights_status: private_use
-- evidence_id: ev_interview_loops_0543
+- evidence_id: ev_interview_loops_0544
   source_url: https://coderpad.io/survey-reports/coderpad-state-of-tech-hiring-2026/
   source_type: vendor
   source_quality: primary
@@ -13130,7 +13201,7 @@ entries:
       sha256_of_span: cca9e52c1bc47a9fdcf068685c8539f0805f6ed4c175b01fc9c18d2d92fb88f9
   excerpt: Work sample tests / Take-home projects</td><td>33%</td><td>12%
   rights_status: private_use
-- evidence_id: ev_interview_loops_0544
+- evidence_id: ev_interview_loops_0545
   source_url: https://coderpad.io/survey-reports/coderpad-state-of-tech-hiring-2026/
   source_type: vendor
   source_quality: primary
@@ -13154,7 +13225,7 @@ entries:
   excerpt: We asked recruiters about the types of technical assessments they’re conducting, and what they
     include.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0545
+- evidence_id: ev_interview_loops_0546
   source_url: https://coderpad.io/survey-reports/coderpad-state-of-tech-hiring-2026/
   source_type: vendor
   source_quality: primary
@@ -13177,7 +13248,7 @@ entries:
       sha256_of_span: 9e337fdd2be39893fc4e99d23860a2041a56476169eccdf3ca6b29f88132dbaa
   excerpt: What types of exercises are included in your technical tests or live coding interviews?
   rights_status: private_use
-- evidence_id: ev_interview_loops_0546
+- evidence_id: ev_interview_loops_0547
   source_url: https://coderpad.io/survey-reports/coderpad-state-of-tech-hiring-2026/
   source_type: vendor
   source_quality: primary
@@ -13200,7 +13271,7 @@ entries:
       sha256_of_span: e200004a4cd58f685b79fb3eb7aeb9f45551c6a836e9aa3bdf2faec250ca92f4
   excerpt: Algorithmic questions</td><td>43%
   rights_status: private_use
-- evidence_id: ev_interview_loops_0547
+- evidence_id: ev_interview_loops_0548
   source_url: https://coderpad.io/survey-reports/coderpad-state-of-tech-hiring-2026/
   source_type: vendor
   source_quality: primary
@@ -13223,7 +13294,7 @@ entries:
       sha256_of_span: cd20c99681de8bc2f353f8505027e45a58c0261b34bb3081d51ccbd3c64e1796
   excerpt: Real-world scenario simulations</td><td>38%
   rights_status: private_use
-- evidence_id: ev_interview_loops_0548
+- evidence_id: ev_interview_loops_0549
   source_url: https://coderpad.io/survey-reports/coderpad-state-of-tech-hiring-2026/
   source_type: vendor
   source_quality: primary
@@ -13246,7 +13317,7 @@ entries:
       sha256_of_span: 1480d88c0f52ad50b4730f3fa18997b182c4b7d1b78c6102ea6cbb3f9c151f18
   excerpt: System design problems</td><td>38%
   rights_status: private_use
-- evidence_id: ev_interview_loops_0549
+- evidence_id: ev_interview_loops_0550
   source_url: https://coderpad.io/survey-reports/coderpad-state-of-tech-hiring-2026/
   source_type: vendor
   source_quality: primary
@@ -13269,7 +13340,7 @@ entries:
       sha256_of_span: 30430c45420a79351a763068aced6fae94981759484c1738fecca8098b44e6ce
   excerpt: Pair-programming sessions</td><td>30%
   rights_status: private_use
-- evidence_id: ev_interview_loops_0550
+- evidence_id: ev_interview_loops_0551
   source_url: https://coderpad.io/survey-reports/coderpad-state-of-tech-hiring-2026/
   source_type: vendor
   source_quality: primary
@@ -13292,7 +13363,7 @@ entries:
       sha256_of_span: 66b3833a5d3425cc0957f87f25e1b7830b72dde9173ba756693eb6f8b68fba78
   excerpt: '4. Recruiters &#038; Hiring Teams: Outlook for 2026'
   rights_status: private_use
-- evidence_id: ev_interview_loops_0551
+- evidence_id: ev_interview_loops_0552
   source_url: https://coderpad.io/survey-reports/coderpad-state-of-tech-hiring-2026/
   source_type: vendor
   source_quality: primary
@@ -13315,7 +13386,7 @@ entries:
       sha256_of_span: 63c41255218ab9bc9ca94ee0aa9e6001d45ce09d198f0bb843c4400612c50e71
   excerpt: Which AI-oriented roles are you hiring for in 2026?
   rights_status: private_use
-- evidence_id: ev_interview_loops_0552
+- evidence_id: ev_interview_loops_0553
   source_url: https://coderpad.io/survey-reports/coderpad-state-of-tech-hiring-2026/
   source_type: vendor
   source_quality: primary
@@ -13338,7 +13409,7 @@ entries:
       sha256_of_span: f07de6a877202bde0cf9eb1653df7a25cd5205ea290b42477bc505b9ba2fa7d8
   excerpt: AI platform engineer</td><td>40%
   rights_status: private_use
-- evidence_id: ev_interview_loops_0553
+- evidence_id: ev_interview_loops_0554
   source_url: https://coderpad.io/survey-reports/coderpad-state-of-tech-hiring-2026/
   source_type: vendor
   source_quality: primary
@@ -13361,7 +13432,7 @@ entries:
       sha256_of_span: 958a3dba346d27781dc3a520bd11f1c3f42fc03bdd69b9ffbf7cd1da7eb88745
   excerpt: LLM apps engineer</td><td>22%
   rights_status: private_use
-- evidence_id: ev_interview_loops_0554
+- evidence_id: ev_interview_loops_0555
   source_url: https://coderpad.io/survey-reports/coderpad-state-of-tech-hiring-2026/
   source_type: vendor
   source_quality: primary
@@ -13384,7 +13455,7 @@ entries:
       sha256_of_span: d2dbd6e4c92667c907e0b864c9fe5107649ede434d30ffcc151129e2e9da3541
   excerpt: Evaluation engineer</td><td>7%
   rights_status: private_use
-- evidence_id: ev_interview_loops_0555
+- evidence_id: ev_interview_loops_0556
   source_url: https://coderpad.io/survey-reports/coderpad-state-of-tech-hiring-2026/
   source_type: vendor
   source_quality: primary
@@ -13407,7 +13478,7 @@ entries:
       sha256_of_span: 00ef6fd6920f3340647cf394dad16b71c436e888c1ddc64f9bb79133ee113d14
   excerpt: Which positions do you think you’ll struggle to recruit for in 2026?
   rights_status: private_use
-- evidence_id: ev_interview_loops_0556
+- evidence_id: ev_interview_loops_0557
   source_url: https://coderpad.io/survey-reports/coderpad-state-of-tech-hiring-2026/
   source_type: vendor
   source_quality: primary
@@ -13430,7 +13501,7 @@ entries:
       sha256_of_span: 047590fc99f0b7424d0d6aebe1ddb035ddc30527688041fe57b757a239aaf819
   excerpt: AI/Machine learning specialist</td><td>26%
   rights_status: private_use
-- evidence_id: ev_interview_loops_0557
+- evidence_id: ev_interview_loops_0558
   source_url: https://coderpad.io/survey-reports/coderpad-state-of-tech-hiring-2026/
   source_type: vendor
   source_quality: primary
@@ -13454,7 +13525,7 @@ entries:
   excerpt: The toughest roles to fill in 2026 are fairly universal, with AI/ML specialists and full-stack
     developers taking the top spots.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0558
+- evidence_id: ev_interview_loops_0559
   source_url: https://www.greenhouse.com/blog/2026-candidate-ai-interview-report
   source_type: vendor
   source_quality: primary
@@ -13477,7 +13548,7 @@ entries:
       sha256_of_span: 6c9b9784a8324570656f74e1c234c9f09f512ed3a9233ace642fec97322fdf79
   excerpt: nearly two-thirds of US job seekers (63%) say they’ve already experienced one.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0559
+- evidence_id: ev_interview_loops_0560
   source_url: https://www.greenhouse.com/blog/2026-candidate-ai-interview-report
   source_type: vendor
   source_quality: primary
@@ -13500,7 +13571,7 @@ entries:
       sha256_of_span: 0242b671d8177e1fb478c93aad38867096f0cef6b463cfe8e3df7adf7a7abee4
   excerpt: based on a survey of 2,950 job seekers across the US, UK, Ireland, Germany and Australia
   rights_status: private_use
-- evidence_id: ev_interview_loops_0560
+- evidence_id: ev_interview_loops_0561
   source_url: https://www.greenhouse.com/newsroom/63-of-job-seekers-have-faced-an-ai-interview-most-havent-had-a-good-one-yet
   source_type: vendor
   source_quality: primary
@@ -13523,7 +13594,7 @@ entries:
       sha256_of_span: 9e888b07c0e4f1ce79956ede4a2f728cd90b46ca9ce9a1784a1e17cdf2bb4cc4
   excerpt: NEW YORK, May 1, 2026
   rights_status: private_use
-- evidence_id: ev_interview_loops_0561
+- evidence_id: ev_interview_loops_0562
   source_url: https://www.greenhouse.com/newsroom/63-of-job-seekers-have-faced-an-ai-interview-most-havent-had-a-good-one-yet
   source_type: vendor
   source_quality: primary
@@ -13547,7 +13618,7 @@ entries:
   excerpt: Greenhouse conducted a multi-market survey of 2,950 candidates, including 1,200 U.S.-based
     workers, with additional respondents from the United Kingdom, Germany, Australia, and Ireland.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0562
+- evidence_id: ev_interview_loops_0563
   source_url: https://www.greenhouse.com/newsroom/63-of-job-seekers-have-faced-an-ai-interview-most-havent-had-a-good-one-yet
   source_type: vendor
   source_quality: primary
@@ -13570,7 +13641,7 @@ entries:
       sha256_of_span: 655ad3d8a14d2a38eed2357cc21d91e13aac942d26b2b4543017ad59da3527fb
   excerpt: Unless otherwise noted, all findings cited in this release reflect U.S. respondents (n=1,200).
   rights_status: private_use
-- evidence_id: ev_interview_loops_0563
+- evidence_id: ev_interview_loops_0564
   source_url: https://www.greenhouse.com/blog/2026-candidate-ai-interview-report
   source_type: vendor
   source_quality: primary
@@ -13594,7 +13665,7 @@ entries:
   excerpt: 38% of US candidates have already withdrawn from a hiring process because it included an AI
     interview, and another 12% say they would if required.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0564
+- evidence_id: ev_interview_loops_0565
   source_url: https://www.greenhouse.com/blog/2026-candidate-ai-interview-report
   source_type: vendor
   source_quality: primary
@@ -13618,7 +13689,7 @@ entries:
   excerpt: The top reasons US candidates abandon a process are pre-recorded video interviews scored by
     AI with no human present (33%)
   rights_status: private_use
-- evidence_id: ev_interview_loops_0565
+- evidence_id: ev_interview_loops_0566
   source_url: https://www.greenhouse.com/blog/2026-candidate-ai-interview-report
   source_type: vendor
   source_quality: primary
@@ -13642,7 +13713,7 @@ entries:
   excerpt: Among US candidates who experienced AI evaluation, 70% say AI wasn’t clearly disclosed before
     their most recent AI interview.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0566
+- evidence_id: ev_interview_loops_0567
   source_url: https://www.greenhouse.com/blog/2026-candidate-ai-interview-report
   source_type: vendor
   source_quality: primary
@@ -13665,7 +13736,7 @@ entries:
       sha256_of_span: d6b9360ac6fc533af0a7dc69bf0dd63d1159728faa20c6b49c63c13bf54b7984
   excerpt: For one in five, they only found out once the interview started.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0567
+- evidence_id: ev_interview_loops_0568
   source_url: https://www.greenhouse.com/blog/2026-candidate-ai-interview-report
   source_type: vendor
   source_quality: primary
@@ -13688,7 +13759,7 @@ entries:
       sha256_of_span: c74ffec54f6bbbc173e278c0b8ba9444f2f9e5270d4f0fefc30cc7adf1e6077c
   excerpt: 46% of US candidates want the option to request a human interview instead.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0568
+- evidence_id: ev_interview_loops_0569
   source_url: https://www.greenhouse.com/newsroom/nine-in-ten-employers-believe-theyve-turned-away-real-candidates-as-ai-floods-job-applications
   source_type: vendor
   source_quality: primary
@@ -13711,7 +13782,7 @@ entries:
       sha256_of_span: 0d3466f1e65c510b7af23fefb2e70fdb08d9752c9ca52516540b9dd91a1bab65
   excerpt: November 19, 2026
   rights_status: private_use
-- evidence_id: ev_interview_loops_0569
+- evidence_id: ev_interview_loops_0570
   source_url: https://www.greenhouse.com/newsroom/nine-in-ten-employers-believe-theyve-turned-away-real-candidates-as-ai-floods-job-applications
   source_type: vendor
   source_quality: primary
@@ -13736,7 +13807,7 @@ entries:
     568 in the U.S., plus respondents from the United Kingdom, Germany, Australia, and Ireland between
     September 24 and October 12.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0570
+- evidence_id: ev_interview_loops_0571
   source_url: https://www.greenhouse.com/newsroom/nine-in-ten-employers-believe-theyve-turned-away-real-candidates-as-ai-floods-job-applications
   source_type: vendor
   source_quality: primary
@@ -13759,7 +13830,7 @@ entries:
       sha256_of_span: 89a5c1c518a4a5854d292be63b557597ab9d3d981db9b6eaa22e75e097f2f6e4
   excerpt: Unless otherwise noted, all findings cited in this release reflect U.S. respondents (n=568).
   rights_status: private_use
-- evidence_id: ev_interview_loops_0571
+- evidence_id: ev_interview_loops_0572
   source_url: https://www.greenhouse.com/newsroom/nine-in-ten-employers-believe-theyve-turned-away-real-candidates-as-ai-floods-job-applications
   source_type: vendor
   source_quality: primary
@@ -13783,7 +13854,7 @@ entries:
   excerpt: 'That’s the gap AI interviews are starting to fill: 52% of employers already use them, and
     73% use or plan to use them within a year.'
   rights_status: private_use
-- evidence_id: ev_interview_loops_0572
+- evidence_id: ev_interview_loops_0573
   source_url: https://www.greenhouse.com/newsroom/nine-in-ten-employers-believe-theyve-turned-away-real-candidates-as-ai-floods-job-applications
   source_type: vendor
   source_quality: primary
@@ -13807,7 +13878,7 @@ entries:
   excerpt: nine in ten U.S. employers (90%) believe they’ve turned away real candidates because those
     applications seemed fake or AI-generated
   rights_status: private_use
-- evidence_id: ev_interview_loops_0573
+- evidence_id: ev_interview_loops_0574
   source_url: https://www.greenhouse.com/newsroom/nine-in-ten-employers-believe-theyve-turned-away-real-candidates-as-ai-floods-job-applications
   source_type: vendor
   source_quality: primary
@@ -13831,7 +13902,7 @@ entries:
   excerpt: Of the 86% who have changed their hiring process because of fake or AI-generated applications,
     57% added another human interview.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0574
+- evidence_id: ev_interview_loops_0575
   source_url: https://www.greenhouse.com/newsroom/nine-in-ten-employers-believe-theyve-turned-away-real-candidates-as-ai-floods-job-applications
   source_type: vendor
   source_quality: primary
@@ -13854,7 +13925,7 @@ entries:
       sha256_of_span: 69ab859a9d0ba1a5c35e997dc53da6d0f6bc2a9646de6e284a4a6c934aec3537
   excerpt: only 7% of U.S. job seekers would refuse an AI interview outright
   rights_status: private_use
-- evidence_id: ev_interview_loops_0575
+- evidence_id: ev_interview_loops_0576
   source_url: https://www.greenhouse.com/newsroom/nine-in-ten-employers-believe-theyve-turned-away-real-candidates-as-ai-floods-job-applications
   source_type: vendor
   source_quality: primary
@@ -13878,7 +13949,7 @@ entries:
   excerpt: Candidate findings are from Greenhouse&#x27;s 2026 Future of Hiring Candidate Report (U.S.
     n=1,200).
   rights_status: private_use
-- evidence_id: ev_interview_loops_0576
+- evidence_id: ev_interview_loops_0577
   source_url: https://www.greenhouse.com/newsroom/an-ai-trust-crisis-70-of-hiring-managers-trust-ai-to-make-faster-and-better-hiring-decisions-only-8-of-job-seekers-call-it-fair
   source_type: vendor
   source_quality: primary
@@ -13901,7 +13972,7 @@ entries:
       sha256_of_span: adb4bb3d078d08a064ef911b8c6c1301ed846fd5d5b985768701e5ea59c948c6
   excerpt: NEW YORK, Nov. 19, 2025
   rights_status: private_use
-- evidence_id: ev_interview_loops_0577
+- evidence_id: ev_interview_loops_0578
   source_url: https://www.greenhouse.com/newsroom/an-ai-trust-crisis-70-of-hiring-managers-trust-ai-to-make-faster-and-better-hiring-decisions-only-8-of-job-seekers-call-it-fair
   source_type: vendor
   source_quality: primary
@@ -13925,7 +13996,7 @@ entries:
   excerpt: Greenhouse conducted a multi-market survey of 4,136 respondents, which included 2,900 job seekers
     and 1,236 recruiters and hiring managers across the U.S., U.K., Ireland, and Germany.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0578
+- evidence_id: ev_interview_loops_0579
   source_url: https://www.greenhouse.com/newsroom/an-ai-trust-crisis-70-of-hiring-managers-trust-ai-to-make-faster-and-better-hiring-decisions-only-8-of-job-seekers-call-it-fair
   source_type: vendor
   source_quality: primary
@@ -13949,7 +14020,7 @@ entries:
   excerpt: Among the respondents from the U.S., there were 1,200 job seekers and 665 recruiters and hiring
     managers.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0579
+- evidence_id: ev_interview_loops_0580
   source_url: https://www.greenhouse.com/newsroom/an-ai-trust-crisis-70-of-hiring-managers-trust-ai-to-make-faster-and-better-hiring-decisions-only-8-of-job-seekers-call-it-fair
   source_type: vendor
   source_quality: primary
@@ -13972,7 +14043,7 @@ entries:
       sha256_of_span: 7b7ebdbf7b63b7d5e47af3dec55f79494e178b6e06437387f0f9c7250e652d6a
   excerpt: To verify authenticity, 39% of hiring managers in the U.S. are conducting more in-person interviews
   rights_status: private_use
-- evidence_id: ev_interview_loops_0580
+- evidence_id: ev_interview_loops_0581
   source_url: https://www.greenhouse.com/newsroom/an-ai-trust-crisis-70-of-hiring-managers-trust-ai-to-make-faster-and-better-hiring-decisions-only-8-of-job-seekers-call-it-fair
   source_type: vendor
   source_quality: primary
@@ -13995,7 +14066,7 @@ entries:
       sha256_of_span: 31608df7ebce62c3501c087b2067cf5a20b655c1e1fa6e43161c23a854d225e9
   excerpt: Candidate desperation is evident in the U.S.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0581
+- evidence_id: ev_interview_loops_0582
   source_url: https://www.greenhouse.com/newsroom/an-ai-trust-crisis-70-of-hiring-managers-trust-ai-to-make-faster-and-better-hiring-decisions-only-8-of-job-seekers-call-it-fair
   source_type: vendor
   source_quality: primary
@@ -14018,7 +14089,7 @@ entries:
       sha256_of_span: dae24bbd3ed008cc3d0056de178a8b914c32f6e37895bc4026c5468948cdefcf
   excerpt: Over half (54%) have encountered an AI-led interview.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0582
+- evidence_id: ev_interview_loops_0583
   source_url: https://www.greenhouse.com/newsroom/an-ai-trust-crisis-70-of-hiring-managers-trust-ai-to-make-faster-and-better-hiring-decisions-only-8-of-job-seekers-call-it-fair
   source_type: vendor
   source_quality: primary
@@ -14041,7 +14112,7 @@ entries:
       sha256_of_span: 5e939c03bc530506065c3bf61e1772ea13e7fcb1fd18fd9f9e09928f4d7e1965
   excerpt: Despite three in every four (74%) U.S. job seekers personally using AI
   rights_status: private_use
-- evidence_id: ev_interview_loops_0583
+- evidence_id: ev_interview_loops_0584
   source_url: https://www.greenhouse.com/newsroom/an-ai-trust-crisis-70-of-hiring-managers-trust-ai-to-make-faster-and-better-hiring-decisions-only-8-of-job-seekers-call-it-fair
   source_type: vendor
   source_quality: primary
@@ -14065,7 +14136,7 @@ entries:
   excerpt: Two in every three (65%) hiring managers have caught applicants using AI deceptively, like
     reading from AI-generated scripts (32%)
   rights_status: private_use
-- evidence_id: ev_interview_loops_0584
+- evidence_id: ev_interview_loops_0585
   source_url: https://interviewing.io/blog/how-is-ai-changing-interview-processes-not-much-and-a-whole-lot
   source_type: blog
   source_quality: primary
@@ -14089,7 +14160,7 @@ entries:
   excerpt: We sent a survey to our roster of interviewers and a portion of our users. We got 67 responses,
     primarily from FAANG and FAANG-adjacent companies but also from a few startups.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0585
+- evidence_id: ev_interview_loops_0586
   source_url: https://interviewing.io/blog/how-is-ai-changing-interview-processes-not-much-and-a-whole-lot
   source_type: blog
   source_quality: primary
@@ -14113,7 +14184,7 @@ entries:
   excerpt: Of the 52 respondents from FAANG, ZERO said that their company has moved away from algorithmic
     questions.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0586
+- evidence_id: ev_interview_loops_0587
   source_url: https://interviewing.io/blog/how-is-ai-changing-interview-processes-not-much-and-a-whole-lot
   source_type: blog
   source_quality: primary
@@ -14137,7 +14208,7 @@ entries:
   excerpt: 58% of FAANG interviewers said that they have adjusted the <em>kinds</em> of algorithmic questions
     they ask.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0587
+- evidence_id: ev_interview_loops_0588
   source_url: https://interviewing.io/blog/how-is-ai-changing-interview-processes-not-much-and-a-whole-lot
   source_type: blog
   source_quality: primary
@@ -14161,7 +14232,7 @@ entries:
   excerpt: About a third of FAANG interviewers said that they’ve actually caught someone cheating during
     an interview, and 81% said that they suspected that candidates are using AI to cheat.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0588
+- evidence_id: ev_interview_loops_0589
   source_url: https://interviewing.io/blog/how-is-ai-changing-interview-processes-not-much-and-a-whole-lot
   source_type: blog
   source_quality: primary
@@ -14184,7 +14255,7 @@ entries:
       sha256_of_span: c025b66a0cb47f554d518ba475d28acd41d7ac37dfc302fe7cdef960a6e13c9e
   excerpt: only 11% of FAANG interviewers said that their companies now use cheating detection software.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0589
+- evidence_id: ev_interview_loops_0590
   source_url: https://interviewing.io/blog/how-is-ai-changing-interview-processes-not-much-and-a-whole-lot
   source_type: blog
   source_quality: primary
@@ -14208,7 +14279,7 @@ entries:
   excerpt: 50% of FAANG interviewers predict that FAANG companies will soon return to in-person, compared
     to only 29% of FAANG-adjacent interviewers.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0590
+- evidence_id: ev_interview_loops_0591
   source_url: https://interviewing.io/blog/how-is-ai-changing-interview-processes-not-much-and-a-whole-lot
   source_type: blog
   source_quality: primary
@@ -14232,7 +14303,7 @@ entries:
   excerpt: 67% of startup respondents said that AI has meaningfully changed the interview process at their
     company, versus 0% at FAANG and FAANG-adjacent.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0591
+- evidence_id: ev_interview_loops_0592
   source_url: https://interviewing.io/blog/how-is-ai-changing-interview-processes-not-much-and-a-whole-lot
   source_type: blog
   source_quality: primary
@@ -14255,7 +14326,7 @@ entries:
       sha256_of_span: 84baa45618c985d28f67b575d8bae037869b8c7d9b52d68add6e1e2b835ca771
   excerpt: Adding an AI-assisted interview to the onsite loop
   rights_status: private_use
-- evidence_id: ev_interview_loops_0592
+- evidence_id: ev_interview_loops_0593
   source_url: https://interviewing.io/blog/how-is-ai-changing-interview-processes-not-much-and-a-whole-lot
   source_type: blog
   source_quality: primary
@@ -14278,7 +14349,7 @@ entries:
       sha256_of_span: 5764dc941e74fdbb3c4bb1ce0f7840cbd01c65e77927481b0568143307006bbd
   excerpt: Getting rid of take-home assignments
   rights_status: private_use
-- evidence_id: ev_interview_loops_0593
+- evidence_id: ev_interview_loops_0594
   source_url: https://checkr.com/resources/articles/hiring-hoax-manager-survey-2026
   source_type: vendor
   source_quality: primary
@@ -14302,7 +14373,7 @@ entries:
   excerpt: All data in this report comes from a Checkr survey conducted online via a third-party platform
     from September 11-16, 2026.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0594
+- evidence_id: ev_interview_loops_0595
   source_url: https://checkr.com/resources/articles/hiring-hoax-manager-survey-2026
   source_type: vendor
   source_quality: primary
@@ -14326,7 +14397,7 @@ entries:
   excerpt: The survey included 3,000 employed US adults who identified as managers and had been involved
     in the hiring process within the past 12 months.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0595
+- evidence_id: ev_interview_loops_0596
   source_url: https://checkr.com/resources/articles/hiring-hoax-manager-survey-2026
   source_type: vendor
   source_quality: primary
@@ -14349,7 +14420,7 @@ entries:
       sha256_of_span: 9940e03ebc44d74794dca3052bf249389d8bb46312a77042219bbb1a89ac5d11
   excerpt: 60%</strong> say AI has made virtual interviews harder to trust, up from 51% in 2025.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0596
+- evidence_id: ev_interview_loops_0597
   source_url: https://checkr.com/resources/articles/hiring-hoax-manager-survey-2026
   source_type: vendor
   source_quality: primary
@@ -14373,7 +14444,7 @@ entries:
   excerpt: 67%</strong> of managers have suspected a candidate of using AI to misrepresent themselves,
     up from 59% in 2025.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0597
+- evidence_id: ev_interview_loops_0598
   source_url: https://checkr.com/resources/articles/hiring-hoax-manager-survey-2026
   source_type: vendor
   source_quality: primary
@@ -14397,7 +14468,7 @@ entries:
   excerpt: Two-thirds of managers (67%) have encountered interview proxy fraud, up dramatically from 35%
     last year.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0598
+- evidence_id: ev_interview_loops_0599
   source_url: https://checkr.com/resources/articles/hiring-hoax-manager-survey-2026
   source_type: vendor
   source_quality: primary
@@ -14420,7 +14491,7 @@ entries:
       sha256_of_span: ef9b93c13dc7c40028504577fd2f3652366e02a5e1ce1224f758764d30c04314
   excerpt: 34% have outright confirmed a proxy, while another 33% strongly suspected one
   rights_status: private_use
-- evidence_id: ev_interview_loops_0599
+- evidence_id: ev_interview_loops_0600
   source_url: https://checkr.com/resources/articles/hiring-hoax-manager-survey-2026
   source_type: vendor
   source_quality: primary
@@ -14444,7 +14515,7 @@ entries:
   excerpt: 40%</strong> have personally interviewed a candidate later revealed to be using a fake identity,
     up from 31% in 2025.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0600
+- evidence_id: ev_interview_loops_0601
   source_url: https://checkr.com/resources/articles/hiring-hoax-manager-survey-2026
   source_type: vendor
   source_quality: primary
@@ -14467,7 +14538,7 @@ entries:
       sha256_of_span: 83c087ff3bffdff0e78f8907c821f8f89cb0d50be6ac1771aa320aabed04fa4d
   excerpt: though not every traditional tool is keeping pace
   rights_status: private_use
-- evidence_id: ev_interview_loops_0601
+- evidence_id: ev_interview_loops_0602
   source_url: https://checkr.com/resources/articles/hiring-hoax-manager-survey-2026
   source_type: vendor
   source_quality: primary
@@ -14490,7 +14561,7 @@ entries:
       sha256_of_span: 4fa5bb59b3da71c25b80fe3e4e71e39cc5381b801afeb454f8508e658371d7de
   excerpt: Government-issued ID checks are now used by <strong>61% of organizations (up from 58%)
   rights_status: private_use
-- evidence_id: ev_interview_loops_0602
+- evidence_id: ev_interview_loops_0603
   source_url: https://checkr.com/resources/articles/hiring-hoax-manager-survey-2026
   source_type: vendor
   source_quality: primary
@@ -14515,7 +14586,7 @@ entries:
     toward <a uuid="null" target="_blank" class="richtextLink" href="https://www.axios.com/2025/08/12/in-person-job-interview-artificial-intelligence">in-person
     rounds</a>.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0603
+- evidence_id: ev_interview_loops_0604
   source_url: https://www.fabrichq.ai/blogs/state-of-ai-interview-cheating-in-2026-insights-from-19-368-interviews
   source_type: vendor
   source_quality: primary
@@ -14539,7 +14610,7 @@ entries:
   excerpt: This report analyzes 19,368 AI-powered interviews conducted on <a href="https://www.fabrichq.ai/"><strong>Fabric</strong></a>&#x27;s
     platform between July 2025 and January 2026.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0604
+- evidence_id: ev_interview_loops_0605
   source_url: https://www.fabrichq.ai/blogs/state-of-ai-interview-cheating-in-2026-insights-from-19-368-interviews
   source_type: vendor
   source_quality: primary
@@ -14562,7 +14633,7 @@ entries:
       sha256_of_span: 97ab3220db2da5be60b460ad3329efe0ebd7de1ae4c784872ad468a23565c422
   excerpt: Every interview included automated cheating detection through behavioral and technical signals.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0605
+- evidence_id: ev_interview_loops_0606
   source_url: https://www.fabrichq.ai/blogs/state-of-ai-interview-cheating-in-2026-insights-from-19-368-interviews
   source_type: vendor
   source_quality: primary
@@ -14585,7 +14656,7 @@ entries:
       sha256_of_span: 535ebafbc09ad0516995270ab9e61552b0012135c1c34f5afcb847972a8d92ce
   excerpt: 38.5%</strong> of all candidates flagged for cheating behavior
   rights_status: private_use
-- evidence_id: ev_interview_loops_0606
+- evidence_id: ev_interview_loops_0607
   source_url: https://www.fabrichq.ai/blogs/state-of-ai-interview-cheating-in-2026-insights-from-19-368-interviews
   source_type: vendor
   source_quality: primary
@@ -14608,7 +14679,7 @@ entries:
       sha256_of_span: 301c5c2ecc8a0f40dea645ab148fba3a4ff9f90af8a7e46ac563c04323aac2b6
   excerpt: Technical roles</strong> show 48% cheating rates vs 12% for sales
   rights_status: private_use
-- evidence_id: ev_interview_loops_0607
+- evidence_id: ev_interview_loops_0608
   source_url: https://www.teamblind.com/blog/1-in-5-u-s-professionals-secretly-use-ai-during-job-interviews
   source_type: blog
   source_quality: primary
@@ -14631,7 +14702,7 @@ entries:
       sha256_of_span: 033229bfe6b2335525249b1f82cc4cb441198bdcd3b13c5d1457a55c16eed6ba
   excerpt: found that 20% of U.S. professionals have secretly used AI tools during job interviews
   rights_status: private_use
-- evidence_id: ev_interview_loops_0608
+- evidence_id: ev_interview_loops_0609
   source_url: https://www.teamblind.com/blog/1-in-5-u-s-professionals-secretly-use-ai-during-job-interviews
   source_type: blog
   source_quality: primary
@@ -14655,7 +14726,7 @@ entries:
   excerpt: The findings are based on a survey of 3,617 verified professionals conducted between April
     10 and 20, 2025 on its platform.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0609
+- evidence_id: ev_interview_loops_0610
   source_url: https://www.teamblind.com/blog/1-in-5-u-s-professionals-secretly-use-ai-during-job-interviews
   source_type: blog
   source_quality: primary
@@ -14679,7 +14750,7 @@ entries:
   excerpt: In terms of actual behavior, 20% (503) answered “Yes” to the question, “Have you ever secretly
     used AI tools during interviews as an interviewee?”, while 80% (2,007) answered “No.”
   rights_status: private_use
-- evidence_id: ev_interview_loops_0610
+- evidence_id: ev_interview_loops_0611
   source_url: https://www.teamblind.com/blog/1-in-5-u-s-professionals-secretly-use-ai-during-job-interviews
   source_type: blog
   source_quality: primary
@@ -14702,7 +14773,7 @@ entries:
       sha256_of_span: 740355517deeee948f15ab70122ef3efbe73d91ee5e213bfa88dd93aea9a0d64
   excerpt: A total of 2,510 responses were collected for this question.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0611
+- evidence_id: ev_interview_loops_0612
   source_url: https://www.teamblind.com/blog/1-in-5-u-s-professionals-secretly-use-ai-during-job-interviews
   source_type: blog
   source_quality: primary
@@ -14725,7 +14796,7 @@ entries:
       sha256_of_span: 6aff95220fa3fcdf29a03d54b0c4ecc59f43afbfe2368be87749094a8f5398f7
   excerpt: 55% (1,989 professionals) agreed that "using AI during interviews has become the new norm,"
   rights_status: private_use
-- evidence_id: ev_interview_loops_0612
+- evidence_id: ev_interview_loops_0613
   source_url: https://prwire.com.au/pr/123287/gartner-survey-shows-only-26-of-job-applicants-trust-ai-will-fairly-evaluate-them
   source_type: other
   source_quality: secondary
@@ -14748,7 +14819,7 @@ entries:
       sha256_of_span: 457d6870cb51a1c2d6bd2ee271c2599514f18a85a2f1301d7b6558526b54c1be
   excerpt: 1 August 2025
   rights_status: private_use
-- evidence_id: ev_interview_loops_0613
+- evidence_id: ev_interview_loops_0614
   source_url: https://prwire.com.au/pr/123287/gartner-survey-shows-only-26-of-job-applicants-trust-ai-will-fairly-evaluate-them
   source_type: other
   source_quality: secondary
@@ -14772,7 +14843,7 @@ entries:
   excerpt: A 4Q24 Gartner survey of 3,290 job candidates found 39% said they used AI during the application
     process.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0614
+- evidence_id: ev_interview_loops_0615
   source_url: https://prwire.com.au/pr/123287/gartner-survey-shows-only-26-of-job-applicants-trust-ai-will-fairly-evaluate-them
   source_type: other
   source_quality: secondary
@@ -14795,7 +14866,7 @@ entries:
       sha256_of_span: acae59cb5a712f9ffb5943f392967bab8b285ce2d558a2702b0af703407a96fa
   excerpt: Those who leveraged AI did so to generate text for their résumé/CV (54%)
   rights_status: private_use
-- evidence_id: ev_interview_loops_0615
+- evidence_id: ev_interview_loops_0616
   source_url: https://prwire.com.au/pr/123287/gartner-survey-shows-only-26-of-job-applicants-trust-ai-will-fairly-evaluate-them
   source_type: other
   source_quality: secondary
@@ -14818,7 +14889,7 @@ entries:
       sha256_of_span: ddf71eb57dd152d6448bda923ec53cf9a5e772bf90faafff0c50ea01c48401db
   excerpt: or answers to questions on the assessment (29%)
   rights_status: private_use
-- evidence_id: ev_interview_loops_0616
+- evidence_id: ev_interview_loops_0617
   source_url: https://prwire.com.au/pr/123287/gartner-survey-shows-only-26-of-job-applicants-trust-ai-will-fairly-evaluate-them
   source_type: other
   source_quality: secondary
@@ -14842,7 +14913,7 @@ entries:
   excerpt: A 2Q25 Gartner survey of 3,000 job candidates found 6% admitted to participating in interview
     fraud - either posing as someone else or having someone else pose as them in an interview.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0617
+- evidence_id: ev_interview_loops_0618
   source_url: https://prwire.com.au/pr/123287/gartner-survey-shows-only-26-of-job-applicants-trust-ai-will-fairly-evaluate-them
   source_type: other
   source_quality: secondary
@@ -14866,7 +14937,7 @@ entries:
   excerpt: Gartner research found 62% of candidates said they are more likely to apply to for a position
     if the organisation requires in-person interviews (2Q25).
   rights_status: private_use
-- evidence_id: ev_interview_loops_0618
+- evidence_id: ev_interview_loops_0619
   source_url: https://prwire.com.au/pr/123287/gartner-survey-shows-only-26-of-job-applicants-trust-ai-will-fairly-evaluate-them
   source_type: other
   source_quality: secondary
@@ -14889,7 +14960,7 @@ entries:
       sha256_of_span: 2bca4b482f132f260aed6e68d0dfd562ce68828092b7a375ad61a51ee608785f
   excerpt: Gartner predicts by 2028, one in four candidate profiles worldwide will be fake.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0619
+- evidence_id: ev_interview_loops_0620
   source_url: https://stackoverflow.blog/2026/10/06/the-results-of-the-2026-developer-survey-are-here/
   source_type: blog
   source_quality: primary
@@ -14912,7 +14983,7 @@ entries:
       sha256_of_span: 839cbd7b1a43523002390182cc75f7426e2efb0825ac4c16fde155cb96057cca
   excerpt: Over seven weeks, more than 30,000 people took the survey
   rights_status: private_use
-- evidence_id: ev_interview_loops_0620
+- evidence_id: ev_interview_loops_0621
   source_url: https://stackoverflow.blog/2026/10/06/the-results-of-the-2026-developer-survey-are-here/
   source_type: blog
   source_quality: primary
@@ -14935,7 +15006,7 @@ entries:
       sha256_of_span: 56e731f21e4c38661c6bbbede847ad344e4488bdee991c0befdf92f054b5e414
   excerpt: 73% of respondents who indicate using AI coding assistants/agents use them daily
   rights_status: private_use
-- evidence_id: ev_interview_loops_0621
+- evidence_id: ev_interview_loops_0622
   source_url: https://stackoverflow.blog/2026/10/06/the-results-of-the-2026-developer-survey-are-here/
   source_type: blog
   source_quality: primary
@@ -14958,7 +15029,7 @@ entries:
       sha256_of_span: a8dc8fc398e252c14139568d8d5e85b5e05da5c70761694f54332dea2ebf53a9
   excerpt: Many of those AI users live in coding agents (66%) and chatbots (63%).
   rights_status: private_use
-- evidence_id: ev_interview_loops_0622
+- evidence_id: ev_interview_loops_0623
   source_url: https://survey.stackoverflow.co/2026/ai
   source_type: dataset
   source_quality: primary
@@ -14981,7 +15052,7 @@ entries:
       sha256_of_span: 7cd7513b346a79aa8199aa6060007a437dd8b53345feaa34911130f23d77647d
   excerpt: The overwhelming majority of respondents now use coding assistants and agents daily (73%)
   rights_status: private_use
-- evidence_id: ev_interview_loops_0623
+- evidence_id: ev_interview_loops_0624
   source_url: https://fortune.com/2026/09/03/forward-deployed-engineers-fast-growing-six-figure-silicon-valley-job-integrate-ai-with-customers-tech-careers-palantir/
   source_type: other
   source_quality: secondary
@@ -15007,7 +15078,7 @@ entries:
     engineers</a> rose more than 1000% between January and August 2026, compared to the same period last
     year—and more than 4,600% compared to 2023, according to Lightcast data.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0624
+- evidence_id: ev_interview_loops_0625
   source_url: https://fortune.com/2026/09/03/forward-deployed-engineers-fast-growing-six-figure-silicon-valley-job-integrate-ai-with-customers-tech-careers-palantir/
   source_type: other
   source_quality: secondary
@@ -15030,7 +15101,7 @@ entries:
       sha256_of_span: d5e7e8ea7b74594bba6f58297219ce6b84371eee3241c7e8b4e5ca659a6c9fbf
   excerpt: That far outpaces the broader tech job market, where postings grew 13% year over year.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0625
+- evidence_id: ev_interview_loops_0626
   source_url: https://fortune.com/2026/09/03/forward-deployed-engineers-fast-growing-six-figure-silicon-valley-job-integrate-ai-with-customers-tech-careers-palantir/
   source_type: other
   source_quality: secondary
@@ -15053,7 +15124,7 @@ entries:
       sha256_of_span: 35fc9d194bedd79c2647f02d8a3e2df968ff4e321f5d36afa3f3b80fd0dc3f5a
   excerpt: Paul Farnsworth</a>, president of tech career platform Dice, told <em>Fortune</em>.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0626
+- evidence_id: ev_interview_loops_0627
   source_url: https://fortune.com/2026/09/03/forward-deployed-engineers-fast-growing-six-figure-silicon-valley-job-integrate-ai-with-customers-tech-careers-palantir/
   source_type: other
   source_quality: secondary
@@ -15079,7 +15150,7 @@ entries:
     https://fortune.com/education/careers/how-to-become-a-software-engineer/" href="https://fortune.com/education/careers/how-to-become-a-software-engineer/">software
     engineers</a>.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0627
+- evidence_id: ev_interview_loops_0628
   source_url: https://lightcast.io/resources/blog/stanford-ai-2026
   source_type: blog
   source_quality: primary
@@ -15103,7 +15174,7 @@ entries:
   excerpt: To understand how AI is reshaping the labor market, Stanford turns to Lightcast—using our analysis
     of billions of job postings
   rights_status: private_use
-- evidence_id: ev_interview_loops_0628
+- evidence_id: ev_interview_loops_0629
   source_url: https://lightcast.io/resources/blog/stanford-ai-2026
   source_type: blog
   source_quality: primary
@@ -15127,7 +15198,7 @@ entries:
   excerpt: In the US, 2.5% of all job postings now mention AI skills. That’s up 55% from last year, 72%
     from 2022, and nearly 300% over the past decade.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0629
+- evidence_id: ev_interview_loops_0630
   source_url: https://lightcast.io/resources/blog/stanford-ai-2026
   source_type: blog
   source_quality: primary
@@ -15151,7 +15222,7 @@ entries:
   excerpt: Skills related to Agentic AI—things like AI agents and agentic systems—grew from just 0.06%
     of postings in 2024 to 0.23% in 2025.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0630
+- evidence_id: ev_interview_loops_0631
   source_url: https://hiringlab.indeed.com/2026/07/08/ai-and-job-postings-from-destruction-to-creation/
   source_type: blog
   source_quality: primary
@@ -15175,7 +15246,7 @@ entries:
   excerpt: the number of job postings for software developers published on Indeed in the US has risen
     almost 15%
   rights_status: private_use
-- evidence_id: ev_interview_loops_0631
+- evidence_id: ev_interview_loops_0632
   source_url: https://hiringlab.indeed.com/2026/07/08/ai-and-job-postings-from-destruction-to-creation/
   source_type: blog
   source_quality: primary
@@ -15199,7 +15270,7 @@ entries:
   excerpt: 71% of the increase in software development job postings between May 2025 and May 2026 is from
     senior roles, and 37% is due to jobs that mention AI in their title.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0632
+- evidence_id: ev_interview_loops_0633
   source_url: https://hiringlab.indeed.com/2026/07/08/ai-and-job-postings-from-destruction-to-creation/
   source_type: blog
   source_quality: primary
@@ -15222,7 +15293,7 @@ entries:
       sha256_of_span: 9bf370c82452e30bf48f2514ddce4fc8fac9bfeb328355029b6666856b6334eb
   excerpt: with the two categories overlapping
   rights_status: private_use
-- evidence_id: ev_interview_loops_0633
+- evidence_id: ev_interview_loops_0634
   source_url: https://hiringlab.indeed.com/2026/07/08/ai-and-job-postings-from-destruction-to-creation/
   source_type: blog
   source_quality: primary
@@ -15246,7 +15317,7 @@ entries:
   excerpt: Even after the recent rise, software development job postings remain about 27.5% below their
     pre-pandemic level, while overall job postings are essentially the same as in February 2020.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0634
+- evidence_id: ev_interview_loops_0635
   source_url: https://www.linkedin.com/pulse/linkedin-jobs-rise-2026-25-fastest-growing-roles-us-linkedin-news-dlb1c/
   source_type: blog
   source_quality: primary
@@ -15270,7 +15341,7 @@ entries:
   excerpt: LinkedIn Economic Graph researchers examined millions of jobs started by LinkedIn members from
     January 1, 2023 to July 31, 2025 to calculate a growth rate for each job title.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0635
+- evidence_id: ev_interview_loops_0636
   source_url: https://www.linkedin.com/pulse/linkedin-jobs-rise-2026-25-fastest-growing-roles-us-linkedin-news-dlb1c/
   source_type: blog
   source_quality: primary
@@ -15293,7 +15364,7 @@ entries:
       sha256_of_span: 97567757d2eef11ba39b5515e897dd9f8a229dcb8a91acc529bd8274de71b6cd
   excerpt: 1. AI Engineers
   rights_status: private_use
-- evidence_id: ev_interview_loops_0636
+- evidence_id: ev_interview_loops_0637
   source_url: https://www.linkedin.com/pulse/linkedin-jobs-rise-2026-25-fastest-growing-roles-us-linkedin-news-dlb1c/
   source_type: blog
   source_quality: primary
@@ -15317,7 +15388,7 @@ entries:
   excerpt: This year’s list points to continued momentum in both technical and strategic AI roles, including
     AI engineers, AI consultants and data annotators.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0637
+- evidence_id: ev_interview_loops_0638
   source_url: https://www.linkedin.com/pulse/linkedin-jobs-rise-2026-25-fastest-growing-roles-us-linkedin-news-dlb1c/
   source_type: blog
   source_quality: primary
@@ -15340,7 +15411,7 @@ entries:
       sha256_of_span: 72871b63c42fe9b586d1e983b7a5fa71608f3bfac11fb8da2f1301793260a943
   excerpt: Most common skills:</span><span class> LangChain, Retrieval-Augmented Generation (RAG), PyTorch
   rights_status: private_use
-- evidence_id: ev_interview_loops_0638
+- evidence_id: ev_interview_loops_0639
   source_url: https://economicgraph.linkedin.com/content/dam/me/economicgraph/en-us/PDF/us-software-engineer-talent-landscape-2026.pdf
   source_type: blog
   source_quality: primary
@@ -15365,7 +15436,7 @@ entries:
 
     FEBRUARY 2026'
   rights_status: private_use
-- evidence_id: ev_interview_loops_0639
+- evidence_id: ev_interview_loops_0640
   source_url: https://economicgraph.linkedin.com/content/dam/me/economicgraph/en-us/PDF/us-software-engineer-talent-landscape-2026.pdf
   source_type: blog
   source_quality: primary
@@ -15388,7 +15459,7 @@ entries:
       sha256_of_span: 149114d8a553e239b256d5dd5cc1d7602c04c5609a8463fc7fbddf36bd98bcee
   excerpt: Within SWE and SWE-adjacent hiring, System Engineer
   rights_status: private_use
-- evidence_id: ev_interview_loops_0640
+- evidence_id: ev_interview_loops_0641
   source_url: https://economicgraph.linkedin.com/content/dam/me/economicgraph/en-us/PDF/us-software-engineer-talent-landscape-2026.pdf
   source_type: blog
   source_quality: primary
@@ -15411,7 +15482,7 @@ entries:
       sha256_of_span: da2ec051d2ce7755714d63bf9960bbff14cc47fa23037420b38d8dd1fde9c75f
   excerpt: However, the fastest growth is
   rights_status: private_use
-- evidence_id: ev_interview_loops_0641
+- evidence_id: ev_interview_loops_0642
   source_url: https://economicgraph.linkedin.com/content/dam/me/economicgraph/en-us/PDF/us-software-engineer-talent-landscape-2026.pdf
   source_type: blog
   source_quality: primary
@@ -15434,7 +15505,7 @@ entries:
       sha256_of_span: 30e7c0e993bdb5e17b8dd0641f451e059daab3b6e473c5bc12fa2caedaa8141e
   excerpt: concentrated in AI-related titles.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0642
+- evidence_id: ev_interview_loops_0643
   source_url: https://economicgraph.linkedin.com/content/dam/me/economicgraph/en-us/PDF/us-software-engineer-talent-landscape-2026.pdf
   source_type: blog
   source_quality: primary
@@ -15459,7 +15530,7 @@ entries:
 
     account for a share of hires that is 14 times higher than in'
   rights_status: private_use
-- evidence_id: ev_interview_loops_0643
+- evidence_id: ev_interview_loops_0644
   source_url: https://economicgraph.linkedin.com/content/dam/me/economicgraph/en-us/PDF/us-software-engineer-talent-landscape-2026.pdf
   source_type: blog
   source_quality: primary
@@ -15482,7 +15553,7 @@ entries:
       sha256_of_span: da6a4e8e4e395cbf8b4b2579098d98a4440ff983516385591dfb321fac20af9a
   excerpt: 2019 and 10 times higher than in 2022.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0644
+- evidence_id: ev_interview_loops_0645
   source_url: https://www.dice.com/hiring/recruitment/reports/dice-tech-job-report
   source_type: vendor
   source_quality: primary
@@ -15506,7 +15577,7 @@ entries:
   excerpt: To present the insights in this report, Dice used job posting data provided by Dice&#8217;s
     partner, Lightcast
   rights_status: private_use
-- evidence_id: ev_interview_loops_0645
+- evidence_id: ev_interview_loops_0646
   source_url: https://www.dice.com/hiring/recruitment/reports/dice-tech-job-report
   source_type: vendor
   source_quality: primary
@@ -15530,7 +15601,7 @@ entries:
   excerpt: Dice pulled data on December 3, 2026 and analyzed over 7 million tech job postings in the U.S.
     to gather our specific dataset
   rights_status: private_use
-- evidence_id: ev_interview_loops_0646
+- evidence_id: ev_interview_loops_0647
   source_url: https://www.dice.com/hiring/recruitment/reports/dice-tech-job-report
   source_type: vendor
   source_quality: primary
@@ -15554,7 +15625,7 @@ entries:
   excerpt: Demand for AI and machine learning talent continues to outpace the broader tech job market,
     with postings growing 72% year-over-year — eight times the growth rate of tech job postings overall.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0647
+- evidence_id: ev_interview_loops_0648
   source_url: https://www.dice.com/hiring/recruitment/reports/dice-tech-job-report
   source_type: vendor
   source_quality: primary
@@ -15577,7 +15648,7 @@ entries:
       sha256_of_span: d13b4dd60a1c08ea51ed3134c6600d2c4a3e1c82c61249f3e91c608c3b77925d
   excerpt: Tech job postings declined 24% month-over-month in November
   rights_status: private_use
-- evidence_id: ev_interview_loops_0648
+- evidence_id: ev_interview_loops_0649
   source_url: https://www.dice.com/hiring/recruitment/reports/dice-tech-job-report
   source_type: vendor
   source_quality: primary
@@ -15600,7 +15671,7 @@ entries:
       sha256_of_span: d0593ed2fbacd769463540d7b12836fcf1e306e3f254a928739db3f776505bb1
   excerpt: Despite the monthly decline, tech job postings remain 9% above November 2025 levels.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0649
+- evidence_id: ev_interview_loops_0650
   source_url: https://interviewresources.perplexity.ai/
   source_type: policy
   source_quality: official
@@ -15623,7 +15694,7 @@ entries:
       sha256_of_span: f846b56ddf6910e910188ab413e2da9c2b6caf9d989c7b62308ca0d138639c3c
   excerpt: 'We have one title for technical team members at Perplexity: <strong>Member of Technical Staff</strong>.'
   rights_status: private_use
-- evidence_id: ev_interview_loops_0650
+- evidence_id: ev_interview_loops_0651
   source_url: https://interviewresources.perplexity.ai/
   source_type: policy
   source_quality: official
@@ -15647,7 +15718,7 @@ entries:
   excerpt: Note that each role’s interview process involves a different subset of these rounds, and your
     recruiter will guide you through the process for your specific role.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0651
+- evidence_id: ev_interview_loops_0652
   source_url: https://interviewresources.perplexity.ai/
   source_type: policy
   source_quality: official
@@ -15670,7 +15741,7 @@ entries:
       sha256_of_span: c0aded88a33cdcf2a4cb5ed700f0c53e5a3f340e9ef6df79821ae2917168f888
   excerpt: 'Hands-on Coding</a></strong>: a live hands-on coding exercise.'
   rights_status: private_use
-- evidence_id: ev_interview_loops_0652
+- evidence_id: ev_interview_loops_0653
   source_url: https://interviewresources.perplexity.ai/
   source_type: policy
   source_quality: official
@@ -15694,7 +15765,7 @@ entries:
   excerpt: 'System Design</a></strong>: an exercise involving the design and review of systems to solve
     real-world technical problems.'
   rights_status: private_use
-- evidence_id: ev_interview_loops_0653
+- evidence_id: ev_interview_loops_0654
   source_url: https://interviewresources.perplexity.ai/
   source_type: policy
   source_quality: official
@@ -15717,7 +15788,7 @@ entries:
       sha256_of_span: 24e6d3443a8d34b0ccfacc0134662a15d5e0981c64a2e8a84763dae0912f4439
   excerpt: 'Core Expertise</a></strong>: an assessment of mastery of a technical discipline.'
   rights_status: private_use
-- evidence_id: ev_interview_loops_0654
+- evidence_id: ev_interview_loops_0655
   source_url: https://interviewresources.perplexity.ai/
   source_type: policy
   source_quality: official
@@ -15741,7 +15812,7 @@ entries:
   excerpt: Most interview loops for technical roles also include at least one non-technical round (such
     as with a manager or cross-functional collaborator).
   rights_status: private_use
-- evidence_id: ev_interview_loops_0655
+- evidence_id: ev_interview_loops_0656
   source_url: https://openai.com/interview-guide/
   source_type: policy
   source_quality: official
@@ -15764,7 +15835,7 @@ entries:
       sha256_of_span: e7cfe9ad77dca70b7c568245a8c80c918a86ce1e25107969f3ff0e1fbf04eeb9
   excerpt: We may ask you to complete more than one assessment depending on the role.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0656
+- evidence_id: ev_interview_loops_0657
   source_url: https://openai.com/interview-guide/
   source_type: policy
   source_quality: official
@@ -15788,7 +15859,7 @@ entries:
   excerpt: Typically, our candidates go through 4–6 hours of final interviews with 4–6 people over 1–2
     days.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0657
+- evidence_id: ev_interview_loops_0658
   source_url: https://openai.com/interview-guide/
   source_type: policy
   source_quality: official
@@ -15812,7 +15883,7 @@ entries:
   excerpt: Interviews will be focused on your area of expertise and are designed to stretch you beyond
     your comfort zone.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0658
+- evidence_id: ev_interview_loops_0659
   source_url: https://www.anthropic.com/careers
   source_type: policy
   source_quality: official
@@ -15835,7 +15906,7 @@ entries:
       sha256_of_span: e096a5ea6f76feab68d073831aa1f2307d96b1cb460a5e001fb1af3a0494a48b
   excerpt: 'One thing worth knowing: engineers here do lots of research, and researchers do lots of engineering.'
   rights_status: private_use
-- evidence_id: ev_interview_loops_0659
+- evidence_id: ev_interview_loops_0660
   source_url: https://www.anthropic.com/careers
   source_type: policy
   source_quality: official
@@ -15858,7 +15929,7 @@ entries:
       sha256_of_span: bc2d16c13356fbd122d278a984c7a904947e114f82fdda6e1e084f15f0f8ab2c
   excerpt: If you have an engineering background, apply as an engineer—you’ll perform better in the interviews
   rights_status: private_use
-- evidence_id: ev_interview_loops_0660
+- evidence_id: ev_interview_loops_0661
   source_url: https://www.anthropic.com/careers
   source_type: policy
   source_quality: official
@@ -15881,7 +15952,7 @@ entries:
       sha256_of_span: f2781a4d61f3376b70b96b707438bf2c2fd4e5e699108964562dd456c01c098a
   excerpt: About half our technical staff had no prior ML experience
   rights_status: private_use
-- evidence_id: ev_interview_loops_0661
+- evidence_id: ev_interview_loops_0662
   source_url: https://www.anthropic.com/careers
   source_type: policy
   source_quality: official
@@ -15904,7 +15975,7 @@ entries:
       sha256_of_span: 62be156e0b1b894be4eb90a863818da0d1c88777f146f6006627ff8f730152a6
   excerpt: All interviews are conducted over Google Meet
   rights_status: private_use
-- evidence_id: ev_interview_loops_0662
+- evidence_id: ev_interview_loops_0663
   source_url: https://www.anthropic.com/careers
   source_type: policy
   source_quality: official
@@ -15927,7 +15998,7 @@ entries:
       sha256_of_span: 33e9b0c7debc4a455d1f0ad2366ddff736518194191578c24626d89500956389
   excerpt: For technical roles, we use live coding tools like Colab and CodeSignal.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0663
+- evidence_id: ev_interview_loops_0664
   source_url: https://www.anthropic.com/careers
   source_type: policy
   source_quality: official
@@ -15950,7 +16021,7 @@ entries:
       sha256_of_span: afc80ba43e94204ed02e21759264564d45adcb7f6c6bfa7220ee09a65e41bd1c
   excerpt: We’ll ask about your experience and what motivates you
   rights_status: private_use
-- evidence_id: ev_interview_loops_0664
+- evidence_id: ev_interview_loops_0665
   source_url: https://www.databricks.com/company/careers/interview-prep
   source_type: policy
   source_quality: official
@@ -15973,7 +16044,7 @@ entries:
       sha256_of_span: 7ec67934fc20f8722e3675e4a783ef00dfcc93c7e361e3bce4341e6ca7458068
   excerpt: Recruiter call</strong> — initial conversation to discuss your background and interest
   rights_status: private_use
-- evidence_id: ev_interview_loops_0665
+- evidence_id: ev_interview_loops_0666
   source_url: https://www.databricks.com/company/careers/interview-prep
   source_type: policy
   source_quality: official
@@ -15997,7 +16068,7 @@ entries:
   excerpt: Pre-onsite screen</strong> — this may include a hiring manager screen, technical assessment
     or skill evaluation
   rights_status: private_use
-- evidence_id: ev_interview_loops_0666
+- evidence_id: ev_interview_loops_0667
   source_url: https://www.databricks.com/company/careers/interview-prep
   source_type: policy
   source_quality: official
@@ -16020,7 +16091,7 @@ entries:
       sha256_of_span: 017ab04ead9b0e96e5fe3558da07ed37304833d79c24878a3bad71e2372c0051
   excerpt: Onsite loop</strong> — typically consists of four to six interviews with various team members
   rights_status: private_use
-- evidence_id: ev_interview_loops_0667
+- evidence_id: ev_interview_loops_0668
   source_url: https://www.databricks.com/company/careers/interview-prep
   source_type: policy
   source_quality: official
@@ -16044,7 +16115,7 @@ entries:
   excerpt: We assess candidates based on role-specific competencies and our culture principles, ensuring
     a structured and equitable process.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0668
+- evidence_id: ev_interview_loops_0669
   source_url: https://www.databricks.com/sites/default/files/2025-04/engineering-careers-site-interview-prep-april-2025-002.pdf
   source_type: policy
   source_quality: official
@@ -16067,7 +16138,7 @@ entries:
       sha256_of_span: 453663440acd732ca16acd51f40fad1933a396e4f4379e1225f778be9f0f9b12
   excerpt: Back-End Software Engineer
   rights_status: private_use
-- evidence_id: ev_interview_loops_0669
+- evidence_id: ev_interview_loops_0670
   source_url: https://www.databricks.com/sites/default/files/2025-04/engineering-careers-site-interview-prep-april-2025-002.pdf
   source_type: policy
   source_quality: official
@@ -16090,7 +16161,7 @@ entries:
       sha256_of_span: ac1108ae292e962a1f5b1283da200549bdb95383b16beb242f69c220d517ed7e
   excerpt: Full Panel (combination of 4–6 interviews listed below at 1 hour each)
   rights_status: private_use
-- evidence_id: ev_interview_loops_0670
+- evidence_id: ev_interview_loops_0671
   source_url: https://www.databricks.com/sites/default/files/2025-04/engineering-careers-site-interview-prep-april-2025-002.pdf
   source_type: policy
   source_quality: official
@@ -16115,7 +16186,7 @@ entries:
 
     Programming, Architecture, Domain Deep Dive, and Cross-Functional'
   rights_status: private_use
-- evidence_id: ev_interview_loops_0671
+- evidence_id: ev_interview_loops_0672
   source_url: https://mistral.ai/careers
   source_type: policy
   source_quality: official
@@ -16138,7 +16209,7 @@ entries:
       sha256_of_span: 12cda7dc653368efa1be28dafbad644e6946c214c3492aaab755cb47fea80436
   excerpt: Science, product, and engineering roles
   rights_status: private_use
-- evidence_id: ev_interview_loops_0672
+- evidence_id: ev_interview_loops_0673
   source_url: https://mistral.ai/careers
   source_type: policy
   source_quality: official
@@ -16174,7 +16245,7 @@ entries:
   excerpt: You’ll complete a series of technical exercises (typically 2–5), designed to reflect real challenges
     you’d work on here.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0673
+- evidence_id: ev_interview_loops_0674
   source_url: https://mistral.ai/careers
   source_type: policy
   source_quality: official
@@ -16197,7 +16268,7 @@ entries:
       sha256_of_span: 060e8a332cac6ea93b38ccf518b53ec71301c72b18dfe64126cfe2b9fc5f793f
   excerpt: A final discussion to explore alignment with our values and ways of working.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0674
+- evidence_id: ev_interview_loops_0675
   source_url: https://mistral.ai/careers
   source_type: policy
   source_quality: official
@@ -16220,7 +16291,7 @@ entries:
       sha256_of_span: 58a6d47a2d7e4e2da2ffae221a255b9ff9d92e739458d91b5e808afbd3ec7c6f
   excerpt: We always conduct reference checks before extending an offer.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0675
+- evidence_id: ev_interview_loops_0676
   source_url: https://cohere.com/careers
   source_type: policy
   source_quality: official
@@ -16244,7 +16315,7 @@ entries:
   excerpt: From there, you may be asked to complete a take-home assignment, meet with the hiring manager,
     and then connect with a few team members in your final round of interviews.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0676
+- evidence_id: ev_interview_loops_0677
   source_url: https://elevenlabs.io/careers
   source_type: policy
   source_quality: official
@@ -16269,7 +16340,7 @@ entries:
     with a skills assessment like a take-home or case study), a hiring manager conversation, and a final
     round with a founder or Bar Raiser.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0677
+- evidence_id: ev_interview_loops_0678
   source_url: https://handbook.gitlab.com/job-families/engineering/development/data-science/machine-learning/
   source_type: policy
   source_quality: official
@@ -16293,7 +16364,7 @@ entries:
   excerpt: Machine Learning (ML) Engineers at GitLab develop and implement models to support and enable
     experimental, beta, and generally available AI features in GitLab.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0678
+- evidence_id: ev_interview_loops_0679
   source_url: https://handbook.gitlab.com/job-families/engineering/development/data-science/machine-learning/
   source_type: other
   source_quality: official
@@ -16316,7 +16387,7 @@ entries:
       sha256_of_span: e256c23b7608dde22bb9a53332e5af402422c315d361e07f6140218650f43cb1
   excerpt: Last modified October 30, 2026
   rights_status: private_use
-- evidence_id: ev_interview_loops_0679
+- evidence_id: ev_interview_loops_0680
   source_url: https://handbook.gitlab.com/job-families/engineering/development/data-science/machine-learning/
   source_type: other
   source_quality: official
@@ -16340,7 +16411,7 @@ entries:
   excerpt: Qualified candidates will be invited to schedule a 30 minute <a href="https://handbook.gitlab.com/handbook/hiring/candidate-faq/#screening-call">screening
     call</a> with one of our Global Recruiters.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0680
+- evidence_id: ev_interview_loops_0681
   source_url: https://handbook.gitlab.com/job-families/engineering/development/data-science/machine-learning/
   source_type: policy
   source_quality: official
@@ -16363,7 +16434,7 @@ entries:
       sha256_of_span: f481513fd2b9dd6e13ff902d914057ff3b6c4311a041a9e84c01c9ce10bece95
   excerpt: As part of the application, candidates are asked to complete a short technical questionnaire
   rights_status: private_use
-- evidence_id: ev_interview_loops_0681
+- evidence_id: ev_interview_loops_0682
   source_url: https://handbook.gitlab.com/job-families/engineering/development/data-science/machine-learning/
   source_type: policy
   source_quality: official
@@ -16387,7 +16458,7 @@ entries:
   excerpt: Next, candidates will be invited to schedule a 30 minute <a href="https://handbook.gitlab.com/handbook/hiring/candidate-faq/#screening-call">screening
     call</a> with one of our Technical Recruiters
   rights_status: private_use
-- evidence_id: ev_interview_loops_0682
+- evidence_id: ev_interview_loops_0683
   source_url: https://handbook.gitlab.com/job-families/engineering/development/data-science/machine-learning/
   source_type: policy
   source_quality: official
@@ -16411,7 +16482,7 @@ entries:
   excerpt: Next, candidates will be invited to schedule a 90 minute technical interview with one of our
     Backend Engineers
   rights_status: private_use
-- evidence_id: ev_interview_loops_0683
+- evidence_id: ev_interview_loops_0684
   source_url: https://handbook.gitlab.com/job-families/engineering/development/data-science/machine-learning/
   source_type: policy
   source_quality: official
@@ -16435,7 +16506,7 @@ entries:
   excerpt: Next, candidates will be invited to schedule a 60 minute interview with one of our Backend
     Engineering Managers
   rights_status: private_use
-- evidence_id: ev_interview_loops_0684
+- evidence_id: ev_interview_loops_0685
   source_url: https://handbook.gitlab.com/job-families/engineering/development/data-science/machine-learning/
   source_type: policy
   source_quality: official
@@ -16458,7 +16529,7 @@ entries:
       sha256_of_span: d2b395a43b60036f104346cb6f7d4228be54712fe740c33a1c5d29cbd18a3be8
   excerpt: Next, candidates will be invited to schedule a 60 minute interview with our Director of Engineering
   rights_status: private_use
-- evidence_id: ev_interview_loops_0685
+- evidence_id: ev_interview_loops_0686
   source_url: https://job-boards.greenhouse.io/anthropic/jobs/5432575008
   source_type: other
   source_quality: official
@@ -16482,7 +16553,7 @@ entries:
   excerpt: As an Applied AI Engineer at Anthropic, you will be a trusted technical advisor helping tech-forward
     companies build on the Claude Developer Platform as they grow and scale.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0686
+- evidence_id: ev_interview_loops_0687
   source_url: https://job-boards.greenhouse.io/anthropic/jobs/5432575008
   source_type: other
   source_quality: official
@@ -16507,7 +16578,7 @@ entries:
     scalable architectures, and create the technical resources that enable tech-forward businesses to
     succeed with Claude.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0687
+- evidence_id: ev_interview_loops_0688
   source_url: https://job-boards.greenhouse.io/anthropic/jobs/5432575008
   source_type: other
   source_quality: official
@@ -16531,7 +16602,7 @@ entries:
   excerpt: Experience in a customer-facing or pre-sales technical role - partnering with customers to
     scope, design, and deliver solutions
   rights_status: private_use
-- evidence_id: ev_interview_loops_0688
+- evidence_id: ev_interview_loops_0689
   source_url: https://sierra.ai/blog/meet-the-ai-agent-engineer
   source_type: blog
   source_quality: official
@@ -16554,7 +16625,7 @@ entries:
       sha256_of_span: afcaf90b29c0335fe3b08e42794db8b1078b8da50a43e96b08cf2ad11e27491f
   excerpt: July 11, 2024
   rights_status: private_use
-- evidence_id: ev_interview_loops_0689
+- evidence_id: ev_interview_loops_0690
   source_url: https://sierra.ai/blog/meet-the-ai-agent-engineer
   source_type: blog
   source_quality: official
@@ -16578,7 +16649,7 @@ entries:
   excerpt: 'At Sierra, we’ve built a team of <strong class="font-medium">agent engineers</strong> – individuals
     who work with our customers to design, build, and ship agents using Sierra’s platform: Agent OS.'
   rights_status: private_use
-- evidence_id: ev_interview_loops_0690
+- evidence_id: ev_interview_loops_0691
   source_url: https://sierra.ai/blog/meet-the-ai-agent-engineer
   source_type: blog
   source_quality: official
@@ -16602,7 +16673,7 @@ entries:
   excerpt: Agent engineers need to be strong software engineers, but their role differs from other engineering
     roles in key ways.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0691
+- evidence_id: ev_interview_loops_0692
   source_url: https://sierra.ai/blog/meet-the-ai-agent-engineer
   source_type: blog
   source_quality: official
@@ -16625,7 +16696,7 @@ entries:
       sha256_of_span: 6eef3d3771d18a1ffd8b7ab66aef9010d7a55299d396139e446dd64352477e3e
   excerpt: AI agents are nondeterministic and built on tools uncommon in modern software stacks.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0692
+- evidence_id: ev_interview_loops_0693
   source_url: https://sierra.ai/blog/the-ai-native-interview
   source_type: blog
   source_quality: official
@@ -16649,7 +16720,7 @@ entries:
   excerpt: 'Sierra’s engineering interview process had been fairly standard: two coding interviews plus
     interviews for algorithms, system design, and culture fit, followed by reference checks.'
   rights_status: private_use
-- evidence_id: ev_interview_loops_0693
+- evidence_id: ev_interview_loops_0694
   source_url: https://openai.com/careers/forward-deployed-engineer-(fde)-sf-san-francisco/
   source_type: other
   source_quality: official
@@ -16673,7 +16744,7 @@ entries:
   excerpt: Forward Deployed Engineers (FDEs) lead complex end-to-end deployments of frontier models in
     production alongside our most strategic customers.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0694
+- evidence_id: ev_interview_loops_0695
   source_url: https://openai.com/careers/forward-deployed-engineer-(fde)-sf-san-francisco/
   source_type: other
   source_quality: official
@@ -16697,7 +16768,7 @@ entries:
   excerpt: You will own discovery, technical scoping, system design, build, and production rollout, partnering
     directly with customer engineering and domain teams.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0695
+- evidence_id: ev_interview_loops_0696
   source_url: https://openai.com/careers/forward-deployed-engineer-(fde)-sf-san-francisco/
   source_type: other
   source_quality: official
@@ -16721,7 +16792,7 @@ entries:
   excerpt: You will measure success through production adoption, measurable workflow impact, and eval-driven
     feedback that changes product and model roadmaps.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0696
+- evidence_id: ev_interview_loops_0697
   source_url: https://openai.com/careers/forward-deployed-engineer-(fde)-sf-san-francisco/
   source_type: other
   source_quality: official
@@ -16744,7 +16815,7 @@ entries:
       sha256_of_span: 6e1e0e3849708dd3ea2fbceacfbfdd0801e490a9feba9dda29aeb03d6723dde6
   excerpt: Travel up to 50% is required.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0697
+- evidence_id: ev_interview_loops_0698
   source_url: https://openai.com/careers/forward-deployed-engineer-(fde)-sf-san-francisco/
   source_type: other
   source_quality: official
@@ -16767,7 +16838,7 @@ entries:
       sha256_of_span: 21b6459de32d308511ae61c764bb13349c741222122c1a970fcae0c239c5bfbb
   excerpt: Make trade-offs between scope, speed, and quality; adjust plans to protect delivery
   rights_status: private_use
-- evidence_id: ev_interview_loops_0698
+- evidence_id: ev_interview_loops_0699
   source_url: https://openai.com/careers/forward-deployed-engineer-(fde)-sf-san-francisco/
   source_type: other
   source_quality: official
@@ -16791,7 +16862,7 @@ entries:
   excerpt: Have built or deployed systems powered by LLMs or generative models and understand how model
     behaviour affects product experience
   rights_status: private_use
-- evidence_id: ev_interview_loops_0699
+- evidence_id: ev_interview_loops_0700
   source_url: https://job-boards.greenhouse.io/anthropic/jobs/5391016008
   source_type: other
   source_quality: official
@@ -16815,7 +16886,7 @@ entries:
   excerpt: you will be a Forward Deployed Engineer (FDE) who embeds directly with our most strategic customers
     to drive transformational AI adoption.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0700
+- evidence_id: ev_interview_loops_0701
   source_url: https://job-boards.greenhouse.io/anthropic/jobs/5391016008
   source_type: other
   source_quality: official
@@ -16838,7 +16909,7 @@ entries:
       sha256_of_span: a1ccee006db4ee382bf383319f1e89ec3138ee0ce62508f43ce78da20f2920d0
   excerpt: <div>Munich, Germany</div>
   rights_status: private_use
-- evidence_id: ev_interview_loops_0701
+- evidence_id: ev_interview_loops_0702
   source_url: https://job-boards.greenhouse.io/anthropic/jobs/5391016008
   source_type: other
   source_quality: official
@@ -16862,7 +16933,7 @@ entries:
   excerpt: Deliver technical artifacts for customers like MCP servers, sub-agents, and agent skills that
     will be used in production workflows.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0702
+- evidence_id: ev_interview_loops_0703
   source_url: https://job-boards.greenhouse.io/anthropic/jobs/5391016008
   source_type: other
   source_quality: official
@@ -16885,7 +16956,7 @@ entries:
       sha256_of_span: 881be131197160b046e152f99456b2dd33deeece547e81fc53cc768487374101
   excerpt: Travel frequently (25-50%) to customer sites to build in person with customers.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0703
+- evidence_id: ev_interview_loops_0704
   source_url: https://job-boards.greenhouse.io/anthropic/jobs/5391016008
   source_type: other
   source_quality: official
@@ -16909,7 +16980,7 @@ entries:
   excerpt: Production experience with LLMs including advanced prompt engineering, agent development, evaluation
     frameworks, and deployment at scale.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0704
+- evidence_id: ev_interview_loops_0705
   source_url: https://job-boards.greenhouse.io/anthropic/jobs/5391016008
   source_type: other
   source_quality: official
@@ -16933,7 +17004,7 @@ entries:
   excerpt: Strong communication skills to conduct discovery with customers and to convey technical concepts
     to diverse stakeholders
   rights_status: private_use
-- evidence_id: ev_interview_loops_0705
+- evidence_id: ev_interview_loops_0706
   source_url: https://jobs.lever.co/palantir/7ea66860-ae93-4139-9388-b7284cb33f37
   source_type: other
   source_quality: official
@@ -16957,7 +17028,7 @@ entries:
   excerpt: We pioneered this unique position, embedding talented engineers directly with our customers
     to tackle their most pressing challenges head-on.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0706
+- evidence_id: ev_interview_loops_0707
   source_url: https://jobs.lever.co/palantir/7ea66860-ae93-4139-9388-b7284cb33f37
   source_type: other
   source_quality: official
@@ -16980,7 +17051,7 @@ entries:
       sha256_of_span: 44ea792555fe45c64dfaa9576b1489aed844d972b9144cd641d2d5a1f24ff2dd
   excerpt: location">Chicago, IL</div>
   rights_status: private_use
-- evidence_id: ev_interview_loops_0707
+- evidence_id: ev_interview_loops_0708
   source_url: https://jobs.lever.co/palantir/7ea66860-ae93-4139-9388-b7284cb33f37
   source_type: other
   source_quality: official
@@ -17003,7 +17074,7 @@ entries:
       sha256_of_span: 8abb561ffbc7905f4bde9e272184fc2f551bd88b356cb2b5daebb10f5a2c7fa3
   excerpt: FDSEs work side by side with our customers, rapidly understanding their toughest issues
   rights_status: private_use
-- evidence_id: ev_interview_loops_0708
+- evidence_id: ev_interview_loops_0709
   source_url: https://jobs.lever.co/palantir/7ea66860-ae93-4139-9388-b7284cb33f37
   source_type: other
   source_quality: official
@@ -17026,7 +17097,7 @@ entries:
       sha256_of_span: f1e8b1f887c2e9beb7b2813f891730cf4f4a6b16a14f4af8365024de4bb50f32
   excerpt: Engaging directly with customer stakeholders, from technical teams to executives
   rights_status: private_use
-- evidence_id: ev_interview_loops_0709
+- evidence_id: ev_interview_loops_0710
   source_url: https://review.firstround.com/so-you-want-to-hire-a-forward-deployed-engineer.md
   source_type: blog
   source_quality: secondary
@@ -17049,7 +17120,7 @@ entries:
       sha256_of_span: 055a411dcd251f20fec540a3edf016342e01700986ffaa5aaae18f7bcbe92feb
   excerpt: 'Published: 2026-02-24'
   rights_status: private_use
-- evidence_id: ev_interview_loops_0710
+- evidence_id: ev_interview_loops_0711
   source_url: https://review.firstround.com/so-you-want-to-hire-a-forward-deployed-engineer.md
   source_type: blog
   source_quality: secondary
@@ -17072,7 +17143,7 @@ entries:
       sha256_of_span: 35ec3e9fb5e7edd4cf91425a6d7e54792040a40906c449267b10cc5a946eb74b
   excerpt: who joined Palantir as an FDE, where she went on to lead FDE recruiting
   rights_status: private_use
-- evidence_id: ev_interview_loops_0711
+- evidence_id: ev_interview_loops_0712
   source_url: https://review.firstround.com/so-you-want-to-hire-a-forward-deployed-engineer.md
   source_type: blog
   source_quality: secondary
@@ -17096,7 +17167,7 @@ entries:
   excerpt: Instead, Palantir oriented FDE interviews around the real technical challenges the company
     was trying to solve for their customers.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0712
+- evidence_id: ev_interview_loops_0713
   source_url: https://review.firstround.com/so-you-want-to-hire-a-forward-deployed-engineer.md
   source_type: blog
   source_quality: secondary
@@ -17119,7 +17190,7 @@ entries:
       sha256_of_span: 5b58320cb882e8c7bba15a98e69e243a5f182622d273f61c12cf779bcdbb053e
   excerpt: But lots of our questions at Palantir were oriented around really high-level problem solving
   rights_status: private_use
-- evidence_id: ev_interview_loops_0713
+- evidence_id: ev_interview_loops_0714
   source_url: https://review.firstround.com/so-you-want-to-hire-a-forward-deployed-engineer.md
   source_type: blog
   source_quality: secondary
@@ -17143,7 +17214,7 @@ entries:
   excerpt: So the FDE hiring manager would say, ‘Here’s something that one of our customers is working
     on. No one has ever been able to solve this problem. How would you solve it?’
   rights_status: private_use
-- evidence_id: ev_interview_loops_0714
+- evidence_id: ev_interview_loops_0715
   source_url: https://review.firstround.com/so-you-want-to-hire-a-forward-deployed-engineer.md
   source_type: blog
   source_quality: secondary
@@ -17168,7 +17239,7 @@ entries:
     data would they need, what questions would they ask the customer, what would they look for? We wanted
     to assess both their business reasoning and technical reasoning'
   rights_status: private_use
-- evidence_id: ev_interview_loops_0715
+- evidence_id: ev_interview_loops_0716
   source_url: https://review.firstround.com/so-you-want-to-hire-a-forward-deployed-engineer.md
   source_type: blog
   source_quality: secondary
@@ -17191,7 +17262,7 @@ entries:
       sha256_of_span: 618178a53ceec17fc041d2000733d014caf07ba82b79a9768ad27998c224bc1b
   excerpt: First Round’s Head of Talent and a former recruiter at Palantir
   rights_status: private_use
-- evidence_id: ev_interview_loops_0716
+- evidence_id: ev_interview_loops_0717
   source_url: https://review.firstround.com/so-you-want-to-hire-a-forward-deployed-engineer.md
   source_type: blog
   source_quality: secondary
@@ -17215,7 +17286,7 @@ entries:
   excerpt: I think why Palantir was so successful with their FDEs in the early days is that they had to
     pass the same interview loops and facets as software engineers.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0717
+- evidence_id: ev_interview_loops_0718
   source_url: https://review.firstround.com/so-you-want-to-hire-a-forward-deployed-engineer.md
   source_type: blog
   source_quality: secondary
@@ -17238,7 +17309,7 @@ entries:
       sha256_of_span: d846293f436cbe1e1feb135b467b8fd7ee048e7a36b3ecced9b8289dd8281011
   excerpt: former Head of Legal Engineering at Ironclad
   rights_status: private_use
-- evidence_id: ev_interview_loops_0718
+- evidence_id: ev_interview_loops_0719
   source_url: https://review.firstround.com/so-you-want-to-hire-a-forward-deployed-engineer.md
   source_type: blog
   source_quality: secondary
@@ -17262,7 +17333,7 @@ entries:
   excerpt: Our most effective interview tactic was to ask folks to present a problem from their career
     and teach us how they used technology to solve it
   rights_status: private_use
-- evidence_id: ev_interview_loops_0719
+- evidence_id: ev_interview_loops_0720
   source_url: https://mistral.ai/careers
   source_type: policy
   source_quality: official
@@ -17285,7 +17356,7 @@ entries:
       sha256_of_span: 49107dfa30771ccefa400af76dd80809e4a39f8ba62b3a7026bace61c30100aa
   excerpt: GTM and corporate roles
   rights_status: private_use
-- evidence_id: ev_interview_loops_0720
+- evidence_id: ev_interview_loops_0721
   source_url: https://mistral.ai/careers
   source_type: policy
   source_quality: official
@@ -17308,7 +17379,7 @@ entries:
       sha256_of_span: 7f5f47c7cda6795a4822d8651cdcbd63b3bb6ca39cd06a49f2184a35ad8a9e5b
   excerpt: A business case or role play
   rights_status: private_use
-- evidence_id: ev_interview_loops_0721
+- evidence_id: ev_interview_loops_0722
   source_url: https://interviewresources.perplexity.ai/system-design/
   source_type: policy
   source_quality: official
@@ -17332,7 +17403,7 @@ entries:
   excerpt: System design interviews are typically 45 to 60 minutes in length, conducted live with either
     one or two interviewers.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0722
+- evidence_id: ev_interview_loops_0723
   source_url: https://interviewresources.perplexity.ai/system-design/
   source_type: policy
   source_quality: official
@@ -17356,7 +17427,7 @@ entries:
   excerpt: Typically, the premise will be stated by your interviewer, and you’ll collaboratively fill
     in additional details over the course of the interview.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0723
+- evidence_id: ev_interview_loops_0724
   source_url: https://interviewresources.perplexity.ai/system-design/
   source_type: policy
   source_quality: official
@@ -17380,7 +17451,7 @@ entries:
   excerpt: The question will cover one or more technical domains relevant to Perplexity, and there is
     no single correct solution.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0724
+- evidence_id: ev_interview_loops_0725
   source_url: https://interviewresources.perplexity.ai/system-design/
   source_type: policy
   source_quality: official
@@ -17404,7 +17475,7 @@ entries:
   excerpt: 'Problem framing</strong>: how well do you develop a clear and intuitive understanding of the
     situation?'
   rights_status: private_use
-- evidence_id: ev_interview_loops_0725
+- evidence_id: ev_interview_loops_0726
   source_url: https://interviewresources.perplexity.ai/system-design/
   source_type: policy
   source_quality: official
@@ -17428,7 +17499,7 @@ entries:
   excerpt: Do you fit the architecture to the problem, or do you try to fit the problem to a prememorized
     template?
   rights_status: private_use
-- evidence_id: ev_interview_loops_0726
+- evidence_id: ev_interview_loops_0727
   source_url: https://interviewresources.perplexity.ai/system-design/
   source_type: policy
   source_quality: official
@@ -17451,7 +17522,7 @@ entries:
       sha256_of_span: ba6c8449a29b313923ff389980506e62d7f8a0754ef648c38cf58ce58d4a5b52
   excerpt: 'Scaling and bottlenecks</strong>: how well do you reason quantitatively about issues of scale'
   rights_status: private_use
-- evidence_id: ev_interview_loops_0727
+- evidence_id: ev_interview_loops_0728
   source_url: https://interviewresources.perplexity.ai/system-design/
   source_type: policy
   source_quality: official
@@ -17474,7 +17545,7 @@ entries:
       sha256_of_span: c35b5113d06396b75edd9e65dc02f7660411a4c76c83de369d78aea3c7b875fb
   excerpt: 'Adaptability</strong>: how flexibly can you react to new information and changing requirements?'
   rights_status: private_use
-- evidence_id: ev_interview_loops_0728
+- evidence_id: ev_interview_loops_0729
   source_url: https://interviewresources.perplexity.ai/system-design/
   source_type: policy
   source_quality: official
@@ -17498,7 +17569,7 @@ entries:
   excerpt: Covering the full scope of a system design question is not required</strong> (and not really
     possible).
   rights_status: private_use
-- evidence_id: ev_interview_loops_0729
+- evidence_id: ev_interview_loops_0730
   source_url: https://interviewresources.perplexity.ai/system-design/
   source_type: policy
   source_quality: official
@@ -17521,7 +17592,7 @@ entries:
       sha256_of_span: 84a960ea04feb5827102ce10639344e2b416d6fa18abb23cb387d3d5bb53e412
   excerpt: Complexity ≠ quality</strong>.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0730
+- evidence_id: ev_interview_loops_0731
   source_url: https://interviewresources.perplexity.ai/system-design/
   source_type: policy
   source_quality: official
@@ -17545,7 +17616,7 @@ entries:
   excerpt: we care more about whether you’re able to <em>apply</em> that knowledge in sound, high-judgment
     ways
   rights_status: private_use
-- evidence_id: ev_interview_loops_0731
+- evidence_id: ev_interview_loops_0732
   source_url: https://interviewresources.perplexity.ai/core-expertise/
   source_type: policy
   source_quality: official
@@ -17569,7 +17640,7 @@ entries:
   excerpt: we administer Core Expertise interviews for candidates who haven’t worked closely yet on large-scale
     production systems
   rights_status: private_use
-- evidence_id: ev_interview_loops_0732
+- evidence_id: ev_interview_loops_0733
   source_url: https://interviewresources.perplexity.ai/core-expertise/
   source_type: policy
   source_quality: official
@@ -17592,7 +17663,7 @@ entries:
       sha256_of_span: 51e3c5658380f182adbb1a16964cfebaa28673e67fa3f3860a17750c61e8986d
   excerpt: Therefore, we instead test for technical depth on the candidate’s home turf
   rights_status: private_use
-- evidence_id: ev_interview_loops_0733
+- evidence_id: ev_interview_loops_0734
   source_url: https://interviewresources.perplexity.ai/core-expertise/
   source_type: policy
   source_quality: official
@@ -17616,7 +17687,7 @@ entries:
   excerpt: In these cases, a <a href="/system-design/">System Design interview</a> provides very noisy
     signal due to the candidate’s limited exposure to the concepts tested.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0734
+- evidence_id: ev_interview_loops_0735
   source_url: https://interviewresources.perplexity.ai/core-expertise/
   source_type: policy
   source_quality: official
@@ -17640,7 +17711,7 @@ entries:
   excerpt: The main difference is that the questions will be much deeper and may require you to discuss
     your own body of work (e.g., papers, systems, open-source contributions) in precise detail.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0735
+- evidence_id: ev_interview_loops_0736
   source_url: https://interviewresources.perplexity.ai/core-expertise/
   source_type: policy
   source_quality: official
@@ -17663,7 +17734,54 @@ entries:
       sha256_of_span: dd13ec98930e6c94dd6857454cfa54dc505f8f3c4b8d81f98d1a713b39edf46d
   excerpt: we do not provide detailed study syllabi
   rights_status: private_use
-- evidence_id: ev_interview_loops_0736
+- evidence_id: ev_interview_loops_0737
+  source_url: https://interviewresources.perplexity.ai/core-expertise/
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_9b57452454915f2b
+  supports:
+  - claim_id: claim_role_perplexity_core_expertise
+    field_path: claims[claim_role_perplexity_core_expertise].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_9b57452454915f2b
+      text_path_offset:
+      - 2770
+      - 2819
+      sha256_of_span: ad411cc918611d8079177dca38cd30b252555a292758db29f22f5a549645b801
+  excerpt: Experienced candidates with specialized expertise
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0738
+  source_url: https://interviewresources.perplexity.ai/core-expertise/
+  source_type: policy
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_9b57452454915f2b
+  supports:
+  - claim_id: claim_role_perplexity_core_expertise
+    field_path: claims[claim_role_perplexity_core_expertise].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_9b57452454915f2b
+      text_path_offset:
+      - 2830
+      - 3010
+      sha256_of_span: aa8d3e838ccce6f1fc24ec5314da1206b2f89cc88a70528197c6a21c03597904
+  excerpt: we administer Core Expertise interviews to assess candidates (including very senior candidates)
+    for specialized roles that require particularly sharp mastery of a particular domain
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0739
   source_url: https://interviewresources.perplexity.ai/hands-on-coding/
   source_type: policy
   source_quality: official
@@ -17686,7 +17804,7 @@ entries:
       sha256_of_span: ec55af3a45d9f3eed5d0d1c2e34a94ff25a6c8e89f7a3e3eda5b6c107487ab81
   excerpt: We highly value a <strong>methodical approach</strong> to problem solving and debugging.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0737
+- evidence_id: ev_interview_loops_0740
   source_url: https://interviewresources.perplexity.ai/hands-on-coding/
   source_type: policy
   source_quality: official
@@ -17710,7 +17828,7 @@ entries:
   excerpt: We’d like to see you plan and sequence your work effectively, and address issues in a systematic
     manner.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0738
+- evidence_id: ev_interview_loops_0741
   source_url: https://openai.com/interview-guide/
   source_type: policy
   source_quality: official
@@ -17734,7 +17852,7 @@ entries:
   excerpt: For engineering interviews, we generally look for well-designed solutions to the challenge,
     high-quality code, optimal performance, and good test coverage.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0739
+- evidence_id: ev_interview_loops_0742
   source_url: https://openai.com/interview-guide/
   source_type: policy
   source_quality: official
@@ -17757,7 +17875,7 @@ entries:
       sha256_of_span: b03744161a16204d4c8c052d8d1edee2507fd62089de6a3103bee220b288300d
   excerpt: We evaluate for strong communication and collaboration skills.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0740
+- evidence_id: ev_interview_loops_0743
   source_url: https://openai.com/interview-guide/
   source_type: policy
   source_quality: official
@@ -17781,7 +17899,7 @@ entries:
   excerpt: Our interviews are designed to help us understand how you approach problems, make decisions,
     and communicate your reasoning.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0741
+- evidence_id: ev_interview_loops_0744
   source_url: https://sierra.ai/blog/the-ai-native-interview
   source_type: blog
   source_quality: official
@@ -17804,7 +17922,7 @@ entries:
       sha256_of_span: 6c8d8847bc9b91379203670d0022b8fbbab4c4152df811384d7fd5b172e7cea5
   excerpt: The harder, more relevant, problem is getting it into production in a scalable way.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0742
+- evidence_id: ev_interview_loops_0745
   source_url: https://sierra.ai/blog/the-ai-native-interview
   source_type: blog
   source_quality: official
@@ -17828,7 +17946,7 @@ entries:
   excerpt: Candidates are given a medium-sized codebase and a draft PR from a colleague that introduces
     a cross-cutting feature.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0743
+- evidence_id: ev_interview_loops_0746
   source_url: https://sierra.ai/blog/the-ai-native-interview
   source_type: blog
   source_quality: official
@@ -17852,7 +17970,7 @@ entries:
   excerpt: Their job is to review and improve it — pulling down the code, inspecting the output, and iterating
     with coding agents to make it better.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0744
+- evidence_id: ev_interview_loops_0747
   source_url: https://sierra.ai/blog/the-ai-native-interview
   source_type: blog
   source_quality: official
@@ -17876,7 +17994,7 @@ entries:
   excerpt: review the code to understand their technical judgment (data model, abstractions, extensibility,
     etc.); and discuss the path to production.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0745
+- evidence_id: ev_interview_loops_0748
   source_url: https://sierra.ai/blog/the-ai-native-interview
   source_type: blog
   source_quality: official
@@ -17900,7 +18018,7 @@ entries:
   excerpt: we’ve developed a set of evaluation criteria that are agnostic to what the candidate builds,
     and we run interviews in pairs to improve calibration.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0746
+- evidence_id: ev_interview_loops_0749
   source_url: https://www.appliedintuition.com/engineering-blog/hiring-engineers-age-of-agents
   source_type: blog
   source_quality: official
@@ -17925,7 +18043,7 @@ entries:
     open-ended problem – usually derived from something we’ve actually had to solve at Applied – and tell
     us how they’d engineer a solution.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0747
+- evidence_id: ev_interview_loops_0750
   source_url: https://www.appliedintuition.com/engineering-blog/hiring-engineers-age-of-agents
   source_type: blog
   source_quality: official
@@ -17949,7 +18067,7 @@ entries:
   excerpt: After that, the candidate gets two hours to build a working prototype of the system they just
     designed using any AI model they want, and any frameworks.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0748
+- evidence_id: ev_interview_loops_0751
   source_url: https://www.appliedintuition.com/engineering-blog/hiring-engineers-age-of-agents
   source_type: blog
   source_quality: official
@@ -17973,7 +18091,7 @@ entries:
   excerpt: We also asked interviewers to rate their confidence in each of the individual hiring signals
     we look for, on a scale of 1 to 5.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0749
+- evidence_id: ev_interview_loops_0752
   source_url: https://www.databricks.com/sites/default/files/2025-04/engineering-careers-site-interview-prep-april-2025-002.pdf
   source_type: policy
   source_quality: official
@@ -17998,7 +18116,7 @@ entries:
 
     conceptualize end-to-end systems from database to UI.'
   rights_status: private_use
-- evidence_id: ev_interview_loops_0750
+- evidence_id: ev_interview_loops_0753
   source_url: https://www.databricks.com/sites/default/files/2025-04/engineering-careers-site-interview-prep-april-2025-002.pdf
   source_type: policy
   source_quality: official
@@ -18025,7 +18143,7 @@ entries:
 
     systems, distributed computing concepts, and interface design.'
   rights_status: private_use
-- evidence_id: ev_interview_loops_0751
+- evidence_id: ev_interview_loops_0754
   source_url: https://www.databricks.com/sites/default/files/2025-04/engineering-careers-site-interview-prep-april-2025-002.pdf
   source_type: policy
   source_quality: official
@@ -18052,7 +18170,7 @@ entries:
 
     decisions.'
   rights_status: private_use
-- evidence_id: ev_interview_loops_0752
+- evidence_id: ev_interview_loops_0755
   source_url: https://www.anthropic.com/engineering/AI-resistant-technical-evaluations
   source_type: blog
   source_quality: official
@@ -18076,7 +18194,7 @@ entries:
   excerpt: The original version also included a bug that candidates needed to debug first, exercising
     their ability to build tooling.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0753
+- evidence_id: ev_interview_loops_0756
   source_url: https://www.anthropic.com/engineering/AI-resistant-technical-evaluations
   source_type: blog
   source_quality: official
@@ -18099,7 +18217,7 @@ entries:
       sha256_of_span: 21505dc12f63465f66948340c8cfcedda756a60336c7d50105551b7ea02336d2
   excerpt: Building debugging tools is part of what&#x27;s being tested
   rights_status: private_use
-- evidence_id: ev_interview_loops_0754
+- evidence_id: ev_interview_loops_0757
   source_url: https://www.anthropic.com/engineering/AI-resistant-technical-evaluations
   source_type: blog
   source_quality: official
@@ -18122,7 +18240,7 @@ entries:
       sha256_of_span: 04861262f3908d51b6ec85b3b9cd8cb0a75b40924aa67a62d429d5d16d6f1f38
   excerpt: Judgment about how to invest in tooling is part of the signal.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0755
+- evidence_id: ev_interview_loops_0758
   source_url: https://www.anthropic.com/engineering/AI-resistant-technical-evaluations
   source_type: blog
   source_quality: official
@@ -18147,7 +18265,7 @@ entries:
     like tough debugging, systems design, performance analysis, figuring out how to verify the correctness
     of our systems, and figuring out how to make Claude&#x27;s code simpler and more elegant.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0756
+- evidence_id: ev_interview_loops_0759
   source_url: https://www.anthropic.com/engineering/AI-resistant-technical-evaluations
   source_type: blog
   source_quality: official
@@ -18171,7 +18289,7 @@ entries:
   excerpt: Unfortunately these things are tough to test in an objective way without a lot of time or common
     context.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0757
+- evidence_id: ev_interview_loops_0760
   source_url: https://www.anthropic.com/engineering/AI-resistant-technical-evaluations
   source_type: blog
   source_quality: official
@@ -18195,7 +18313,7 @@ entries:
   excerpt: Time for comprehension and tooling:</strong> Performance optimization requires understanding
     existing systems and sometimes building debugging tools.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0758
+- evidence_id: ev_interview_loops_0761
   source_url: https://www.anthropic.com/engineering/AI-resistant-technical-evaluations
   source_type: blog
   source_quality: official
@@ -18218,7 +18336,7 @@ entries:
       sha256_of_span: 037fd580f076bc5b2299923c11bc2863c4873b221ca8736f89fbc5985f4c3d21
   excerpt: Both are hard to realistically evaluate in a normal 50 minute interview.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0759
+- evidence_id: ev_interview_loops_0762
   source_url: https://www.cerebras.ai/blog/hiring-engineers-for-an-ai-native-world
   source_type: blog
   source_quality: official
@@ -18242,7 +18360,7 @@ entries:
   excerpt: The production discussion shows whether a candidate can see beyond a prototype to reliability,
     security, observability, scale, and maintainability.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0760
+- evidence_id: ev_interview_loops_0763
   source_url: https://tolans.com/relay/how-we-hire-engineers-when-ai-writes-our-code
   source_type: blog
   source_quality: official
@@ -18265,7 +18383,7 @@ entries:
       sha256_of_span: 65224690f1477870f8201274bf6232d866c344627a09e76f69ce1fafed3daf35
   excerpt: February 25, 2026
   rights_status: private_use
-- evidence_id: ev_interview_loops_0761
+- evidence_id: ev_interview_loops_0764
   source_url: https://tolans.com/relay/how-we-hire-engineers-when-ai-writes-our-code
   source_type: blog
   source_quality: official
@@ -18288,7 +18406,7 @@ entries:
       sha256_of_span: 725f33fb673adfc2420cdfcd5ed9f75f32b95562df51ff3c8d200933536086cd
   excerpt: Candidates spend the morning with us at our office in San Francisco.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0762
+- evidence_id: ev_interview_loops_0765
   source_url: https://tolans.com/relay/how-we-hire-engineers-when-ai-writes-our-code
   source_type: blog
   source_quality: official
@@ -18311,7 +18429,7 @@ entries:
       sha256_of_span: 4ed6fc2f88a8d829d1dc1076d601684c0378710bdf17a3556a8da98bc70f1035
   excerpt: You&#x27;re encouraged to use AI to solve the problem.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0763
+- evidence_id: ev_interview_loops_0766
   source_url: https://tolans.com/relay/how-we-hire-engineers-when-ai-writes-our-code
   source_type: blog
   source_quality: official
@@ -18335,7 +18453,7 @@ entries:
   excerpt: Before lunch, we&#x27;ll sit down together for a 20–30 minute conversation about what you created,
     and I&#x27;ll ask what you would improve if you had more time.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0764
+- evidence_id: ev_interview_loops_0767
   source_url: https://tolans.com/relay/how-we-hire-engineers-when-ai-writes-our-code
   source_type: blog
   source_quality: official
@@ -18359,7 +18477,7 @@ entries:
   excerpt: What would you change before you send it to me for review, and what would you change before
     we actually ship it?
   rights_status: private_use
-- evidence_id: ev_interview_loops_0765
+- evidence_id: ev_interview_loops_0768
   source_url: https://www.databricks.com/company/careers/interview-prep
   source_type: policy
   source_quality: official
@@ -18383,7 +18501,7 @@ entries:
   excerpt: You’ll be asked to share real-life examples of past experiences, giving us insight into how
     you approach problem-solving and decision-making.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0766
+- evidence_id: ev_interview_loops_0769
   source_url: https://www.databricks.com/company/careers/interview-prep
   source_type: policy
   source_quality: official
@@ -18407,7 +18525,7 @@ entries:
   excerpt: Behavioral interviews also ensure a fair and consistent process — every candidate is evaluated
     against the same core competencies, creating an objective and level playing field.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0767
+- evidence_id: ev_interview_loops_0770
   source_url: https://www.databricks.com/sites/default/files/2025-04/engineering-careers-site-interview-prep-april-2025-002.pdf
   source_type: policy
   source_quality: official
@@ -18432,7 +18550,7 @@ entries:
 
     one of our Engineering Leaders, potentially your direct manager.'
   rights_status: private_use
-- evidence_id: ev_interview_loops_0768
+- evidence_id: ev_interview_loops_0771
   source_url: https://www.databricks.com/sites/default/files/2025-04/engineering-careers-site-interview-prep-april-2025-002.pdf
   source_type: policy
   source_quality: official
@@ -18457,7 +18575,7 @@ entries:
 
     broader company objectives'
   rights_status: private_use
-- evidence_id: ev_interview_loops_0769
+- evidence_id: ev_interview_loops_0772
   source_url: https://www.databricks.com/sites/default/files/2025-04/engineering-careers-site-interview-prep-april-2025-002.pdf
   source_type: policy
   source_quality: official
@@ -18484,7 +18602,7 @@ entries:
 
     familiar to those outside your current organization.'
   rights_status: private_use
-- evidence_id: ev_interview_loops_0770
+- evidence_id: ev_interview_loops_0773
   source_url: https://www.databricks.com/sites/default/files/2025-04/engineering-careers-site-interview-prep-april-2025-002.pdf
   source_type: policy
   source_quality: official
@@ -18509,7 +18627,7 @@ entries:
 
     experience with architectural and scaling challenges you’ve solved.'
   rights_status: private_use
-- evidence_id: ev_interview_loops_0771
+- evidence_id: ev_interview_loops_0774
   source_url: https://www.databricks.com/sites/default/files/2025-04/engineering-careers-site-interview-prep-april-2025-002.pdf
   source_type: policy
   source_quality: official
@@ -18534,7 +18652,7 @@ entries:
 
     your problem-solving approach, technical decision-making, and domain expertise.'
   rights_status: private_use
-- evidence_id: ev_interview_loops_0772
+- evidence_id: ev_interview_loops_0775
   source_url: https://openai.com/interview-guide/
   source_type: policy
   source_quality: official
@@ -18557,7 +18675,7 @@ entries:
       sha256_of_span: 6ff02b7ced03b3e8daeaf344f50e569777ead262ca32f3f521a14947269d3836
   excerpt: Be prepared to discuss your work and academic experience, motivations and goals.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0773
+- evidence_id: ev_interview_loops_0776
   source_url: https://openai.com/interview-guide/
   source_type: policy
   source_quality: official
@@ -18581,7 +18699,7 @@ entries:
   excerpt: We care about collaboration, effective communication, openness to feedback, and alignment with
     our
   rights_status: private_use
-- evidence_id: ev_interview_loops_0774
+- evidence_id: ev_interview_loops_0777
   source_url: https://www.cerebras.ai/blog/hiring-engineers-for-an-ai-native-world
   source_type: blog
   source_quality: official
@@ -18606,7 +18724,7 @@ entries:
     cannot substitute for: leadership, collaboration, ownership, technical depth, and the ability to make
     decisions in context.'
   rights_status: private_use
-- evidence_id: ev_interview_loops_0775
+- evidence_id: ev_interview_loops_0778
   source_url: https://ec.europa.eu/newsroom/dae/redirection/document/112367
   source_type: policy
   source_quality: official
@@ -18629,7 +18747,7 @@ entries:
       sha256_of_span: 2a4641977a2bf1459ab5104aff3b642be6e0bda4d2a8e253b20ab7042850eddd
   excerpt: Brussels, 29.7.2025
   rights_status: private_use
-- evidence_id: ev_interview_loops_0776
+- evidence_id: ev_interview_loops_0779
   source_url: https://ec.europa.eu/newsroom/dae/redirection/document/112367
   source_type: policy
   source_quality: official
@@ -18652,7 +18770,7 @@ entries:
       sha256_of_span: 898af4de9783df9b8460a322a0179e8d83477c9aa5987780ea1b85ee35f0e540
   excerpt: C(2025) 5052 final
   rights_status: private_use
-- evidence_id: ev_interview_loops_0777
+- evidence_id: ev_interview_loops_0780
   source_url: https://ec.europa.eu/newsroom/dae/redirection/document/112367
   source_type: policy
   source_quality: official
@@ -18677,7 +18795,7 @@ entries:
 
     Regulation (EU) 2024/1689 (AI Act)'
   rights_status: private_use
-- evidence_id: ev_interview_loops_0778
+- evidence_id: ev_interview_loops_0781
   source_url: https://ec.europa.eu/newsroom/dae/redirection/document/112367
   source_type: policy
   source_quality: official
@@ -18700,7 +18818,7 @@ entries:
       sha256_of_span: 1f646a02c3cb508eea961238080b7acbd8089d6fb3abf1d843f5e0230034772c
   excerpt: The notion of ’workplace’ should be interpreted broadly.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0779
+- evidence_id: ev_interview_loops_0782
   source_url: https://ec.europa.eu/newsroom/dae/redirection/document/112367
   source_type: policy
   source_quality: official
@@ -18725,7 +18843,7 @@ entries:
 
     apply to candidates during the selection and hiring process'
   rights_status: private_use
-- evidence_id: ev_interview_loops_0780
+- evidence_id: ev_interview_loops_0783
   source_url: https://ec.europa.eu/newsroom/dae/redirection/document/112367
   source_type: policy
   source_quality: official
@@ -18750,7 +18868,7 @@ entries:
 
     recognition may already apply at the recruitment stage.'
   rights_status: private_use
-- evidence_id: ev_interview_loops_0781
+- evidence_id: ev_interview_loops_0784
   source_url: https://ec.europa.eu/newsroom/dae/redirection/document/112367
   source_type: policy
   source_quality: official
@@ -18773,7 +18891,7 @@ entries:
       sha256_of_span: c4974ece6d47622552a69e2078622c78570f02a32e9a1b8b861735489b168ab1
   excerpt: Using emotion recognition AI systems during the recruitment process is prohibited.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0782
+- evidence_id: ev_interview_loops_0785
   source_url: https://ec.europa.eu/newsroom/dae/redirection/document/112367
   source_type: policy
   source_quality: official
@@ -18798,7 +18916,7 @@ entries:
 
     ultimately only be given by the Court of Justice of the European Union'
   rights_status: private_use
-- evidence_id: ev_interview_loops_0783
+- evidence_id: ev_interview_loops_0786
   source_url: https://digital-strategy.ec.europa.eu/en/library/commission-publishes-guidelines-prohibited-artificial-intelligence-ai-practices-defined-ai-act
   source_type: policy
   source_quality: official
@@ -18822,7 +18940,7 @@ entries:
   excerpt: they are non-binding, with authoritative interpretations reserved for the Court of Justice
     of the European Union (CJEU)
   rights_status: private_use
-- evidence_id: ev_interview_loops_0784
+- evidence_id: ev_interview_loops_0787
   source_url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50
   source_type: policy
   source_quality: official
@@ -18857,7 +18975,7 @@ entries:
       sha256_of_span: eaac259591aad14f7ccdbbab7495109fa7ff8ca1242bc6add81b072314a9b9ca
   excerpt: 'Chapter IV: Transparency Obligations for Providers and Deployers of Certain AI Systems'
   rights_status: private_use
-- evidence_id: ev_interview_loops_0785
+- evidence_id: ev_interview_loops_0788
   source_url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50
   source_type: policy
   source_quality: official
@@ -18882,7 +19000,7 @@ entries:
     designed and developed in such a way that the natural persons concerned are informed that they are
     interacting with an AI system
   rights_status: private_use
-- evidence_id: ev_interview_loops_0786
+- evidence_id: ev_interview_loops_0789
   source_url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50
   source_type: policy
   source_quality: official
@@ -18906,7 +19024,7 @@ entries:
   excerpt: unless this is obvious from the point of view of a natural person who is reasonably well-informed,
     observant and circumspect, taking into account the circumstances and the context of use.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0787
+- evidence_id: ev_interview_loops_0790
   source_url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50
   source_type: policy
   source_quality: official
@@ -18930,7 +19048,7 @@ entries:
   excerpt: The information referred to in paragraphs 1 to 4 shall be provided to the natural persons concerned
     in a clear and distinguishable manner at the latest at the time of the first interaction or exposure.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0788
+- evidence_id: ev_interview_loops_0791
   source_url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50
   source_type: policy
   source_quality: official
@@ -18953,7 +19071,7 @@ entries:
       sha256_of_span: eaad2378bc6fc4ceae524cadaaf52944a508e8b124dca976bc6f464e536d0962
   excerpt: EUR-Lex consolidated version of the AI Act as at 27 July 2026
   rights_status: private_use
-- evidence_id: ev_interview_loops_0789
+- evidence_id: ev_interview_loops_0792
   source_url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-113
   source_type: policy
   source_quality: official
@@ -18976,7 +19094,7 @@ entries:
       sha256_of_span: d84de11a084926a49c435b80c07c303e11fbbcb6114fcbc53ac9b55f8fe1ad8a
   excerpt: It shall apply from 2 August 2026.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0790
+- evidence_id: ev_interview_loops_0793
   source_url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-113
   source_type: policy
   source_quality: official
@@ -19013,7 +19131,7 @@ entries:
     first subparagraph, points (ba) and (bb), and Article&nbsp;5(1a) and (1b) which shall apply from 2&nbsp;December
     2026;
   rights_status: private_use
-- evidence_id: ev_interview_loops_0791
+- evidence_id: ev_interview_loops_0794
   source_url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-113
   source_type: policy
   source_quality: official
@@ -19037,67 +19155,7 @@ entries:
   excerpt: Chapter III Section 4, Chapter V, Chapter VII and Chapter XII and Article 78 shall apply from
     2 August 2025, with the exception of Article 101;
   rights_status: private_use
-- evidence_id: ev_interview_loops_0792
-  source_url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-113
-  source_type: policy
-  source_quality: official
-  retrieved_at: '2026-12-07'
-  verification_method: cached_body
-  cache_ids:
-  - cache_750059a79402e928
-  supports:
-  - claim_id: claim_cur_eu_art50_application_date
-    field_path: claims[claim_cur_eu_art50_application_date].text
-    evidence_role: supports
-    evidence_role_strength: full
-    extraction_method: verbatim_match
-    link_confidence: 0.95
-    excerpt_anchor:
-      cache_id: cache_750059a79402e928
-      text_path_offset:
-      - 73175
-      - 73278
-      sha256_of_span: d325f5ef7d9c132b39f54ee3d1d1c5151d61365e47a945ed446c2e4d6d9174d1
-  excerpt: 'Chapter&nbsp;III, Sections&nbsp;1, 2, and 3, with the exception of Article&nbsp;6(5), shall
-    apply from:'
-  rights_status: private_use
-- evidence_id: ev_interview_loops_0793
-  source_url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-113
-  source_type: policy
-  source_quality: official
-  retrieved_at: '2026-12-07'
-  verification_method: cached_body
-  cache_ids:
-  - cache_750059a79402e928
-  supports:
-  - claim_id: claim_cur_eu_art50_application_date
-    field_path: claims[claim_cur_eu_art50_application_date].text
-    evidence_role: supports
-    evidence_role_strength: full
-    extraction_method: verbatim_match
-    link_confidence: 0.95
-    excerpt_anchor:
-      cache_id: cache_750059a79402e928
-      text_path_offset:
-      - 73435
-      - 73555
-      sha256_of_span: 4cb32e2a64b90414b127f90a1f0ae56e8d0a097e82fa01c75ef2a56e4d47b31f
-  - claim_id: claim_cur_eu_art111_2_legacy_high_risk
-    field_path: claims[claim_cur_eu_art111_2_legacy_high_risk].text
-    evidence_role: supports
-    evidence_role_strength: full
-    extraction_method: verbatim_match
-    link_confidence: 0.95
-    excerpt_anchor:
-      cache_id: cache_750059a79402e928
-      text_path_offset:
-      - 73435
-      - 73555
-      sha256_of_span: 4cb32e2a64b90414b127f90a1f0ae56e8d0a097e82fa01c75ef2a56e4d47b31f
-  excerpt: 2&nbsp;December 2027 as regards AI systems classified as high-risk pursuant to Article&nbsp;6(2)
-    and Annex&nbsp;III; and
-  rights_status: private_use
-- evidence_id: ev_interview_loops_0794
+- evidence_id: ev_interview_loops_0795
   source_url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-113
   source_type: policy
   source_quality: official
@@ -19121,7 +19179,7 @@ entries:
   excerpt: 2&nbsp;August 2028 as regards AI systems classified as high-risk pursuant to&nbsp;Article&nbsp;6(1)
     and Annex&nbsp;I;
   rights_status: private_use
-- evidence_id: ev_interview_loops_0795
+- evidence_id: ev_interview_loops_0796
   source_url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-113
   source_type: policy
   source_quality: official
@@ -19144,7 +19202,7 @@ entries:
       sha256_of_span: f82cda540b431c8d6e899fe62715f118e4c71a9428a332a244e6294e76ac73a9
   excerpt: Articles&nbsp;102 to 110 shall apply from 27&nbsp;July 2026.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0796
+- evidence_id: ev_interview_loops_0797
   source_url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-111
   source_type: policy
   source_quality: official
@@ -19169,7 +19227,7 @@ entries:
     listed in Annex X that have been placed on the market or put into service before 2 August 2027 shall
     be brought into compliance with this Regulation by 31 December 2030.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0797
+- evidence_id: ev_interview_loops_0798
   source_url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-111
   source_type: policy
   source_quality: official
@@ -19194,7 +19252,7 @@ entries:
     of each large-scale IT system established by the legal acts listed in Annex X to be undertaken as
     provided for in those legal acts and where those legal acts are replaced or amended.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0798
+- evidence_id: ev_interview_loops_0799
   source_url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-111
   source_type: policy
   source_quality: official
@@ -19232,7 +19290,7 @@ entries:
     the date of application of Chapter&nbsp;III referred to in Article&nbsp;113, only if, as from that
     date, those systems are subject to significant changes in their designs.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0799
+- evidence_id: ev_interview_loops_0800
   source_url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-111
   source_type: policy
   source_quality: official
@@ -19269,7 +19327,7 @@ entries:
     authorities shall take the necessary steps&nbsp;to comply with the requirements and obligations laid
     down in this Regulation by 2&nbsp;August 2030.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0800
+- evidence_id: ev_interview_loops_0801
   source_url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-111
   source_type: policy
   source_quality: official
@@ -19294,7 +19352,7 @@ entries:
     2025 shall take the necessary steps in order to comply with the obligations laid down in this Regulation
     by 2 August 2027.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0801
+- evidence_id: ev_interview_loops_0802
   source_url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-111
   source_type: policy
   source_quality: official
@@ -19320,7 +19378,7 @@ entries:
     <p class="ecl-u-bg-success-50">4.&nbsp;&nbsp; Providers of AI systems, including general-purpose AI
     systems'
   rights_status: private_use
-- evidence_id: ev_interview_loops_0802
+- evidence_id: ev_interview_loops_0803
   source_url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-111
   source_type: policy
   source_quality: official
@@ -19345,7 +19403,7 @@ entries:
     image, video or text content, that have been placed on the market before 2&nbsp;August 2026 shall
     take the necessary steps&nbsp;in order to comply with Article&nbsp;50(2) by 2&nbsp;December 2026.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0803
+- evidence_id: ev_interview_loops_0804
   source_url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-111
   source_type: policy
   source_quality: official
@@ -19383,7 +19441,7 @@ entries:
     made by the </em><a class="Hyperlink SCXW35575263 BCX0" href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L_202601744"
     target="_blank"><em>Digital Omnibus on AI
   rights_status: private_use
-- evidence_id: ev_interview_loops_0804
+- evidence_id: ev_interview_loops_0805
   source_url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-113
   source_type: policy
   source_quality: official
@@ -19418,7 +19476,7 @@ entries:
       sha256_of_span: eaad2378bc6fc4ceae524cadaaf52944a508e8b124dca976bc6f464e536d0962
   excerpt: EUR-Lex consolidated version of the AI Act as at 27 July 2026
   rights_status: private_use
-- evidence_id: ev_interview_loops_0805
+- evidence_id: ev_interview_loops_0806
   source_url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-111
   source_type: policy
   source_quality: official
@@ -19443,7 +19501,7 @@ entries:
 
     <p class="ecl-u-bg-neutral-50">2.&nbsp;&nbsp; Without prejudice to the application of Article&nbsp;5'
   rights_status: private_use
-- evidence_id: ev_interview_loops_0806
+- evidence_id: ev_interview_loops_0807
   source_url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-111
   source_type: policy
   source_quality: official
@@ -19467,7 +19525,7 @@ entries:
   excerpt: Without prejudice to the application of Article&nbsp;5 as referred to in Article&nbsp;113,
     third paragraph, point (a),
   rights_status: private_use
-- evidence_id: ev_interview_loops_0807
+- evidence_id: ev_interview_loops_0808
   source_url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-111
   source_type: policy
   source_quality: official
@@ -19489,32 +19547,6 @@ entries:
       - 71272
       sha256_of_span: eaad2378bc6fc4ceae524cadaaf52944a508e8b124dca976bc6f464e536d0962
   excerpt: EUR-Lex consolidated version of the AI Act as at 27 July 2026
-  rights_status: private_use
-- evidence_id: ev_interview_loops_0808
-  source_url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-113
-  source_type: policy
-  source_quality: official
-  retrieved_at: '2026-12-07'
-  verification_method: cached_body
-  cache_ids:
-  - cache_750059a79402e928
-  supports:
-  - claim_id: claim_cur_eu_art113a_chapter2_exceptions
-    field_path: claims[claim_cur_eu_art113a_chapter2_exceptions].text
-    evidence_role: supports
-    evidence_role_strength: full
-    extraction_method: verbatim_match
-    link_confidence: 0.95
-    excerpt_anchor:
-      cache_id: cache_750059a79402e928
-      text_path_offset:
-      - 71070
-      - 71452
-      sha256_of_span: b4ad90f182e8773f6fc8e78a15c1431b432d915dafd1685c79bf406d37d07f30
-  excerpt: identify passages containing additions or amendments to the </em><a class="Hyperlink SCXW35575263
-    BCX0" href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng" target="_blank"><em>original AI Act</em></a><em>
-    made by the </em><a class="Hyperlink SCXW35575263 BCX0" href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L_202601744"
-    target="_blank"><em>Digital Omnibus on AI
   rights_status: private_use
 - evidence_id: ev_interview_loops_0809
   source_url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-113
