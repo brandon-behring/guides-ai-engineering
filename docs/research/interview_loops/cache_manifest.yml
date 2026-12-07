@@ -1,0 +1,12 @@
+# Cache manifest — interview_loops (Wave 2 of the late-2026 rebuild)
+# Content-addressed captures in ~/Claude/research_cache, made with
+# research_toolkit/scripts/cache_source.py (generic User-Agent). "stub" means the page needed
+# JavaScript (Playwright is not installed); the visible text is still in text_path.
+
+schema_version: 2
+topic: interview_loops
+generated_at: 2026-12-07
+current_as_of: 2026-12-07
+freshness_policy: strict_live
+cache_root: ~/Claude/research_cache
+entries: []

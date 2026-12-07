@@ -36,7 +36,8 @@ import yaml
 
 REPO = Path(__file__).resolve().parents[2]
 CONTENT = REPO / "src" / "content"
-DEFAULT_LEDGERS = [REPO / "docs/research/existing_guides_refresh/evidence_ledger.yml"]
+# Every guide's dossier keeps its ledger at docs/research/<topic>/evidence_ledger.yml.
+DEFAULT_LEDGERS = sorted((REPO / "docs" / "research").glob("*/evidence_ledger.yml"))
 FRONT_MATTER = re.compile(r"\A\ufeff?---[ \t]*\r?\n(?:(.*?)\r?\n)?---[ \t]*(?:\r?\n|\Z)", re.S)
 CALLOUT_OPEN = re.compile(r"<DatedCallout\b")
 CALLOUT_CLOSE = re.compile(r"</DatedCallout\s*>")

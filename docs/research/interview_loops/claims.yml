@@ -1,0 +1,8 @@
+# Perishable claims of the AI Interview Loops guide (Wave 2), each with verbatim excerpts of cached
+# pages. Edit this file; then run: python3 scripts/research/build_ledger.py docs/research/interview_loops
+# (writes evidence_ledger.yml + claim_graph.jsonl), then /citation-audit on this folder.
+# Chapter ids are interview-loops/<file stem>. Excerpts are byte-exact spans of the cached text.
+
+schema_version: 1
+topic: interview_loops
+claims: []

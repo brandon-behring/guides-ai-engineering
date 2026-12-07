@@ -241,6 +241,12 @@ class CheckTests(unittest.TestCase):
         self.assertGreaterEqual(len(guides), 4)
         self.assertEqual(ccs.check(guides, ccs.DEFAULT_LEDGERS), [])
 
+    def test_default_ledgers_are_every_dossier_ledger(self) -> None:
+        names = [p.parent.name for p in ccs.DEFAULT_LEDGERS]
+        self.assertIn("existing_guides_refresh", names)
+        self.assertTrue(all(p.is_file() for p in ccs.DEFAULT_LEDGERS))
+        self.assertEqual(names, sorted(names))
+
 
 if __name__ == "__main__":
     unittest.main()
