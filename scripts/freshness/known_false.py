@@ -14,10 +14,10 @@ the ``correct``, ``explanation`` and ``principle`` fields are scanned.
 ``--self-test`` checks that every pattern still matches its own fixture, so a pattern edited into
 uselessness fails loudly instead of passing silently.
 
-``--baseline FILE`` names tolerated hits (``path<TAB>id`` rows) in chapters written before the lint
-existed. A tolerated hit is reported but does not fail; a hit not in the baseline fails; and a
-baseline row that no longer matches anything also fails, so the baseline can only shrink. Wave 1 of
-the rebuild empties it.
+``--baseline FILE`` names tolerated hits (``path<TAB>id`` rows). A tolerated hit is reported but does
+not fail; a hit not in the baseline fails; and a baseline row that no longer matches anything also
+fails, so a baseline can only shrink. The repository needs none since Wave 1 (2026-12-07) corrected
+the June chapters; the option stays for bringing in a corpus written before the lint.
 
 Exit codes: 0 clean; 1 a known-false phrase is present, a fixture no longer matches its pattern, or
 a baseline row is stale; 2 the phrase file, the baseline or a content root is missing or malformed.

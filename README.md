@@ -62,7 +62,9 @@ python3 companion/tests/test_mini_eval.py   # companion correctness tests
 python3 companion/tests/test_mini_rag.py    # companion correctness tests
 python3 companion/tests/test_mini_agent.py  # companion correctness tests
 python3 companion/tests/test_mini_prod.py   # companion correctness tests
-python3 scripts/freshness/known_false.py --baseline scripts/freshness/known_false_baseline.tsv  # known-false lint
+python3 scripts/freshness/known_false.py     # known-false lint
+python3 scripts/check_dated_names.py        # dated names only inside <DatedCallout>
+python3 scripts/research/check_chapter_sources.py  # every cited URL is in the evidence ledger
 python3 scripts/build_demo_data.py          # regenerate computed demo data
 ```
 

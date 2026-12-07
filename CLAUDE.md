@@ -177,15 +177,16 @@ npm ci && npm run build                          # astro build + validate (LOSâ†
 python3 companion/tests/test_mini_eval.py        # and test_mini_rag / test_mini_agent / test_mini_prod
 python3 scripts/build_demo_data.py               # regenerate computed demo JSON
 python3 -m unittest discover -s scripts/freshness -v   # tests of both lints
-python3 scripts/freshness/known_false.py --baseline scripts/freshness/known_false_baseline.tsv
-python3 scripts/check_dated_names.py --baseline scripts/freshness/dated_names_baseline.tsv
+python3 scripts/freshness/known_false.py         # a statement already found false
+python3 scripts/check_dated_names.py             # a dated name outside <DatedCallout>
+python3 -m unittest discover -s scripts/research -v   # evidence-ledger tools
+python3 scripts/research/check_chapter_sources.py     # every cited URL is in the ledger
 ```
 
-Until Wave 1 lands, both lints run with a baseline of the existing chapters' known hits
-(`scripts/freshness/*_baseline.tsv`), and CI (`.github/workflows/fact-lint.yml`) runs them the same
-way. A new hit fails. A baseline entry that no longer occurs also fails, so the list can only shrink.
-For the name lint, `--shrink-baseline` lowers the counts; it never raises one. Wave 1 empties and
-deletes both baselines, and drops the `--baseline` flags from CI.
+CI (`.github/workflows/fact-lint.yml`) runs both lints, the ledger-tool tests and the citation
+check on every pull request, with no baseline: since Wave 1 corrected the June chapters, any hit
+fails. When you add a known-false row or a name row, run the two lints over the whole repository
+first: a new row can match old text in a guide you are not editing.
 
 ## Branches, commits, pull requests
 

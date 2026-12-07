@@ -1,3 +1,0 @@
-# Company and model names tolerated outside <DatedCallout> until Wave 1 moves them (path<TAB>id<TAB>count).
-# Shrink-only: more hits than a row allows fail, fewer fail as stale (fix with --shrink-baseline).
-# Wave 1 deletes this file. See CLAUDE.md rule 3.

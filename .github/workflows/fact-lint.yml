@@ -4,11 +4,10 @@ name: fact-lint
 # - known-false: a guide repeats a statement already found false (scripts/freshness/known_false.tsv;
 #   history in CORRECTIONS.md);
 # - dated names: a chapter or demo names a listed company or model outside <DatedCallout>
-#   (scripts/check_dated_names.py; CLAUDE.md rule 3).
-#
-# Until Wave 1 of the rebuild corrects the June chapters, both scans tolerate their known hits
-# (scripts/freshness/*_baseline.tsv). A baseline can only shrink: a new hit fails, and so does a
-# baseline row that no longer matches. Wave 1 deletes the baselines and the --baseline flags.
+#   (scripts/check_dated_names.py; CLAUDE.md rule 3);
+# and one citation check: every source a chapter cites (frontmatter sources:, a callout's href, a
+# link inside a callout) is in the evidence ledger (scripts/research/check_chapter_sources.py).
+# Since Wave 1 (2026-12-07) no baseline is used: any hit fails.
 
 on:
   push:
@@ -31,12 +30,14 @@ jobs:
       - name: Unit tests (both lints)
         run: python3 -m unittest discover -s scripts/freshness -v
       - name: Scan the guides
-        run: python3 scripts/freshness/known_false.py --baseline scripts/freshness/known_false_baseline.tsv
+        run: python3 scripts/freshness/known_false.py
       - name: Company and model names only inside DatedCallout
-        run: python3 scripts/check_dated_names.py --baseline scripts/freshness/dated_names_baseline.tsv
-      # The evidence-ledger tools. Tests that anchor excerpts need research_toolkit and the local
-      # page cache, which CI does not have; they skip here and run in /citation-audit locally.
+        run: python3 scripts/check_dated_names.py
+      - name: Install PyYAML (evidence-ledger tools)
+        run: python3 -m pip install --quiet pyyaml
+      # Tests that anchor excerpts need research_toolkit and the local page cache, which CI does
+      # not have; they skip here and run in /citation-audit locally.
       - name: Evidence-ledger tool tests
-        run: |
-          python3 -m pip install --quiet pyyaml
-          python3 -m unittest discover -s scripts/research -v
+        run: python3 -m unittest discover -s scripts/research -v
+      - name: Chapter citations are in the evidence ledger
+        run: python3 scripts/research/check_chapter_sources.py

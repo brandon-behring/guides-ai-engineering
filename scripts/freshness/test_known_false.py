@@ -17,7 +17,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import known_false as kf  # noqa: E402
 
 HEADER = "\t".join(kf.COLUMNS)
-BASELINE = Path(__file__).resolve().with_name("known_false_baseline.tsv")
 
 
 def make_tree(root: Path) -> None:
@@ -161,13 +160,8 @@ class ScanTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "content root"):
                 kf.scan(Path(tmp), kf.load_phrases())
 
-    def test_repository_has_no_hit_outside_the_baseline(self) -> None:
-        phrases = kf.load_phrases()
-        allowed = (
-            kf.load_baseline(BASELINE, {p.id for p in phrases}) if BASELINE.exists() else set()
-        )
-        new = [h for h in kf.scan(kf.REPO, phrases) if (h[0], h[2]) not in allowed]
-        self.assertEqual(new, [])
+    def test_repository_has_no_hit(self) -> None:
+        self.assertEqual(kf.scan(kf.REPO, kf.load_phrases()), [])
 
 
 class MainTests(unittest.TestCase):
