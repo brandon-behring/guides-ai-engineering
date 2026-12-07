@@ -85,11 +85,14 @@ const label = accessed ? 'Accessed' : 'As of';
     border-left-style: dashed;
     background: var(--color-bg-subtle);
   }
+  /* The site indents each paragraph's first line; these two are labels, not prose. */
   .dated-meta {
     font-size: var(--text-sm);
     font-weight: 600;
+    text-indent: 0;
   }
   .dated-reminder {
+    text-indent: 0;
     margin: var(--space-2) 0 0 0;
     font-size: var(--text-sm);
     color: var(--color-text-muted);

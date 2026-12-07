@@ -24,3 +24,6 @@ public/pagefind/
 # OS / editor
 .DS_Store
 *.swp
+
+# Playwright MCP screenshots and snapshots from browser checks
+.playwright-mcp/
