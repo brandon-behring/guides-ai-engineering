@@ -105,11 +105,11 @@ claims:
         source_type: standard
         source_quality: official
       - url: https://modelcontextprotocol.io/specification/2026-07-28/changelog
-        excerpt: "a minimum twelve-month deprecation window"
+        excerpt: "a minimum\ntwelve-month deprecation window"
         source_type: standard
         source_quality: official
       - url: https://modelcontextprotocol.io/specification/2026-07-28/changelog
-        excerpt: "It remains available for backwards compatibility with authorization servers that do not support Client ID Metadata Documents."
+        excerpt: "It remains available for backwards compatibility with authorization servers that do\nnot support Client ID Metadata Documents."
         source_type: standard
         source_quality: official
   - id: claim_anthropic_team_coding_phaseout

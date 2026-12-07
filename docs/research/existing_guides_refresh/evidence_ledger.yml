@@ -46,7 +46,7 @@ entries:
     evidence_role_strength: full
     extraction_method: verbatim_match
     link_confidence: 0.95
-    excerpt_anchor: &id001
+    excerpt_anchor:
       cache_id: cache_bb066b3c92909ebd
       text_path_offset:
       - 110258
@@ -58,7 +58,12 @@ entries:
     evidence_role_strength: full
     extraction_method: verbatim_match
     link_confidence: 0.95
-    excerpt_anchor: *id001
+    excerpt_anchor:
+      cache_id: cache_bb066b3c92909ebd
+      text_path_offset:
+      - 110258
+      - 110332
+      sha256_of_span: fb549f32ff94a104f2f35c64788da134e9773fdcdfd03e85a0fd513a08c8fb93
   excerpt: We audited a 27.6% subset of the dataset that models often failed to solve
   rights_status: private_use
 - evidence_id: ev_existing_guides_refresh_0003
@@ -76,7 +81,7 @@ entries:
     evidence_role_strength: full
     extraction_method: verbatim_match
     link_confidence: 0.95
-    excerpt_anchor: &id002
+    excerpt_anchor:
       cache_id: cache_bb066b3c92909ebd
       text_path_offset:
       - 110348
@@ -88,7 +93,12 @@ entries:
     evidence_role_strength: full
     extraction_method: verbatim_match
     link_confidence: 0.95
-    excerpt_anchor: *id002
+    excerpt_anchor:
+      cache_id: cache_bb066b3c92909ebd
+      text_path_offset:
+      - 110348
+      - 110409
+      sha256_of_span: bee3e8f2e0d61a636420108ddb01911e3aecbf90d1a70602787f22e6ec323261
   excerpt: at least 59.4% of the audited problems have flawed test cases
   rights_status: private_use
 - evidence_id: ev_existing_guides_refresh_0004
@@ -393,7 +403,9 @@ entries:
       - 109086
       - 109127
       sha256_of_span: 217b9689f1fba8913b7474a0926745a8b5013efae3f7cc89e654a6792fab9ee9
-  excerpt: a minimum twelve-month deprecation window
+  excerpt: 'a minimum
+
+    twelve-month deprecation window'
   rights_status: private_use
 - evidence_id: ev_existing_guides_refresh_0017
   source_url: https://modelcontextprotocol.io/specification/2026-07-28/changelog
@@ -416,8 +428,9 @@ entries:
       - 107668
       - 107793
       sha256_of_span: 674685ef4d465ec80e25d22b724536d64b02aeb591796abc7da7af9f6dc86ed0
-  excerpt: It remains available for backwards compatibility with authorization servers that do not support
-    Client ID Metadata Documents.
+  excerpt: 'It remains available for backwards compatibility with authorization servers that do
+
+    not support Client ID Metadata Documents.'
   rights_status: private_use
 - evidence_id: ev_existing_guides_refresh_0018
   source_url: https://newsletter.pragmaticengineer.com/p/how-anthropic-builds-software-in
@@ -481,7 +494,7 @@ entries:
     evidence_role_strength: full
     extraction_method: verbatim_match
     link_confidence: 0.95
-    excerpt_anchor: &id003
+    excerpt_anchor:
       cache_id: cache_12bc536b2448f9c9
       text_path_offset:
       - 12121
@@ -493,7 +506,12 @@ entries:
     evidence_role_strength: full
     extraction_method: verbatim_match
     link_confidence: 0.95
-    excerpt_anchor: *id003
+    excerpt_anchor:
+      cache_id: cache_12bc536b2448f9c9
+      text_path_offset:
+      - 12121
+      - 12194
+      sha256_of_span: 2da02702c2c0a988c76a7a739384a75e6bd327760b71124b4b2fa8efccaa1697
   excerpt: As a hiring manager at Anthropic, I stopped asking candidates to do them.
   rights_status: private_use
 - evidence_id: ev_existing_guides_refresh_0021
@@ -511,7 +529,7 @@ entries:
     evidence_role_strength: full
     extraction_method: verbatim_match
     link_confidence: 0.95
-    excerpt_anchor: &id004
+    excerpt_anchor:
       cache_id: cache_1b49317284525d1f
       text_path_offset:
       - 22150
@@ -523,7 +541,12 @@ entries:
     evidence_role_strength: full
     extraction_method: verbatim_match
     link_confidence: 0.95
-    excerpt_anchor: *id004
+    excerpt_anchor:
+      cache_id: cache_1b49317284525d1f
+      text_path_offset:
+      - 22150
+      - 22214
+      sha256_of_span: 68d573ca61d7bfdf1d16b8a842e8aa3fdbf3e3a6d502d45b41ed9b6a8958215b
   excerpt: This is all you–no AI assistance unless we indicate otherwise.
   rights_status: private_use
 - evidence_id: ev_existing_guides_refresh_0022
@@ -611,7 +634,7 @@ entries:
     evidence_role_strength: full
     extraction_method: verbatim_match
     link_confidence: 0.95
-    excerpt_anchor: &id005
+    excerpt_anchor:
       cache_id: cache_589657c0ed125f3f
       text_path_offset:
       - 24314
@@ -623,7 +646,12 @@ entries:
     evidence_role_strength: full
     extraction_method: verbatim_match
     link_confidence: 0.95
-    excerpt_anchor: *id005
+    excerpt_anchor:
+      cache_id: cache_589657c0ed125f3f
+      text_path_offset:
+      - 24314
+      - 24403
+      sha256_of_span: 7115bb7a1529039300fba11e49308c028c3766e3a983383aadaa222a017d1968
   excerpt: models with thinking on by default, such as Claude Opus 5 and Claude Haiku 5.5, accept it
   rights_status: private_use
 - evidence_id: ev_existing_guides_refresh_0026
@@ -782,7 +810,7 @@ entries:
     evidence_role_strength: full
     extraction_method: verbatim_match
     link_confidence: 0.95
-    excerpt_anchor: &id006
+    excerpt_anchor:
       cache_id: cache_c78ae71a88b175da
       text_path_offset:
       - 665
@@ -794,7 +822,12 @@ entries:
     evidence_role_strength: full
     extraction_method: verbatim_match
     link_confidence: 0.95
-    excerpt_anchor: *id006
+    excerpt_anchor:
+      cache_id: cache_c78ae71a88b175da
+      text_path_offset:
+      - 665
+      - 725
+      sha256_of_span: c8a42e4bc9f453f35c2ba63fa7a67c24f8a3a647bfb2234b872ba3b3f190ce61
   excerpt: '| gpt-6.2-astra | $8.00 | $40.00 | $0.40 | $10.00 | $20.00 |'
   rights_status: private_use
 - evidence_id: ev_existing_guides_refresh_0033
@@ -812,7 +845,7 @@ entries:
     evidence_role_strength: full
     extraction_method: verbatim_match
     link_confidence: 0.95
-    excerpt_anchor: &id007
+    excerpt_anchor:
       cache_id: cache_c78ae71a88b175da
       text_path_offset:
       - 1170
@@ -824,7 +857,12 @@ entries:
     evidence_role_strength: full
     extraction_method: verbatim_match
     link_confidence: 0.95
-    excerpt_anchor: *id007
+    excerpt_anchor:
+      cache_id: cache_c78ae71a88b175da
+      text_path_offset:
+      - 1170
+      - 1225
+      sha256_of_span: ab888f6474f80085dac30b255dd87c0828b4fe66386824b1df22f4a56212946c
   excerpt: '| gpt-6-luna | $0.10 | $0.50 | $0.01 | $0.125 | $0.25 |'
   rights_status: private_use
 - evidence_id: ev_existing_guides_refresh_0034
@@ -5049,7 +5087,7 @@ entries:
     evidence_role_strength: full
     extraction_method: verbatim_match
     link_confidence: 0.95
-    excerpt_anchor: &id008
+    excerpt_anchor:
       cache_id: cache_00d3f8ee705eb234
       text_path_offset:
       - 12928
@@ -5061,7 +5099,12 @@ entries:
     evidence_role_strength: full
     extraction_method: verbatim_match
     link_confidence: 0.95
-    excerpt_anchor: *id008
+    excerpt_anchor:
+      cache_id: cache_00d3f8ee705eb234
+      text_path_offset:
+      - 12928
+      - 13059
+      sha256_of_span: 8bbfe82726add2a17a82cdc7e216f8fad6cc20a88283ab2850cc421087cba957
   excerpt: Since these models perform reasoning internally, prompting them to "think step by step" or
     "explain your reasoning" is unnecessary.
   rights_status: private_use
@@ -6030,7 +6073,7 @@ entries:
     evidence_role_strength: full
     extraction_method: verbatim_match
     link_confidence: 0.95
-    excerpt_anchor: &id009
+    excerpt_anchor:
       cache_id: cache_1aa1b9eab0d866b4
       text_path_offset:
       - 611
@@ -6042,7 +6085,12 @@ entries:
     evidence_role_strength: full
     extraction_method: verbatim_match
     link_confidence: 0.95
-    excerpt_anchor: *id009
+    excerpt_anchor:
+      cache_id: cache_1aa1b9eab0d866b4
+      text_path_offset:
+      - 611
+      - 696
+      sha256_of_span: 63f7e915a57ed6259e8faa8a0ecd9e229f4408152bbe56522bf6749332c4fe42
   excerpt: "Fine-tuned models remain available for inference until their base model shuts\n  down."
   rights_status: private_use
 - evidence_id: ev_existing_guides_refresh_0253
@@ -6060,7 +6108,7 @@ entries:
     evidence_role_strength: full
     extraction_method: verbatim_match
     link_confidence: 0.95
-    excerpt_anchor: &id010
+    excerpt_anchor:
       cache_id: cache_1aa1b9eab0d866b4
       text_path_offset:
       - 381
@@ -6072,7 +6120,12 @@ entries:
     evidence_role_strength: full
     extraction_method: verbatim_match
     link_confidence: 0.95
-    excerpt_anchor: *id010
+    excerpt_anchor:
+      cache_id: cache_1aa1b9eab0d866b4
+      text_path_offset:
+      - 381
+      - 429
+      sha256_of_span: 5dee43c95000151cba9a0c8c5aa85030fb97095c7d776559678fcf9d988d0a09
   excerpt: OpenAI is winding down the fine-tuning platform.
   rights_status: private_use
 - evidence_id: ev_existing_guides_refresh_0254
