@@ -1,0 +1,18 @@
+{
+ "T01": {
+  "entry": "B11",
+  "kind": "new"
+ },
+ "T02": {
+  "entry": "B15",
+  "kind": "old"
+ },
+ "T03": {
+  "entry": "B11",
+  "kind": "old"
+ },
+ "T04": {
+  "entry": "B15",
+  "kind": "new"
+ }
+}

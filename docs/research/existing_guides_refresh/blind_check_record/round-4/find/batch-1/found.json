@@ -1,0 +1,16 @@
+[
+  {
+    "id": "B11",
+    "page": "evaluation/reference-based-vs-free",
+    "quote": "For any task with a programmatic check - code that must pass tests, a math answer, a JSON schema, a SQL query you can execute - an executable verifier is usually the best choice: cheap and free of judge bias, provided its checks are themselves audited (test coverage, hidden tests) and repeatable: a test that depends on timing or outside state can pass one run and fail the next. A verifier inherits every gap in its tests: Chapter 8 dates an audit of a widely used coding benchmark that found flawed test cases in most of the problems it checked, a subset that models often failed to solve.",
+    "other_answers": [],
+    "note": "The page answers: free of judge bias, but not free of error - only as sound as its audited, repeatable checks, and it inherits every gap in its tests. The spectrum section (line 46) says the same thing, consistent rather than different: \"Exact match and verifiers are cheap, free of judge biases and as repeatable as their checks - but they are only as sound as their checks, and they exist only when correctness is checkable.\" No conflicting answer found."
+  },
+  {
+    "id": "B15",
+    "page": "evaluation/data-integrity",
+    "quote": "Canary strings: a unique marker a benchmark embeds in its own published eval files. A corpus builder can drop any document that contains it, and the probability a model assigns to the marker lets you probe whether it trained on the set.",
+    "other_answers": [],
+    "note": "Placed by the benchmark in its own published eval files; used to drop contaminated documents from a corpus and to probe, via the model's probability of the marker, whether it trained on the set. The next sentence gives the limit: \"Content that circulates without the marker (a task built from an existing public dataset, or a copy reproduced without it) escapes both checks.\" No conflicting answer found."
+  }
+]
