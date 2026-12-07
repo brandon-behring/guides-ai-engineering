@@ -78,7 +78,8 @@ Every chapter, in this order:
 1. `<YouWillLearn prerequisites="…">` with three bullets that mirror the learning objectives.
 2. A productive-failure opener: a concrete scenario and a "Predict:" prompt.
 3. `<Pitfall title="…">`.
-4. Principle sections, each a `##` heading carrying an anchor comment `{/* anchor: <slug> */}`. Code
+4. Principle sections, each a `##` heading with an anchor comment `{/* anchor: <slug> */}` on the
+   line below it (on the heading line itself, the comment prints in the table of contents). Code
    or KaTeX only where it carries load; companion code is shown as Python.
 5. One island demo with `client:visible` and frozen data: computed from companion code, or a
    hand-authored `ScenarioQuiz`.
@@ -127,6 +128,9 @@ los:
 - **Source tiers:** T1 official primary (vendor docs, the paper, the company's own page), T2
   reputable secondary (major press, a survey's own report), T3 practitioner or community, T4
   conjecture. A T3 or T4 source never carries a claim alone.
+- **Sources render.** `src/lib/remark-chapter-sources.mjs` closes every chapter with its `sources:`
+  list, and fails the build on a row without an https `url` or a `label`. Write the `label` for a
+  reader: publisher or authors, title, date.
 - **LOS id prefixes:** `EVAL-`, `LAE-`, `PAS-`, `WAI-`, `LOOP-` (interview-loops), `AGE-`
   (agent-engineering), `LLMF-` (llm-foundations), then `<chapter>.<n>`.
 - **Volatility:** a chapter is as volatile as its most volatile durable claim. Chapters whose
@@ -169,6 +173,14 @@ process is unchanged.
 - **Authored:** hand-write `src/data/<name>_demo.json` in `ScenarioQuiz`'s shape
   (`{name, note, items:[{id, prompt, candidates[], correct, explanation, principle}]}`). A wrong
   candidate may state a misconception; the explanation, principle and correct answer may not.
+  - Write the correct answer first; `ScenarioQuiz` shows the candidates in a seeded order per
+    item, so position gives nothing away.
+  - Keep the correct answer about as long as the others. Its justification goes in
+    `explanation`, or length becomes the cue.
+  - No candidate carries its own verdict ("— irrelevant", "— a testable spec"). A candidate
+    may give its own reasoning, true or mistaken; the verdict belongs to the explanation.
+  - A computed demo's `note` says what is computed, what is authored and what is assumed, and
+    the island renders it.
 
 ## Commands
 
