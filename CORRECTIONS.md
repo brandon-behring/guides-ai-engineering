@@ -123,8 +123,9 @@ Found by the repository audit and the source-by-source fact check of the plannin
 - **Lint:** `forty-five-demand-baseline`, `single-most-common-reason`, `number-one-documented-reason`.
 - **Not yet corrected (Wave 1):** `working-with-ai/00-why-working-with-ai.mdx:23,134`;
   `working-with-ai/01-what-interviewers-test.mdx:127-128`;
-  `working-with-ai/07-communication-while-you-delegate.mdx:18-19,94-95`;
-  `llm-app-engineering/12-interview-craft-transfer.mdx:76-78`; `src/data/interview_craft_demo.json:15`.
+  `working-with-ai/07-communication-while-you-delegate.mdx:6,18-19,94-95` (line 6 is the
+  `description`); `llm-app-engineering/12-interview-craft-transfer.mdx:36` (learning objective
+  LAE-12.1) and `:76-78`; `src/data/interview_craft_demo.json:15`.
 
 ### C6 — "A majority of new code at large shops"
 

@@ -1,0 +1,32 @@
+name: fact-lint
+
+# Fails when a guide repeats a statement already found false (scripts/freshness/known_false.tsv;
+# history in CORRECTIONS.md). Runs on every pull request, with no path filter, because a phrase
+# can come back in any guide or demo file.
+#
+# Until Wave 1 of the rebuild corrects the June chapters, the scan tolerates their known hits
+# (known_false_baseline.tsv). The baseline can only shrink: a new hit fails, and so does a
+# baseline row that no longer matches. Wave 1 deletes the baseline and the --baseline flag.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  known-false:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Self-test (every fixture still matches its pattern)
+        run: python3 scripts/freshness/known_false.py --self-test
+      - name: Unit tests
+        run: python3 -m unittest discover -s scripts/freshness -v
+      - name: Scan the guides
+        run: python3 scripts/freshness/known_false.py --baseline scripts/freshness/known_false_baseline.tsv
