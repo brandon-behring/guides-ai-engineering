@@ -67,6 +67,11 @@ The digest writers read before writing. Old form → what to say instead.
 | A paired-difference interval for two weeks of separately sampled queries | The two weeks are independent samples: an unpaired, two-sample interval; a paired one is for two versions scored on the same items | C40 |
 | A small model "trained on a large model's outputs and rationales" beat the large one | The result depended on the rationales as extra supervision; standard fine-tuning of the same small model did not match it | C41 |
 | "Retrieval beat fine-tuning at injecting knowledge" | In one comparison, RAG beat *unsupervised* fine-tuning | C42 |
+| Published AI defaults "treat silence as no AI unless the company says otherwise" | Defaults differ by round: some treat silence in a live round as no AI, and a take-home can be open to AI unless the assignment forbids it; read the page or ask | C43 |
+| In an AI-allowed take-home, "none of it is graded alone" | Some rounds also score the artifacts themselves: README, documentation, code quality, tests | C44 |
+| "Companies that publish rules" for a take-home all say you will defend it | Several companies that allow AI on a take-home say so; the evidence is the pages quoted | C45 |
+| People's agreement with each other is "the ceiling" for a judge | It is the reference to read the judge against: in one MT-Bench setup a model judge agreed with people more often than people agreed with each other | C46 |
+| "Both sheets" count Communication twice | Working with AI's rubric doubles Communication; the transcript self-review doubles the round's weighted dimension | C47 |
 
 ## 2026-12-07 — Corrections found by the rebuild's research, guides 1–4
 
@@ -829,3 +834,100 @@ on 2026-12-07.
 - **Corrected (Wave 1 review):** the Pitfall of `10-finetune-vs-rag-vs-prompt.mdx`;
   `src/data/adaptation_decision_demo.json` (item `knowledge-injection`);
   `src/data/llm_claims_demo.json` (item `finetune-for-facts`).
+
+## 2026-12-07 — Found by the Wave 2 acceptance gate
+
+Found by the four reviewers of Guide 5's drafts (facts, currency, pedagogy, demos;
+`docs/research/interview_loops/review_2026-12-07/`), before any of it was published. Pages fetched
+on 2026-12-07 and cached under topic `interview_loops` (ledger `docs/research/interview_loops/`),
+unless an entry names another.
+
+### C43 — Published AI defaults do not all treat silence as "no AI"
+
+- **Was:** "The defaults quoted in this chapter treat silence as no AI unless the company says
+  otherwise." (Wave 2 draft of `interview-loops/02-rules-of-the-round.mdx:182-184`.) Two callouts
+  in the same chapter said the opposite for take-homes.
+- **Now:** Published defaults differ: some treat silence in a live round as no AI, and a take-home
+  can be the opposite, open to AI unless the assignment forbids it. Read what a company's page says,
+  round by round; where you have not read it, ask.
+- **Evidence:**
+  - "Take-home assignments: You can use AI in the same way you would on the job (e.g.,
+    brainstorming, debugging, outlining), provided the specific assignment instructions do not
+    prohibit it." — [New Relic, interview process](https://newrelic.com/about/interview-process)
+    (ledger claim `claim_pol_newrelic_stages`)
+  - "You're welcome to research using AI, but you must cite them and provide answers in your own
+    words that reflect your original synthesis and perspective." — [GitLab, AI in the interview
+    process](https://about.gitlab.com/jobs/ai-interview-process/) (`claim_pol_gitlab_stages`)
+- **Lint:** `silence-means-no-ai`.
+- **Corrected (Wave 2 review):** `interview-loops/02-rules-of-the-round.mdx:184-187`.
+
+### C44 — An AI-allowed take-home can be scored on its own
+
+- **Was:** "When AI is allowed, the reviewer reads the submission as a set of prompts for the
+  conversation: … None of it is graded alone. Each is something you will be asked to talk about."
+  (Wave 2 draft of `interview-loops/05-take-home-and-defense.mdx:116-127`.)
+- **Now:** A reviewer who will question you reads the submission as the agenda for that
+  conversation, and some rounds also score the artifacts themselves: the README, the documentation,
+  the quality of the code and, time permitting, its tests.
+- **Evidence:** "Code quality and legibility", "how’s your code quality? how well-organized is the
+  codebase?", "How’s the documentation?" and "If time permits, did you write tests?" —
+  [Perplexity, Spike Round instructions](https://interviewresources.perplexity.ai/spike-round/instructions/)
+  (ledger claim `claim_pol_perplexity_spike_round_recorded_graded`)
+- **Lint:** `take-home-not-graded-alone`.
+- **Corrected (Wave 2 review):** `interview-loops/05-take-home-and-defense.mdx:116,127-129` and its
+  Spike Round callout.
+
+### C45 — "Companies that publish rules" was the companies quoted
+
+- **Was:** "Companies that publish rules for an AI-allowed take-home say, in different words, that
+  you will be questioned on it live" (Wave 2 draft of
+  `interview-loops/05-take-home-and-defense.mdx:107-108`; the same claim in its
+  `research_debt_addressed`).
+- **Now:** Several companies that allow AI on a take-home say, in different words, that you will
+  have to speak to the work afterwards. The evidence is the pages quoted, not every company that
+  publishes rules.
+- **Evidence:**
+  - "When you are asked to complete a take-home assignment or give a presentation, you should expect
+    to answer questions live based on your work." — [Datadog, AI guidelines for
+    interviewing](https://careers.datadoghq.com/candidate-experience/interviewing-at-datadog-ai-guidelines/)
+    (ledger claim `claim_pol_datadog_take_home_defense`)
+  - "If you're asked to complete a take-home or written exercise, using AI as a thought partner is
+    fine. Submitting output you can't speak to is not" — [Sonar, AI use guidelines for
+    interviewing](https://www.sonarsource.com/legal/ai-use-guidelines-for-interviewing/)
+    (`claim_pol_sonar_ai_free_reason_and_take_home`)
+- **Lint:** none. The widening has no fixed wording; CLAUDE.md rule 2 covers it.
+- **Corrected (Wave 2 review):** `interview-loops/05-take-home-and-defense.mdx`, the paragraph and
+  `research_debt_addressed`.
+
+### C46 — People's agreement with each other is not a ceiling for a judge
+
+- **Was:** "First measure the two labellers against each other on the same items: that is the
+  ceiling." (Wave 2 draft of `interview-loops/08-eval-design-round.mdx:149-150`.) Its quiz said
+  "Agreement between people is the ceiling for any judge. … A larger judge cannot beat the ceiling"
+  (`src/data/loops_eval_design_round_demo.json`, item `judge-agreement`).
+- **Now:** People's agreement with each other is the reference to read the judge's agreement
+  against, not a ceiling on it: it says how settled the labels are. In one setup of the MT-Bench
+  study, a model judge agreed with people more often than people agreed with each other.
+- **Evidence:** "The agreement under setup S2 (w/o tie) between GPT-4 and humans reaches 85%, which
+  is even higher than the agreement among humans (81%)." — [Zheng et al., arXiv
+  2306.05685](https://arxiv.org/abs/2306.05685) (cached under topic `existing_guides_refresh`)
+- **Lint:** `agreement-ceiling`.
+- **Corrected (Wave 2 review):** `interview-loops/08-eval-design-round.mdx:146-151`; the quiz item
+  `judge-agreement`.
+
+### C47 — The two scoring sheets double different dimensions
+
+- **Was:** "Both sheets give a total, with Communication counted twice" (Wave 2 draft of
+  `interview-loops/12-mock-loop-capstone.mdx:182`) and "Count Communication twice in any total, as
+  both sheets do." (`companion/interview-loops/mock-loop-scripts.md:62`). The mock grid doubled
+  Communication in every row.
+- **Now:** Working with AI's review rubric doubles Communication; the transcript self-review doubles
+  the round's own weighted dimension. Each row of Ch 12's grid doubles its round's weighted
+  dimension, and a transcript-sheet dimension enters a grid cell as its lowest line.
+- **Evidence:** "Count the **round's weighted dimension twice**: Evaluation Rigor for an agentic
+  coding round (Ch 3), Communication for a take-home defense (Ch 5)." —
+  `companion/interview-loops/transcript-self-review.md:49-50`, this repository.
+- **Lint:** `both-sheets-communication-twice`.
+- **Corrected (Wave 2 review):** `interview-loops/12-mock-loop-capstone.mdx:183`;
+  `companion/interview-loops/mock-loop-scripts.md:70` and the "Counts twice in the grid" line of
+  each round.
