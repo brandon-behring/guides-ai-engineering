@@ -9,7 +9,7 @@
 #
 # Guide 5's chapters are drafts, so the scaffold builds no page for them: the pages come from a
 # build in a throwaway worktree with `draft` flipped locally (never committed), passed as --dist.
-# Sources come from two manifests: this guide's and existing_guides_refresh's (MT-Bench).
+# Sources come from this guide's cache manifest.
 #
 # Entries: every sourced correction whose topic a Guide 5 page now covers. C9, C10 and C12 are the
 # research-lead corrections Wave 1 left for this guide; C43-C46 and C48-C49 were found by its
@@ -60,7 +60,7 @@ entries:
     correction: C46
     topic: "When you validate an LLM judge, what role does people's agreement with each other play: is it a ceiling on the judge's agreement with people?"
     old_claim: "People's agreement with each other is the ceiling for any judge: a judge cannot agree with people more often than people agree with each other."
-    sources: ["https://arxiv.org/abs/2306.05685"]
+    sources: ["https://arxiv.org/html/2306.05685"]
     pages: [interview-loops/eval-design-round]
     demos: [loops_eval_design_round_demo.json]
   - id: L03
@@ -70,6 +70,7 @@ entries:
     sources:
       - "https://www.greenhouse.com/newsroom/63-of-job-seekers-have-faced-an-ai-interview-most-havent-had-a-good-one-yet"
       - "https://www.greenhouse.com/blog/2026-candidate-ai-interview-report"
+      - "https://www.greenhouse.com/newsroom/nine-in-ten-employers-believe-theyve-turned-away-real-candidates-as-ai-floods-job-applications"
     pages: [interview-loops/ai-conducted-interviews]
   - id: L08
     correction: C48
@@ -89,4 +90,6 @@ entries:
       - "https://jobs.lever.co/palantir/7ea66860-ae93-4139-9388-b7284cb33f37"
       - "https://openai.com/careers/forward-deployed-engineer-(fde)-sf-san-francisco/"
       - "https://job-boards.greenhouse.io/anthropic/jobs/5391016008"
+      - "https://job-boards.greenhouse.io/anthropic/jobs/5432575008"
+      - "https://sierra.ai/blog/meet-the-ai-agent-engineer"
     pages: [interview-loops/fde-decomposition-and-customer-sim]

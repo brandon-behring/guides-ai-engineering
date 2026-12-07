@@ -913,7 +913,7 @@ unless an entry names another.
   study, a model judge agreed with people more often than people agreed with each other.
 - **Evidence:** "The agreement under setup S2 (w/o tie) between GPT-4 and humans reaches 85%, which
   is even higher than the agreement among humans (81%)." — [Zheng et al., arXiv
-  2306.05685](https://arxiv.org/abs/2306.05685) (cached under topic `existing_guides_refresh`)
+  2306.05685](https://arxiv.org/html/2306.05685), section 4.2 of the paper's HTML rendering
 - **Lint:** `agreement-ceiling`.
 - **Corrected (Wave 2 review):** `interview-loops/08-eval-design-round.mdx:146-151`; the quiz item
   `judge-agreement`.

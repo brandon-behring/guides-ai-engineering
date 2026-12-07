@@ -1937,3 +1937,18 @@ entries:
   extraction_status: ok
   http_etag: "6eabe-64cae8b8a1585"
   http_last_modified: Tue, 10 Mar 2026 17:06:49 GMT
+- cache_id: cache_358acd1c14f10a27
+  source_url: https://arxiv.org/html/2306.05685
+  fetched_at: 2026-12-07
+  record_type: capture
+  content_type: text/html
+  bytes: 248491
+  sha256: 358acd1c14f10a279ebe9f1d8bae5948fd0a43807b39f2a956dfa78eb4a3c391
+  raw_path: blobs/sha256/358acd1c14f10a279ebe9f1d8bae5948fd0a43807b39f2a956dfa78eb4a3c391
+  text_path: text/sha256/358acd1c14f10a279ebe9f1d8bae5948fd0a43807b39f2a956dfa78eb4a3c391.txt
+  metadata_path: metadata/sha256/358acd1c14f10a279ebe9f1d8bae5948fd0a43807b39f2a956dfa78eb4a3c391.json
+  restricted: false
+  rights_status: private_use
+  extraction_status: ok
+  http_etag: '"CM+CnuegupYDEAE="'
+  http_last_modified: Mon, 24 Aug 2026 21:55:54 GMT
