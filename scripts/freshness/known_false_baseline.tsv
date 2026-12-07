@@ -3,7 +3,5 @@
 src/content/llm-app-engineering/04-rag-end-to-end.mdx	temperature-as-fix
 src/content/llm-app-engineering/08-agents-tool-use.mdx	mcp-being-standardized
 src/content/llm-app-engineering/12-interview-craft-transfer.mdx	number-one-documented-reason
-src/content/production-ai-systems/04-cost-engineering.mdx	price-frontier-2024
-src/content/production-ai-systems/04-cost-engineering.mdx	price-mini-2024
 src/content/llm-app-engineering/07-rag-in-production.mdx	single-most-common
-src/content/production-ai-systems/06-evaluating-in-production.mdx	single-most-common
+src/data/capstone_design_demo.json	ranked-rejection-reasons

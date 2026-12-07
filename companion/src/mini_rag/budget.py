@@ -8,15 +8,20 @@ here are the standard first-principles estimates (label them as estimates —
 then *measure*):
 
 - **Prefill** (process the whole input, compute-bound):
-  ~1 ms per billion params per 1K input tokens.
+  ~1 ms per billion params per 1K input tokens. A forward pass costs about
+  2 operations per parameter per token (Kaplan et al. 2020), so this constant
+  assumes the GPU sustains 2e15 operations a second.
 - **Decode** (generate one token at a time, memory-bandwidth-bound):
-  ~0.5 ms per token per billion params. Output length multiplies this —
-  never quote a latency without stating the output-length assumption.
+  ~0.5 ms per token per billion params. Each step reads every weight once, so
+  at 2 bytes a parameter this assumes 4 TB/s of sustained memory bandwidth.
+  Output length multiplies this — never quote a latency without stating the
+  output-length assumption.
 - **API cost**: (input_tokens x rate_in + output_tokens x rate_out) / 1e6.
 
 Stdlib-only, **for learning, not production** — bridge to real profiling
-(OpenTelemetry spans per stage), provider pricing pages, and serving stacks
-(vLLM continuous batching, prompt caching) that move these constants.
+(OpenTelemetry spans per stage), provider pricing pages, and serving engines
+(continuous batching, prompt caching) that move these constants. For the
+cache- and reasoning-token terms of a cost model, see ``mini_prod.cost``.
 """
 
 from __future__ import annotations
@@ -25,21 +30,43 @@ from dataclasses import dataclass
 
 
 def prefill_ms(params_b: float, input_tokens: int) -> float:
-    """Time to first token, roughly: ~1 ms per billion parameters per 1K
-    input tokens (compute-bound; GPU saturated)."""
+    """Prefill time, roughly: ~1 ms per billion parameters per 1K input tokens.
+
+    Compute-bound: about 2 x params x tokens operations, at an assumed sustained
+    2e15 operations a second. Divide by your hardware's sustained rate instead.
+
+    Examples
+    --------
+    >>> prefill_ms(8, 1500)
+    12.0
+    """
     return params_b * (input_tokens / 1000.0)
 
 
 def decode_ms(params_b: float, output_tokens: int) -> float:
-    """Generation time, roughly: ~0.5 ms per token per billion parameters
-    (memory-bound; the KV cache is being read, not the ALUs). Scales linearly
-    with output length — the term beginners forget."""
+    """Generation time, roughly: ~0.5 ms per token per billion parameters.
+
+    Memory-bandwidth-bound: each step reads the weights (and the KV cache) out of
+    GPU memory. Scales linearly with output length — the term beginners forget.
+
+    Examples
+    --------
+    >>> decode_ms(8, 200)
+    800.0
+    """
     return 0.5 * params_b * output_tokens
 
 
 def llm_latency_ms(params_b: float, input_tokens: int, output_tokens: int) -> float:
-    """Prefill + decode. The decode term usually dominates: 500 output tokens
-    cost 25x more generation time than 20."""
+    """Prefill + decode. For a short prompt the decode term dominates, and 500
+    output tokens cost 25x more generation time than 20; a long prompt grows the
+    prefill term with it.
+
+    Examples
+    --------
+    >>> llm_latency_ms(8, 1500, 200)
+    812.0
+    """
     return prefill_ms(params_b, input_tokens) + decode_ms(params_b, output_tokens)
 
 
@@ -96,8 +123,9 @@ def rag_request_budget(*, params_b: float, k_chunks: int, chunk_tokens: int,
 
 def cascade_cost_usd(easy_fraction: float, cost_easy: float, cost_hard: float) -> float:
     """Blended per-query cost of a model cascade: route the easy fraction to
-    the cheap model, escalate the rest. The single biggest cost lever in LLM
-    serving — IF the escalation signal is calibrated (a confidently-wrong
+    the cheap model, escalate the rest. Often the largest cost lever when tier
+    prices differ by an order of magnitude or more — IF the escalation signal is
+    calibrated (a confidently-wrong
     small model routes nothing; see the Evaluation guide on calibration)."""
     if not 0.0 <= easy_fraction <= 1.0:
         raise ValueError("easy_fraction must be in [0, 1]")

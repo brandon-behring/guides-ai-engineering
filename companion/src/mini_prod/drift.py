@@ -12,8 +12,8 @@ can see. This module is the three pieces of a drift monitor:
 - ``slo_breach_index`` — the alert rule: the first day the smoothed signal crosses a
   guardrail.
 
-Stdlib-only, **for learning, not production** — bridge to a monitoring stack (Evidently,
-Arize, a Prometheus alert) that runs these windows continuously and pages someone.
+Stdlib-only, **for learning, not production** — bridge to a monitoring stack (a drift
+monitor, a metrics alert) that runs these windows continuously and pages someone.
 """
 
 from __future__ import annotations

@@ -38,7 +38,7 @@
         "Roll the whole service back to yesterday's build until you understand it"
       ],
       "correct": "Put runtime-changeable behavior — the prompt, the model choice, the cascade threshold — behind a feature flag, so rollback is a config flip in seconds instead of a redeploy",
-      "explanation": "Flags decouple 'change behavior' from 'ship code.' A kill switch turns a 40-minute incident into a 10-second mitigation while you debug the cause offline. Faster CI and stricter review lower how *often* a bad change merges; only a flag shortens how *long* each one bleeds.",
+      "explanation": "Flags decouple 'change behavior' from 'ship code.' A kill switch turns a redeploy-length incident into a config flip while you debug the cause offline. Faster CI and stricter review lower how *often* a bad change merges; only a flag shortens how *long* each one bleeds.",
       "principle": "Anything you'd want to undo in seconds belongs behind a flag, not a deploy pipeline."
     }
   ]

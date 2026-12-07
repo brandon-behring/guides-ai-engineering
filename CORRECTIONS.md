@@ -48,6 +48,9 @@ The digest writers read before writing. Old form → what to say instead.
 | A post-cutoff set is "contamination-proof" | Contamination-resistant while it stays newer than the model | C22 |
 | A judge favours "its own family's style" | A judge scores its own outputs above others' that humans rate as equal | C23 |
 | "When a measure becomes a target …" quoted as Goodhart's words | Goodhart's own sentence, quoted; the measure/target form as an unquoted paraphrase | C24 |
+| Continuous batching is "vLLM's core trick" | Iteration-level scheduling was introduced by Orca (OSDI 2022); PagedAttention, a later paper, pages the KV cache | C26 |
+| Decode is bandwidth-bound because it reads "the KV cache, not the ALUs" | Each decode step reads the weights (and the KV cache) from GPU memory | C27 |
+| An 8B model's KV cache is ~1.07 GB per request at 2,048 tokens; int8 frees ~16 GB | The published 8B shape uses grouped-query attention: ~0.27 GB and a batch of 29 in 8 GB; 8-bit weights free 8 GB | C28 |
 | Canary strings are "planted in training data" | They go in the eval data, so corpus builders can filter it out and a model's probability for the marker can be probed | C25 |
 
 ## 2026-12-07 — Corrections found by the rebuild's research, guides 1–4
@@ -114,10 +117,17 @@ Found by the repository audit and the source-by-source fact check of the plannin
 - **Evidence:** the Claude pricing page lists Claude Haiku 5.5 at "$0.10 / MTok for prompts up to
   100,000 tokens" input — [Claude pricing](https://platform.claude.com/docs/en/about-claude/pricing).
   The full tier table goes in the Wave 1 ledger.
-- **Lint:** `price-mini-2024`, `price-frontier-2024`.
-- **Not yet corrected (Wave 1):** `production-ai-systems/04-cost-engineering.mdx:100-102` and its
-  echoes at `:169`, `:182`, `:198-200`; `production-ai-systems/12-interview-craft-transfer.mdx:136-138`;
-  `scripts/build_demo_data.py:805-807, 1136-1137` and the demo JSON they generate.
+- **Lint:** `price-mini-2024`, `price-frontier-2024`, `price-per-query-2024`, `frontier-bill-2024`.
+- **Corrected (Wave 1):** `production-ai-systems/04-cost-engineering.mdx:72,100-102,169,182,198-200`
+  (prices now sit in one callout as the 80× tier ratio; the prose uses ratios);
+  `production-ai-systems/10-self-host-vs-api.mdx:104-109` (per-query and monthly figures replaced
+  by the formula and its proportionality); `production-ai-systems/12-interview-craft-transfer.mdx:136-138`;
+  `src/data/capstone_production_demo.json:15,27`; `scripts/build_demo_data.py` (`budget_demo`,
+  `cascade_demo` and `break_even_demo` now price with `mini_prod.task_cost_usd` at the dated tier
+  rates) and the JSON they generate; `src/components/BreakEvenExplorer.tsx` (its "frontier-class
+  \$0.0060/q" label now comes from the JSON). `mini_rag.budget.api_cost_usd` keeps its two-term
+  formula for the chapters that teach it, and points to `mini_prod.cost` for cache and reasoning
+  terms.
 
 ### C5 — The communication statistic and its superlatives
 
@@ -134,7 +144,8 @@ Found by the repository audit and the source-by-source fact check of the plannin
   unciteable) demand research"); `~/Claude/guides/docs/research/role_demand_and_interview_signals/_independent_baseline_2026-06-03.md:36-38`
   (no URL).
 - **Lint:** `forty-five-demand-baseline`, `single-most-common-reason`, `number-one-documented-reason`,
-  `most-offers-lost`, `one-of-most-common-reasons`, `single-most-common`, `very-common-rejection`.
+  `most-offers-lost`, `one-of-most-common-reasons`, `single-most-common`, `very-common-rejection`,
+  `ranked-rejection-reasons`, `ic-level-tell`.
 - **Corrected (Wave 1):** the figure and every ranking are removed from
   `working-with-ai/00-why-working-with-ai.mdx:23,133,134,167,180`;
   `working-with-ai/01-what-interviewers-test.mdx:127-128`;
@@ -143,8 +154,16 @@ Found by the repository audit and the source-by-source fact check of the plannin
   `description`). No source for the ~50-hire review was looked for: the guide's argument does not
   need the number. In the evaluation guide: `evaluation/00-why-evaluation.mdx:72`,
   `evaluation/11-production-eval-monitoring.mdx:110`, `evaluation/12-eval-strategy-capstone.mdx:76`.
+  In the production guide: `production-ai-systems/00-why-production-ai-systems.mdx:21-23,132-133`
+  (an "~18% of signal" figure and "two of the top documented failure modes");
+  `production-ai-systems/06-evaluating-in-production.mdx:139-140`;
+  `production-ai-systems/07-drift-and-decay.mdx:18-20`;
+  `production-ai-systems/11-system-design-capstone.mdx:18-19`;
+  `production-ai-systems/12-interview-craft-transfer.mdx:6,18-20,35,74-76,85-87,98-99,181`
+  (ranked rejection reasons and an "IC5-vs-IC4 tell"); `src/data/production_craft_demo.json:15,28,41`.
 - **Not yet corrected (Wave 1):** `llm-app-engineering/12-interview-craft-transfer.mdx:36` (learning
-  objective LAE-12.1) and `:76-78`; `src/data/interview_craft_demo.json:15`.
+  objective LAE-12.1) and `:76-78`; `src/data/interview_craft_demo.json:15`;
+  `src/data/capstone_design_demo.json:15` ("among the most-cited rejection reasons").
 
 ### C6 — "A majority of new code at large shops"
 
@@ -401,3 +420,54 @@ Found while correcting the four existing guides against the evidence ledger
   evaluating the probability the model assigns to the canary string." — [BIG-bench, Training on the test set](https://raw.githubusercontent.com/google/BIG-bench/main/bigbench/benchmark_tasks/training_on_test_set/README.md)
 - **Lint:** `canary-in-training-data`.
 - **Corrected (Wave 1):** the line above.
+
+### C26 — Continuous batching is Orca's, not vLLM's
+
+- **Was:** "This is vLLM's core trick, with PagedAttention managing KV memory in pages to avoid
+  fragmentation" (`production-ai-systems/03-throughput-levers.mdx:131-132`); "Continuous batching
+  (vLLM's core trick, …)" (`src/data/throughput_levers_demo.json:28`).
+- **Now:** Continuous batching was introduced as iteration-level scheduling by the Orca serving
+  system (OSDI 2022). A later paper, PagedAttention, keeps each request's KV cache in fixed-size
+  pages and reports near-zero waste in KV cache memory. Inference servers are named only inside a
+  callout.
+- **Evidence:**
+  - "we propose iteration-level scheduling, a new scheduling mechanism that schedules execution at
+    the granularity of iteration (instead of request)" — [Yu et al., Orca, OSDI '22](https://www.usenix.org/conference/osdi22/presentation/yu)
+  - "near-zero waste in KV cache memory" — [Kwon et al., PagedAttention](https://arxiv.org/abs/2309.06180)
+- **Lint:** `vllm-continuous-batching`; the names `serving-engines` in `dated_names.tsv`.
+- **Corrected (Wave 1):** the lines above and `03-throughput-levers.mdx:19-20,202`.
+
+### C27 — Decode reads the weights, not only the KV cache
+
+- **Was:** "memory-bandwidth-bound (reading the KV cache, not saturating the ALUs)"
+  (`production-ai-systems/02-latency-anatomy.mdx:99-100`, a docstring shown from
+  `companion/src/mini_rag/budget.py:34-36`); and "the reason decode is memory-bandwidth-bound"
+  said of the KV cache (`companion/src/mini_prod/latency.py:95-96`).
+- **Now:** Each decode step reads the weights (and the KV cache) out of GPU memory. Ch 2 also
+  derives what each rule-of-thumb constant assumes: prefill at about 2 × params × tokens
+  operations (Kaplan et al.), so ~1 ms per billion params per 1K tokens assumes 2 × 10¹⁵
+  operations a second; decode at 2 bytes a parameter, so 0.5 ms per token per billion params
+  assumes 4 TB/s.
+- **Evidence:**
+  - "each step necessitates moving the full model parameters from High-Bandwidth Memory (HBM) to
+    the accelerator" — [Cai et al., Medusa](https://arxiv.org/abs/2401.10774)
+  - "Evaluating a forward pass of the Transformer involves roughly" 2N "add-multiply operations,
+    where the factor of two comes from the multiply-accumulate operation used in matrix
+    multiplication." — [Kaplan et al., Scaling Laws for Neural Language Models](https://ar5iv.labs.arxiv.org/html/2001.08361)
+- **Lint:** `decode-reads-kv-not-weights`.
+- **Corrected (Wave 1):** the chapter, `budget.py` and `latency.py` lines above.
+
+### C28 — The 8B KV-cache example used a full multi-head shape, and int8 freed the wrong amount
+
+- **Was:** "At a 2,048-token context (32 layers, hidden 4,096), one request's KV cache is ~1.07 GB,
+  so `max_batch_from_memory` ≈ **7**" (`production-ai-systems/03-throughput-levers.mdx:107-109`);
+  "quantize the weights to int8 (~16 GB freed → batch back up)" (`:180`).
+- **Now:** The published 8B shape uses grouped-query attention, 32 query heads and 8 KV heads: about
+  0.27 GB per request at 2,048 tokens, a batch of 29 in 8 GB (1.07 GB and 7 under full multi-head
+  attention). 8-bit weights take ~8 GB, so 8 GB is freed and the KV budget goes from 8 GB to 16 GB.
+- **Evidence:** the Llama 3 paper's model table (32 layers, 32 attention heads, grouped query
+  attention) — [Llama 3 herd of models](https://arxiv.org/html/2407.21783); "introduce
+  grouped-query attention (GQA), a generalization of multi-query attention" — [Ainslie et al.](https://arxiv.org/abs/2305.13245).
+  The arithmetic is `mini_prod.latency.kv_cache_gb`, whose doctests give 1.074 and 0.268.
+- **Lint:** `int8-frees-16gb`.
+- **Corrected (Wave 1):** the lines above.

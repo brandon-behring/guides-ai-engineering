@@ -5,8 +5,7 @@ src/content/llm-app-engineering/06-advanced-rag.mdx	cohere	1
 src/content/llm-app-engineering/12-interview-craft-transfer.mdx	canva	1
 src/content/llm-app-engineering/12-interview-craft-transfer.mdx	google	1
 src/content/llm-app-engineering/12-interview-craft-transfer.mdx	meta	2
-src/content/production-ai-systems/05-observability-stack.mdx	datadog	1
 src/data/interview_craft_demo.json	canva	1
 src/data/interview_craft_demo.json	google	1
 src/data/interview_craft_demo.json	meta	1
-src/content/production-ai-systems/12-interview-craft-transfer.mdx	gpt-bare	1
+src/content/llm-app-engineering/07-rag-in-production.mdx	serving-engines	2

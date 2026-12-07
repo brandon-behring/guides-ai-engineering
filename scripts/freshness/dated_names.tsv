@@ -42,3 +42,7 @@ business-insider	\bBusiness Insider\b	company	A publisher. Cite it inside a call
 stack-overflow	\bStack Overflow\b	company	The Q&A site and its developer survey.
 gpt-bare	\bGPT(?:-class)?\b(?!-\d)	model	Bare "GPT" and "GPT-class"; numbered GPT-4 and later are the gpt row.
 lmarena	\bLMArena\b	product	The platform's former name; it now calls itself Arena.
+serving-engines	\bvLLM\b|\bTGI\b|\bTensorRT-LLM\b|\bSGLang\b	product	Inference servers. Teach the mechanism (continuous batching, paged KV cache) and cite its paper.
+owasp	\bOWASP\b	company	Its Top 10 is an edition that changes; cite it inside a callout.
+claude-model-id	\bclaude-(?:opus|sonnet|haiku|fable|mythos|instant|\d)	model	Lower-case API ids, which the capitalised claude row misses. URLs are skipped.
+observability-products	\bArize\b|\bLangSmith\b|\bBraintrust\b|\bEvidently\b|\bLangfuse\b	product	Tracing and eval platforms; name the category instead.

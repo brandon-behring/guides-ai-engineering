@@ -18,7 +18,7 @@ three things production serving introduces that a single-request estimate misses
   generates reproducible bursty load.
 
 Stdlib-only, **for learning, not production** — bridge to real load testing (Locust,
-k6), a serving stack's own metrics (vLLM, TGI), and an APM's latency histograms.
+k6), an open-source serving engine's own metrics, and an APM's latency histograms.
 """
 
 from __future__ import annotations
@@ -92,12 +92,13 @@ def kv_cache_gb(*, batch: int, seq_len: int, layers: int, hidden: int,
                 n_kv_heads: int | None = None) -> float:
     """GB of GPU memory the KV cache needs for ``batch`` concurrent requests, each
     holding ``seq_len`` tokens: two tensors (K and V) x layers x KV width x bytes.
-    This — not compute — is what caps how many requests you can batch, and the
-    reason decode is memory-bandwidth-bound rather than ALU-bound.
+    This — not compute — is what caps how many requests you can batch; and since
+    each decode step reads the weights and this cache from memory, a larger cache
+    also slows every step.
 
-    The KV width is ``hidden`` for full multi-head attention. Most current open
-    models use grouped-query attention: pass ``n_heads`` and ``n_kv_heads`` and the
-    width shrinks by ``n_heads / n_kv_heads``.
+    The KV width is ``hidden`` for full multi-head attention. Under grouped-query
+    attention (Llama 3 8B: 32 query heads, 8 KV heads), pass ``n_heads`` and
+    ``n_kv_heads`` and the width shrinks by ``n_heads / n_kv_heads``.
 
     Examples
     --------

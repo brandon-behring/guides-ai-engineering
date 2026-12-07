@@ -7,8 +7,8 @@ module is the span tree and the two readings that matter — **self-time** (wher
 actually happened, excluding children) and **rollup by attribute** (total time per stage
 across the trace).
 
-Stdlib-only, **for learning, not production** — bridge to OpenTelemetry / Jaeger /
-Arize Phoenix, where spans are emitted by instrumentation and aggregated by a backend.
+Stdlib-only, **for learning, not production** — bridge to OpenTelemetry and a
+tracing backend, where spans are emitted by instrumentation and aggregated by a backend.
 The shape (span tree, attributes, self-time, rollups) is exactly theirs.
 """
 

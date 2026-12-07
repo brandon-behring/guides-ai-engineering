@@ -5,7 +5,8 @@ part: 3
 chapter: 11
 description: "Ten chapters built the production loop one stage at a time; an interview hands you a blank whiteboard and 'design a production AI system' all at once. The method that composes them: lead with requirements and SLOs before architecture, derive the design from the loop's stages, defend each trade-off against a stated target, and anticipate the failure modes — naming the loop mechanism that bounds each. A worked capstone (a bank's internal policy-Q&A bot) walks the whole thing end to end."
 freshness: literature-survey
-last_verified: 2026-06-13
+volatility: stable-principle
+last_verified: 2026-12-07
 tags: [production, system-design, capstone, interview]
 sources: []
 draft: false
@@ -15,19 +16,20 @@ ordering: problem-first
 commitment: long-lived
 paradigms: [default]
 research_debt_addressed: |
-  System-design rounds for AI roles are where strong-on-paper candidates most visibly fail
-  — by leading with components, defaulting to the frontier model, and never mentioning how
+  In a system-design round for an AI role, a strong-on-paper candidate can still fail by
+  leading with components, defaulting to the frontier model, and never mentioning how
   they'd know the system works. This capstone gives a composition method (requirements and
   SLOs first, derive the loop, defend each trade-off, name the failure modes) and works it
   end to end on a fresh system, so the reader can transfer the whole guide to a blank
   whiteboard rather than recite its parts.
 task_classes: [system-design, capstone]
 provenance:
-  ai_tools: ["Claude Opus 4.8 (Anthropic)"]
+  ai_tools: ["Claude Opus 4.8 (Anthropic)", "Claude Opus 5.5 (Anthropic)"]
   audit_history:
     - date: 2026-06-13
       type: authored
       file: src/content/production-ai-systems/11-system-design-capstone.mdx
+    - { date: 2026-12-07, type: corrected, file: src/content/production-ai-systems/11-system-design-capstone.mdx }
   citation_backstop: manual
 los:
   - id: PAS-11.1
@@ -65,20 +67,20 @@ import capstoneData from '../../data/capstone_production_demo.json';
 
 Every prior chapter handed you one stage of the loop in isolation. The interview does the
 opposite: "design a production AI assistant for our internal policy questions," a blank
-whiteboard, forty minutes. The panic response is to start drawing boxes — a vector DB, an
+whiteboard, a fixed clock. The panic response is to start drawing boxes — a vector DB, an
 embedding model, an LLM — and narrate a stack. The senior response is a *method* that turns
 the whole guide into a repeatable sequence, so you're composing known pieces against stated
 targets rather than improvising an architecture.
 
-Predict, before reading on: you have forty minutes and a vague prompt. **What is the first
+Predict, before reading on: you have a fixed clock and a vague prompt. **What is the first
 thing out of your mouth** — and what makes it the senior move rather than the junior one?
 
 <Pitfall title="Drawing boxes before you know the targets">
-The most common system-design failure is solving before you know what you're solving for:
+A common system-design failure is solving before you know what you're solving for:
 naming components, defaulting to the frontier model, sketching a diagram — all before
 establishing scale, latency, cost, and quality targets. Every one of those choices is
 *derivable* from requirements you haven't gathered yet, so leading with them means defending
-arbitrary decisions for forty minutes. Requirements first isn't process for its own sake;
+arbitrary decisions for the rest of the round. Requirements first isn't process for its own sake;
 it's what makes every later choice defensible.
 </Pitfall>
 
@@ -102,7 +104,7 @@ The method is four moves, and the first two are the whole game:
 
 Said out loud: "Before I draw anything — who's asking, how many, how sensitive, and what's
 correct? Let me propose SLOs: p95 under 3s, groundedness ≥ 0.9, data stays in our VPC. Now
-the architecture follows." That opening is the difference the round is measuring.
+the architecture follows." That opening is what the rest of the answer is built on.
 
 ## Defend the trade-offs {/* anchor: the-trade-offs */}
 
@@ -198,9 +200,9 @@ failure modes you'd call out first.
   early; the design leads with constraints as much as targets.
 - **Frontier / high scale** — capacity, cost-per-query, and serving efficiency dominate; the
   loop is assumed and the bar is how cleanly you compose it.
-- **AI-assisted coding interviews** — increasingly the capstone includes writing and
-  *verifying* a piece live; the contract-and-test habit (and naming how you'd eval it) is
-  exactly what's assessed.
+
+In a round that also asks you to write and *verify* a piece of the design live, the
+contract-and-test habit (and naming how you'd eval it) carries over unchanged.
 
 ## Stretch: you can design it — now you have to tell the story
 
@@ -208,5 +210,5 @@ You can compose the loop on a whiteboard. But an interview is also a conversatio
 same design told two ways reads as junior or senior depending on what you lead with, what you
 estimate unprompted, and whether you raise evaluation before you're asked. The last chapter
 isn't new machinery — it's the craft of making ten chapters of production experience legible
-in forty minutes, and transferring it to whatever system the interviewer invents. (That's
+in one time-boxed conversation, and transferring it to whatever system the interviewer invents. (That's
 **Chapter 12 — interview craft & transfer**.)

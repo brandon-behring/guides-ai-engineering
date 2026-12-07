@@ -5,7 +5,8 @@ part: 3
 chapter: 7
 description: "Chapter 0's worst failure had no change to blame: groundedness slid for a month as the help center was reorganized and the query mix drifted, and every point-in-time gate stayed green. Drift is the failure a frozen offline set and a two-point regression gate both miss. The three pieces of a drift monitor — a rolling window to smooth the signal, a non-parametric rank test (Mann-Whitney) to detect a distribution shift, and an SLO guardrail to fire the alert — and how to tell drift from a regression."
 freshness: literature-survey
-last_verified: 2026-06-13
+volatility: stable-principle
+last_verified: 2026-12-07
 tags: [production, drift, monitoring, evaluation]
 sources: []
 draft: false
@@ -16,18 +17,19 @@ commitment: long-lived
 paradigms: [default]
 research_debt_addressed: |
   Drift is the failure mode interviews probe with "your dashboards are green, how do you
-  know it still works" — and most candidates conflate it with a regression or reach for a
+  know it still works" — and it is easy to conflate with a regression, or to test with a
   t-test on skewed data. This chapter separates drift (no single cause; needs rolling
   measurement) from a regression (a change; caught by a gate), builds the rank-test
   detector that works on heavy-tailed production signals, and shows why a frozen eval set
   is structurally blind to the slow decay.
 task_classes: [drift-detection, monitoring]
 provenance:
-  ai_tools: ["Claude Opus 4.8 (Anthropic)"]
+  ai_tools: ["Claude Opus 4.8 (Anthropic)", "Claude Opus 5.5 (Anthropic)"]
   audit_history:
     - date: 2026-06-13
       type: authored
       file: src/content/production-ai-systems/07-drift-and-decay.mdx
+    - { date: 2026-12-07, type: corrected, file: src/content/production-ai-systems/07-drift-and-decay.mdx }
   citation_backstop: manual
 los:
   - id: PAS-7.1
@@ -204,8 +206,9 @@ alert when one fires?
   drift detected ahead of quality drift, wired to on-call.
 - **Regulated** — drift can trigger re-validation duties; the monitor and its breaches are
   audit artifacts, and "we didn't notice" carries consequences.
-- **AI-assisted coding interviews** — asked "how do you catch quality decay," the signal is
-  rolling measurement + a rank test + an SLO, and cleanly separating drift from a regression.
+
+In any design or coding round, asked "how do you catch quality decay," the signal is
+rolling measurement + a rank test + an SLO, and cleanly separating drift from a regression.
 
 ## Stretch: you can see the bad day coming — but seeing isn't stopping
 

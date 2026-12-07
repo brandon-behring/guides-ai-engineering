@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Check that every source a chapter cites is in the evidence ledger (CLAUDE.md rules 1 and 3).
 
-A chapter cites sources in two places: its frontmatter ``sources:`` (one row per ledger entry it
-relies on) and the ``href`` of each ``<DatedCallout>``. Both must be ``source_url`` values of an
-entry in ``evidence_ledger.yml``. The check reads only committed files, so CI can run it; the
+A chapter cites sources in three places: its frontmatter ``sources:`` (one row per ledger entry it
+relies on), the ``href`` of each ``<DatedCallout>``, and any Markdown link inside a callout's body
+(a callout that covers two vendors links the second one there). All must be ``source_url`` values
+of an entry in ``evidence_ledger.yml``. The check reads only committed files, so CI can run it; the
 citation audit (which needs the page cache) runs locally.
 
 Usage::
@@ -26,6 +27,8 @@ import yaml
 CONTENT = Path("src/content")
 DEFAULT_LEDGERS = [Path("docs/research/existing_guides_refresh/evidence_ledger.yml")]
 CALLOUT_HREF = re.compile(r"<DatedCallout\b[^>]*?\bhref=\"([^\"]+)\"", re.S)
+CALLOUT_BLOCK = re.compile(r"<DatedCallout\b.*?</DatedCallout>", re.S)
+BODY_LINK = re.compile(r"\]\((https?://[^)\s]+)\)")
 
 
 def ledger_urls(paths: list[Path]) -> set[str]:
@@ -49,7 +52,7 @@ def ledger_urls(paths: list[Path]) -> set[str]:
 
 
 def cited_urls(text: str) -> list[tuple[int, str, str]]:
-    """Return (line, where, url) for each frontmatter source and each DatedCallout href.
+    """Return (line, where, url) for each frontmatter source, DatedCallout href and callout link.
 
     The line is that of the URL itself, so a multi-line callout points at its ``href``.
 
@@ -60,6 +63,10 @@ def cited_urls(text: str) -> list[tuple[int, str, str]]:
     ...        '</DatedCallout>\\n')
     >>> cited_urls(doc)
     [(4, 'sources', 'https://a'), (8, 'DatedCallout', 'https://b')]
+    >>> body = ('<DatedCallout asOf="2026-01-01" source="C" href="https://c">\\n'
+    ...         'see [D](https://d)\\n</DatedCallout>\\n[E](https://e)')
+    >>> cited_urls(body)  # [E] is outside the callout, so it is not a citation
+    [(1, 'DatedCallout', 'https://c'), (2, 'callout link', 'https://d')]
     """
     found: list[tuple[int, str, str]] = []
     m = re.match(r"---\n(.*?)\n---\n", text, re.S)
@@ -73,6 +80,10 @@ def cited_urls(text: str) -> list[tuple[int, str, str]]:
             found.append((line, "sources", str(url)))
     for c in CALLOUT_HREF.finditer(text):
         found.append((text.count("\n", 0, c.start(1)) + 1, "DatedCallout", c.group(1)))
+    for block in CALLOUT_BLOCK.finditer(text):
+        for link in BODY_LINK.finditer(block.group(0)):
+            at = block.start() + link.start(1)
+            found.append((text.count("\n", 0, at) + 1, "callout link", link.group(1)))
     return found
 
 

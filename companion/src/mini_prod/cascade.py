@@ -1,7 +1,7 @@
 """Cost engineering — the model cascade and its one failure mode.
 
-Chapter 0's bot ran 4x over budget after launch. The single biggest cost lever in
-LLM serving is the *cascade*: send the easy majority of queries to a cheap model and
+Chapter 0's bot ran 4x over budget after launch. When model tiers differ in price by
+an order of magnitude or more, the largest cost lever is often the *cascade*: send the easy majority of queries to a cheap model and
 escalate only the hard ones to the frontier model. ``mini_rag.budget`` already has
 the blended-cost arithmetic (``cascade_cost_usd``); this module adds the part that
 decides *which* queries are easy — and measures the mistake that makes a cascade

@@ -297,6 +297,13 @@ def test_break_even_volume():
     assert abs(break_even_queries_per_day(864.0, 0.002) - 14400.0) < 1e-6
 
 
+def test_budget_doctests_pass():
+    import doctest
+    from mini_rag import budget
+    result = doctest.testmod(budget)
+    assert result.attempted >= 3 and result.failed == 0, result
+
+
 def _run_all():
     fns = [v for k, v in sorted(globals().items()) if k.startswith("test_") and callable(v)]
     for fn in fns:

@@ -9,8 +9,8 @@ the point estimate. That significance test is `mini_eval.confidence`, reused her
 as the Evaluation guide built it (reuse is the lesson — the metric and the test you gate
 on in prod are the ones you validated offline).
 
-Stdlib-only, **for learning, not production** — bridge to an eval platform (LangSmith,
-Arize, Braintrust) that samples, scores with a judge, and tracks the gate over time.
+Stdlib-only, **for learning, not production** — bridge to an eval platform that samples,
+scores with a judge, and tracks the gate over time.
 """
 
 from __future__ import annotations

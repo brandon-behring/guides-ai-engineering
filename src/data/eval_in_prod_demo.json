@@ -6,13 +6,13 @@
       "id": "eval-everything",
       "prompt": "To never miss a regression, we'll run the full LLM judge on 100% of production traffic and alert on any quality drop.",
       "candidates": [
-        "Scoring every request doubles your inference bill (a judge call per query) for little gain — sample a fraction, sized so you can still detect a regression of the magnitude you care about",
+        "Scoring every request adds a judge call per query — which can cost as much as the original call, or more — for little gain — sample a fraction, sized so you can still detect a regression of the magnitude you care about",
         "Judges are too unreliable to run in production at all",
         "100% is fine; the real problem is you should alert on latency too",
         "You should only evaluate traffic that users complain about"
       ],
-      "correct": "Scoring every request doubles your inference bill (a judge call per query) for little gain — sample a fraction, sized so you can still detect a regression of the magnitude you care about",
-      "explanation": "Eval-in-prod is sampling: a judge call costs roughly what the original call did, so 100% coverage doubles spend (Chapter 4). You don't need it — a sampled few-hundred-per-day is enough to detect a meaningful drop. The sampling rate is a detection-speed-vs-cost dial, not an all-or-nothing switch.",
+      "correct": "Scoring every request adds a judge call per query — which can cost as much as the original call, or more — for little gain — sample a fraction, sized so you can still detect a regression of the magnitude you care about",
+      "explanation": "Eval-in-prod is sampling: a judge call reads the question, the context and the answer, so it can cost as much as the original call or more, and 100% coverage can double spend or worse (Chapter 4). You don't need it — a sampled few-hundred-per-day is enough to detect a meaningful drop. The sampling rate is a detection-speed-vs-cost dial, not an all-or-nothing switch.",
       "principle": "You evaluate a sample of live traffic, not all of it; the rate trades detection speed against spend."
     },
     {

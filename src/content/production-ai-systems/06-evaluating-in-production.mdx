@@ -5,7 +5,8 @@ part: 3
 chapter: 6
 description: "The eval pillar, operated on live traffic. You can't score every request, so eval-in-prod is sampling — grade a fraction with the same metric you validated offline. And because you sampled, the number has error bars, so a regression gate must fire on a confidence interval (a drop beating sampling noise), not the point estimate. Plus what you sample (stratify the hard segments) and whether your judge is valid matter as much as how much."
 freshness: literature-survey
-last_verified: 2026-06-13
+volatility: stable-principle
+last_verified: 2026-12-07
 tags: [production, evaluation, sampling, regression-gate, judges]
 sources: []
 draft: false
@@ -16,18 +17,19 @@ commitment: long-lived
 paradigms: [default]
 research_debt_addressed: |
   "Eval in production" is talked about as if it were free and obvious, leaving two
-  failure modes that show up constantly: teams either don't sample (and pay to judge
+  failure modes: teams either don't sample (and pay to judge
   100% of traffic) or roll back on a sampled point estimate that's inside the noise.
   This chapter makes eval-in-prod a sampling problem with a significance-gated decision,
   reusing the Evaluation guide's bootstrap CI directly, and adds the stratification and
   judge-validity caveats that decide whether the number means anything.
 task_classes: [evaluation, monitoring]
 provenance:
-  ai_tools: ["Claude Opus 4.8 (Anthropic)"]
+  ai_tools: ["Claude Opus 4.8 (Anthropic)", "Claude Opus 5.5 (Anthropic)"]
   audit_history:
     - date: 2026-06-13
       type: authored
       file: src/content/production-ai-systems/06-evaluating-in-production.mdx
+    - { date: 2026-12-07, type: corrected, file: src/content/production-ai-systems/06-evaluating-in-production.mdx }
   citation_backstop: manual
 los:
   - id: PAS-6.1
@@ -64,12 +66,13 @@ import evalProdData from '../../data/eval_in_prod_demo.json';
 ## The score you can't afford to compute
 
 You have the eval pillar named, and a clean instinct: score every production answer, alert
-on any drop. Then you do the arithmetic from Chapter 4. Judging an answer costs about what
-generating it did — another model call — so scoring 100% of 10,000 daily requests *doubles*
-your inference bill to watch a number that barely moves day to day. Nobody does this.
+on any drop. Then you do the arithmetic from Chapter 4. A judge is another model call, and
+its prompt carries the question, the retrieved context, the answer and a rubric — so
+scoring 100% of 10,000 daily requests can cost as much as serving them, or more, to watch
+a number that barely moves day to day.
 
-So eval-in-prod is a sampling problem, and sampling brings a statistical catch that trips
-up most teams: the number you get is an *estimate*. When this week's sampled quality reads
+So eval-in-prod is a sampling problem, and sampling brings a statistical catch: the number
+you get is an *estimate*. When this week's sampled quality reads
 0.91 against last week's 0.94, you do not actually know whether something regressed or you
 drew an unlucky sample — and rolling back on the difference is as likely to be thrashing on
 noise as fixing a problem.
@@ -136,8 +139,8 @@ def regression_gate(baseline_correct, candidate_correct, *, margin=0.0, seed=0):
 Now the 0.94 → 0.91 alarm has a principled answer: compute the CI on the difference; if it
 straddles zero, the drop is inside the noise and you do **not** block — you collect more
 sample if you want a tighter read. The gate fires only when the interval clears the margin,
-which means the regression is real. This is the single most common eval-in-prod mistake,
-and the fix is the bootstrap you already built.
+which means the regression is real. Gating on the point estimate is the mistake this
+section exists to prevent, and the fix is the bootstrap you already built.
 
 ## What you sample matters as much as how much {/* anchor: what-you-sample */}
 
@@ -148,7 +151,7 @@ Two things decide whether the number means anything, beyond the rate:
   healthy average can hide a failing slice — so **stratify**: guarantee coverage of the
   segments you care about (a query type, a tenant, a language) and watch each, not just the
   pooled mean.
-- **Whether the judge is valid.** Eval-in-prod usually scores with an LLM judge, and a judge
+- **Whether the judge is valid.** Eval-in-prod often scores with an LLM judge, and a judge
   is itself a model with biases (the Evaluation guide's subject). A drift in *judge* behavior
   reads as a drift in *quality*. Validate the judge against human labels before you trust its
   prod scores, and re-check periodically — a metric is only as good as the instrument
@@ -208,8 +211,9 @@ number drops 2 points.
   pipelines, and regression gates wired into the deploy system as a blocking check.
 - **Regulated** — sampled evals become evidence; judge validity and human-in-the-loop review
   are auditable, and "we eyeballed it" is not a control.
-- **AI-assisted coding interviews** — asked "how do you know quality in prod," the signal is
-  sampling + a significance-gated comparison, not "we have a dashboard."
+
+In any design or coding round, asked "how do you know quality in prod," the signal is
+sampling + a significance-gated comparison, not "we have a dashboard."
 
 ## Stretch: the gate catches changes — but the worst failure had no change
 

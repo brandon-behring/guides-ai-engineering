@@ -811,8 +811,9 @@ def rag_upgrade_demo() -> dict:
 
 def budget_demo() -> dict:
     """The two budgets of a production RAG bot, for the guide-2 Ch 7 island:
-    a lever grid (answer length x context chunks x model tier x cache rate)
-    where every cell's latency and cost are computed via mini_rag.budget.
+    a lever grid (answer length x context chunks x model tier x cache rate).
+    Cost per cell comes from mini_prod's task_cost_usd (via call_cost) and
+    mini_rag.budget's cascade and cache arithmetic.
     Latency model: retrieval stages are constants; per-model TTFT and
     tokens/sec are representative API-class numbers (stated, not measured —
     the lesson is the structure, and 'measure your provider' is the takeaway)."""
@@ -870,9 +871,10 @@ def budget_demo() -> dict:
 
     return {
         "name": "Two budgets: milliseconds and dollars",
-        "note": ("Latency from mini_rag.budget, cost from mini_prod.task_cost_usd; "
-                 "per-model TTFT and tokens/sec are representative API-class constants "
-                 "(the structure is the lesson — measure your own provider). Rates are "
+        "note": ("Latency = retrieval stages + the model's time to first token + output "
+                 "tokens ÷ tokens/sec, with representative API-class constants (the "
+                 "structure is the lesson — measure your own provider); cost from "
+                 "mini_prod.task_cost_usd. Rates are "
                  "the cheapest and the most expensive tier of two vendors' December 2026 "
                  "price lists, 80x apart. The cache lever is a response cache: hits "
                  "affect the bill, not the p95 (misses still pay full latency). Cascade "
@@ -1318,10 +1320,17 @@ def break_even_demo() -> dict:
     mini_rag.budget.break_even_queries_per_day. Levers: GPU tier ($/mo), API rate
     ($/query), daily volume. The arithmetic is necessary but not sufficient — the
     chapter's whole point is that latency, data residency, and the ops burden of
-    running your own serving stack often decide before the crossover does."""
-    gpus = [1500, 3000, 6000]           # $/month, self-hosted GPU tiers
-    api_rates = [0.0006, 0.006]         # $/query: hosted open model vs frontier-class
-    volumes = [5000, 20000, 100000]     # queries/day
+    running your own serving stack often decide before the crossover does.
+
+    The two API rates are the bot's query (1,500 tokens in, 200 out) priced by
+    mini_prod.task_cost_usd at the cheapest and the frontier tier, the same rates as
+    cascade_demo. The GPU tiers are illustrative monthly costs, not quotes."""
+    INPUT, OUTPUT = 1500, 200
+    gpus = [1500, 3000, 6000]           # $/month, illustrative self-hosted GPU tiers
+    api_rates = [round(call_cost(SMALL_RATES, INPUT, OUTPUT), 6),
+                 round(call_cost(FRONTIER_RATES, INPUT, OUTPUT), 6)]   # $/query
+    api_rate_labels = ["cheapest tier", "frontier tier"]
+    volumes = [2000, 10000, 50000]      # queries/day
 
     def cell(gpu: int, api_q: float, vol: int) -> dict:
         crossover = break_even_queries_per_day(gpu, api_q)
@@ -1341,9 +1350,12 @@ def break_even_demo() -> dict:
                  "cheaper, above it self-hosting is. But near the line the monthly "
                  "difference is small next to the cost of running your own serving "
                  "stack — and latency or data-residency requirements can decide it "
-                 "before volume does. The number is necessary, not sufficient."),
-        "levers": {"gpu": gpus, "api_rate": api_rates, "vol": volumes},
-        "defaults": {"gpu": 3000, "api_rate": 0.006, "vol": 20000},
+                 "before volume does. The number is necessary, not sufficient. API rates: "
+                 "the bot's query at the cheapest and the frontier tier of two vendors' "
+                 "December 2026 price lists. GPU costs are illustrative, not quotes."),
+        "levers": {"gpu": gpus, "api_rate": api_rates, "api_rate_labels": api_rate_labels,
+                   "vol": volumes},
+        "defaults": {"gpu": 3000, "api_rate": api_rates[1], "vol": 10000},
         "combos": combos,
     }
 

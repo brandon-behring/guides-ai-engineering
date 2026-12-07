@@ -32,14 +32,14 @@
       "id": "users-will-tell-us",
       "prompt": "If quality ever drops, users will complain and we'll fix it. That's our detection mechanism.",
       "candidates": [
-        "Most users don't report bad AI answers — they silently stop trusting the feature, and the complaints you do get arrive weeks after the regression, with no signal pointing to what changed",
+        "Many users never report a bad AI answer — they silently stop trusting the feature, and the complaints you do get can arrive weeks after the regression, with no signal pointing to what changed",
         "Users complain too much for this to be useful",
         "Support tickets are too expensive to process",
         "Users can't tell when an answer is wrong"
       ],
-      "correct": "Most users don't report bad AI answers — they silently stop trusting the feature, and the complaints you do get arrive weeks after the regression, with no signal pointing to what changed",
-      "explanation": "Complaint-driven detection has two fatal lags: selection bias (the users who hit bad answers mostly churn quietly) and attribution loss (by the time a complaint lands, the deploy, corpus change, or model update that caused it is buried). Sampled evaluation of live traffic plus drift detection on rolling windows catches the decay in days, with the change that caused it still in view (Ch 7).",
-      "principle": "By the time users tell you, the regression is weeks old and the cause is cold."
+      "correct": "Many users never report a bad AI answer — they silently stop trusting the feature, and the complaints you do get can arrive weeks after the regression, with no signal pointing to what changed",
+      "explanation": "Complaint-driven detection has two fatal lags: selection bias (users who hit bad answers can churn quietly instead of reporting) and attribution loss (by the time a complaint lands, the deploy, corpus change, or model update that caused it is buried). Sampled evaluation of live traffic plus drift detection on rolling windows catches the decay in days, with the change that caused it still in view (Ch 7).",
+      "principle": "By the time users tell you, the regression can be weeks old and the cause cold."
     }
   ]
 }

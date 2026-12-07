@@ -3,9 +3,10 @@ title: "Interview craft & transfer — the production story"
 slug: interview-craft-transfer
 part: 3
 chapter: 12
-description: "The same production experience reads as junior or senior depending on how you tell it. The signals interviewers actually read for seniority — leading with requirements and SLOs, estimating cost and latency unprompted, raising evaluation before being asked — and the documented failure modes they counter ('no production experience', 'ignoring ops/cost/eval'). How to transfer the production loop to any system the interviewer invents, and how to rewrite a weak answer into a strong one. The closing chapter, which returns to the question that opened the guide."
+description: "The same production experience reads as junior or senior depending on how you tell it. The signals interviewers actually read for seniority — leading with requirements and SLOs, estimating cost and latency unprompted, raising evaluation before being asked — and the failure each one counters. How to transfer the production loop to any system the interviewer invents, and how to rewrite a weak answer into a strong one. The closing chapter, which returns to the question that opened the guide."
 freshness: literature-survey
-last_verified: 2026-06-13
+volatility: stable-principle
+last_verified: 2026-12-07
 tags: [production, interview, craft, transfer]
 sources: []
 draft: false
@@ -15,24 +16,24 @@ ordering: problem-first
 commitment: long-lived
 paradigms: [default]
 research_debt_addressed: |
-  Candidates with real production experience routinely under-signal it — burying the SLOs,
-  waiting to be asked about evaluation, skipping the estimates — and map straight onto the
-  two most-cited rejection reasons, 'no production experience' and 'ignoring ops/cost/eval.'
-  This closing chapter makes the seniority signals explicit, frames the production loop as
+  Candidates with real production experience can under-signal it — burying the SLOs,
+  waiting to be asked about evaluation, skipping the estimates — and so read as having no
+  production experience, or as ignoring ops, cost and eval. This closing chapter makes the seniority signals explicit, frames the production loop as
   the transferable artifact that survives any prompt, and drills the weak-to-strong rewrite,
   so the reader can make the whole guide legible in an interview.
 task_classes: [interview-craft, transfer]
 provenance:
-  ai_tools: ["Claude Opus 4.8 (Anthropic)"]
+  ai_tools: ["Claude Opus 4.8 (Anthropic)", "Claude Opus 5.5 (Anthropic)"]
   audit_history:
     - date: 2026-06-13
       type: authored
       file: src/content/production-ai-systems/12-interview-craft-transfer.mdx
+    - { date: 2026-12-07, type: corrected, file: src/content/production-ai-systems/12-interview-craft-transfer.mdx }
   citation_backstop: manual
 los:
   - id: PAS-12.1
     bloom: explain
-    statement: "Explain the production-engineering signals interviewers read for seniority — leading with requirements/SLOs, estimating cost and latency unprompted, raising evaluation before being asked — and the documented failure modes each one counters."
+    statement: "Explain the production-engineering signals interviewers read for seniority — leading with requirements/SLOs, estimating cost and latency unprompted, raising evaluation before being asked — and the failure each one counters."
     anchor: the-signals
     threshold: true
   - id: PAS-12.2
@@ -64,16 +65,17 @@ import craftData from '../../data/production_craft_demo.json';
 ## The same design, two ways
 
 Two candidates have shipped the same production AI feature. One says "I built a RAG bot with
-a vector database and GPT, and it worked well." The other says "We had a 10K-query/day
+a vector database and a hosted LLM, and it worked well." The other says "We had a 10K-query/day
 support bot with a p99 SLA of 2 seconds and a groundedness bar of 0.85; the interesting part
 was keeping quality there as the corpus drifted." Same experience. One sounds like a
 tutorial-follower; the other sounds like someone who has operated a system. The difference
 isn't what they did — it's what they led with.
 
 This closing chapter is about that gap. You've built the loop; now you have to make it
-legible in forty minutes to someone deciding your level. The good news is that the signals
-are learnable and specific, and they map directly onto the reasons strong candidates get
-rejected — so closing the gap is mostly a matter of not burying what you already know.
+legible in one time-boxed conversation to someone deciding your level. The good news is
+that the signals are learnable and specific, and each one counters a way a strong candidate
+gets marked down — so closing the gap is mostly a matter of not burying what you already
+know.
 
 Predict, before reading on: two candidates know the same production material. **What three
 things does the senior-sounding one do that the other doesn't** — before being asked?
@@ -82,9 +84,10 @@ things does the senior-sounding one do that the other doesn't** — before being
 The cruelest interview failure is knowing the material and not getting credit for it, because
 the signals of seniority are things you have to *volunteer*. Wait to be asked about cost and
 you read as someone who doesn't think about it; skip the SLOs and you read as someone who
-draws boxes; never mention evaluation and you read as someone who ships demos. The two most
-common rejection reasons for otherwise-strong candidates — "no real production experience"
-and "ignored ops, cost, and eval" — are usually *signaling* failures, not knowledge gaps.
+draws boxes; never mention evaluation and you read as someone who ships demos. When an
+otherwise-strong candidate reads as having "no real production experience" or as having
+"ignored ops, cost, and eval," the cause is often a *signaling* failure, not a knowledge
+gap.
 </Pitfall>
 
 ## The signals interviewers read {/* anchor: the-signals */}
@@ -95,8 +98,8 @@ Three behaviors separate the senior read from the junior one, each volunteered, 
   latency, cost, quality (Ch 11). Counters "draws boxes without knowing the problem."
 - **Estimate cost and latency unprompted.** Do the back-of-envelope out loud — service time
   from prefill/decode, capacity = slots ÷ service, a rough monthly bill (Ch 2, 4). Counters
-  "no sense of feasibility or cost." This is the single clearest IC5-vs-IC4 tell: the senior
-  estimates compute, memory, and cost without being asked.
+  "no sense of feasibility or cost." The senior estimates compute, memory, and cost without
+  being asked.
 - **Raise evaluation before you're asked.** Bring up how you'd know it works in production —
   sampled eval-in-prod, a regression gate, a drift monitor (Ch 6–7) — unprompted. Counters
   "ignored eval," and answers the question this whole guide is built around.
@@ -133,10 +136,10 @@ The most useful drill is rewriting your own answers. The move is always the same
 vague-and-component-first with targets-and-mechanism.
 
 - **Weak:** "I'd use a good model and add caching to make it cheaper."
-- **Strong:** "At 10K queries/day the frontier model is ~$1,700/month, over our ceiling. I'd
+- **Strong:** "At 10K queries/day, frontier-only is about four times our cost ceiling. I'd
   route on a calibrated confidence — cheap model for the easy majority, escalate the rest —
-  to hold groundedness near frontier at ~$500, and add a response cache with a TTL tied to how
-  often the corpus changes. I'd verify the cascade held the quality bar on the golden set
+  to hold groundedness near frontier at about a quarter of the cost, and add a response cache
+  with a TTL tied to how often the corpus changes. I'd verify the cascade held the quality bar on the golden set
   before shipping it behind a flag."
 
 Same idea, but the strong version has a number, a named mechanism (cascade, cache, gate, flag),
@@ -178,7 +181,7 @@ mechanisms (cascade, sampled eval, drift monitor), and a clear answer to "how do
 - **Trade-off Awareness** — you frame choices as trades against targets, out loud, rather than
   asserting a default.
 - **Evaluation Rigor** — you volunteer how quality is measured and gated, every time, because
-  it's the signal that most separates shipped from demoed.
+  it's the signal that separates shipped from demoed.
 - **Communication** — this chapter's weighted dimension: you lead with targets, estimate
   unprompted, raise eval first, and rewrite vague into specific — the craft of making
   production experience legible under time pressure.
@@ -191,8 +194,9 @@ mechanisms (cascade, sampled eval, drift monitor), and a clear answer to "how do
   requirements; the senior read is treating compliance as design input, not friction.
 - **Frontier / high scale** — estimates and serving efficiency dominate; the bar is composing
   the loop cleanly and reasoning about cost-per-query at scale.
-- **AI-assisted coding interviews** — you'll write and verify live; narrate the contract, the
-  test, and how you'd eval it — the same habits, now demonstrated in code.
+
+In a round where you write and verify code live, narrate the contract, the test, and how
+you'd eval it — the same habits, now demonstrated in code.
 
 ## The question that started the guide
 

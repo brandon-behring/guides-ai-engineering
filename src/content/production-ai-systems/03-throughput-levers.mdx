@@ -5,9 +5,20 @@ part: 3
 chapter: 3
 description: "Chapter 2's fix for a latency cliff was 'more concurrency' — but every serving slot holds a KV cache in VRAM, so batch size is memory-bound, not free. The KV-cache ceiling on batching, and the three levers that get more requests through a fixed GPU — quantization (free memory), continuous batching (kill idle slots), speculative decoding (more tokens per step) — each matched to the bottleneck it actually attacks, and the cost each one carries."
 freshness: literature-survey
-last_verified: 2026-06-13
+volatility: architectural-pattern
+last_verified: 2026-12-07
 tags: [production, throughput, serving, quantization, batching]
-sources: []
+sources:
+  - { tier: T1, url: "https://arxiv.org/abs/2305.13245", label: "Ainslie et al. — GQA: Training generalized multi-query transformer models from multi-head checkpoints (arXiv 2305.13245)" }
+  - { tier: T1, url: "https://arxiv.org/html/2407.21783", label: "Llama Team — The Llama 3 herd of models, Table 3 (arXiv 2407.21783)" }
+  - { tier: T1, url: "https://arxiv.org/abs/2405.04434", label: "DeepSeek-AI — DeepSeek-V2: A strong, economical, and efficient mixture-of-experts language model (arXiv 2405.04434)" }
+  - { tier: T1, url: "https://www.usenix.org/conference/osdi22/presentation/yu", label: "Yu et al. — Orca: A distributed serving system for transformer-based generative models (OSDI 2022)" }
+  - { tier: T1, url: "https://arxiv.org/abs/2309.06180", label: "Kwon et al. — Efficient memory management for LLM serving with PagedAttention (SOSP 2023, arXiv 2309.06180)" }
+  - { tier: T1, url: "https://arxiv.org/abs/2211.17192", label: "Leviathan et al. — Fast inference from transformers via speculative decoding (ICML 2023, arXiv 2211.17192)" }
+  - { tier: T1, url: "https://arxiv.org/abs/2401.10774", label: "Cai et al. — Medusa: Simple LLM inference acceleration framework with multiple decoding heads (arXiv 2401.10774)" }
+  - { tier: T1, url: "https://arxiv.org/abs/2311.18677", label: "Patel et al. — Splitwise: Efficient generative LLM inference using phase splitting (arXiv 2311.18677)" }
+  - { tier: T1, url: "https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md", label: "Anthropic — Prompt caching (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://developers.openai.com/api/docs/guides/prompt-caching", label: "OpenAI — Prompt caching guide (accessed 2026-12-07)" }
 draft: false
 mode: tutorial
 target: transfer
@@ -16,29 +27,30 @@ commitment: long-lived
 paradigms: [default]
 research_debt_addressed: |
   Serving-throughput content is either vendor benchmark marketing or a list of
-  acronyms (PagedAttention, vLLM, speculative decoding) with no model of which
-  bottleneck each addresses. Candidates then reach for "use vLLM" or "quantize it"
-  as a reflex. This chapter builds the KV-cache memory ceiling that makes batch size
-  finite, then maps the three throughput levers to the three distinct bottlenecks
+  acronyms (paged KV memory, serving engines, speculative decoding) with no model of
+  which bottleneck each addresses. Candidates then reach for "use a serving engine" or
+  "quantize it" as a reflex. This chapter builds the KV-cache memory ceiling that makes
+  batch size finite, then maps three throughput levers to the three distinct bottlenecks
   (memory, scheduling utilization, decode steps) so the choice is a diagnosis, not a
   reflex.
 task_classes: [serving-optimization, capacity-planning]
 provenance:
-  ai_tools: ["Claude Opus 4.8 (Anthropic)"]
+  ai_tools: ["Claude Opus 4.8 (Anthropic)", "Claude Opus 5.5 (Anthropic)"]
   audit_history:
     - date: 2026-06-13
       type: authored
       file: src/content/production-ai-systems/03-throughput-levers.mdx
+    - { date: 2026-12-07, type: corrected, file: src/content/production-ai-systems/03-throughput-levers.mdx }
   citation_backstop: manual
 los:
   - id: PAS-3.1
     bloom: explain
-    statement: "Explain the KV-cache memory ceiling on batch size — why concurrency is bounded by VRAM rather than chosen freely — and why a longer context window shrinks the maximum batch."
+    statement: "Explain the KV-cache memory ceiling on batch size — why concurrency is bounded by VRAM rather than chosen freely — why a longer context window shrinks the maximum batch, and how grouped-query attention lowers the ceiling's cost per request."
     anchor: kv-memory-ceiling
     threshold: true
   - id: PAS-3.2
     bloom: explain
-    statement: "Explain the three throughput levers — quantization, continuous batching, speculative decoding — and which distinct bottleneck each one attacks (memory, scheduling utilization, decode steps)."
+    statement: "Explain three throughput levers — quantization, continuous batching, speculative decoding — and which distinct bottleneck each one attacks (memory, scheduling utilization, decode steps)."
     anchor: three-levers
     threshold: true
   - id: PAS-3.3
@@ -58,7 +70,7 @@ import throughputData from '../../data/throughput_levers_demo.json';
 
 <YouWillLearn prerequisites="Chapter 2 — capacity = slots ÷ service time, and the fix for a spike is more concurrency. You know prefill from decode.">
 - Why batch size is **memory-bound** — the KV-cache ceiling — and how context length shrinks it.
-- The **three levers** (quantization, continuous batching, speculative decoding) and the bottleneck each attacks.
+- **Three levers** (quantization, continuous batching, speculative decoding) and the bottleneck each attacks.
 - How to **match the lever to the bottleneck**, and what each one costs.
 </YouWillLearn>
 
@@ -87,56 +99,83 @@ memory budget, not a free dial.
 
 ## The memory ceiling on batching {/* anchor: kv-memory-ceiling */}
 
-Why decode is memory-bound (Chapter 2) and why batching has a ceiling are the same fact:
-the **KV cache**. Every token a request has processed leaves a key and value vector in
-each layer, and decoding reads all of them every step. The memory is straightforward
-arithmetic, encoded in `mini_prod.latency`:
+Decode is memory-bound (Chapter 2): every step reads the weights, and it also reads
+the **KV cache**. Every token a request has processed leaves a key and a value vector in
+each layer, and decoding reads all of them every step. That cache is also why batching
+has a ceiling. Its size is straightforward arithmetic, encoded in `mini_prod.latency`:
 
 ```python
-def kv_cache_gb(*, batch, seq_len, layers, hidden, bytes_per=2):
-    """Two tensors (K and V) × batch × tokens × layers × hidden × bytes.
-    This — not compute — caps how many requests you can run at once."""
-    return 2 * batch * seq_len * layers * hidden * bytes_per / 1e9
+def kv_cache_gb(*, batch, seq_len, layers, hidden, bytes_per=2,
+                n_heads=None, n_kv_heads=None):
+    """Two tensors (K and V) × batch × tokens × layers × KV width × bytes.
+    The KV width is `hidden` under full multi-head attention. Grouped-query
+    attention caches only n_kv_heads of the n_heads heads, so the width shrinks
+    by n_heads / n_kv_heads. This — not compute — caps how many requests you can
+    run at once."""
+    width = hidden if n_heads is None else n_kv_heads * (hidden // n_heads)
+    return 2 * batch * seq_len * layers * width * bytes_per / 1e9
 
-def max_batch_from_memory(*, kv_budget_gb, seq_len, layers, hidden, bytes_per=2):
+def max_batch_from_memory(*, kv_budget_gb, seq_len, layers, hidden, bytes_per=2,
+                          n_heads=None, n_kv_heads=None):
     """How many requests fit in the VRAM left after the weights."""
-    per_req = kv_cache_gb(batch=1, seq_len=seq_len, layers=layers, hidden=hidden)
+    per_req = kv_cache_gb(batch=1, seq_len=seq_len, layers=layers, hidden=hidden,
+                          bytes_per=bytes_per, n_heads=n_heads, n_kv_heads=n_kv_heads)
     return int(kv_budget_gb / per_req)
 ```
 
-Make it concrete. An 8B model in fp16 is ~16 GB of weights; on a 24 GB GPU that leaves
-~8 GB for KV cache. At a 2,048-token context (32 layers, hidden 4,096), one request's
-KV cache is ~1.07 GB, so `max_batch_from_memory` ≈ **7**. Two consequences:
+Make it concrete with a published 8B shape: 32 layers, hidden 4,096, 32 query heads and
+8 key/value heads. In 16-bit precision the weights are ~16 GB; on a 24 GB GPU that
+leaves ~8 GB for KV cache. At a 2,048-token context one request's KV cache is
+**~0.27 GB**, so `max_batch_from_memory` ≈ **29**. Three consequences:
 
+- **The attention design sets the price of a request.** Under full multi-head attention,
+  where all 32 heads keep their own keys and values, the same request would need
+  ~1.07 GB and the batch would stop at **7**. Grouped-query attention, which shares each
+  key/value head across a group of query heads, cuts the cache by the ratio of the two
+  head counts — here 4× — before you touch the server. Multi-head latent attention goes
+  further: it compresses the KV cache into a latent vector, and the model that
+  introduced it reports a KV cache 93.3% smaller than its team's earlier 67B model.
 - **Longer context costs batch.** Double the context to 4,096 tokens and per-request KV
-  doubles, so the max batch *halves* to ~3. A "bigger context window" is also a
-  throughput cut — the kind of coupling interviews reward you for seeing.
+  doubles to ~0.54 GB, so the max batch *halves* to **14**. That is this chapter's
+  opening wall: at 4,096 tokens a batch of 8 fits and a batch of 16 does not. A "bigger
+  context window" is also a throughput cut — the kind of coupling interviews reward you
+  for seeing.
 - **Free the memory and the batch grows.** Anything that shrinks the weights or packs
   the KV cache tighter raises the ceiling. Which is the first lever.
 
 ## Three levers, three bottlenecks {/* anchor: three-levers */}
 
-Production serving has three independent levers, and the skill is knowing that they
+Three levers do most of the work on a fixed GPU, and the skill is knowing that they
 attack *different* limits — they are not interchangeable "make it faster" knobs:
 
-- **Quantization** — store weights (and sometimes the KV cache) in fewer bits: fp16 →
-  int8 halves the weights, int4 quarters them. Attacks the **memory** bottleneck: an 8B
-  model in int8 is ~8 GB, leaving ~16 GB for KV — roughly *doubling* the max batch, and
-  reading fewer bytes per token speeds decode too. Cost: a quality risk that you must
-  measure on your golden set (Chapter 1's gate), since aggressive quantization can
-  degrade outputs.
+- **Quantization** — store weights (and sometimes the KV cache) in fewer bits: 16-bit →
+  8-bit halves the weights, 4-bit quarters them. Attacks the **memory** bottleneck: the
+  8B model in 8-bit is ~8 GB, leaving ~16 GB for KV — the batch at 2,048 tokens roughly
+  *doubles*, from 29 to 59 — and reading fewer bytes per token speeds decode too. Cost: a
+  quality risk that you must measure on your golden set (Chapter 1's gate), since
+  aggressive quantization can degrade outputs.
 - **Continuous (in-flight) batching** — instead of waiting for an entire batch to finish
   before starting the next, evict each sequence the moment it emits its stop token and
   admit a waiting request in its place. Attacks the **utilization** bottleneck: a static
-  batch idles on its longest member while short requests sit done. This is vLLM's core
-  trick, with PagedAttention managing KV memory in pages to avoid fragmentation. Cost:
-  scheduler complexity (you adopt a serving stack rather than build it).
-- **Speculative decoding** — a small fast "draft" model proposes several tokens; the
-  big "target" model verifies them in a single forward pass, accepting the prefix that
-  matches what it would have generated. Attacks the **decode-steps** bottleneck: it
-  produces multiple tokens per target pass, cutting single-stream latency. Cost: compute
-  burned verifying draft tokens that get rejected — it pays off only when the draft is
-  accurate on your traffic.
+  batch idles on its longest member while short requests sit done. The idea was
+  introduced as *iteration-level scheduling* by the Orca serving system (OSDI 2022). {/* names-ok: research system named in its paper's title */}
+  A later paper, PagedAttention, keeps each request's KV cache in fixed-size pages so
+  memory is not lost to fragmentation, and reports near-zero waste in KV cache memory.
+  Cost: scheduler complexity (you adopt an open-source serving engine rather than build
+  one).
+- **Speculative decoding** — a cheap drafter (a small model, or extra prediction heads
+  on the target model itself) proposes several tokens; the target model verifies them in
+  a single forward pass and keeps the prefix it would have generated anyway — with exact
+  verification, the outputs do not change. Attacks the **decode-steps** bottleneck: it produces multiple
+  tokens per target pass, cutting single-stream latency. Cost: compute burned verifying
+  draft tokens that get rejected — it pays off only when the drafter is accurate on your
+  traffic.
+
+These three are not the whole toolbox. **Prefix caching** keeps the KV cache of a prompt
+prefix that many requests share — a system prompt, a tool list, a long document — so its
+prefill runs once instead of once per request; hosted APIs sell the same idea as prompt
+caching (Chapter 4). And because prefill is compute-intensive while decode is
+memory-intensive, some serving systems run the two phases on separate machines.
 
 ## Matching the lever to the bottleneck {/* anchor: lever-for-the-bottleneck */}
 
@@ -149,6 +188,7 @@ first**:
   continuous batching.
 - Single stream, batch already 1, latency dominated by per-token decode →
   **decode-step-bound** → speculative decoding.
+- Many requests re-sending the same long prefix → **repeated prefill** → prefix caching.
 
 And always name the cost, because every lever has one: quantization risks quality,
 batching trades a little per-request latency for throughput, speculation wastes compute
@@ -167,21 +207,23 @@ utilization limit, and a decode-step limit, and a different lever for each — t
 move is reading the symptom to the right one.
 
 <Practice id="diagnose-and-lever" difficulty={3}>
-Your bot serves an 8B model in fp16 on a 24 GB GPU. You're holding p99 today, but a
+Your bot serves an 8B model in 16-bit precision on a 24 GB GPU. You're holding p99 today, but a
 product change is about to triple the average prompt length (more retrieved context).
 What breaks first, and which lever do you reach for — with its cost?
 
 <details>
 <summary>One defensible answer</summary>
 
-- **What breaks:** tripling context roughly triples per-request KV cache, so the max
-  batch drops to about a third (from ~7 toward ~2). You become memory-bound and lose
-  throughput; the queue from Chapter 2 starts forming at the same offered load.
-- **Lever:** quantize the weights to int8 (~16 GB freed → batch back up), and consider
-  quantizing or paging the KV cache itself. **Cost:** quality risk — gate the quantized
-  model on the golden set before promoting (Chapter 1), and if it regresses, the honest
-  fallback is fewer/shorter retrieved chunks (a retrieval-budget decision) rather than
-  shipping a worse model.
+- **What breaks:** tripling context (2,048 → 6,144 tokens) triples per-request KV cache
+  to ~0.8 GB, so the max batch drops to about a third (from 29 to 9). You become
+  memory-bound and lose throughput; the queue from Chapter 2 starts forming at the same
+  offered load.
+- **Lever:** quantize the weights to 8-bit (~8 GB freed, so the KV budget goes from 8 to
+  16 GB and the batch back up to ~19), and consider quantizing or paging the KV cache
+  itself; if much of the added context is shared across requests, cache that prefix.
+  **Cost:** quality risk — gate the quantized model on the golden set before promoting
+  (Chapter 1), and if it regresses, the honest fallback is fewer/shorter retrieved
+  chunks (a retrieval-budget decision) rather than shipping a worse model.
 </details>
 </Practice>
 
@@ -199,21 +241,22 @@ What breaks first, and which lever do you reach for — with its cost?
 
 ### Industry variation
 
-- **Startups** — adopting a serving stack (vLLM) for continuous batching is usually the
-  highest-leverage hour you'll spend; you rarely need custom kernels.
+- **Startups** — adopting an open-source serving engine with continuous batching beats
+  hand-rolled serving; you rarely need custom kernels.
 - **Enterprise / scale** — quantization and speculative decoding are tuned per workload
   with quality gates; throughput-per-dollar is a tracked metric with a budget owner.
-- **On-device / edge** — quantization isn't optional; int4 and smaller is how a model
+- **On-device / edge** — quantization isn't optional; 4-bit and smaller is how a model
   fits at all, and the quality gate is the whole game.
-- **AI-assisted coding interviews** — asked to "speed up serving," the signal is
-  diagnosing the bottleneck out loud before naming a lever, not reciting "use vLLM."
+
+In any design or coding round, asked to "speed up serving," the signal is diagnosing the
+bottleneck out loud before naming a lever, not reciting the name of a serving engine.
 
 ## Stretch: the cheapest request is the one you don't make
 
 You've made the GPU efficient — bigger batches, full utilization, more tokens per step —
 and cost-per-token is down. But Chapter 0's bill was 4× over budget, and throughput
-tuning only shaves a fraction of that. The biggest cost lever isn't making the expensive
-model cheaper to run; it's *not running the expensive model* on the queries that don't
-need it — and not running any model at all on a question you've already answered. How do
+tuning only shaves a fraction of that. When model tiers differ in price by an order of
+magnitude, the larger cost lever isn't making the expensive model cheaper to run; it's
+*not running the expensive model* on the queries that don't need it — and not running any model at all on a question you've already answered. How do
 you decide which queries deserve the frontier model, and prove the savings are real?
 (That's **Chapter 4 — cost engineering**, where routing and caching beat efficiency.)

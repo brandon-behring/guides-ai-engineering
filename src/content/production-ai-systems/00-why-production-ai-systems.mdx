@@ -5,9 +5,12 @@ part: 3
 chapter: 0
 description: "The demo worked, the offline eval passed, the dashboards are green — and the system is failing anyway. The production loop — deploy, serve, observe, evaluate, respond — what each stage owns, why AI systems fail silently in ways classical services don't, and the three post-launch myths that let them."
 freshness: literature-survey
-last_verified: 2026-06-10
+volatility: stable-principle
+last_verified: 2026-12-07
 tags: [orientation, production, observability, reliability]
-sources: []
+sources:
+  - { tier: T1, url: "https://ai.google.dev/gemini-api/docs/models", label: "Google AI for Developers — Gemini models, model version name patterns (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://platform.claude.com/docs/en/about-claude/model-deprecations.md", label: "Anthropic — Model deprecations (accessed 2026-12-07)" }
 draft: false
 mode: explanation
 target: transfer
@@ -18,17 +21,16 @@ research_debt_addressed: |
   Public material on "LLMs in production" is either vendor marketing for an
   observability product or MLOps content written for batch ML models that never
   answers the question AI-eng interviews actually ask: how do you know your AI
-  feature still works *today*? Interview demand (2025–26) puts production/cost-latency
-  at ~18% of signal, and two of the top documented failure modes — "no production
-  experience" and "ignoring ops/cost/eval" — land exactly here. This chapter frames
-  the production loop the rest of the guide builds, stage by stage.
+  feature still works *today*? This chapter frames the production loop the rest of
+  the guide builds, stage by stage.
 task_classes: [orientation]
 provenance:
-  ai_tools: ["Claude Fable 5 (Anthropic)"]
+  ai_tools: ["Claude Fable 5 (Anthropic)", "Claude Opus 5.5 (Anthropic)"]
   audit_history:
     - date: 2026-06-10
       type: authored
       file: src/content/production-ai-systems/00-why-production-ai-systems.mdx
+    - { date: 2026-12-07, type: corrected, file: src/content/production-ai-systems/00-why-production-ai-systems.mdx }
   citation_backstop: manual
 los:
   - id: PAS-0.1
@@ -76,8 +78,8 @@ golden set never covered. Cost is up 4×. The bot answers confidently from the s
 sections. Every dashboard is green.
 
 Predict, before reading on: **which of those three would your current setup catch,
-and how many days later?** For most teams the honest answer is "the latency one,
-eventually" — and that's the cheapest of the three.
+and how many days later?** Infra alerts catch the latency breach; the other two need
+quality measurement to be seen at all — and the latency one is the cheapest of the three.
 
 <Pitfall title="A working AI system is a snapshot, not a state">
 "It works" was certified against one traffic distribution, one corpus, one model
@@ -99,8 +101,8 @@ This is the structural difference this guide is built around: AI systems add a
 **quality dimension that infra telemetry cannot see**, and that dimension decays on
 its own — traffic drifts, corpora change, hosted models get swapped under you. So
 "is it up?" and "is it right?" are separate engineering problems, with separate
-tooling, and interviews increasingly probe whether you know the second one exists.
-The tell is one question:
+tooling. An interviewer who asks how you know it still works is probing for the
+second one. The tell is one question:
 
 > "Your dashboards are green. How do you know your AI feature still works?"
 
@@ -129,9 +131,8 @@ The provider-update refusals live at **deploy** — an upstream model version is
 code. None of them lives at "the model got worse," which is where teams without the
 loop file everything.
 
-Two stages get a chapter block each because they're where the demand evidence says
-candidates fail: **serve** (cost/latency is ~18% of AI-eng interview signal) and
-**evaluate** (the silent failure above). The judgment chapter (Ch 10), capstone
+Two stages get a chapter block each because they carry the most machinery: **serve**
+(latency, throughput and cost) and **evaluate** (the silent failure above). The judgment chapter (Ch 10), capstone
 (Ch 11), and craft chapter (Ch 12) then make the loop demonstrable in an interview.
 
 ## Three post-launch myths {/* anchor: prod-myths */}
