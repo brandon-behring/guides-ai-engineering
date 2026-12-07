@@ -5,7 +5,8 @@ part: 1
 chapter: 3
 description: "A metric from a finite eval set is a random quantity. Bootstrap confidence intervals, paired model comparison, and a permutation test — built in mini_eval — to answer the question behind every leaderboard: is B really better than A, or did it just win the sample?"
 freshness: literature-survey
-last_verified: 2026-06-08
+volatility: stable-principle
+last_verified: 2026-12-07
 tags: [evaluation, statistics, confidence-intervals, significance]
 sources: []
 draft: false
@@ -23,11 +24,12 @@ research_debt_addressed: |
 task_classes: [confidence-interval, significance-testing]
 companion_modules: [mini-eval]
 provenance:
-  ai_tools: ["Claude Opus 4.8 (Anthropic)"]
+  ai_tools: ["Claude Opus 4.8 (Anthropic)", "Claude Opus 5.5 (Anthropic)"]
   audit_history:
     - date: 2026-06-08
       type: authored
       file: src/content/evaluation/03-confidence-statistical-rigor.mdx
+    - { date: 2026-12-07, type: corrected, file: src/content/evaluation/03-confidence-statistical-rigor.mdx }
   citation_backstop: manual
 los:
   - id: EVAL-3.1
@@ -191,14 +193,15 @@ A teammate reports: "the new model improves pass@1 from 71.2% to 73.0% on our
   thin lead, and know a p-value and an effect size answer *different* questions.
 - **Evaluation Rigor** — the rubric's weighted dimension here: you report a metric
   **with a CI**, compare models **paired**, and don't call a 6-point lead a win
-  until its interval clears zero. A bare point estimate is the classic miss.
+  until its interval clears zero. A bare point estimate leaves the answer incomplete.
 - **Communication** — "B is up 6 F1, 95% CI [0.0, 0.12], p≈0.05 — likely real but
   marginal, I'd gate it" beats both "B is better" and a wall of statistics.
 
 ### Industry variation
 
-- **Agentic / code** — outputs are *stochastic*; report mean ± std over n≥5 runs
-  before any cross-model claim, then test the difference.
+- **Agentic / code** — outputs are *stochastic*; report the spread over repeated
+  runs, with enough runs that the interval can support the decision, before any
+  cross-model claim, then test the difference.
 - **Fraud / risk** — metrics ride on a few rare positives, so bootstrap CIs on small
   holdouts are wide; decisions wait for tighter intervals or cost-weighting.
 - **Research / leaderboards** — many models compared at once means a single 0.05

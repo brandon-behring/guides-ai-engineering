@@ -1559,3 +1559,1297 @@ entries:
   excerpt: participants who trusted the AI less and engaged more with the language and format of their
     prompts
   rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0065
+  source_url: https://arxiv.org/abs/1706.04599
+  source_type: paper
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_bdcce0f6ecb8a7dc
+  supports:
+  - claim_id: claim_eval_temperature_scaling
+    field_path: claims[claim_eval_temperature_scaling].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_bdcce0f6ecb8a7dc
+      text_path_offset:
+      - 10699
+      - 10794
+      sha256_of_span: bf61f033860af1b88598827bbcb81fda4a224306b545b1244e859a5452df7039
+  excerpt: We discover that modern neural networks, unlike those from a decade ago, are poorly calibrated.
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0066
+  source_url: https://arxiv.org/abs/1706.04599
+  source_type: paper
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_bdcce0f6ecb8a7dc
+  supports:
+  - claim_id: claim_eval_temperature_scaling
+    field_path: claims[claim_eval_temperature_scaling].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_bdcce0f6ecb8a7dc
+      text_path_offset:
+      - 11277
+      - 11399
+      sha256_of_span: 29d13d599ac25c5c8526b558d80624691f311edc1d315711bb23d2a98c0a9dec
+  excerpt: temperature scaling -- a single-parameter variant of Platt Scaling -- is surprisingly effective
+    at calibrating predictions
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0067
+  source_url: https://aclanthology.org/2022.wmt-1.2/
+  source_type: paper
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_292da98a1f61fd30
+  supports:
+  - claim_id: claim_eval_neural_mt_metrics
+    field_path: claims[claim_eval_neural_mt_metrics].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_292da98a1f61fd30
+      text_path_offset:
+      - 13912
+      - 14089
+      sha256_of_span: 5f78c940075da8b4896738a7b17ed65386bbc49d5fe07dbce150981fd4fc59b8
+  excerpt: The results demonstrate the superiority of neural-based learned metrics and demonstrate again
+    that overlap metrics like Bleu, spBleu or chrf correlate poorly with human ratings.
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0068
+  source_url: https://arxiv.org/abs/2009.09025
+  source_type: paper
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_f2aae2840c178fd6
+  supports:
+  - claim_id: claim_eval_neural_mt_metrics
+    field_path: claims[claim_eval_neural_mt_metrics].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_f2aae2840c178fd6
+      text_path_offset:
+      - 10817
+      - 10889
+      sha256_of_span: 9578142989ab5102af2cae59e14c3411dec8890c4d9860151ccf77786a4093e1
+  excerpt: obtains new state-of-the-art levels of correlation with human judgements
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0069
+  source_url: https://arxiv.org/abs/2404.13076
+  source_type: paper
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_317b25533e4b05fe
+  supports:
+  - claim_id: claim_eval_self_preference
+    field_path: claims[claim_eval_self_preference].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_317b25533e4b05fe
+      text_path_offset:
+      - 11514
+      - 11571
+      sha256_of_span: 57ced813ebef0d4694793bd92a2454044efc1fb17c7747bcd2ebc0e8d66b9b60
+  excerpt: where an LLM evaluator scores its own outputs higher than
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0070
+  source_url: https://arxiv.org/abs/2404.13076
+  source_type: paper
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_317b25533e4b05fe
+  supports:
+  - claim_id: claim_eval_self_preference
+    field_path: claims[claim_eval_self_preference].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_317b25533e4b05fe
+      text_path_offset:
+      - 11584
+      - 11637
+      sha256_of_span: 85a69ec4d8a86d9a6fc4864e6bf24193f702e54504ec51dcf9b261ffa6857455
+  excerpt: while human annotators consider them of equal quality
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0071
+  source_url: https://arxiv.org/abs/2306.05685
+  source_type: paper
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_8391269e7348c487
+  supports:
+  - claim_id: claim_eval_judge_biases
+    field_path: claims[claim_eval_judge_biases].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_8391269e7348c487
+      text_path_offset:
+      - 13569
+      - 13683
+      sha256_of_span: 61753c6fa3c1a1cde4da702e1c4e87311ae0b722be087cf571733094d9a80194
+  excerpt: We examine the usage and limitations of LLM-as-a-judge, including position, verbosity, and
+    self-enhancement biases
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0072
+  source_url: https://arxiv.org/abs/2305.17926
+  source_type: paper
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_1027deac599239c1
+  supports:
+  - claim_id: claim_eval_judge_biases
+    field_path: claims[claim_eval_judge_biases].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_1027deac599239c1
+      text_path_offset:
+      - 13026
+      - 13149
+      sha256_of_span: 7ad6ca32c6ed9ab8b846eecdb2844d81a40f90603e4feb184bdfc8296a77258f
+  excerpt: the quality ranking of candidate responses can be easily hacked by simply altering their order
+    of appearance in the context
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0073
+  source_url: https://arxiv.org/abs/2305.17926
+  source_type: paper
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_1027deac599239c1
+  supports:
+  - claim_id: claim_eval_position_swap
+    field_path: claims[claim_eval_position_swap].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_1027deac599239c1
+      text_path_offset:
+      - 13606
+      - 13712
+      sha256_of_span: 8ae734c9a66dfd1991e9d04825a8232243f0cba5bf4c6a6aded17195cdb0e2cb
+  excerpt: Balanced Position Calibration, which aggregates results across various orders to determine
+    the final score
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0074
+  source_url: https://arxiv.org/abs/2404.04475
+  source_type: paper
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_b5b6fe466723dbf5
+  supports:
+  - claim_id: claim_eval_length_control
+    field_path: claims[claim_eval_length_control].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_b5b6fe466723dbf5
+      text_path_offset:
+      - 12639
+      - 12756
+      sha256_of_span: 3d5b1a72871e6fa6fb12f6d4944cd05a8d521efaf15baf60015939cfe8afd364
+  excerpt: Even simple, known confounders such as preference for longer outputs remain in existing automated
+    evaluation metrics.
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0075
+  source_url: https://arxiv.org/abs/2404.04475
+  source_type: paper
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_b5b6fe466723dbf5
+  supports:
+  - claim_id: claim_eval_length_control
+    field_path: claims[claim_eval_length_control].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_b5b6fe466723dbf5
+      text_path_offset:
+      - 13688
+      - 13789
+      sha256_of_span: b9bfb1b74aa79d1a6a2d488274fcaabd617ef509fb89043b384cdb31a46baffb
+  excerpt: Length-controlling not only improves the robustness of the metric to manipulations in model
+    verbosity
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0076
+  source_url: https://arxiv.org/abs/2009.03300
+  source_type: paper
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_1e46e27c2efb6439
+  supports:
+  - claim_id: claim_eval_mmlu_scope
+    field_path: claims[claim_eval_mmlu_scope].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_1e46e27c2efb6439
+      text_path_offset:
+      - 11705
+      - 11808
+      sha256_of_span: 8fac4183e07df38cd6c13bb9d45da5f8e57cbb06f366c13be60d6561b4b14344
+  excerpt: The test covers 57 tasks including elementary mathematics, US history, computer science, law,
+    and more.
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0077
+  source_url: https://arxiv.org/abs/2406.04127
+  source_type: paper
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_7b665d13e69044ce
+  supports:
+  - claim_id: claim_eval_mmlu_label_errors
+    field_path: claims[claim_eval_mmlu_label_errors].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_7b665d13e69044ce
+      text_path_offset:
+      - 13560
+      - 13616
+      sha256_of_span: 55412dd6daffb24df97606c8a8a63d6b86ffe8b39048f1a6dff4936d1546fdfd
+  excerpt: We estimate that 6.49% of MMLU questions contain errors.
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0078
+  source_url: https://arxiv.org/abs/2406.04127
+  source_type: paper
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_7b665d13e69044ce
+  supports:
+  - claim_id: claim_eval_mmlu_label_errors
+    field_path: claims[claim_eval_mmlu_label_errors].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_7b665d13e69044ce
+      text_path_offset:
+      - 13228
+      - 13308
+      sha256_of_span: 4c88bbbd53cb120a4497878182963ac47000b26fb6205fc6cdcfab01e79d8e7b
+  excerpt: we find that 57% of the analysed questions in the Virology subset contain errors
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0079
+  source_url: https://arxiv.org/abs/2501.14249
+  source_type: paper
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_8f677bd9f5790a18
+  supports:
+  - claim_id: claim_eval_mmlu_saturated
+    field_path: claims[claim_eval_mmlu_saturated].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_8f677bd9f5790a18
+      text_path_offset:
+      - 209486
+      - 209531
+      sha256_of_span: d678ef309089c2d33c3e4168dc404fc7658b4015faec7bf32a50aa099bc7dc3a
+  excerpt: benchmarks are not keeping pace in difficulty
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0080
+  source_url: https://arxiv.org/abs/2501.14249
+  source_type: paper
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_8f677bd9f5790a18
+  supports:
+  - claim_id: claim_eval_mmlu_saturated
+    field_path: claims[claim_eval_mmlu_saturated].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_8f677bd9f5790a18
+      text_path_offset:
+      - 209533
+      - 209600
+      sha256_of_span: cc9cd73f424cce671ca6459aab51e2e32d32c73dcd8c9898699a89ee6ecc8b79
+  excerpt: LLMs now achieve over 90\% accuracy on popular benchmarks like MMLU
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0081
+  source_url: https://arxiv.org/abs/2501.14249
+  source_type: paper
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_8f677bd9f5790a18
+  supports:
+  - claim_id: claim_eval_hle_scope
+    field_path: claims[claim_eval_hle_scope].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_8f677bd9f5790a18
+      text_path_offset:
+      - 209886
+      - 210005
+      sha256_of_span: e8a2e8561f4f8df7891e96616d466195a3535cb70832189486439af765948fb0
+  excerpt: HLE consists of 2,500 questions across dozens of subjects, including mathematics, humanities,
+    and the natural sciences.
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0082
+  source_url: https://arxiv.org/abs/2311.12022
+  source_type: paper
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_ae8b98b125ea9222
+  supports:
+  - claim_id: claim_eval_gpqa_scope
+    field_path: claims[claim_eval_gpqa_scope].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_ae8b98b125ea9222
+      text_path_offset:
+      - 12348
+      - 12463
+      sha256_of_span: b9af78b7f0f268ca4593f37a19137152fe735c5eb4bb1c6c5598a764d1768e56
+  excerpt: a challenging dataset of 448 multiple-choice questions written by domain experts in biology,
+    physics, and chemistry
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0083
+  source_url: https://arxiv.org/pdf/2311.12022
+  source_type: paper
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_58a85a21b653a01d
+  supports:
+  - claim_id: claim_eval_gpqa_scope
+    field_path: claims[claim_eval_gpqa_scope].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_58a85a21b653a01d
+      text_path_offset:
+      - 8893
+      - 8934
+      sha256_of_span: acf7697e19b99a6c0b812a73a4b63a8f56a1f42ea07edd1f21b0ccc75d23f37d
+  excerpt: Include this Q in the DIAMOND set because
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0084
+  source_url: https://arxiv.org/abs/2107.03374
+  source_type: paper
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_34ff318cba0f087e
+  supports:
+  - claim_id: claim_eval_humaneval_scope
+    field_path: claims[claim_eval_humaneval_scope].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_34ff318cba0f087e
+      text_path_offset:
+      - 20276
+      - 20397
+      sha256_of_span: 71ce317c8257d4bab834577e459eddb393b03612a4df631bb3ebaa94042adc71
+  excerpt: On HumanEval, a new evaluation set we release to measure functional correctness for synthesizing
+    programs from docstrings
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0085
+  source_url: https://arxiv.org/pdf/2107.03374
+  source_type: paper
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_ebae72ea0e8a5eb2
+  supports:
+  - claim_id: claim_eval_humaneval_scope
+    field_path: claims[claim_eval_humaneval_scope].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_ebae72ea0e8a5eb2
+      text_path_offset:
+      - 6094
+      - 6124
+      sha256_of_span: 915251d95144c741e8c973a1c5537315112baca9938fa6aba7d326190f5b5a95
+  excerpt: 164originalprogrammingproblems
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0086
+  source_url: https://arxiv.org/abs/2311.04850
+  source_type: paper
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_31d02de83cac480b
+  supports:
+  - claim_id: claim_eval_paraphrase_contamination
+    field_path: claims[claim_eval_paraphrase_contamination].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_31d02de83cac480b
+      text_path_offset:
+      - 13128
+      - 13241
+      sha256_of_span: 292e8cc9fd991f36701fbd53a53b4fb5a02f70020b28d5dcf94fae2c761819d8
+  excerpt: simple variations of test data (e.g., paraphrasing, translation) can easily bypass these decontamination
+    measures
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0087
+  source_url: https://arxiv.org/abs/2311.04850
+  source_type: paper
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_31d02de83cac480b
+  supports:
+  - claim_id: claim_eval_paraphrase_contamination
+    field_path: claims[claim_eval_paraphrase_contamination].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_31d02de83cac480b
+      text_path_offset:
+      - 13814
+      - 13875
+      sha256_of_span: 1cbbe992bcfff9cf461ca5c2b9aa25ca0fe066207ed5b2172a4f4314246ef502
+  excerpt: we identified that 8-18\% of the HumanEval benchmark overlaps
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0088
+  source_url: https://arxiv.org/abs/2310.06770
+  source_type: paper
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_b73e4ef010c660ce
+  supports:
+  - claim_id: claim_eval_swebench_scope
+    field_path: claims[claim_eval_swebench_scope].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_b73e4ef010c660ce
+      text_path_offset:
+      - 12957
+      - 13101
+      sha256_of_span: bbce44a1a2cd84290a4aa6ca00844821d10d782ba9bb53b740bc53421d925819
+  excerpt: Given a codebase along with a description of an issue to be resolved, a language model is tasked
+    with editing the codebase to address the issue.
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0089
+  source_url: https://arxiv.org/abs/2310.06770
+  source_type: paper
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_b73e4ef010c660ce
+  supports:
+  - claim_id: claim_eval_swebench_scope
+    field_path: claims[claim_eval_swebench_scope].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_b73e4ef010c660ce
+      text_path_offset:
+      - 12824
+      - 12922
+      sha256_of_span: 04dd565f2729713deb3f272daf202d96847f8883960c7029a708da41a3ab972e
+  excerpt: software engineering problems drawn from real GitHub issues and corresponding pull requests
+    across
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0090
+  source_url: https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/
+  source_type: vendor
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_bb066b3c92909ebd
+  supports:
+  - claim_id: claim_eval_swebv_contaminated
+    field_path: claims[claim_eval_swebv_contaminated].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_bb066b3c92909ebd
+      text_path_offset:
+      - 97690
+      - 97738
+      sha256_of_span: aa9f0b347f02971703215e203ebdf2dcd8dd140b035c7ade86be1c5d49c5d34d
+  excerpt: SWE-bench Verified is increasingly contaminated.
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0091
+  source_url: https://arxiv.org/abs/2601.11868
+  source_type: paper
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_facc5fb7cbe25aa6
+  supports:
+  - claim_id: claim_eval_terminal_bench
+    field_path: claims[claim_eval_terminal_bench].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_facc5fb7cbe25aa6
+      text_path_offset:
+      - 24516
+      - 24646
+      sha256_of_span: 0a8992ca8bc4ab8a765ba0d015ce20edb9aa3e39e8b5c4b63e7bc45e7f301ffa
+  excerpt: a carefully curated hard benchmark composed of 89 tasks in computer terminal environments inspired
+    by problems from real workflows
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0092
+  source_url: https://arxiv.org/abs/2601.11868
+  source_type: paper
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_facc5fb7cbe25aa6
+  supports:
+  - claim_id: claim_eval_terminal_bench
+    field_path: claims[claim_eval_terminal_bench].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_facc5fb7cbe25aa6
+      text_path_offset:
+      - 24648
+      - 24754
+      sha256_of_span: 6ef57c8c584cefe29bb7c9e21afc9226fa378ae6db75115f82fbecd109b91013
+  excerpt: Each task features a unique environment, human-written solution, and comprehensive tests for
+    verification.
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0093
+  source_url: https://arxiv.org/abs/2506.07982
+  source_type: paper
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_258b3f87bea7a908
+  supports:
+  - claim_id: claim_eval_tau2_dual_control
+    field_path: claims[claim_eval_tau2_dual_control].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_258b3f87bea7a908
+      text_path_offset:
+      - 12748
+      - 12831
+      sha256_of_span: 3d4dfdd82624ef54695a4c769d97b62c8a190e36a17c83ea5dea9b41c7adde83
+  excerpt: where both agent and user make use of tools to act in a shared, dynamic environment
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0094
+  source_url: https://arxiv.org/abs/2506.07982
+  source_type: paper
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_258b3f87bea7a908
+  supports:
+  - claim_id: claim_eval_tau2_dual_control
+    field_path: claims[claim_eval_tau2_dual_control].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_258b3f87bea7a908
+      text_path_offset:
+      - 13398
+      - 13495
+      sha256_of_span: a634a505b351109cc0d4858e3c46608b24e1585bd4893da6709942de95a8c9f9
+  excerpt: our experiments show significant performance drops when agents shift from no-user to dual-control
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0095
+  source_url: https://arxiv.org/abs/2404.07972
+  source_type: paper
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_67ed976aa903bea8
+  supports:
+  - claim_id: claim_eval_osworld_scope
+    field_path: claims[claim_eval_osworld_scope].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_67ed976aa903bea8
+      text_path_offset:
+      - 16168
+      - 16322
+      sha256_of_span: d2c517e7c99912d1e0afb7ad6c47d49589fe21231ef4e443e74ab2a67f96d642
+  excerpt: we create a benchmark of 369 computer tasks involving real web and desktop apps in open domains,
+    OS file I/O, and workflows spanning multiple applications
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0096
+  source_url: https://arxiv.org/abs/2404.07972
+  source_type: paper
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_67ed976aa903bea8
+  supports:
+  - claim_id: claim_eval_osworld_scope
+    field_path: claims[claim_eval_osworld_scope].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_67ed976aa903bea8
+      text_path_offset:
+      - 16450
+      - 16530
+      sha256_of_span: b958daadef0426fe59049ce8cbcdece67a720d2ff0b0d6bc0d4e0f0fb0b49dbd
+  excerpt: a custom execution-based evaluation script for reliable, reproducible evaluation
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0097
+  source_url: https://arxiv.org/abs/2510.04374
+  source_type: paper
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_83a0daf73e537d46
+  supports:
+  - claim_id: claim_eval_gdpval_scope
+    field_path: claims[claim_eval_gdpval_scope].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_83a0daf73e537d46
+      text_path_offset:
+      - 14067
+      - 14213
+      sha256_of_span: f14197ca388146b34e92204252dee7635b0fc31f16fdeaad167e03a121d060ab
+  excerpt: GDPval covers the majority of U.S. Bureau of Labor Statistics Work Activities for 44 occupations
+    across the top 9 sectors contributing to U.S. GDP
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0098
+  source_url: https://arxiv.org/abs/2510.04374
+  source_type: paper
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_83a0daf73e537d46
+  supports:
+  - claim_id: claim_eval_gdpval_scope
+    field_path: claims[claim_eval_gdpval_scope].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_83a0daf73e537d46
+      text_path_offset:
+      - 14845
+      - 14886
+      sha256_of_span: a46676b894d9c63e2357ca0a27c6b9dcc6cbd970a4716c61da9c59c55703cdb0
+  excerpt: we open-source a gold subset of 220 tasks
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0099
+  source_url: https://arxiv.org/abs/2403.04132
+  source_type: paper
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_1a1cd882a245694e
+  supports:
+  - claim_id: claim_eval_arena_bradley_terry
+    field_path: claims[claim_eval_arena_bradley_terry].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_1a1cd882a245694e
+      text_path_offset:
+      - 13084
+      - 13206
+      sha256_of_span: 06ce882a92ae65402ebf358ad9211c55e52c25f59600b67e0b74c6855ef65d98
+  excerpt: Our methodology employs a pairwise comparison approach and leverages input from a diverse user
+    base through crowdsourcing.
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0100
+  source_url: https://arxiv.org/html/2403.04132
+  source_type: paper
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_5d73e3b06a925e23
+  supports:
+  - claim_id: claim_eval_arena_bradley_terry
+    field_path: claims[claim_eval_arena_bradley_terry].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_5d73e3b06a925e23
+      text_path_offset:
+      - 70427
+      - 70517
+      sha256_of_span: 0f56c8c497d21a41ce93844f0e84b4e64e49194488507ca4a21d98b11d8f5376
+  excerpt: A standard score function in this setting is the vector of Bradley-Terry (BT) coefficients
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0101
+  source_url: https://arxiv.org/html/2403.04132
+  source_type: paper
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_5d73e3b06a925e23
+  supports:
+  - claim_id: claim_eval_arena_bradley_terry
+    field_path: claims[claim_eval_arena_bradley_terry].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_5d73e3b06a925e23
+      text_path_offset:
+      - 78098
+      - 78203
+      sha256_of_span: df8ac4e525502bb3f84388b07a125a465aed755c06eaccbca491b17d43269ff9
+  excerpt: previous evolutions of our online interface have reported different ranking scores, such as
+    the Elo score
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0102
+  source_url: https://arxiv.org/html/2403.04132
+  source_type: paper
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_5d73e3b06a925e23
+  supports:
+  - claim_id: claim_eval_arena_bradley_terry
+    field_path: claims[claim_eval_arena_bradley_terry].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_5d73e3b06a925e23
+      text_path_offset:
+      - 78349
+      - 78450
+      sha256_of_span: c943a2a431570a469d725ffa83c6b1bc2c077b286e7d39bf511dffb9c26e7e06
+  excerpt: We made this change because the BT coefficients are better for the purpose of statistical estimation.
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0103
+  source_url: https://lmarena.ai/about
+  source_type: leaderboard
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_996cf4ecc3e23099
+  supports:
+  - claim_id: claim_eval_arena_renamed
+    field_path: claims[claim_eval_arena_renamed].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_996cf4ecc3e23099
+      text_path_offset:
+      - 50842
+      - 50866
+      sha256_of_span: 8cb70357362e012a7cf71a436acc16d21138037a2a3bf8b926e6143c1da70c83
+  excerpt: Arena (formerly LMArena)
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0104
+  source_url: https://lmarena.ai/about
+  source_type: leaderboard
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_996cf4ecc3e23099
+  supports:
+  - claim_id: claim_eval_arena_renamed
+    field_path: claims[claim_eval_arena_renamed].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_996cf4ecc3e23099
+      text_path_offset:
+      - 50932
+      - 50979
+      sha256_of_span: ae427b9f47ed755f9c19f3657e295c5fb95a8e7caa72683eaeb07f554c585496
+  excerpt: The platform, previously known as Chatbot Arena
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0105
+  source_url: https://arxiv.org/abs/2306.05685
+  source_type: paper
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_8391269e7348c487
+  supports:
+  - claim_id: claim_eval_mtbench
+    field_path: claims[claim_eval_mtbench].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_8391269e7348c487
+      text_path_offset:
+      - 13872
+      - 13907
+      sha256_of_span: 0bd87d33722f52390ddadc5001081e354b5a4ebc6f6eaa14b0388a98b0d334f8
+  excerpt: MT-bench, a multi-turn question set
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0106
+  source_url: https://arxiv.org/abs/2211.09110
+  source_type: paper
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_3d95aeb51499159d
+  supports:
+  - claim_id: claim_eval_helm_scope
+    field_path: claims[claim_eval_helm_scope].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_3d95aeb51499159d
+      text_path_offset:
+      - 20767
+      - 20895
+      sha256_of_span: 20c30c054595950a21424fef3eccbbb8a81a278812b906b6be267b7da33b2f3f
+  excerpt: We measure 7 metrics (accuracy, calibration, robustness, fairness, bias, toxicity, and efficiency)
+    for each of 16 core scenarios
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0107
+  source_url: https://arxiv.org/abs/2406.19314
+  source_type: paper
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_d0faab8df0d96b45
+  supports:
+  - claim_id: claim_eval_livebench
+    field_path: claims[claim_eval_livebench].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_d0faab8df0d96b45
+      text_path_offset:
+      - 15506
+      - 15617
+      sha256_of_span: 8ea87ce713dca52f3697727555bb609f604439ade36dfdb7bcc52310b20ce2f6
+  excerpt: designed to be resistant to both test set contamination and the pitfalls of LLM judging and
+    human crowdsourcing
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0108
+  source_url: https://arxiv.org/abs/2406.19314
+  source_type: paper
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_d0faab8df0d96b45
+  supports:
+  - claim_id: claim_eval_livebench
+    field_path: claims[claim_eval_livebench].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_d0faab8df0d96b45
+      text_path_offset:
+      - 15670
+      - 15739
+      sha256_of_span: 893b80e8f98badd1205b6d3187784491684042a7e59f924571f3bbc5cb48ea55
+  excerpt: contains frequently-updated questions from recent information sources
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0109
+  source_url: https://arxiv.org/abs/2406.19314
+  source_type: paper
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_d0faab8df0d96b45
+  supports:
+  - claim_id: claim_eval_livebench
+    field_path: claims[claim_eval_livebench].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_d0faab8df0d96b45
+      text_path_offset:
+      - 16478
+      - 16528
+      sha256_of_span: 3c454c80d5fddf2c2a443719911dd8228ecc96563c496f9edd09afbef038e80d
+  excerpt: Questions are added and updated on a monthly basis
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0110
+  source_url: https://arxiv.org/abs/2406.19314
+  source_type: paper
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_d0faab8df0d96b45
+  supports:
+  - claim_id: claim_eval_livebench
+    field_path: claims[claim_eval_livebench].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_d0faab8df0d96b45
+      text_path_offset:
+      - 15745
+      - 15816
+      sha256_of_span: d8382735a91d875f661b2d090960698d0d0533946507bd54cab88a009b6c4755
+  excerpt: scores answers automatically according to objective ground-truth values
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0111
+  source_url: https://arxiv.org/html/1803.04585
+  source_type: paper
+  source_quality: secondary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_33f9aa6da1241289
+  supports:
+  - claim_id: claim_eval_goodhart_original
+    field_path: claims[claim_eval_goodhart_original].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_33f9aa6da1241289
+      text_path_offset:
+      - 16989
+      - 17100
+      sha256_of_span: c91ed7395f9b55dbdb9f8b0b4cc08b6ba8e2016a08bc01d3a01eb0804316c038
+  excerpt: any observed statistical regularity will tend to collapse once pressure is placed upon it for
+    control purposes.
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0112
+  source_url: https://arxiv.org/html/2202.03629
+  source_type: paper
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_0f4a326b525ab36b
+  supports:
+  - claim_id: claim_eval_intrinsic_extrinsic
+    field_path: claims[claim_eval_intrinsic_extrinsic].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_0f4a326b525ab36b
+      text_path_offset:
+      - 129744
+      - 129801
+      sha256_of_span: 3f5b24839b566738f04a3adde81b2b129c8c61468108e55f7d85dfa5be286454
+  excerpt: The generated output that contradicts the source content.
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0113
+  source_url: https://arxiv.org/html/2202.03629
+  source_type: paper
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_0f4a326b525ab36b
+  supports:
+  - claim_id: claim_eval_intrinsic_extrinsic
+    field_path: claims[claim_eval_intrinsic_extrinsic].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_0f4a326b525ab36b
+      text_path_offset:
+      - 130811
+      - 130879
+      sha256_of_span: 60543f96cef1f19b70d5d3043fb2d13414723907d860fe23d478a490aeedfbdb
+  excerpt: The generated output that cannot be verified from the source content
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0114
+  source_url: https://arxiv.org/html/2406.12045
+  source_type: paper
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_ff6267f051940765
+  supports:
+  - claim_id: claim_eval_pass_estimators
+    field_path: claims[claim_eval_pass_estimators].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_ff6267f051940765
+      text_path_offset:
+      - 94682
+      - 94776
+      sha256_of_span: 5740077494ff82b15ddbedb7eb1965e25eaa0d3b9848158b56950b3d8964558f
+  excerpt: the community has defined the pass@k (pass at k) metric as the chance that at least one out
+    of
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0115
+  source_url: https://arxiv.org/html/2406.12045
+  source_type: paper
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_ff6267f051940765
+  supports:
+  - claim_id: claim_eval_pass_estimators
+    field_path: claims[claim_eval_pass_estimators].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_ff6267f051940765
+      text_path_offset:
+      - 95438
+      - 95543
+      sha256_of_span: 6fe0bbc036be32bfebff9d672c52edea261191ceb2b39ecce71ee0866394fa7a
+  excerpt: pass^k (pass hat k), defined as the chance that <span id="S3.p7.1.4" class="ltx_text ltx_font_italic">all
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0116
+  source_url: https://arxiv.org/html/2406.12045
+  source_type: paper
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_ff6267f051940765
+  supports:
+  - claim_id: claim_eval_pass_estimators
+    field_path: claims[claim_eval_pass_estimators].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_ff6267f051940765
+      text_path_offset:
+      - 95740
+      - 95789
+      sha256_of_span: 0ceb8d58a463e4b2420f73c8757a54a6c8159240898f12454b3b5e94ab1381a7
+  excerpt: task trials are successful, averaged across tasks
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0117
+  source_url: https://arxiv.org/html/2406.12045
+  source_type: paper
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_ff6267f051940765
+  supports:
+  - claim_id: claim_eval_pass_estimators
+    field_path: claims[claim_eval_pass_estimators].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_ff6267f051940765
+      text_path_offset:
+      - 96448
+      - 96497
+      sha256_of_span: ff7e586b614c0eb558c773de63d04c6ae08dca9e1af8a8dff4d386ae5ef51eb9
+  excerpt: unbiased estimates for pass^k and pass@k would be
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0118
+  source_url: https://raw.githubusercontent.com/google/BIG-bench/main/bigbench/benchmark_tasks/training_on_test_set/README.md
+  source_type: benchmark
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_f705e14d449cc8db
+  supports:
+  - claim_id: claim_eval_canary_strings
+    field_path: claims[claim_eval_canary_strings].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_f705e14d449cc8db
+      text_path_offset:
+      - 2387
+      - 2529
+      sha256_of_span: a3e316c87d06072aecb7db0710630e0834368484cc5520b2af1ef7cd9d751227
+  excerpt: 'The purpose of this canary string is to allow researchers to better filter BIG-bench tasks
+
+    out of the training data for large language models.'
+  rights_status: private_use
+- evidence_id: ev_existing_guides_refresh_0119
+  source_url: https://raw.githubusercontent.com/google/BIG-bench/main/bigbench/benchmark_tasks/training_on_test_set/README.md
+  source_type: benchmark
+  source_quality: primary
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_f705e14d449cc8db
+  supports:
+  - claim_id: claim_eval_canary_strings
+    field_path: claims[claim_eval_canary_strings].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_f705e14d449cc8db
+      text_path_offset:
+      - 2530
+      - 2707
+      sha256_of_span: f7287c5e01860d03667bdf0b7a471988175d78971700344520ee0b34eb2185a1
+  excerpt: 'This canary string also makes it possible to probe whether a language model was trained on
+    BIG-bench tasks,
+
+    by evaluating the probability the model assigns to the canary string.'
+  rights_status: private_use

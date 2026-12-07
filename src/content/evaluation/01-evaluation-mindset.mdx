@@ -5,7 +5,8 @@ part: 1
 chapter: 1
 description: "Before any metric: how is the output used, what does each error cost, and what failures do you fear? The evaluation mindset — error taxonomy before metrics — drilled on three systems where the obvious metric hides the real failure."
 freshness: literature-survey
-last_verified: 2026-06-08
+volatility: stable-principle
+last_verified: 2026-12-07
 tags: [evaluation, mindset, error-taxonomy, metric-selection]
 sources: []
 draft: false
@@ -22,11 +23,12 @@ research_debt_addressed: |
   hides the failure that matters.
 task_classes: [error-taxonomy, metric-selection]
 provenance:
-  ai_tools: ["Claude Opus 4.8 (Anthropic)"]
+  ai_tools: ["Claude Opus 4.8 (Anthropic)", "Claude Opus 5.5 (Anthropic)"]
   audit_history:
     - date: 2026-06-08
       type: authored
       file: src/content/evaluation/01-evaluation-mindset.mdx
+    - { date: 2026-12-07, type: corrected, file: src/content/evaluation/01-evaluation-mindset.mdx }
   citation_backstop: manual
 los:
   - id: EVAL-1.1
@@ -70,8 +72,8 @@ Pause: before *any* metric, what three questions decide whether the eval will me
 anything? Write them down.
 
 <Pitfall title="Metric-chasing">
-A very common senior-interview stumble is reciting a metric taxonomy — "precision,
-recall, F1, BLEU, ROUGE, AUC…" — instead of starting from the system. A metric
+Reciting a metric taxonomy — "precision, recall, F1, BLEU, ROUGE, AUC…" — instead
+of starting from the system is the stumble this chapter trains out. A metric
 chosen before you understand how the output is used measures *something*, just
 rarely the thing that matters. Choosing what to measure **is** the work.
 </Pitfall>
@@ -148,8 +150,8 @@ human-in-the-loop economics that actually define quality here.
 
 ### Industry variation
 
-- **Frontier labs / research** — capability and safety are co-equal; "what failure do
-  you fear" includes harmful or deceptive outputs, not just wrong ones.
+- **Frontier labs / research** — "what failure do you fear" includes harmful or
+  deceptive outputs, not just wrong ones.
 - **Fintech / risk** — calibration and fairness sit *beside* accuracy, because the
   probability is the product and the decision is regulated.
 - **Healthcare** — the feared error (a missed diagnosis) dominates metric choice;

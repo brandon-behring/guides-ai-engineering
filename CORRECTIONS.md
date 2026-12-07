@@ -42,6 +42,13 @@ The digest writers read before writing. Old form → what to say instead.
 | "72% of recruiting leaders require in-person rounds (Gartner)" | Do not cite; found only secondhand | C16 |
 | Skipping clarification is the "second-most-common" failure; restating "catches half of all misunderstandings" | No ranking and no rate; the restatement lets the other person correct you before anything is built | C17 |
 | "Preregistration, not prompt theater" as the field's or the "frontier's" position | This guide's own thesis, stated as such | C18 |
+| Chatbot Arena reports "Elo from votes" | Its paper fits Bradley–Terry coefficients; the platform now calls itself Arena (a dated callout) | C19 |
+| Retrieval vs generation failures "are" intrinsic vs extrinsic hallucinations | Both of those compare output with its source (generation failures); a retrieval failure is neither | C20 |
+| Verifiers or exact match are "unbiased" or "bias-free" | Free of judge biases, and only as sound as their checks | C21 |
+| A post-cutoff set is "contamination-proof" | Contamination-resistant while it stays newer than the model | C22 |
+| A judge favours "its own family's style" | A judge scores its own outputs above others' that humans rate as equal | C23 |
+| "When a measure becomes a target …" quoted as Goodhart's words | Goodhart's own sentence, quoted; the measure/target form as an unquoted paraphrase | C24 |
+| Canary strings are "planted in training data" | They go in the eval data, so corpus builders can filter it out and a model's probability for the marker can be probed | C25 |
 
 ## 2026-12-07 — Corrections found by the rebuild's research, guides 1–4
 
@@ -62,7 +69,9 @@ Found by the repository audit and the source-by-source fact check of the plannin
   - "at least 59.4% of the audited problems have flawed test cases" — same page
   - "repaired or retired 480 of the 731 tasks" — [arXiv 2610.24206](https://arxiv.org/abs/2610.24206)
 - **Lint:** `swebv-trust-target`.
-- **Not yet corrected (Wave 1):** `evaluation/08-benchmark-literacy.mdx:146,164`.
+- **Corrected (Wave 1):** `evaluation/08-benchmark-literacy.mdx:89,97,146,164` (the table row,
+  the "harder; closer to real work" note and both trust lines; the old facts now sit in two dated
+  callouts, and the chapter teaches churn); `src/data/benchmark_demo.json:41`.
 
 ### C2 — "Lower the temperature" is not general advice
 
@@ -78,9 +87,10 @@ Found by the repository audit and the source-by-source fact check of the plannin
   - "For Responses requests, omit temperature, top_p, and top_logprobs" — [OpenAI, Using the latest model](https://developers.openai.com/api/docs/guides/latest-model)
   - "Sampling parameter deprecation: temperature, top_p, and top_k are deprecated. The API ignores these parameters and returns an error in future model generations." — [Google AI Studio, What's new in Gemini 3.6](https://aistudio.google.com/docs/whats-new-gemini-3.6)
 - **Lint:** `temperature-as-fix`.
-- **Not yet corrected (Wave 1):** `llm-app-engineering/04-rag-end-to-end.mdx:176`,
-  `evaluation/09-rag-evaluation.mdx:173`. Review `evaluation/05-data-integrity.mdx:133` ("pin …
-  decoding params (temperature, …") in the same pass.
+- **Corrected (Wave 1):** `evaluation/09-rag-evaluation.mdx:173`;
+  `evaluation/05-data-integrity.mdx:133` (pinning stays; on reasoning models the pinned setting is
+  the effort or thinking level).
+- **Not yet corrected (Wave 1):** `llm-app-engineering/04-rag-end-to-end.mdx:176`.
 
 ### C3 — MCP is not "being standardized"
 
@@ -124,14 +134,15 @@ Found by the repository audit and the source-by-source fact check of the plannin
   unciteable) demand research"); `~/Claude/guides/docs/research/role_demand_and_interview_signals/_independent_baseline_2026-06-03.md:36-38`
   (no URL).
 - **Lint:** `forty-five-demand-baseline`, `single-most-common-reason`, `number-one-documented-reason`,
-  `most-offers-lost`.
+  `most-offers-lost`, `one-of-most-common-reasons`, `single-most-common`, `very-common-rejection`.
 - **Corrected (Wave 1):** the figure and every ranking are removed from
   `working-with-ai/00-why-working-with-ai.mdx:23,133,134,167,180`;
   `working-with-ai/01-what-interviewers-test.mdx:127-128`;
   `working-with-ai/06-verification-under-automation.mdx:174-175,179-180`;
   `working-with-ai/07-communication-while-you-delegate.mdx:6,18-19,94-96` (line 6 is the
   `description`). No source for the ~50-hire review was looked for: the guide's argument does not
-  need the number.
+  need the number. In the evaluation guide: `evaluation/00-why-evaluation.mdx:72`,
+  `evaluation/11-production-eval-monitoring.mdx:110`, `evaluation/12-eval-strategy-capstone.mdx:76`.
 - **Not yet corrected (Wave 1):** `llm-app-engineering/12-interview-craft-transfer.mdx:36` (learning
   objective LAE-12.1) and `:76-78`; `src/data/interview_craft_demo.json:15`.
 
@@ -171,12 +182,13 @@ Found by the repository audit and the source-by-source fact check of the plannin
   four dimensions are this series' synthesis across secondary reports, not each company's published
   rubric. Company names move into dated callouts.
 - **Evidence:** `docs/REVIEW_FINDINGS_2026-06-14.md` m1.
-- **Lint:** `documented-rubrics`, `documented-ai-rubric`.
+- **Lint:** `documented-rubrics`, `documented-ai-rubric`, `demand-research-converges`.
 - **Corrected (Wave 1):** `working-with-ai/00-why-working-with-ai.mdx:19-20,214-215`;
   `working-with-ai/01-what-interviewers-test.mdx:6,19-20,38,62,93` (company names removed; a Canva
   callout shows Canva's own list); `working-with-ai/06-verification-under-automation.mdx:18-19`;
   `working-with-ai/12-interview-craft-transfer.mdx:137-139`; `companion/working-with-ai/review-rubric.md:3`;
-  `companion/working-with-ai/README.md:11-12`; `src/data/capstone_round_demo.json`.
+  `companion/working-with-ai/README.md:11-12`; `src/data/capstone_round_demo.json`;
+  `evaluation/00-why-evaluation.mdx:102` ("demand research across many companies converges").
 - **Not yet corrected (Wave 1):** `src/data/interview_craft_demo.json:28`.
 
 ## 2026-12-07 — Research leads corrected before any writing
@@ -303,3 +315,89 @@ Found while correcting the four existing guides against the evidence ledger
   no URL); a web search for it on 2026-12-07 found no use anywhere. Recorded as an absence.
 - **Lint:** `design-frontier-prompt-theater`.
 - **Corrected (Wave 1):** the two lines above.
+
+### C19 — Chatbot Arena's rating is Bradley–Terry, and the platform was renamed
+
+- **Was:** "| **Chatbot Arena** | human preference, head-to-head | Elo from votes |"
+  (`evaluation/08-benchmark-literacy.mdx:91`).
+- **Now:** The paper fits Bradley–Terry coefficients to the votes; earlier versions of its
+  interface reported Elo. The platform now calls itself Arena ("formerly LMArena"), which the
+  chapter gives in a dated callout.
+- **Evidence:**
+  - "A standard score function in this setting is the vector of Bradley-Terry (BT) coefficients" — [Chiang et al., Chatbot Arena](https://arxiv.org/html/2403.04132)
+  - "previous evolutions of our online interface have reported different ranking scores, such as the Elo score" — same page
+  - "Arena (formerly LMArena)" — [Arena, About](https://lmarena.ai/about) (undated; read 2026-12-07)
+- **Lint:** `arena-elo`; the name `lmarena` in `dated_names.tsv`.
+- **Corrected (Wave 1):** the line above.
+
+### C20 — Type-I/II in RAG is not the intrinsic/extrinsic split
+
+- **Was:** "(the hallucination literature calls these *intrinsic* vs *extrinsic*)", said of the
+  chapter's Type-I (generator unfaithful) and Type-II (retrieval missed) failures
+  (`evaluation/09-rag-evaluation.mdx:168-169`).
+- **Now:** Both intrinsic and extrinsic hallucinations compare the output with its source, so both
+  are the chapter's Type-I; Type-II is a retrieval failure. Type-I/II is a mnemonic, not standard
+  terminology.
+- **Evidence:** "The generated output that contradicts the source content." and "The generated
+  output that cannot be verified from the source content" — [Ji et al., Survey of Hallucination](https://arxiv.org/html/2202.03629)
+- **Lint:** `intrinsic-extrinsic-type`.
+- **Corrected (Wave 1):** the lines above.
+
+### C21 — Verifiers are not "unbiased"
+
+- **Was:** "verifiers are free, deterministic, and bias-free" (`evaluation/06-reference-based-vs-free.mdx:93`);
+  "an executable verifier beats every other method: exact, free, and unbiased" (`:112`, `:137`);
+  "cheap, exact, unbiased" (`src/data/reference_demo.json:35,40,41`).
+- **Now:** Cheap, deterministic and free of judge biases, but only as sound as their checks.
+- **Evidence:** "at least 59.4% of the audited problems have flawed test cases" — [OpenAI, Why we no longer evaluate SWE-bench Verified](https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/)
+- **Lint:** `verifier-unbiased`.
+- **Corrected (Wave 1):** the lines above.
+
+### C22 — A post-cutoff set is contamination-resistant, not contamination-proof
+
+- **Was:** "(the LiveBench idea from Chapter 8), which is contamination-proof by construction"
+  (`evaluation/05-data-integrity.mdx:108`).
+- **Now:** Contamination-resistant while it stays newer than the model: a stated cutoff can be
+  wrong, and later models train on the items.
+- **Evidence:** "designed to be resistant to both test set contamination and the pitfalls of LLM
+  judging and human crowdsourcing" — [White et al., LiveBench](https://arxiv.org/abs/2406.19314)
+- **Lint:** `contamination-proof`.
+- **Corrected (Wave 1):** the line above.
+
+### C23 — Self-preference concerns a judge's own outputs, not its "family"
+
+- **Was:** "the judge favors its own family's style" (`evaluation/06-reference-based-vs-free.mdx:172`);
+  "answers written in its **own** family's style" (`evaluation/07-llm-as-judge.mdx:78`), and the
+  bias table's "judge ≈ generator family" (`:109`).
+- **Now:** A judge scores its own outputs above others' that human annotators rate as equal. Same
+  model, not same family.
+- **Evidence:** "where an LLM evaluator scores its own outputs higher than" … "while human
+  annotators consider them of equal quality" — [Panickssery et al.](https://arxiv.org/abs/2404.13076)
+- **Lint:** `self-preference-family`.
+- **Corrected (Wave 1):** the lines above and `evaluation/07-llm-as-judge.mdx:130,150`.
+
+### C24 — "When a measure becomes a target" is not Goodhart's wording
+
+- **Was:** "When a measure becomes a target, it ceases to be a good measure." quoted as Goodhart's
+  law (`evaluation/08-benchmark-literacy.mdx:119`).
+- **Now:** Quote Goodhart's own sentence; give the measure/target form unquoted, as a common
+  paraphrase. No cacheable primary copy of the paraphrase's source was found, so the chapter does
+  not attribute it.
+- **Evidence:** "any observed statistical regularity will tend to collapse once pressure is placed
+  upon it for control purposes." — Goodhart, quoted in [Manheim & Garrabrant, Categorizing Variants of Goodhart's Law](https://arxiv.org/html/1803.04585) (secondary)
+- **Lint:** none; the paraphrase is fine unquoted.
+- **Corrected (Wave 1):** the line above.
+
+### C25 — Canary strings go in the eval data, not the training data
+
+- **Was:** "**Canary strings** planted in training data: if they surface at eval time, you have a
+  leak path" (`evaluation/05-data-integrity.mdx:103-104`). The mechanism was reversed.
+- **Now:** A unique marker is embedded in every published copy of the eval data. A corpus builder
+  can filter out documents that contain it, and a model that assigns the marker an unusually high
+  probability has probably trained on the set.
+- **Evidence:** "The purpose of this canary string is to allow researchers to better filter
+  BIG-bench tasks out of the training data for large language models." and "This canary string
+  also makes it possible to probe whether a language model was trained on BIG-bench tasks, by
+  evaluating the probability the model assigns to the canary string." — [BIG-bench, Training on the test set](https://raw.githubusercontent.com/google/BIG-bench/main/bigbench/benchmark_tasks/training_on_test_set/README.md)
+- **Lint:** `canary-in-training-data`.
+- **Corrected (Wave 1):** the line above.

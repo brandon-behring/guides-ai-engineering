@@ -4,23 +4,51 @@ Generated: 2026-12-07
 
 ## Summary
 
-- Total support links: 66
-- Strongly grounded (verbatim_match + user_asserted): 66/66 (100%)
-- Partially grounded (paraphrase + manual_override): 0/66 (0%)
-- Weakly grounded (llm_inferred + propagated_from_child): 0/66 (0%)
-- Substring check pass rate: 66/66 (100%)
+- Total support links: 121
+- Strongly grounded (verbatim_match + user_asserted): 121/121 (100%)
+- Partially grounded (paraphrase + manual_override): 0/121 (0%)
+- Weakly grounded (llm_inferred + propagated_from_child): 0/121 (0%)
+- Substring check pass rate: 121/121 (100%)
 
 ## Per-method breakdown
 
 | extraction_method | count | avg link_confidence |
 |---|---|---|
-| verbatim_match | 66 | 0.95 |
+| verbatim_match | 121 | 0.95 |
 
 ## Per-claim grounding strength
 
 | claim_id | strongest_method_bucket |
 |---|---|
 | claim_anthropic_team_level | strong |
+| claim_eval_arena_bradley_terry | strong |
+| claim_eval_arena_renamed | strong |
+| claim_eval_canary_strings | strong |
+| claim_eval_gdpval_scope | strong |
+| claim_eval_goodhart_original | strong |
+| claim_eval_gpqa_scope | strong |
+| claim_eval_helm_scope | strong |
+| claim_eval_hle_scope | strong |
+| claim_eval_humaneval_scope | strong |
+| claim_eval_intrinsic_extrinsic | strong |
+| claim_eval_judge_biases | strong |
+| claim_eval_length_control | strong |
+| claim_eval_livebench | strong |
+| claim_eval_mmlu_label_errors | strong |
+| claim_eval_mmlu_saturated | strong |
+| claim_eval_mmlu_scope | strong |
+| claim_eval_mtbench | strong |
+| claim_eval_neural_mt_metrics | strong |
+| claim_eval_osworld_scope | strong |
+| claim_eval_paraphrase_contamination | strong |
+| claim_eval_pass_estimators | strong |
+| claim_eval_position_swap | strong |
+| claim_eval_self_preference | strong |
+| claim_eval_swebench_scope | strong |
+| claim_eval_swebv_contaminated | strong |
+| claim_eval_tau2_dual_control | strong |
+| claim_eval_temperature_scaling | strong |
+| claim_eval_terminal_bench | strong |
 | claim_forced_tool_choice_opus | strong |
 | claim_google_pilot_not_rollout | strong |
 | claim_gqa_definition | strong |
@@ -56,7 +84,7 @@ Generated: 2026-12-07
 
 These flag support links where the excerpt shares few salient keywords with the claim it supports — a possible sign of an off-topic excerpt ("quote-mining"). This is a HEURISTIC for human review, NOT a correctness verdict, and does NOT affect the audit's pass/fail. Short, technical, or differently-phrased excerpts may flag while still being on-topic.
 
-- Links flagged: 29 (overlap threshold 0.2)
+- Links flagged: 42 (overlap threshold 0.2)
 - ev_existing_guides_refresh_0004.supports[claim=claim_sampling_params_effort]: low claim-excerpt overlap 0.10 (< 0.2); shared salient terms: ['model', 'temperature'] (claim_id='claim_sampling_params_effort') — possible off-topic excerpt, review manually
 - ev_existing_guides_refresh_0005.supports[claim=claim_sampling_params_effort]: low claim-excerpt overlap 0.10 (< 0.2); shared salient terms: ['omit', 'temperature'] (claim_id='claim_sampling_params_effort') — possible off-topic excerpt, review manually
 - ev_existing_guides_refresh_0006.supports[claim=claim_sampling_params_effort]: low claim-excerpt overlap 0.15 (< 0.2); shared salient terms: ['ignores', 'model', 'temperature'] (claim_id='claim_sampling_params_effort') — possible off-topic excerpt, review manually
@@ -86,3 +114,16 @@ These flag support links where the excerpt shares few salient keywords with the 
 - ev_existing_guides_refresh_0058.supports[claim=claim_wai_google_code_comprehension_pilot]: low claim-excerpt overlap 0.15 (< 0.2); shared salient terms: ['assistant', 'candidates', 'gemini', 'interview'] (claim_id='claim_wai_google_code_comprehension_pilot') — possible off-topic excerpt, review manually
 - ev_existing_guides_refresh_0059.supports[claim=claim_wai_google_code_comprehension_pilot]: low claim-excerpt overlap 0.15 (< 0.2); shared salient terms: ['changes', 'part', 'pilot', 'remain'] (claim_id='claim_wai_google_code_comprehension_pilot') — possible off-topic excerpt, review manually
 - ev_existing_guides_refresh_0061.supports[claim=claim_wai_preregistration_definition]: low claim-excerpt overlap 0.18 (< 0.2); shared salient terms: ['data', 'generating', 'hypothesis', 'same'] (claim_id='claim_wai_preregistration_definition') — possible off-topic excerpt, review manually
+- ev_existing_guides_refresh_0068.supports[claim=claim_eval_neural_mt_metrics]: low claim-excerpt overlap 0.05 (< 0.2); shared salient terms: ['human'] (claim_id='claim_eval_neural_mt_metrics') — possible off-topic excerpt, review manually
+- ev_existing_guides_refresh_0083.supports[claim=claim_eval_gpqa_scope]: low claim-excerpt overlap 0.06 (< 0.2); shared salient terms: ['diamond'] (claim_id='claim_eval_gpqa_scope') — possible off-topic excerpt, review manually
+- ev_existing_guides_refresh_0085.supports[claim=claim_eval_humaneval_scope]: low claim-excerpt overlap 0.00 (< 0.2); shared salient terms: none (claim_id='claim_eval_humaneval_scope') — possible off-topic excerpt, review manually
+- ev_existing_guides_refresh_0086.supports[claim=claim_eval_paraphrase_contamination]: low claim-excerpt overlap 0.11 (< 0.2); shared salient terms: ['decontamination', 'test'] (claim_id='claim_eval_paraphrase_contamination') — possible off-topic excerpt, review manually
+- ev_existing_guides_refresh_0087.supports[claim=claim_eval_paraphrase_contamination]: low claim-excerpt overlap 0.06 (< 0.2); shared salient terms: ['humaneval'] (claim_id='claim_eval_paraphrase_contamination') — possible off-topic excerpt, review manually
+- ev_existing_guides_refresh_0088.supports[claim=claim_eval_swebench_scope]: low claim-excerpt overlap 0.18 (< 0.2); shared salient terms: ['codebase', 'issue', 'model'] (claim_id='claim_eval_swebench_scope') — possible off-topic excerpt, review manually
+- ev_existing_guides_refresh_0089.supports[claim=claim_eval_swebench_scope]: low claim-excerpt overlap 0.18 (< 0.2); shared salient terms: ['github', 'problems', 'real'] (claim_id='claim_eval_swebench_scope') — possible off-topic excerpt, review manually
+- ev_existing_guides_refresh_0099.supports[claim=claim_eval_arena_bradley_terry]: low claim-excerpt overlap 0.05 (< 0.2); shared salient terms: ['pairwise'] (claim_id='claim_eval_arena_bradley_terry') — possible off-topic excerpt, review manually
+- ev_existing_guides_refresh_0100.supports[claim=claim_eval_arena_bradley_terry]: low claim-excerpt overlap 0.14 (< 0.2); shared salient terms: ['bradley', 'coefficients', 'terry'] (claim_id='claim_eval_arena_bradley_terry') — possible off-topic excerpt, review manually
+- ev_existing_guides_refresh_0101.supports[claim=claim_eval_arena_bradley_terry]: low claim-excerpt overlap 0.19 (< 0.2); shared salient terms: ['elo', 'interface', 'reported', 'scores'] (claim_id='claim_eval_arena_bradley_terry') — possible off-topic excerpt, review manually
+- ev_existing_guides_refresh_0110.supports[claim=claim_eval_livebench]: low claim-excerpt overlap 0.17 (< 0.2); shared salient terms: ['ground', 'objective', 'truth'] (claim_id='claim_eval_livebench') — possible off-topic excerpt, review manually
+- ev_existing_guides_refresh_0115.supports[claim=claim_eval_pass_estimators]: low claim-excerpt overlap 0.14 (< 0.2); shared salient terms: ['chance', 'pass'] (claim_id='claim_eval_pass_estimators') — possible off-topic excerpt, review manually
+- ev_existing_guides_refresh_0117.supports[claim=claim_eval_pass_estimators]: low claim-excerpt overlap 0.14 (< 0.2); shared salient terms: ['pass', 'unbiased'] (claim_id='claim_eval_pass_estimators') — possible off-topic excerpt, review manually

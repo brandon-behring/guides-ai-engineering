@@ -5,7 +5,8 @@ part: 1
 chapter: 11
 description: "Offline eval is a snapshot; production is a stream. Why a frozen offline metric stays green while live quality drifts, the online signals and guardrails that catch it, drift detection, cost and latency as first-class metrics, and the alerting that turns evaluation into a continuous process."
 freshness: literature-survey
-last_verified: 2026-06-08
+volatility: stable-principle
+last_verified: 2026-12-07
 tags: [evaluation, production, monitoring, drift, guardrails]
 sources: []
 draft: false
@@ -15,18 +16,18 @@ ordering: problem-first
 commitment: long-lived
 paradigms: [default]
 research_debt_addressed: |
-  "No production experience" and "ignoring operational concerns" are top interview
-  failure modes. Offline eval gets all the attention, but a frozen offline metric can
+  Offline eval gets all the attention, but a frozen offline metric can
   stay flat while live quality degrades under distribution shift. This chapter covers
   online evaluation, guardrails, drift detection, and cost/latency as first-class
   metrics — evaluation as a continuous process, not a pre-launch gate.
 task_classes: [production-monitoring, drift-detection]
 provenance:
-  ai_tools: ["Claude Opus 4.8 (Anthropic)"]
+  ai_tools: ["Claude Opus 4.8 (Anthropic)", "Claude Opus 5.5 (Anthropic)"]
   audit_history:
     - date: 2026-06-08
       type: authored
       file: src/content/evaluation/11-production-eval-monitoring.mdx
+    - { date: 2026-12-07, type: corrected, file: src/content/evaluation/11-production-eval-monitoring.mdx }
   citation_backstop: manual
 los:
   - id: EVAL-11.1
@@ -107,8 +108,7 @@ What you monitor instead:
 A triage model's offline F1 never moves, but its human automation rate climbs from
 42% to 62% as the input mix shifts — the threshold it runs at is now miscalibrated for
 reality (Chapter 4). No offline alert fires because the eval set is frozen. Only a
-*live* guardrail on the override/automation rate catches it. This is the single most
-common "we had evals and still shipped a regression" story.
+*live* guardrail on the override/automation rate catches it.
 </NoteBox>
 
 ## See it
@@ -125,8 +125,8 @@ catch *different* failures, and you need both.
 
 ## Cost and latency are eval, too {/* anchor: prod-design */}
 
-A correct answer that costs $2 and takes 30 seconds can be a worse product than a
-slightly-worse answer that costs 2¢ and returns instantly. In production, evaluation
+A correct answer that costs 100× as much and takes 30 seconds can be a worse product
+than a slightly-worse answer that returns instantly. In production, evaluation
 includes:
 
 - **Latency** (p50/p95/p99), **throughput**, **cost per request / per success**.
@@ -168,8 +168,9 @@ production.
 
 - **High-traffic consumer** — implicit signals and A-B dominate; latency/cost SLOs are
   hard gates.
-- **Regulated (finance/health)** — drift and calibration monitoring are compliance
-  requirements; human-in-the-loop sampling is mandated.
+- **Regulated (finance/health)** — document drift and calibration monitoring and a
+  human-reviewed sample of live outputs as standing controls, and confirm with your
+  compliance team which rules apply to the system.
 - **Low-traffic / high-stakes** — not enough volume for A-B; lean on human review of a
   large fraction and tight guardrails.
 

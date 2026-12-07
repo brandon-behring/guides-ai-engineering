@@ -1,7 +1,5 @@
 # Hits tolerated until Wave 1 corrects these chapters (path<TAB>id). Shrink-only: a row that no
 # longer matches fails the lint and must be deleted. Wave 1 deletes this file. See CORRECTIONS.md C1-C8.
-src/content/evaluation/08-benchmark-literacy.mdx	swebv-trust-target
-src/content/evaluation/09-rag-evaluation.mdx	temperature-as-fix
 src/content/llm-app-engineering/04-rag-end-to-end.mdx	temperature-as-fix
 src/content/llm-app-engineering/08-agents-tool-use.mdx	mcp-being-standardized
 src/content/llm-app-engineering/12-interview-craft-transfer.mdx	number-one-documented-reason

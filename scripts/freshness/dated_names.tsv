@@ -40,3 +40,5 @@ qwen	\bQwen\d*\b	model
 coding-products	\bCopilot\b|\bCodex\b|\bCursor\b(?![- ][a-z])|\bWindsurf\b|\bDevin\b	product	AI coding products. Cursor followed by a lowercase word (Cursor position, Cursor-based) is the noun.
 business-insider	\bBusiness Insider\b	company	A publisher. Cite it inside a callout, labelled secondary.
 stack-overflow	\bStack Overflow\b	company	The Q&A site and its developer survey.
+gpt-bare	\bGPT(?:-class)?\b(?!-\d)	model	Bare "GPT" and "GPT-class"; numbered GPT-4 and later are the gpt row.
+lmarena	\bLMArena\b	product	The platform's former name; it now calls itself Arena.

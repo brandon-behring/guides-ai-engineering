@@ -3,11 +3,14 @@ title: "Agentic and task evaluation"
 slug: agentic-task-eval
 part: 1
 chapter: 10
-description: "An agent is stochastic and multi-step, so 'did it work?' becomes 'how often, over how many tries, and did it get there the right way?' pass@k vs pass@1 built in mini_eval, why a single successful demo is an anecdote, and grading the trajectory — tool use, efficiency, cost — not just the outcome."
+description: "An agent is stochastic and multi-step, so 'did it work?' becomes 'how often, over how many tries, and did it get there the right way?' pass@k vs pass@1 built in mini_eval, pass^k for reliability, why a single successful demo is an anecdote, capability vs regression suites, and grading the trajectory — tool use, efficiency, cost — not just the outcome."
 freshness: literature-survey
-last_verified: 2026-06-08
+volatility: stable-principle
+last_verified: 2026-12-07
 tags: [evaluation, agents, pass-at-k, trajectory, stochasticity]
-sources: []
+sources:
+  - { tier: T1, url: "https://arxiv.org/abs/2406.12045", label: "Yao et al. — τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains (arXiv 2024)" }
+  - { tier: T1, url: "https://arxiv.org/html/2406.12045", label: "Yao et al. — τ-bench, full text (arXiv 2024)" }
 draft: false
 mode: tutorial
 target: transfer
@@ -23,11 +26,12 @@ research_debt_addressed: |
 task_classes: [agent-evaluation, reliability-estimation]
 companion_modules: [mini-eval]
 provenance:
-  ai_tools: ["Claude Opus 4.8 (Anthropic)"]
+  ai_tools: ["Claude Opus 4.8 (Anthropic)", "Claude Opus 5.5 (Anthropic)"]
   audit_history:
     - date: 2026-06-08
       type: authored
       file: src/content/evaluation/10-agentic-task-eval.mdx
+    - { date: 2026-12-07, type: corrected, file: src/content/evaluation/10-agentic-task-eval.mdx }
   citation_backstop: manual
 los:
   - id: EVAL-10.1
@@ -37,12 +41,12 @@ los:
     threshold: true
   - id: EVAL-10.2
     bloom: calculate
-    statement: "Compute and interpret pass@k, and explain why pass@k flatters an unreliable agent relative to pass@1."
+    statement: "Compute and interpret pass@k and pass^k, and explain why pass@k flatters an unreliable agent relative to pass@1 while pass^k exposes it."
     anchor: agent-passk
     threshold: true
   - id: EVAL-10.3
     bloom: design
-    statement: "Design an agent eval: a success criterion, n-roll for stochasticity, trajectory/tool checks, and a cost budget."
+    statement: "Design an agent eval: a success criterion, n-roll for stochasticity, trajectory/tool checks, a cost budget, and separate capability and regression suites."
     anchor: agent-design
     threshold: true
 ---
@@ -59,8 +63,8 @@ import agentData from '../../data/agent_demo.json';
 
 <YouWillLearn prerequisites="Chapter 3 (variance & CIs); Chapter 9 (pipelines).">
 - Why agentic eval adds **stochasticity** and a **trajectory** that single-turn eval lacks.
-- **pass@k vs pass@1**, and why a high pass@k can hide an unreliable agent.
-- How to grade the **path** — tool use, efficiency, cost — not just the final answer.
+- **pass@k vs pass@1 vs pass^k**, and why a high pass@k can hide an unreliable agent.
+- How to grade the **path** — tool use, efficiency, cost — and keep **capability** and **regression** suites apart.
 </YouWillLearn>
 
 ## It worked in the demo
@@ -84,8 +88,8 @@ is a coin-flip dressed up as a number.
 Three new properties change the game:
 
 1. **Stochastic outcomes.** Success is a *rate*, not a yes/no. Run each task $n$
-   times and report **mean ± std** (Chapter 3) — typically $n \ge 5$ for benchmarks,
-   more for a production gate.
+   times and report **mean ± std** (Chapter 3), with enough runs that the interval
+   supports the decision — more for a production gate than for a quick comparison.
 2. **Multi-step trajectories.** The agent plans, calls tools, observes, and retries.
    The *outcome* can be right while the *path* was broken (lucky, wasteful, or unsafe)
    — or wrong only because one tool call failed.
@@ -95,7 +99,7 @@ Three new properties change the game:
 
 ## pass@k and the reliability it hides {/* anchor: agent-passk */}
 
-The headline agentic metric is **pass@k**: the probability that *at least one* of $k$
+A common agentic metric is **pass@k**: the probability that *at least one* of $k$
 samples succeeds. Run a task $n$ times, count $c$ successes, and the unbiased
 estimator is:
 
@@ -120,6 +124,16 @@ at pass@10. **pass@k is the right metric only when you can actually retry-and-ve
 (you have a checker to pick the good sample); otherwise the user lives at **pass@1**,
 and reporting pass@10 is marketing.
 
+Its mirror image is **pass^k** ("pass hat k"), which τ-bench introduced as a
+reliability metric: the probability that *all* $k$ trials succeed, averaged over
+tasks. For a per-trial success rate $p$, pass@k is $1-(1-p)^k$ but pass^k is $p^k$,
+and from $n$ trials with $c$ successes its unbiased estimate is
+$\binom{c}{k}/\binom{n}{k}$ (`mini_eval.pass_hat_k(n, c, k)`). pass^k *falls* as $k$ grows, and it answers the question
+to ask of an agent that acts on a customer's behalf: will it get this right *every*
+time? An agent with $p = 0.35$ has pass@5 ≈ 0.88 but pass^5 ≈ 0.005; one with
+$p = 0.80$ has pass^5 ≈ 0.33. The τ-bench paper found its function-calling agents
+quite inconsistent, with pass^8 below 25% in its retail domain.
+
 ## See it
 
 Toggle a flaky vs a reliable agent. **Predict**: for the flaky agent, how far apart
@@ -143,6 +157,14 @@ its real reliability is pass@1 — the dashed line — and the curve above it is
   headline is often **success per dollar**, not success alone.
 </NoteBox>
 
+Keep two suites apart. A **capability suite** holds tasks the agent can't yet do
+reliably: you expect it to fail at first and watch the pass rate climb as the agent
+improves — and once it saturates, it has stopped telling you anything. A
+**regression suite** holds tasks the agent already does: you expect it to pass and
+to hold there, and any drop blocks the release. Averaged together, a capability gain
+can hide a regression. When a capability task becomes reliable, graduate it into the
+regression suite.
+
 <WorkedExample id="agent-trajectory" title="Right answer, wrong path">
 An agent is asked to "email the Q3 numbers to Dana." It succeeds — Dana gets the
 email — but the trace shows it first emailed the *Q2* numbers to the wrong Dana,
@@ -163,11 +185,13 @@ measure?
 - **Success criterion** — a **verifier**: the repo's tests pass after the patch
   (reference-based, Chapter 6); report **pass@1** as the honest number and pass@k only
   if you have a way to select the right patch.
-- **Stochasticity** — run each issue $n \ge 5$ times; report mean ± std and a CI
-  (Chapter 3), not one run.
+- **Stochasticity** — run each issue several times, enough for the interval to
+  support the decision; report mean ± std and a CI (Chapter 3), not one run.
 - **Beyond pass/fail** — trajectory (did it edit only relevant files, run the tests
   itself?), **cost** (tokens / wall-clock / tool calls per fix), and **regressions**
-  (did the patch break other tests?). Success-per-dollar is the deploy metric.
+  (did the patch break other tests?). Gate releases on a **regression suite** of
+  issues it already fixes, and track new kinds of issue in a separate capability
+  suite. Success-per-dollar is the deploy metric.
 </details>
 </Practice>
 
@@ -175,8 +199,8 @@ measure?
 
 - **Technical Correctness** — you treat success as a rate, define pass@k correctly,
   and know when a verifier applies.
-- **Trade-off Awareness** — you distinguish pass@k from pass@1 and only claim pass@k
-  when retry-and-verify is real; you weigh success against cost.
+- **Trade-off Awareness** — you distinguish pass@k from pass@1 and pass^k, and only
+  claim pass@k when retry-and-verify is real; you weigh success against cost.
 - **Evaluation Rigor** — the weighted dimension: n-roll with mean ± std (not one run),
   trajectory checks beyond the outcome, and a cost budget.
 - **Communication** — "pass@1 is 0.37 — fine for a retry-with-checker workflow, not
@@ -184,10 +208,11 @@ measure?
 
 ### Industry variation
 
-- **Coding agents** — test-based verifiers dominate (SWE-bench style); pass@1 +
-  cost-per-fix is the real metric.
+- **Coding agents** — test-based verifiers dominate, and the tests need auditing
+  (Chapter 6); pass@1 + cost-per-fix is the real metric.
 - **Customer-facing actions** — irreversible side effects make *trajectory* and safety
-  eval non-negotiable; pass@k with no verifier is unacceptable.
+  eval non-negotiable; pass@k with no verifier is unacceptable, and pass^k is the
+  number to watch.
 - **Research / capability** — pass@k at higher k is informative *as a ceiling*, with
   contamination controls (Chapter 8).
 

@@ -145,9 +145,11 @@ process is unchanged.
     read, and you add `accessed`, so the callout prints "Accessed" instead of "As of".
   - `source` names the publisher.
   - `href` is an https URL that is in the guide's evidence ledger.
+  - `reminder` is `recruiter` (the default) for a company's hiring rules, or `source` for any other
+    perishable fact, such as a benchmark, a product or a price. It chooses the closing line.
 - **Fails the build:** a malformed or impossible date, a date later than the build, a blank source,
   or a non-https link.
-- **Prints:** the date, the source, and a reminder to confirm the current rules with the recruiter.
+- **Prints:** the date, the source, and the closing line `reminder` chooses.
 - **Names.** Company and model names are allowed inside it and nowhere else in chapter prose,
   chapter titles, descriptions, learning objectives or demo JSON. `scripts/check_dated_names.py`
   enforces the names listed in `scripts/freshness/dated_names.tsv`; add a name there when a chapter

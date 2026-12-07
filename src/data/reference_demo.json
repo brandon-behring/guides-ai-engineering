@@ -32,13 +32,13 @@
       "id": "one-right-answer",
       "prompt": "Grading math word problems that each have a single correct numeric answer.",
       "candidates": [
-        "Reference-based exact match on the final answer — cheap, exact, unbiased",
+        "Reference-based exact match on the final answer — cheap, exact, free of judge bias",
         "An LLM judge scoring 1–5 for reasoning quality",
         "Embedding similarity to a reference solution",
         "Human review of every solution"
       ],
-      "correct": "Reference-based exact match on the final answer — cheap, exact, unbiased",
-      "explanation": "When there's exactly one right answer, exact match (or a verifier/unit test for code) is free, deterministic, and bias-free. Reaching for an LLM judge here adds cost and bias for no gain — save judges for tasks where no programmatic check exists.",
+      "correct": "Reference-based exact match on the final answer — cheap, exact, free of judge bias",
+      "explanation": "When there's exactly one right answer, exact match (or a verifier/unit test for code) is cheap, deterministic and free of judge bias, as sound as its checks. Reaching for an LLM judge here adds cost and bias for no gain — save judges for tasks where no programmatic check exists.",
       "principle": "If you can check correctness programmatically, do — don't pay for a judge."
     }
   ]

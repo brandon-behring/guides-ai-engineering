@@ -3,9 +3,10 @@ title: "Why evaluation is the scarce skill"
 slug: why-evaluation
 part: 1
 chapter: 0
-description: "Model training is commoditizing; knowing whether a system actually works is not. Why evaluation is the highest-leverage AI-engineering skill of 2025–26, what interviews test, and the four-dimension lens this guide grades you against."
+description: "Anyone can call a strong model; knowing whether the system built around it works is the scarce part. Why evaluation stays a high-leverage skill, what interviews test, and the four-dimension lens this guide grades you against."
 freshness: literature-survey
-last_verified: 2026-06-03
+volatility: stable-principle
+last_verified: 2026-12-07
 tags: [orientation, evaluation, scope]
 sources: []
 draft: false
@@ -17,17 +18,23 @@ paradigms: [default]
 research_debt_addressed: |
   Most public material on LLM evaluation is a metric catalogue (BLEU, ROUGE,
   faithfulness, an LLM-as-judge prompt) divorced from the decision the metric
-  serves. Interview demand research (2025–26) is consistent: candidates fail not
-  for missing a metric name but for failing to reason about *what* to measure,
-  *why*, and *how it breaks* — and for never naming a monitoring failure mode.
+  serves. The gap this guide targets is not a missing metric name but failing to
+  reason about *what* to measure, *why*, and *how it breaks* — and never naming a
+  monitoring failure mode.
   This chapter reframes evaluation as a decision discipline and sets the
   four-dimension rubric the rest of the guide grades against.
 task_classes: [orientation]
 companion_modules: [mini-eval]
+provenance:
+  ai_tools: ["Claude Opus 4.8 (Anthropic)", "Claude Opus 5.5 (Anthropic)"]
+  audit_history:
+    - { date: 2026-06-04, type: authored, file: src/content/evaluation/00-why-evaluation.mdx }
+    - { date: 2026-12-07, type: corrected, file: src/content/evaluation/00-why-evaluation.mdx }
+  citation_backstop: manual
 los:
   - id: EVAL-0.1
     bloom: explain
-    statement: "Explain why evaluation is high-leverage as model training commoditizes, and why 'how did you measure it?' has become a gating interview question."
+    statement: "Explain why evaluation stays high-leverage when anyone can call a strong model, and why 'how did you measure it?' is the question a strong answer has to survive."
     anchor: eval-why-scarce
     threshold: true
   - id: EVAL-0.2
@@ -45,11 +52,9 @@ los:
 # Why evaluation is the scarce skill
 
 You can rent a frontier model with a single API call. You cannot rent the
-judgment to know whether the system you built around it actually works. As
-model *training* commoditizes, the scarce, durable, and — increasingly —
-*interview-gating* skill is **evaluation**: deciding what "good" means for a
-real system, measuring it honestly, and knowing how the measurement itself can
-lie.
+judgment to know whether the system you built around it actually works. The
+durable skill is **evaluation**: deciding what "good" means for a real system,
+measuring it honestly, and knowing how the measurement itself can lie.
 
 This guide treats evaluation as a **decision discipline**, not a metric
 catalogue. That framing is deliberate, and it is what the rest of the guide is
@@ -57,7 +62,7 @@ built to teach. {/* anchor: eval-why-scarce */}
 
 ## "I built a RAG bot" is no longer an answer
 
-A recurring pattern in 2025–26 AI-engineering interviews: a candidate describes
+A familiar interview moment: a candidate describes
 a retrieval-augmented system in fluent detail — chunking, embeddings, a vector
 store, a reranker — and the interviewer asks one question that ends the loop:
 
@@ -69,9 +74,8 @@ track each one, which guardrail catches the expensive mistake, and what you
 would monitor in production to catch the metric drifting out from under you. The
 weak answers name a tool ("LLM-as-judge") and stop.
 
-That gap — naming a measurement vs. reasoning about it — is one of the most
-common reasons otherwise-strong candidates fail these rounds. This guide is
-organized to close it.
+That gap — naming a measurement vs. reasoning about it — is what this guide is
+organized to close.
 
 ## Error taxonomy before metrics
 
@@ -99,24 +103,23 @@ production monitoring.
 
 ## The four-dimension rubric
 
-Interview demand research across many companies converges on a small set of
-dimensions that distinguish strong answers from weak ones — and they map almost
-one-to-one onto how this guide grades you. We use them as the **assessment
-spine** of every chapter: {/* anchor: eval-four-dim-rubric */}
+This guide grades every answer on four dimensions. They are this series'
+synthesis across published reports of AI-engineering interviews, not any one
+company's rubric, and we use them as the **assessment spine** of every chapter: {/* anchor: eval-four-dim-rubric */}
 
 - **Technical Correctness** — the mechanism is stated precisely; terms are not
   confused; edge cases are handled.
 - **Trade-off Awareness** — you name costs *and* benefits, know when *not* to
   use a technique, and compare to alternatives.
 - **Evaluation Rigor** — you pair an offline metric with an online signal, a
-  guardrail, *and* a named failure mode to monitor. (This is the dimension most
-  candidates under-serve, and the one this guide weights most heavily.)
+  guardrail, *and* a named failure mode to monitor. (This guide weights it most
+  heavily.)
 - **Communication** — structured (problem → approach → trade-off → eval),
   within a time budget, using precise vocabulary, asking clarifying questions.
 
 Each chapter ends by checking your answer against these four. Master them on
-evaluation and they transfer: they are the same four dimensions that decide
-LLM-application, production, and system-design rounds.
+evaluation and they transfer: the other guides in this series grade
+LLM-application, production, and system-design answers on the same four.
 
 ## How to read this guide
 
@@ -124,7 +127,8 @@ You will build a small evaluation library — `mini-eval` — chapter by chapter
 metrics, confidence intervals, calibration, a mock-model LLM-as-judge harness,
 and a tiny RAG evaluator. It is deliberately minimal and clearly labelled *for
 learning, not production*; each chapter closes by bridging what you built to the
-production tools (`eval-toolkit`, RAGAS). You learn the mechanism by building it,
+production evaluation libraries that do the same job at scale. You learn the
+mechanism by building it,
 so you can explain it cold — which is exactly what Technical Correctness and
 Evaluation Rigor demand under interview pressure.
 

@@ -5,9 +5,14 @@ part: 1
 chapter: 6
 description: "Do you have a golden answer to compare against, or not? That single question routes every grading decision — exact match and verifiers when there's one right answer, embedding similarity and multiple references when many phrasings are valid, and reference-free LLM judges when there's no gold at all."
 freshness: literature-survey
-last_verified: 2026-06-08
+volatility: stable-principle
+last_verified: 2026-12-07
 tags: [evaluation, reference-free, llm-judge, metrics]
-sources: []
+sources:
+  - { tier: T1, url: "https://aclanthology.org/2022.wmt-1.2/", label: "Freitag et al. — Results of WMT22 Metrics Shared Task: Stop Using BLEU – Neural Metrics Are Better and More Robust (WMT 2022)" }
+  - { tier: T1, url: "https://arxiv.org/abs/2009.09025", label: "Rei et al. — COMET: A Neural Framework for MT Evaluation (arXiv 2020)" }
+  - { tier: T1, url: "https://arxiv.org/abs/2404.13076", label: "Panickssery et al. — LLM Evaluators Recognize and Favor Their Own Generations (arXiv 2024)" }
+  - { tier: T1, url: "https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/", label: "OpenAI — Why SWE-bench Verified no longer measures frontier coding capabilities (2026-02-23)" }
 draft: false
 mode: tutorial
 target: transfer
@@ -22,11 +27,12 @@ research_debt_addressed: |
   reference, rubric judge), and names the failure of choosing wrong.
 task_classes: [grading-method-selection, reference-strategy]
 provenance:
-  ai_tools: ["Claude Opus 4.8 (Anthropic)"]
+  ai_tools: ["Claude Opus 4.8 (Anthropic)", "Claude Opus 5.5 (Anthropic)"]
   audit_history:
     - date: 2026-06-08
       type: authored
       file: src/content/evaluation/06-reference-based-vs-free.mdx
+    - { date: 2026-12-07, type: corrected, file: src/content/evaluation/06-reference-based-vs-free.mdx }
   citation_backstop: manual
 los:
   - id: EVAL-6.1
@@ -90,8 +96,8 @@ space closed (one right answer) or open (many)?*
 | **No** reference | **reference-free**: LLM judge on a rubric, faithfulness, self-consistency | production logs, open chat, RAG answers |
 
 The spectrum runs from cheap-and-exact to flexible-but-biased. Exact match and
-verifiers are free, deterministic, and bias-free — but only exist when correctness is
-checkable. LLM judges (Chapter 7) handle anything but bring cost and bias. **Slide as
+verifiers are cheap, deterministic and free of judge biases — but they are only as
+sound as their checks, and they exist only when correctness is checkable. LLM judges (Chapter 7) handle anything but bring cost and bias. **Slide as
 far toward the cheap, exact end as the task allows**, and no further.
 
 ## Where each one breaks {/* anchor: ref-failures */}
@@ -108,10 +114,13 @@ far toward the cheap, exact end as the task allows**, and no further.
 
 <NoteBox title="Verifiers are the underrated end of the spectrum">
 For any task with a programmatic check — code that must pass tests, a math answer, a
-JSON schema, a SQL query you can execute — an **executable verifier** beats every
-other method: exact, free, and unbiased. The skill is *recognizing* when a task is
-secretly closed-answer (extract the final number, run the unit tests) instead of
-defaulting to a judge.
+JSON schema, a SQL query you can execute — an **executable verifier** is usually the
+best choice: cheap, deterministic and free of judge bias, provided its checks are
+themselves audited (test coverage, hidden tests). A verifier inherits every gap in its
+tests: one audit of a widely used coding benchmark found that at least 59.4% of the
+problems it audited had flawed test cases (Chapter 8). The skill is *recognizing* when
+a task is secretly closed-answer (extract the final number, run the unit tests)
+instead of defaulting to a judge.
 </NoteBox>
 
 ## See it {/* anchor: ref-choose */}
@@ -133,8 +142,9 @@ and what would you refuse to do?
 <details>
 <summary>One defensible answer</summary>
 
-- **Code with tests** → **execute the tests** (a verifier): pass@k, exact and
-  unbiased. Don't ask an LLM judge whether the code "looks right" when you can run it.
+- **Code with tests** → **execute the tests** (a verifier) and report pass@1, which is
+  as sound as the tests are. Don't ask an LLM judge whether the code "looks right" when
+  you can run it.
 - **Explanations, no reference** → **reference-free LLM judge** on a rubric
   (correct? complete? grounded in the code?), **anchored** to a small human-labeled
   set and monitored for drift.
@@ -162,15 +172,19 @@ and what would you refuse to do?
   for style.
 - **Content / chat** — mostly reference-free; the work is rubric design and judge
   anchoring.
-- **Translation / localization** — multi-reference and learned metrics (e.g.
-  COMET-style) over BLEU; human evaluation for the tail.
+- **Translation / localization** — learned metrics (COMET is one) and multiple
+  references over single-reference BLEU: the WMT22 metrics task, analysing three
+  language pairs, found neural learned metrics superior and overlap metrics such as
+  BLEU poorly correlated with human ratings. Human evaluation for the tail.
 
 ## Stretch: the judge that grades itself
 
-Your only option is a reference-free LLM judge, and your generator and judge are from
-the *same* model family. What's the specific risk, and how do you keep the eval
-honest? (Hint: **self-preference bias** — the judge favors its own family's style, so
-your model looks better than it is. Use a *different* judge model, anchor to human
-labels, and report judge–human agreement; if you must use the same family, at least
+Your only option is a reference-free LLM judge, and your generator and judge are the
+*same* model. What's the specific risk, and how do you keep the eval honest? (Hint:
+**self-preference bias** — a judge can score its own outputs higher than others' that
+human annotators rate as equal (Panickssery et al., 2024), so your model looks better
+than it is. Use a *different* judge model, anchor to human labels, and report
+judge–human agreement; a judge from the same model family has not been shown to be
+safe either, so give it the same checks. If you must use the same model, at least
 length-control and swap-aggregate, per Chapter 7. This is exactly why a reference-free
 metric is never fully self-validating.)

@@ -16,6 +16,10 @@
  *   href     — https URL of the page, which must be in the guide's evidence
  *              ledger.
  *   accessed — true when the page carries no date and asOf is the access date.
+ *   reminder — 'recruiter' (default) for a company's hiring rules: tells the
+ *              reader to confirm the rules with the recruiter. 'source' for any
+ *              other perishable fact (a benchmark, a product, a price): tells the
+ *              reader to check the linked source for the current state.
  *
  * Usage:
  *   <DatedCallout asOf="2026-11-02" source="Jane Street blog" href="https://…">
@@ -30,9 +34,10 @@ interface Props {
   source: string;
   href: string;
   accessed?: boolean;
+  reminder?: 'recruiter' | 'source';
 }
 
-const { asOf, source, href, accessed = false } = Astro.props;
+const { asOf, source, href, accessed = false, reminder = 'recruiter' } = Astro.props;
 const where = `<DatedCallout> in ${Astro.url.pathname}`;
 
 if (typeof asOf !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(asOf)) {
@@ -51,6 +56,9 @@ if (typeof source !== 'string' || source.trim() === '') {
 if (typeof href !== 'string' || !/^https:\/\/[^\s]+$/.test(href)) {
   throw new Error(`${where}: href must be an https URL, got ${JSON.stringify(href)}`);
 }
+if (reminder !== 'recruiter' && reminder !== 'source') {
+  throw new Error(`${where}: reminder must be 'recruiter' or 'source', got ${JSON.stringify(reminder)}`);
+}
 
 const shown = date.toLocaleDateString('en-GB', {
   day: 'numeric',
@@ -67,6 +75,7 @@ const label = accessed ? 'Accessed' : 'As of';
   data-as-of={asOf}
   data-accessed={accessed ? 'true' : undefined}
   data-source-href={href}
+  data-reminder={reminder}
 >
   <p class="callout-title dated-meta">
     {label} <time datetime={asOf}>{shown}</time> ·
@@ -74,8 +83,9 @@ const label = accessed ? 'Accessed' : 'As of';
   </p>
   <div class="callout-body"><slot /></div>
   <p class="dated-reminder">
-    Company rules change and can differ by team and by round. Confirm the current rules with
-    your recruiter.
+    {reminder === 'recruiter'
+      ? 'Company rules change and can differ by team and by round. Confirm the current rules with your recruiter.'
+      : 'This can change after the date above. Check the linked source for the current state.'}
   </p>
 </aside>
 

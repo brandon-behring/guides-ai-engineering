@@ -21,7 +21,7 @@ claims:
   - id: claim_swebv_flawed_tests
     text: "OpenAI's audit found at least 59.4% of the audited SWE-bench Verified problems have flawed test cases."
     family: benchmarks c1
-    chapters: [evaluation/08-benchmark-literacy]
+    chapters: [evaluation/08-benchmark-literacy, evaluation/06-reference-based-vs-free]
     evidence:
       - url: https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/
         excerpt: "at least 59.4% of the audited problems have flawed test cases"
@@ -467,4 +467,423 @@ claims:
         excerpt: "participants who trusted the AI less and engaged more with the language and format of their prompts"
         occurrence: 1
         source_type: paper
+        source_quality: primary
+  # --- Ch 4: calibration ---
+  - id: claim_eval_temperature_scaling
+    text: "Guo et al. (2017) found modern neural networks poorly calibrated and, on image and document classification datasets, found temperature scaling (a single-parameter variant of Platt scaling) surprisingly effective on most datasets."
+    family: calibration
+    chapters: [evaluation/04-calibration-reliability]
+    evidence:
+      - url: https://arxiv.org/abs/1706.04599
+        excerpt: "We discover that modern neural networks, unlike those from a decade ago, are poorly calibrated."
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/1706.04599
+        excerpt: "temperature scaling -- a single-parameter variant of Platt Scaling -- is surprisingly effective at calibrating predictions"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+  # --- Ch 6: reference metrics, verifiers ---
+  - id: claim_eval_neural_mt_metrics
+    text: "The WMT22 Metrics Shared Task (English-German, English-Russian, Chinese-English) found neural learned metrics superior and overlap metrics such as BLEU and chrF poorly correlated with human ratings; COMET is one such learned metric."
+    family: reference-metrics
+    chapters: [evaluation/06-reference-based-vs-free]
+    evidence:
+      - url: https://aclanthology.org/2022.wmt-1.2/
+        excerpt: "The results demonstrate the superiority of neural-based learned metrics and demonstrate again that overlap metrics like Bleu, spBleu or chrf correlate poorly with human ratings."
+        occurrence: 1
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2009.09025
+        excerpt: "obtains new state-of-the-art levels of correlation with human judgements"
+        occurrence: 4
+        source_type: paper
+        source_quality: primary
+  - id: claim_eval_self_preference
+    text: "Self-preference bias: an LLM evaluator scores its own outputs higher than others' outputs while human annotators judge them of equal quality."
+    family: llm-judge
+    chapters: [evaluation/06-reference-based-vs-free, evaluation/07-llm-as-judge]
+    evidence:
+      - url: https://arxiv.org/abs/2404.13076
+        excerpt: "where an LLM evaluator scores its own outputs higher than"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2404.13076
+        excerpt: "while human annotators consider them of equal quality"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+  # --- Ch 7: LLM-as-judge ---
+  - id: claim_eval_judge_biases
+    text: "LLM judges show position, verbosity and self-enhancement biases, and a judge's ranking of two responses can be changed by swapping their order."
+    family: llm-judge
+    chapters: [evaluation/07-llm-as-judge]
+    evidence:
+      - url: https://arxiv.org/abs/2306.05685
+        excerpt: "We examine the usage and limitations of LLM-as-a-judge, including position, verbosity, and self-enhancement biases"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2305.17926
+        excerpt: "the quality ranking of candidate responses can be easily hacked by simply altering their order of appearance in the context"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+  - id: claim_eval_position_swap
+    text: "Balanced position calibration aggregates a judge's results across answer orders to set the final score."
+    family: llm-judge
+    chapters: [evaluation/07-llm-as-judge]
+    evidence:
+      - url: https://arxiv.org/abs/2305.17926
+        excerpt: "Balanced Position Calibration, which aggregates results across various orders to determine the final score"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+  - id: claim_eval_length_control
+    text: "A preference for longer outputs persists in automated evaluators; length control improves a judged metric's robustness to verbosity manipulation without removing the judge's other biases."
+    family: llm-judge
+    chapters: [evaluation/07-llm-as-judge]
+    evidence:
+      - url: https://arxiv.org/abs/2404.04475
+        excerpt: "Even simple, known confounders such as preference for longer outputs remain in existing automated evaluation metrics."
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2404.04475
+        excerpt: "Length-controlling not only improves the robustness of the metric to manipulations in model verbosity"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+  # --- Ch 8: the benchmark table ---
+  - id: claim_eval_mmlu_scope
+    text: "MMLU tests multitask accuracy over 57 tasks, from elementary mathematics to law."
+    family: benchmarks
+    chapters: [evaluation/08-benchmark-literacy]
+    evidence:
+      - url: https://arxiv.org/abs/2009.03300
+        excerpt: "The test covers 57 tasks including elementary mathematics, US history, computer science, law, and more."
+        occurrence: 4
+        source_type: paper
+        source_quality: primary
+  - id: claim_eval_mmlu_label_errors
+    text: "A re-annotation of MMLU estimated that 6.49% of its questions contain errors, and found errors in 57% of the analysed Virology questions."
+    family: benchmarks
+    chapters: [evaluation/08-benchmark-literacy]
+    evidence:
+      - url: https://arxiv.org/abs/2406.04127
+        excerpt: "We estimate that 6.49% of MMLU questions contain errors."
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2406.04127
+        excerpt: "we find that 57% of the analysed questions in the Virology subset contain errors"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+  - id: claim_eval_mmlu_saturated
+    text: "The authors of Humanity's Last Exam (first posted January 2025) built it because benchmarks are not keeping pace in difficulty: LLMs exceed 90% accuracy on popular benchmarks such as MMLU."
+    family: benchmarks saturation
+    chapters: [evaluation/08-benchmark-literacy]
+    evidence:
+      - url: https://arxiv.org/abs/2501.14249
+        excerpt: "benchmarks are not keeping pace in difficulty"
+        occurrence: 4
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2501.14249
+        excerpt: "LLMs now achieve over 90\\% accuracy on popular benchmarks like MMLU"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+  - id: claim_eval_hle_scope
+    text: "Humanity's Last Exam has 2,500 questions across dozens of subjects."
+    family: benchmarks
+    chapters: [evaluation/08-benchmark-literacy]
+    evidence:
+      - url: https://arxiv.org/abs/2501.14249
+        excerpt: "HLE consists of 2,500 questions across dozens of subjects, including mathematics, humanities, and the natural sciences."
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+  - id: claim_eval_gpqa_scope
+    text: "GPQA is 448 expert-written multiple-choice questions in biology, physics and chemistry, with a stricter Diamond subset selected by expert agreement and non-expert failure."
+    family: benchmarks
+    chapters: [evaluation/08-benchmark-literacy]
+    evidence:
+      - url: https://arxiv.org/abs/2311.12022
+        excerpt: "a challenging dataset of 448 multiple-choice questions written by domain experts in biology, physics, and chemistry"
+        occurrence: 4
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/pdf/2311.12022
+        excerpt: "Include this Q in the DIAMOND set because"
+        occurrence: 1
+        source_type: paper
+        source_quality: primary
+  - id: claim_eval_humaneval_scope
+    text: "HumanEval measures functional correctness of programs synthesized from docstrings, on 164 original programming problems with unit tests."
+    family: benchmarks
+    chapters: [evaluation/08-benchmark-literacy]
+    evidence:
+      - url: https://arxiv.org/abs/2107.03374
+        excerpt: "On HumanEval, a new evaluation set we release to measure functional correctness for synthesizing programs from docstrings"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/pdf/2107.03374
+        excerpt: "164originalprogrammingproblems"
+        occurrence: 1
+        source_type: paper
+        source_quality: primary
+  - id: claim_eval_paraphrase_contamination
+    text: "String-matching decontamination misses paraphrased or translated test items, and one study found 8-18% of HumanEval overlapping two public pre-training sets."
+    family: benchmarks contamination
+    chapters: [evaluation/05-data-integrity, evaluation/08-benchmark-literacy]
+    evidence:
+      - url: https://arxiv.org/abs/2311.04850
+        excerpt: "simple variations of test data (e.g., paraphrasing, translation) can easily bypass these decontamination measures"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2311.04850
+        excerpt: "we identified that 8-18\\% of the HumanEval benchmark overlaps"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+  - id: claim_eval_swebench_scope
+    text: "SWE-bench gives a model a codebase and a real GitHub issue and asks it to edit the codebase to resolve the issue; the original set has 2,294 problems from 12 Python repositories."
+    family: benchmarks
+    chapters: [evaluation/08-benchmark-literacy]
+    evidence:
+      - url: https://arxiv.org/abs/2310.06770
+        excerpt: "Given a codebase along with a description of an issue to be resolved, a language model is tasked with editing the codebase to address the issue."
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2310.06770
+        excerpt: "software engineering problems drawn from real GitHub issues and corresponding pull requests across"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+  - id: claim_eval_swebv_contaminated
+    text: "OpenAI's February 2026 post says SWE-bench Verified is increasingly contaminated."
+    family: benchmarks c1
+    chapters: [evaluation/08-benchmark-literacy]
+    evidence:
+      - url: https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/
+        excerpt: "SWE-bench Verified is increasingly contaminated."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+  - id: claim_eval_terminal_bench
+    text: "Terminal-Bench 2.0 is 89 hard tasks in terminal environments, each with its own environment, a human-written solution and tests for verification."
+    family: benchmarks agents
+    chapters: [evaluation/08-benchmark-literacy]
+    evidence:
+      - url: https://arxiv.org/abs/2601.11868
+        excerpt: "a carefully curated hard benchmark composed of 89 tasks in computer terminal environments inspired by problems from real workflows"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2601.11868
+        excerpt: "Each task features a unique environment, human-written solution, and comprehensive tests for verification."
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+  - id: claim_eval_tau2_dual_control
+    text: "tau2-bench tests agents in a dual-control environment where agent and simulated user both act with tools, and agents score markedly lower there than when the user does not act."
+    family: benchmarks agents
+    chapters: [evaluation/08-benchmark-literacy]
+    evidence:
+      - url: https://arxiv.org/abs/2506.07982
+        excerpt: "where both agent and user make use of tools to act in a shared, dynamic environment"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2506.07982
+        excerpt: "our experiments show significant performance drops when agents shift from no-user to dual-control"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+  - id: claim_eval_osworld_scope
+    text: "OSWorld is 369 computer tasks in real web and desktop applications, each checked by a custom execution-based evaluation script."
+    family: benchmarks agents
+    chapters: [evaluation/08-benchmark-literacy]
+    evidence:
+      - url: https://arxiv.org/abs/2404.07972
+        excerpt: "we create a benchmark of 369 computer tasks involving real web and desktop apps in open domains, OS file I/O, and workflows spanning multiple applications"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2404.07972
+        excerpt: "a custom execution-based evaluation script for reliable, reproducible evaluation"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+  - id: claim_eval_gdpval_scope
+    text: "GDPval covers work activities of 44 occupations across 9 sectors of US GDP; a gold subset of 220 tasks is open-sourced."
+    family: benchmarks
+    chapters: [evaluation/08-benchmark-literacy]
+    evidence:
+      - url: https://arxiv.org/abs/2510.04374
+        excerpt: "GDPval covers the majority of U.S. Bureau of Labor Statistics Work Activities for 44 occupations across the top 9 sectors contributing to U.S. GDP"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2510.04374
+        excerpt: "we open-source a gold subset of 220 tasks"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+  - id: claim_eval_arena_bradley_terry
+    text: "Chatbot Arena ranks models from crowdsourced pairwise votes using Bradley-Terry coefficients; earlier versions of its interface reported Elo scores, which it replaced because BT coefficients are better for statistical estimation."
+    family: benchmarks preference
+    chapters: [evaluation/08-benchmark-literacy]
+    evidence:
+      - url: https://arxiv.org/abs/2403.04132
+        excerpt: "Our methodology employs a pairwise comparison approach and leverages input from a diverse user base through crowdsourcing."
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/html/2403.04132
+        excerpt: "A standard score function in this setting is the vector of Bradley-Terry (BT) coefficients"
+        occurrence: 1
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/html/2403.04132
+        excerpt: "previous evolutions of our online interface have reported different ranking scores, such as the Elo score"
+        occurrence: 1
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/html/2403.04132
+        excerpt: "We made this change because the BT coefficients are better for the purpose of statistical estimation."
+        occurrence: 1
+        source_type: paper
+        source_quality: primary
+  - id: claim_eval_arena_renamed
+    text: "The platform previously known as Chatbot Arena now calls itself Arena, formerly LMArena."
+    family: benchmarks preference
+    chapters: [evaluation/08-benchmark-literacy]
+    evidence:
+      - url: https://lmarena.ai/about
+        excerpt: "Arena (formerly LMArena)"
+        occurrence: 1
+        source_type: leaderboard
+        source_quality: official
+      - url: https://lmarena.ai/about
+        excerpt: "The platform, previously known as Chatbot Arena"
+        occurrence: 1
+        source_type: leaderboard
+        source_quality: official
+  - id: claim_eval_mtbench
+    text: "MT-bench is a multi-turn question set introduced with the paper that examined LLM-as-a-judge biases."
+    family: benchmarks llm-judge
+    chapters: [evaluation/08-benchmark-literacy]
+    evidence:
+      - url: https://arxiv.org/abs/2306.05685
+        excerpt: "MT-bench, a multi-turn question set"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+  - id: claim_eval_helm_scope
+    text: "HELM measures 7 metrics, including calibration, robustness and fairness, for each of 16 core scenarios."
+    family: benchmarks
+    chapters: [evaluation/08-benchmark-literacy]
+    evidence:
+      - url: https://arxiv.org/abs/2211.09110
+        excerpt: "We measure 7 metrics (accuracy, calibration, robustness, fairness, bias, toxicity, and efficiency) for each of 16 core scenarios"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+  - id: claim_eval_livebench
+    text: "LiveBench is designed to resist test-set contamination with frequently updated questions from recent sources, added and updated monthly, and scored against objective ground truth."
+    family: benchmarks contamination
+    chapters: [evaluation/05-data-integrity, evaluation/08-benchmark-literacy]
+    evidence:
+      - url: https://arxiv.org/abs/2406.19314
+        excerpt: "designed to be resistant to both test set contamination and the pitfalls of LLM judging and human crowdsourcing"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2406.19314
+        excerpt: "contains frequently-updated questions from recent information sources"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2406.19314
+        excerpt: "Questions are added and updated on a monthly basis"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2406.19314
+        excerpt: "scores answers automatically according to objective ground-truth values"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+  - id: claim_eval_goodhart_original
+    text: "Goodhart's law as originally formulated: any observed statistical regularity will tend to collapse once pressure is placed upon it for control purposes (quoted by Manheim and Garrabrant, 2018)."
+    family: benchmarks goodhart
+    chapters: [evaluation/08-benchmark-literacy]
+    evidence:
+      - url: https://arxiv.org/html/1803.04585
+        excerpt: "any observed statistical regularity will tend to collapse once pressure is placed upon it for control purposes."
+        occurrence: 1
+        source_type: paper
+        source_quality: secondary
+  # --- Ch 9: hallucination terms ---
+  - id: claim_eval_intrinsic_extrinsic
+    text: "In the hallucination literature, an intrinsic hallucination contradicts the source content and an extrinsic hallucination cannot be verified from it; both compare output to its source."
+    family: rag-eval hallucination
+    chapters: [evaluation/09-rag-evaluation]
+    evidence:
+      - url: https://arxiv.org/html/2202.03629
+        excerpt: "The generated output that contradicts the source content."
+        occurrence: 1
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/html/2202.03629
+        excerpt: "The generated output that cannot be verified from the source content"
+        occurrence: 1
+        source_type: paper
+        source_quality: primary
+  # --- Ch 10: agent metrics ---
+  - id: claim_eval_pass_estimators
+    text: "pass@k is the chance that at least one of k i.i.d. trials succeeds and pass^k the chance that all k succeed, averaged across tasks; from n trials with c successes both have unbiased estimators."
+    family: agent-eval
+    chapters: [evaluation/10-agentic-task-eval]
+    evidence:
+      - url: https://arxiv.org/html/2406.12045
+        excerpt: "the community has defined the pass@k (pass at k) metric as the chance that at least one out of"
+        occurrence: 1
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/html/2406.12045
+        excerpt: "pass^k (pass hat k), defined as the chance that <span id=\"S3.p7.1.4\" class=\"ltx_text ltx_font_italic\">all"
+        occurrence: 1
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/html/2406.12045
+        excerpt: "task trials are successful, averaged across tasks"
+        occurrence: 1
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/html/2406.12045
+        excerpt: "unbiased estimates for pass^k and pass@k would be"
+        occurrence: 1
+        source_type: paper
+        source_quality: primary
+  - id: claim_eval_canary_strings
+    text: "BIG-bench files carry a canary GUID so that researchers can filter its tasks out of training data; the string also makes it possible to probe whether a model trained on them, from the probability the model assigns to it."
+    family: benchmarks contamination
+    chapters: [evaluation/05-data-integrity]
+    evidence:
+      - url: https://raw.githubusercontent.com/google/BIG-bench/main/bigbench/benchmark_tasks/training_on_test_set/README.md
+        excerpt: "The purpose of this canary string is to allow researchers to better filter BIG-bench tasks\nout of the training data for large language models."
+        source_type: benchmark
+        source_quality: primary
+      - url: https://raw.githubusercontent.com/google/BIG-bench/main/bigbench/benchmark_tasks/training_on_test_set/README.md
+        excerpt: "This canary string also makes it possible to probe whether a language model was trained on BIG-bench tasks,\nby evaluating the probability the model assigns to the canary string."
+        source_type: benchmark
         source_quality: primary

@@ -5,7 +5,8 @@ part: 1
 chapter: 12
 description: "The interview question this whole guide was for: 'design an evaluation strategy for this system.' A framework that is just the guide in order — clarify the use, choose metrics, protect the data, quantify uncertainty, decompose the pipeline, and monitor in production — with the four-dimension rubric as the scorecard you're graded on."
 freshness: literature-survey
-last_verified: 2026-06-08
+volatility: stable-principle
+last_verified: 2026-12-07
 tags: [evaluation, system-design, capstone, rubric]
 sources: []
 draft: false
@@ -15,19 +16,20 @@ ordering: problem-first
 commitment: long-lived
 paradigms: [default]
 research_debt_addressed: |
-  The hardest AI-engineering interview question is open-ended: "design an evaluation
-  strategy for X." Candidates jump to metrics without clarifying, or list techniques
+  An open-ended interview question — "design an evaluation strategy for X" — needs a
+  structure. Weak answers jump to metrics without clarifying, or list techniques
   without a structure. This capstone gives a sequencing framework (the guide in
   order), a worked mock, a diagnose-the-gap drill, and makes the four-dimension rubric
   — the spine of the whole guide — the explicit scorecard.
 task_classes: [eval-system-design, rubric-self-assessment]
 companion_modules: [mini-eval]
 provenance:
-  ai_tools: ["Claude Opus 4.8 (Anthropic)"]
+  ai_tools: ["Claude Opus 4.8 (Anthropic)", "Claude Opus 5.5 (Anthropic)"]
   audit_history:
     - date: 2026-06-08
       type: authored
       file: src/content/evaluation/12-eval-strategy-capstone.mdx
+    - { date: 2026-12-07, type: corrected, file: src/content/evaluation/12-eval-strategy-capstone.mdx }
   citation_backstop: manual
 los:
   - id: EVAL-12.1
@@ -73,8 +75,8 @@ flailing ones.
 Predict: before you name a single metric, what's the *first thing* you say?
 
 <Pitfall title="Jumping to metrics without clarifying">
-A very common interview rejection reason is jumping straight to a solution
-without clarifying the problem. "I'd use F1 and an LLM judge" — before asking what the
+Jumping to a solution before clarifying the problem is a weak signal. "I'd use F1
+and an LLM judge" — before asking what the
 system does, how its output is used, and what failure is feared — signals the exact
 gap this guide trained out of you. Clarify first.
 </Pitfall>
@@ -99,10 +101,9 @@ Every chapter is a step in the strategy. Walk them in order and you've designed 
    cost/latency — because offline is a gate, not a guarantee.
 
 <NoteBox title="Say the structure out loud">
-In an interview, *narrating the framework* is half the score: "First I'd pin down how
-the output is used, then choose metrics from that, then talk data integrity, then
-production." It shows judgment and trade-off awareness before any technique — the two
-dimensions candidates most often miss.
+In an interview, *narrate the framework*: "First I'd pin down how the output is used,
+then choose metrics from that, then talk data integrity, then production." It shows
+judgment and trade-off awareness before any technique.
 </NoteBox>
 
 ## A worked mock {/* the synthesis */}
@@ -156,13 +157,12 @@ eval-design answer is *scored*. Self-assess your mock against them:
 - **Trade-off Awareness** — did you reason from *use* and error cost, weigh offline vs
   online, cheap-exact vs flexible-biased, quality vs cost?
 - **Evaluation Rigor** — CIs, paired comparison, data integrity, decomposition,
-  monitoring — or a bare point estimate? This is the dimension candidates most often
-  miss and interviewers most weight.
+  monitoring — or a bare point estimate?
 - **Communication** — did you narrate a structure and land a crisp one-liner, or list
   techniques?
 
-A strong answer scores high on all four; a very common failure is high Technical
-Correctness with low Rigor and Communication — knowing metrics but not *how to use
+A strong answer scores high on all four; a typical weak answer is high on Technical
+Correctness and low on Rigor and Communication — knowing metrics but not *how to use
 them* or *how to say it*.
 
 <Practice id="capstone-design-practice" difficulty={3}>
@@ -204,8 +204,8 @@ The rubric applies to the *design answer itself*:
 ## Where to go next
 
 You now have a complete mental model and a hand-built `mini_eval` that implements its
-core. The bridges from here: **`eval-toolkit` / RAGAS / trec_eval / sklearn** for the
-production versions of what you built; and the rest of the series — **LLM application
+core. The bridges from here: **production evaluation libraries** (metric suites,
+retrieval scorers, RAG-eval frameworks) for the production versions of what you built; and the rest of the series — **LLM application
 engineering**, **production AI systems** — where evaluation stops being a chapter and
 becomes the thing that keeps everything else honest. You built the evaluator; now you
 can explain it cold, and design one for any system you're handed.

@@ -45,6 +45,8 @@ from .retrieval import (
 from .agent import (
     pass_at_k,
     mean_pass_at_k,
+    pass_hat_k,
+    mean_pass_hat_k,
 )
 from .judge import (
     Response,
@@ -78,6 +80,8 @@ __all__ = [
     "ndcg_at_k",
     "pass_at_k",
     "mean_pass_at_k",
+    "pass_hat_k",
+    "mean_pass_hat_k",
     "Response",
     "PairwiseJudge",
     "position_flip_rate",

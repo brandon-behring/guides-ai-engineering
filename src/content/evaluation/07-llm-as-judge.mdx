@@ -3,11 +3,16 @@ title: "LLM-as-judge and its biases"
 slug: llm-as-judge
 part: 1
 chapter: 7
-description: "Using a strong model to grade another model's outputs is the workhorse of modern evaluation — and it is biased in predictable, demonstrable ways. Position, verbosity, and self-preference bias, why they happen, and the swap-and-aggregate mitigation, built in mini_eval with no live model."
+description: "Using a strong model to grade another model's outputs is a common, scalable way to grade open-ended output — and it is biased in predictable, demonstrable ways. Position, verbosity, and self-preference bias, why they happen, and the swap-and-aggregate mitigation, built in mini_eval with no live model."
 freshness: literature-survey
-last_verified: 2026-06-03
+volatility: stable-principle
+last_verified: 2026-12-07
 tags: [evaluation, llm-as-judge, bias, mitigation]
-sources: []
+sources:
+  - { tier: T1, url: "https://arxiv.org/abs/2306.05685", label: "Zheng et al. — Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena (arXiv 2023)" }
+  - { tier: T1, url: "https://arxiv.org/abs/2305.17926", label: "Wang et al. — Large Language Models are not Fair Evaluators (arXiv 2023)" }
+  - { tier: T1, url: "https://arxiv.org/abs/2404.04475", label: "Dubois et al. — Length-Controlled AlpacaEval: A Simple Way to Debias Automatic Evaluators (arXiv 2024)" }
+  - { tier: T1, url: "https://arxiv.org/abs/2404.13076", label: "Panickssery et al. — LLM Evaluators Recognize and Favor Their Own Generations (arXiv 2024)" }
 draft: false
 mode: tutorial
 target: transfer
@@ -23,11 +28,12 @@ research_debt_addressed: |
 task_classes: [judge-design, bias-mitigation]
 companion_modules: [mini-eval]
 provenance:
-  ai_tools: ["Claude Opus 4.8 (Anthropic)"]
+  ai_tools: ["Claude Opus 4.8 (Anthropic)", "Claude Opus 5.5 (Anthropic)"]
   audit_history:
     - date: 2026-06-03
       type: authored
       file: src/content/evaluation/07-llm-as-judge.mdx
+    - { date: 2026-12-07, type: corrected, file: src/content/evaluation/07-llm-as-judge.mdx }
   citation_backstop: manual
 los:
   - id: EVAL-7.1
@@ -62,7 +68,7 @@ import judgeData from '../../data/judge_demo.json';
 - A debiasing protocol you can defend, and the failure it *still* can't catch.
 </YouWillLearn>
 
-## "GPT says it's 95% good"
+## "The judge says it's 95% good"
 
 You ship a feature and evaluate it by asking a strong model to grade your model's
 answers on a 1–5 rubric. It reports a mean of 4.6. In the interview, the follow-up
@@ -73,10 +79,11 @@ wrong, **before** the model's actual answer quality even enters.
 
 <Pitfall title="A judge is a model, so it has model biases">
 An LLM judge is not an oracle; it is another forward pass with its own
-preferences. The well-documented ones: it tends to prefer whichever answer it
-sees **first** (position bias), the **longer** answer (verbosity bias), and
-answers written in its **own** family's style (self-preference). None of these
-track quality — and all of them are easy to provoke and easy to measure.
+preferences. The documented ones: its verdict can change when you swap the order
+of the two answers (position bias; which slot it favors depends on the judge), it
+tends to prefer the **longer** answer (verbosity bias), and it can score its **own**
+outputs above others' that human annotators rate as equal (self-preference). None
+of these track quality — and all of them are easy to provoke and easy to measure.
 </Pitfall>
 
 ## How a pairwise judge works {/* anchor: judge-how-it-works */}
@@ -106,7 +113,7 @@ behavior, you can measure and mitigate it.
 | --- | --- | --- | --- |
 | **Position** | prefers the first (or last) answer | swap A/B order → verdict flips | judge **both** orders, only count order-independent wins |
 | **Verbosity** | prefers the longer answer | reward length → worse-but-longer wins | length-control the rubric; penalize unsupported length |
-| **Self-preference** | prefers its own style | judge ≈ generator family | use a *different* judge model; anchor to human labels |
+| **Self-preference** | prefers its own outputs | judge = generator model | use a *different* judge model; anchor to human labels |
 
 ## Watch it flip {/* anchor: judge-position-bias */}
 
@@ -126,9 +133,10 @@ turning the silent wrong answer into an honest "tie" you can route to a human.
 {/* anchor: judge-mitigation */}
 
 <NoteBox title="The mitigation has a ceiling">
-Order-swap + agreement kills *position* bias and length-control dents *verbosity*
-bias. Neither touches **self-preference** (a judge from the same family as the
-generator) or a judge that is simply wrong about the domain. That's why the
+Judging both orders and requiring agreement neutralizes *order-driven* wins — they
+become ties — though the judge keeps its preference; length control reduces how far
+*verbosity* can move the score. Neither touches **self-preference** (a judge grading
+its own model's outputs) or a judge that is simply wrong about the domain. That's why the
 strongest answer pairs an LLM judge with a small **human-labeled anchor set** and
 reports judge–human agreement — the subject of the stretch problem below.
 </NoteBox>
@@ -147,7 +155,7 @@ two biases that could produce this and one change to test each.
 - **Position/anchoring on the reference** — if the reference is always shown in a
   fixed slot, its phrasing anchors the judge. Test: randomize which answer is
   presented first and measure the flip rate. (Self-preference is also live if the
-  judge and baseline share a model family.)
+  judge is the same model as the baseline, and worth checking if it shares a family.)
 </details>
 </Practice>
 
@@ -159,8 +167,8 @@ two biases that could produce this and one change to test each.
   the cost of these biases, and when a smaller human-labeled set is worth more.
 - **Evaluation Rigor** — you don't stop at "use a judge"; you give the **flip-rate
   diagnostic**, the **swap-and-aggregate** mitigation, *and* a **monitoring** plan
-  (judge–human agreement over time). This is the exact gap the rubric weights
-  most: naming the tool but missing the bias-mitigation is the classic miss.
+  (judge–human agreement over time). Naming the tool without the bias mitigation
+  leaves the answer incomplete.
 - **Communication** — a crisp protocol ("swap order, require agreement, anchor to
   50 human labels, alert if agreement drops below 0.8") beats a paragraph of caveats.
 

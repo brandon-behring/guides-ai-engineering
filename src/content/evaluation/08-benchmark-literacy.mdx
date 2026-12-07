@@ -3,11 +3,34 @@ title: "Benchmark literacy"
 slug: benchmark-literacy
 part: 1
 chapter: 8
-description: "MMLU, GPQA, HumanEval, SWE-bench, GAIA, Chatbot Arena, HELM, LiveBench — what each actually measures, and the three threats that turn a headline score into a lie: saturation, contamination, and construct validity. How to read a leaderboard like an engineer, not a marketer."
+description: "Knowledge, reasoning, code, agentic and preference benchmarks — what each kind actually measures, and the three threats that turn a headline score into a lie: saturation, contamination, and construct validity. Why benchmarks churn, and how to read a leaderboard like an engineer, not a marketer."
 freshness: literature-survey
-last_verified: 2026-06-08
+volatility: architectural-pattern
+last_verified: 2026-12-07
 tags: [evaluation, benchmarks, contamination, leaderboards]
-sources: []
+sources:
+  - { tier: T1, url: "https://arxiv.org/abs/2009.03300", label: "Hendrycks et al. — Measuring Massive Multitask Language Understanding (arXiv 2020)" }
+  - { tier: T1, url: "https://arxiv.org/abs/2406.04127", label: "Gema et al. — Are We Done with MMLU? (arXiv 2024)" }
+  - { tier: T1, url: "https://arxiv.org/abs/2501.14249", label: "Phan et al. — Humanity's Last Exam (arXiv 2025, rev. 2026-10-19)" }
+  - { tier: T1, url: "https://arxiv.org/abs/2311.12022", label: "Rein et al. — GPQA: A Graduate-Level Google-Proof Q&A Benchmark (arXiv 2023)" }
+  - { tier: T1, url: "https://arxiv.org/pdf/2311.12022", label: "Rein et al. — GPQA, full text (arXiv 2023)" }
+  - { tier: T1, url: "https://arxiv.org/abs/2107.03374", label: "Chen et al. — Evaluating Large Language Models Trained on Code (arXiv 2021)" }
+  - { tier: T1, url: "https://arxiv.org/pdf/2107.03374", label: "Chen et al. — Evaluating Large Language Models Trained on Code, full text (arXiv 2021)" }
+  - { tier: T1, url: "https://arxiv.org/abs/2311.04850", label: "Yang et al. — Rethinking Benchmark and Contamination for Language Models with Rephrased Samples (arXiv 2023)" }
+  - { tier: T1, url: "https://arxiv.org/abs/2310.06770", label: "Jimenez et al. — SWE-bench: Can Language Models Resolve Real-World GitHub Issues? (arXiv 2023)" }
+  - { tier: T1, url: "https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/", label: "OpenAI — Why SWE-bench Verified no longer measures frontier coding capabilities (2026-02-23)" }
+  - { tier: T1, url: "https://arxiv.org/abs/2610.24206", label: "Dan et al. — SWE-Bench Pro V2: A Cleaner, Harder-to-Game Coding Benchmark (arXiv 2026, rev. 2026-11-11)" }
+  - { tier: T1, url: "https://arxiv.org/abs/2601.11868", label: "Merrill et al. — Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces (arXiv 2026)" }
+  - { tier: T1, url: "https://arxiv.org/abs/2506.07982", label: "Barres et al. — τ²-Bench: Evaluating Conversational Agents in a Dual-Control Environment (arXiv 2025)" }
+  - { tier: T1, url: "https://arxiv.org/abs/2404.07972", label: "Xie et al. — OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments (arXiv 2024)" }
+  - { tier: T1, url: "https://arxiv.org/abs/2510.04374", label: "Patwardhan et al. — GDPval: Evaluating AI Model Performance on Real-World Economically Valuable Tasks (arXiv 2025)" }
+  - { tier: T1, url: "https://arxiv.org/abs/2403.04132", label: "Chiang et al. — Chatbot Arena: An Open Platform for Evaluating LLMs by Human Preference (arXiv 2024)" }
+  - { tier: T1, url: "https://arxiv.org/html/2403.04132", label: "Chiang et al. — Chatbot Arena, full text (arXiv 2024)" }
+  - { tier: T1, url: "https://lmarena.ai/about", label: "Arena — About Us (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://arxiv.org/abs/2306.05685", label: "Zheng et al. — Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena (arXiv 2023)" }
+  - { tier: T1, url: "https://arxiv.org/abs/2211.09110", label: "Liang et al. — Holistic Evaluation of Language Models (arXiv 2022)" }
+  - { tier: T1, url: "https://arxiv.org/abs/2406.19314", label: "White et al. — LiveBench: A Challenging, Contamination-Limited LLM Benchmark (arXiv 2024, rev. 2025-04-18)" }
+  - { tier: T2, url: "https://arxiv.org/html/1803.04585", label: "Manheim and Garrabrant — Categorizing Variants of Goodhart's Law (arXiv 2018), quoting Goodhart's original formulation" }
 draft: false
 mode: tutorial
 target: transfer
@@ -22,21 +45,22 @@ research_debt_addressed: |
   This chapter maps the landscape and drills the three threats.
 task_classes: [benchmark-selection, claim-critique]
 provenance:
-  ai_tools: ["Claude Opus 4.8 (Anthropic)"]
+  ai_tools: ["Claude Opus 4.8 (Anthropic)", "Claude Opus 5.5 (Anthropic)"]
   audit_history:
     - date: 2026-06-08
       type: authored
       file: src/content/evaluation/08-benchmark-literacy.mdx
+    - { date: 2026-12-07, type: corrected, file: src/content/evaluation/08-benchmark-literacy.mdx }
   citation_backstop: manual
 los:
   - id: EVAL-8.1
     bloom: explain
-    statement: "Map the major LLM benchmarks to what they measure (knowledge, reasoning, code, agentic, preference) and distinguish a benchmark from a capability."
+    statement: "Map a benchmark to the capability family it measures (knowledge, reasoning, code, agentic, preference) and distinguish a benchmark from a capability."
     anchor: bench-landscape
     threshold: true
   - id: EVAL-8.2
     bloom: analyze
-    statement: "Diagnose the three threats to a benchmark claim — saturation, contamination, and construct validity."
+    statement: "Diagnose the three threats to a benchmark claim — saturation, contamination, and construct validity — and explain why they make benchmarks churn."
     anchor: bench-threats
     threshold: true
   - id: EVAL-8.3
@@ -50,20 +74,21 @@ import YouWillLearn from '@brandon_m_behring/book-scaffold-astro/components/YouW
 import Pitfall from '@brandon_m_behring/book-scaffold-astro/components/Pitfall.astro';
 import Practice from '@brandon_m_behring/book-scaffold-astro/components/Practice.astro';
 import NoteBox from '@brandon_m_behring/book-scaffold-astro/components/NoteBox.astro';
+import DatedCallout from '../../components/DatedCallout.astro';
 import ScenarioQuiz from '../../components/ScenarioQuiz.tsx';
 import benchmarkData from '../../data/benchmark_demo.json';
 
 # Benchmark literacy
 
 <YouWillLearn prerequisites="Chapter 3 (confidence intervals); Chapter 1 (what a metric measures).">
-- What the major benchmarks — **MMLU, GPQA, HumanEval, SWE-bench, GAIA, Arena, HELM, LiveBench** — actually measure.
-- The three threats that fake a score: **saturation, contamination, construct validity**.
+- What each family of benchmarks — **knowledge, reasoning, code, agentic, preference** — actually measures.
+- The three threats that fake a score — **saturation, contamination, construct validity** — and why they make benchmarks churn.
 - How to decide whether a leaderboard result should move *your* decision.
 </YouWillLearn>
 
 ## "It's #1 on the leaderboard"
 
-A new model tops MMLU and your feed is full of charts. A stakeholder forwards one:
+A new model tops a popular leaderboard and your feed is full of charts. A stakeholder forwards one:
 "This is the best model now — should we switch?" The junior answer is "yes, it's
 #1." The senior answer starts with three questions about the benchmark itself.
 
@@ -79,48 +104,93 @@ audit, not a property of the model.
 
 ## The landscape {/* anchor: bench-landscape */}
 
-A rough map of what the headline benchmarks probe:
+A map by capability family. Each row names a benchmark by its paper and says what
+the paper built; read the last column as the question to ask, not as a verdict on
+today's standings, which move:
 
-| Benchmark | Measures | Format | Watch out for |
+| Family | Benchmark | What it measures | Watch out for |
 | --- | --- | --- | --- |
-| **MMLU** | broad knowledge / exam reasoning | multiple choice | saturated; contaminated |
-| **GPQA** | hard graduate science reasoning | multiple choice | "Diamond" subset; small |
-| **HumanEval / MBPP** | function-level code | write-a-function | tiny; heavily contaminated |
-| **SWE-bench** | real repo bug-fixing | patch a GitHub issue | harder; closer to real work |
-| **GAIA / WebArena** | agentic, tool use, multi-step | task success | expensive; stochastic |
-| **Chatbot Arena** | human preference, head-to-head | Elo from votes | preference ≠ correctness |
-| **MT-Bench** | multi-turn quality | LLM-as-judge | judge biases (Chapter 7) |
-| **HELM** | holistic, many scenarios + metrics | battery | breadth over depth |
-| **LiveBench** | contamination-resistant, fresh | rotating, post-cutoff | newer; smaller community |
+| Knowledge | **MMLU** | multiple-choice questions over 57 subjects | saturated (top models above 90%); an estimated 6.49% of its questions contain errors |
+| Expert knowledge | **Humanity's Last Exam** | 2,500 questions across dozens of subjects, built because older sets saturated | a hard set saturates too: read any score with its date |
+| Science reasoning | **GPQA** | 448 expert-written multiple-choice questions in biology, physics and chemistry, with a stricter Diamond subset | small, so intervals are wide (Chapter 3) |
+| Code, function level | **HumanEval** | functional correctness on 164 original programming problems with unit tests | small and old; one study found 8–18% of it in two public pretraining sets |
+| Code, repository level | **SWE-bench** and its successors | edit a real codebase to resolve a GitHub issue | flawed tests and churn (below) |
+| Terminal tasks | **Terminal-Bench 2.0** | 89 hard terminal tasks, each with its own environment and tests | small: one task is worth more than a point |
+| Tool use with a user | **τ²-bench** | agent and simulated user both act with tools on a shared environment | one run hides inconsistency; ask for pass^k (Chapter 10) |
+| Computer use | **OSWorld** | 369 tasks in real desktop and web apps, each checked by an execution script | expensive and stochastic to run |
+| Professional work | **GDPval** | work activities of 44 occupations across 9 sectors of the US economy | only a 220-task gold subset is public |
+| Human preference | **Chatbot Arena** | crowdsourced pairwise votes, fitted with a Bradley–Terry model | preference ≠ correctness |
+| Multi-turn, judged | **MT-Bench** | a multi-turn question set graded by an LLM judge | judge biases (Chapter 7) |
+| Holistic battery | **HELM** | 7 metrics, from accuracy to calibration and fairness, on each of 16 core scenarios | breadth over depth |
+| Contamination-resistant | **LiveBench** | questions from recent sources, updated monthly, scored against ground truth | resistant only while it stays newer than the model |
+
+Two rows need care. Chatbot Arena does not rank by online Elo: its paper
+fits Bradley–Terry coefficients to the votes, and says the coefficients replaced the
+Elo scores of its earlier interface because they are better for statistical
+estimation. And MT-Bench came out of the paper that measured the judge biases of
+Chapter 7, and its LLM-judged scores carry those biases.
+
+<DatedCallout reminder="source" asOf="2026-12-07" accessed source="Arena" href="https://lmarena.ai/about">
+The platform that the Chatbot Arena paper describes now calls itself **Arena**
+("formerly LMArena"); its about page says it was "previously known as Chatbot Arena".
+</DatedCallout>
 
 The point isn't to memorize the table — it's to ask, for any claim, *which* of these
 a score comes from and whether that's the construct you care about. A coding agent
-for your monorepo cares about SWE-bench, not HumanEval; a chat product cares about
-Arena and your own preference data, not GPQA.
+for your monorepo is better served by repository-level tasks than by HumanEval, and
+best served by a held-out set of your own repo's issues; a chat product cares about
+preference data, ideally from its own users, far more than about GPQA.
 
 ## Three threats to a benchmark claim {/* anchor: bench-threats */}
 
-Almost every misleading leaderboard reduces to one of three:
+Check any leaderboard claim against three threats:
 
-1. **Saturation.** When top models cluster at 89–90%, the remaining gap is label
-   noise and ambiguous items. A "0.3-point SOTA" near the ceiling is noise dressed
-   as progress (Chapter 3's CI would show the bars overlapping). *Fix:* move to a
-   harder or fresher benchmark.
-2. **Contamination.** A public test set older than the training cutoff has probably
-   leaked into pretraining, so the score measures memorization. *Fix:* post-cutoff or
-   rotating sets (LiveBench), canary strings, or perturbed/paraphrased items — if the
-   score craters under paraphrase, it was memorized.
+1. **Saturation.** When top models cluster near a benchmark's ceiling, part of the
+   remaining gap is label noise and ambiguous items: a re-annotation of MMLU estimated
+   that 6.49% of its questions contain errors, and found errors in 57% of the Virology
+   questions it analysed. A "0.3-point SOTA" near the ceiling is noise dressed as
+   progress (Chapter 3's CI would show the bars overlapping). *Fix:* move to a harder
+   or fresher benchmark.
+2. **Contamination.** A public test set older than the training cutoff may have
+   leaked into pretraining — whole, or as paraphrases — so the score can measure
+   memorization. String-matching decontamination misses paraphrased and translated
+   copies; one study found 8–18% of HumanEval in two public pretraining sets. *Fix:*
+   post-cutoff or rotating sets (LiveBench), canary strings, or perturbed/paraphrased
+   items — if the score craters under paraphrase, it was memorized.
 3. **Construct validity.** The benchmark is clean and unsaturated but measures the
    *wrong thing* for your use — HumanEval puzzles vs your production codebase, exam
    trivia vs your domain. *Fix:* pick (or build) a benchmark whose tasks resemble
    yours; ultimately, your own eval set (Chapter 12).
 
+**Benchmarks churn, and the three threats are why.** A hard set saturates, leaks
+into training data, or turns out to have broken checks; then a repaired split or a
+harder successor replaces it, and the cycle starts again. Repository-level coding
+benchmarks went through all three:
+
+<DatedCallout reminder="source" asOf="2026-02-23" source="OpenAI" href="https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/">
+OpenAI stopped reporting **SWE-bench Verified** scores and recommended that other model
+developers stop too. Its audit found that at least 59.4% of the audited problems had
+flawed test cases, and it called the set increasingly contaminated.
+</DatedCallout>
+
+<DatedCallout reminder="source" asOf="2026-11-11" source="arXiv (SWE-Bench Pro V2 paper)" href="https://arxiv.org/abs/2610.24206">
+A successor churned in turn: **SWE-Bench Pro V2** repaired or retired 480 of its 731
+tasks. On the 642 V2 tasks, frontier agents resolve up to 99.4%, while a 51-task Hard
+split spreads systems from 52.9% to 98.0%.
+</DatedCallout>
+
+The lesson outlives every row of the table: a public score has a shelf life. Date it,
+ask how its tests were audited, and confirm it on a held-out set of your own tasks.
+
 <NoteBox title="Goodhart's law on a leaderboard">
-"When a measure becomes a target, it ceases to be a good measure." The moment a
-benchmark matters for funding or marketing, the ecosystem optimizes *to the
-benchmark* — training on its style, tuning prompts to its format — and the score
-decouples from the capability. This is why labs rotate in fresh benchmarks and why
-your private held-out set is worth more than any public number.
+Goodhart's law, as originally formulated, says that "any observed statistical
+regularity will tend to collapse once pressure is placed upon it for control
+purposes." Its popular paraphrase — a measure that becomes a target stops being a
+good measure — is the version that bites here. The moment a benchmark matters for
+funding or marketing, the ecosystem optimizes *to the benchmark* — training on its
+style, tuning prompts to its format — and the score decouples from the capability.
+This is one more reason fresh benchmarks keep replacing old ones, and why your
+private held-out set is worth more than any public number.
 </NoteBox>
 
 ## See it {/* anchor: bench-read */}
@@ -135,7 +205,7 @@ it* wasn't — because the benchmark was saturated, contaminated, or measuring t
 wrong construct. That triage (which of the three?) is the literacy.
 
 <Practice id="bench-critique" difficulty={2}>
-A vendor says their model "beats GPT-class models on MMLU and HumanEval by 4 points."
+A vendor says their model "beats the leading frontier models on MMLU and HumanEval by 4 points."
 You're choosing a model to power an agent that edits a large internal codebase. List
 two checks you'd run before believing it applies to you.
 
@@ -143,7 +213,8 @@ two checks you'd run before believing it applies to you.
 <summary>One defensible answer</summary>
 
 1. **Construct validity** — neither MMLU nor HumanEval resembles multi-file repo
-   edits; ask for **SWE-bench (verified)** or run your own held-out repo tasks. A
+   edits. Run your own **held-out repo tasks**; if you also look at a public
+   repository-level benchmark, check its date and how its tests were audited. A
    4-point MMLU lead may not transfer at all.
 2. **Contamination + variance** — both benchmarks are old and public; ask whether the
    eval was on a contamination-controlled split, with **pass@1 over multiple runs and
@@ -160,8 +231,9 @@ two checks you'd run before believing it applies to you.
 - **Evaluation Rigor** — you reach for the three-threat checklist (saturation /
   contamination / construct validity) and pair any score with a CI and a relevance
   argument before acting on it.
-- **Communication** — "MMLU is saturated and probably contaminated; for our codebase
-  I trust SWE-bench-verified and a private set far more" is the senior answer.
+- **Communication** — "MMLU is saturated and may be contaminated; for our codebase I'd
+  trust a held-out set of our own repo tasks far more, and date any public score I
+  cite" is the senior answer.
 
 ### Industry variation
 
