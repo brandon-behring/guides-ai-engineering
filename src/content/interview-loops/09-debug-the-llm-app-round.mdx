@@ -3,7 +3,7 @@ title: "The debugging round: find the stage before you touch the prompt"
 slug: debug-the-llm-app-round
 part: 5
 chapter: 9
-description: "Handed logs, traces or a repository in which an LLM application misbehaves, you are graded on method: reproduce the failure, find the stage that failed, state one hypothesis that could be wrong, run the smallest test that would show it, then fix and guard. Three cases to rehearse: an agent that loops, the right document with the wrong answer, and a regression after a model swap."
+description: "Handed logs, traces or a repository in which an LLM application misbehaves, you are likely to be judged on method: reproduce the failure, find the stage that failed, state one hypothesis that could be wrong, run the smallest test that would show it, then fix and guard. Three cases to rehearse: an agent that loops, the right document with the wrong answer, and a regression after a model swap."
 freshness: literature-survey
 volatility: feature-surface
 last_verified: 2026-12-07
@@ -13,7 +13,6 @@ sources:
   - { tier: T1, url: "https://coderpad.io/resources/docs/cheating-prevention-in-interview/", label: "CoderPad — Cheating prevention and detection in Interview (updated 2026-10-16)" }
   - { tier: T1, url: "https://interviewresources.perplexity.ai/hands-on-coding/", label: "Perplexity — Hands-on Coding Interview: Candidate Guide (accessed 2026-12-07)" }
   - { tier: T1, url: "https://www.anthropic.com/engineering/AI-resistant-technical-evaluations", label: "Anthropic Engineering — Designing AI resistant technical evaluations (2026-01-21)" }
-  - { tier: T1, url: "https://openai.com/interview-guide/", label: "OpenAI — Interview Guide (accessed 2026-12-07)" }
 draft: true
 mode: tutorial
 target: transfer
@@ -26,12 +25,15 @@ research_debt_addressed: |
   change to falsify, and one passing rerun says nothing about why the failure happened. This
   chapter teaches the round as a method (reproduce, localize the stage, one hypothesis, the
   smallest test, fix and guard) and works three cases through it, each by the evidence to ask for
-  next. Depth on traces, incidents and agent evaluation stays in the chapters it links.
+  next. Depth on traces, incidents and agent evaluation stays in the chapters it links. No
+  company page in this guide's evidence describes a debugging round built on an LLM application,
+  so the chapter says that the method is the guide's own synthesis.
 task_classes: [debugging, failure-localization, interview-craft]
 provenance:
   ai_tools: ["Claude Opus 5.5 (Anthropic)"]
   audit_history:
     - { date: 2026-12-07, type: authored, file: src/content/interview-loops/09-debug-the-llm-app-round.mdx }
+    - { date: 2026-12-07, type: revised, file: src/content/interview-loops/09-debug-the-llm-app-round.mdx, note: "Wave 2 review fixes" }
   citation_backstop: manual
 los:
   - id: LOOP-9.1
@@ -90,17 +92,20 @@ Rewriting the prompt is the cheapest edit to make and the hardest to falsify. Al
 makes one run behave differently, and one run passing says nothing about why the first one
 failed. If the lookup tool was returning an error the agent could not read, the new prompt has
 taught the agent to give up sooner, and the error is still there. In a debugging round the fix is
-the least interesting part. The interviewer is watching whether you can find which part of the
+the least interesting part. What the round can show is whether you can find which part of the
 system failed, and whether your evidence could have proved you wrong.
 </Pitfall>
 
 ## Find the stage
 {/* anchor: localize-the-stage */}
 
-The round hands you a broken LLM application and a clock. It may be logs and traces, a notebook,
-or a repository you can run, and an assistant or agent may be allowed; ask before the day
-([Chapter 2](/ai-engineering/chapters/interview-loops/rules-of-the-round/)). Two features of the
-format are worth rehearsing for: code spread across many files, and a problem that changes while
+No company page in this guide's evidence describes a debugging round built on an LLM
+application. The closest published formats have you debug an ordinary codebase, in a live round
+or a take-home, and the method in this chapter is the guide's own synthesis. Rehearse for a round
+that hands you a broken LLM application and a clock. It may be logs and traces, a notebook, or a
+repository you can run, and an assistant or agent may be allowed; ask before the day
+([Chapter 2](/ai-engineering/chapters/interview-loops/rules-of-the-round/)). Two features of such
+a format are worth rehearsing for: code spread across many files, and a problem that changes while
 you work.
 
 <DatedCallout asOf="2026-04-22" source="Sierra blog" href="https://sierra.ai/blog/the-ai-native-interview">
@@ -117,7 +122,9 @@ large language models "perform significantly worse" when they must reason across
 interdependent files, and to introduce follow-up changes mid-solution.
 </DatedCallout>
 
-Whatever the format, the method is five steps, and you say each one out loud.
+Whatever the format, the method is five steps, and you say each one out loud. It is
+[Chapter 4's](/ai-engineering/chapters/interview-loops/the-ai-free-round/) debug-by-hypothesis
+method, applied to a pipeline.
 
 1. **Reproduce.** Get the failing input and the exact configuration it ran with: the model and
    its version, the prompt version, the index version, the tool versions, every request
@@ -148,7 +155,7 @@ and diagnose second, as
 [Production AI Systems Ch 9](/ai-engineering/chapters/production-ai-systems/incidents-reliability/)
 teaches. Say so in the round even when the scenario is offline; it shows you know the order.
 
-<DatedCallout asOf="2026-12-07" accessed source="Perplexity interview resources" href="https://interviewresources.perplexity.ai/hands-on-coding/">
+<DatedCallout asOf="2026-12-07" accessed source="Perplexity, technical interviewing portal" href="https://interviewresources.perplexity.ai/hands-on-coding/">
 Perplexity's candidate guide to its hands-on coding interviews says it highly values "a
 methodical approach" to problem solving and debugging, and wants to see candidates plan and
 sequence their work and address issues systematically.
@@ -182,7 +189,7 @@ succeeded; grading the trajectory catches it
 
 If the logs do not show observations, the smallest test is a tool you write: a few lines that
 print each observation as the model received it. Building the instrument is part of the method,
-and one published take-home says so in as many words.
+and deciding how much instrument to build, and when to stop building it, is part of the skill.
 
 <DatedCallout asOf="2026-01-21" source="Anthropic engineering blog" href="https://www.anthropic.com/engineering/AI-resistant-technical-evaluations">
 A January 2026 Anthropic engineering post describes one team's take-home, for its performance
@@ -257,13 +264,6 @@ the tasks it is learning, so a gain on one cannot hide this loss
 ([Evaluation Ch 10](/ai-engineering/chapters/evaluation/agentic-task-eval/)). The regression case
 you leave behind is part of the answer.
 
-<DatedCallout asOf="2026-12-07" accessed source="OpenAI interview guide" href="https://openai.com/interview-guide/">
-OpenAI's interview guide says that in engineering interviews it generally looks for well-designed
-solutions, high-quality code, optimal performance and good test coverage, and that its interviews
-are designed to show how candidates approach problems, make decisions and communicate their
-reasoning.
-</DatedCallout>
-
 ## See it: which evidence do you ask for next?
 
 Five failures, each with what you can see so far. Choose the next piece of evidence before you
@@ -307,13 +307,13 @@ test, fix and guard. Then name the hypothesis you would test next if the first i
 
 ## How this is graded
 
-- **Technical Correctness** *(weighted)* — your hypothesis names a real mechanism at a real
-  stage, your test could prove it wrong, and your fix lands on the stage that failed rather than
-  a later one that hides it.
-- **Evaluation Rigor** — you speak in rates for a system that varies run to run, confirm a
-  regression with a paired comparison before chasing it, and leave a regression case behind.
+- **Technical Correctness** — this chapter's weighted dimension: your hypothesis names a real
+  mechanism at a real stage, your test could prove it wrong, and your fix lands on the stage that
+  failed rather than a later one that hides it.
 - **Trade-off Awareness** — you mitigate before you diagnose when users are affected, and choose
   the cheapest test that discriminates over the most thorough one.
+- **Evaluation Rigor** — you speak in rates for a system that varies run to run, confirm a
+  regression with a paired comparison before chasing it, and leave a regression case behind.
 - **Communication** — you say the hypothesis before you test it and what the result means after,
   so the interviewer can follow your reasoning and correct it.
 

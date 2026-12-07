@@ -10,9 +10,6 @@ last_verified: 2026-12-07
 tags: [interview-loops, system-design, llm-applications, trade-offs, interview-craft]
 sources:
   - { tier: T1, url: "https://interviewresources.perplexity.ai/system-design/", label: "Perplexity — System Design Interview: Candidate Guide (accessed 2026-12-07)" }
-  - { tier: T1, url: "https://www.databricks.com/sites/default/files/2025-04/engineering-careers-site-interview-prep-april-2025-002.pdf", label: "Databricks — Engineering interview prep guide, back-end software engineer section (PDF, April 2025)" }
-  - { tier: T1, url: "https://www.appliedintuition.com/engineering-blog/hiring-engineers-age-of-agents", label: "Applied Intuition — Hiring engineers for the age of agents (2026-07-22)" }
-  - { tier: T1, url: "https://www.cerebras.ai/blog/hiring-engineers-for-an-ai-native-world", label: "Cerebras — AI-Native Engineering Interviews at Cerebras (2026-07-09)" }
   - { tier: T1, url: "https://sierra.ai/blog/the-ai-native-interview", label: "Sierra — The AI-native interview (2026-04-22)" }
 draft: true
 mode: tutorial
@@ -34,6 +31,7 @@ provenance:
   ai_tools: ["Claude Opus 5.5 (Anthropic)"]
   audit_history:
     - { date: 2026-12-07, type: authored, file: src/content/interview-loops/07-llm-system-design-round.mdx }
+    - { date: 2026-12-07, type: revised, file: src/content/interview-loops/07-llm-system-design-round.mdx, note: "Wave 2 review fixes" }
   citation_backstop: manual
 los:
   - id: LOOP-7.1
@@ -47,7 +45,7 @@ los:
     anchor: running-the-clock
     threshold: true
   - id: LOOP-7.3
-    bloom: explain
+    bloom: design
     statement: "Raise evaluation, failure handling, cost, latency, safety and permissions, change and observability unprompted, each tied to a requirement as a choice with a price rather than recited as a checklist."
     anchor: first-class-concerns
     threshold: true
@@ -128,16 +126,16 @@ Two judgments are tested in the first minutes.
   data, which is a tool call behind a permission check, not a retrieval problem. The design
   follows the requirements you uncover, not the archetype's usual diagram.
 
-<DatedCallout asOf="2026-12-07" accessed source="Perplexity interview resources" href="https://interviewresources.perplexity.ai/system-design/">
+<DatedCallout asOf="2026-12-07" accessed source="Perplexity, technical interviewing portal" href="https://interviewresources.perplexity.ai/system-design/">
 Perplexity's candidate guide to its system design interviews lists the dimensions it evaluates
 them on. Among them: problem framing; whether you fit the architecture to the problem, or try to
 fit the problem to "a prememorized template"; how well you reason quantitatively about scale and
 bottlenecks; and how flexibly you react to new information and changing requirements.
 </DatedCallout>
 
-The company pages quoted in this chapter describe system design rounds in general, not a round
-reserved for systems with a model inside. What makes a design round an LLM design round is its
-prompt.
+No company page in this guide's evidence describes a design round reserved for systems with a
+model inside; the published descriptions are of system design rounds in general. What makes a
+design round an LLM design round is its prompt.
 
 ## Running the clock
 {/* anchor: running-the-clock */}
@@ -178,13 +176,19 @@ length, and something it must leave on the board.
 6. **Iteration** (the last tenth). What you would change first once the measure runs, and what
    result would change your mind. *Leaves:* an ordered next step.
 
+The same six moves fit a design round for a learning system, where you would train the model
+yourself (a ranking, a fraud score, a recommendation). The deep dive moves toward the labels, the
+features and the gap between how the model is trained and how it is served, and the clock does not
+change. For the clock itself in more depth, with a full worked mock, see
+[LLM App Engineering's capstone](/ai-engineering/chapters/llm-app-engineering/system-design-capstone/).
+
 Say the plan in one breath at the start. As an illustration: *"I'll pin down requirements, sketch
 the simplest thing that could work, say how we'd measure it, go deep where it's most likely to
 fail, price it, and finish with what I'd change first."* The interviewer now knows where you are
 at every minute, and can tell you when to skip ahead. When they point at a component, follow
 them: as the capstone puts it, depth on request beats coverage on rails.
 
-<DatedCallout asOf="2026-12-07" accessed source="Perplexity interview resources" href="https://interviewresources.perplexity.ai/system-design/">
+<DatedCallout asOf="2026-12-07" accessed source="Perplexity, technical interviewing portal" href="https://interviewresources.perplexity.ai/system-design/">
 Perplexity's candidate guide says its system design interviews typically last 45 to 60 minutes,
 live, with one or two interviewers. Typically the interviewer states the premise and you fill in
 details together over the interview; there is no single correct solution. The guide tells
@@ -201,25 +205,18 @@ illustration: *"If the data can't leave our network, the hosted model is out. Th
 per-token cost into capacity we pay for whether we use it or not, and adds operations work.
 Retrieval and the evaluation plan don't change."*
 
-<DatedCallout asOf="2026-12-07" accessed source="Databricks interview-prep guide (PDF)" href="https://www.databricks.com/sites/default/files/2025-04/engineering-careers-site-interview-prep-april-2025-002.pdf">
-Databricks's engineering interview-prep guide, a PDF filed in April 2025, describes the
-Architecture interview in its back-end software engineer section as high-level design of
-end-to-end systems "from database to UI". It expects strong technical judgment and clear
-articulation of trade-offs, and the ability to design robust, scalable solutions while
-collaboratively defining requirements and justifying your decisions.
-</DatedCallout>
+A baseline you could build matters more where the design is followed by a build: some loops have
+you build the design you just drew and then demo it
+([Chapter 5](/ai-engineering/chapters/interview-loops/take-home-and-defense/)). Ask how each round
+runs before the day ([Chapter 2](/ai-engineering/chapters/interview-loops/rules-of-the-round/)),
+including whether AI is allowed in the build and in the design round itself.
 
-A baseline you could build matters more where the design is followed by a build. Ask how each
-round runs before the day ([Chapter 2](/ai-engineering/chapters/interview-loops/rules-of-the-round/)),
-including whether AI is allowed in the build.
-
-<DatedCallout asOf="2026-07-22" source="Applied Intuition engineering blog" href="https://www.appliedintuition.com/engineering-blog/hiring-engineers-age-of-agents">
-In a July 2026 post, Applied Intuition says its onsite now opens with a 45-minute system design
-question, usually derived from a problem the company has had to solve. The candidate then has two
-hours to build a working prototype of that design with any AI model and any framework, and demos
-it to a panel of engineers: what they built, the decisions they made, and what they would do
-differently.
-</DatedCallout>
+**When the design round allows an assistant.** Use it for what you would otherwise look up or
+draft: the syntax of a diagram, the arithmetic of a cost formula, a list of failure modes to check
+your design against. Say aloud what you take from it, and what you change or drop. Keep the
+requirements, the feared failure and the choice of deep dive your own. They are what the round
+grades, and an architecture taken whole from an assistant is the memorized template again, by
+another route.
 
 ## First-class concerns
 {/* anchor: first-class-concerns */}
@@ -257,13 +254,10 @@ a relevance floor. That will send some questions to the HR team, so I'd measure 
 tune the floor against it, rather than guess."* One sentence carries the feared failure, the
 mechanism, its price and how it would be measured.
 
-<DatedCallout asOf="2026-07-09" source="Cerebras blog" href="https://www.cerebras.ai/blog/hiring-engineers-for-an-ai-native-world">
-In a July 2026 post on adapting its interviews to AI use, Cerebras says a production discussion
-shows whether a candidate can see beyond a prototype to reliability, security, observability,
-scale and maintainability. It says its system design and behavioral interviews continue to
-examine what a coding assistant cannot substitute for: leadership, collaboration, ownership,
-technical depth and the ability to make decisions in context.
-</DatedCallout>
+That sentence is a decision made in context, for this system's requirements, and it has to be
+yours: an assistant can list the options, but the round grades who chose among them and why.
+[Chapter 11](/ai-engineering/chapters/interview-loops/deep-dive-and-behavioral/) quotes one
+employer that says its design and behavioral rounds test that kind of judgment.
 
 <DatedCallout asOf="2026-04-22" source="Sierra blog" href="https://sierra.ai/blog/the-ai-native-interview">
 In an April 2026 post, Sierra says it replaced its coding phone screen with a system design
@@ -319,12 +313,12 @@ and the first thing you would change.
 
 ## How this is graded
 
-- **Trade-off Awareness** *(weighted)* — every component arrives with the requirement it serves
-  and its price; the deep dive is chosen by where the feared failure lives; when the premise
-  moves, you re-price the decisions it touches instead of starting over.
 - **Technical Correctness** — the mechanisms you name work as you say: retrieval cannot rescue an
   answer whose source is stale, an agent acts with the user's permissions and no more, and the
   terms of your cost formula add up at the stated volume.
+- **Trade-off Awareness** — this chapter's weighted dimension: every component arrives with the
+  requirement it serves and its price; the deep dive is chosen by where the feared failure lives;
+  when the premise moves, you re-price the decisions it touches instead of starting over.
 - **Evaluation Rigor** — a success measure and a labelled set are on the board soon after the
   baseline, and the bar for launch is stated before the design is finished.
 - **Communication** — you say the plan at the start, checkpoint as you go and follow the

@@ -6,18 +6,18 @@
       "id": "first-sentence",
       "prompt": "The interviewer asks how you would evaluate a feature that summarizes long support tickets for the engineer who picks each one up. What do you say first?",
       "candidates": [
-        "Who reads the summaries, what they do next, and which omission or error hurts them",
-        "An overlap score against summaries that engineers have written by hand",
-        "A model judge that scores each summary from one to five for quality",
+        "Who reads the summaries, what they do next, and which omission hurts them most",
+        "An overlap score against summaries engineers wrote by hand, which is cheap to rerun",
+        "A model judge scoring each summary from one to five, so each release gets a number",
         "A thumbs-up button on every summary, with the rate tracked each week"
       ],
-      "correct": "Who reads the summaries, what they do next, and which omission or error hurts them",
+      "correct": "Who reads the summaries, what they do next, and which omission hurts them most",
       "explanation": "Each of the other answers measures something; only this one finds out what to measure. An engineer picking up a ticket needs the steps to reproduce, the customer's environment and what has been tried already. A summary that drops one of them fails however fluent it reads, and neither an overlap score nor a generic quality score will notice. Starting from the reader turns 'quality' into properties a check can test, and says which cases the labelled set must cover. Feedback buttons are a useful signal later, but a sparse and skewed one to start from.",
       "principle": "Define success with the user before you name a metric: the metric measures the definition."
     },
     {
       "id": "judge-agreement",
-      "prompt": "On sixty labelled items, your judge agrees with the expert labels 70% of the time. The two experts agree with each other 72% of the time. What next?",
+      "prompt": "On fifty labelled items, your judge agrees with each expert about 70% of the time. The two experts agree with each other 72% of the time. What next?",
       "candidates": [
         "Fix the rubric: people disagree about as often as the judge does",
         "Swap in a larger judge model until agreement passes ninety percent",
@@ -25,7 +25,7 @@
         "Drop the experts and use the judge, which at least is consistent"
       ],
       "correct": "Fix the rubric: people disagree about as often as the judge does",
-      "explanation": "Agreement between people is the ceiling for any judge. When experts agree only 72% of the time, the definition of a good answer is ambiguous, and no judge can match labels that disagree with each other. Tighten the rubric, re-label, and measure both agreements again. A larger judge cannot beat the ceiling; accepting the judge ratifies an undefined target; and a consistent judge applied to an ambiguous rubric consistently measures its own taste.",
+      "explanation": "Agreement between people is the reference to read the judge's agreement against, not a ceiling on it, and here it says the labels are unsettled. When two experts agree only 72% of the time, the definition of a good answer is ambiguous, so a judge at 70% cannot be told apart from a third expert, and neither number says the judge is right. Tighten the rubric, re-label, and measure both agreements again. A larger judge is scored against the same unsettled labels, so its higher number would mean no more; accepting the judge ratifies an undefined target; and a consistent judge applied to an ambiguous rubric consistently measures its own taste.",
       "principle": "Measure people against people before you measure the judge against people."
     },
     {
@@ -33,12 +33,12 @@
       "prompt": "You have a week before the first release decision for a new assistant. Which labelled set do you build first?",
       "candidates": [
         "A hundred real questions, stratified by case, labelled by two domain experts",
-        "Five thousand questions that a model writes and then labels on its own",
-        "The public benchmark whose topic is closest to the product's domain",
+        "Five thousand questions a model writes and labels, so the interval comes out narrow",
+        "The public benchmark nearest the product's domain, so scores compare across systems",
         "None yet: launch to a small group and learn from what users report"
       ],
       "correct": "A hundred real questions, stratified by case, labelled by two domain experts",
-      "explanation": "A small set of real inputs, chosen to cover the cases that matter and labelled by people who know the domain, is the specification the release gate runs on, and it grows from every failure found later. A set a model writes and labels inherits that model's blind spots twice, once in the questions and once in the labels. A public benchmark measures someone else's task. Launching without a set leaves nothing to catch the first regression.",
+      "explanation": "A small set of real inputs, chosen to cover the cases that matter and labelled by people who know the domain, is the specification the release gate runs on, and it grows from every failure found later. A set a model writes and labels inherits that model's blind spots twice, once in the questions and once in the labels, and a narrow interval around the wrong target is still wrong. A public benchmark measures someone else's task. Launching without a set leaves nothing to catch the first regression.",
       "principle": "Start with a small labelled set of real cases: it is the specification, not a sample of convenience."
     },
     {
@@ -59,12 +59,12 @@
       "prompt": "On the same 100 items, the new prompt scores 81% and the current one 78%. The team wants to ship today. What do you say?",
       "candidates": [
         "Not on this alone: compute a paired interval; three points may be noise",
-        "Ship it: a three-point gain on a hundred items is a clear improvement",
+        "Ship it: a three-point gain on a hundred items is probably a real improvement",
         "Don't ship: any change of less than five points is noise by default",
-        "Ship it if the model judge also prefers the new prompt's answers"
+        "Ship it if the model judge also prefers the new prompt's answers on the same items"
       ],
       "correct": "Not on this alone: compute a paired interval; three points may be noise",
-      "explanation": "Both prompts ran on the same items, so compare them paired: what matters is how many items flipped each way, and a net gain of three on a hundred items can come from a handful of flips. Compute the interval on the difference and apply the rule agreed before the run. A fixed five-point rule ignores both the set's size and the pairing, and a judge's preference adds a second unchecked measure instead of settling the first.",
+      "explanation": "Both prompts ran on the same items, so compare them paired: what matters is how many items flipped each way, and a net gain of three on a hundred items can come from a handful of flips. Compute the interval on the difference and apply the rule agreed before the run. Calling the gain probably real guesses at what the interval would show. A fixed five-point rule ignores both the set's size and the pairing, and a judge's preference adds a second unchecked measure instead of settling the first.",
       "principle": "Decide with an interval and a rule agreed in advance, not with a point estimate."
     },
     {
@@ -72,7 +72,7 @@
       "prompt": "The feature is live. How will you know next month whether its quality has held?",
       "candidates": [
         "Score a stratified daily sample with the validated judge; alert on the interval",
-        "Rerun the offline suite each night, since it covers the cases that matter",
+        "Rerun the offline suite each night, since it already covers the cases that matter most",
         "Track the thumbs-up rate, which users give for free on every answer",
         "Have the judge score every response and alert on any daily drop"
       ],

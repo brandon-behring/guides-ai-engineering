@@ -9,9 +9,7 @@ volatility: feature-surface
 last_verified: 2026-12-07
 tags: [interview-loops, evaluation, llm-as-judge, interview-craft]
 sources:
-  - { tier: T1, url: "https://www.cerebras.ai/blog/hiring-engineers-for-an-ai-native-world", label: "Cerebras — AI-Native Engineering Interviews at Cerebras (2026-07-09)" }
   - { tier: T1, url: "https://sierra.ai/blog/the-ai-native-interview", label: "Sierra — The AI-native interview (2026-04-22)" }
-  - { tier: T1, url: "https://www.appliedintuition.com/engineering-blog/hiring-engineers-age-of-agents", label: "Applied Intuition — Hiring engineers for the age of agents (2026-07-22)" }
 draft: true
 mode: tutorial
 target: transfer
@@ -26,12 +24,13 @@ research_debt_addressed: |
   decision rule, then metrics; a judge checked against people; the path from offline to online)
   and links the Evaluation guide for the techniques. No company page in this guide's evidence
   describes a round given over to evaluation design, so the chapter is labelled as the guide's
-  own synthesis; its callouts show evaluation and calibration inside other rounds.
+  own synthesis; its callout shows how one company says it calibrates its interviewers.
 task_classes: [evaluation-design, interview-craft]
 provenance:
   ai_tools: ["Claude Opus 5.5 (Anthropic)"]
   audit_history:
     - { date: 2026-12-07, type: authored, file: src/content/interview-loops/08-eval-design-round.mdx }
+    - { date: 2026-12-07, type: revised, file: src/content/interview-loops/08-eval-design-round.mdx, note: "Wave 2 review fixes" }
   citation_backstop: manual
 los:
   - id: LOOP-8.1
@@ -96,7 +95,7 @@ Evaluation reaches you in several shapes: a whole round (*how would you evaluate
 last part of a design round, or the follow-up after you build something. This chapter is this
 guide's own synthesis of what a strong answer covers. None of the company pages the guide draws
 on describes a round given over to evaluation design; where they mention evaluation, it sits
-inside other rounds, as the callouts in this chapter show.
+inside other rounds.
 
 Whatever the shape, the answer takes three moves before any metric is named.
 
@@ -132,13 +131,9 @@ from the support channel, stratified by tool and difficulty, labelled by two eng
 those tools, and I'd agree now that we ship only if invented commands stay at zero and correct
 answers don't drop on a paired comparison."*
 
-One company that rewrote its interviews for AI use puts checking work near the top of what it
-looks for:
-
-<DatedCallout asOf="2026-07-09" source="Cerebras blog" href="https://www.cerebras.ai/blog/hiring-engineers-for-an-ai-native-world">
-In a July 2026 post on adapting its interviews to AI use, Cerebras says verification has become
-one of the strongest signals in an interview.
-</DatedCallout>
+Measuring before you trust is the habit
+[Chapter 3](/ai-engineering/chapters/interview-loops/agentic-coding-round/) asks you to show with
+an assistant's code; here the work being checked is the system's.
 
 ## Judges and their calibration
 {/* anchor: calibrated-judges */}
@@ -151,8 +146,10 @@ shows the biases; in the round, you need the protocol in a few sentences.
 - **Agreement with people, against people's agreement with each other.** Run the judge on the
   labelled set and measure how often it agrees with the labels, property by property, with a
   chance-corrected measure where one label dominates. First measure the two labellers against
-  each other on the same items: that is the ceiling. A judge at 70% agreement when people agree at
-  72% points at the rubric, not the judge. A judge at 70% when people agree at 95% is not ready.
+  each other on the same items. That number is the reference to read the judge's against, not a
+  ceiling on it: it says how settled the labels are. A judge at 70% agreement when people agree
+  at 72% points at the rubric, not the judge: when people disagree that often, the labels are not
+  yet a definition of right. A judge at 70% when people agree at 95% is not ready.
 - **Bias checks.** For pairwise comparisons, judge both orders and keep only verdicts that
   survive the swap; check whether longer answers win for being longer; do not let a model grade
   its own outputs, because a judge scores its own outputs above others' that people rate as
@@ -175,25 +172,18 @@ several.
 - **The system will be tuned against the judge**: a judge used to select prompts or train a
   model gets gamed, so keep a held-out set that people label.
 
-Interview loops face the same problem with human judges, and two companies' published fixes look
-familiar.
+A hiring loop has the same problem with its human judges, and the same protocol answers it: a
+rubric fixed in advance that does not depend on what the candidate builds, interviewers paired so
+that each calibrates the other, and a property that one round measures badly moved to a round
+that measures it well, rather than trusted everywhere
+([Chapter 4](/ai-engineering/chapters/interview-loops/the-ai-free-round/) shows a coding screen
+kept free of AI for that reason). That is the reasoning this section asks you to show for a judge.
 
 <DatedCallout asOf="2026-04-22" source="Sierra blog" href="https://sierra.ai/blog/the-ai-native-interview">
 In an April 2026 post on its AI-native onsite, Sierra says it built a set of evaluation criteria
 that do not depend on what the candidate builds, and runs these interviews in pairs to improve
 calibration.
 </DatedCallout>
-
-<DatedCallout asOf="2026-07-22" source="Applied Intuition engineering blog" href="https://www.appliedintuition.com/engineering-blog/hiring-engineers-age-of-agents">
-In a July 2026 post, Applied Intuition says that when it asked interviewers in its trial of a new
-onsite to rate their confidence in each hiring signal, the one that scored significantly lower
-was code elegance and design. It kept its 45-minute coding phone screen with no AI, and intends
-to keep evaluating that signal there.
-</DatedCallout>
-
-Read as evaluation design: a rubric fixed in advance, raters paired for calibration, and an
-instrument found weak on one property answered with a different instrument for that property,
-rather than trusted everywhere. That is the reasoning this section asks you to show for a judge.
 
 ## From offline to online
 {/* anchor: offline-to-online */}
@@ -266,14 +256,14 @@ plan after launch.
 
 ## How this is graded
 
-- **Evaluation Rigor** *(weighted)* — success is defined before any metric, the labelled set
-  comes before the judge, the judge is checked against people, and a decision rule with an
-  interval is stated before anything runs.
 - **Technical Correctness** — the measures fit the properties: code checks where correctness is
   checkable, a judge only where it is not, and paired comparisons for two versions scored on the
   same items.
 - **Trade-off Awareness** — you size the effort to the decision: a small set when that is enough,
   people where the stakes are high, sampling where the traffic is large.
+- **Evaluation Rigor** — this chapter's weighted dimension: success is defined before any metric,
+  the labelled set comes before the judge, the judge is checked against people, and a decision
+  rule with an interval is stated before anything runs.
 - **Communication** — you narrate the plan as a sequence the interviewer can follow, and say what
   result would change the decision.
 
