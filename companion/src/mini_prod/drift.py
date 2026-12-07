@@ -78,8 +78,9 @@ def mann_whitney_u(a: list[float], b: list[float]) -> dict:
 
 def detect_drift(reference: list[float], recent: list[float], *, alpha: float = 0.05) -> bool:
     """True if ``recent`` differs from ``reference`` at significance ``alpha`` (Mann–
-    Whitney). The distribution-shift alarm a single moving average can miss — variance
-    can blow up while the mean holds."""
+    Whitney). It catches a shift in location that a moving average of a heavy-tailed signal
+    can hide; it has little power against a change in spread alone (see
+    ``mann_whitney_u``), so watch a tail quantile for that."""
     return mann_whitney_u(reference, recent)["p"] < alpha
 
 

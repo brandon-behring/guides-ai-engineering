@@ -4,7 +4,8 @@
 that dominate the bill of a reasoning model or an agent are missing from it:
 
 - **Reasoning tokens.** A reasoning model's thinking is billed as output tokens, whether or not
-  the API returns it to you. A short visible answer can carry a long, expensive thought.
+  the API returns it to you (check the provider's price page). A short visible answer can carry
+  a long, expensive thought.
 - **Prompt caching.** A prompt prefix the provider has seen recently is billed at a cache-read
   rate, a small fraction of the input rate. Writing the prefix to the cache can cost more than
   plain input. The rates, the minimum cacheable length and the cache lifetime differ by
@@ -57,18 +58,19 @@ class TokenRates:
     def __post_init__(self) -> None:
         for f in fields(self):
             value = getattr(self, f.name)
-            if (
-                isinstance(value, bool)
-                or not isinstance(value, (int, float))
-                or not math.isfinite(value)
-                or value < 0
-            ):
+            if isinstance(value, bool) or not isinstance(value, (int, float)):
+                raise TypeError(f"TokenRates.{f.name} must be a number, got {value!r}")
+            if not math.isfinite(value) or value < 0:
                 raise ValueError(f"TokenRates.{f.name} must be a finite number >= 0, got {value!r}")
 
 
 @dataclass(frozen=True)
 class CallTokens:
     """The token counts of one model call, split by how each is billed.
+
+    Each field counts only its own tokens. Before filling them from a provider's usage report,
+    check whether its output count already includes reasoning tokens and whether its input count
+    already includes cached tokens; if so, subtract them, or they are billed twice.
 
     Parameters
     ----------
@@ -79,7 +81,8 @@ class CallTokens:
     cache_write : int
         Input tokens written to the prompt cache.
     output : int
-        Visible output tokens.
+        Output tokens billed as output, other than reasoning tokens (some providers bill
+        formatting tokens the response does not show).
     reasoning : int
         Reasoning (thinking) tokens; billed as output, usually not returned.
 
@@ -101,7 +104,9 @@ class CallTokens:
     def __post_init__(self) -> None:
         for f in fields(self):
             value = getattr(self, f.name)
-            if isinstance(value, bool) or not isinstance(value, int) or value < 0:
+            if isinstance(value, bool) or not isinstance(value, int):
+                raise TypeError(f"CallTokens.{f.name} must be an int, got {value!r}")
+            if value < 0:
                 raise ValueError(f"CallTokens.{f.name} must be an int >= 0, got {value!r}")
 
     @property
@@ -141,15 +146,21 @@ def cost_breakdown_usd(calls: Sequence[CallTokens], rates: TokenRates) -> dict[s
     """
     if isinstance(calls, CallTokens):
         raise TypeError("calls must be a sequence of CallTokens; wrap a single call in a list")
-    lines = {"input": 0.0, "cache_read": 0.0, "cache_write": 0.0, "output": 0.0, "reasoning": 0.0}
+    if not isinstance(rates, TokenRates):
+        raise TypeError(f"rates must be TokenRates, got {type(rates).__name__}")
+    if isinstance(calls, (str, bytes, dict)):
+        raise TypeError(f"calls must be a sequence of CallTokens, got {type(calls).__name__}")
+    # Sum exact integer token counts first and price each line once, so the result does not
+    # depend on the order of the calls.
+    tokens = {"input": 0, "cache_read": 0, "cache_write": 0, "output": 0, "reasoning": 0}
     for i, call in enumerate(calls):
         if not isinstance(call, CallTokens):
             raise TypeError(f"calls[{i}] must be CallTokens, got {type(call).__name__}")
-        lines["input"] += call.input * rates.input / 1e6
-        lines["cache_read"] += call.cache_read * rates.cache_read / 1e6
-        lines["cache_write"] += call.cache_write * rates.cache_write / 1e6
-        lines["output"] += call.output * rates.output / 1e6
-        lines["reasoning"] += call.reasoning * rates.output / 1e6
+        for name in tokens:
+            tokens[name] += getattr(call, name)
+    price = {"input": rates.input, "cache_read": rates.cache_read,
+             "cache_write": rates.cache_write, "output": rates.output, "reasoning": rates.output}
+    lines = {name: tokens[name] * price[name] / 1e6 for name in tokens}
     lines["total"] = sum(lines.values())
     return lines
 
@@ -243,6 +254,9 @@ def agent_loop_calls(
     """
     if isinstance(turns, bool) or not isinstance(turns, int) or turns < 1:
         raise ValueError(f"turns must be an int >= 1, got {turns!r}")
+    for name, flag in (("cached", cached), ("carry_reasoning", carry_reasoning)):
+        if not isinstance(flag, bool):
+            raise TypeError(f"{name} must be a bool, got {flag!r}")
     for name, value in (
         ("system_tokens", system_tokens),
         ("step_input_tokens", step_input_tokens),

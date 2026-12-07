@@ -301,7 +301,9 @@ def test_budget_doctests_pass():
     import doctest
     from mini_rag import budget
     result = doctest.testmod(budget)
-    assert result.attempted >= 3 and result.failed == 0, result
+    assert result.attempted >= 6 and result.failed == 0, result
+    examples = {t.name.split(".")[-1]: len(t.examples) for t in doctest.DocTestFinder().find(budget)}
+    assert examples.get("cascade_cost_usd", 0) >= 3, "cascade_cost_usd lost its numeric checks"
 
 
 def test_cascade_cut_is_bounded_by_the_escalated_fraction():
@@ -323,7 +325,7 @@ def test_cascade_cut_is_bounded_by_the_escalated_fraction():
 
 def test_cascade_cost_rejects_negative_costs():
     from mini_rag.budget import cascade_cost_usd
-    for easy, hard in ((-1.0, 1.0), (1.0, -1.0)):
+    for easy, hard in ((-1.0, 1.0), (1.0, -1.0), (float("nan"), 1.0), (1.0, float("inf"))):
         try:
             cascade_cost_usd(0.5, easy, hard)
             raise AssertionError("expected ValueError")

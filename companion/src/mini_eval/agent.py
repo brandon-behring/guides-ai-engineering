@@ -34,8 +34,9 @@ def pass_hat_k(n: int, c: int, k: int) -> float:
 
     pass^k = C(c, k) / C(n, k). Where pass@k asks "did any of k tries work?", pass^k asks
     "would all k have worked?" -- the reliability question for an agent that acts on
-    someone's behalf. For a per-trial success rate p its expectation is p**k (tau-bench,
-    arXiv 2406.12045, introduced the metric).
+    someone's behalf. When the n trials are independent, each succeeding with probability p,
+    its expectation is p**k (tau-bench, arXiv 2406.12045, introduced the metric); trials that
+    fail together, such as retries that share a cause of failure, make it larger.
 
     Parameters
     ----------
@@ -60,13 +61,37 @@ def pass_hat_k(n: int, c: int, k: int) -> float:
     >>> pass_hat_k(10, 4, 5)           # fewer successes than k: never all k
     0.0
     """
-    if not 1 <= n or not 0 <= c <= n or not 1 <= k <= n:
+    for name, value in (("n", n), ("c", c), ("k", k)):
+        if isinstance(value, bool) or not isinstance(value, int):
+            raise TypeError(f"{name} must be an int, got {value!r}")
+    if not 0 <= c <= n or not 1 <= k <= n:
         raise ValueError(f"need 1 <= k <= n and 0 <= c <= n, got n={n}, c={c}, k={k}")
+    if c < k:  # fewer successes than k: known without the binomials
+        return 0.0
+    if c == n:
+        return 1.0
     return comb(c, k) / comb(n, k)
 
 
 def mean_pass_hat_k(tasks: list[tuple[int, int]], k: int) -> float:
     """Average pass^k across a suite; each task is ``(n_samples, n_correct)``.
+
+    Parameters
+    ----------
+    tasks : list of (int, int)
+        One ``(n, c)`` pair per task: samples run, samples correct.
+    k : int
+        Trials that must all succeed; at most every task's ``n``.
+
+    Returns
+    -------
+    float
+        The unweighted mean of :func:`pass_hat_k` over the tasks.
+
+    Raises
+    ------
+    ValueError
+        ``tasks`` is empty, or a task fails :func:`pass_hat_k`'s checks.
 
     Examples
     --------

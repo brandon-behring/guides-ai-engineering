@@ -2,10 +2,10 @@
 
 Chapter 0's bot ran 4x over budget after launch. When model tiers differ in price by
 an order of magnitude or more, a *cascade* can cut the bill a long way: let a cheap model
-answer, and escalate to the frontier model only the queries it is unsure of. ``mini_rag.budget`` already has
-the blended-cost arithmetic (``cascade_cost_usd``); this module adds the part that
-decides *which* queries are easy — and measures the mistake that makes a cascade
-quietly worse instead of cheaper.
+answer, and escalate to the frontier model only the queries it is unsure of.
+``mini_rag.budget`` already has the blended-cost arithmetic (``cascade_cost_usd``); this
+module adds the part that decides *which* queries are easy — and measures the mistake that
+makes a cascade quietly worse instead of cheaper.
 
 The lesson the island makes visceral: a cascade's savings are only real if the
 routing signal is **calibrated**. Route on a confidence score that doesn't track
@@ -44,8 +44,9 @@ def cascade_metrics(*, confidences: list[float], cheap_correct: list[int],
     not just the savings. The routing signal is the cheap model's own confidence, so
     the cheap model has answered every query before the router decides: ``cost_q``
     pays the cheap model on every query and the frontier model on escalated ones
-    (``cascade_cost_usd(..., small_answers_first=True)``). ``accuracy`` credits the cheap model on kept queries and
-    the frontier model on escalated ones: that is the system the user actually meets.
+    (``cascade_cost_usd(..., small_answers_first=True)``). ``accuracy`` credits the cheap
+    model on kept queries and the frontier model on escalated ones: that is the system the
+    user actually meets.
     ``escalation_precision`` is how often an escalation was warranted (the cheap model
     would have been wrong) — a calibration read on the routing signal."""
     n = len(confidences)

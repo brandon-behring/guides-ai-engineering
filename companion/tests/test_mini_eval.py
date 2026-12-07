@@ -212,6 +212,20 @@ def test_pass_hat_k_bounds_and_unbiasedness():
         except ValueError:
             continue
         raise AssertionError(f"pass_hat_k{bad} should raise")
+    for bad in [(True, 1, 1), (10, True, 1), (10, 2, 1.0)]:
+        try:
+            pass_hat_k(*bad)
+        except TypeError:
+            continue
+        raise AssertionError(f"pass_hat_k{bad} should raise TypeError")
+    try:
+        mean_pass_hat_k([], 1)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("an empty suite should raise")
+    # the edges need no binomials, so huge n is instant
+    assert pass_hat_k(100_000, 0, 50_000) == 0.0 and pass_hat_k(100_000, 100_000, 50_000) == 1.0
 
 
 def test_agent_doctests_pass():

@@ -78,15 +78,39 @@ def test_kv_cache_grouped_query_attention():
     for n_kv, ratio in [(32, 1), (8, 4), (4, 8), (1, 32)]:
         gqa = kv_cache_gb(batch=1, n_heads=32, n_kv_heads=n_kv, **dims)
         assert _close(mha / gqa, ratio)
-    # the Llama-3-8B shape: 8 KV heads of 128 -> 128 KiB per token at fp16
+    # the published 8B shape (arXiv 2407.21783): 8 KV heads of 128 -> 128 KiB per token at fp16
     per_token = kv_cache_gb(batch=1, seq_len=1, layers=32, hidden=4096,
                             n_heads=32, n_kv_heads=8) * 1e9
-    assert per_token == 2 * 32 * 8 * 128 * 2 == 131072
+    assert _close(per_token, 2 * 32 * 8 * 128 * 2, tol=1e-6)
+    # a config that sets head_dim apart from hidden / n_heads: 16 heads of 256 on hidden 3,072
+    wide = kv_cache_gb(batch=1, seq_len=1, layers=1, hidden=3072, n_heads=16, n_kv_heads=16,
+                       head_dim=256) * 1e9
+    assert _close(wide, 2 * 16 * 256 * 2, tol=1e-6)
+    assert _raises(lambda: kv_cache_gb(batch=1, seq_len=1, layers=1, hidden=3072, head_dim=256))
+    assert _raises(lambda: kv_cache_gb(batch=1, seq_len=1, layers=1, hidden=3000, n_heads=16,
+                                       n_kv_heads=16))
     assert max_batch_from_memory(kv_budget_gb=8.0, n_heads=32, n_kv_heads=8, **dims) == 29
     assert max_batch_from_memory(kv_budget_gb=8.0, **dims) == 7
+    # an exact budget of seven requests is seven, not six
+    seven = kv_cache_gb(batch=7, n_heads=32, n_kv_heads=8, **dims)
+    assert max_batch_from_memory(kv_budget_gb=seven, n_heads=32, n_kv_heads=8, **dims) == 7
+    for bad in (lambda: kv_cache_gb(batch=1, n_heads=32, n_kv_heads=True, **dims),
+                lambda: kv_cache_gb(batch=1, seq_len=1, layers=1, hidden=12, n_heads=6,
+                                    n_kv_heads=1.5)):
+        try:
+            bad()
+        except TypeError:
+            continue
+        raise AssertionError("a non-int head count must raise TypeError")
+    assert _raises(lambda: kv_cache_gb(batch=1, seq_len=1, layers=1, hidden=0, n_heads=32,
+                                       n_kv_heads=8))
     assert _raises(lambda: kv_cache_gb(batch=1, n_heads=32, **dims))
     assert _raises(lambda: kv_cache_gb(batch=1, n_heads=32, n_kv_heads=5, **dims))
     assert _raises(lambda: kv_cache_gb(batch=1, n_heads=0, n_kv_heads=0, **dims))
+    assert _raises(lambda: kv_cache_gb(batch=1, n_kv_heads=8, **dims))        # n_heads missing
+    assert _raises(lambda: kv_cache_gb(batch=1, n_heads=32, n_kv_heads=64, **dims))
+    assert _raises(lambda: kv_cache_gb(batch=1, seq_len=1, layers=1, hidden=-4096, n_heads=32,
+                                       n_kv_heads=8))
 
 
 def test_latency_doctests_pass():
@@ -392,13 +416,27 @@ RATES = TokenRates(input=2.0, output=10.0, cache_read=0.2, cache_write=2.5)
 def test_cost_doctests_pass():
     import doctest
     result = doctest.testmod(cost_module)
-    assert result.attempted >= 8 and result.failed == 0, result
+    assert result.attempted >= 15 and result.failed == 0, result
+    examples = {t.name.split(".")[-1]: len(t.examples)
+                for t in doctest.DocTestFinder().find(cost_module)}
+    for name in ("cost_breakdown_usd", "task_cost_usd", "agent_loop_calls"):
+        assert examples.get(name, 0) >= 1, f"{name} lost its examples"
 
 
 def test_task_cost_matches_api_cost_for_a_plain_call():
     for inp, out in [(0, 0), (1500, 200), (123_456, 7_890)]:
         got = task_cost_usd([CallTokens(input=inp, output=out)], RATES)
         assert _close(got, api_cost_usd(inp, out, 2.0, 10.0))
+
+
+def test_task_cost_does_not_depend_on_call_order():
+    rng = random.Random(7)
+    calls = [CallTokens(input=rng.randrange(10**6), cache_read=rng.randrange(10**6),
+                        cache_write=rng.randrange(10**5), output=rng.randrange(10**5),
+                        reasoning=rng.randrange(10**5)) for _ in range(500)]
+    forward = cost_breakdown_usd(calls, RATES)
+    backward = cost_breakdown_usd(list(reversed(calls)), RATES)
+    assert forward == backward, "the same calls in another order must cost exactly the same"
 
 
 def test_reasoning_tokens_bill_at_the_output_rate():
@@ -435,8 +473,14 @@ def test_cached_loop_reads_the_same_tokens_it_would_have_sent():
         # Each token of the final context is written to the cache exactly once.
         assert sum(c.cache_write for c in cached) == cached[-1].prompt_tokens
         assert all(c.input == 0 for c in cached)
-        # Cheaper reads than input and a cache cost that is never below the reads.
-        assert task_cost_usd(cached, RATES) >= sum(c.cache_read for c in cached) * 0.2 / 1e6
+        # Reads are billed at the cache-read rate, below what the same tokens cost as input.
+        reads = sum(c.cache_read for c in cached)
+        lines = cost_module.cost_breakdown_usd(cached, RATES)
+        assert _close(lines["cache_read"], reads * RATES.cache_read / 1e6, tol=1e-12)
+        writes = sum(c.cache_write for c in cached)
+        assert _close(lines["cache_write"], writes * RATES.cache_write / 1e6, tol=1e-12)
+        if reads:
+            assert lines["cache_read"] < reads * RATES.input / 1e6
 
 
 def test_caching_costs_more_on_one_call_and_less_on_a_long_loop():
@@ -459,8 +503,25 @@ def test_carrying_reasoning_grows_the_context():
 
 def test_cost_inputs_are_validated():
     assert _raises(lambda: TokenRates(input=1.0, output=float("nan"), cache_read=0, cache_write=0))
-    assert _raises(lambda: TokenRates(input=True, output=1.0, cache_read=0, cache_write=0))
-    assert _raises(lambda: CallTokens(output=1.5))
+    assert _raises(lambda: CallTokens(output=-1))
+    # A wrong type is a TypeError, as in task_cost_usd; a bad value is a ValueError.
+    for bad in (lambda: TokenRates(input=True, output=1.0, cache_read=0, cache_write=0),
+                lambda: TokenRates(input="1", output=1.0, cache_read=0, cache_write=0),
+                lambda: CallTokens(output=1.5)):
+        try:
+            bad()
+        except TypeError:
+            continue
+        raise AssertionError("a wrong type must raise TypeError")
+    for bad in (lambda: agent_loop_calls(turns=2, system_tokens=1, step_input_tokens=1,
+                                         step_output_tokens=1, cached="false"),
+                lambda: cost_module.cost_breakdown_usd([], None),
+                lambda: cost_module.cost_breakdown_usd("", RATES)):
+        try:
+            bad()
+        except TypeError:
+            continue
+        raise AssertionError("a wrong type must raise TypeError")
     assert _raises(lambda: agent_loop_calls(turns=0, system_tokens=1, step_input_tokens=1,
                                             step_output_tokens=1))
     assert _raises(lambda: agent_loop_calls(turns=2, system_tokens=-1, step_input_tokens=1,

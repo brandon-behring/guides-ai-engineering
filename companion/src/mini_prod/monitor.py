@@ -47,7 +47,9 @@ def regression_gate(baseline_correct: list[int], candidate_correct: list[int], *
     the same sampled, graded items. Reuses ``mini_eval.confidence.paired_diff_ci`` to put
     a CI on (candidate − baseline) accuracy; the gate fails only when the whole CI sits
     below ``-margin`` — i.e. the regression is real, not sampling noise. A small drop on a
-    small sample usually straddles zero, so it passes: you do not roll back on noise."""
+    small sample usually straddles zero, so it passes: the gate does not roll back on a drop
+    it cannot tell from noise. A pass is not evidence of no regression: a wide interval also
+    admits a large one, so report the interval and grow the sample when it is wide."""
     n = len(baseline_correct)
     if n != len(candidate_correct) or n == 0:
         raise ValueError("baseline and candidate must be equal, non-empty")
