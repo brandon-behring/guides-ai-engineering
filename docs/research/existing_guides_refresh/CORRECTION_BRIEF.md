@@ -109,19 +109,16 @@ python3 scripts/research/build_ledger.py $F --check $F/staging/${G}_claims.yml \
 
 ```bash
 node scripts/research/check_mdx.mjs src/content/<guide>/*.mdx      # every file compiles
-python3 scripts/freshness/known_false.py --baseline scripts/freshness/known_false_baseline.tsv
-python3 scripts/check_dated_names.py --baseline scripts/freshness/dated_names_baseline.tsv
+python3 scripts/freshness/known_false.py      # no baseline since Wave 1: any hit fails
+python3 scripts/check_dated_names.py
 python3 scripts/research/build_ledger.py docs/research/existing_guides_refresh \
   --check docs/research/existing_guides_refresh/staging/<guide>_claims.yml \
   --extra-manifest docs/research/existing_guides_refresh/staging/<guide>_cache_manifest.yml \
   --content-root src/content
 ```
 
-- **Known-false lint.**
-  - Your guide must have no new hit.
-  - "Stale baseline row" messages for lines you fixed are expected; list them in your report.
-- **Names lint.** Your guide's count must fall to zero, apart from uses inside callouts or marked
-  `names-ok`.
+- **Known-false lint.** No hit anywhere.
+- **Names lint.** No hit, apart from uses inside callouts or marked `names-ok`.
 - **Do not run `npm run build`.** The writers share one working tree; the integrator builds.
 
 ## Do not
