@@ -38,7 +38,7 @@
         "Human review of every solution"
       ],
       "correct": "Exact match on the final answer",
-      "explanation": "When there's exactly one right answer, exact match (or a verifier/unit test for code) is cheap, deterministic and free of judge bias, as sound as its checks. Reaching for an LLM judge here adds cost and bias for no gain — save judges for tasks where no programmatic check exists.",
+      "explanation": "When there's exactly one right answer, exact match (or a verifier/unit test for code) is cheap and free of judge bias, as sound as its checks, and as repeatable as its tests. Reaching for an LLM judge here adds cost and bias for no gain — save judges for tasks where no programmatic check exists.",
       "principle": "If you can check correctness programmatically, do — don't pay for a judge."
     }
   ]

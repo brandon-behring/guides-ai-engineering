@@ -12,8 +12,9 @@ enough of its wording to search for; the corrected form; and the evidence that d
   backwards; entries below cite them where a June fix was incomplete or regressed.
 - **Forward only.** Dated records (review findings, research notes, plans) keep the wording of their
   date. Where an entry lists pages under "Not yet corrected", those pages still carry the old claim
-  and wait for the wave named there; "Corrected" lists the pages a wave fixed, with the line numbers
-  the old text had.
+  and wait for the wave named there; "Corrected" lists the pages a wave fixed, with line numbers where
+  the text was line-addressable, as they stood when the wave made the fix (before or after it; later
+  edits move them).
 - **Evidence lines** quote the source page word for word, without its markup. Each quote was found
   in a copy of the page fetched on the date given and cached under `~/Claude/research_cache`
   (topic `existing_guides_refresh`); Wave 1 enters those copies in the evidence ledger.
@@ -27,42 +28,43 @@ The digest writers read before writing. Old form → what to say instead.
 | Trust, or ask for, SWE-bench Verified | OpenAI stopped reporting it in Feb 2026 and urged others to stop; benchmarks churn, so prefer a held-out set of your own tasks | C1, C11 |
 | "SWE-bench Verified was retired" | OpenAI *stopped reporting* it; the leaderboard still exists | C11 |
 | "Lower the temperature" as a fix for grounding or hallucination | Current reasoning models steer depth with an effort or thinking level; fix grounding with retrieval, instructions, validation and evals | C2 |
-| MCP "is being standardized" | MCP has a dated current revision (2026-07-28); Anthropic donated MCP to the Agentic AI Foundation, a directed fund under the Linux Foundation (MCP blog, Dec 2025) | C3 |
+| MCP "is being standardized" | MCP has a dated current revision (2026-07-28); the MCP blog announced in December 2025 that Anthropic is donating MCP to the Agentic AI Foundation, a directed fund under the Linux Foundation | C3 |
 | Prices quoted in durable prose ($0.15/$0.60, $2.50/$10) | Tier ratios inside a dated callout, read from the vendor's pricing page | C4 |
-| "~40–45% of failures across the demand baseline"; "the single most common reason"; "#1 documented reason"; "where the most offers are lost" | No ranked statistic without a cited source | C5 |
+| "~40–45% of failures across the demand baseline"; "the single most common reason"; "#1 documented reason"; "where the most offers are lost"; any ranking of failure reasons, stages or questions | No ranked statistic or ranking without a cited source | C5 |
 | "a majority of new code at large shops is AI-generated" | One company's figure, dated and cited, inside a callout | C6 |
-| "Rely solely on prompting → you fail", quoted from any employer | No source carries it; state the point (prompt fluency alone is not what is judged) as the guide's own | C7 |
+| "Rely solely on prompting → you fail", quoted from any employer | No T1 or T2 source carries it (only interview-prep blogs); state the point (prompt fluency alone is not what is judged) as the guide's own | C7 |
 | "The documented rubrics (Meta, Google, Canva)" | The four dimensions are a synthesis across secondary reports | C8 |
 | "Anthropic replaced its coding interview" | Two late-2026 reports, each about one team: a hiring manager's post, and a newsletter interview about another engineer's team, which is experimenting with interviews alongside coding agents. The published candidate guidance still says no AI in live interviews unless stated | C9 |
 | Google's Gemini-assisted round went "company-wide" | Business Insider (Oct 2026, secondary) reported it had expanded beyond its first teams; Google still calls it a pilot | C10 |
 | "63% of job seekers" have faced an AI interview | 63% of **US** job seekers (Greenhouse, Apr 2026) | C12 |
 | MCP 2026-07-28 "removed" roots, sampling, logging; "CIMD replaces DCR" | Deprecated, still functional for at least twelve months; Dynamic Client Registration is deprecated in favour of Client ID Metadata Documents but remains available | C13 |
-| "Forced tool_choice was removed on the newest models" | Rejected on Opus 5.5 and Sonnet 5.5; Haiku 5.5 still accepts `any` and `tool` | C14 |
+| "Forced tool_choice was removed on the newest models" | Rejected with a 400 error on the models the tool-use pages list (Opus 5.5, Sonnet 5.5, Fable 5.1 and Mythos 5.1; the tool-definition page adds Fable 5.2 and Mythos 5.2); Haiku 5.5 still accepts `any` and `tool` | C14 |
 | A METR time horizon without its interval | The point estimate with METR's 95% interval, and METR's caveat scoped as METR scopes it | C15 |
 | "72% of recruiting leaders require in-person rounds (Gartner)" | Do not cite; found only secondhand | C16 |
 | Skipping clarification is the "second-most-common" failure; restating "catches half of all misunderstandings" | No ranking and no rate; the restatement lets the other person correct you before anything is built | C17 |
 | "Preregistration, not prompt theater" as the field's or the "frontier's" position | This guide's own thesis, stated as such | C18 |
 | Chatbot Arena reports "Elo from votes" | Its paper fits Bradley–Terry coefficients; the platform now calls itself Arena (a dated callout) | C19 |
 | Retrieval vs generation failures "are" intrinsic vs extrinsic hallucinations | Both of those compare output with its source (generation failures); a retrieval failure is neither | C20 |
-| Verifiers or exact match are "unbiased" or "bias-free" | Free of judge biases, and only as sound as their checks | C21 |
+| Verifiers or exact match are "unbiased" or "bias-free" | Free of judge biases, only as sound as their checks, and only as repeatable as their tests | C21 |
 | A post-cutoff set is "contamination-proof" | Contamination-resistant while it stays newer than the model | C22 |
 | A judge favours "its own family's style" | A judge scores its own outputs above others' that humans rate as equal | C23 |
 | "When a measure becomes a target …" quoted as Goodhart's words | Goodhart's own sentence, quoted; the measure/target form as an unquoted paraphrase | C24 |
+| Canary strings are "planted in training data" | They go in the eval data, so corpus builders can filter it out and a model's probability for the marker can be probed | C25 |
 | Continuous batching is "vLLM's core trick" | Iteration-level scheduling was introduced by Orca (OSDI 2022); PagedAttention, a later paper, pages the KV cache | C26 |
 | Decode is bandwidth-bound because it reads "the KV cache, not the ALUs" | Each decode step reads the weights (and the KV cache) from GPU memory | C27 |
 | An 8B model's KV cache is ~1.07 GB per request at 2,048 tokens; int8 frees ~16 GB | The published 8B shape uses grouped-query attention: ~0.27 GB and a batch of 29 in 8 GB; 8-bit weights free 8 GB | C28 |
-| HNSW "×1.5 overhead" on the vectors | HNSW links cost roughly M × 8–10 bytes per vector, small next to the vectors themselves | C29 |
-| Fine-tuning needs "1K–100K" or "1K–10K+" examples | Vendor guides start at tens to about a hundred curated examples and put quality above quantity; numbers go in a callout | C30 |
-| Retrieval is "usually more accurate" than long context | A trade-off: in one study long context led on average and RAG was far cheaper | C31 |
+| HNSW "×1.5 overhead" on the vectors | In hnswlib, links cost roughly M × 8–10 bytes per vector: small next to 1,024-dimension float32 vectors, not next to short ones | C29 |
+| Fine-tuning needs "1K–100K" or "1K–10K+" examples | OpenAI reports gains from 50–100 examples; Google recommends starting with 100 and says quality matters far more than quantity; numbers go in a callout | C30 |
+| Retrieval is "usually more accurate" than long context | A trade-off: in one study long context, given enough resources, led on average, and RAG was far cheaper | C31 |
 | Fine-tune a format before trying the API's structured-output mode | Constrained decoding first, validation as defense in depth; fine-tune only behaviour inside valid output | C32 |
-| A cascade is "the biggest single lever" that "typically cuts costs 3–5×" | The cut is f/R + (1 − f) of the all-large bill and never more than 1 / (1 − f) | C33 |
+| A cascade is "the biggest single lever" that "typically cuts costs 3–5×" | No ranking and no typical range without a source; the cut is set by f and R: a router bills f/R + (1 − f) of the all-large bill, a cascade that tries the small model first 1/R + (1 − f), and neither cuts it by more than 1 / (1 − f) | C33 |
 | Unsourced advanced-RAG multipliers (+5–20 nDCG, 10–50× ReAct, 2–3× calls) | Cut, or what the paper states | C34 |
-| Chunking "routinely beats" a better embedding model | Chunking choices measurably move recall; no source compares the two | C35 |
-| Canary strings are "planted in training data" | They go in the eval data, so corpus builders can filter it out and a model's probability for the marker can be probed | C25 |
-| "The most expensive current model" costs $8/$40 and "the cheapest" $0.10/$0.50 | The top and the low-cost model of each vendor's current lineup; both price lists carry older and specialised models outside that range | C36 |
+| Chunking "routinely beats" a better embedding model | Chunking choices measurably move recall; the cited evaluation reports two embedding models but states no comparison between the two levers | C35 |
+| "The most expensive current model" costs $8/$40 and "the cheapest" $0.10/$0.50 | The top and the low-cost model of each vendor's current lineup, at standard rates for short prompts; both price lists carry older and specialised models outside that range | C36 |
 | Perry et al. as "the fluency trap, measured" | A user study on security tasks (first reported 2022) that measured code security and participants' confidence; its result is consistent with the fluency trap, which it did not measure | C37 |
 | Below capacity, "every request is served immediately"; over it, "p99 triples" | Random arrivals queue below capacity too; past capacity the wait grows without bound | C38 |
 | A rank-sum test detects "a fattening tail that leaves the mean unmoved" | Mann–Whitney detects one sample sitting above or below the other; it has little power against a symmetric change in spread | C39 |
+| A paired-difference interval for two weeks of separately sampled queries | The two weeks are independent samples: an unpaired, two-sample interval; a paired one is for two versions scored on the same items | C40 |
 | A small model "trained on a large model's outputs and rationales" beat the large one | The result depended on the rationales as extra supervision; standard fine-tuning of the same small model did not match it | C41 |
 | "Retrieval beat fine-tuning at injecting knowledge" | In one comparison, RAG beat *unsupervised* fine-tuning | C42 |
 
@@ -78,13 +80,15 @@ Found by the repository audit and the source-by-source fact check of the plannin
 - **Now:** OpenAI stopped reporting SWE-bench Verified on 2026-02-23 and recommended that other
   developers stop too. It had audited a 27.6% subset of the set, problems that models often failed
   to solve, and found flawed tests in at least 59.4% of the audited problems. Its
-  successor sets churn as well: SWE-Bench Pro V2 repaired or retired 480 of 731 tasks, and frontier
-  agents resolve up to 99.4% of the remaining 642. The durable lesson is benchmark churn and
+  successor sets churn as well: SWE-Bench Pro V2 repaired or retired 480 of 731 tasks, and on the
+  642 V2 tasks frontier agents resolve up to 99.4%. The durable lesson is benchmark churn and
   construct validity; the trusted signal is a held-out set of your own tasks.
 - **Evidence:**
   - "This is why we have stopped reporting SWE-bench Verified scores, and we recommend that other model developers do so too." — [OpenAI, Why we no longer evaluate SWE-bench Verified](https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/)
   - "We audited a 27.6% subset of the dataset that models often failed to solve and found that at least 59.4% of the audited problems have flawed test cases" — same page
   - "repaired or retired 480 of the 731 tasks" — [arXiv 2610.24206](https://arxiv.org/abs/2610.24206)
+  - "On the 642 V2 tasks frontier agents resolve up to 99.4%" — same page (ledger claim
+    `claim_swebench_pro_v2_saturation`)
 - **Lint:** `swebv-trust-target`.
 - **Corrected (Wave 1):** `evaluation/08-benchmark-literacy.mdx:89,97,146,164` (the table row,
   the "harder; closer to real work" note and both trust lines; the old facts now sit in two dated
@@ -126,6 +130,7 @@ Found by the repository audit and the source-by-source fact check of the plannin
 - **Evidence:**
   - "The current protocol version is 2026-07-28." — [MCP, Versioning](https://modelcontextprotocol.io/specification/versioning)
   - "Make MCP stateless: remove the initialize/notifications/initialized handshake." — [MCP 2026-07-28 changelog](https://modelcontextprotocol.io/specification/2026-07-28/changelog)
+  - "Anthropic is donating MCP to the Agentic AI Foundation, a directed fund under the Linux Foundation." — [MCP blog, 2025-12-09](https://blog.modelcontextprotocol.io/posts/2025-12-09-mcp-joins-agentic-ai-foundation/)
 - **Lint:** `mcp-being-standardized`.
 - **Corrected (Wave 1):** `llm-app-engineering/08-agents-tool-use.mdx:156`, with a callout on the
   2026-07-28 revision. The callout says the MCP blog announced in December 2025 that Anthropic was
@@ -138,10 +143,11 @@ Found by the repository audit and the source-by-source fact check of the plannin
   with the monthly totals derived from them.
 - **Now:** Prices go inside a dated callout, read from the vendors' pricing pages and expressed as
   tier ratios (in December 2026 the ratio between the top and the low-cost model of each
-  vendor's current lineup is 80× at both Anthropic and OpenAI; see C36). The cost model gains cached-input and reasoning-token terms.
+  vendor's current lineup, at standard rates for short prompts, is 80× at both Anthropic and
+  OpenAI; see C36). The cost model gains cached-input and reasoning-token terms.
 - **Evidence:** the Claude pricing page lists Claude Haiku 5.5 at "$0.10 / MTok for prompts up to
   100,000 tokens" input — [Claude pricing](https://platform.claude.com/docs/en/about-claude/pricing).
-  The full tier table goes in the Wave 1 ledger.
+  The rows behind the 80× ratio are quoted under C36.
 - **Lint:** `price-mini-2024`, `price-frontier-2024`, `price-per-query-2024`, `frontier-bill-2024`.
 - **Corrected (Wave 1):** `production-ai-systems/04-cost-engineering.mdx:72,100-102,169,182,198-200`
   (prices now sit in one callout as the 80× tier ratio; the prose uses ratios);
@@ -197,16 +203,17 @@ Found by the repository audit and the source-by-source fact check of the plannin
   knowledge gap"); `llm-app-engineering/09-multi-agent-orchestration.mdx:78`;
   `src/data/interview_craft_demo.json:15`; `src/data/capstone_design_demo.json:15`.
 - **Corrected (Wave 1 review):** reworded rankings that the lint did not catch, all without a
-  source: `working-with-ai/00-why-working-with-ai.mdx:141` ("the stage most easily dropped under
-  pressure"); `06-verification-under-automation.mdx:185` and `07-communication-while-you-delegate.mdx:6`
-  ("the easiest to underweight"); `12-interview-craft-transfer.mdx:6,38,73,78` ("The two most at
-  risk are the quiet ones", "the quiet stages drop first"); `03-preregistration.mdx:102` ("the
+  source. In `working-with-ai/`: `00-why-working-with-ai.mdx:141` ("the stage most easily
+  dropped under pressure"); `06-verification-under-automation.mdx:185` and
+  `07-communication-while-you-delegate.mdx:6` ("the easiest to underweight");
+  `12-interview-craft-transfer.mdx:6,38,73,78` ("The two most at risk are the quiet ones", "the
+  quiet stages drop first"); `03-preregistration.mdx:102` ("the
   single highest-leverage habit in the guide"); `04-strategic-prompting.mdx:99` ("almost never a
   cleverer sentence"); `08-anti-patterns.mdx:126` ("the trusted model is usually right");
   `02-clarify-before-you-code.mdx:195` ("frequently the binding requirement");
   `11-provenance-accountability.mdx:77,110` (what "an audit answer" is, with no source for what
-  audits accept); `src/data/capstone_round_demo.json:15` ("exactly where pressure makes people skip
-  them").
+  audits accept). In the demo data: `src/data/capstone_round_demo.json:15` ("exactly where pressure
+  makes people skip them").
 
 ### C6 — "A majority of new code at large shops"
 
@@ -225,7 +232,7 @@ Found by the repository audit and the source-by-source fact check of the plannin
 
 - **Was:** "\"Rely solely on prompting → you fail\" is a direct quote from how one frontier employer
   describes its bar."
-- **Now:** No source carries the line. Guide 4's review had changed it to "a reported quote from how
+- **Now:** No T1 or T2 source carries the line. Guide 4's review had changed it to "a reported quote from how
   one major employer (Meta's AI-assisted round) describes its bar"; Wave 1 looked for the report and
   found neither a Meta page nor a quotable report, only interview-prep blogs. Do not quote it.
   State the durable point, that prompt fluency alone is not what a round judges, as the guide's own.
@@ -277,6 +284,7 @@ guides will cover the same ground.
 - **Evidence:**
   - "As a hiring manager at Anthropic, I stopped asking candidates to do them." — [Felix Rieseberg, 2026-10-27](https://felixrieseberg.com/hunger-beats-tenure-advice-for-junior-engineers/)
   - "Katelyn’s team phased out the coding interview after strong candidates kept failing it." — [The Pragmatic Engineer, 2026-11-25](https://newsletter.pragmaticengineer.com/p/how-anthropic-builds-software-in) (secondary; ledger claim `claim_anthropic_team_coding_phaseout`)
+  - "In the absence of a set replacement, the team is actively experimenting with interviews conducted together with coding agents." — same page
   - "This is all you–no AI assistance unless we indicate otherwise." — [Anthropic, candidate AI guidance](https://www.anthropic.com/candidate-ai-guidance) ("Last updated Jul 10, 2025")
 - **Lint:** `anthropic-replaced-coding`.
 - **Corrected (Wave 1):** `working-with-ai/00-why-working-with-ai.mdx:68` said that in a "2026-style"
@@ -341,7 +349,9 @@ guides will cover the same ground.
 - **Applied (Wave 1):** `llm-app-engineering/01-prompt-engineering-discipline.mdx` gains a callout
   that quotes the tool-use page's model list: `any` and `tool` return a 400 error on Opus 5.5,
   Sonnet 5.5, Fable 5.1 and Mythos 5.1, while models with thinking on by default, such as Haiku 5.5,
-  accept them.
+  accept them. The same table says manual extended thinking (`thinking: {type: "enabled"}`) rejects
+  them on any model, and that a forced call skips thinking.
+  - "Claude Opus 5.5, Claude Sonnet 5.5, Claude Fable 5.1, and Claude Mythos 5.1 | `any` and `tool` return a 400 error." and "models with thinking on by default, such as Claude Opus 5 and Claude Haiku 5.5, accept it" — [Claude, Implement tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/implement-tool-use.md) (ledger claim `claim_lae_forced_tool_choice_models`)
 
 ### C15 — METR time horizons need their intervals
 
@@ -415,7 +425,8 @@ Found while correcting the four existing guides against the evidence ledger
   - "previous evolutions of our online interface have reported different ranking scores, such as the Elo score" — same page
   - "Arena (formerly LMArena)" — [Arena, About](https://arena.ai/about) (undated; read 2026-12-07;
     `lmarena.ai/about` now redirects there)
-- **Lint:** `arena-elo`; the name `lmarena` in `dated_names.tsv`.
+- **Lint:** `arena-elo`; the name `lmarena` in `dated_names.tsv`. The pattern also matches "Arena …
+  Elo scores", so a historical sentence says "earlier versions of its interface reported Elo".
 - **Corrected (Wave 1):** the line above.
 
 ### C20 — Type-I/II in RAG is not the intrinsic/extrinsic split
@@ -436,10 +447,14 @@ Found while correcting the four existing guides against the evidence ledger
 - **Was:** "verifiers are free, deterministic, and bias-free" (`evaluation/06-reference-based-vs-free.mdx:93`);
   "an executable verifier beats every other method: exact, free, and unbiased" (`:112`, `:137`);
   "cheap, exact, unbiased" (`src/data/reference_demo.json:35,40,41`).
-- **Now:** Cheap, deterministic and free of judge biases, but only as sound as their checks.
-- **Evidence:** "at least 59.4% of the audited problems have flawed test cases" — [OpenAI, Why we no longer evaluate SWE-bench Verified](https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/)
+- **Now:** Cheap and free of judge biases, but only as sound as their checks, and only as
+  deterministic as the tests they run (a flaky test is not).
+- **Evidence:** "We audited a 27.6% subset of the dataset that models often failed to solve and found that at least 59.4% of the audited problems have flawed test cases" — [OpenAI, Why we no longer evaluate SWE-bench Verified](https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/)
 - **Lint:** `verifier-unbiased`.
 - **Corrected (Wave 1):** the lines above.
+- **Corrected (Wave 1 adversarial review):** `evaluation/06-reference-based-vs-free.mdx:100,120`
+  and `src/data/reference_demo.json:41` still called verifiers deterministic; each now says
+  repeatable only when the tests are.
 
 ### C22 — A post-cutoff set is contamination-resistant, not contamination-proof
 
@@ -459,8 +474,9 @@ Found while correcting the four existing guides against the evidence ledger
 - **Was:** "the judge favors its own family's style" (`evaluation/06-reference-based-vs-free.mdx:172`);
   "answers written in its **own** family's style" (`evaluation/07-llm-as-judge.mdx:78`), and the
   bias table's "judge ≈ generator family" (`:109`).
-- **Now:** A judge scores its own outputs above others' that human annotators rate as equal. Same
-  model, not same family.
+- **Now:** A judge scores its own outputs above others' that human annotators rate as equal. The
+  measured bias concerns the judge's own outputs; the paper does not test a model family, so a
+  judge that only shares a family needs its own check.
 - **Evidence:** "where an LLM evaluator scores its own outputs higher than" … "while human
   annotators consider them of equal quality" — [Panickssery et al.](https://arxiv.org/abs/2404.13076)
 - **Lint:** `self-preference-family`.
@@ -475,16 +491,17 @@ Found while correcting the four existing guides against the evidence ledger
   not attribute it.
 - **Evidence:** "any observed statistical regularity will tend to collapse once pressure is placed
   upon it for control purposes." — Goodhart, quoted in [Manheim & Garrabrant, Categorizing Variants of Goodhart's Law](https://arxiv.org/html/1803.04585) (secondary)
-- **Lint:** none; the paraphrase is fine unquoted.
+- **Lint:** `goodhart-quoted-paraphrase`, for the paraphrase inside quotation marks; unquoted, it is
+  fine.
 - **Corrected (Wave 1):** the line above.
 
-### C25 — Canary strings go in the eval data, not the training data
+### C25 — Contamination canaries go in the eval data, not the training data
 
 - **Was:** "**Canary strings** planted in training data: if they surface at eval time, you have a
   leak path" (`evaluation/05-data-integrity.mdx:103-104`). The mechanism was reversed.
 - **Now:** A unique marker is embedded in every published copy of the eval data. A corpus builder
   can filter out documents that contain it, and the probability a model assigns to the marker lets
-  you probe whether it trained on the set.
+  you probe whether it trained on the set. A copy republished without the marker escapes both.
 - **Evidence:** "The purpose of this canary string is to allow researchers to better filter
   BIG-bench tasks out of the training data for large language models." and "This canary string
   also makes it possible to probe whether a language model was trained on BIG-bench tasks, by
@@ -522,9 +539,12 @@ Found while correcting the four existing guides against the evidence ledger
 - **Evidence:**
   - "each step necessitates moving the full model parameters from High-Bandwidth Memory (HBM) to
     the accelerator" — [Cai et al., Medusa](https://arxiv.org/abs/2401.10774)
-  - "Evaluating a forward pass of the Transformer involves roughly" 2N "add-multiply operations,
+  - "Evaluating a forward pass of the Transformer involves roughly" … "add-multiply operations,
     where the factor of two comes from the multiply-accumulate operation used in matrix
-    multiplication." — [Kaplan et al., Scaling Laws for Neural Language Models](https://ar5iv.labs.arxiv.org/html/2001.08361)
+    multiplication." — [Kaplan et al., Scaling Laws for Neural Language Models](https://ar5iv.labs.arxiv.org/html/2001.08361).
+    The typeset formula between the two fragments is C_forward ≈ 2N + 2 n_layer n_ctx d_model; the
+    second term, the attention, is under 2% of 2N for an 8B model of 32 layers and width 4,096 at
+    1,024 tokens.
 - **Lint:** `decode-reads-kv-not-weights`.
 - **Corrected (Wave 1):** the chapter, `budget.py` and `latency.py` lines above.
 
@@ -536,8 +556,9 @@ Found while correcting the four existing guides against the evidence ledger
 - **Now:** The published 8B shape uses grouped-query attention, 32 query heads and 8 KV heads: about
   0.27 GB per request at 2,048 tokens, a batch of 29 in 8 GB (1.07 GB and 7 under full multi-head
   attention). 8-bit weights take ~8 GB, so 8 GB is freed and the KV budget goes from 8 GB to 16 GB.
-- **Evidence:** the Llama 3 paper's model table (32 layers, 32 attention heads, grouped query
-  attention) — [Llama 3 herd of models](https://arxiv.org/html/2407.21783); "introduce
+- **Evidence:** the Llama 3 paper's model table, 8B column: "Attention Heads 32" and "Key/Value
+  Heads 8", with "grouped query attention" — [Llama 3 herd of models](https://arxiv.org/html/2407.21783)
+  (ledger claim `claim_llama3_8b_shape`); "introduce
   grouped-query attention (GQA), a generalization of multi-query attention" — [Ainslie et al.](https://arxiv.org/abs/2305.13245).
   The arithmetic is `mini_prod.latency.kv_cache_gb`, whose doctests give 1.074 and 0.268.
 - **Lint:** `int8-frees-16gb`.
@@ -547,7 +568,7 @@ Found while correcting the four existing guides against the evidence ledger
 
 - **Was:** `\xrightarrow{\;\times 1.5 \text{ HNSW overhead}\;}\; \approx 28\,\text{GB}`
   (`llm-app-engineering/02-retrieval-101.mdx:215`).
-- **Now:** HNSW links cost roughly M × 8–10 bytes per stored vector: about 0.6–0.7 GB for 4.5M
+- **Now:** In hnswlib, HNSW links cost roughly M × 8–10 bytes per stored vector: about 0.6–0.7 GB for 4.5M
   vectors at M = 16, small next to the 18 GB of float32 vectors, so the total is about 19 GB.
 - **Evidence:** "The parameter also determines the algorithm's memory consumption, which is roughly
   `M * 8-10` bytes per stored element." — [hnswlib, ALGO_PARAMS](https://raw.githubusercontent.com/nmslib/hnswlib/master/ALGO_PARAMS.md)
@@ -561,8 +582,10 @@ Found while correcting the four existing guides against the evidence ledger
   and a *behavioral* failure**" (`:125`); "**5K+ preference pairs**" (`:130`); "50K labeled examples
   clears the 1K–10K bar" and "1K+ labeled examples → SFT; 5K+ preference pairs → DPO"
   (`src/data/adaptation_decision_demo.json:41,67`).
-- **Now:** Vendor guides start in the tens to about a hundred curated examples, scale with measured
-  lift, and put quality above quantity. The numbers stay inside a callout.
+- **Now:** OpenAI reports gains from 50–100 examples and Google recommends starting with 100, and
+  Google says dataset quality matters far more than quantity. The numbers stay inside a callout;
+  the durable advice (start small with curated examples, scale with measured lift) is the guide's
+  own. No source was found for a preference-pair floor (the old "5K+" for DPO), so none is given.
 - **Evidence:**
   - "We see improvements from fine-tuning on 50–100 examples, but the right number for you varies
     greatly and depends on the use case" — [OpenAI, Supervised fine-tuning](https://developers.openai.com/api/docs/guides/supervised-fine-tuning.md)
@@ -608,15 +631,22 @@ Found while correcting the four existing guides against the evidence ledger
 - **Was:** "**Model cascades** — the biggest single lever … typically cuts costs 3–5× with small
   quality loss" (`llm-app-engineering/07-rag-in-production.mdx:140-142`); "The single biggest cost
   lever in LLM serving" (`companion/src/mini_rag/budget.py`, `companion/src/mini_prod/cascade.py`).
-- **Now:** A cascade costs f/R + (1 − f) of the all-large bill, where f is the fraction kept on the
-  small model and R the price ratio. At f = 0.7 and R = 80 that is a 3.2× cut, and no cascade beats
-  1/(1 − f). Published systems report larger cuts at matched quality, within their own setups.
+- **Now:** A router that keeps a fraction f of queries on the small model bills f/R + (1 − f) of
+  the all-large bill, where R is the price ratio; a cascade that runs the small model on every query
+  and escalates the rest bills 1/R + (1 − f). Both assume queries cost alike; otherwise f is the
+  kept queries' share of the all-large bill, and the bound below holds for that f. At f = 0.7 and R = 80 the router cuts the bill 3.24×
+  and the cascade 3.2×, and neither beats 1/(1 − f) = 3.33×. FrugalGPT reports up to 98% cost
+  reduction at matched quality and Ong et al. over 2× in some cases, each within its own setup and
+  its own f. (Corrected after the Wave 1 adversarial review: this entry first gave the router's
+  formula as the cascade's.)
 - **Evidence:**
   - "FrugalGPT can match the performance of the best individual LLM (e.g. GPT-4) with up to 98%
     cost reduction" — [Chen et al. 2023](https://arxiv.org/abs/2305.05176)
   - "significantly reduces costs-by over 2 times in certain cases-without compromising the quality
     of responses" — [Ong et al. 2024](https://arxiv.org/abs/2406.18665)
-  - The bound is arithmetic: `cascade_cost_usd` and its property test in `companion/tests/test_mini_rag.py`.
+  - The two bills and the bound are arithmetic: `cascade_cost_usd` in `companion/src/mini_rag/budget.py`,
+    whose doctests give 3.2× for the cascade at f = 0.7 and R = 80 and 3.33× for a free small model,
+    and its property test in `companion/tests/test_mini_rag.py`.
 - **Lint:** `cascade-biggest-lever`.
 - **Corrected (Wave 1):** the lines above.
 
@@ -640,12 +670,13 @@ Found while correcting the four existing guides against the evidence ledger
 
 - **Was:** "A better chunking strategy routinely beats a more expensive embedding model"
   (`llm-app-engineering/03-chunking-document-representation.mdx:86-87`).
-- **Now:** Chunking choices measurably move recall. The cited evaluation did not compare chunking
-  against embedding models.
+- **Now:** Chunking choices measurably move recall. The cited evaluation reran its chunkers with a
+  second embedding model and reports both tables, but it states no comparison between the two
+  levers, so it does not support "chunking beats a better embedding model".
 - **Evidence:** "We demonstrate that the choice of chunking strategy can have a significant impact on
   retrieval performance, with some strategies outperforming others by up to 9% in recall." —
   [Chroma Research](https://research.trychroma.com/evaluating-chunking)
-- **Lint:** none.
+- **Lint:** `chunking-beats-embedding`.
 - **Corrected (Wave 1):** the line above.
 
 ## 2026-12-07 — Found by the Wave 1 acceptance gate
@@ -663,9 +694,17 @@ on 2026-12-07.
   OpenAI's cache reads at "5% to 10%" of input "on OpenAI's listed rates".
 - **Now:** The top and the low-cost model of each vendor's current lineup (Anthropic's
   latest-models table; the flagship and the cost-sensitive model OpenAI's models page recommends)
-  list at \$8 / \$40 and \$0.10 / \$0.50, 80× apart. Both price lists also carry older and
-  specialised models outside that range. The 5–10% cache-read rate holds for those two OpenAI models.
+  list at \$8 / \$40 and \$0.10 / \$0.50, 80× apart, at standard rates for short prompts. Both price
+  lists also carry older and specialised models outside that range. The 5–10% cache-read rate holds
+  for those two OpenAI models.
 - **Evidence:**
+  - "| Claude Fable 5.2 | \$8 / MTok | \$10 / MTok | \$16 / MTok | \$0.20 / MTok1 | \$40 / MTok |" and
+    "| Claude Haiku 5.5 (for prompts up to 100,000 tokens) | \$0.10 / MTok | \$0.125 / MTok |
+    \$0.20 / MTok | \$0.01 / MTok | \$0.50 / MTok |" — [Claude pricing](https://platform.claude.com/docs/en/about-claude/pricing.md)
+  - "| gpt-6.2-astra | \$8.00 | \$40.00 | \$0.40 |" and "| gpt-6-luna | \$0.10 | \$0.50 | \$0.01 |",
+    the first three columns of "Short context input | Short context output | Short context cached
+    input" — [OpenAI pricing](https://developers.openai.com/api/docs/pricing.md) (ledger claims
+    `claim_price_tier_ratio_80x`, `claim_prompt_cache_pricing`)
   - Anthropic's price table lists, with no retirement note, "Claude Fable 5.1 | \$10 / MTok" input
     and "\$50 / MTok" output — [Claude pricing](https://platform.claude.com/docs/en/about-claude/pricing.md)
   - OpenAI's price table lists "gpt-5.5-pro (<272K context length) | \$30.00 | \$180.00" —
@@ -684,13 +723,15 @@ on 2026-12-07.
   (`working-with-ai/05-reading-ai-code.mdx:119-122`). The chapter offered the study as evidence that
   polish invites trust it has not earned.
 - **Now:** A large-scale user study on security-related tasks, first reported in 2022 with an
-  assistant built on a model of that time. Participants with the assistant wrote less secure code
-  and were more likely to believe they had written secure code. The result is what the fluency trap predicts, but the study measured
-  security and confidence, not the code's polish.
+  assistant built on a code model of that time (codex-davinci-002). Participants with the assistant wrote less secure code
+  and were more likely to believe they had written secure code. The result is what the fluency
+  trap predicts, but the study measured security and confidence, not the code's polish.
 - **Evidence:** "We conduct the first large-scale user study examining how users interact with an AI
   Code assistant to solve a variety of security related tasks across different programming
-  languages." and "Submitted on 7 Nov 2022" — [Perry et al., arXiv 2211.03622](https://arxiv.org/abs/2211.03622)
-  (ledger claim `claim_wai_perry_study_scope`).
+  languages."; "codex-davinci-002 model wrote significantly less secure code"; "participants with
+  access to an AI assistant were more likely to believe they wrote secure code than those without
+  access to the AI assistant"; and "Submitted on 7 Nov 2022" — [Perry et al., arXiv 2211.03622](https://arxiv.org/abs/2211.03622)
+  (ledger claims `claim_wai_perry_study_scope`, `claim_wai_ai_assistant_overconfidence`).
 - **Lint:** `fluency-trap-measured`.
 - **Corrected (Wave 1 review):** `working-with-ai/05-reading-ai-code.mdx:119-122` and its
   description.
@@ -704,10 +745,12 @@ on 2026-12-07.
   **8 slots** to keep the queue from forming" (`02:235`).
 - **Now:** Random arrivals queue below capacity too: in the chapter's own demo, 1 request a second
   on 2 slots gives a p99 of about 1.9 s. At the promo's 6 a second on 2 slots the queue grows
-  without bound and p99 passes a minute. Enough slots to cover the mean load only stops the
-  unbounded growth; near full utilization the tail still breaks a 2 s SLA.
+  for as long as the overload lasts: in the demo's 60-second window p99 passes a minute. Only more
+  slots than the mean load needs stop the growth (at exactly the mean load the queue still grows),
+  and near full utilization the tail still breaks a 2 s SLA.
 - **Evidence:** `src/data/latency_demo.json` (computed by `mini_prod`'s queue simulator): the
-  1 qps / 2 slots / 200-token cell has `"p99": 1909`, and the 6 qps / 2 slots / 200-token cell
+  1 qps / 2 slots / 200-token cell has `"service_ms": 812`, `"capacity_qps": 2.5` and `"p99": 1909`
+  (utilization 0.41; the p99 is 2.35× the service time), and the 6 qps / 2 slots / 200-token cell
   `"p99": 78004`.
 - **Lint:** `launch-p99-service-time`, `p99-triples-promo`, `queue-from-forming`.
 - **Corrected (Wave 1 review):** `02-latency-anatomy.mdx:77-78,189-192,237-241`;
@@ -723,7 +766,7 @@ on 2026-12-07.
   other's. A tail that fattens evenly on both sides leaves the ranks balanced, so the test has
   little power against it.
 - **Evidence:** a simulation with `mini_prod.drift.mann_whitney_u`, 500 trials of 200 against 200
-  (2026-12-07, seed 7): with no change the test rejects at α = 0.05 in 5.6% of trials; when the
+  normal samples, all drawn from one `random.Random(7).gauss` stream (2026-12-07): with no change the test rejects at α = 0.05 in 5.6% of trials; when the
   second sample's spread doubles at the same median, in 5.4%; for a shift of 0.4 standard
   deviations, in 97.4%.
 - **Lint:** `mw-fattening-tail`.
@@ -735,9 +778,11 @@ on 2026-12-07.
   that moved "0.94 last week to 0.91 this week, measured on 40 sampled queries each"
   (`src/data/eval_in_prod_demo.json:20`); "compute the bootstrap CI on the paired difference vs the
   prior baseline" (`production-ai-systems/06-evaluating-in-production.mdx:188`).
-- **Now:** Two weeks' samples are independent, so the interval is an unpaired, two-sample one. The
-  paired interval is for two versions scored on the same items. On 40 items an accuracy moves in
-  steps of 0.025, so 0.94 and 0.91 cannot occur; the scenario now uses 100 a week.
+- **Now:** Two weeks of separately drawn samples are independent, so the interval is an unpaired,
+  two-sample one. The
+  paired interval is for two versions scored on the same items. The demo's metric is per-query
+  accuracy, so on 40 items it moves in steps of 0.025 and 0.94 and 0.91 cannot occur; the scenario
+  now uses 100 a week.
 - **Evidence:** "Bootstrap CI on the difference metric(B) − metric(A), paired by example." and
   "Both models are scored on the *same* resampled examples each round"
   (`companion/src/mini_eval/confidence.py:83-86`).
@@ -753,12 +798,19 @@ on 2026-12-07.
   beat the few-shot-prompted 540B model on a benchmark", cited for supervised fine-tuning on logged
   input→output pairs (`llm-app-engineering/10-finetune-vs-rag-vs-prompt.mdx`, the distillation
   paragraph).
-- **Now:** The small model was trained with the large model's rationales as extra supervision.
-  Standard fine-tuning of the same small model did not match the large model, so the study does not
-  support distilling from outputs alone.
-- **Evidence:** "our finetuned 770M T5 model outperforms the few-shot prompted 540B PaLM model using
+- **Now:** The small model was trained with the large model's rationales as extra supervision, and
+  beat the large model on one benchmark. Standard fine-tuning of the same small model struggled to
+  match it, and the paper says fine-tuning and distillation need large amounts of data to come close
+  to the large model. The result rests on the rationales; it does not show that a small model
+  fine-tuned on logged input→output pairs beats the large one. In the paper's terms the 770M model
+  was *finetuned*, so it learned from human labels plus the large model's rationales, not from the
+  large model's outputs.
+- **Evidence:** "researchers train smaller task-specific models by either finetuning with human
+  labels or distilling using LLM-generated labels"; "our finetuned 770M T5 model outperforms the few-shot prompted 540B PaLM model using
   only 80% of available data on a benchmark, whereas standard finetuning the same T5 model struggles
-  to match even by using 100% of the dataset" — [Hsieh et al., Distilling Step-by-Step, arXiv 2305.02301](https://arxiv.org/abs/2305.02301)
+  to match even by using 100% of the dataset" and "However, finetuning and distillation require
+  large amounts of training data to achieve comparable performance to LLMs." —
+  [Hsieh et al., Distilling Step-by-Step, arXiv 2305.02301](https://arxiv.org/abs/2305.02301)
 - **Lint:** `outputs-and-rationales`.
 - **Corrected (Wave 1 review):** the distillation paragraph of `10-finetune-vs-rag-vs-prompt.mdx`;
   `src/data/adaptation_decision_demo.json` (item `distill-latency`).
@@ -769,8 +821,10 @@ on 2026-12-07.
   (`llm-app-engineering/10-finetune-vs-rag-vs-prompt.mdx`, the Pitfall).
 - **Now:** In one controlled comparison, retrieval beat unsupervised fine-tuning at injecting
   knowledge.
-- **Evidence:** "LLMs struggle to learn new factual information through unsupervised fine-tuning" —
-  [Ovadia et al., arXiv 2312.05934](https://arxiv.org/abs/2312.05934)
+- **Evidence:** "RAG consistently outperforms it, both for existing knowledge encountered during
+  training and entirely new knowledge" and "LLMs struggle to learn new factual information through
+  unsupervised fine-tuning" — [Ovadia et al., arXiv 2312.05934](https://arxiv.org/abs/2312.05934)
+  (ledger claim `claim_lae_finetune_knowledge`)
 - **Lint:** `retrieval-beat-finetuning`.
 - **Corrected (Wave 1 review):** the Pitfall of `10-finetune-vs-rag-vs-prompt.mdx`;
   `src/data/adaptation_decision_demo.json` (item `knowledge-injection`);

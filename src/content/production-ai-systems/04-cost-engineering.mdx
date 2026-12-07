@@ -190,7 +190,8 @@ def cascade_cost_usd(easy_fraction, cost_easy, cost_hard, *, small_answers_first
 
 Keep 70% on the cheap model and, at the tier prices in the callout above, the bill falls
 to about 31% of frontier-only: the 30% you escalate still pays frontier rates, which is why no cascade
-can cut the bill by more than 1/(1 − f) — *if* the 70% you kept are genuinely the easy
+can cut the bill by more than 1/(1 − f) (for queries that cost alike; otherwise f is the kept
+queries' share of the frontier bill) — *if* the 70% you kept are genuinely the easy
 ones. That "if" is the entire chapter. The savings
 are only real when the confidence signal is **calibrated** — when high confidence
 actually means the cheap model is right. Route on a signal that doesn't track

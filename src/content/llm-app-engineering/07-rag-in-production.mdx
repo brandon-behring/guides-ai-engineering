@@ -166,7 +166,8 @@ The levers, in the order a sane team pulls them:
    costs $f/R + (1 - f)$, where $R$ is the per-query price ratio between the
    tiers; a cascade whose small model answers first and escalates on its own low
    confidence also pays the small model on escalated queries, $1/R + (1 - f)$.
-   Either way no cascade can cut the bill by more than $1/(1-f)$, however cheap
+   Both assume queries cost alike; when they do not, read $f$ as the kept
+   queries' share of the all-large bill. Either way no cascade can cut the bill by more than $1/(1-f)$, however cheap
    the small model. At $f = 0.7$ and the
    demo's 80× tier ratio, that is about a 3.2× cut. Published cascades and
    routers report large cuts at matched quality (up to 98% in one study, over
@@ -262,7 +263,7 @@ Design it, with arithmetic.
   tokens cost as much as 2,250 input tokens, against 1,300 actual input
   tokens — output is ~63% of the bill. Cap answer length where the product
   allows.
-- **Tier the traffic** (the cascade is the lever): classify queries cheaply;
+- **Tier the traffic** (a router is the lever): classify queries cheaply;
   route the ~80% that are lookups/FAQ to the cheapest tier and keep the
   frontier model for the ~20% that are genuinely hard. With the tiers 80×
   apart the blend costs $0.8/80 + 0.2 = 0.21$ of the bill — a **79% cut**, under
