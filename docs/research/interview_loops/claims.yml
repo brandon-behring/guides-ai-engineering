@@ -3951,7 +3951,7 @@ claims:
         source_type: policy
         source_quality: official
   - id: claim_role_gitlab_ml_engineer
-    text: "GitLab's Machine Learning Engineering job-family page (accessed 2026-12-07) says its ML engineers develop and implement models for experimental, beta and generally available AI features, and lists a hiring process that starts with a 30-minute screening call with a global recruiter, then, for individual contributors, a short technical questionnaire, a 30-minute technical-recruiter screen, a 90-minute technical interview with a backend engineer, and 60-minute interviews with a backend engineering manager and the director of engineering."
+    text: "GitLab's Machine Learning Engineering job-family page (last modified 2026-10-30) says its ML engineers develop and implement models for experimental, beta and generally available AI features, and lists a hiring process that starts with a 30-minute screening call with a global recruiter, then, for individual contributors, a short technical questionnaire, a 30-minute technical-recruiter screen, a 90-minute technical interview with a backend engineer, and 60-minute interviews with a backend engineering manager and the director of engineering."
     family: role-map
     chapters: [interview-loops/01-loop-map-by-role]
     evidence:
@@ -3959,6 +3959,11 @@ claims:
         excerpt: "Machine Learning (ML) Engineers at GitLab develop and implement models to support and enable experimental, beta, and generally available AI features in GitLab."
         occurrence: 5
         source_type: policy
+        source_quality: official
+      - url: https://handbook.gitlab.com/job-families/engineering/development/data-science/machine-learning/
+        excerpt: "Last modified October 30, 2026"
+        occurrence: 1
+        source_type: other
         source_quality: official
       - url: https://handbook.gitlab.com/job-families/engineering/development/data-science/machine-learning/
         excerpt: "Qualified candidates will be invited to schedule a 30 minute <a href=\"https://handbook.gitlab.com/handbook/hiring/candidate-faq/#screening-call\">screening call</a> with one of our Global Recruiters."

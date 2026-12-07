@@ -16172,13 +16172,36 @@ entries:
     excerpt_anchor:
       cache_id: cache_9a3fe371c42ceae6
       text_path_offset:
+      - 325177
+      - 325207
+      sha256_of_span: e256c23b7608dde22bb9a53332e5af402422c315d361e07f6140218650f43cb1
+  excerpt: Last modified October 30, 2026
+  rights_status: private_use
+- evidence_id: ev_interview_loops_0673
+  source_url: https://handbook.gitlab.com/job-families/engineering/development/data-science/machine-learning/
+  source_type: other
+  source_quality: official
+  retrieved_at: '2026-12-07'
+  verification_method: cached_body
+  cache_ids:
+  - cache_9a3fe371c42ceae6
+  supports:
+  - claim_id: claim_role_gitlab_ml_engineer
+    field_path: claims[claim_role_gitlab_ml_engineer].text
+    evidence_role: supports
+    evidence_role_strength: full
+    extraction_method: verbatim_match
+    link_confidence: 0.95
+    excerpt_anchor:
+      cache_id: cache_9a3fe371c42ceae6
+      text_path_offset:
       - 320931
       - 321129
       sha256_of_span: 27235d929e697afb0d0d5fbf6394f34cab0cbf9b6bf815596af9b363f8f27aed
   excerpt: Qualified candidates will be invited to schedule a 30 minute <a href="https://handbook.gitlab.com/handbook/hiring/candidate-faq/#screening-call">screening
     call</a> with one of our Global Recruiters.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0673
+- evidence_id: ev_interview_loops_0674
   source_url: https://handbook.gitlab.com/job-families/engineering/development/data-science/machine-learning/
   source_type: policy
   source_quality: official
@@ -16201,7 +16224,7 @@ entries:
       sha256_of_span: f481513fd2b9dd6e13ff902d914057ff3b6c4311a041a9e84c01c9ce10bece95
   excerpt: As part of the application, candidates are asked to complete a short technical questionnaire
   rights_status: private_use
-- evidence_id: ev_interview_loops_0674
+- evidence_id: ev_interview_loops_0675
   source_url: https://handbook.gitlab.com/job-families/engineering/development/data-science/machine-learning/
   source_type: policy
   source_quality: official
@@ -16225,7 +16248,7 @@ entries:
   excerpt: Next, candidates will be invited to schedule a 30 minute <a href="https://handbook.gitlab.com/handbook/hiring/candidate-faq/#screening-call">screening
     call</a> with one of our Technical Recruiters
   rights_status: private_use
-- evidence_id: ev_interview_loops_0675
+- evidence_id: ev_interview_loops_0676
   source_url: https://handbook.gitlab.com/job-families/engineering/development/data-science/machine-learning/
   source_type: policy
   source_quality: official
@@ -16249,7 +16272,7 @@ entries:
   excerpt: Next, candidates will be invited to schedule a 90 minute technical interview with one of our
     Backend Engineers
   rights_status: private_use
-- evidence_id: ev_interview_loops_0676
+- evidence_id: ev_interview_loops_0677
   source_url: https://handbook.gitlab.com/job-families/engineering/development/data-science/machine-learning/
   source_type: policy
   source_quality: official
@@ -16273,7 +16296,7 @@ entries:
   excerpt: Next, candidates will be invited to schedule a 60 minute interview with one of our Backend
     Engineering Managers
   rights_status: private_use
-- evidence_id: ev_interview_loops_0677
+- evidence_id: ev_interview_loops_0678
   source_url: https://handbook.gitlab.com/job-families/engineering/development/data-science/machine-learning/
   source_type: policy
   source_quality: official
@@ -16296,7 +16319,7 @@ entries:
       sha256_of_span: d2b395a43b60036f104346cb6f7d4228be54712fe740c33a1c5d29cbd18a3be8
   excerpt: Next, candidates will be invited to schedule a 60 minute interview with our Director of Engineering
   rights_status: private_use
-- evidence_id: ev_interview_loops_0678
+- evidence_id: ev_interview_loops_0679
   source_url: https://job-boards.greenhouse.io/anthropic/jobs/5432575008
   source_type: other
   source_quality: official
@@ -16320,7 +16343,7 @@ entries:
   excerpt: As an Applied AI Engineer at Anthropic, you will be a trusted technical advisor helping tech-forward
     companies build on the Claude Developer Platform as they grow and scale.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0679
+- evidence_id: ev_interview_loops_0680
   source_url: https://job-boards.greenhouse.io/anthropic/jobs/5432575008
   source_type: other
   source_quality: official
@@ -16345,7 +16368,7 @@ entries:
     scalable architectures, and create the technical resources that enable tech-forward businesses to
     succeed with Claude.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0680
+- evidence_id: ev_interview_loops_0681
   source_url: https://job-boards.greenhouse.io/anthropic/jobs/5432575008
   source_type: other
   source_quality: official
@@ -16369,7 +16392,7 @@ entries:
   excerpt: Experience in a customer-facing or pre-sales technical role - partnering with customers to
     scope, design, and deliver solutions
   rights_status: private_use
-- evidence_id: ev_interview_loops_0681
+- evidence_id: ev_interview_loops_0682
   source_url: https://sierra.ai/blog/meet-the-ai-agent-engineer
   source_type: blog
   source_quality: official
@@ -16392,7 +16415,7 @@ entries:
       sha256_of_span: afcaf90b29c0335fe3b08e42794db8b1078b8da50a43e96b08cf2ad11e27491f
   excerpt: July 11, 2024
   rights_status: private_use
-- evidence_id: ev_interview_loops_0682
+- evidence_id: ev_interview_loops_0683
   source_url: https://sierra.ai/blog/meet-the-ai-agent-engineer
   source_type: blog
   source_quality: official
@@ -16416,7 +16439,7 @@ entries:
   excerpt: 'At Sierra, we’ve built a team of <strong class="font-medium">agent engineers</strong> – individuals
     who work with our customers to design, build, and ship agents using Sierra’s platform: Agent OS.'
   rights_status: private_use
-- evidence_id: ev_interview_loops_0683
+- evidence_id: ev_interview_loops_0684
   source_url: https://sierra.ai/blog/meet-the-ai-agent-engineer
   source_type: blog
   source_quality: official
@@ -16440,7 +16463,7 @@ entries:
   excerpt: Agent engineers need to be strong software engineers, but their role differs from other engineering
     roles in key ways.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0684
+- evidence_id: ev_interview_loops_0685
   source_url: https://sierra.ai/blog/meet-the-ai-agent-engineer
   source_type: blog
   source_quality: official
@@ -16463,7 +16486,7 @@ entries:
       sha256_of_span: 6eef3d3771d18a1ffd8b7ab66aef9010d7a55299d396139e446dd64352477e3e
   excerpt: AI agents are nondeterministic and built on tools uncommon in modern software stacks.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0685
+- evidence_id: ev_interview_loops_0686
   source_url: https://sierra.ai/blog/the-ai-native-interview
   source_type: blog
   source_quality: official
@@ -16487,7 +16510,7 @@ entries:
   excerpt: 'Sierra’s engineering interview process had been fairly standard: two coding interviews plus
     interviews for algorithms, system design, and culture fit, followed by reference checks.'
   rights_status: private_use
-- evidence_id: ev_interview_loops_0686
+- evidence_id: ev_interview_loops_0687
   source_url: https://openai.com/careers/forward-deployed-engineer-(fde)-sf-san-francisco/
   source_type: other
   source_quality: official
@@ -16511,7 +16534,7 @@ entries:
   excerpt: Forward Deployed Engineers (FDEs) lead complex end-to-end deployments of frontier models in
     production alongside our most strategic customers.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0687
+- evidence_id: ev_interview_loops_0688
   source_url: https://openai.com/careers/forward-deployed-engineer-(fde)-sf-san-francisco/
   source_type: other
   source_quality: official
@@ -16535,7 +16558,7 @@ entries:
   excerpt: You will own discovery, technical scoping, system design, build, and production rollout, partnering
     directly with customer engineering and domain teams.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0688
+- evidence_id: ev_interview_loops_0689
   source_url: https://openai.com/careers/forward-deployed-engineer-(fde)-sf-san-francisco/
   source_type: other
   source_quality: official
@@ -16559,7 +16582,7 @@ entries:
   excerpt: You will measure success through production adoption, measurable workflow impact, and eval-driven
     feedback that changes product and model roadmaps.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0689
+- evidence_id: ev_interview_loops_0690
   source_url: https://openai.com/careers/forward-deployed-engineer-(fde)-sf-san-francisco/
   source_type: other
   source_quality: official
@@ -16582,7 +16605,7 @@ entries:
       sha256_of_span: 6e1e0e3849708dd3ea2fbceacfbfdd0801e490a9feba9dda29aeb03d6723dde6
   excerpt: Travel up to 50% is required.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0690
+- evidence_id: ev_interview_loops_0691
   source_url: https://openai.com/careers/forward-deployed-engineer-(fde)-sf-san-francisco/
   source_type: other
   source_quality: official
@@ -16605,7 +16628,7 @@ entries:
       sha256_of_span: 21b6459de32d308511ae61c764bb13349c741222122c1a970fcae0c239c5bfbb
   excerpt: Make trade-offs between scope, speed, and quality; adjust plans to protect delivery
   rights_status: private_use
-- evidence_id: ev_interview_loops_0691
+- evidence_id: ev_interview_loops_0692
   source_url: https://openai.com/careers/forward-deployed-engineer-(fde)-sf-san-francisco/
   source_type: other
   source_quality: official
@@ -16629,7 +16652,7 @@ entries:
   excerpt: Have built or deployed systems powered by LLMs or generative models and understand how model
     behaviour affects product experience
   rights_status: private_use
-- evidence_id: ev_interview_loops_0692
+- evidence_id: ev_interview_loops_0693
   source_url: https://job-boards.greenhouse.io/anthropic/jobs/5391016008
   source_type: other
   source_quality: official
@@ -16653,7 +16676,7 @@ entries:
   excerpt: you will be a Forward Deployed Engineer (FDE) who embeds directly with our most strategic customers
     to drive transformational AI adoption.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0693
+- evidence_id: ev_interview_loops_0694
   source_url: https://job-boards.greenhouse.io/anthropic/jobs/5391016008
   source_type: other
   source_quality: official
@@ -16676,7 +16699,7 @@ entries:
       sha256_of_span: a1ccee006db4ee382bf383319f1e89ec3138ee0ce62508f43ce78da20f2920d0
   excerpt: <div>Munich, Germany</div>
   rights_status: private_use
-- evidence_id: ev_interview_loops_0694
+- evidence_id: ev_interview_loops_0695
   source_url: https://job-boards.greenhouse.io/anthropic/jobs/5391016008
   source_type: other
   source_quality: official
@@ -16700,7 +16723,7 @@ entries:
   excerpt: Deliver technical artifacts for customers like MCP servers, sub-agents, and agent skills that
     will be used in production workflows.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0695
+- evidence_id: ev_interview_loops_0696
   source_url: https://job-boards.greenhouse.io/anthropic/jobs/5391016008
   source_type: other
   source_quality: official
@@ -16723,7 +16746,7 @@ entries:
       sha256_of_span: 881be131197160b046e152f99456b2dd33deeece547e81fc53cc768487374101
   excerpt: Travel frequently (25-50%) to customer sites to build in person with customers.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0696
+- evidence_id: ev_interview_loops_0697
   source_url: https://job-boards.greenhouse.io/anthropic/jobs/5391016008
   source_type: other
   source_quality: official
@@ -16747,7 +16770,7 @@ entries:
   excerpt: Production experience with LLMs including advanced prompt engineering, agent development, evaluation
     frameworks, and deployment at scale.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0697
+- evidence_id: ev_interview_loops_0698
   source_url: https://job-boards.greenhouse.io/anthropic/jobs/5391016008
   source_type: other
   source_quality: official
@@ -16771,7 +16794,7 @@ entries:
   excerpt: Strong communication skills to conduct discovery with customers and to convey technical concepts
     to diverse stakeholders
   rights_status: private_use
-- evidence_id: ev_interview_loops_0698
+- evidence_id: ev_interview_loops_0699
   source_url: https://jobs.lever.co/palantir/7ea66860-ae93-4139-9388-b7284cb33f37
   source_type: other
   source_quality: official
@@ -16795,7 +16818,7 @@ entries:
   excerpt: We pioneered this unique position, embedding talented engineers directly with our customers
     to tackle their most pressing challenges head-on.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0699
+- evidence_id: ev_interview_loops_0700
   source_url: https://jobs.lever.co/palantir/7ea66860-ae93-4139-9388-b7284cb33f37
   source_type: other
   source_quality: official
@@ -16818,7 +16841,7 @@ entries:
       sha256_of_span: 44ea792555fe45c64dfaa9576b1489aed844d972b9144cd641d2d5a1f24ff2dd
   excerpt: location">Chicago, IL</div>
   rights_status: private_use
-- evidence_id: ev_interview_loops_0700
+- evidence_id: ev_interview_loops_0701
   source_url: https://jobs.lever.co/palantir/7ea66860-ae93-4139-9388-b7284cb33f37
   source_type: other
   source_quality: official
@@ -16841,7 +16864,7 @@ entries:
       sha256_of_span: 8abb561ffbc7905f4bde9e272184fc2f551bd88b356cb2b5daebb10f5a2c7fa3
   excerpt: FDSEs work side by side with our customers, rapidly understanding their toughest issues
   rights_status: private_use
-- evidence_id: ev_interview_loops_0701
+- evidence_id: ev_interview_loops_0702
   source_url: https://jobs.lever.co/palantir/7ea66860-ae93-4139-9388-b7284cb33f37
   source_type: other
   source_quality: official
@@ -16864,7 +16887,7 @@ entries:
       sha256_of_span: f1e8b1f887c2e9beb7b2813f891730cf4f4a6b16a14f4af8365024de4bb50f32
   excerpt: Engaging directly with customer stakeholders, from technical teams to executives
   rights_status: private_use
-- evidence_id: ev_interview_loops_0702
+- evidence_id: ev_interview_loops_0703
   source_url: https://review.firstround.com/so-you-want-to-hire-a-forward-deployed-engineer.md
   source_type: blog
   source_quality: secondary
@@ -16887,7 +16910,7 @@ entries:
       sha256_of_span: 055a411dcd251f20fec540a3edf016342e01700986ffaa5aaae18f7bcbe92feb
   excerpt: 'Published: 2026-02-24'
   rights_status: private_use
-- evidence_id: ev_interview_loops_0703
+- evidence_id: ev_interview_loops_0704
   source_url: https://review.firstround.com/so-you-want-to-hire-a-forward-deployed-engineer.md
   source_type: blog
   source_quality: secondary
@@ -16910,7 +16933,7 @@ entries:
       sha256_of_span: 35ec3e9fb5e7edd4cf91425a6d7e54792040a40906c449267b10cc5a946eb74b
   excerpt: who joined Palantir as an FDE, where she went on to lead FDE recruiting
   rights_status: private_use
-- evidence_id: ev_interview_loops_0704
+- evidence_id: ev_interview_loops_0705
   source_url: https://review.firstround.com/so-you-want-to-hire-a-forward-deployed-engineer.md
   source_type: blog
   source_quality: secondary
@@ -16934,7 +16957,7 @@ entries:
   excerpt: Instead, Palantir oriented FDE interviews around the real technical challenges the company
     was trying to solve for their customers.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0705
+- evidence_id: ev_interview_loops_0706
   source_url: https://review.firstround.com/so-you-want-to-hire-a-forward-deployed-engineer.md
   source_type: blog
   source_quality: secondary
@@ -16957,7 +16980,7 @@ entries:
       sha256_of_span: 5b58320cb882e8c7bba15a98e69e243a5f182622d273f61c12cf779bcdbb053e
   excerpt: But lots of our questions at Palantir were oriented around really high-level problem solving
   rights_status: private_use
-- evidence_id: ev_interview_loops_0706
+- evidence_id: ev_interview_loops_0707
   source_url: https://review.firstround.com/so-you-want-to-hire-a-forward-deployed-engineer.md
   source_type: blog
   source_quality: secondary
@@ -16981,7 +17004,7 @@ entries:
   excerpt: So the FDE hiring manager would say, ‘Here’s something that one of our customers is working
     on. No one has ever been able to solve this problem. How would you solve it?’
   rights_status: private_use
-- evidence_id: ev_interview_loops_0707
+- evidence_id: ev_interview_loops_0708
   source_url: https://review.firstround.com/so-you-want-to-hire-a-forward-deployed-engineer.md
   source_type: blog
   source_quality: secondary
@@ -17006,7 +17029,7 @@ entries:
     data would they need, what questions would they ask the customer, what would they look for? We wanted
     to assess both their business reasoning and technical reasoning'
   rights_status: private_use
-- evidence_id: ev_interview_loops_0708
+- evidence_id: ev_interview_loops_0709
   source_url: https://review.firstround.com/so-you-want-to-hire-a-forward-deployed-engineer.md
   source_type: blog
   source_quality: secondary
@@ -17029,7 +17052,7 @@ entries:
       sha256_of_span: 618178a53ceec17fc041d2000733d014caf07ba82b79a9768ad27998c224bc1b
   excerpt: First Round’s Head of Talent and a former recruiter at Palantir
   rights_status: private_use
-- evidence_id: ev_interview_loops_0709
+- evidence_id: ev_interview_loops_0710
   source_url: https://review.firstround.com/so-you-want-to-hire-a-forward-deployed-engineer.md
   source_type: blog
   source_quality: secondary
@@ -17053,7 +17076,7 @@ entries:
   excerpt: I think why Palantir was so successful with their FDEs in the early days is that they had to
     pass the same interview loops and facets as software engineers.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0710
+- evidence_id: ev_interview_loops_0711
   source_url: https://review.firstround.com/so-you-want-to-hire-a-forward-deployed-engineer.md
   source_type: blog
   source_quality: secondary
@@ -17076,7 +17099,7 @@ entries:
       sha256_of_span: d846293f436cbe1e1feb135b467b8fd7ee048e7a36b3ecced9b8289dd8281011
   excerpt: former Head of Legal Engineering at Ironclad
   rights_status: private_use
-- evidence_id: ev_interview_loops_0711
+- evidence_id: ev_interview_loops_0712
   source_url: https://review.firstround.com/so-you-want-to-hire-a-forward-deployed-engineer.md
   source_type: blog
   source_quality: secondary
@@ -17100,7 +17123,7 @@ entries:
   excerpt: Our most effective interview tactic was to ask folks to present a problem from their career
     and teach us how they used technology to solve it
   rights_status: private_use
-- evidence_id: ev_interview_loops_0712
+- evidence_id: ev_interview_loops_0713
   source_url: https://mistral.ai/careers
   source_type: policy
   source_quality: official
@@ -17123,7 +17146,7 @@ entries:
       sha256_of_span: 49107dfa30771ccefa400af76dd80809e4a39f8ba62b3a7026bace61c30100aa
   excerpt: GTM and corporate roles
   rights_status: private_use
-- evidence_id: ev_interview_loops_0713
+- evidence_id: ev_interview_loops_0714
   source_url: https://mistral.ai/careers
   source_type: policy
   source_quality: official
@@ -17146,7 +17169,7 @@ entries:
       sha256_of_span: 7f5f47c7cda6795a4822d8651cdcbd63b3bb6ca39cd06a49f2184a35ad8a9e5b
   excerpt: A business case or role play
   rights_status: private_use
-- evidence_id: ev_interview_loops_0714
+- evidence_id: ev_interview_loops_0715
   source_url: https://interviewresources.perplexity.ai/system-design/
   source_type: policy
   source_quality: official
@@ -17170,7 +17193,7 @@ entries:
   excerpt: System design interviews are typically 45 to 60 minutes in length, conducted live with either
     one or two interviewers.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0715
+- evidence_id: ev_interview_loops_0716
   source_url: https://interviewresources.perplexity.ai/system-design/
   source_type: policy
   source_quality: official
@@ -17194,7 +17217,7 @@ entries:
   excerpt: Typically, the premise will be stated by your interviewer, and you’ll collaboratively fill
     in additional details over the course of the interview.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0716
+- evidence_id: ev_interview_loops_0717
   source_url: https://interviewresources.perplexity.ai/system-design/
   source_type: policy
   source_quality: official
@@ -17218,7 +17241,7 @@ entries:
   excerpt: The question will cover one or more technical domains relevant to Perplexity, and there is
     no single correct solution.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0717
+- evidence_id: ev_interview_loops_0718
   source_url: https://interviewresources.perplexity.ai/system-design/
   source_type: policy
   source_quality: official
@@ -17242,7 +17265,7 @@ entries:
   excerpt: 'Problem framing</strong>: how well do you develop a clear and intuitive understanding of the
     situation?'
   rights_status: private_use
-- evidence_id: ev_interview_loops_0718
+- evidence_id: ev_interview_loops_0719
   source_url: https://interviewresources.perplexity.ai/system-design/
   source_type: policy
   source_quality: official
@@ -17266,7 +17289,7 @@ entries:
   excerpt: Do you fit the architecture to the problem, or do you try to fit the problem to a prememorized
     template?
   rights_status: private_use
-- evidence_id: ev_interview_loops_0719
+- evidence_id: ev_interview_loops_0720
   source_url: https://interviewresources.perplexity.ai/system-design/
   source_type: policy
   source_quality: official
@@ -17289,7 +17312,7 @@ entries:
       sha256_of_span: ba6c8449a29b313923ff389980506e62d7f8a0754ef648c38cf58ce58d4a5b52
   excerpt: 'Scaling and bottlenecks</strong>: how well do you reason quantitatively about issues of scale'
   rights_status: private_use
-- evidence_id: ev_interview_loops_0720
+- evidence_id: ev_interview_loops_0721
   source_url: https://interviewresources.perplexity.ai/system-design/
   source_type: policy
   source_quality: official
@@ -17312,7 +17335,7 @@ entries:
       sha256_of_span: c35b5113d06396b75edd9e65dc02f7660411a4c76c83de369d78aea3c7b875fb
   excerpt: 'Adaptability</strong>: how flexibly can you react to new information and changing requirements?'
   rights_status: private_use
-- evidence_id: ev_interview_loops_0721
+- evidence_id: ev_interview_loops_0722
   source_url: https://interviewresources.perplexity.ai/system-design/
   source_type: policy
   source_quality: official
@@ -17336,7 +17359,7 @@ entries:
   excerpt: Covering the full scope of a system design question is not required</strong> (and not really
     possible).
   rights_status: private_use
-- evidence_id: ev_interview_loops_0722
+- evidence_id: ev_interview_loops_0723
   source_url: https://interviewresources.perplexity.ai/system-design/
   source_type: policy
   source_quality: official
@@ -17359,7 +17382,7 @@ entries:
       sha256_of_span: 84a960ea04feb5827102ce10639344e2b416d6fa18abb23cb387d3d5bb53e412
   excerpt: Complexity ≠ quality</strong>.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0723
+- evidence_id: ev_interview_loops_0724
   source_url: https://interviewresources.perplexity.ai/system-design/
   source_type: policy
   source_quality: official
@@ -17383,7 +17406,7 @@ entries:
   excerpt: we care more about whether you’re able to <em>apply</em> that knowledge in sound, high-judgment
     ways
   rights_status: private_use
-- evidence_id: ev_interview_loops_0724
+- evidence_id: ev_interview_loops_0725
   source_url: https://interviewresources.perplexity.ai/core-expertise/
   source_type: policy
   source_quality: official
@@ -17407,7 +17430,7 @@ entries:
   excerpt: we administer Core Expertise interviews for candidates who haven’t worked closely yet on large-scale
     production systems
   rights_status: private_use
-- evidence_id: ev_interview_loops_0725
+- evidence_id: ev_interview_loops_0726
   source_url: https://interviewresources.perplexity.ai/core-expertise/
   source_type: policy
   source_quality: official
@@ -17430,7 +17453,7 @@ entries:
       sha256_of_span: 51e3c5658380f182adbb1a16964cfebaa28673e67fa3f3860a17750c61e8986d
   excerpt: Therefore, we instead test for technical depth on the candidate’s home turf
   rights_status: private_use
-- evidence_id: ev_interview_loops_0726
+- evidence_id: ev_interview_loops_0727
   source_url: https://interviewresources.perplexity.ai/core-expertise/
   source_type: policy
   source_quality: official
@@ -17454,7 +17477,7 @@ entries:
   excerpt: In these cases, a <a href="/system-design/">System Design interview</a> provides very noisy
     signal due to the candidate’s limited exposure to the concepts tested.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0727
+- evidence_id: ev_interview_loops_0728
   source_url: https://interviewresources.perplexity.ai/core-expertise/
   source_type: policy
   source_quality: official
@@ -17478,7 +17501,7 @@ entries:
   excerpt: The main difference is that the questions will be much deeper and may require you to discuss
     your own body of work (e.g., papers, systems, open-source contributions) in precise detail.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0728
+- evidence_id: ev_interview_loops_0729
   source_url: https://interviewresources.perplexity.ai/core-expertise/
   source_type: policy
   source_quality: official
@@ -17501,7 +17524,7 @@ entries:
       sha256_of_span: dd13ec98930e6c94dd6857454cfa54dc505f8f3c4b8d81f98d1a713b39edf46d
   excerpt: we do not provide detailed study syllabi
   rights_status: private_use
-- evidence_id: ev_interview_loops_0729
+- evidence_id: ev_interview_loops_0730
   source_url: https://interviewresources.perplexity.ai/hands-on-coding/
   source_type: policy
   source_quality: official
@@ -17524,7 +17547,7 @@ entries:
       sha256_of_span: ec55af3a45d9f3eed5d0d1c2e34a94ff25a6c8e89f7a3e3eda5b6c107487ab81
   excerpt: We highly value a <strong>methodical approach</strong> to problem solving and debugging.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0730
+- evidence_id: ev_interview_loops_0731
   source_url: https://interviewresources.perplexity.ai/hands-on-coding/
   source_type: policy
   source_quality: official
@@ -17548,7 +17571,7 @@ entries:
   excerpt: We’d like to see you plan and sequence your work effectively, and address issues in a systematic
     manner.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0731
+- evidence_id: ev_interview_loops_0732
   source_url: https://openai.com/interview-guide/
   source_type: policy
   source_quality: official
@@ -17572,7 +17595,7 @@ entries:
   excerpt: For engineering interviews, we generally look for well-designed solutions to the challenge,
     high-quality code, optimal performance, and good test coverage.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0732
+- evidence_id: ev_interview_loops_0733
   source_url: https://openai.com/interview-guide/
   source_type: policy
   source_quality: official
@@ -17595,7 +17618,7 @@ entries:
       sha256_of_span: b03744161a16204d4c8c052d8d1edee2507fd62089de6a3103bee220b288300d
   excerpt: We evaluate for strong communication and collaboration skills.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0733
+- evidence_id: ev_interview_loops_0734
   source_url: https://openai.com/interview-guide/
   source_type: policy
   source_quality: official
@@ -17619,7 +17642,7 @@ entries:
   excerpt: Our interviews are designed to help us understand how you approach problems, make decisions,
     and communicate your reasoning.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0734
+- evidence_id: ev_interview_loops_0735
   source_url: https://sierra.ai/blog/the-ai-native-interview
   source_type: blog
   source_quality: official
@@ -17642,7 +17665,7 @@ entries:
       sha256_of_span: 6c8d8847bc9b91379203670d0022b8fbbab4c4152df811384d7fd5b172e7cea5
   excerpt: The harder, more relevant, problem is getting it into production in a scalable way.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0735
+- evidence_id: ev_interview_loops_0736
   source_url: https://sierra.ai/blog/the-ai-native-interview
   source_type: blog
   source_quality: official
@@ -17666,7 +17689,7 @@ entries:
   excerpt: Candidates are given a medium-sized codebase and a draft PR from a colleague that introduces
     a cross-cutting feature.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0736
+- evidence_id: ev_interview_loops_0737
   source_url: https://sierra.ai/blog/the-ai-native-interview
   source_type: blog
   source_quality: official
@@ -17690,7 +17713,7 @@ entries:
   excerpt: Their job is to review and improve it — pulling down the code, inspecting the output, and iterating
     with coding agents to make it better.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0737
+- evidence_id: ev_interview_loops_0738
   source_url: https://sierra.ai/blog/the-ai-native-interview
   source_type: blog
   source_quality: official
@@ -17714,7 +17737,7 @@ entries:
   excerpt: review the code to understand their technical judgment (data model, abstractions, extensibility,
     etc.); and discuss the path to production.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0738
+- evidence_id: ev_interview_loops_0739
   source_url: https://sierra.ai/blog/the-ai-native-interview
   source_type: blog
   source_quality: official
@@ -17738,7 +17761,7 @@ entries:
   excerpt: we’ve developed a set of evaluation criteria that are agnostic to what the candidate builds,
     and we run interviews in pairs to improve calibration.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0739
+- evidence_id: ev_interview_loops_0740
   source_url: https://www.appliedintuition.com/engineering-blog/hiring-engineers-age-of-agents
   source_type: blog
   source_quality: official
@@ -17763,7 +17786,7 @@ entries:
     open-ended problem – usually derived from something we’ve actually had to solve at Applied – and tell
     us how they’d engineer a solution.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0740
+- evidence_id: ev_interview_loops_0741
   source_url: https://www.appliedintuition.com/engineering-blog/hiring-engineers-age-of-agents
   source_type: blog
   source_quality: official
@@ -17787,7 +17810,7 @@ entries:
   excerpt: After that, the candidate gets two hours to build a working prototype of the system they just
     designed using any AI model they want, and any frameworks.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0741
+- evidence_id: ev_interview_loops_0742
   source_url: https://www.appliedintuition.com/engineering-blog/hiring-engineers-age-of-agents
   source_type: blog
   source_quality: official
@@ -17811,7 +17834,7 @@ entries:
   excerpt: We also asked interviewers to rate their confidence in each of the individual hiring signals
     we look for, on a scale of 1 to 5.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0742
+- evidence_id: ev_interview_loops_0743
   source_url: https://www.databricks.com/sites/default/files/2025-04/engineering-careers-site-interview-prep-april-2025-002.pdf
   source_type: policy
   source_quality: official
@@ -17836,7 +17859,7 @@ entries:
 
     conceptualize end-to-end systems from database to UI.'
   rights_status: private_use
-- evidence_id: ev_interview_loops_0743
+- evidence_id: ev_interview_loops_0744
   source_url: https://www.databricks.com/sites/default/files/2025-04/engineering-careers-site-interview-prep-april-2025-002.pdf
   source_type: policy
   source_quality: official
@@ -17863,7 +17886,7 @@ entries:
 
     systems, distributed computing concepts, and interface design.'
   rights_status: private_use
-- evidence_id: ev_interview_loops_0744
+- evidence_id: ev_interview_loops_0745
   source_url: https://www.databricks.com/sites/default/files/2025-04/engineering-careers-site-interview-prep-april-2025-002.pdf
   source_type: policy
   source_quality: official
@@ -17890,7 +17913,7 @@ entries:
 
     decisions.'
   rights_status: private_use
-- evidence_id: ev_interview_loops_0745
+- evidence_id: ev_interview_loops_0746
   source_url: https://www.anthropic.com/engineering/AI-resistant-technical-evaluations
   source_type: blog
   source_quality: official
@@ -17914,7 +17937,7 @@ entries:
   excerpt: The original version also included a bug that candidates needed to debug first, exercising
     their ability to build tooling.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0746
+- evidence_id: ev_interview_loops_0747
   source_url: https://www.anthropic.com/engineering/AI-resistant-technical-evaluations
   source_type: blog
   source_quality: official
@@ -17937,7 +17960,7 @@ entries:
       sha256_of_span: 21505dc12f63465f66948340c8cfcedda756a60336c7d50105551b7ea02336d2
   excerpt: Building debugging tools is part of what&#x27;s being tested
   rights_status: private_use
-- evidence_id: ev_interview_loops_0747
+- evidence_id: ev_interview_loops_0748
   source_url: https://www.anthropic.com/engineering/AI-resistant-technical-evaluations
   source_type: blog
   source_quality: official
@@ -17960,7 +17983,7 @@ entries:
       sha256_of_span: 04861262f3908d51b6ec85b3b9cd8cb0a75b40924aa67a62d429d5d16d6f1f38
   excerpt: Judgment about how to invest in tooling is part of the signal.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0748
+- evidence_id: ev_interview_loops_0749
   source_url: https://www.anthropic.com/engineering/AI-resistant-technical-evaluations
   source_type: blog
   source_quality: official
@@ -17985,7 +18008,7 @@ entries:
     like tough debugging, systems design, performance analysis, figuring out how to verify the correctness
     of our systems, and figuring out how to make Claude&#x27;s code simpler and more elegant.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0749
+- evidence_id: ev_interview_loops_0750
   source_url: https://www.anthropic.com/engineering/AI-resistant-technical-evaluations
   source_type: blog
   source_quality: official
@@ -18009,7 +18032,7 @@ entries:
   excerpt: Unfortunately these things are tough to test in an objective way without a lot of time or common
     context.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0750
+- evidence_id: ev_interview_loops_0751
   source_url: https://www.anthropic.com/engineering/AI-resistant-technical-evaluations
   source_type: blog
   source_quality: official
@@ -18033,7 +18056,7 @@ entries:
   excerpt: Time for comprehension and tooling:</strong> Performance optimization requires understanding
     existing systems and sometimes building debugging tools.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0751
+- evidence_id: ev_interview_loops_0752
   source_url: https://www.anthropic.com/engineering/AI-resistant-technical-evaluations
   source_type: blog
   source_quality: official
@@ -18056,7 +18079,7 @@ entries:
       sha256_of_span: 037fd580f076bc5b2299923c11bc2863c4873b221ca8736f89fbc5985f4c3d21
   excerpt: Both are hard to realistically evaluate in a normal 50 minute interview.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0752
+- evidence_id: ev_interview_loops_0753
   source_url: https://www.cerebras.ai/blog/hiring-engineers-for-an-ai-native-world
   source_type: blog
   source_quality: official
@@ -18080,7 +18103,7 @@ entries:
   excerpt: The production discussion shows whether a candidate can see beyond a prototype to reliability,
     security, observability, scale, and maintainability.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0753
+- evidence_id: ev_interview_loops_0754
   source_url: https://tolans.com/relay/how-we-hire-engineers-when-ai-writes-our-code
   source_type: blog
   source_quality: official
@@ -18103,7 +18126,7 @@ entries:
       sha256_of_span: 65224690f1477870f8201274bf6232d866c344627a09e76f69ce1fafed3daf35
   excerpt: February 25, 2026
   rights_status: private_use
-- evidence_id: ev_interview_loops_0754
+- evidence_id: ev_interview_loops_0755
   source_url: https://tolans.com/relay/how-we-hire-engineers-when-ai-writes-our-code
   source_type: blog
   source_quality: official
@@ -18126,7 +18149,7 @@ entries:
       sha256_of_span: 725f33fb673adfc2420cdfcd5ed9f75f32b95562df51ff3c8d200933536086cd
   excerpt: Candidates spend the morning with us at our office in San Francisco.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0755
+- evidence_id: ev_interview_loops_0756
   source_url: https://tolans.com/relay/how-we-hire-engineers-when-ai-writes-our-code
   source_type: blog
   source_quality: official
@@ -18149,7 +18172,7 @@ entries:
       sha256_of_span: 4ed6fc2f88a8d829d1dc1076d601684c0378710bdf17a3556a8da98bc70f1035
   excerpt: You&#x27;re encouraged to use AI to solve the problem.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0756
+- evidence_id: ev_interview_loops_0757
   source_url: https://tolans.com/relay/how-we-hire-engineers-when-ai-writes-our-code
   source_type: blog
   source_quality: official
@@ -18173,7 +18196,7 @@ entries:
   excerpt: Before lunch, we&#x27;ll sit down together for a 20–30 minute conversation about what you created,
     and I&#x27;ll ask what you would improve if you had more time.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0757
+- evidence_id: ev_interview_loops_0758
   source_url: https://tolans.com/relay/how-we-hire-engineers-when-ai-writes-our-code
   source_type: blog
   source_quality: official
@@ -18197,7 +18220,7 @@ entries:
   excerpt: What would you change before you send it to me for review, and what would you change before
     we actually ship it?
   rights_status: private_use
-- evidence_id: ev_interview_loops_0758
+- evidence_id: ev_interview_loops_0759
   source_url: https://www.databricks.com/company/careers/interview-prep
   source_type: policy
   source_quality: official
@@ -18221,7 +18244,7 @@ entries:
   excerpt: You’ll be asked to share real-life examples of past experiences, giving us insight into how
     you approach problem-solving and decision-making.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0759
+- evidence_id: ev_interview_loops_0760
   source_url: https://www.databricks.com/company/careers/interview-prep
   source_type: policy
   source_quality: official
@@ -18245,7 +18268,7 @@ entries:
   excerpt: Behavioral interviews also ensure a fair and consistent process — every candidate is evaluated
     against the same core competencies, creating an objective and level playing field.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0760
+- evidence_id: ev_interview_loops_0761
   source_url: https://www.databricks.com/sites/default/files/2025-04/engineering-careers-site-interview-prep-april-2025-002.pdf
   source_type: policy
   source_quality: official
@@ -18270,7 +18293,7 @@ entries:
 
     one of our Engineering Leaders, potentially your direct manager.'
   rights_status: private_use
-- evidence_id: ev_interview_loops_0761
+- evidence_id: ev_interview_loops_0762
   source_url: https://www.databricks.com/sites/default/files/2025-04/engineering-careers-site-interview-prep-april-2025-002.pdf
   source_type: policy
   source_quality: official
@@ -18295,7 +18318,7 @@ entries:
 
     broader company objectives'
   rights_status: private_use
-- evidence_id: ev_interview_loops_0762
+- evidence_id: ev_interview_loops_0763
   source_url: https://www.databricks.com/sites/default/files/2025-04/engineering-careers-site-interview-prep-april-2025-002.pdf
   source_type: policy
   source_quality: official
@@ -18322,7 +18345,7 @@ entries:
 
     familiar to those outside your current organization.'
   rights_status: private_use
-- evidence_id: ev_interview_loops_0763
+- evidence_id: ev_interview_loops_0764
   source_url: https://www.databricks.com/sites/default/files/2025-04/engineering-careers-site-interview-prep-april-2025-002.pdf
   source_type: policy
   source_quality: official
@@ -18347,7 +18370,7 @@ entries:
 
     experience with architectural and scaling challenges you’ve solved.'
   rights_status: private_use
-- evidence_id: ev_interview_loops_0764
+- evidence_id: ev_interview_loops_0765
   source_url: https://www.databricks.com/sites/default/files/2025-04/engineering-careers-site-interview-prep-april-2025-002.pdf
   source_type: policy
   source_quality: official
@@ -18372,7 +18395,7 @@ entries:
 
     your problem-solving approach, technical decision-making, and domain expertise.'
   rights_status: private_use
-- evidence_id: ev_interview_loops_0765
+- evidence_id: ev_interview_loops_0766
   source_url: https://openai.com/interview-guide/
   source_type: policy
   source_quality: official
@@ -18395,7 +18418,7 @@ entries:
       sha256_of_span: 6ff02b7ced03b3e8daeaf344f50e569777ead262ca32f3f521a14947269d3836
   excerpt: Be prepared to discuss your work and academic experience, motivations and goals.
   rights_status: private_use
-- evidence_id: ev_interview_loops_0766
+- evidence_id: ev_interview_loops_0767
   source_url: https://openai.com/interview-guide/
   source_type: policy
   source_quality: official
@@ -18419,7 +18442,7 @@ entries:
   excerpt: We care about collaboration, effective communication, openness to feedback, and alignment with
     our
   rights_status: private_use
-- evidence_id: ev_interview_loops_0767
+- evidence_id: ev_interview_loops_0768
   source_url: https://www.cerebras.ai/blog/hiring-engineers-for-an-ai-native-world
   source_type: blog
   source_quality: official
