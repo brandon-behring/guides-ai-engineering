@@ -1,0 +1,499 @@
+---
+title: "AI-conducted interviews: answering for a transcript"
+slug: ai-conducted-interviews
+part: 5
+chapter: 6
+description: "A round in which an AI system asks the questions or scores the answers. What such a round does (fixed or adaptive questions, follow-ups that probe thin answers, a record, a score, and a person who may or may not read it), how to answer so that a later reader can check every claim you make, and what notice, consent and accommodation to look for before the round, with each law quoted for its own jurisdiction and dates."
+freshness: literature-survey
+volatility: feature-surface
+last_verified: 2026-12-07
+tags: [interview-loops, ai-conducted-interview, communication, notice-and-consent, accommodation]
+sources:
+  - { tier: T1, url: "https://codesignal.com/ai-interviewer/", label: "CodeSignal — AI Interviewer (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://www.hirevue.com/solutions/ai-interviewer", label: "HireVue — AI Interviewer (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://coderpad.io/platform/qualify/", label: "CoderPad — Qualify (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://www.hackerrank.com/chakra", label: "HackerRank — Chakra (last updated December 2026)" }
+  - { tier: T2, url: "https://techcrunch.com/2026/10/05/hackerranks-ai-interviewer-offers-a-glimpse-into-what-job-interviews-could-become/", label: "TechCrunch — HackerRank's AI interviewer offers a glimpse into what job interviews could become (2026-10-05)" }
+  - { tier: T1, url: "https://www.micro1.ai/ai-interview-guide", label: "micro1 — AI interview guide (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://www.codility.com/ai-info/", label: "Codility — AI information (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://talent.docs.mercor.com/support/ai-interview", label: "Mercor — AI interview, candidate documentation (accessed 2026-12-07)" }
+  - { tier: T2, url: "https://www.greenhouse.com/newsroom/63-of-job-seekers-have-faced-an-ai-interview-most-havent-had-a-good-one-yet", label: "Greenhouse — 2026 Candidate AI Interview Report, news release (2026-05-01)" }
+  - { tier: T2, url: "https://www.greenhouse.com/blog/2026-candidate-ai-interview-report", label: "Greenhouse — 2026 Candidate AI Interview Report (released 2026-05-01)" }
+  - { tier: T2, url: "https://www.greenhouse.com/newsroom/nine-in-ten-employers-believe-theyve-turned-away-real-candidates-as-ai-floods-job-applications", label: "Greenhouse — 2026 Future of Hiring Employer Report, news release (2026-11-19)" }
+  - { tier: T1, url: "https://www.ilga.gov/Legislation/ILCS/Articles?ActID=4015&ChapterID=68", label: "Illinois General Assembly — Artificial Intelligence Video Interview Act, 820 ILCS 42 (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://www.ilga.gov/Documents/legislation/ilcs/documents/077500050K2-102.htm", label: "Illinois General Assembly — Illinois Human Rights Act, 775 ILCS 5/2-102 (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://www.nyc.gov/site/dca/about/automated-employment-decision-tools.page", label: "NYC Department of Consumer and Worker Protection — Automated employment decision tools (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://www.nyc.gov/assets/dca/downloads/pdf/about/DCWP-AEDT-FAQ.pdf", label: "NYC Department of Consumer and Worker Protection — AEDT frequently asked questions (2023-06-29)" }
+  - { tier: T1, url: "https://ai-act-service-desk.ec.europa.eu/en/ai-act/annex-3", label: "European Commission AI Act Service Desk — Annex III (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-26", label: "European Commission AI Act Service Desk — Article 26 (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-113", label: "European Commission AI Act Service Desk — Article 113 (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-5", label: "European Commission AI Act Service Desk — Article 5 (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-86", label: "European Commission AI Act Service Desk — Article 86 (accessed 2026-12-07)" }
+draft: true
+mode: tutorial
+target: transfer
+ordering: problem-first
+commitment: long-lived
+paradigms: [default]
+research_debt_addressed: |
+  Candidates meet AI-conducted screens with no honest preparation material: advice either treats
+  the round as a form to fill in or as a system to game. This chapter treats it as a reader problem.
+  An AI interviewer asks, follows up on thin answers and leaves a record that someone scores and
+  someone (sometimes) reads, so the skill is answering in units a later reader can check. It also
+  collects, with their scope and dates, the notice, consent, audit and accommodation rules that
+  some jurisdictions set, so a candidate knows what to look for in a notice and what to ask for.
+task_classes: [interview-craft, ai-conducted-interview, candidate-rights]
+provenance:
+  ai_tools: ["Claude Opus 5.5 (Anthropic)"]
+  audit_history:
+    - { date: 2026-12-07, type: authored, file: src/content/interview-loops/06-ai-conducted-interviews.mdx }
+  citation_backstop: manual
+los:
+  - { id: LOOP-6.1, bloom: explain, statement: "Explain the parts of an AI-conducted interview (a fixed or adaptive question set, follow-ups that probe thin answers, a recording or transcript, scoring against the hiring team's criteria, and the person who may or may not review the result) and how each part changes the way you should answer.", anchor: what-it-does, threshold: true }
+  - { id: LOOP-6.2, bloom: design, statement: "Answer for a transcript: lead with a one-sentence headline, give specifics a later reader can check (a number with its baseline and how it was measured, the alternative you rejected, your part versus the team's), and answer a follow-up at the gap it names.", anchor: answering-for-a-transcript, threshold: true }
+  - { id: LOOP-6.3, bloom: analyze, statement: "Read the notice for an AI-conducted round for what it must tell you, ask in writing for an accommodation or another format before the round, and judge whether a given notice, consent or audit rule applies to you from its jurisdiction, its scope and its effective date.", anchor: notice-and-consent, threshold: true }
+---
+
+import YouWillLearn from '@brandon_m_behring/book-scaffold-astro/components/YouWillLearn.astro';
+import Pitfall from '@brandon_m_behring/book-scaffold-astro/components/Pitfall.astro';
+import Practice from '@brandon_m_behring/book-scaffold-astro/components/Practice.astro';
+import ScenarioQuiz from '../../components/ScenarioQuiz.tsx';
+import DatedCallout from '../../components/DatedCallout.astro';
+import quizData from '../../data/loops_ai_conducted_interviews_demo.json';
+
+# AI-conducted interviews: answering for a transcript
+
+<YouWillLearn prerequisites="Chapter 2: you know that a loop sets its AI rule round by round and how to ask for that rule in writing. This chapter is about a round in which the interviewer itself is an AI system.">
+- What an **AI interviewer** does: the questions, the follow-ups it adds when an answer is thin, the record and the score it leaves, and where a person comes in.
+- How to **answer for a transcript**: the headline first, specifics a later reader can check, and each follow-up answered at the gap it names.
+- What **notice, consent and accommodation** to look for before the round, and why each law that sets them reaches only its own jurisdiction, from its own date.
+</YouWillLearn>
+
+## The screen that felt like a form
+
+A recruiter sends you a link. You click it, and a voice asks you to describe a system you made
+better. Nobody is on camera, so it feels like a form, and you answer the way you fill in a form:
+"I worked on our search service and made it a lot faster." Twelve seconds.
+
+The next question is not the next question. "You said a lot faster. Faster by how much, measured
+how, and what did you change?" You had not prepared a number. You say it was maybe twice as fast,
+and that the team saw it on a dashboard. It asks which part of the change was yours. You say you
+were involved in most of it.
+
+Fifteen minutes later it thanks you and the window closes. Nobody nodded, nobody saw you were
+nervous, and nobody filled in what you meant. What exists now is a record of your words.
+
+Predict, before reading on: **next week, when someone on the hiring team opens that record, which of
+your sentences can they check, and what would you score the answer they find there?**
+
+<Pitfall title="A short answer is not a safe answer">
+With a person across the table, a thin answer earns a nod and a friendly follow-up, and your tone
+carries part of the weight. An interviewer that probes thin answers turns each vague claim into a
+follow-up you now have to back on the record, and the record keeps both: the vague claim and the
+stumble under it. Brevity does not read as caution; it reads as having nothing more to say. The fix
+is not to talk longer. It is to put the checkable part in the first answer.
+</Pitfall>
+
+## What an AI interviewer does
+{/* anchor: what-it-does */}
+
+An **AI-conducted interview** is a round in which an AI system asks the questions or scores the
+answers. It is a format, not a rule about your own tools: a round run by an AI interviewer can
+still forbid your own assistant, and the round's written rule decides that
+([Chapter 2](/ai-engineering/chapters/interview-loops/rules-of-the-round/)). In this chapter the
+**record** means the interview's own recording or transcript: your answers to its questions. It is
+not the assistant transcript of [Chapter 3](/ai-engineering/chapters/interview-loops/agentic-coding-round/),
+though a hands-on format can leave both.
+
+The products differ, but they are built from the same parts, and each part changes how you should
+answer:
+
+- **The question set.** Fixed, so every candidate gets the same questions, or adaptive, so the next
+  question depends on your last answer. Fixed means no second chance at a question; adaptive means
+  your vague words become the next question.
+- **Follow-ups.** An adaptive system probes when an answer is thin against the criteria it was
+  given. A follow-up tells you the first answer missed something the criteria wanted.
+- **The record.** A recording, a transcript or both, and in a hands-on format, the work you did.
+- **Scoring.** The vendors quoted here describe scoring each answer, or each skill, against criteria
+  the hiring team set, with a rationale or the supporting evidence beside the score.
+- **The person.** Somewhere a person reads the score, the rationale or the record and makes the
+  decision; in some formats the system gives a result directly. Which of these applies is the first
+  thing to find out, because it tells you who your reader is.
+
+Three shapes cover what the vendors in this chapter describe. Each one rewards a different habit:
+
+| Shape | What happens | What it rewards |
+|---|---|---|
+| Conversational screen | A voice or video conversation; adaptive follow-ups on thin answers | A first answer complete enough that the follow-up goes deeper rather than back |
+| One-way recorded pre-screen | Fixed questions, answered to a camera, scored afterwards | Each answer standing alone: there is no follow-up to rescue it |
+| Hands-on canvas | A problem to work on, sometimes with an assistant, and questions about your work as you go | Narrating decisions and checks: what you say is evidence alongside what you build |
+
+<DatedCallout asOf="2026-12-07" accessed source="CodeSignal" href="https://codesignal.com/ai-interviewer/" reminder="source">
+CodeSignal's AI Interviewer page says an AI agent runs a short structured interview, typically 15
+minutes, probes with follow-up questions when answers are thin, and produces a report with an
+overall score and a transcript with rationale. It says humans review the results and make the
+decision.
+</DatedCallout>
+
+<DatedCallout asOf="2026-12-07" accessed source="HireVue" href="https://www.hirevue.com/solutions/ai-interviewer" reminder="source">
+HireVue's AI Interviewer page says AI agents ask and record candidate responses, including probing
+follow-up questions; that AI evaluates each response against role-specific criteria and explains
+why; and that recruiters decide next steps.
+</DatedCallout>
+
+<DatedCallout asOf="2026-12-07" accessed source="CoderPad" href="https://coderpad.io/platform/qualify/" reminder="source">
+CoderPad says its Qualify product is a one-way video pre-screen whose AI scores each answer against
+the hiring team's criteria and sorts candidates into Qualified, Review and Screen out, and that no
+candidate in Screen out is rejected until a recruiter signs off. It says Qualify flags pasted
+answers, time outside the pre-screen, unusually fast answers and new locations or devices, for a
+recruiter to decide.
+</DatedCallout>
+
+<DatedCallout asOf="2026-12-07" accessed source="HackerRank" href="https://www.hackerrank.com/chakra" reminder="source">
+HackerRank describes Chakra (page last updated December 2026) as an agentic interviewer that spins
+up a canvas with a real-world problem, observes how candidates work, asks follow-up questions on
+their work, and evaluates judgment, critical thinking and AI fluency. HackerRank says it scores
+candidates on what they say and on the hands-on work, with per-competency scores backed by proof
+from transcripts and work.
+</DatedCallout>
+
+<DatedCallout asOf="2026-10-05" source="TechCrunch (secondary report)" href="https://techcrunch.com/2026/10/05/hackerranks-ai-interviewer-offers-a-glimpse-into-what-job-interviews-could-become/" reminder="source">
+TechCrunch reported that HackerRank was making Chakra generally available after about six months in
+beta, that HackerRank says it had conducted more than 500,000 interviews during testing, and that a
+Chakra candidate works on a task involving a real-world code repository in a canvas that includes an
+AI assistant while Chakra asks follow-up questions. It reported HackerRank's CEO saying that a
+Chakra interview combines what had been three rounds (a recruiter screen, a take-home assessment and
+a follow-up interview with an engineer), and that Chakra is designed to score candidates rather than
+make the final hiring decision. These are the company's statements, as reported.
+</DatedCallout>
+
+Two more things to settle before the day. First, whether the round is AI-conducted at all: a
+platform that runs an assessment is not necessarily an AI interviewer, and some say so. Second, who
+turns the score into a result.
+
+<DatedCallout asOf="2026-12-07" accessed source="Codility" href="https://www.codility.com/ai-info/" reminder="source">
+Codility's AI information page says Codility is not an AI interviewer or a tool that makes hiring
+decisions automatically: its scoring is deterministic, a person is accountable for every decision,
+and no AI or machine learning makes hiring decisions.
+</DatedCallout>
+
+<DatedCallout asOf="2026-12-07" accessed source="micro1" href="https://www.micro1.ai/ai-interview-guide" reminder="source">
+micro1's interview guide says every micro1 candidate goes through an AI-powered conversational
+interview with its AI recruiter, Zara, with open-ended technical and scenario-based questions, and
+gets a real-time result on whether they meet micro1's certification criteria.
+</DatedCallout>
+
+How often you will meet this round depends on the role and the employer, and this guide's evidence
+holds no figure for engineering roles in particular. The figures it does hold come from one
+company's surveys of job seekers and of hiring managers and recruiters in general, and the figures
+quoted are for the US respondents.
+
+<DatedCallout asOf="2026-05-01" source="Greenhouse" href="https://www.greenhouse.com/newsroom/63-of-job-seekers-have-faced-an-ai-interview-most-havent-had-a-good-one-yet" reminder="source">
+Greenhouse's 2026 Candidate AI Interview Report surveyed 2,950 job seekers across the US, UK,
+Ireland, Germany and Australia, 1,200 of them in the US. Nearly two-thirds of US job seekers (63%)
+say they have already experienced an AI interview. The release's findings reflect US respondents
+unless noted.
+</DatedCallout>
+
+<DatedCallout asOf="2026-11-19" source="Greenhouse" href="https://www.greenhouse.com/newsroom/nine-in-ten-employers-believe-theyve-turned-away-real-candidates-as-ai-floods-job-applications" reminder="source">
+Greenhouse's 2026 Future of Hiring Employer Report surveyed 1,347 hiring managers and recruiters in
+the US, UK, Germany, Australia and Ireland, 568 of them in the US, between September 24 and October
+12. 52% of US employers already use AI interviews, and 73% use or plan to use them within a year.
+</DatedCallout>
+
+## Answering for a transcript
+{/* anchor: answering-for-a-transcript */}
+
+Your reader is later and literal. Whoever opens the record, a person or the scoring step that
+writes a rationale, has only your words: no tone, no face, none of the context you share with your
+own team. Your service names mean nothing to them. "It went well" gives them nothing to cite. Every
+habit below follows from that one fact.
+
+**Headline first.** Answer the question asked in one sentence before you give any background: what
+you did and what happened. If time runs out or the reader skims, the headline is still on the record.
+
+**Specifics a reader can check.** A claim is checkable when someone could ask a precise question
+about it and you could answer. Here is the opener's answer, twice. Both versions are illustrations
+written for this chapter, with invented numbers:
+
+> **Thin:** "I worked on our search service and made it a lot faster."
+>
+> **Checkable:** "I cut search latency at the 95th percentile from about 900 to about 300
+> milliseconds over six weeks. The cause was a re-ranking call on every query. I put it behind a
+> cache keyed on the query and the index version, and we compared two weeks before and after on the
+> production dashboard. The cache design was mine; the dashboard was the platform team's."
+
+Each clause of the second answer can bear a follow-up: the percentile, the baseline, the cause, the
+mechanism, the measurement and the boundary of your part. None of it is padding, and it takes about
+thirty seconds to say.
+
+**A follow-up names a gap; answer the gap.** When the interviewer asks "how did you measure that?",
+it is telling you what the first answer lacked. Do not repeat the first answer louder or add
+background. Give the measurement, or say plainly that you did not measure it yourself, who did, and
+what you would measure next time. Never invent a number to fill the silence: a figure you cannot
+source is now on a record that a person may ask you about in the next round.
+
+**Say which question you are answering.** If a question can be read two ways, take one reading out
+loud ("I'll take that as asking about scaling the data pipeline") and answer it fully. A reader of
+the record can then see that your answer fits the question you chose, instead of guessing.
+
+**Fit the habit to the shape.** In a one-way recording there is no follow-up, so your first answer
+has to contain what the follow-up would have asked: the number, the method, your part. In a
+hands-on canvas, what you say is scored alongside the work, so narrate decisions and checks as you
+make them ("I'm keeping this version because the boundary test passes and it handles the empty
+case"). [Chapter 3](/ai-engineering/chapters/interview-loops/agentic-coding-round/) teaches the
+steering itself.
+
+**Terms are not evidence.** The vendors quoted here describe scores that come with a rationale, or
+with proof drawn from the transcript. A string of the right terms with no example under it leaves
+nothing to cite.
+
+### Your own AI use is a separate rule
+
+The interviewer being an AI says nothing about whether yours is allowed. Read the round's written
+rule, and if it is silent, ask before the day and work unaided until you have an answer
+([Chapter 2](/ai-engineering/chapters/interview-loops/rules-of-the-round/) owns the rules and their
+consequences). If something outside your control happens mid-round, such as a dropped connection or
+someone walking into the room, tell the recruiter in writing promptly, so the record has your
+account beside it.
+
+<DatedCallout asOf="2026-12-07" accessed source="Mercor" href="https://talent.docs.mercor.com/support/ai-interview" reminder="source">
+Mercor's candidate documentation says Mercor uses an AI interviewer to ask role-specific questions,
+generate a transcript of the candidate's responses and evaluate performance for the listing, in
+interviews of about 20 minutes. Candidates may retake up to three times, and hiring managers can see
+the retake count. Its policy asks candidates not to use large language models to compose their
+responses.
+</DatedCallout>
+
+<DatedCallout asOf="2026-12-07" accessed source="HackerRank" href="https://www.hackerrank.com/chakra" reminder="source">
+HackerRank's Chakra page (last updated December 2026) says integrity is about following the rules
+rather than whether a candidate uses AI, and that Chakra flags suspicious behavior such as using
+unauthorized apps or taking help from an external device or another person.
+</DatedCallout>
+
+Six moments from AI-conducted rounds. Pick the move that leaves the most checkable record, then
+read why.
+
+<ScenarioQuiz client:visible data={quizData} />
+
+The pattern across the six: the record outlives the round, so every move that makes it checkable
+(the headline, the measured number, the named reading, the check you ran, the accommodation asked for
+in writing) is worth more than any move that only makes the moment feel smoother.
+
+## Notice, consent and the law
+{/* anchor: notice-and-consent */}
+
+Before an AI-conducted round you should know five things, and the notice or the recruiter is where
+you find them. The companion's
+[AI-use disclosure note](https://github.com/brandon-behring/guides-ai-engineering/blob/main/companion/interview-loops/ai-use-disclosure.md)
+carries them as a checklist:
+
+1. That the round is conducted or scored by an AI system, and **what it evaluates**.
+2. Whether **a person reviews** the recording, the transcript or the score, and who makes the
+   decision.
+3. How to ask for an **accommodation or another format**, and by when.
+4. How the recording and transcript are **stored, shared and kept**, and for how long.
+5. Whether your **own AI use** is allowed in it (a separate rule; see above).
+
+If the notice does not answer these, send the questions to the recruiter in writing and keep the
+reply. Do not count on the notice being clear, or on its arriving before the round starts.
+
+<DatedCallout asOf="2026-05-01" source="Greenhouse" href="https://www.greenhouse.com/blog/2026-candidate-ai-interview-report" reminder="source">
+In Greenhouse's 2026 Candidate AI Interview Report, 70% of US candidates who experienced AI
+evaluation say AI was not clearly disclosed before their most recent AI interview, and one in five
+found out only once the interview started; 46% of US candidates want the option to request a human
+interview instead. 38% of US candidates have already withdrawn from a hiring process because it
+included an AI interview, and another 12% say they would if required; the reason they cite most is
+pre-recorded video interviews scored by AI with no human present (33%).
+</DatedCallout>
+
+**Accommodations.** If you need a different format, extra time, captions or a live interviewer, ask
+before the round, through the recruiter, in writing, and name what you need. Asking afterwards means
+asking a reviewer to discount a record that already exists, and explaining the difficulty inside a
+recorded answer puts it in front of criteria that were not written for it. A product's feature list
+tells you what an employer *could* offer, not what a given employer has switched on, so ask.
+
+<DatedCallout asOf="2026-12-07" accessed source="HireVue" href="https://www.hirevue.com/solutions/ai-interviewer" reminder="source">
+HireVue's AI Interviewer page lists accommodation requests, AI opt-out, consent options and
+equivalent non-AI pathways among its features.
+</DatedCallout>
+
+### Where a law sets the rules
+
+Some jurisdictions turn parts of that checklist into an employer's duty. Read each one for four
+things before you assume it covers you: **where** it applies (the job's location, or where you
+live), **what kind of tool** it covers, **what it requires** (notice, consent, an audit, deletion on
+request), and **from when**. A rule that protects a candidate for one city's jobs says nothing about
+a job elsewhere, and a duty that applies from a future date does not apply yet. The callouts below
+summarize the legal texts as of their dates; they are not legal advice.
+
+<DatedCallout asOf="2026-12-07" accessed source="Illinois General Assembly" href="https://www.ilga.gov/Legislation/ILCS/Articles?ActID=4015&ChapterID=68" reminder="source">
+Illinois's Artificial Intelligence Video Interview Act (820 ILCS 42, effective 2020-01-01) applies to
+an employer that asks applicants to record video interviews and uses AI analysis of them, when
+considering applicants for positions based in Illinois. Before the interview, the employer must
+notify each applicant that AI may be used, explain how the AI works and what general types of
+characteristics it uses, and obtain consent; it may not use AI to evaluate applicants who have not
+consented. It may share the videos only with persons whose expertise or technology is needed to
+evaluate the applicant, and on the applicant's request it must delete the interviews within 30 days
+and instruct anyone who received copies to delete them too. Since 2022-01-01, an employer that relies
+solely on AI analysis of a video interview to decide who gets an in-person interview must also
+collect applicants' race and ethnicity and report them each year to the state Department of Commerce
+and Economic Opportunity, which reports each year whether the data discloses racial bias.
+</DatedCallout>
+
+<DatedCallout asOf="2026-12-07" accessed source="Illinois General Assembly" href="https://www.ilga.gov/Documents/legislation/ilcs/documents/077500050K2-102.htm" reminder="source">
+Section 2-102(L) of the Illinois Human Rights Act (775 ILCS 5/2-102), added by Public Act 103-804
+effective 2026-01-01, makes it a civil rights violation for an employer, with respect to recruitment,
+hiring and other employment decisions, to use artificial intelligence that has the effect of
+subjecting employees to discrimination on the basis of protected classes, or to use zip codes as a
+proxy for them, and to fail to notify an employee that it is using AI for those purposes. The section
+leaves the circumstances, timing and means of notice to rules the Department is to adopt. The text
+says "employee"; who that covers is set by the Act's definitions, which are not quoted here.
+</DatedCallout>
+
+<DatedCallout asOf="2026-12-07" accessed source="NYC Department of Consumer and Worker Protection" href="https://www.nyc.gov/site/dca/about/automated-employment-decision-tools.page" reminder="source">
+New York City's Department of Consumer and Worker Protection (DCWP) says Local Law 144 of 2021
+prohibits employers and employment agencies from using an automated employment decision tool (AEDT)
+unless the tool has had a bias audit within one year of its use, information about the audit is
+publicly available, and required notices have been given to employees or job candidates. DCWP began
+enforcing it on 2023-07-05.
+</DatedCallout>
+
+<DatedCallout asOf="2023-06-29" source="NYC Department of Consumer and Worker Protection, FAQ" href="https://www.nyc.gov/assets/dca/downloads/pdf/about/DCWP-AEDT-FAQ.pdf" reminder="source">
+DCWP's FAQ on Local Law 144 defines an AEDT as a computer-based tool that uses machine learning,
+statistical modeling, data analytics or AI, helps employers make employment decisions, and
+substantially assists or replaces discretionary decision-making; an "employment decision" includes
+screening at any point in the hiring or promotion process. The law applies to AEDT use "in the city",
+which includes, among other cases, a job located at an office in New York City at least part time.
+Employers and employment agencies must notify employees and job candidates who are New York City
+residents that they use an AEDT and which job qualifications or characteristics it will assess,
+include instructions to request a reasonable accommodation, and give the notice 10 business days
+before using the AEDT, in a job posting, by mail or email, or on the employment section of their
+website. A bias audit is an impartial evaluation by an independent auditor that includes impact
+ratios across sex, race/ethnicity and intersectional categories; a summary of the results must be
+made public; the law does not require any specific action based on the results; and the employer or
+employment agency, not the vendor, is responsible for ensuring the audit was done.
+</DatedCallout>
+
+That last point matters when a vendor describes its own audits. A vendor's statement about its
+product is the vendor's claim; under the rule quoted above, the duty to have the tool audited sits
+with the employer that uses it.
+
+<DatedCallout asOf="2026-12-07" accessed source="HackerRank" href="https://www.hackerrank.com/chakra" reminder="source">
+HackerRank says (Chakra page, last updated December 2026) that it checks Chakra's scores against
+human expert annotation before using a scoring model, and that it conducts frequent bias analyses
+with third-party auditors, which it describes as in compliance with New York City's bias audit law
+(Local Law 144). These are HackerRank's own statements.
+</DatedCallout>
+
+<DatedCallout asOf="2026-12-07" accessed source="European Commission, AI Act Service Desk" href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/annex-3" reminder="source">
+The EU AI Act's Annex III lists as high-risk AI systems intended to be used for the recruitment or
+selection of natural persons, in particular to place targeted job advertisements, to analyse and
+filter job applications, and to evaluate candidates.
+[Article 26](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-26) requires employers
+deploying a high-risk AI system at the workplace to inform workers' representatives and the affected
+workers before using it, and requires deployers of Annex III high-risk systems that make or assist
+decisions about natural persons to inform those persons that they are subject to the system. As
+amended by the Digital Omnibus on AI,
+[Article 113](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-113) applies these Chapter
+III obligations to Annex III systems from 2027-12-02, so on this callout's date they do not yet
+apply to recruitment systems. Text as the Commission's AI Act Service Desk shows it, based on the
+consolidated version as at 2026-07-27.
+</DatedCallout>
+
+<DatedCallout asOf="2026-12-07" accessed source="European Commission, AI Act Service Desk" href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-5" reminder="source">
+Article 5(1)(f) of the EU AI Act prohibits placing on the market, putting into service for this
+purpose, or using AI systems to infer the emotions of a natural person in the areas of workplace and
+education institutions, except for medical or safety reasons. Chapter II, which contains it, has
+applied since 2025-02-02 ([Article 113](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-113)).
+Whether a given recruitment use falls under "workplace" is not settled by this text. Separately,
+[Article 86(1)](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-86) gives a person subject
+to a decision taken by a deployer on the basis of output from an Annex III high-risk AI system (other
+than those listed under its point 2), which produces legal effects or similarly significantly affects
+them in a way they consider adverse to their health, safety or fundamental rights, the right to obtain
+clear and meaningful explanations of the AI system's role in the decision and its main elements. The
+source quoted here does not say from when that right applies to recruitment systems.
+</DatedCallout>
+
+Notice what the texts have in common, because that is the durable part: the candidate is told that
+AI is used, and what it assesses, before it is used rather than during the round. Some add consent,
+an audit, limits on sharing, deletion on request, a route to an accommodation or a right to an
+explanation. Where no law requires any of these, they are still fair questions to ask in writing.
+
+<Practice id="rewrite-for-the-transcript" difficulty={2}>
+An AI-conducted screen asks: "Tell me about a time you made a system more reliable." Your first
+draft is: "I added monitoring and alerting to our services and things got a lot more stable."
+
+1. Rewrite it as a 60-to-90-second answer whose claims a later reader could check.
+2. Write the two follow-ups an interviewer that probes thin answers would most likely ask of your
+   rewrite, and answer them.
+3. The invitation says the screen is recorded and AI-scored. List what you would confirm in writing
+   before you start.
+
+<details>
+<summary>One defensible answer</summary>
+
+The project and its numbers are invented for this exercise.
+
+1. **The rewrite.** "I cut our order service's pages from about twelve a month to three over a
+   quarter. The cause wasn't missing alerts; it was alerts on symptoms nobody could act on. I
+   replaced the CPU and memory alerts with two on what customers saw, checkout error rate and
+   95th-percentile latency, each linked to a runbook, and I started a weekly review of every page.
+   We counted pages in the paging tool for three months before and three after. The alert design
+   and the review were mine; the on-call team wrote most of the runbooks."
+2. **The follow-ups.** "How did you choose the thresholds?" "From two months of history: I set them
+   where past incidents had crossed and normal days had not, then raised one after a false page in
+   week two." "Did anything get worse?" "Yes. We caught one slow memory leak a day later than the
+   old alert would have, when it showed up as latency. I added a capacity check to the weekly review
+   instead of bringing back the noisy alert."
+3. **Confirm before you start:** whether a person reviews the recording or the score, and who
+   decides; whether your own assistant is allowed (the format is not a rule); how to request an
+   accommodation or another format, and the deadline; and how long the recording and transcript are
+   kept and who sees them.
+
+Why this works: every clause in the rewrite can bear a question, the boundary between your work and
+the team's is drawn before anyone asks, and the follow-up answers admit a cost instead of hiding it.
+A reader with only the transcript can check it.
+</details>
+</Practice>
+
+## How this is graded
+
+An AI-conducted round grades what the record shows. The series' four dimensions apply, with
+Communication weighted, because the round has no other channel:
+
+- **Technical Correctness**: the claims in your answers are true and survive the follow-up: numbers,
+  mechanisms, causes.
+- **Trade-off Awareness**: an answer names the option you did not take and why, so the reader sees a
+  decision rather than a list of tasks.
+- **Evaluation Rigor**: every outcome comes with how it was measured, and you do not state a number
+  you cannot source.
+- **Communication** *(weighted)*: headline first, specifics a reader can check, the question you
+  chose named, follow-ups answered at their gap, and your part separated from the team's; someone
+  with only the transcript can follow and verify you.
+
+### Industry variation
+
+- **High-volume and early-funnel hiring**: where an AI-conducted round sits at the top of the funnel,
+  its score decides who reaches a person, so answer each question as if it is the only one anyone
+  will read.
+- **Hands-on technical screens**: a canvas format scores the work and what you say about it; narrate
+  your checks, and remember that the round's own AI rule still governs your assistant.
+- **Talent marketplaces and staffing platforms**: the AI interview may come before any person sees
+  you, and may return a result directly; find out whether retakes are allowed and who sees that you
+  took one.
+- **Regulated employers and cross-border hiring**: where a law applies, a written notice, and
+  sometimes a consent step, is the employer's duty; which law applies turns on each law's own scope
+  (the job's location, your residence, the kind of tool), so read the notice for what is evaluated
+  and how to ask for an accommodation.
+
+## Stretch: the same answer, with a person who interrupts
+
+Take the rewrite from the practice above. In the next round a person runs the interview, the problem
+is an open design question rather than a story, and at minute three they change a constraint.
+Which of this chapter's habits survive (the headline, the checkable number, the named reading of the
+question), and which have to change when your reader can steer you in real time and the answer does
+not exist yet?
+
+Next: **Chapter 7, [the LLM system-design round](/ai-engineering/chapters/interview-loops/llm-system-design-round/)**,
+run by a person, where scoping, evaluation, cost and failure are the answer.

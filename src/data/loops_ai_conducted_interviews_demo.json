@@ -1,0 +1,84 @@
+{
+  "name": "Answering for a transcript",
+  "note": "Six hand-authored moments in AI-conducted rounds. The scenarios were written for this guide: none is a real company's question, and no line is model output. Pick the move that leaves the most checkable record, then read why.",
+  "items": [
+    {
+      "id": "thin-follow-up",
+      "prompt": "An AI interviewer follows up: 'You said the migration went smoothly. What does smoothly mean, and how did you know?' You never tracked a metric yourself.",
+      "candidates": [
+        "Say what you did observe, who measured it, and what you would measure next time",
+        "Give a round figure, such as 99.9% uptime, since a precise number reads as credible",
+        "Repeat the first answer with more detail about the team and the project's history",
+        "Point out that a number was never part of the original question, then move on"
+      ],
+      "correct": "Say what you did observe, who measured it, and what you would measure next time",
+      "explanation": "A follow-up names the gap the criteria wanted, here evidence. What you observed (no rollback, the error rate flat on the team's dashboard), who owned the measurement and what you would track next time is honest and checkable. An invented figure goes on a record that a person may ask about in the next round; more background adds words without evidence; deflecting leaves the gap open on the record.",
+      "principle": "Answer a follow-up at its gap, with only what you can back."
+    },
+    {
+      "id": "one-way-structure",
+      "prompt": "A one-way recorded pre-screen gives you two minutes per question and no follow-ups. The question: 'Describe a technical decision you would make differently now.'",
+      "candidates": [
+        "Open with the decision and what you would change, then the evidence that changed your mind",
+        "Open with the project's background, so the reviewer has full context before the decision",
+        "List several decisions briefly, to show the breadth of what you have worked on",
+        "Keep it to thirty seconds, since a short answer leaves less to be scored against you"
+      ],
+      "correct": "Open with the decision and what you would change, then the evidence that changed your mind",
+      "explanation": "With no follow-up, the first answer has to contain what a follow-up would have asked. Leading with the decision puts it on the record even if time runs out. Background first risks the decision never arriving; a list gives no single decision any depth; and a thirty-second answer is exactly the thin answer a reviewer cannot score well.",
+      "principle": "When there is no second question, the first answer carries the follow-up."
+    },
+    {
+      "id": "format-not-rule",
+      "prompt": "The invitation says an AI interviewer will run your screen. It says nothing about whether you may use your own assistant during it.",
+      "candidates": [
+        "Ask the recruiter in writing before the round, and work unaided until they answer",
+        "Use your assistant, since the employer is using AI on its side of the same round",
+        "Use your assistant only to look up facts, a kind of help no round would object to",
+        "Use your assistant unless the AI interviewer raises the subject at the start"
+      ],
+      "correct": "Ask the recruiter in writing before the round, and work unaided until they answer",
+      "explanation": "An AI-conducted interview is a format, not a rule about your own tools; a round run by an AI can still forbid your assistant. Silence in the instructions is a question to send, not a permission, and 'only lookups' or 'unless it asks' are guesses about a rule you have not read. Follow the stricter reading until you have a written answer.",
+      "principle": "An AI on the employer's side says nothing about AI on yours."
+    },
+    {
+      "id": "accommodation",
+      "prompt": "The notice for a recorded, AI-scored video screen arrives. You process spoken questions slowly and would do much better with written questions or extra time.",
+      "candidates": [
+        "Ask the recruiter in writing, before the round, for the format or time you need",
+        "Take the screen as offered, and explain the difficulty in your first recorded answer",
+        "Skip the screen, and explain the situation if a person contacts you afterwards",
+        "Take the screen as offered, then ask afterwards for a person to review your score"
+      ],
+      "correct": "Ask the recruiter in writing, before the round, for the format or time you need",
+      "explanation": "Ask early, in writing, through the recruiter, naming what you need, and keep the reply. Explaining inside a recorded answer puts it in front of criteria not written for it, skipping can read as withdrawing, and asking afterwards asks a reviewer to discount a record that already exists.",
+      "principle": "Ask for the format you need before the record exists."
+    },
+    {
+      "id": "canvas-accept",
+      "prompt": "In a hands-on round, an AI interviewer watches you work with the assistant the round provides, then asks: 'Why did you keep the assistant's version of this function?'",
+      "candidates": [
+        "Name the check you ran on it and what result would have made you reject it",
+        "Say the assistant's version read more cleanly than the one you had started",
+        "Say you trusted it because the employer chose the assistant the round provides",
+        "Say you kept it to save time, since the round was timed and it looked right"
+      ],
+      "correct": "Name the check you ran on it and what result would have made you reject it",
+      "explanation": "In a hands-on format what you say is evidence alongside the work. A check and its rejection condition shows you governed the tool. 'Read more cleanly', 'the employer chose it' and 'it looked right' each describe a feeling or a deferral, not a check, and none of them gives a reader anything to verify.",
+      "principle": "In a hands-on round, narrate the check, not the feeling."
+    },
+    {
+      "id": "ambiguous-question",
+      "prompt": "The AI interviewer asks: 'Tell me about scaling.' You have one story about growing a team's on-call rotation and one about scaling a data pipeline.",
+      "candidates": [
+        "Say in one sentence which reading you are answering, then answer that one fully",
+        "Tell both stories briefly, so the answer covers whichever meaning was intended",
+        "Ask it to rephrase and wait, since an unclear question is the interviewer's problem",
+        "Tell the pipeline story without comment, since technical stories score higher"
+      ],
+      "correct": "Say in one sentence which reading you are answering, then answer that one fully",
+      "explanation": "A reader of the transcript can see which question you answered only if you say so. Two brief stories make two thin answers. A fixed question set may simply repeat the question, so waiting costs time without clarifying anything. And 'technical stories score higher' is a guess about criteria you have not seen; naming your reading lets the answer be judged on the question you chose.",
+      "principle": "On a transcript, name the question you are answering."
+    }
+  ]
+}

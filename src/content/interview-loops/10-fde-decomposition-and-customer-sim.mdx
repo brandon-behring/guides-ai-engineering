@@ -1,0 +1,377 @@
+---
+title: "The forward-deployed round: decomposition and the customer role-play"
+slug: fde-decomposition-and-customer-sim
+part: 5
+chapter: 10
+description: "Loops for forward-deployed and other customer-facing engineering roles test whether you find the problem before you solve it. How to turn a vague business ask into scoped, measurable sub-problems and choose the first slice; how to run a customer role-play (discovery questions, reflecting back, scoping, saying no with an alternative); and what a forward-deployed engineer owns, from prototype to production adoption."
+freshness: literature-survey
+volatility: feature-surface
+last_verified: 2026-12-07
+tags: [interview-loops, forward-deployed-engineering, decomposition, customer-role-play, scoping]
+sources:
+  - { tier: T2, url: "https://review.firstround.com/so-you-want-to-hire-a-forward-deployed-engineer.md", label: "First Round Review — So you want to hire a forward deployed engineer (2026-02-24)" }
+  - { tier: T1, url: "https://openai.com/careers/forward-deployed-engineer-(fde)-sf-san-francisco/", label: "OpenAI — Forward Deployed Engineer (FDE), San Francisco, job posting (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://job-boards.greenhouse.io/anthropic/jobs/5391016008", label: "Anthropic — Forward Deployed Engineer, Applied AI, job posting (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://job-boards.greenhouse.io/anthropic/jobs/5432575008", label: "Anthropic — Applied AI Engineer (Startups), job posting (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://jobs.lever.co/palantir/7ea66860-ae93-4139-9388-b7284cb33f37", label: "Palantir — Forward Deployed Software Engineer, job posting (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://sierra.ai/blog/meet-the-ai-agent-engineer", label: "Sierra — Meet the AI agent engineer (2024-07-11)" }
+  - { tier: T1, url: "https://mistral.ai/careers", label: "Mistral AI — Careers (accessed 2026-12-07)" }
+  - { tier: T2, url: "https://fortune.com/2026/09/03/forward-deployed-engineers-fast-growing-six-figure-silicon-valley-job-integrate-ai-with-customers-tech-careers-palantir/", label: "Fortune — Forward-deployed engineers (2026-09-03)" }
+draft: true
+mode: tutorial
+target: transfer
+ordering: problem-first
+commitment: long-lived
+paradigms: [default]
+research_debt_addressed: |
+  Forward-deployed and customer-facing engineering roles are hiring fast, but no company in this
+  guide's evidence publishes its loop for them, and the prep material that describes
+  "decomposition" and "customer role-play" rounds comes from prep sites and forums. This chapter
+  teaches the judgment those rounds are built to see, from what role postings and one recruiter's
+  recollection say the job is: find the workflow problem before proposing a model, break a vague
+  ask into measurable pieces, pick a first slice for evidence and safety rather than size, and say
+  no with an alternative. The round shapes are labelled as the guide's own synthesis.
+task_classes: [interview-craft, problem-decomposition, customer-discovery, scoping]
+provenance:
+  ai_tools: ["Claude Opus 5.5 (Anthropic)"]
+  audit_history:
+    - { date: 2026-12-07, type: authored, file: src/content/interview-loops/10-fde-decomposition-and-customer-sim.mdx }
+  citation_backstop: manual
+los:
+  - { id: LOOP-10.1, bloom: analyze, statement: "Decompose a vague business ask into sub-problems along the customer's workflow, each with its current cost, whether it needs a model at all, a success measure and a cost of error, and choose the first slice by measurability, cost of error and data access rather than by size.", anchor: decomposition-case, threshold: true }
+  - { id: LOOP-10.2, bloom: design, statement: "Run a customer role-play: ask discovery questions before proposing anything, reflect the problem back so the customer can correct it, scope a first deliverable with a measure, and say no or not yet with a reason, an alternative and the evidence that would change the answer.", anchor: customer-sim, threshold: true }
+  - { id: LOOP-10.3, bloom: explain, statement: "Explain what a forward-deployed engineer owns from discovery to production adoption, and show that ownership in a round by naming how the work will be evaluated on the customer's data, rolled out, handed over and fed back to the product.", anchor: what-fde-owns, threshold: true }
+---
+
+import YouWillLearn from '@brandon_m_behring/book-scaffold-astro/components/YouWillLearn.astro';
+import Pitfall from '@brandon_m_behring/book-scaffold-astro/components/Pitfall.astro';
+import Practice from '@brandon_m_behring/book-scaffold-astro/components/Practice.astro';
+import ScenarioQuiz from '../../components/ScenarioQuiz.tsx';
+import DatedCallout from '../../components/DatedCallout.astro';
+import quizData from '../../data/loops_fde_decomposition_and_customer_sim_demo.json';
+
+# The forward-deployed round: decomposition and the customer role-play
+
+<YouWillLearn prerequisites="Chapter 1: you know which rounds a forward-deployed loop is likely to weight. Chapter 7 helps but is not required: this chapter stops where design depth begins.">
+- How to run the **decomposition case**: from a vague business ask to scoped, measurable sub-problems, and a first slice chosen on purpose.
+- How to run the **customer role-play**: discovery before proposal, a summary the customer can correct, a scoped first deliverable, and a "not yet" with an alternative.
+- What a **forward-deployed engineer owns**, from prototype to production adoption, and how to show that ownership inside a single round.
+</YouWillLearn>
+
+## The architecture in minute two
+
+The interviewer sets the scene and slips into character. They are the operations lead at a
+mid-sized insurer, and they are tired: "Our claims team is drowning. We need AI. What would you do?"
+
+You know this one. By minute two you are sketching it: extract fields from the claim forms, a
+retrieval index over the policy documents, a model that drafts the coverage decision, an agent that
+routes the hard cases. It is a good architecture. The interviewer nods, then answers in character:
+"Interesting. Honestly, most of our delay is waiting days for repair estimates from body shops. Then
+the adjusters type each estimate into two different systems."
+
+Your design reads documents faster. Their problem is a handoff to an outside party and a double
+entry. Neither needs a model.
+
+Predict, before reading on: **of the four dimensions this series grades, which did you just lose,
+and what one question in minute one would have found the handoff?**
+
+<Pitfall title="An architecture in minute two answers a question nobody has asked yet">
+The customer role-play is built to see whether you find the problem before you solve it. A fluent
+architecture early is evidence that you matched the word "AI" to a stack you know. The customer's
+real problem is often a workflow (a handoff, a wait, a double entry), a data-access problem or a
+policy question, in which a model is a small part or no part at all. Every minute you spend on the
+wrong design is a minute the interviewer cannot spend scoring your judgment.
+</Pitfall>
+
+## The decomposition case
+{/* anchor: decomposition-case */}
+
+In a decomposition case you get a vague ask ("use AI to speed up our claims") and have to break it
+into pieces you could actually deliver. Before the method, a word on where the round's shape comes
+from. No company in this guide's evidence publishes its loop for forward-deployed roles, or a rubric
+for a decomposition case. The shape below is this guide's synthesis from what role postings say the
+job is and from one recruiter's recollection of how her company interviewed for it. Ask your
+recruiter what your loop contains.
+
+<DatedCallout asOf="2026-02-24" source="First Round Review (secondary)" href="https://review.firstround.com/so-you-want-to-hire-a-forward-deployed-engineer.md">
+First Round Review quotes a former Palantir forward-deployed engineer who went on to lead FDE
+recruiting there: Palantir oriented FDE interviews around real problems its customers faced, with
+the hiring manager describing something a customer was working on and asking how the candidate would
+solve it. Her example was explaining insider trading to the candidate and asking what data they
+would need, what questions they would ask the customer and what they would look for, to assess both
+business and technical reasoning. It is one person's account of her time there. In the same article,
+First Round's head of talent, a former Palantir recruiter, says Palantir's early FDEs had to pass the
+same interview loops as software engineers.
+</DatedCallout>
+
+Notice what that recollection asks for: data, questions for the customer, what to look for. Not an
+architecture. The method below produces exactly those.
+
+**1. Name the workflow and what it costs now.** Who does what, in which steps, how long each step
+takes, and what "faster" would be worth to the business. You need a baseline before a solution,
+because without one you cannot say whether anything you build helped.
+
+**2. Split along the workflow, not along your components.** Each step of the customer's process
+becomes a candidate sub-problem. For each one, write its input and output, who owns it today, how you
+would measure success, and what a wrong answer costs.
+
+**3. Mark which pieces need a model at all.** Some are integrations (a feed instead of retyping),
+some are process or policy (who approves what), some are model tasks (pull fields out of a scanned
+form), and some are judgments that should stay with a person.
+
+**4. Choose the first slice.** Pick the piece with a baseline you can measure, a low cost of error,
+data you can access now, and value on every unit of work. The largest piece is rarely the first: it
+usually has the most dependencies and the least evidence.
+
+**5. Say what you are not doing, and why.** Out of scope, said out loud, is a decision the customer
+can argue with. Left unsaid, it becomes a promise you did not make.
+
+Here is the opener's insurer, decomposed. The numbers are invented for the illustration:
+
+| Sub-problem | Today | Needs a model? | Measure | Cost of a wrong answer |
+|---|---|---|---|---|
+| Intake: claim forms arrive by email and are typed in by hand | About 20 minutes per claim | Partly: extracting fields from forms | Fields that match the adjuster's own entry; minutes per claim | Low: a wrong field is caught at review, as now |
+| Waiting for repair estimates from body shops | Three to five days | No: a partner portal or an integration | Days from claim to estimate | Not a model question |
+| Re-keying each estimate into two systems | About 10 minutes per estimate | No: an integration between the systems | Minutes saved; sync errors | Sync errors, visible and fixable |
+| Adjusters looking up coverage clauses | Ad hoc, up to 15 minutes a lookup | Yes: retrieval over the policy documents | Correct answers on a labelled set of past questions | High: wrong coverage advice reaches a customer |
+| Approving or denying the claim | The adjuster decides | Not to automate; perhaps a drafted summary | How often the adjuster edits the draft | Very high: a wrongful denial |
+
+Then the sentence that carries the round, because it trades scope, speed and quality out loud:
+
+> "I'd start with intake extraction. We can measure it against the adjusters' own entries from last
+> month, a wrong field gets caught at review the way it does now, and it saves time on every claim.
+> The estimate delay is bigger, but it's a partner-integration problem, not a model problem; I'd
+> raise it with whoever owns the body-shop relationships rather than build around it. And I wouldn't
+> touch the approval decision until we have a measured track record on the lookups."
+
+That sentence is an illustration written for this chapter. Its shape is the point: a first slice,
+the reason for it, what you are deferring and to whom, and what you will not do yet.
+
+<DatedCallout asOf="2026-12-07" accessed source="OpenAI careers" href="https://openai.com/careers/forward-deployed-engineer-(fde)-sf-san-francisco/" reminder="source">
+A posting accessed on this date for OpenAI's Forward Deployed Engineer role in San Francisco lists
+making trade-offs between scope, speed and quality among the duties, and having built or deployed
+LLM-powered systems while understanding how model behaviour affects product experience among the
+signs of fit.
+</DatedCallout>
+
+For the design depth behind any one slice (retrieval, evaluation, cost and failure handling), see
+[Chapter 7](/ai-engineering/chapters/interview-loops/llm-system-design-round/). This round rarely
+has time for it, and spending the time there is the opener's mistake.
+
+## The customer role-play
+{/* anchor: customer-sim */}
+
+In a role-play the interviewer plays a customer, who may well not be technical, and watches how
+you work with them. It tests whether a customer would trust you in a room. Four moves carry it.
+
+**Discover before you propose.** Ask about the work, not the technology:
+
+- "Walk me through the last claim that went badly. Where did the time go?"
+- "What happens today when the answer is wrong? Who catches it, and what does it cost?"
+- "Who signs off on a change to this process, and who would use the tool every day?"
+- "What data could we touch, who approves access, and is any of it sensitive?"
+- "In three months, what number would tell you this worked?"
+
+**Reflect back, and invite correction.** Summarize what you heard in two or three sentences and ask
+whether it is right. "So the delay is mostly the estimates and the re-keying, and coverage lookups
+are a second pain for the adjusters. Did I get that right, or is there something bigger?" A
+correction now costs one sentence; a correction after your proposal costs the proposal.
+
+**Scope a first deliverable.** Propose one slice, with a measure and a date, and name what is out.
+"In the first four weeks: intake extraction for the two most common claim forms, measured against
+last month's entries. Not the approval step."
+
+**Say no, or not yet, with an alternative.** When the customer asks for the risky thing, give a
+reason, an alternative and the evidence that would change your answer. A flat no ends the
+conversation; a yes without evidence is a promise you cannot keep.
+
+Here is one exchange, written for this chapter as an illustration:
+
+> **Customer:** "Can't the AI just approve the simple claims? That would clear half the queue."
+>
+> **You:** "It could draft a recommendation for every claim, and the adjuster approves or changes
+> it. We'd track how often they change it, on which kinds of claim. If that number is low and stays
+> low for a claim type, that's the evidence to talk about auto-approving that type. I wouldn't start
+> there, because right now none of us knows the error rate, and a wrong denial costs far more than a
+> slow one."
+
+Two habits run through all four moves. Speak in the customer's outcomes, not your mechanism: "look
+up the right clause in the policy" rather than "retrieval with a reranker"; keep the mechanism ready
+for the technical follow-up. And when the customer pushes back ("another vendor promised this in two
+weeks"), answer with what you could ship in two weeks and how you would know it worked, not with a
+matching promise.
+
+<DatedCallout asOf="2026-12-07" accessed source="Palantir careers" href="https://jobs.lever.co/palantir/7ea66860-ae93-4139-9388-b7284cb33f37" reminder="source">
+A posting accessed on this date for Palantir's Forward Deployed Software Engineer role says Palantir
+pioneered the position by embedding engineers directly with its customers, that FDSEs work side by
+side with customers to understand their toughest issues, and lists engaging with customer
+stakeholders from technical teams to executives among the work.
+</DatedCallout>
+
+Role-plays are documented for some business roles; for engineering roles, the evidence here is the
+emphasis postings place on customer discovery, not a published role-play round.
+
+<DatedCallout asOf="2026-12-07" accessed source="Mistral AI careers" href="https://mistral.ai/careers">
+Mistral AI's careers page lists a business case or role play as a possible exercise for its GTM and
+corporate roles; for its science, product and engineering roles it lists technical exercises instead.
+</DatedCallout>
+
+Practise the four moves on the moments below. Each is a point in a role-play where the obvious move
+and the strong one come apart.
+
+<ScenarioQuiz client:visible data={quizData} />
+
+## What a forward-deployed engineer owns
+{/* anchor: what-fde-owns */}
+
+The postings quoted in this section describe the role from discovery to production. A demo is not
+the finish line; a workflow that changed, measurably, and stayed changed is. In a round you show that
+ownership by talking past the prototype:
+
+- **Evaluation on the customer's data.** A labelled set built from their own past cases, and the
+  number that decides whether the slice ships. Model behaviour is not deterministic, so "it worked in
+  the demo" is not evidence.
+- **Rollout.** Shadow mode first (the tool runs, a person decides, you compare), then a subset of
+  users or cases, with a way back.
+- **Monitoring and failure.** What you will watch in production, and what happens when the model is
+  wrong or the upstream data changes.
+- **Handover.** Who runs it after you leave, and what they need: a runbook, the evaluation set, and
+  the authority to turn it off.
+- **Feedback to the product.** What you learned in the field that the product or model team should
+  know. Patterns across customers are part of the job.
+
+Say these in one or two sentences each at the end of your proposal. They turn a design into a
+deployment plan, and they are what separates this role from a pure design round.
+
+<DatedCallout asOf="2026-12-07" accessed source="OpenAI careers" href="https://openai.com/careers/forward-deployed-engineer-(fde)-sf-san-francisco/" reminder="source">
+A posting accessed on this date for OpenAI's Forward Deployed Engineer role in San Francisco says
+FDEs lead end-to-end deployments of frontier models with strategic customers; own discovery,
+technical scoping, system design, build and production rollout; and measure success through
+production adoption, measurable workflow impact and eval-driven feedback. It requires travel of up to
+50%.
+</DatedCallout>
+
+<DatedCallout asOf="2026-12-07" accessed source="Anthropic careers" href="https://job-boards.greenhouse.io/anthropic/jobs/5391016008" reminder="source">
+A posting accessed on this date for Anthropic's Forward Deployed Engineer role (Applied AI team) says
+FDEs embed directly with strategic customers, deliver artifacts such as MCP servers, sub-agents and
+agent skills for production workflows, and travel 25–50% to customer sites. It asks for production
+LLM experience that includes evaluation frameworks, and for the communication skills to conduct
+discovery with customers.
+</DatedCallout>
+
+<DatedCallout asOf="2026-12-07" accessed source="Anthropic careers" href="https://job-boards.greenhouse.io/anthropic/jobs/5432575008" reminder="source">
+A posting accessed on this date for Anthropic's Applied AI Engineer (Startups) role describes a
+trusted technical advisor who helps tech-forward companies build on the Claude Developer Platform,
+developing custom evaluation frameworks and scalable architectures for them, and asks for experience
+in a customer-facing or pre-sales technical role.
+</DatedCallout>
+
+<DatedCallout asOf="2024-07-11" source="Sierra blog" href="https://sierra.ai/blog/meet-the-ai-agent-engineer" reminder="source">
+In a July 2024 post, Sierra describes its agent engineers as engineers who work with customers to
+design, build and ship agents on its platform, and says they need to be strong software engineers but
+differ from other engineering roles because AI agents are nondeterministic and built on tools
+uncommon in modern software stacks.
+</DatedCallout>
+
+The titles vary (forward-deployed engineer, applied AI engineer, agent engineer), and so does the
+mix of advising and building. What the postings share is the combination this chapter's rounds
+probe: discovery with a customer, scoping under trade-offs, and evaluation as the evidence that the
+work landed.
+
+<DatedCallout asOf="2026-09-03" source="Fortune (secondary report)" href="https://fortune.com/2026/09/03/forward-deployed-engineers-fast-growing-six-figure-silicon-valley-job-integrate-ai-with-customers-tech-careers-palantir/" reminder="source">
+Fortune reported that, according to Lightcast data, job postings for forward-deployed engineers rose
+more than 1000% between January and August 2026 against the same period of 2025, and more than
+4,600% against 2023, while broader tech postings grew 13% year over year.
+</DatedCallout>
+
+<Practice id="decompose-the-discharge-ask" difficulty={3}>
+A role-play opens. The interviewer plays the operations director of a regional hospital network:
+"Patients wait too long to be discharged once the doctor says they can go. We want to use AI to fix
+it." You have thirty minutes.
+
+Write: (1) your first five discovery questions; (2) a decomposition into four or five sub-problems,
+each with whether it needs a model, a measure and the cost of a wrong answer; (3) your first slice
+and the sentence that justifies it; (4) one thing you would say no or not yet to, with the
+alternative.
+
+<details>
+<summary>One defensible answer</summary>
+
+The hospital and its steps are invented; a real customer's answers to the discovery questions would
+change the decomposition.
+
+1. **Discovery.** "Walk me through yesterday's slowest discharge: what was everyone waiting for?"
+   "Which steps are clinical decisions, and which are paperwork or logistics?" "What do you measure
+   today, from the doctor's decision to the patient leaving?" "Who would use a tool, and who would
+   approve one: clinical, IT, compliance?" "What patient data could we touch, and under what
+   approvals?"
+2. **Decomposition.**
+   - *Discharge summary drafting*: model, yes (a draft from the chart for the clinician to edit);
+     measure, minutes to a signed summary and the share of drafts edited heavily; cost of error,
+     high, so a clinician signs every one.
+   - *Pharmacy reconciliation of take-home medication*: model, no (a queue and a status everyone can
+     see); measure, the wait for pharmacy sign-off; cost of error, very high, and it stays with
+     pharmacists.
+   - *Transport and family pickup*: model, no (scheduling and notification); measure, minutes from
+     ready to departure; cost of error, low.
+   - *Bed-status updates to admissions*: model, no (an integration); measure, the lag between
+     discharge and the bed showing free.
+   - *Patient instructions in plain language*: model, possibly (a draft a nurse reviews); measure,
+     nurse edit rate and follow-up calls; cost of error, medium to high.
+3. **First slice.** "Transport and pickup notifications: we can baseline the wait from the
+   timestamps you already keep, a mistake costs minutes rather than harm, and it needs no patient
+   data beyond a discharge time. In parallel I'd run discharge-summary drafting in shadow mode on
+   past charts, so we have an edit rate before anyone relies on it."
+4. **Not yet.** If asked to let the model sign off the medication list: "No. The model can flag
+   mismatches for the pharmacist to check, and we can measure how many it catches that they would
+   have missed. Sign-off stays with a pharmacist."
+
+Why this works: the slice is chosen for measurability, cost of error and data access, the riskiest
+piece has an evidence-gathering path rather than a refusal, and only two of the five sub-problems
+involve a model at all.
+</details>
+</Practice>
+
+## How this is graded
+
+The series' four dimensions, with Trade-off Awareness weighted: these rounds exist to see how you
+choose.
+
+- **Technical Correctness**: the pieces you give a model are ones a model can do with the data the
+  customer has, and the pieces you keep away from it are the right ones.
+- **Trade-off Awareness** *(weighted)*: you choose the first slice by measurability, cost of error and
+  data access, say what you are deferring and to whom, and trade scope, speed and quality out loud.
+- **Evaluation Rigor**: each sub-problem has a baseline and a measure, and the first slice comes with
+  how you would evaluate it on the customer's own cases before anyone relies on it.
+- **Communication**: discovery before proposal, a summary the customer can correct, a "not yet" with
+  an alternative, and no term the customer has to decode.
+
+### Industry variation
+
+- **Startups as customers**: a small team wants something working this month; a slice that ships
+  beats a platform, and you may be the engineer, the product manager and the support desk at once.
+- **Enterprise and regulated customers**: access approvals, security review and compliance shape the
+  first slice as much as value does, and declining to automate a regulated decision is part of the
+  job, not a failure of ambition.
+- **AI platform and model providers**: the customer builds on your platform, so the work leans toward
+  evaluation frameworks, architecture advice and carrying field lessons back to the product.
+- **Public sector**: long procurement and strict data boundaries; discovery has to cover who may see
+  what, and stakeholders run from front-line operators to executives.
+
+## Stretch: teach us a problem you solved
+
+An interviewer may skip the invented customer and ask for a real one: yours.
+
+<DatedCallout asOf="2026-02-24" source="First Round Review (secondary)" href="https://review.firstround.com/so-you-want-to-hire-a-forward-deployed-engineer.md">
+First Round Review quotes Ironclad's former head of legal engineering: the team's most effective
+interview tactic was asking candidates to present a problem from their career and teach the
+interviewers how they used technology to solve it.
+</DatedCallout>
+
+Take a project you delivered for a user or a customer and tell it in five minutes as a decomposition:
+the vague ask, the pieces, the slice you chose and why, what you measured, and what you said no to.
+Then notice where your telling drifts into background and loses the decision. Keeping the decision in
+front, under questions, is the next chapter's subject.
+
+Next: **Chapter 11, [the deep dive and the behavioral round](/ai-engineering/chapters/interview-loops/deep-dive-and-behavioral/)**,
+where the story of what you built is the round.

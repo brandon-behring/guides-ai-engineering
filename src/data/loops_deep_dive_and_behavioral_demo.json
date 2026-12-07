@@ -1,0 +1,84 @@
+{
+  "name": "Deep-dive moments",
+  "note": "Six hand-authored moments from project deep dives and behavioral rounds. The projects and questions were written for this guide: none is a real company's question, and no line is model output. Choose the move that gives the interviewer the most to score, then read why.",
+  "items": [
+    {
+      "id": "opening-minute",
+      "prompt": "'Walk me through a project you're proud of.' What goes in your first thirty seconds?",
+      "candidates": [
+        "The problem, the decision you made and what happened, then a choice of where to go deeper",
+        "The company and team context, so the interviewer can follow the details that come next",
+        "The full timeline in order, since a chronological story is the easiest one to follow",
+        "The technologies involved, so the interviewer sees your stack before the story starts"
+      ],
+      "correct": "The problem, the decision you made and what happened, then a choice of where to go deeper",
+      "explanation": "The interviewer has a fixed amount of time and a decision they want to probe. A headline puts the problem, the decision and the result on the table at once, and the menu lets them steer to what they came to score. Context and chronology spend the time before the decision arrives, which is how the chapter's opener lost its round; a list of technologies says what you used, not what you decided.",
+      "principle": "Headline first; let the interviewer choose the depth."
+    },
+    {
+      "id": "why-not",
+      "prompt": "Mid-dive, the interviewer asks: 'Why didn't you use a managed queue instead of building your own?'",
+      "candidates": [
+        "Say you weighed it, give the evidence that decided, and say what would change your mind",
+        "Defend the choice firmly, since conceding a point in a deep dive reads as weakness",
+        "Agree the managed queue would have been better, to show you are open to feedback",
+        "Explain in detail how your queue works, since depth shows the choice was justified"
+      ],
+      "correct": "Say you weighed it, give the evidence that decided, and say what would change your mind",
+      "explanation": "'Why not X?' tests whether there was a decision at all. Naming the alternative, the evidence that decided against it (a cost, a latency need, a constraint you can state) and the condition under which you would choose differently shows judgment that survives new facts. A flat defence shows rigidity, conceding without evidence shows none, and a tour of your implementation answers a question nobody asked.",
+      "principle": "Answer 'why not' with the evidence and the condition that would flip it."
+    },
+    {
+      "id": "your-part",
+      "prompt": "'What was your part, specifically?' The project had five engineers; you designed the data model and wrote the migration.",
+      "candidates": [
+        "Name the data model and the migration as yours, and say who owned the other parts",
+        "Say 'we' throughout, since claiming individual credit sounds like poor teamwork",
+        "Describe the whole system as yours, since you understood every part of it well",
+        "Say you contributed across the whole project, so you are not boxed into one area"
+      ],
+      "correct": "Name the data model and the migration as yours, and say who owned the other parts",
+      "explanation": "The interviewer is scoring you, not the team, and will probe until the boundary shows. Drawing it yourself, exactly, is both honest and efficient. 'We' throughout leaves them nothing to attribute to you; claiming the whole system collapses under the first question about a part you did not build; and 'across the project' is vague in a way the next question will expose.",
+      "principle": "Draw the line between 'I' and 'we' before the interviewer has to."
+    },
+    {
+      "id": "ai-use",
+      "prompt": "In a values round: 'How do you use AI tools in your day-to-day work?'",
+      "candidates": [
+        "Say what you hand off, how you check it, a time it was wrong, and where you don't use it",
+        "Say you barely use it, since that suggests stronger fundamentals to most interviewers",
+        "Say you use it for nearly everything, since that shows you keep up with the tools",
+        "List the specific products and models you use, since that is what is being asked"
+      ],
+      "correct": "Say what you hand off, how you check it, a time it was wrong, and where you don't use it",
+      "explanation": "The question tests judgment and honesty together. A specific account (what is safe to hand off and why, the check you run, a failure you caught, the work you keep for yourself) shows you govern the tool. Understating or overstating your use, if untrue, fails the honesty half and says nothing about judgment; a list of products is the least durable part of the answer and the least revealing.",
+      "principle": "On AI use, be specific about the checks and honest about a failure."
+    },
+    {
+      "id": "silence",
+      "prompt": "You give a crisp thirty-second headline. The interviewer says nothing and waits.",
+      "candidates": [
+        "Offer two or three directions to go deeper, and ask which one is most useful",
+        "Fill the silence with the background you skipped, since they may need context",
+        "Stay silent as well, since they will ask once they know what they want to hear",
+        "Repeat the headline in other words, in case they did not follow it the first time"
+      ],
+      "correct": "Offer two or three directions to go deeper, and ask which one is most useful",
+      "explanation": "Treat silence after a headline as 'go on', not 'start over'. A short menu keeps the exchange two-way and lets them steer to what they want to score; if they still do not choose, pick the decision yourself and say so. Background-by-default is the chapter's opener; a silent standoff wastes both of your time; and repeating yourself adds nothing they can score.",
+      "principle": "Meet silence with a menu, not with background."
+    },
+    {
+      "id": "failure-story",
+      "prompt": "'Tell me about a time something you built failed.'",
+      "candidates": [
+        "Pick a real failure with stakes, say what you missed, and what you changed afterwards",
+        "Pick a minor failure, so the story does not raise doubts about your judgment",
+        "Pick a failure another team caused, to show how you handled their mistake well",
+        "Pick a success that was over-ambitious, so the story ends on one of your strengths"
+      ],
+      "correct": "Pick a real failure with stakes, say what you missed, and what you changed afterwards",
+      "explanation": "The question asks for evidence that you learn from your own mistakes. A real failure, your part in it and a concrete change afterwards supplies that. A trivial failure has nothing to learn from, someone else's failure dodges the question, and a disguised success reads as rehearsed; each tells the interviewer you would rather not be examined.",
+      "principle": "A failure story is scored on what you changed afterwards."
+    }
+  ]
+}
