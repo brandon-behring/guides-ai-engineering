@@ -36,7 +36,7 @@ grades the session.
 | Checks run, not assumed | "It works" follows a run you can point to, not the assistant's word | |
 | Regressions guarded | After a fix, you re-ran what passed before | |
 
-## Communication *(weighted)* — *could a listener follow you without the screen?*
+## Communication — *could a listener follow you without the screen?*
 
 | Line | Look for in the transcript | Score |
 |---|---|---|
@@ -46,7 +46,8 @@ grades the session.
 
 ## Totals
 
-- Sum each dimension (0–6). Count **Communication twice.** Total: ___ / 30.
+- Sum each dimension (0–6). Count the **round's weighted dimension twice**: Evaluation Rigor for
+  an agentic coding round (Ch 3), Communication for a take-home defense (Ch 5). Total: ___ / 30.
 - **Read the lowest line, not the total.** Find the first moment in the transcript where that line
   went wrong, and rehearse that moment: the same task, the same point, done the way a 2 would do
   it.

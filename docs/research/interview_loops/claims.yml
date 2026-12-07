@@ -12,7 +12,7 @@ claims:
   - id: claim_pol_anthropic_candidate_guidance
     text: "Anthropic's candidate AI guidance (last updated 2025-07-10; read 2026-12-07) says candidates complete take-home assessments without Claude and do live interviews without AI assistance unless Anthropic indicates otherwise, says Anthropic will be clear when AI is allowed, and lists having Claude write your code when not explicitly allowed as not allowed."
     family: policy ai-free take-home
-    chapters: []
+    chapters: [interview-loops/02-rules-of-the-round, interview-loops/03-agentic-coding-round]
     evidence:
       - url: https://www.anthropic.com/candidate-ai-guidance
         excerpt: "Last updated <time dateTime=\"2025-07-10\">Jul 10, 2025"
@@ -52,7 +52,7 @@ claims:
   - id: claim_pol_anthropic_perf_take_home_allows_ai
     text: "In a 2026-01-21 Anthropic engineering post, a lead on Anthropic's performance optimization team writes that since early 2024 the performance engineering team has used a take-home in which candidates optimize code for a simulated accelerator, and that while Anthropic's general guidance asks for take-homes without AI unless indicated otherwise, for this take-home Anthropic explicitly indicates otherwise, because longer-horizon problems are harder for AI to solve completely."
     family: take-home policy
-    chapters: []
+    chapters: [interview-loops/04-the-ai-free-round, interview-loops/05-take-home-and-defense]
     evidence:
       - url: https://www.anthropic.com/engineering/AI-resistant-technical-evaluations
         excerpt: "Jan 21, 2026"
@@ -82,7 +82,7 @@ claims:
   - id: claim_pol_anthropic_perf_take_home_redesign
     text: "The same 2026-01-21 Anthropic post says the take-home window went from 4 hours to 2, that under the take-home's constraints Anthropic could no longer distinguish its top candidates' output from its most capable model's, that the author declined colleagues' suggestion to ban AI assistance, and that Anthropic's typical process now uses what it calls a (now) Claude-resistant take-home."
     family: take-home
-    chapters: []
+    chapters: [interview-loops/05-take-home-and-defense]
     evidence:
       - url: https://www.anthropic.com/engineering/AI-resistant-technical-evaluations
         excerpt: "A 4-hour window (later reduced to 2 hours) better reflects the actual nature of the job."
@@ -107,7 +107,7 @@ claims:
   - id: claim_pol_anthropic_live_question_not_ai_resistant
     text: "The same 2026-01-21 Anthropic post says a live interview question its author designed in 2023 was beaten in part by successive Claude models, and that the team still uses it because its other live questions are not AI-resistant either."
     family: ai-free
-    chapters: []
+    chapters: [interview-loops/04-the-ai-free-round]
     evidence:
       - url: https://www.anthropic.com/engineering/AI-resistant-technical-evaluations
         excerpt: "Claude 3 Opus beat part 1 of that question; Claude 3.5 Sonnet beat part 2."
@@ -147,7 +147,7 @@ claims:
   - id: claim_pol_anthropic_one_team_agent_interviews
     text: "A newsletter interview published 2026-11-25 (secondary) reports that, on the team of one engineer at Anthropic, the coding interview was phased out after strong candidates kept failing it, and that the team, without a set replacement, is experimenting with interviews conducted together with coding agents. It describes one team."
     family: policy agentic-round
-    chapters: []
+    chapters: [interview-loops/03-agentic-coding-round]
     evidence:
       - url: https://newsletter.pragmaticengineer.com/p/how-anthropic-builds-software-in
         excerpt: "Nov 25, 2026"
@@ -168,7 +168,7 @@ claims:
   - id: claim_pol_openai_varies_by_interview
     text: "OpenAI's interview guide (undated; as of 2026-12-07, accessed) says skills-based assessment formats vary by team and may include pair coding interviews, take-home projects and technical tests; that expectations for AI and other tools vary by interview, with some formats intentionally allowing them and others designed to assess independent problem-solving without AI tools; that preparation materials explain what is allowed; and that a candidate who is unsure should ask the recruiter before the interview."
     family: policy ai-free
-    chapters: []
+    chapters: [interview-loops/02-rules-of-the-round]
     evidence:
       - url: https://openai.com/interview-guide/
         excerpt: "Formats vary by team and may include: pair coding interviews, take-home projects, technical tests, etc."
@@ -209,7 +209,7 @@ claims:
   - id: claim_pol_google_pilot_may_secondary
     text: "A secondary report (Tekedia, 2026-05-08, citing an internal document reviewed by Business Insider) says Google is piloting a format in which candidates for junior to mid-level engineering roles may use an approved AI assistant in the code-comprehension round, initially with select US teams; that Google confirmed pilot candidates will use Gemini; and that the document says interviewers will evaluate AI fluency, including prompt engineering, output validation and debugging skills."
     family: policy agentic-round
-    chapters: []
+    chapters: [interview-loops/03-agentic-coding-round]
     evidence:
       - url: https://www.tekedia.com/google-rewrites-tech-recruitment-plans-to-let-software-engineers-use-ai-assistants-in-job-interviews/
         excerpt: "detailed in an internal document reviewed by Business Insider"
@@ -239,7 +239,7 @@ claims:
   - id: claim_pol_google_pilot_oct_secondary
     text: "A secondary report (Tekedia, 2026-10-20, citing internal documents reviewed by Business Insider) says Google's updated framework includes a code-comprehension interview in which candidates can use Gemini as an assistant, that Google says the changes remain part of a pilot programme, and that a Google spokesperson said AI fluency is a requirement for all software engineering positions."
     family: policy agentic-round
-    chapters: []
+    chapters: [interview-loops/03-agentic-coding-round]
     evidence:
       - url: https://www.tekedia.com/google-expands-ai-powered-hiring-tests-making-ai-fluency-mandatory-for-software-engineers/
         excerpt: "detailed in internal documents reviewed by Business Insider"
@@ -270,7 +270,7 @@ claims:
   - id: claim_pol_meta_ai_assistant_expected
     text: "Meta's careers page on its hiring process (undated; as of 2026-12-07, accessed) says many of Meta's interviews now include an AI assistant built into the interview environment, that candidates are expected to use it, that the interviews evaluate problem-solving, coding, debugging and collaboration skills, and that practicing with AI coding tools and with reading, debugging and building on existing code helps candidates prepare. The text sits in the page's FAQ data."
     family: policy agentic-round
-    chapters: []
+    chapters: [interview-loops/03-agentic-coding-round]
     evidence:
       - url: https://www.metacareers.com/hiring-process/
         excerpt: "Yes, many of Meta's interviews now include an AI assistant built into the interview environment."
@@ -295,7 +295,7 @@ claims:
   - id: claim_pol_meta_tools_inside_environment
     text: "Meta's hiring-process FAQ (as of 2026-12-07, accessed) says candidates use the built-in AI assistant in CoderPad, with Claude, ChatGPT, Gemini and Meta's models to choose from; that design interviews are held in CoderPad with Mermaid Markdown and the same assistant; and that no outside AI tools or assistance are authorized, only the tools in the interview environment."
     family: policy agentic-round integrity
-    chapters: []
+    chapters: [interview-loops/02-rules-of-the-round, interview-loops/03-agentic-coding-round]
     evidence:
       - url: https://www.metacareers.com/hiring-process/
         excerpt: "Candidates use the built-in AI assistant in CoderPad, which includes Claude, ChatGPT, Gemini, and Meta's models."
@@ -352,7 +352,7 @@ claims:
   - id: claim_pol_microsoft_code_of_conduct
     text: "Microsoft's careers interview-tips page (Candidate Code of Conduct; undated, as of 2026-12-07 accessed) encourages responsible AI use during preparation and says that during assessments and interviews candidates should demonstrate their own skills without outside assistance unless explicitly permitted."
     family: policy ai-free
-    chapters: []
+    chapters: [interview-loops/04-the-ai-free-round]
     evidence:
       - url: https://careers.microsoft.com/us/en/interviewtips
         excerpt: "We encourage candidates to use AI tools responsibly and ethically during preparation, as long as it reflects their true capabilities."
@@ -408,7 +408,7 @@ claims:
   - id: claim_pol_datadog_ai_coding_interview
     text: "Datadog's candidate AI guidelines (last updated 2026-05-13) say that for certain roles it runs AI-assisted coding interviews, that candidates are told explicitly in advance, that the goal is to evaluate how effectively the candidate leverages AI to solve problems, reason and make engineering decisions, and that candidates should be ready to explain how and why they used AI."
     family: policy agentic-round
-    chapters: []
+    chapters: [interview-loops/02-rules-of-the-round, interview-loops/03-agentic-coding-round]
     evidence:
       - url: https://careers.datadoghq.com/candidate-experience/interviewing-at-datadog-ai-guidelines/
         excerpt: "Last updated</strong> May 13, 2026"
@@ -458,7 +458,7 @@ claims:
   - id: claim_pol_datadog_take_home_defense
     text: "Datadog's guidelines (last updated 2026-05-13) list take-home assignments under where AI support may be used and say that candidates who complete a take-home or give a presentation should expect to answer questions live about their work and be able to explain why they reached their recommendations."
     family: take-home
-    chapters: []
+    chapters: [interview-loops/05-take-home-and-defense]
     evidence:
       - url: https://careers.datadoghq.com/candidate-experience/interviewing-at-datadog-ai-guidelines/
         excerpt: "When you are asked to complete a take-home assignment or give a presentation, you should expect to answer questions live based on your work."
@@ -483,7 +483,7 @@ claims:
   - id: claim_pol_datadog_consequence
     text: "Datadog's guidelines (last updated 2026-05-13) say that by taking part in its interview process a candidate agrees to follow the policy, and that misuse of AI tools, or failure to disclose their use, may lead to disqualification."
     family: integrity
-    chapters: []
+    chapters: [interview-loops/02-rules-of-the-round]
     evidence:
       - url: https://careers.datadoghq.com/candidate-experience/interviewing-at-datadog-ai-guidelines/
         excerpt: "By participating in the interview process at Datadog, you agree to follow this policy."
@@ -499,7 +499,7 @@ claims:
   - id: claim_pol_perplexity_hands_on_no_ai
     text: "Perplexity's technical interviewing portal (undated; as of 2026-12-07, accessed) says it does not allow AI or other outside assistance in hands-on coding interviews, except online language documentation and asking an AI tool about a language's libraries without having it produce any significant part of the answer, and that a breach is treated as an integrity violation."
     family: ai-free policy integrity
-    chapters: []
+    chapters: [interview-loops/02-rules-of-the-round, interview-loops/04-the-ai-free-round]
     evidence:
       - url: https://interviewresources.perplexity.ai/hands-on-coding/
         excerpt: "We do not allow the use of AI or other outside assistance</strong> (such as the internet or other humans) during hands-on coding interviews."
@@ -544,7 +544,7 @@ claims:
   - id: claim_pol_perplexity_ai_free_calibration
     text: "Perplexity's hands-on coding page (as of 2026-12-07, accessed) gives its reason for an AI-free round: it calibrates exercises so that strong candidates can succeed independently, using a calibration panel none of whose members still code by hand in their day jobs."
     family: ai-free
-    chapters: []
+    chapters: [interview-loops/04-the-ai-free-round]
     evidence:
       - url: https://interviewresources.perplexity.ai/hands-on-coding/
         excerpt: "We rigorously <a href=\"#calibration\">calibrate</a> our exercises to ensure that strong candidates can succeed independently on our hands-on coding interviews."
@@ -604,7 +604,7 @@ claims:
   - id: claim_pol_perplexity_mixed_loop
     text: "Perplexity's portal (as of 2026-12-07, accessed) lists among its round types an Agentic Coding round that requires frontier coding agents and a hands-on coding round that bans AI, and says each role's process uses a different subset of these rounds."
     family: policy
-    chapters: []
+    chapters: [interview-loops/04-the-ai-free-round]
     evidence:
       - url: https://interviewresources.perplexity.ai/
         excerpt: "Agentic Coding</a></strong>: a technical implementation exercise requiring the use of frontier coding agents."
@@ -624,7 +624,7 @@ claims:
   - id: claim_pol_perplexity_spike_round_rules
     text: "Perplexity's candidate documents for its Spike Round (as of 2026-12-07, accessed) describe a project of up to 9 hours with a presentation at the end, allow any resource except live human assistance, place absolutely no restrictions on AI use, say that ineffective AI use or lack of strong direction will result in a negative assessment, and offer reimbursement of up to $750 in technical costs."
     family: agentic-round take-home
-    chapters: []
+    chapters: [interview-loops/05-take-home-and-defense]
     evidence:
       - url: https://interviewresources.perplexity.ai/spike-round/introduction/
         excerpt: "You can spend as much time as you’d like on the project (up to 9 hours), and you’ll have the opportunity to present your work at the end."
@@ -654,7 +654,7 @@ claims:
   - id: claim_pol_perplexity_spike_round_recorded_graded
     text: "Perplexity's Spike Round instructions (as of 2026-12-07, accessed) say the session runs on Zoom so that it can be recorded, with webcam and entire-screen sharing on, and that evaluation covers effective and responsible use of tools including AI tools, avoiding unnecessary complexity and bugs from overreliance on AI, and how well the README and recap presentation explain what was done and the key decisions."
     family: agentic-round take-home
-    chapters: []
+    chapters: [interview-loops/05-take-home-and-defense]
     evidence:
       - url: https://interviewresources.perplexity.ai/spike-round/instructions/
         excerpt: "This is to facilitate recording of the session"
@@ -689,7 +689,7 @@ claims:
   - id: claim_pol_perplexity_integrity
     text: "Perplexity's portal (as of 2026-12-07, accessed) says cheating will almost certainly be caught, with consequences that include termination of the candidacy and/or future employment and legal liability; candidates sign an integrity agreement at the start of hands-on coding exercises, sign an interview agreement in CodeSignal sessions, and share their full screen in virtual hands-on coding rounds."
     family: integrity
-    chapters: []
+    chapters: [interview-loops/02-rules-of-the-round]
     evidence:
       - url: https://interviewresources.perplexity.ai/
         excerpt: "it will almost certainly be caught, with consequences including termination of your candidacy and/or future employment alongside various flavors of legal liability"
@@ -715,7 +715,7 @@ claims:
   - id: claim_pol_sierra_ai_native_onsite
     text: "In a 2026-04-22 post, Sierra says it removed its coding and algorithms interviews and replaced them with an AI-native onsite: in one stage the interviewer steps out while the candidate builds for 2 hours with AI tooling and frameworks of their choice, and in a review stage the candidate demos the result while interviewers review the code to understand the candidate's technical judgment and dig into how the candidate used AI."
     family: agentic-round policy
-    chapters: []
+    chapters: [interview-loops/05-take-home-and-defense]
     evidence:
       - url: https://sierra.ai/blog/the-ai-native-interview
         excerpt: "April 22, 2026"
@@ -750,7 +750,7 @@ claims:
   - id: claim_pol_sierra_screen_and_debugging
     text: "Sierra's 2026-04-22 post says its coding phone screen had required candidates to write code without AI and was replaced with a system design interview, and that it is piloting a debugging interview whose level of AI use is still to be decided because new models can zero-shot many fixes."
     family: policy agentic-round ai-free
-    chapters: []
+    chapters: [interview-loops/04-the-ai-free-round]
     evidence:
       - url: https://sierra.ai/blog/the-ai-native-interview
         excerpt: "Our coding phone screen still required candidates to write code without AI into an online editor."
@@ -775,7 +775,7 @@ claims:
   - id: claim_pol_sierra_calibration
     text: "Sierra's 2026-04-22 post says it shares evaluation criteria and advice with candidates ahead of the AI-native onsite, uses evaluation criteria that are agnostic to what the candidate builds, and runs these interviews in pairs to improve calibration."
     family: agentic-round
-    chapters: []
+    chapters: [interview-loops/05-take-home-and-defense]
     evidence:
       - url: https://sierra.ai/blog/the-ai-native-interview
         excerpt: "To set expectations, we share evaluation criteria and advice ahead of time."
@@ -791,7 +791,7 @@ claims:
   - id: claim_pol_gitlab_stages
     text: "GitLab's candidate AI page (undated; as of 2026-12-07, accessed) says take-home research may use AI if cited and answered in the candidate's own words; transparent AI use is welcome in technical assessments if the candidate can explain prompts and decisions; interviews should be done without reading AI-produced answers; candidates should disclose AI use and the tools used; and misrepresentation may result in disqualification."
     family: policy take-home integrity
-    chapters: []
+    chapters: [interview-loops/02-rules-of-the-round, interview-loops/05-take-home-and-defense]
     evidence:
       - url: https://about.gitlab.com/jobs/ai-interview-process/
         excerpt: "You&#39;re welcome to research using AI, but you must cite them and provide answers in your own words that reflect your original synthesis and perspective."
@@ -831,7 +831,7 @@ claims:
   - id: claim_pol_newrelic_stages
     text: "New Relic's interview-process page (undated; as of 2026-12-07, accessed) allows AI on take-homes as on the job unless the assignment prohibits it; allows AI in live assessments only when the interviewer or recruiter permits it for that exercise, telling candidates in the calendar invite or during the session; asks candidates in doubt to disclose real-time AI use; and prohibits generating answers or code with AI in a live interview unless permitted, and candidates' own AI recording or transcription tools."
     family: policy take-home integrity
-    chapters: []
+    chapters: [interview-loops/02-rules-of-the-round]
     evidence:
       - url: https://newrelic.com/about/interview-process
         excerpt: "Take-home assignments:</strong><span> You can use AI in the same way you would on the job (e.g., brainstorming, debugging, outlining), provided the specific assignment instructions do not prohibit it."
@@ -871,7 +871,7 @@ claims:
   - id: claim_pol_redhat_stages
     text: "Red Hat's guidance for job candidates (undated; as of 2026-12-07, accessed) says no AI tools are acceptable in business or panel interviews; that some teams allow AI-assisted tooling in technical interviews, so candidates should check with the interviewer and disclose the tool and how it is assisting upfront; and that using such tooling without confirming it is permitted is not acceptable."
     family: policy ai-free
-    chapters: []
+    chapters: [interview-loops/02-rules-of-the-round]
     evidence:
       - url: https://www.redhat.com/en/jobs/ai-usage-guidelines
         excerpt: "no AI tools or solutions are considered acceptable for use during this stage."
@@ -906,7 +906,7 @@ claims:
   - id: claim_pol_sonar_stages
     text: "Sonar's AI guidelines for interviewing (undated; as of 2026-12-07, accessed) set rules per stage: AI is prohibited in pre-screen coding tests; not allowed in the hiring-manager interview, which includes technical and coding questions; encouraged in the technical interview, where Sonar looks at how the candidate validates and controls the AI's output; and not allowed during the cross-functional and final interviews."
     family: policy ai-free agentic-round
-    chapters: []
+    chapters: [interview-loops/00-why-the-loop-changed, interview-loops/04-the-ai-free-round]
     evidence:
       - url: https://www.sonarsource.com/legal/ai-use-guidelines-for-interviewing/
         excerpt: "However, it is <strong>prohibited for any coding tests</strong>. We want to see your raw technical skills."
@@ -951,7 +951,7 @@ claims:
   - id: claim_pol_sonar_ai_free_reason_and_take_home
     text: "Sonar's guidelines (as of 2026-12-07, accessed) say it may hold a coding interview with a very simple problem and no AI to test whether people can do basic coding on their own; that using AI as a thought partner on a take-home is fine but submitting output the candidate cannot speak to is not, because the work will be discussed in depth; and that real-time AI voice tools or earpieces in a live interview are not acceptable."
     family: ai-free take-home integrity
-    chapters: []
+    chapters: [interview-loops/04-the-ai-free-round, interview-loops/05-take-home-and-defense]
     evidence:
       - url: https://www.sonarsource.com/legal/ai-use-guidelines-for-interviewing/
         excerpt: "we’ll have a coding interview with a very simple problem where AI will not be allowed to test if people can do basic coding on their own"
@@ -971,7 +971,7 @@ claims:
   - id: claim_pol_mercury_stages
     text: "Mercury's guidelines for AI use in interviews (undated; as of 2026-12-07, accessed) say AI is not permitted in interviews unless explicitly stated and confirmed by the recruiter, with a few select interviews where it may be; that drafting or generating take-home content with AI is not permitted unless the recruiter approves, while polishing is, provided the candidate can speak to everything in a live review; and that Mercury may remove candidates who use AI outside the guidelines."
     family: policy take-home integrity
-    chapters: []
+    chapters: [interview-loops/05-take-home-and-defense]
     evidence:
       - url: https://mercury.com/jobs/ai-usage-guidelines
         excerpt: "during your interviews at Mercury is not permitted unless explicitly stated and confirmed by your recruiter."
@@ -1026,7 +1026,7 @@ claims:
   - id: claim_pol_snowflake_no_ai
     text: "A Snowflake careers-blog post (2026-01-20) says candidates may not use AI for written assessments, take-home projects or technical exercises, that coding interviews are done without any coding or AI assistants, and that one coding interview is held in person to help verify that the work reflects the candidate's own abilities."
     family: ai-free take-home integrity
-    chapters: []
+    chapters: [interview-loops/04-the-ai-free-round]
     evidence:
       - url: https://careers.snowflake.com/us/en/blogarticle/ai-cheat-sheet-how-and-when-to-use-ai-in-your-snowflake-interview
         excerpt: "20-Jan-2026"
@@ -1106,7 +1106,7 @@ claims:
   - id: claim_pol_wayfair_consequence
     text: "Wayfair's candidate AI policy (as of 2026-12-07, accessed) says that if AI is used beyond its guidelines it may disqualify the application and/or contact the candidate's references to confirm qualifications and experience."
     family: integrity
-    chapters: []
+    chapters: [interview-loops/02-rules-of-the-round]
     evidence:
       - url: https://www.aboutwayfair.com/ai-guidelines
         excerpt: "we may disqualify your application and/or to reach out to your references to confirm your qualifications and experience"
@@ -1187,7 +1187,7 @@ claims:
   - id: claim_pol_cerebras_designated_rounds
     text: "In a 2026-07-09 post, Cerebras says candidates are told in advance that AI is allowed and expected in its designated AI-assisted coding rounds, so that no candidate quietly uses tools while others assume they cannot; that it does not score a particular prompting formula; that its signals include whether candidates inspect generated code rather than trust it and can explain, change and debug the result; that verification has become one of the strongest signals; and that system design and behavioral interviews continue."
     family: agentic-round policy
-    chapters: []
+    chapters: [interview-loops/03-agentic-coding-round]
     evidence:
       - url: https://www.cerebras.ai/blog/hiring-engineers-for-an-ai-native-world
         excerpt: "Jul 09 2026"
@@ -1232,7 +1232,7 @@ claims:
   - id: claim_pol_cerebras_question_design
     text: "Cerebras's 2026-07-09 post says that if a problem can be completed by pasting the prompt into a tool and accepting the first response, it is probably not measuring what Cerebras cares about."
     family: agentic-round
-    chapters: []
+    chapters: [interview-loops/03-agentic-coding-round]
     evidence:
       - url: https://www.cerebras.ai/blog/hiring-engineers-for-an-ai-native-world
         excerpt: "If a problem can be completed by pasting the prompt into a tool and accepting the first response, the problem is probably not measuring what we care about."
@@ -1242,7 +1242,7 @@ claims:
   - id: claim_pol_elicit_ai_free_rounds
     text: "In a 2026-03-30 post, Elicit says it explicitly asks candidates not to use AI in some interviews: values and culture (a human conversation about motivation and communication), product sense, system design (based on past experience, so not a fit for AI help) and some basic coding tasks that check baseline language fluency, and it expects values and culture to stay AI-free the longest; the interviews where it wants AI are deeper technical sessions."
     family: ai-free policy
-    chapters: []
+    chapters: [interview-loops/00-why-the-loop-changed]
     evidence:
       - url: https://elicit.com/blog/engineering-interviews-in-the-era-of-agents
         excerpt: "Mar 30, 2026"
@@ -1297,7 +1297,7 @@ claims:
   - id: claim_pol_elicit_agentic_criteria
     text: "Elicit's 2026-03-30 post lists among the attributes its AI-using interviews assess steering rather than just prompting, a workflow that runs multiple agents concurrently with a method to track them, and code quality, calling unreviewed generated code a red flag."
     family: agentic-round
-    chapters: []
+    chapters: [interview-loops/03-agentic-coding-round]
     evidence:
       - url: https://elicit.com/blog/engineering-interviews-in-the-era-of-agents
         excerpt: "Are you thinking about the how and why of the work, or just feeding the spec to an agent and hoping for the best?"
@@ -1317,7 +1317,7 @@ claims:
   - id: claim_pol_elicit_take_home_treadmill
     text: "The author of Elicit's 2026-03-30 post writes that a take-home challenge they created the previous year was basically one-shot by a newly released model."
     family: take-home
-    chapters: []
+    chapters: [interview-loops/05-take-home-and-defense]
     evidence:
       - url: https://elicit.com/blog/engineering-interviews-in-the-era-of-agents
         excerpt: "I created a new take-home challenge last year, only for Opus 4.5 to be released and basically one-shot it."
@@ -1327,7 +1327,7 @@ claims:
   - id: claim_pol_applied_intuition_loop
     text: "In a 2026-07-22 post, Applied Intuition says it kept a 45-minute technical phone screen with no AI, because engineers remain responsible for every line in its codebase, and changed its onsite to a 45-minute system design question followed by two hours to build a prototype with any AI model and framework and a demo to a panel of engineers; it trialled the format in over 30 onsite interviews."
     family: ai-free agentic-round policy
-    chapters: []
+    chapters: [interview-loops/02-rules-of-the-round, interview-loops/04-the-ai-free-round]
     evidence:
       - url: https://www.appliedintuition.com/engineering-blog/hiring-engineers-age-of-agents
         excerpt: "July 22, 2026"
@@ -1367,7 +1367,7 @@ claims:
   - id: claim_pol_applied_intuition_signal_split
     text: "Applied Intuition's 2026-07-22 post says that in interviewer ratings of the new onsite, the one signal that scored significantly lower was code elegance and design, which it intends to keep evaluating in the no-AI phone screen."
     family: ai-free
-    chapters: []
+    chapters: [interview-loops/04-the-ai-free-round]
     evidence:
       - url: https://www.appliedintuition.com/engineering-blog/hiring-engineers-age-of-agents
         excerpt: "Unsurprisingly, the one signal that scored significantly lower was code elegance and design, which is what we intend to continue evaluating with the phone screen."
@@ -1427,7 +1427,7 @@ claims:
   - id: claim_pol_canva_interviewer_guide
     text: "In a 2025-10-20 post, a Canva interviewer names AI collaboration effectiveness as one of three areas assessed in its AI-assisted interviews, asks candidates to say what they think before getting help from AI when the interviewer asks a question, and asks them to be ready to discuss their solution holistically at the end."
     family: agentic-round
-    chapters: []
+    chapters: [interview-loops/03-agentic-coding-round]
     evidence:
       - url: https://www.canva.dev/blog/engineering/ai-interview-success/
         excerpt: "Oct 20, 2025"
@@ -1462,7 +1462,7 @@ claims:
   - id: claim_pol_jane_street_campus_trial
     text: "In a 2026-11-02 post, Jane Street says it began trialing new interview kinds in its onsites for campus candidates that summer, including verifying the quality, structure and intention of code and using LLMs to produce code; that most rounds remain traditional coding interviews without LLM assistance; that not every onsite includes the new rounds and candidates get a heads-up; and that candidates do not need a worked-out methodology for working with agents."
     family: policy ai-free agentic-round
-    chapters: []
+    chapters: [interview-loops/04-the-ai-free-round]
     evidence:
       - url: https://blog.janestreet.com/software-engineering-interviews-are-changing-a-little/
         excerpt: "Nov 02, 2026"
@@ -1560,7 +1560,7 @@ claims:
   - id: claim_plat_codility_interviewer_shares_terminal
     text: "Codility's 2026-11-04 update says that in its Interview product the interviewer and the candidate share the same live terminal, so the interviewer sees each prompt and answer as it happens, and that hidden instructions the interviewer gives the coding agent can ask it to slip in a bug, to see who reviews the code."
     family: platform agentic-round
-    chapters: []
+    chapters: [interview-loops/03-agentic-coding-round]
     evidence:
       - url: https://www.codility.com/lab/product-updates/claude-code-codex-ai-skills-nov-2026-update/
         excerpt: "November 4, 2026"
@@ -1577,7 +1577,7 @@ claims:
   - id: claim_plat_codility_ai_skills_evidence
     text: "Codility's 2026-11-04 update says its task reports now carry an AI skills section covering five AI skills (Context Engineering, AI Iteration, AI Output Validation, AI Task Delegation and AI Failure Modes), each backed by quotes from the candidate's own prompts that must match the transcript word for word, and that this evidence informs the review and never changes the score. Its 2026-12-03 update says AI skills evidence has been live for every account since 2026-11-06."
     family: platform
-    chapters: []
+    chapters: [interview-loops/03-agentic-coding-round]
     evidence:
       - url: https://www.codility.com/lab/product-updates/claude-code-codex-ai-skills-nov-2026-update/
         excerpt: "November 4, 2026"
@@ -1662,7 +1662,7 @@ claims:
   - id: claim_plat_codility_agentic_interview_record
     text: "Codility's agentic coding interviews page (accessed 2026-12-07) says candidates and interviewers share one VS Code environment with Claude Code or Codex in the terminal, that every prompt, command and code change is kept for replay, and that a human interviewer runs the session and scores against the rubric; the AI skills the report shows do not change any score."
     family: platform agentic-round
-    chapters: []
+    chapters: [interview-loops/03-agentic-coding-round]
     evidence:
       - url: https://www.codility.com/engineering-skills/agentic-coding-interviews/
         excerpt: "Candidates and interviewers share one VS Code environment with Claude Code or Codex in the terminal. You keep every prompt, command and code change."
@@ -1698,7 +1698,7 @@ claims:
   - id: claim_plat_codility_posture_question
     text: "In a Codility Lab article (published 2026-09-11, last updated 2026-12-03), Codility's head of product marketing writes that with AI off an assessment asks whether the candidate has the unassisted skill the role needs, and with AI on it asks whether they can direct the tool well, chosen per task."
     family: platform ai-free
-    chapters: []
+    chapters: [interview-loops/04-the-ai-free-round]
     evidence:
       - url: https://www.codility.com/lab/detecting-ai-use-wrong-question/
         excerpt: "Published September 11, 2026"
@@ -1719,7 +1719,7 @@ claims:
   - id: claim_plat_codility_integrity_signals
     text: "Codility's integrity page (accessed 2026-12-07) lists the signals it gives reviewers, depending on assessment type and configuration: identity verification (a photo ID matched to the person taking the assessment), proctoring (snapshots or a recording in Screen, a recording and transcript in Interview), behavioral signals (browser absence, tab switching, paste volume and typing patterns), a flag, where enabled, for an external AI agent controlling the assessment, and a similarity check against other submissions and solutions found online."
     family: integrity
-    chapters: []
+    chapters: [interview-loops/02-rules-of-the-round]
     evidence:
       - url: https://www.codility.com/why-codility/integrity/
         excerpt: "Identity verification.</strong> Photo ID matched to the person taking the assessment"
@@ -1749,7 +1749,7 @@ claims:
   - id: claim_plat_codility_no_automatic_rejection
     text: "Codility says (integrity page, accessed 2026-12-07) its reports show a deterministic integrity risk rating of None, Low, Moderate or High, that it never rejects candidates automatically and no single signal proves misconduct, and that when outside tool use is flagged a reviewer assesses the evidence against the assessment rules, which define permitted AI use and are shown before the candidate starts."
     family: integrity
-    chapters: []
+    chapters: [interview-loops/02-rules-of-the-round]
     evidence:
       - url: https://www.codility.com/why-codility/integrity/
         excerpt: "Assessment reports show an integrity risk rating: None, Low, Moderate or High. The rating is deterministic, so the same signals always produce the same rating."
@@ -1810,7 +1810,7 @@ claims:
   - id: claim_plat_codility_proctoring_notice_retention
     text: "Codility says (integrity page, accessed 2026-12-07) it records candidates only when the hiring team enables proctoring for that assessment, that candidates are told before they begin, and that proctoring recordings are retained for 30 days."
     family: integrity
-    chapters: []
+    chapters: [interview-loops/02-rules-of-the-round]
     evidence:
       - url: https://www.codility.com/why-codility/integrity/
         excerpt: "Only when the hiring team enables proctoring for that assessment, and candidates are told before they begin."
@@ -1825,7 +1825,7 @@ claims:
   - id: claim_plat_codility_candidate_ai_rules
     text: "Codility's page for candidates (accessed 2026-12-07) says the intro page explains the rules, including whether the candidate can use AI, before the timer starts; that some tasks allow the AI Assistant and some do not; that when AI is allowed every prompt and response is saved for the hiring team to review; and that the hiring team makes the hiring decision."
     family: platform policy
-    chapters: []
+    chapters: [interview-loops/00-why-the-loop-changed, interview-loops/04-the-ai-free-round]
     evidence:
       - url: https://www.codility.com/candidates/
         excerpt: "The intro page explains the tasks and the rules, including whether you can use AI, before the timer starts."
@@ -1855,7 +1855,7 @@ claims:
   - id: claim_plat_codility_not_ai_interviewer
     text: "Codility's AI information page (accessed 2026-12-07) says Codility is not an AI interviewer or a tool that makes hiring decisions automatically: its scoring is deterministic, a person is accountable for every decision, and no AI or machine learning makes hiring decisions."
     family: ai-interviewer platform
-    chapters: []
+    chapters: [interview-loops/06-ai-conducted-interviews]
     evidence:
       - url: https://www.codility.com/ai-info/
         excerpt: "An AI interviewer, or a tool that makes hiring decisions automatically</td><td style=\"padding:1rem 1.25rem;vertical-align:top\">Scoring is deterministic, and a person is accountable for every decision. No AI or machine learning makes hiring decisions"
@@ -1864,7 +1864,7 @@ claims:
   - id: claim_plat_coderpad_ai_assist_interview
     text: "CoderPad's Interview documentation (accessed 2026-12-07) says AI Assist is available on all pads by default and interviewers can switch it on or off per pad, that all pad users' prompts and AI output are saved for review in playback, that a Private AI Assist mode the candidate cannot see helps the interviewer analyse candidate code and generate follow-up questions, and that Claude Code and Codex are available only on Enterprise plans."
     family: platform
-    chapters: []
+    chapters: [interview-loops/03-agentic-coding-round]
     evidence:
       - url: https://coderpad.io/resources/docs/interview/pads/interview-ai-assist/
         excerpt: "AI Assist is available on all pads by default</strong> — no org-wide setting is required to use it."
@@ -1965,7 +1965,7 @@ claims:
   - id: claim_plat_coderpad_interview_integrity_guidance
     text: "CoderPad's guidance on cheating in live interviews (last updated 2026-10-16) says the platform alerts interviewers when a candidate pastes code from an external source or leaves the IDE, tells interviewers to treat alerts as prompts for clarification rather than immediate disqualification, and recommends enabling AI Assist so all AI use is visible in the platform, with candidates told to keep AI use within the AI Assist tab and to be ready to explain, critique and adapt AI-generated output."
     family: integrity policy
-    chapters: []
+    chapters: [interview-loops/02-rules-of-the-round]
     evidence:
       - url: https://coderpad.io/resources/docs/cheating-prevention-in-interview/
         excerpt: "Last updated on <time datetime=\"2026-10-16T00:00:00\">October 16, 2026"
@@ -2002,7 +2002,7 @@ claims:
   - id: claim_plat_coderpad_multifile_design
     text: "CoderPad's guidance on cheating in live interviews (last updated 2026-10-16) tells interviewers to use a multi-file project rather than a single-file pad, giving CoderPad's view that large language models perform significantly worse when they must reason across multiple interdependent files, and to introduce follow-up changes mid-solution."
     family: integrity design-eval-debug
-    chapters: []
+    chapters: [interview-loops/09-debug-the-llm-app-round]
     evidence:
       - url: https://coderpad.io/resources/docs/cheating-prevention-in-interview/
         excerpt: "Last updated on <time datetime=\"2026-10-16T00:00:00\">October 16, 2026"
@@ -2094,7 +2094,7 @@ claims:
   - id: claim_plat_coderpad_candidate_ask_interviewer
     text: "CoderPad's preparation guide for Interview candidates (last updated 2026-10-16) says that if the interviewer turns it on, the candidate has access to ChatGPT under the AI Assist tab, and tells candidates to consult the interviewer about what is and is not acceptable use."
     family: platform policy
-    chapters: []
+    chapters: [interview-loops/02-rules-of-the-round]
     evidence:
       - url: https://coderpad.io/resources/docs/for-candidates/interview-preparation-guide/
         excerpt: "Last updated on <time datetime=\"2026-10-16T00:00:00\">October 16, 2026"
@@ -2107,7 +2107,7 @@ claims:
   - id: claim_plat_coderpad_qualify_ai_scored_prescreen
     text: "CoderPad says (Qualify page, accessed 2026-12-07) Qualify is a one-way video pre-screen whose AI scores each answer against the hiring team's criteria and sorts candidates into Qualified, Review and Screen out; no candidate in Screen out is rejected until a recruiter signs off, and pasted answers, time outside the pre-screen, unusually fast answers and new locations or devices are flagged for a recruiter to decide."
     family: ai-interviewer integrity
-    chapters: []
+    chapters: [interview-loops/06-ai-conducted-interviews]
     evidence:
       - url: https://coderpad.io/platform/qualify/
         excerpt: "Yes, CoderPad Qualify uses the one-way video interview format"
@@ -2137,7 +2137,7 @@ claims:
   - id: claim_plat_hackerrank_chakra_what
     text: "HackerRank describes Chakra (page last updated December 2026) as an agentic interviewer that spins up a canvas with a real-world problem, observes how candidates work, asks follow-up questions on their work, and evaluates judgment, critical thinking and AI fluency; HackerRank says it scores candidates on what they say and on the hands-on work, with per-competency scores backed by proof from transcripts and work."
     family: ai-interviewer platform
-    chapters: []
+    chapters: [interview-loops/06-ai-conducted-interviews]
     evidence:
       - url: https://www.hackerrank.com/chakra
         excerpt: "Last updated: <time datetime=\"2026-12-07\" data-astro-cid-7ctyvcv6>December 2026"
@@ -2165,7 +2165,7 @@ claims:
   - id: claim_plat_hackerrank_chakra_fairness_claims
     text: "HackerRank says (Chakra page, last updated December 2026) it checks Chakra's scores against human expert annotation before using a scoring model, and conducts frequent bias analyses with third-party auditors, which it describes as in compliance with New York City's bias audit law (Local Law 144). These are HackerRank's own statements."
     family: ai-interviewer
-    chapters: []
+    chapters: [interview-loops/06-ai-conducted-interviews]
     evidence:
       - url: https://www.hackerrank.com/chakra
         excerpt: "Last updated: <time datetime=\"2026-12-07\" data-astro-cid-7ctyvcv6>December 2026"
@@ -2184,7 +2184,7 @@ claims:
   - id: claim_plat_hackerrank_chakra_flags
     text: "HackerRank's Chakra page (last updated December 2026) says integrity is about following the rules rather than whether a candidate uses AI, and that Chakra flags suspicious behavior such as using unauthorized apps or taking help from an external device or another person."
     family: integrity ai-interviewer
-    chapters: []
+    chapters: [interview-loops/06-ai-conducted-interviews]
     evidence:
       - url: https://www.hackerrank.com/chakra
         excerpt: "Last updated: <time datetime=\"2026-12-07\" data-astro-cid-7ctyvcv6>December 2026"
@@ -2205,7 +2205,7 @@ claims:
   - id: claim_plat_techcrunch_chakra_ga
     text: "TechCrunch reported on 2026-10-05 (secondary) that HackerRank was making its AI interviewer Chakra generally available after about six months in beta, that HackerRank says it had conducted more than 500,000 interviews during testing, and that a Chakra candidate works on a task involving a real-world code repository in a canvas that includes an AI assistant while Chakra asks follow-up questions."
     family: ai-interviewer platform
-    chapters: []
+    chapters: [interview-loops/06-ai-conducted-interviews]
     evidence:
       - url: https://techcrunch.com/2026/10/05/hackerranks-ai-interviewer-offers-a-glimpse-into-what-job-interviews-could-become/
         excerpt: "After around six months in beta, HackerRank is making Chakra generally available to its customers on Monday."
@@ -2226,7 +2226,7 @@ claims:
   - id: claim_plat_techcrunch_chakra_ceo_claims
     text: "TechCrunch reported on 2026-10-05 (secondary) that HackerRank's CEO said a Chakra interview combines what had been three rounds (recruiter screen, take-home assessment and follow-up interview with an engineer), that Chakra is designed to score candidates rather than make the final hiring decision, and that suspicious-activity flags were 70% to 80% lower in Chakra interviews than in comparable traditional HackerRank assessments, varying with geography and seniority. These are the CEO's statements as reported."
     family: ai-interviewer integrity
-    chapters: []
+    chapters: [interview-loops/06-ai-conducted-interviews]
     evidence:
       - url: https://techcrunch.com/2026/10/05/hackerranks-ai-interviewer-offers-a-glimpse-into-what-job-interviews-could-become/
         excerpt: "What previously involved three separate rounds, comprising a recruiter screen, take-home assessment, and follow-up interview with an engineer, is now combined into a single Chakra interview, he said."
@@ -2273,7 +2273,7 @@ claims:
   - id: claim_plat_hackerrank_proctor_mode
     text: "HackerRank's Proctor Mode documentation (accessed 2026-12-07) says candidates must review and acknowledge a list of prohibited actions and give consent, and grant webcam and screen-sharing access with a single monitor, before the test; during it, the mode flags actions such as exiting full screen, switching tabs, a missing face or multiple faces, phones or tablets in the webcam feed and new monitors, and copy-paste is disabled; afterwards it produces an integrity report with a session replay."
     family: integrity
-    chapters: []
+    chapters: [interview-loops/02-rules-of-the-round]
     evidence:
       - url: https://hackerrank-knowledge-base.help.usepylon.com/articles/5663779659-proctor-mode
         excerpt: "Consent and test rules:</strong> Candidates review and acknowledge a list of prohibited actions, such as switching tabs or using external tools, and must give consent to proceed."
@@ -2357,7 +2357,7 @@ claims:
   - id: claim_plat_karat_candidate_rules
     text: "Karat's NextGen candidate guide (updated 2026-05-27) says the interview is a live 1:1 session with a Karat Interview Engineer, on camera and screen-sharing throughout, with about 50 minutes of project-based problems in a multi-file codebase; candidates are expected to use the integrated AI assistant, may not use outside resources or AI tools outside the interview environment, are not expected to complete every question, and the employer decides next steps."
     family: platform policy agentic-round
-    chapters: []
+    chapters: [interview-loops/03-agentic-coding-round]
     evidence:
       - url: https://customer-operations.zendesk.com/api/v2/help_center/en-us/articles/40486716461079.json
         excerpt: "\"updated_at\":\"2026-05-27T19:44:20Z\""
@@ -2492,7 +2492,7 @@ claims:
   - id: claim_plat_codesignal_ai_interviewer
     text: "CodeSignal's AI Interviewer page (accessed 2026-12-07) says an AI agent runs a short structured interview, typically 15 minutes, probes with follow-up questions when answers are thin, and produces a report with an overall score and a transcript with rationale, and that humans review the results and make the decision."
     family: ai-interviewer
-    chapters: []
+    chapters: [interview-loops/06-ai-conducted-interviews]
     evidence:
       - url: https://codesignal.com/ai-interviewer/
         excerpt: "If answers are thin, it probes and asks follow up questions based on your criteria."
@@ -2539,7 +2539,7 @@ claims:
   - id: claim_plat_hirevue_ai_interviewer
     text: "HireVue's AI Interviewer page (accessed 2026-12-07) says AI agents ask and record candidate responses, including probing follow-up questions, that AI evaluates each response against role-specific criteria and explains why, and that recruiters decide next steps; it lists accommodation requests, AI opt-out, consent options and equivalent non-AI pathways among its features."
     family: ai-interviewer
-    chapters: []
+    chapters: [interview-loops/06-ai-conducted-interviews]
     evidence:
       - url: https://www.hirevue.com/solutions/ai-interviewer
         excerpt: "AI agents ask and record candidate responses, including probing follow-up questions, in a natural two-way conversation."
@@ -2568,7 +2568,7 @@ claims:
   - id: claim_plat_mercor_ai_interview
     text: "Mercor's candidate documentation (accessed 2026-12-07) says Mercor uses an AI interviewer to ask role-specific questions, generate a transcript of the candidate's responses and evaluate performance for the listing, in interviews of about 20 minutes; candidates may retake up to three times and hiring managers can see the retake count; its policy asks candidates not to use large language models to compose their responses."
     family: ai-interviewer
-    chapters: []
+    chapters: [interview-loops/06-ai-conducted-interviews]
     evidence:
       - url: https://talent.docs.mercor.com/support/ai-interview
         excerpt: "Mercor employs an AI interviewer to pose role-specific questions, generate a transcript of your responses, and evaluate your performance for the listing."
@@ -2593,7 +2593,7 @@ claims:
   - id: claim_plat_micro1_zara
     text: "micro1's interview guide (accessed 2026-12-07) says every micro1 candidate goes through an AI-powered conversational interview with its AI recruiter, Zara, with open-ended technical and scenario-based questions, and gets a real-time result on whether they meet micro1's certification criteria."
     family: ai-interviewer
-    chapters: []
+    chapters: [interview-loops/06-ai-conducted-interviews]
     evidence:
       - url: https://www.micro1.ai/ai-interview-guide
         excerpt: "At micro1, every candidate goes through an AI-powered interview designed to assess real-world skills in a fair, fast, and structured way."
@@ -2618,7 +2618,7 @@ claims:
   - id: claim_plat_illinois_video_interview_consent
     text: "Illinois's Artificial Intelligence Video Interview Act (820 ILCS 42, effective 2020-01-01) requires an employer that asks applicants to record video interviews and uses AI analysis of them, when considering applicants for positions based in Illinois, to notify each applicant before the interview that AI may be used, explain how the AI works and what general types of characteristics it uses, and obtain consent; an employer may not use AI to evaluate applicants who have not consented."
     family: ai-interviewer integrity
-    chapters: []
+    chapters: [interview-loops/06-ai-conducted-interviews]
     evidence:
       - url: https://www.ilga.gov/Legislation/ILCS/Articles?ActID=4015&ChapterID=68
         excerpt: "An employer that asks applicants to record video interviews and  uses an artificial intelligence analysis of the applicant-submitted videos shall do all of the following when considering applicants for positions based in Illinois before asking applicants to submit video interviews:"
@@ -2656,7 +2656,7 @@ claims:
   - id: claim_plat_illinois_video_sharing_deletion
     text: "Illinois's Artificial Intelligence Video Interview Act limits sharing of applicant videos to persons whose expertise or technology is needed to evaluate the applicant, and requires the employer, on the applicant's request, to delete the interviews within 30 days and instruct anyone who received copies to delete them too."
     family: ai-interviewer
-    chapters: []
+    chapters: [interview-loops/06-ai-conducted-interviews]
     evidence:
       - url: https://www.ilga.gov/Legislation/ILCS/Articles?ActID=4015&ChapterID=68
         excerpt: "An employer may not share applicant videos, except with persons whose expertise or technology is necessary in order to evaluate an applicant's fitness for a position."
@@ -2669,7 +2669,7 @@ claims:
   - id: claim_plat_illinois_video_demographics
     text: "Since 2022-01-01, Illinois's Artificial Intelligence Video Interview Act requires an employer that relies solely on AI analysis of a video interview to decide who gets an in-person interview to collect the race and ethnicity of applicants who are and are not offered one, and of those hired, and report them annually to the state Department of Commerce and Economic Opportunity, which reports each year whether the data discloses racial bias."
     family: ai-interviewer
-    chapters: []
+    chapters: [interview-loops/06-ai-conducted-interviews]
     evidence:
       - url: https://www.ilga.gov/Legislation/ILCS/Articles?ActID=4015&ChapterID=68
         excerpt: "An employer that relies solely upon an artificial intelligence analysis of a video interview to determine whether an applicant will be selected for an in-person interview must collect and report the following demographic data:"
@@ -2694,7 +2694,7 @@ claims:
   - id: claim_plat_illinois_ihra_ai_notice
     text: "Section 2-102(L) of the Illinois Human Rights Act (775 ILCS 5/2-102), added by Public Act 103-804 effective 2026-01-01, makes it a civil rights violation for an employer, with respect to recruitment, hiring and other employment decisions, to use artificial intelligence that has the effect of subjecting employees to discrimination on the basis of protected classes, or to use zip codes as a proxy for them, and to fail to notify an employee that it is using AI for those purposes; the section leaves the circumstances, timing and means of notice to rules the Department is to adopt. The text says 'employee'; who that covers is set by the Act's definitions, not quoted here."
     family: ai-interviewer
-    chapters: []
+    chapters: [interview-loops/06-ai-conducted-interviews]
     evidence:
       - url: https://www.ilga.gov/Documents/legislation/ilcs/documents/077500050K2-102.htm
         excerpt: "(L) Use of artificial intelligence."
@@ -2729,7 +2729,7 @@ claims:
   - id: claim_plat_nyc_ll144_rule
     text: "New York City's Department of Consumer and Worker Protection says Local Law 144 of 2021 prohibits employers and employment agencies from using an automated employment decision tool (AEDT) unless the tool has had a bias audit within one year of its use, information about the audit is publicly available, and required notices have been given to employees or job candidates; DCWP began enforcing it on 2023-07-05."
     family: ai-interviewer
-    chapters: []
+    chapters: [interview-loops/06-ai-conducted-interviews]
     evidence:
       - url: https://www.nyc.gov/site/dca/about/automated-employment-decision-tools.page
         excerpt: "Local Law 144 of 2021 regarding automated employment decision tools (&ldquo;AEDT&rdquo;) prohibits employers and employment agencies from using an automated employment decision tool unless the tool has been subject to a bias audit within one year of the use of the tool, information about the bias audit is publicly available, and certain notices have been provided to employees or job candidates."
@@ -2742,7 +2742,7 @@ claims:
   - id: claim_plat_nyc_ll144_aedt_scope
     text: "DCWP's FAQ on Local Law 144 (dated 2023-06-29) defines an AEDT as a computer-based tool that uses machine learning, statistical modeling, data analytics or AI, helps employers make employment decisions, and substantially assists or replaces discretionary decision-making; it says 'employment decision' includes screening at any point in the hiring or promotion process, and that the law applies to AEDT use 'in the city', meaning, among other cases, a job located at an office in New York City at least part time."
     family: ai-interviewer
-    chapters: []
+    chapters: [interview-loops/06-ai-conducted-interviews]
     evidence:
       - url: https://www.nyc.gov/assets/dca/downloads/pdf/about/DCWP-AEDT-FAQ.pdf
         excerpt: "06/29/2023"
@@ -2772,7 +2772,7 @@ claims:
   - id: claim_plat_nyc_ll144_notice
     text: "DCWP's FAQ on Local Law 144 (dated 2023-06-29) says employers and employment agencies must notify employees and job candidates who are New York City residents that they use an AEDT and which job qualifications or characteristics it will assess, include instructions to request a reasonable accommodation, and give the notice 10 business days before using the AEDT, in a job posting, by mail or email, or on the employment section of their website."
     family: ai-interviewer
-    chapters: []
+    chapters: [interview-loops/06-ai-conducted-interviews]
     evidence:
       - url: https://www.nyc.gov/assets/dca/downloads/pdf/about/DCWP-AEDT-FAQ.pdf
         excerpt: "Employers and employment agencies must notify employees and job candidates who are residents of\nNew York City that they are using an AEDT and the job qualifications or characteristics the AEDT will\nassess."
@@ -2793,7 +2793,7 @@ claims:
   - id: claim_plat_nyc_ll144_bias_audit
     text: "DCWP's FAQ on Local Law 144 (dated 2023-06-29) says a bias audit is an impartial evaluation by an independent auditor that includes impact ratios across sex, race/ethnicity and intersectional categories, that the law does not require any specific action based on the results, that a summary of the results must be made public, and that the employer or employment agency, not the vendor, is responsible for ensuring the audit was done."
     family: ai-interviewer
-    chapters: []
+    chapters: [interview-loops/06-ai-conducted-interviews]
     evidence:
       - url: https://www.nyc.gov/assets/dca/downloads/pdf/about/DCWP-AEDT-FAQ.pdf
         excerpt: "A bias audit is an impartial evaluation by an independent auditor."
@@ -2822,7 +2822,7 @@ claims:
   - id: claim_plat_eu_annex3_recruitment
     text: "The EU AI Act's Annex III lists as high-risk AI systems intended to be used for the recruitment or selection of natural persons, in particular to place targeted job advertisements, to analyse and filter job applications, and to evaluate candidates (Annex III as shown by the Commission's AI Act Service Desk, accessed 2026-12-07; the Service Desk's article pages say their text is based on the EUR-Lex consolidated version as at 2026-07-27)."
     family: ai-interviewer
-    chapters: []
+    chapters: [interview-loops/06-ai-conducted-interviews]
     evidence:
       - url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/annex-3
         excerpt: "AI systems intended to be used for the recruitment or selection of natural persons, in particular to place targeted job advertisements, to analyse and filter job applications, and to evaluate candidates;"
@@ -2835,7 +2835,7 @@ claims:
   - id: claim_plat_eu_high_risk_dates
     text: "As amended by the Digital Omnibus on AI, Article 113 of the EU AI Act applies its Chapter III Sections 1 to 3 (classification, the requirements for high-risk systems, and the obligations of providers and deployers) from 2027-12-02 for systems classified as high-risk under Annex III, while Chapters I and II, which include the prohibited practices, have applied from 2025-02-02 (text as shown by the Commission's AI Act Service Desk, based on the consolidated version as at 2026-07-27)."
     family: ai-interviewer
-    chapters: []
+    chapters: [interview-loops/06-ai-conducted-interviews]
     evidence:
       - url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-113
         excerpt: "The text displayed here is based on the </em><a class=\"Hyperlink SCXW35575263 BCX0\" href=\"https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727\" target=\"_blank\"><em>EUR-Lex consolidated version of the AI Act as at 27 July 2026</em></a><em>."
@@ -2872,7 +2872,7 @@ claims:
   - id: claim_plat_eu_deployer_inform
     text: "Article 26 of the EU AI Act requires employers deploying a high-risk AI system at the workplace to inform workers' representatives and the affected workers before using it, and requires deployers of Annex III high-risk systems that make or assist decisions about natural persons to inform those persons that they are subject to the system (Chapter III obligations, which apply to Annex III systems from 2027-12-02 under the amended Article 113)."
     family: ai-interviewer
-    chapters: []
+    chapters: [interview-loops/06-ai-conducted-interviews]
     evidence:
       - url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-26
         excerpt: "Before putting into service or using a high-risk AI system at the workplace, deployers who are employers shall inform workers’ representatives and the affected workers that they will be subject to the use of the high-risk AI system."
@@ -2889,7 +2889,7 @@ claims:
   - id: claim_plat_eu_emotion_recognition_ban
     text: "Article 5(1)(f) of the EU AI Act prohibits placing on the market, putting into service for this purpose, or using AI systems to infer the emotions of a natural person in the areas of workplace and education institutions, except for medical or safety reasons; Chapter II, which contains it, has applied since 2025-02-02. Whether a given recruitment use falls under 'workplace' is not settled by this text."
     family: ai-interviewer
-    chapters: []
+    chapters: [interview-loops/06-ai-conducted-interviews]
     evidence:
       - url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-5
         excerpt: "the placing on the market, the putting into service for this specific purpose, or the use of AI systems to infer emotions of a natural person in the areas of workplace and education institutions, except where the use of the AI system is intended to be put in place or into the market for medical or safety reasons;"
@@ -2902,7 +2902,7 @@ claims:
   - id: claim_plat_eu_right_to_explanation
     text: "Article 86(1) of the EU AI Act gives a person subject to a decision taken by a deployer on the basis of output from an Annex III high-risk AI system (other than those listed under its point 2), which produces legal effects or similarly significantly affects them in a way they consider adverse to their health, safety or fundamental rights, the right to obtain clear and meaningful explanations of the AI system's role in the decision and its main elements."
     family: ai-interviewer
-    chapters: []
+    chapters: [interview-loops/06-ai-conducted-interviews]
     evidence:
       - url: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-86
         excerpt: "Any affected person subject to a decision which is taken by the deployer on the basis of the output from a high-risk AI system listed in Annex III, with the exception of systems listed under point 2 thereof"
@@ -2922,7 +2922,7 @@ claims:
   - id: claim_surv_karat_ai_prohibited
     text: "In a 2026-01-07 post, Karat reports a survey of 400 engineering leaders across the U.S., India and China in which 62% of organizations still prohibit AI use in technical interviews; Karat's 2025-2026 AI Workforce Transformation Report states the same finding as 62% of leaders who don't allow candidates to use AI in interviews."
     family: survey policy
-    chapters: []
+    chapters: [interview-loops/04-the-ai-free-round]
     evidence:
       - url: https://karat.com/engineering-interview-trends-2026/
         excerpt: "We <a href=\"https://karat.com/resource/ai-workforce-transformation-report/\">surveyed 400 engineering leaders across the U.S., India, and China</a> to understand how organizations are addressing this shift."
@@ -2965,7 +2965,7 @@ claims:
   - id: claim_surv_karat_us_cohorts
     text: "Karat's 2025 highlights of the same survey sort U.S. organizations into three cohorts: 33% use live interviews and allow candidates to use AI tools ('Human + AI', which Karat defines as a live interviewer with an environment where candidates are allowed and expected to use AI tools), 45% use live interviews where AI use is prohibited ('Human-only'), and 22% use online code tests and take-home projects that do not include human interviewers ('Non-human')."
     family: survey take-home ai-free
-    chapters: []
+    chapters: [interview-loops/04-the-ai-free-round]
     evidence:
       - url: https://connect.karat.com/hubfs/2025-AI-Workforce-Transformation-Highlights.pdf
         excerpt: "Karat’s latest survey of 400 senior engineering leaders"
@@ -3029,7 +3029,7 @@ claims:
   - id: claim_surv_coderpad_ai_allowed
     text: "CoderPad's State of Tech Hiring 2026 report (about 650 participants globally, developers and recruiters; page last modified 2026-02-12) asked recruiters and hiring leaders 'is AI allowed during your interviews and assessments?': 34% ban AI entirely, 29% allow it with constraints and 17% broadly (46% in all), and 20% decide case by case."
     family: survey policy
-    chapters: []
+    chapters: [interview-loops/00-why-the-loop-changed, interview-loops/03-agentic-coding-round]
     evidence:
       - url: https://coderpad.io/survey-reports/coderpad-state-of-tech-hiring-2026/
         excerpt: "For the ninth consecutive year, CoderPad has surveyed the developer and recruiter communities"
@@ -3092,7 +3092,7 @@ claims:
   - id: claim_surv_coderpad_ai_signals
     text: "Asked 'If AI is allowed, which signals prove real skill?', the hiring leaders in CoderPad's State of Tech Hiring 2026 survey most often chose 'catches & fixes AI mistakes' (66%) and 'explains trade-offs and correctness' (56%)."
     family: survey agentic-round
-    chapters: []
+    chapters: [interview-loops/03-agentic-coding-round]
     evidence:
       - url: https://coderpad.io/survey-reports/coderpad-state-of-tech-hiring-2026/
         excerpt: "If AI is allowed, which signals prove real skill?"
@@ -3169,7 +3169,7 @@ claims:
   - id: claim_surv_coderpad_ai_roles
     text: "Asked 'Which AI-oriented roles are you hiring for in 2026?', CoderPad's State of Tech Hiring 2026 recruiters and hiring teams named AI platform engineer (40%), LLM apps engineer (22%) and evaluation engineer (7%); asked which positions they expect to struggle to recruit for in 2026, they most often named AI/machine learning specialist (26%)."
     family: survey role-map
-    chapters: []
+    chapters: [interview-loops/01-loop-map-by-role]
     evidence:
       - url: https://coderpad.io/survey-reports/coderpad-state-of-tech-hiring-2026/
         excerpt: "4. Recruiters &#038; Hiring Teams: Outlook for 2026"
@@ -3207,7 +3207,7 @@ claims:
   - id: claim_surv_greenhouse_us_63_sample
     text: "Greenhouse's 2026 Candidate AI Interview Report (news release dated 2026-05-01) surveyed 2,950 job seekers across the US, UK, Ireland, Germany and Australia, 1,200 of them in the US; nearly two-thirds of US job seekers (63%) say they have already experienced an AI interview. The release's findings reflect U.S. respondents unless noted."
     family: survey ai-interviewer
-    chapters: []
+    chapters: [interview-loops/06-ai-conducted-interviews]
     evidence:
       - url: https://www.greenhouse.com/blog/2026-candidate-ai-interview-report
         excerpt: "nearly two-thirds of US job seekers (63%) say they’ve already experienced one."
@@ -3232,7 +3232,7 @@ claims:
   - id: claim_surv_greenhouse_withdrawn
     text: "In Greenhouse's 2026 Candidate AI Interview Report (US respondents), 38% of US candidates have already withdrawn from a hiring process because it included an AI interview and another 12% say they would if required; the reason they cite most is pre-recorded video interviews scored by AI with no human present (33%)."
     family: survey ai-interviewer
-    chapters: []
+    chapters: [interview-loops/06-ai-conducted-interviews]
     evidence:
       - url: https://www.greenhouse.com/blog/2026-candidate-ai-interview-report
         excerpt: "38% of US candidates have already withdrawn from a hiring process because it included an AI interview, and another 12% say they would if required."
@@ -3245,7 +3245,7 @@ claims:
   - id: claim_surv_greenhouse_disclosure
     text: "In Greenhouse's 2026 Candidate AI Interview Report, 70% of US candidates who experienced AI evaluation say AI was not clearly disclosed before their most recent AI interview, one in five found out only once the interview started, and 46% of US candidates want the option to request a human interview instead."
     family: survey ai-interviewer
-    chapters: []
+    chapters: [interview-loops/06-ai-conducted-interviews]
     evidence:
       - url: https://www.greenhouse.com/blog/2026-candidate-ai-interview-report
         excerpt: "Among US candidates who experienced AI evaluation, 70% say AI wasn’t clearly disclosed before their most recent AI interview."
@@ -3263,7 +3263,7 @@ claims:
   - id: claim_surv_greenhouse_employers_ai_interviews
     text: "Greenhouse's 2026 Future of Hiring Employer Report (news release dated 2026-11-19) surveyed 1,347 hiring managers and recruiters in the U.S., U.K., Germany, Australia and Ireland, 568 of them in the U.S., between September 24 and October 12; 52% of U.S. employers already use AI interviews and 73% use or plan to use them within a year."
     family: survey ai-interviewer
-    chapters: []
+    chapters: [interview-loops/06-ai-conducted-interviews]
     evidence:
       - url: https://www.greenhouse.com/newsroom/nine-in-ten-employers-believe-theyve-turned-away-real-candidates-as-ai-floods-job-applications
         excerpt: "November 19, 2026"
@@ -3354,7 +3354,7 @@ claims:
   - id: claim_surv_iio_algorithmic_stay
     text: "interviewing.io surveyed its roster of interviewers and some users (2025-09-18 post; 67 responses, mostly from FAANG and FAANG-adjacent companies and a few from startups): none of the 52 FAANG respondents said their company had moved away from algorithmic questions, and 58% of FAANG interviewers said they had adjusted the kinds of algorithmic questions they ask."
     family: survey ai-free
-    chapters: []
+    chapters: [interview-loops/04-the-ai-free-round]
     evidence:
       - url: https://interviewing.io/blog/how-is-ai-changing-interview-processes-not-much-and-a-whole-lot
         excerpt: "We sent a survey to our roster of interviewers and a portion of our users. We got 67 responses, primarily from FAANG and FAANG-adjacent companies but also from a few startups."
@@ -3398,7 +3398,7 @@ claims:
   - id: claim_surv_iio_startups
     text: "In interviewing.io's survey (2025-09-18 post; a few of the 67 responses came from startups), 67% of startup respondents said AI had meaningfully changed the interview process at their company, against 0% at FAANG and FAANG-adjacent companies; the changes listed include adding an AI-assisted interview to the onsite loop and getting rid of take-home assignments."
     family: survey take-home agentic-round
-    chapters: []
+    chapters: [interview-loops/05-take-home-and-defense]
     evidence:
       - url: https://interviewing.io/blog/how-is-ai-changing-interview-processes-not-much-and-a-whole-lot
         excerpt: "67% of startup respondents said that AI has meaningfully changed the interview process at their company, versus 0% at FAANG and FAANG-adjacent."
@@ -3602,7 +3602,7 @@ claims:
   - id: claim_surv_fortune_lightcast_fde
     text: "Fortune reported on 2026-09-03 (a secondary report) that, according to Lightcast data, job postings for forward-deployed engineers rose more than 1000% between January and August 2026 against the same period of 2025, and more than 4,600% against 2023, while broader tech postings grew 13% year over year; Lightcast data shared with Fortune by Dice's president put the median advertised salary for forward-deployed engineers above $188,000, against roughly $145,000 for traditional software engineers."
     family: survey role-map fde
-    chapters: []
+    chapters: [interview-loops/10-fde-decomposition-and-customer-sim]
     evidence:
       - url: https://fortune.com/2026/09/03/forward-deployed-engineers-fast-growing-six-figure-silicon-valley-job-integrate-ai-with-customers-tech-careers-palantir/
         excerpt: "Job postings for <a aria-label=\"Go to https://fortune.com/2025/09/14/ai-engineers-consultant-premium-enterprise-data-integration-high-pay-llms-big-four/\" href=\"https://fortune.com/2025/09/14/ai-engineers-consultant-premium-enterprise-data-integration-high-pay-llms-big-four/\">“forward-deployed” engineers</a> rose more than 1000% between January and August 2026, compared to the same period last year—and more than 4,600% compared to 2023, according to Lightcast data."
@@ -3743,7 +3743,7 @@ claims:
   - id: claim_role_perplexity_mts_round_subsets
     text: "As of 2026-12-07 (accessed), Perplexity's technical interviewing portal says Perplexity has one title for technical team members, Member of Technical Staff, and that each role's interview process uses a different subset of its round types, which include Hands-on Coding, Agentic Coding, System Design and Core Expertise."
     family: role-map
-    chapters: []
+    chapters: [interview-loops/01-loop-map-by-role]
     evidence:
       - url: https://interviewresources.perplexity.ai/
         excerpt: "We have one title for technical team members at Perplexity: <strong>Member of Technical Staff</strong>."
@@ -3778,7 +3778,7 @@ claims:
   - id: claim_role_perplexity_nontechnical_round
     text: "As of 2026-12-07 (accessed), Perplexity's technical interviewing portal says most interview loops for its technical roles also include at least one non-technical round, such as with a manager or a cross-functional collaborator."
     family: role-map behavioral
-    chapters: []
+    chapters: [interview-loops/01-loop-map-by-role, interview-loops/11-deep-dive-and-behavioral]
     evidence:
       - url: https://interviewresources.perplexity.ai/
         excerpt: "Most interview loops for technical roles also include at least one non-technical round (such as with a manager or cross-functional collaborator)."
@@ -3788,7 +3788,7 @@ claims:
   - id: claim_role_openai_assessment_formats
     text: "OpenAI's interview guide (undated; accessed 2026-12-07) says its skills-based assessment formats vary by team and may include pair coding interviews, take-home projects and technical tests, that a candidate may complete more than one depending on the role, and that final interviews typically run 4–6 hours with 4–6 people over 1–2 days, focused on the candidate's area of expertise."
     family: role-map
-    chapters: []
+    chapters: [interview-loops/01-loop-map-by-role]
     evidence:
       - url: https://openai.com/interview-guide/
         excerpt: "Formats vary by team and may include: pair coding interviews, take-home projects, technical tests, etc."
@@ -3813,7 +3813,7 @@ claims:
   - id: claim_role_anthropic_engineers_research
     text: "Anthropic's careers page (accessed 2026-12-07) says engineers there do lots of research and researchers do lots of engineering, tells candidates with an engineering background to apply as engineers because they will perform better in the interviews, and says about half its technical staff had no prior ML experience."
     family: role-map
-    chapters: []
+    chapters: [interview-loops/01-loop-map-by-role]
     evidence:
       - url: https://www.anthropic.com/careers
         excerpt: "One thing worth knowing: engineers here do lots of research, and researchers do lots of engineering."
@@ -3833,7 +3833,7 @@ claims:
   - id: claim_role_anthropic_interview_setup
     text: "Anthropic's careers page (accessed 2026-12-07) says all its interviews are conducted over Google Meet, that technical roles use live coding tools such as Colab and CodeSignal, and that interviewers ask about the candidate's experience and what motivates them."
     family: role-map behavioral
-    chapters: []
+    chapters: [interview-loops/11-deep-dive-and-behavioral]
     evidence:
       - url: https://www.anthropic.com/careers
         excerpt: "All interviews are conducted over Google Meet"
@@ -3878,7 +3878,7 @@ claims:
   - id: claim_role_databricks_backend_panel
     text: "The engineering interview-prep guide linked from Databricks's careers page (a PDF filed April 2025) says the back-end software engineer full panel combines 4–6 one-hour interviews drawn from Coding, Algorithms, System Programming, Architecture, Domain Deep Dive and Cross-Functional."
     family: role-map
-    chapters: []
+    chapters: [interview-loops/01-loop-map-by-role]
     evidence:
       - url: https://www.databricks.com/sites/default/files/2025-04/engineering-careers-site-interview-prep-april-2025-002.pdf
         excerpt: "Back-End Software Engineer"
@@ -3898,7 +3898,7 @@ claims:
   - id: claim_role_mistral_engineering_loop
     text: "Mistral AI's careers page (accessed 2026-12-07) says that for science, product and engineering roles the process is an intro conversation, a series of technical exercises (typically 2–5) designed to reflect real challenges, and a final values conversation about alignment with its values and ways of working, and that it always conducts reference checks before an offer."
     family: role-map behavioral
-    chapters: []
+    chapters: [interview-loops/01-loop-map-by-role, interview-loops/11-deep-dive-and-behavioral]
     evidence:
       - url: https://mistral.ai/careers
         excerpt: "Science, product, and engineering roles"
@@ -3933,7 +3933,7 @@ claims:
   - id: claim_role_elevenlabs_process
     text: "ElevenLabs's careers page (accessed 2026-12-07) says steps vary by role, but most processes include a pre-screen, virtual interviews (sometimes with a take-home or case-study skills assessment), a hiring-manager conversation, and a final round with a founder or a Bar Raiser."
     family: role-map behavioral
-    chapters: []
+    chapters: [interview-loops/11-deep-dive-and-behavioral]
     evidence:
       - url: https://elevenlabs.io/careers
         excerpt: "Steps vary by role, but most processes include a pre-screen, virtual interviews (sometimes with a skills assessment like a take-home or case study), a hiring manager conversation, and a final round with a founder or Bar Raiser."
@@ -3943,7 +3943,7 @@ claims:
   - id: claim_role_gitlab_ml_engineer
     text: "GitLab's Machine Learning Engineering job-family page (accessed 2026-12-07) says its ML engineers develop and implement models for experimental, beta and generally available AI features, and lists an individual-contributor hiring process of a short technical questionnaire, a 30-minute technical-recruiter screen, a 90-minute technical interview with a backend engineer, and 60-minute interviews with a backend engineering manager and the director of engineering."
     family: role-map
-    chapters: []
+    chapters: [interview-loops/01-loop-map-by-role]
     evidence:
       - url: https://handbook.gitlab.com/job-families/engineering/development/data-science/machine-learning/
         excerpt: "Machine Learning (ML) Engineers at GitLab develop and implement models to support and enable experimental, beta, and generally available AI features in GitLab."
@@ -3978,7 +3978,7 @@ claims:
   - id: claim_role_anthropic_applied_ai_engineer
     text: "A posting accessed 2026-12-07 for Anthropic's Applied AI Engineer (Startups) role describes a trusted technical advisor who helps tech-forward companies build on the Claude Developer Platform, developing custom evaluation frameworks and scalable architectures for them, and asks for experience in a customer-facing or pre-sales technical role."
     family: role-map fde
-    chapters: []
+    chapters: [interview-loops/01-loop-map-by-role, interview-loops/10-fde-decomposition-and-customer-sim]
     evidence:
       - url: https://job-boards.greenhouse.io/anthropic/jobs/5432575008
         excerpt: "As an Applied AI Engineer at Anthropic, you will be a trusted technical advisor helping tech-forward companies build on the Claude Developer Platform as they grow and scale."
@@ -3998,7 +3998,7 @@ claims:
   - id: claim_role_sierra_agent_engineer
     text: "In a 2024-07-11 post, Sierra describes its agent engineers as engineers who work with customers to design, build and ship agents on its platform, and says they need to be strong software engineers but differ from other engineering roles because AI agents are nondeterministic and built on tools uncommon in modern software stacks."
     family: role-map fde
-    chapters: []
+    chapters: [interview-loops/10-fde-decomposition-and-customer-sim]
     evidence:
       - url: https://sierra.ai/blog/meet-the-ai-agent-engineer
         excerpt: "July 11, 2024"
@@ -4033,7 +4033,7 @@ claims:
   - id: claim_role_anthropic_perf_team_take_home
     text: "In a 2026-01-21 post on Anthropic's engineering blog, a lead on its performance optimization team writes that since early 2024 the performance engineering team has used a take-home in which candidates optimize code for a simulated accelerator. The post describes one team's take-home, not Anthropic's whole process."
     family: role-map take-home
-    chapters: []
+    chapters: [interview-loops/05-take-home-and-defense]
     evidence:
       - url: https://www.anthropic.com/engineering/AI-resistant-technical-evaluations
         excerpt: "Written by Tristan Hume, a lead on Anthropic&#x27;s performance optimization team."
@@ -4048,7 +4048,7 @@ claims:
   - id: claim_role_openai_fde_posting
     text: "A posting accessed 2026-12-07 for OpenAI's Forward Deployed Engineer role in San Francisco says FDEs lead end-to-end deployments of frontier models with strategic customers, own discovery, technical scoping, system design, build and production rollout, and measure success through production adoption, measurable workflow impact and eval-driven feedback; it requires travel of up to 50%."
     family: fde role-map
-    chapters: []
+    chapters: [interview-loops/01-loop-map-by-role, interview-loops/10-fde-decomposition-and-customer-sim]
     evidence:
       - url: https://openai.com/careers/forward-deployed-engineer-(fde)-sf-san-francisco/
         excerpt: "Forward Deployed Engineers (FDEs) lead complex end-to-end deployments of frontier models in production alongside our most strategic customers."
@@ -4073,7 +4073,7 @@ claims:
   - id: claim_role_openai_fde_judgment
     text: "The same OpenAI Forward Deployed Engineer posting (accessed 2026-12-07) lists making trade-offs between scope, speed and quality among the duties, and having built or deployed LLM-powered systems while understanding how model behaviour affects product experience among the signs of fit."
     family: fde
-    chapters: []
+    chapters: [interview-loops/10-fde-decomposition-and-customer-sim]
     evidence:
       - url: https://openai.com/careers/forward-deployed-engineer-(fde)-sf-san-francisco/
         excerpt: "Make trade-offs between scope, speed, and quality; adjust plans to protect delivery"
@@ -4088,7 +4088,7 @@ claims:
   - id: claim_role_anthropic_fde_posting
     text: "A posting accessed 2026-12-07 for Anthropic's Forward Deployed Engineer role (Applied AI team) says FDEs embed directly with strategic customers, deliver artifacts such as MCP servers, sub-agents and agent skills for production workflows, and travel 25–50% to customer sites; it asks for production LLM experience that includes evaluation frameworks, and for the communication skills to conduct discovery with customers."
     family: fde role-map
-    chapters: []
+    chapters: [interview-loops/10-fde-decomposition-and-customer-sim]
     evidence:
       - url: https://job-boards.greenhouse.io/anthropic/jobs/5391016008
         excerpt: "you will be a Forward Deployed Engineer (FDE) who embeds directly with our most strategic customers to drive transformational AI adoption."
@@ -4118,7 +4118,7 @@ claims:
   - id: claim_role_palantir_fdse_posting
     text: "A posting accessed 2026-12-07 for Palantir's Forward Deployed Software Engineer role says Palantir pioneered the position by embedding engineers directly with its customers, that FDSEs work side by side with customers to understand their toughest issues, and lists engaging with customer stakeholders from technical teams to executives among the work."
     family: fde role-map
-    chapters: []
+    chapters: [interview-loops/01-loop-map-by-role, interview-loops/10-fde-decomposition-and-customer-sim]
     evidence:
       - url: https://jobs.lever.co/palantir/7ea66860-ae93-4139-9388-b7284cb33f37
         excerpt: "We pioneered this unique position, embedding talented engineers directly with our customers to tackle their most pressing challenges head-on."
@@ -4138,7 +4138,7 @@ claims:
   - id: claim_role_fde_palantir_customer_problem_interview
     text: "First Round Review (2026-02-24, a secondary source) quotes a former Palantir FDE who went on to lead FDE recruiting there: Palantir oriented FDE interviews around real problems its customers faced, with the hiring manager describing something a customer was working on and asking how the candidate would solve it. Her example was explaining insider trading and asking what data the candidate would need, what questions they would ask the customer and what they would look for, to assess both business and technical reasoning. It is one person's account of her time there."
     family: fde design-eval-debug
-    chapters: []
+    chapters: [interview-loops/10-fde-decomposition-and-customer-sim]
     evidence:
       - url: https://review.firstround.com/so-you-want-to-hire-a-forward-deployed-engineer.md
         excerpt: "Published: 2026-02-24"
@@ -4168,7 +4168,7 @@ claims:
   - id: claim_role_fde_palantir_same_loops
     text: "In the same First Round Review article (2026-02-24, secondary), First Round's head of talent, a former Palantir recruiter, says Palantir's early FDEs had to pass the same interview loops as software engineers."
     family: fde
-    chapters: []
+    chapters: [interview-loops/10-fde-decomposition-and-customer-sim]
     evidence:
       - url: https://review.firstround.com/so-you-want-to-hire-a-forward-deployed-engineer.md
         excerpt: "First Round’s Head of Talent and a former recruiter at Palantir"
@@ -4183,7 +4183,7 @@ claims:
   - id: claim_role_fde_ironclad_present_problem
     text: "First Round Review (2026-02-24, secondary) quotes Ironclad's former head of legal engineering: the team's most effective interview tactic was asking candidates to present a problem from their career and teach the interviewers how they used technology to solve it."
     family: fde behavioral
-    chapters: []
+    chapters: [interview-loops/10-fde-decomposition-and-customer-sim, interview-loops/11-deep-dive-and-behavioral]
     evidence:
       - url: https://review.firstround.com/so-you-want-to-hire-a-forward-deployed-engineer.md
         excerpt: "former Head of Legal Engineering at Ironclad"
@@ -4198,7 +4198,7 @@ claims:
   - id: claim_role_mistral_role_play_gtm_only
     text: "Mistral AI's careers page (accessed 2026-12-07) lists a business case or role play as a possible exercise for its GTM and corporate roles; for science, product and engineering roles it lists technical exercises instead."
     family: fde role-map
-    chapters: []
+    chapters: [interview-loops/01-loop-map-by-role, interview-loops/10-fde-decomposition-and-customer-sim]
     evidence:
       - url: https://mistral.ai/careers
         excerpt: "GTM and corporate roles"
@@ -4218,7 +4218,7 @@ claims:
   - id: claim_role_perplexity_system_design_format
     text: "As of 2026-12-07 (accessed), Perplexity's portal says its system design interviews typically last 45 to 60 minutes, live, with one or two interviewers; the interviewer states the premise and the candidate fills in details collaboratively, and the question has no single correct solution."
     family: design-eval-debug
-    chapters: []
+    chapters: [interview-loops/07-llm-system-design-round]
     evidence:
       - url: https://interviewresources.perplexity.ai/system-design/
         excerpt: "System design interviews are typically 45 to 60 minutes in length, conducted live with either one or two interviewers."
@@ -4238,7 +4238,7 @@ claims:
   - id: claim_role_perplexity_system_design_criteria
     text: "As of 2026-12-07 (accessed), Perplexity's portal lists the dimensions on which it evaluates system design interviews, among them problem framing, whether the candidate fits the architecture to the problem rather than the problem to a prememorized template, quantitative reasoning about scale and bottlenecks, and adaptability to new information and changing requirements."
     family: design-eval-debug
-    chapters: []
+    chapters: [interview-loops/07-llm-system-design-round]
     evidence:
       - url: https://interviewresources.perplexity.ai/system-design/
         excerpt: "Problem framing</strong>: how well do you develop a clear and intuitive understanding of the situation?"
@@ -4263,7 +4263,7 @@ claims:
   - id: claim_role_perplexity_system_design_scope
     text: "Perplexity's system design guidance (accessed 2026-12-07) tells candidates that covering the full scope of a question is not required, and that complexity is not quality: it cares more about applying knowledge in sound, high-judgment ways than about breadth."
     family: design-eval-debug
-    chapters: []
+    chapters: [interview-loops/07-llm-system-design-round]
     evidence:
       - url: https://interviewresources.perplexity.ai/system-design/
         excerpt: "Covering the full scope of a system design question is not required</strong> (and not really possible)."
@@ -4283,7 +4283,7 @@ claims:
   - id: claim_role_perplexity_core_expertise
     text: "As of 2026-12-07 (accessed), Perplexity's portal says that for candidates who have not yet worked closely on large-scale production systems it tests technical depth in a discipline of their choosing (a Core Expertise interview), because a System Design interview gives very noisy signal for them; for experienced candidates the questions go deeper and may require discussing their own body of work (papers, systems, open-source contributions) in precise detail, with no detailed study syllabus provided."
     family: design-eval-debug behavioral
-    chapters: []
+    chapters: [interview-loops/11-deep-dive-and-behavioral]
     evidence:
       - url: https://interviewresources.perplexity.ai/core-expertise/
         excerpt: "we administer Core Expertise interviews for candidates who haven’t worked closely yet on large-scale production systems"
@@ -4313,7 +4313,7 @@ claims:
   - id: claim_role_perplexity_methodical_debugging
     text: "Perplexity's hands-on coding guidance (accessed 2026-12-07) says it highly values a methodical approach to problem solving and debugging, and wants candidates to plan and sequence their work and address issues systematically."
     family: design-eval-debug
-    chapters: []
+    chapters: [interview-loops/09-debug-the-llm-app-round]
     evidence:
       - url: https://interviewresources.perplexity.ai/hands-on-coding/
         excerpt: "We highly value a <strong>methodical approach</strong> to problem solving and debugging."
@@ -4328,7 +4328,7 @@ claims:
   - id: claim_role_openai_engineering_criteria
     text: "OpenAI's interview guide (accessed 2026-12-07) says that in engineering interviews it generally looks for well-designed solutions, high-quality code, optimal performance and good test coverage, evaluates communication and collaboration, and designs its interviews to show how candidates approach problems, make decisions and communicate their reasoning."
     family: design-eval-debug role-map
-    chapters: []
+    chapters: [interview-loops/09-debug-the-llm-app-round]
     evidence:
       - url: https://openai.com/interview-guide/
         excerpt: "For engineering interviews, we generally look for well-designed solutions to the challenge, high-quality code, optimal performance, and good test coverage."
@@ -4348,7 +4348,7 @@ claims:
   - id: claim_role_sierra_system_design_screen
     text: "In a 2026-04-22 post, Sierra says it replaced its coding phone screen with a system design interview, because the harder and more relevant problem is getting software into production in a scalable way."
     family: design-eval-debug
-    chapters: []
+    chapters: [interview-loops/07-llm-system-design-round]
     evidence:
       - url: https://sierra.ai/blog/the-ai-native-interview
         excerpt: "The harder, more relevant, problem is getting it into production in a scalable way."
@@ -4363,7 +4363,7 @@ claims:
   - id: claim_role_sierra_debugging_pilot
     text: "In a 2026-04-22 post, Sierra says it is piloting a debugging interview: candidates get a medium-sized codebase and a colleague's draft PR introducing a cross-cutting feature, and review and improve it, iterating with coding agents; the level of AI allowed is still undecided because new models can fix many issues in one attempt."
     family: design-eval-debug agentic-round
-    chapters: []
+    chapters: [interview-loops/09-debug-the-llm-app-round]
     evidence:
       - url: https://sierra.ai/blog/the-ai-native-interview
         excerpt: "To address this, we’re piloting a debugging interview."
@@ -4388,7 +4388,7 @@ claims:
   - id: claim_role_sierra_review_stage
     text: "In Sierra's AI-native onsite (2026-04-22 post), the review stage reviews the candidate's code for technical judgment (data model, abstractions, extensibility), discusses the path to production and asks how the candidate used AI; Sierra says it built evaluation criteria that do not depend on what the candidate builds and runs these interviews in pairs to improve calibration."
     family: design-eval-debug agentic-round
-    chapters: []
+    chapters: [interview-loops/05-take-home-and-defense, interview-loops/08-eval-design-round]
     evidence:
       - url: https://sierra.ai/blog/the-ai-native-interview
         excerpt: "review the code to understand their technical judgment (data model, abstractions, extensibility, etc.); and discuss the path to production."
@@ -4408,7 +4408,7 @@ claims:
   - id: claim_role_applied_intuition_design_then_build
     text: "In a 2026-07-22 post, Applied Intuition says its onsite now opens with a 45-minute system design question, usually derived from a problem the company has had to solve, followed by two hours to build a working prototype of that design with any AI model and framework, and a demo to a panel of engineers covering what was built, the decisions made and what the candidate would do differently."
     family: design-eval-debug agentic-round
-    chapters: []
+    chapters: [interview-loops/05-take-home-and-defense, interview-loops/07-llm-system-design-round]
     evidence:
       - url: https://www.appliedintuition.com/engineering-blog/hiring-engineers-age-of-agents
         excerpt: "July 22, 2026"
@@ -4433,7 +4433,7 @@ claims:
   - id: claim_role_applied_intuition_phone_screen_design
     text: "Applied Intuition (2026-07-22 post) kept its 45-minute no-AI coding phone screen. When it asked interviewers in its trial of the new onsite to rate their confidence in each hiring signal, the one that scored significantly lower was code elegance and design, which it intends to keep evaluating in the phone screen."
     family: design-eval-debug ai-free
-    chapters: []
+    chapters: [interview-loops/04-the-ai-free-round, interview-loops/08-eval-design-round]
     evidence:
       - url: https://www.appliedintuition.com/engineering-blog/hiring-engineers-age-of-agents
         excerpt: "Keep our technical phone screen as is.</strong> A 45-minute coding task with no AI."
@@ -4453,7 +4453,7 @@ claims:
   - id: claim_role_databricks_architecture_round
     text: "Databricks's engineering interview-prep guide (PDF filed April 2025, back-end section) describes its Architecture interview as high-level design of end-to-end systems from database to UI, in which it expects strong technical judgment, clear articulation of trade-offs, and the ability to design robust, scalable solutions while collaboratively defining requirements and justifying decisions."
     family: design-eval-debug
-    chapters: []
+    chapters: [interview-loops/07-llm-system-design-round]
     evidence:
       - url: https://www.databricks.com/sites/default/files/2025-04/engineering-careers-site-interview-prep-april-2025-002.pdf
         excerpt: "This high-level architectural design interview evaluates your ability to\nconceptualize end-to-end systems from database to UI."
@@ -4473,7 +4473,7 @@ claims:
   - id: claim_role_anthropic_perf_debug_tooling
     text: "In the 2026-01-21 Anthropic engineering post about one team's take-home, the author writes that the original version included a bug candidates had to debug first, exercising their ability to build tooling, and that in the newest version building debugging tools is part of what is tested and judgment about how to invest in tooling is part of the signal."
     family: design-eval-debug take-home
-    chapters: []
+    chapters: [interview-loops/09-debug-the-llm-app-round]
     evidence:
       - url: https://www.anthropic.com/engineering/AI-resistant-technical-evaluations
         excerpt: "The original version also included a bug that candidates needed to debug first, exercising their ability to build tooling."
@@ -4493,7 +4493,7 @@ claims:
   - id: claim_role_anthropic_perf_work_hard_to_test
     text: "In the same 2026-01-21 post, the Anthropic performance-team lead writes that the team's work now looks more like tough debugging, systems design, performance analysis, verifying the correctness of its systems and simplifying Claude's code, and that these are tough to test objectively without a lot of time or common context; the post also says that understanding existing systems and building debugging tools are hard to evaluate in a normal 50-minute interview."
     family: design-eval-debug role-map
-    chapters: []
+    chapters: [interview-loops/09-debug-the-llm-app-round]
     evidence:
       - url: https://www.anthropic.com/engineering/AI-resistant-technical-evaluations
         excerpt: "Nowadays performance engineers at Anthropic still have lots of work to do, but it looks more like tough debugging, systems design, performance analysis, figuring out how to verify the correctness of our systems, and figuring out how to make Claude&#x27;s code simpler and more elegant."
@@ -4518,7 +4518,7 @@ claims:
   - id: claim_role_cerebras_verification_production
     text: "In a 2026-07-09 post on adapting its interviews to AI use, Cerebras says verification has become one of the strongest signals in an interview, and that a production discussion shows whether a candidate can see beyond a prototype to reliability, security, observability, scale and maintainability."
     family: design-eval-debug agentic-round
-    chapters: []
+    chapters: [interview-loops/07-llm-system-design-round, interview-loops/08-eval-design-round]
     evidence:
       - url: https://www.cerebras.ai/blog/hiring-engineers-for-an-ai-native-world
         excerpt: "Jul 09 2026"
@@ -4538,7 +4538,7 @@ claims:
   - id: claim_role_tolan_review_conversation
     text: "A 2026-02-25 post on Tolan's site describes an onsite morning in San Francisco where candidates are encouraged to use AI on a small problem, followed by a 20–30 minute conversation about what they created: what they would improve with more time, and what they would change before sending it for review and before shipping it."
     family: design-eval-debug agentic-round
-    chapters: []
+    chapters: [interview-loops/05-take-home-and-defense]
     evidence:
       - url: https://tolans.com/relay/how-we-hire-engineers-when-ai-writes-our-code
         excerpt: "February 25, 2026"
@@ -4568,7 +4568,7 @@ claims:
   - id: claim_role_databricks_behavioral_examples
     text: "Databricks's interview-prep page (accessed 2026-12-07) says its behavioral interviews ask candidates for real-life examples of past experiences, and that every candidate is evaluated against the same core competencies."
     family: behavioral
-    chapters: []
+    chapters: [interview-loops/11-deep-dive-and-behavioral]
     evidence:
       - url: https://www.databricks.com/company/careers/interview-prep
         excerpt: "You’ll be asked to share real-life examples of past experiences, giving us insight into how you approach problem-solving and decision-making."
@@ -4583,7 +4583,7 @@ claims:
   - id: claim_role_databricks_cross_functional_round
     text: "Databricks's engineering interview-prep guide (PDF filed April 2025, back-end section) describes the Cross-Functional/Hiring Manager round as a behavioral interview with an engineering leader, possibly the direct manager, covering significant projects and how they aligned with company objectives; it is not a technical assessment, but candidates should explain their projects with technical depth and avoid company-specific terminology."
     family: behavioral
-    chapters: []
+    chapters: [interview-loops/11-deep-dive-and-behavioral]
     evidence:
       - url: https://www.databricks.com/sites/default/files/2025-04/engineering-careers-site-interview-prep-april-2025-002.pdf
         excerpt: "This behavioral interview will be conducted by\none of our Engineering Leaders, potentially your direct manager."
@@ -4603,7 +4603,7 @@ claims:
   - id: claim_role_databricks_domain_deep_dive
     text: "Databricks's engineering interview-prep guide (PDF filed April 2025, back-end section) describes the Domain Deep Dive as a conversational technical interview about architectural and scaling challenges the candidate has solved, examining problem-solving approach, technical decision-making and domain expertise."
     family: behavioral design-eval-debug
-    chapters: []
+    chapters: [interview-loops/11-deep-dive-and-behavioral]
     evidence:
       - url: https://www.databricks.com/sites/default/files/2025-04/engineering-careers-site-interview-prep-april-2025-002.pdf
         excerpt: "This in-depth technical conversational interview explores your\nexperience with architectural and scaling challenges you’ve solved."
@@ -4618,7 +4618,7 @@ claims:
   - id: claim_role_openai_motivation_values
     text: "OpenAI's interview guide (accessed 2026-12-07) tells candidates to be prepared, in introductory calls, to discuss their work and academic experience, motivations and goals, and says it cares about collaboration, effective communication, openness to feedback and alignment with its mission and values."
     family: behavioral
-    chapters: []
+    chapters: [interview-loops/11-deep-dive-and-behavioral]
     evidence:
       - url: https://openai.com/interview-guide/
         excerpt: "Be prepared to discuss your work and academic experience, motivations and goals."
@@ -4633,7 +4633,7 @@ claims:
   - id: claim_role_cerebras_design_behavioral_remain
     text: "In a 2026-07-09 post on its AI-assisted interviews, Cerebras says system design and behavioral interviews continue to examine what a coding assistant cannot substitute for: leadership, collaboration, ownership, technical depth and the ability to make decisions in context."
     family: behavioral design-eval-debug
-    chapters: []
+    chapters: [interview-loops/07-llm-system-design-round, interview-loops/11-deep-dive-and-behavioral]
     evidence:
       - url: https://www.cerebras.ai/blog/hiring-engineers-for-an-ai-native-world
         excerpt: "System design and behavioral interviews continue to examine dimensions that a coding assistant cannot substitute for: leadership, collaboration, ownership, technical depth, and the ability to make decisions in context."

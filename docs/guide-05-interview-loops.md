@@ -93,6 +93,16 @@ Evaluation Rigor · Ch 4 Technical Correctness · Ch 5 Communication · Ch 6 Com
 Trade-off Awareness · Ch 8 Evaluation Rigor · Ch 9 Technical Correctness · Ch 10 Trade-off
 Awareness · Ch 11 Communication · Ch 12 Communication.
 
+## Callout reminders
+
+- **Default (`recruiter`):** a rule or a round that binds the candidate, as an employer or the
+  platform running the interview for it states it. The closing line tells the reader to confirm
+  with the recruiter.
+- **`reminder="source"`:** anything else that can change: a job posting's description of the work, a
+  platform's product features, a vendor's claims, a survey number, a law.
+- **Dates:** `asOf` is the page's own date; an undated page, or one with only a month, uses the
+  access date with `accessed`, and the body gives the month the page shows.
+
 ## Cross-link URLs (the frontmatter `slug`, not the file name)
 
 - Working with AI: `/ai-engineering/chapters/working-with-ai/<slug>/`, with slugs
