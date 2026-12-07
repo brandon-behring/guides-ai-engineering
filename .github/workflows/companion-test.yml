@@ -5,8 +5,8 @@
 # libraries mini_eval, mini_rag, mini_agent (and mini_prod once guide #3 lands).
 #
 # The suites are stdlib-only and self-bootstrap sys.path (each inserts ../src), so
-# they run directly with no install step. Add a mini_prod step here when that
-# companion is authored (guide #3, Block 1).
+# they run directly with no install step. Add a step for each new companion
+# (mini_harness in Wave 3, mini_lm in Wave 4 of the late-2026 rebuild).
 
 name: companion-test
 
