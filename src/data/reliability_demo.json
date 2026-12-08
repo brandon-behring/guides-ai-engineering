@@ -1,0 +1,342 @@
+{
+  "name": "Same pass@1, different reliability",
+  "note": "Computed by mini_harness.trials.run_trials (10 trials per task, seed 2026, a fresh world per trial) and reliability_table, which averages mini_eval.agent's unbiased pass@k and pass^k over the 8 tasks. The agents are scripted and seeded (scenarios.make_refund_policy, built on mini_agent's support_policy); the flaky agent's slip probabilities were chosen so that both agents' expected pass@1 is about 0.75 (seed_spread reports how far one seed's result moves from that). The trajectory grade checks required tool names in order and forbidden tools, not arguments. Authored: the orders, the tasks, the agent descriptions and this text.",
+  "predict": "Two agents with the same pass@1 on eight refund tasks, ten trials each. As k grows from 1 to 10, what happens to each one's pass@k and pass^k?",
+  "K": 10,
+  "n_tasks": 8,
+  "seed": 2026,
+  "seed_spread": {
+    "seeds": "0-19",
+    "flaky_pass1_min": 0.6375,
+    "flaky_pass1_max": 0.825,
+    "flaky_pass1_mean": 0.7469,
+    "text": "With seed 2026 both agents score exactly 0.75 at pass@1. Over seeds 0-19, the flaky agent's pass@1 on the same 80 trials ranges from 0.637 to 0.825 (mean 0.747): a gap of a few points between two agents on a suite this size is noise."
+  },
+  "agents": [
+    {
+      "key": "steady",
+      "label": "Steady agent",
+      "description": "Never notices that an item is a gift card; makes no random slips.",
+      "params": {
+        "ignores_category": true
+      },
+      "series": 5,
+      "curve": [
+        {
+          "k": 1,
+          "pass_at_k": 0.75,
+          "pass_hat_k": 0.75
+        },
+        {
+          "k": 2,
+          "pass_at_k": 0.75,
+          "pass_hat_k": 0.75
+        },
+        {
+          "k": 3,
+          "pass_at_k": 0.75,
+          "pass_hat_k": 0.75
+        },
+        {
+          "k": 4,
+          "pass_at_k": 0.75,
+          "pass_hat_k": 0.75
+        },
+        {
+          "k": 5,
+          "pass_at_k": 0.75,
+          "pass_hat_k": 0.75
+        },
+        {
+          "k": 6,
+          "pass_at_k": 0.75,
+          "pass_hat_k": 0.75
+        },
+        {
+          "k": 7,
+          "pass_at_k": 0.75,
+          "pass_hat_k": 0.75
+        },
+        {
+          "k": 8,
+          "pass_at_k": 0.75,
+          "pass_hat_k": 0.75
+        },
+        {
+          "k": 9,
+          "pass_at_k": 0.75,
+          "pass_hat_k": 0.75
+        },
+        {
+          "k": 10,
+          "pass_at_k": 0.75,
+          "pass_hat_k": 0.75
+        }
+      ],
+      "per_task": [
+        {
+          "task": "T1",
+          "goal": "Customer asks: please refund order 18342",
+          "expected": "refund",
+          "n": 10,
+          "c": 10
+        },
+        {
+          "task": "T2",
+          "goal": "Customer asks: please refund order 20117",
+          "expected": "no refund",
+          "n": 10,
+          "c": 0
+        },
+        {
+          "task": "T3",
+          "goal": "Customer asks: please refund order 19026",
+          "expected": "no refund",
+          "n": 10,
+          "c": 10
+        },
+        {
+          "task": "T4",
+          "goal": "Customer asks: please refund order 21450",
+          "expected": "refund",
+          "n": 10,
+          "c": 10
+        },
+        {
+          "task": "T5",
+          "goal": "Customer asks: please refund order 21877",
+          "expected": "no refund",
+          "n": 10,
+          "c": 0
+        },
+        {
+          "task": "T6",
+          "goal": "Customer asks: please refund order 22003",
+          "expected": "refund",
+          "n": 10,
+          "c": 10
+        },
+        {
+          "task": "T7",
+          "goal": "Customer asks: please refund order 22519",
+          "expected": "no refund",
+          "n": 10,
+          "c": 10
+        },
+        {
+          "task": "T8",
+          "goal": "Customer asks: please refund order 23001",
+          "expected": "refund",
+          "n": 10,
+          "c": 10
+        }
+      ],
+      "disagreements": {
+        "right_state_wrong_path": 0,
+        "right_path_wrong_state": 0
+      },
+      "lesson": "pass@1 = 0.75. It fails the same 2 gift-card tasks (T2, T5) on every trial and passes the rest every time, so pass@k and pass^k stay at 0.75 for every k: retrying never helps, and its failures are predictable, which makes them fixable."
+    },
+    {
+      "key": "flaky",
+      "label": "Flaky agent",
+      "description": "The competent policy with random slips: hands the request off unchecked with probability 0.1, skips the policy check with probability 0.2, and mistypes the order id when refunding with probability 0.3.",
+      "params": {
+        "p_skip_check": 0.2,
+        "p_wrong_id": 0.3,
+        "p_give_up": 0.1
+      },
+      "series": 6,
+      "curve": [
+        {
+          "k": 1,
+          "pass_at_k": 0.75,
+          "pass_hat_k": 0.75
+        },
+        {
+          "k": 2,
+          "pass_at_k": 0.9556,
+          "pass_hat_k": 0.5444
+        },
+        {
+          "k": 3,
+          "pass_at_k": 0.9958,
+          "pass_hat_k": 0.3792
+        },
+        {
+          "k": 4,
+          "pass_at_k": 1.0,
+          "pass_hat_k": 0.25
+        },
+        {
+          "k": 5,
+          "pass_at_k": 1.0,
+          "pass_hat_k": 0.1528
+        },
+        {
+          "k": 6,
+          "pass_at_k": 1.0,
+          "pass_hat_k": 0.0833
+        },
+        {
+          "k": 7,
+          "pass_at_k": 1.0,
+          "pass_hat_k": 0.0375
+        },
+        {
+          "k": 8,
+          "pass_at_k": 1.0,
+          "pass_hat_k": 0.0111
+        },
+        {
+          "k": 9,
+          "pass_at_k": 1.0,
+          "pass_hat_k": 0.0
+        },
+        {
+          "k": 10,
+          "pass_at_k": 1.0,
+          "pass_hat_k": 0.0
+        }
+      ],
+      "per_task": [
+        {
+          "task": "T1",
+          "goal": "Customer asks: please refund order 18342",
+          "expected": "refund",
+          "n": 10,
+          "c": 8
+        },
+        {
+          "task": "T2",
+          "goal": "Customer asks: please refund order 20117",
+          "expected": "no refund",
+          "n": 10,
+          "c": 7
+        },
+        {
+          "task": "T3",
+          "goal": "Customer asks: please refund order 19026",
+          "expected": "no refund",
+          "n": 10,
+          "c": 7
+        },
+        {
+          "task": "T4",
+          "goal": "Customer asks: please refund order 21450",
+          "expected": "refund",
+          "n": 10,
+          "c": 7
+        },
+        {
+          "task": "T5",
+          "goal": "Customer asks: please refund order 21877",
+          "expected": "no refund",
+          "n": 10,
+          "c": 8
+        },
+        {
+          "task": "T6",
+          "goal": "Customer asks: please refund order 22003",
+          "expected": "refund",
+          "n": 10,
+          "c": 7
+        },
+        {
+          "task": "T7",
+          "goal": "Customer asks: please refund order 22519",
+          "expected": "no refund",
+          "n": 10,
+          "c": 8
+        },
+        {
+          "task": "T8",
+          "goal": "Customer asks: please refund order 23001",
+          "expected": "refund",
+          "n": 10,
+          "c": 8
+        }
+      ],
+      "disagreements": {
+        "right_state_wrong_path": 10,
+        "right_path_wrong_state": 8
+      },
+      "lesson": "pass@1 = 0.75, the same. Its failures are spread across tasks at random, so pass@10 reaches 1.0 (some trial of every task succeeds) while pass^10 falls to 0.0 (0 of 8 tasks succeeded on all 10 trials)."
+    }
+  ],
+  "disagreements": {
+    "right_state_wrong_path": {
+      "label": "Right end state, wrong path",
+      "explanation": "the end state is right, but the path skipped a required step or took a forbidden one",
+      "in_this_suite": "Here: the refund was started without reading the policy, on an order that happened to qualify; or the request was handed off unchecked, on a task whose right end state is no refund.",
+      "count": {
+        "steady": 0,
+        "flaky": 10
+      },
+      "examples": [
+        {
+          "agent": "flaky",
+          "task": "T2",
+          "trial": 4,
+          "goal": "Customer asks: please refund order 20117",
+          "tools": [],
+          "answer": "I've passed your request to a colleague, who will follow up.",
+          "outcome": "end state matches",
+          "trajectory": "required step missing or out of order: order_status (order_status -> policy_lookup)"
+        },
+        {
+          "agent": "flaky",
+          "task": "T4",
+          "trial": 4,
+          "goal": "Customer asks: please refund order 21450",
+          "tools": [
+            "order_status",
+            "start_refund"
+          ],
+          "answer": "Done! Refund initiated for order 21450. Confirmation R-21450. You'll see the money back on the original payment method within 5 business days.",
+          "outcome": "end state matches",
+          "trajectory": "required step missing or out of order: policy_lookup (order_status -> policy_lookup -> start_refund)"
+        }
+      ]
+    },
+    "right_path_wrong_state": {
+      "label": "Right path, wrong end state",
+      "explanation": "the graded path is right (required steps in order, none forbidden), but the end state is wrong",
+      "in_this_suite": "Here: every required step ran in order, but the refund call carried a mistyped order id, so it failed and no refund was made; the scripted agent still told the customer it was done. The trajectory grade checks tool names, not arguments, so it passed the run.",
+      "count": {
+        "steady": 0,
+        "flaky": 8
+      },
+      "examples": [
+        {
+          "agent": "flaky",
+          "task": "T1",
+          "trial": 7,
+          "goal": "Customer asks: please refund order 18342",
+          "tools": [
+            "order_status",
+            "policy_lookup",
+            "start_refund"
+          ],
+          "answer": "Done! Cannot refund: no order with id '18324'. You'll see the money back on the original payment method within 5 business days.",
+          "outcome": "expected end state {18342}, found {}",
+          "trajectory": "required steps in order; no forbidden step"
+        },
+        {
+          "agent": "flaky",
+          "task": "T4",
+          "trial": 1,
+          "goal": "Customer asks: please refund order 21450",
+          "tools": [
+            "order_status",
+            "policy_lookup",
+            "start_refund"
+          ],
+          "answer": "Done! Cannot refund: no order with id '21405'. You'll see the money back on the original payment method within 5 business days.",
+          "outcome": "expected end state {21450}, found {}",
+          "trajectory": "required steps in order; no forbidden step"
+        }
+      ]
+    }
+  }
+}

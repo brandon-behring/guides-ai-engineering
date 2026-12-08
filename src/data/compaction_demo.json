@@ -1,0 +1,1166 @@
+{
+  "name": "Four ways to stay under budget",
+  "note": "Computed by mini_harness.compaction.simulate_session over scenarios.support_session: sixteen authored turns with seven planted facts. Each policy acts once a turn's context passes 80% of the 2,500-token budget: clear keeps the last 2 tool results, compact and compact+memory keep the last 2 turns. The summarizer is scripted (compaction.extractive_summary keeps only lines marked FACT:, DECISION: or TODO:), so the loss is visible and certain; a model's summary would keep some unmarked details and could drop marked ones. The overlay is the cached prefix against the previous turn. Tokens are the package's proxy. Authored: the session, the facts and their labels, and this text.",
+  "predict": "Sixteen turns, a 2,500-token budget, and seven planted facts. Which policies finish the session, and which facts can each one still recover at the end?",
+  "unit": "turn",
+  "budget": 2500,
+  "overlay_label": "cached prefix",
+  "fact_places": {
+    "context": "in the context",
+    "memory": "in memory (read back at its token cost)",
+    "refetch": "cleared; the placeholder says how to fetch it again",
+    "lost": "gone"
+  },
+  "roles": [
+    {
+      "key": "instructions",
+      "label": "instructions",
+      "roles": [
+        "system"
+      ],
+      "series": 1
+    },
+    {
+      "key": "tools",
+      "label": "tool definitions",
+      "roles": [
+        "tools"
+      ],
+      "series": 2
+    },
+    {
+      "key": "conversation",
+      "label": "conversation",
+      "roles": [
+        "user",
+        "assistant"
+      ],
+      "series": 5
+    },
+    {
+      "key": "tool_io",
+      "label": "tool calls and results",
+      "roles": [
+        "tool_call",
+        "tool_result"
+      ],
+      "series": 6
+    },
+    {
+      "key": "summary",
+      "label": "summary",
+      "roles": [
+        "summary"
+      ],
+      "series": 7
+    }
+  ],
+  "scenarios": [
+    {
+      "key": "none",
+      "label": "No policy",
+      "status": "overflow",
+      "status_note": "Overflowed at turn 13: the context (3,044 tokens) is over the 2,500-token budget, so no call can send it.",
+      "points": [
+        {
+          "x": 1,
+          "by_role": {
+            "instructions": 69,
+            "tools": 372,
+            "conversation": 66,
+            "tool_io": 104,
+            "summary": 0
+          },
+          "total": 611,
+          "overlay": 0,
+          "event": ""
+        },
+        {
+          "x": 2,
+          "by_role": {
+            "instructions": 69,
+            "tools": 372,
+            "conversation": 103,
+            "tool_io": 104,
+            "summary": 0
+          },
+          "total": 648,
+          "overlay": 611,
+          "event": ""
+        },
+        {
+          "x": 3,
+          "by_role": {
+            "instructions": 69,
+            "tools": 372,
+            "conversation": 134,
+            "tool_io": 642,
+            "summary": 0
+          },
+          "total": 1217,
+          "overlay": 648,
+          "event": ""
+        },
+        {
+          "x": 4,
+          "by_role": {
+            "instructions": 69,
+            "tools": 372,
+            "conversation": 155,
+            "tool_io": 642,
+            "summary": 0
+          },
+          "total": 1238,
+          "overlay": 1217,
+          "event": ""
+        },
+        {
+          "x": 5,
+          "by_role": {
+            "instructions": 69,
+            "tools": 372,
+            "conversation": 181,
+            "tool_io": 836,
+            "summary": 0
+          },
+          "total": 1458,
+          "overlay": 1238,
+          "event": ""
+        },
+        {
+          "x": 6,
+          "by_role": {
+            "instructions": 69,
+            "tools": 372,
+            "conversation": 209,
+            "tool_io": 938,
+            "summary": 0
+          },
+          "total": 1588,
+          "overlay": 1458,
+          "event": ""
+        },
+        {
+          "x": 7,
+          "by_role": {
+            "instructions": 69,
+            "tools": 372,
+            "conversation": 242,
+            "tool_io": 1066,
+            "summary": 0
+          },
+          "total": 1749,
+          "overlay": 1588,
+          "event": ""
+        },
+        {
+          "x": 8,
+          "by_role": {
+            "instructions": 69,
+            "tools": 372,
+            "conversation": 274,
+            "tool_io": 1066,
+            "summary": 0
+          },
+          "total": 1781,
+          "overlay": 1749,
+          "event": ""
+        },
+        {
+          "x": 9,
+          "by_role": {
+            "instructions": 69,
+            "tools": 372,
+            "conversation": 325,
+            "tool_io": 1168,
+            "summary": 0
+          },
+          "total": 1934,
+          "overlay": 1781,
+          "event": ""
+        },
+        {
+          "x": 10,
+          "by_role": {
+            "instructions": 69,
+            "tools": 372,
+            "conversation": 354,
+            "tool_io": 1321,
+            "summary": 0
+          },
+          "total": 2116,
+          "overlay": 1934,
+          "event": ""
+        },
+        {
+          "x": 11,
+          "by_role": {
+            "instructions": 69,
+            "tools": 372,
+            "conversation": 377,
+            "tool_io": 1425,
+            "summary": 0
+          },
+          "total": 2243,
+          "overlay": 2116,
+          "event": ""
+        },
+        {
+          "x": 12,
+          "by_role": {
+            "instructions": 69,
+            "tools": 372,
+            "conversation": 399,
+            "tool_io": 1550,
+            "summary": 0
+          },
+          "total": 2390,
+          "overlay": 2243,
+          "event": ""
+        },
+        {
+          "x": 13,
+          "by_role": {
+            "instructions": 69,
+            "tools": 372,
+            "conversation": 431,
+            "tool_io": 2172,
+            "summary": 0
+          },
+          "total": 3044,
+          "overlay": 2390,
+          "event": ""
+        }
+      ],
+      "stats": [
+        {
+          "label": "peak context",
+          "value": 3044,
+          "unit": "tokens"
+        },
+        {
+          "label": "last context",
+          "value": 3044,
+          "unit": "tokens"
+        },
+        {
+          "label": "clearing or compaction events",
+          "value": 0,
+          "unit": ""
+        },
+        {
+          "label": "turns completed",
+          "value": 12,
+          "unit": "of 16"
+        },
+        {
+          "label": "input sent",
+          "value": 18973,
+          "unit": "tokens"
+        },
+        {
+          "label": "cached share",
+          "value": 87.4,
+          "unit": "%"
+        }
+      ],
+      "facts": [
+        {
+          "id": "gateway_402",
+          "label": "the refund failed with gateway code 402 (marked FACT, turn 3)",
+          "where": "context"
+        },
+        {
+          "id": "no_calls",
+          "label": "no phone calls before the 14th (user's message, turn 2)",
+          "where": "context"
+        },
+        {
+          "id": "spanish",
+          "label": "write replies in Spanish (user's message, turn 4)",
+          "where": "context"
+        },
+        {
+          "id": "wh_ticket",
+          "label": "return ticket WH-5521 (tool result, turn 5)",
+          "where": "context"
+        },
+        {
+          "id": "lamp_days",
+          "label": "the lamp was purchased 45 days ago (tool result, turn 6)",
+          "where": "context"
+        },
+        {
+          "id": "store_credit",
+          "label": "refund goes to store credit (marked DECISION, turn 8)",
+          "where": "context"
+        },
+        {
+          "id": "confirm_card",
+          "label": "confirm the new card first (marked TODO, turn 9)",
+          "where": "context"
+        }
+      ],
+      "facts_note": "Every fact is still in the context at turn 13, but that context cannot be sent: the session stops there.",
+      "lesson": "Appending everything keeps every fact, until turn 13, when the context reaches 3,044 tokens, over the 2,500-token budget. No call can send it, so the session stops there."
+    },
+    {
+      "key": "clear",
+      "label": "Clear tool results",
+      "status": "complete",
+      "status_note": "Completed all 16 turns.",
+      "points": [
+        {
+          "x": 1,
+          "by_role": {
+            "instructions": 69,
+            "tools": 372,
+            "conversation": 66,
+            "tool_io": 104,
+            "summary": 0
+          },
+          "total": 611,
+          "overlay": 0,
+          "event": ""
+        },
+        {
+          "x": 2,
+          "by_role": {
+            "instructions": 69,
+            "tools": 372,
+            "conversation": 103,
+            "tool_io": 104,
+            "summary": 0
+          },
+          "total": 648,
+          "overlay": 611,
+          "event": ""
+        },
+        {
+          "x": 3,
+          "by_role": {
+            "instructions": 69,
+            "tools": 372,
+            "conversation": 134,
+            "tool_io": 642,
+            "summary": 0
+          },
+          "total": 1217,
+          "overlay": 648,
+          "event": ""
+        },
+        {
+          "x": 4,
+          "by_role": {
+            "instructions": 69,
+            "tools": 372,
+            "conversation": 155,
+            "tool_io": 642,
+            "summary": 0
+          },
+          "total": 1238,
+          "overlay": 1217,
+          "event": ""
+        },
+        {
+          "x": 5,
+          "by_role": {
+            "instructions": 69,
+            "tools": 372,
+            "conversation": 181,
+            "tool_io": 836,
+            "summary": 0
+          },
+          "total": 1458,
+          "overlay": 1238,
+          "event": ""
+        },
+        {
+          "x": 6,
+          "by_role": {
+            "instructions": 69,
+            "tools": 372,
+            "conversation": 209,
+            "tool_io": 938,
+            "summary": 0
+          },
+          "total": 1588,
+          "overlay": 1458,
+          "event": ""
+        },
+        {
+          "x": 7,
+          "by_role": {
+            "instructions": 69,
+            "tools": 372,
+            "conversation": 242,
+            "tool_io": 1066,
+            "summary": 0
+          },
+          "total": 1749,
+          "overlay": 1588,
+          "event": ""
+        },
+        {
+          "x": 8,
+          "by_role": {
+            "instructions": 69,
+            "tools": 372,
+            "conversation": 274,
+            "tool_io": 1066,
+            "summary": 0
+          },
+          "total": 1781,
+          "overlay": 1749,
+          "event": ""
+        },
+        {
+          "x": 9,
+          "by_role": {
+            "instructions": 69,
+            "tools": 372,
+            "conversation": 325,
+            "tool_io": 1168,
+            "summary": 0
+          },
+          "total": 1934,
+          "overlay": 1781,
+          "event": ""
+        },
+        {
+          "x": 10,
+          "by_role": {
+            "instructions": 69,
+            "tools": 372,
+            "conversation": 354,
+            "tool_io": 470,
+            "summary": 0
+          },
+          "total": 1265,
+          "overlay": 493,
+          "event": "cleared 5 older tool results (851 tokens freed): order_history, payment_logs, policy_lookup, warehouse_tickets"
+        },
+        {
+          "x": 11,
+          "by_role": {
+            "instructions": 69,
+            "tools": 372,
+            "conversation": 377,
+            "tool_io": 574,
+            "summary": 0
+          },
+          "total": 1392,
+          "overlay": 1265,
+          "event": ""
+        },
+        {
+          "x": 12,
+          "by_role": {
+            "instructions": 69,
+            "tools": 372,
+            "conversation": 399,
+            "tool_io": 699,
+            "summary": 0
+          },
+          "total": 1539,
+          "overlay": 1392,
+          "event": ""
+        },
+        {
+          "x": 13,
+          "by_role": {
+            "instructions": 69,
+            "tools": 372,
+            "conversation": 431,
+            "tool_io": 1089,
+            "summary": 0
+          },
+          "total": 1961,
+          "overlay": 958,
+          "event": "cleared 3 older tool results (232 tokens freed): email_thread, order_history, payment_logs"
+        },
+        {
+          "x": 14,
+          "by_role": {
+            "instructions": 69,
+            "tools": 372,
+            "conversation": 464,
+            "tool_io": 1106,
+            "summary": 0
+          },
+          "total": 2011,
+          "overlay": 1184,
+          "event": "cleared 1 older tool result (85 tokens freed): policy_lookup"
+        },
+        {
+          "x": 15,
+          "by_role": {
+            "instructions": 69,
+            "tools": 372,
+            "conversation": 489,
+            "tool_io": 1106,
+            "summary": 0
+          },
+          "total": 2036,
+          "overlay": 2011,
+          "event": ""
+        },
+        {
+          "x": 16,
+          "by_role": {
+            "instructions": 69,
+            "tools": 372,
+            "conversation": 496,
+            "tool_io": 1106,
+            "summary": 0
+          },
+          "total": 2043,
+          "overlay": 2036,
+          "event": ""
+        }
+      ],
+      "stats": [
+        {
+          "label": "peak context",
+          "value": 2043,
+          "unit": "tokens"
+        },
+        {
+          "label": "last context",
+          "value": 2043,
+          "unit": "tokens"
+        },
+        {
+          "label": "clearing or compaction events",
+          "value": 3,
+          "unit": ""
+        },
+        {
+          "label": "turns completed",
+          "value": 16,
+          "unit": "of 16"
+        },
+        {
+          "label": "input sent",
+          "value": 24471,
+          "unit": "tokens"
+        },
+        {
+          "label": "cached share",
+          "value": 80.2,
+          "unit": "%"
+        }
+      ],
+      "facts": [
+        {
+          "id": "gateway_402",
+          "label": "the refund failed with gateway code 402 (marked FACT, turn 3)",
+          "where": "context"
+        },
+        {
+          "id": "no_calls",
+          "label": "no phone calls before the 14th (user's message, turn 2)",
+          "where": "context"
+        },
+        {
+          "id": "spanish",
+          "label": "write replies in Spanish (user's message, turn 4)",
+          "where": "context"
+        },
+        {
+          "id": "wh_ticket",
+          "label": "return ticket WH-5521 (tool result, turn 5)",
+          "where": "refetch"
+        },
+        {
+          "id": "lamp_days",
+          "label": "the lamp was purchased 45 days ago (tool result, turn 6)",
+          "where": "refetch"
+        },
+        {
+          "id": "store_credit",
+          "label": "refund goes to store credit (marked DECISION, turn 8)",
+          "where": "context"
+        },
+        {
+          "id": "confirm_card",
+          "label": "confirm the new card first (marked TODO, turn 9)",
+          "where": "context"
+        }
+      ],
+      "lesson": "Clearing fired 3 times (turns 10, 13, 14), freeing 851, 232, 85 tokens. Older tool results became placeholders that name the tool and say it can be called again, so nothing was summarized away: the two facts that lived only in tool results can be fetched again, and every other fact is still in the context. Each clearing rewrote the history and cut the cached prefix. The later ones freed little: from turn 14 on, the context stays above the 2,000-token trigger with nothing left to clear, held there by the conversation and the placeholders themselves."
+    },
+    {
+      "key": "compact",
+      "label": "Compact",
+      "status": "complete",
+      "status_note": "Completed all 16 turns.",
+      "points": [
+        {
+          "x": 1,
+          "by_role": {
+            "instructions": 69,
+            "tools": 372,
+            "conversation": 66,
+            "tool_io": 104,
+            "summary": 0
+          },
+          "total": 611,
+          "overlay": 0,
+          "event": ""
+        },
+        {
+          "x": 2,
+          "by_role": {
+            "instructions": 69,
+            "tools": 372,
+            "conversation": 103,
+            "tool_io": 104,
+            "summary": 0
+          },
+          "total": 648,
+          "overlay": 611,
+          "event": ""
+        },
+        {
+          "x": 3,
+          "by_role": {
+            "instructions": 69,
+            "tools": 372,
+            "conversation": 134,
+            "tool_io": 642,
+            "summary": 0
+          },
+          "total": 1217,
+          "overlay": 648,
+          "event": ""
+        },
+        {
+          "x": 4,
+          "by_role": {
+            "instructions": 69,
+            "tools": 372,
+            "conversation": 155,
+            "tool_io": 642,
+            "summary": 0
+          },
+          "total": 1238,
+          "overlay": 1217,
+          "event": ""
+        },
+        {
+          "x": 5,
+          "by_role": {
+            "instructions": 69,
+            "tools": 372,
+            "conversation": 181,
+            "tool_io": 836,
+            "summary": 0
+          },
+          "total": 1458,
+          "overlay": 1238,
+          "event": ""
+        },
+        {
+          "x": 6,
+          "by_role": {
+            "instructions": 69,
+            "tools": 372,
+            "conversation": 209,
+            "tool_io": 938,
+            "summary": 0
+          },
+          "total": 1588,
+          "overlay": 1458,
+          "event": ""
+        },
+        {
+          "x": 7,
+          "by_role": {
+            "instructions": 69,
+            "tools": 372,
+            "conversation": 242,
+            "tool_io": 1066,
+            "summary": 0
+          },
+          "total": 1749,
+          "overlay": 1588,
+          "event": ""
+        },
+        {
+          "x": 8,
+          "by_role": {
+            "instructions": 69,
+            "tools": 372,
+            "conversation": 274,
+            "tool_io": 1066,
+            "summary": 0
+          },
+          "total": 1781,
+          "overlay": 1749,
+          "event": ""
+        },
+        {
+          "x": 9,
+          "by_role": {
+            "instructions": 69,
+            "tools": 372,
+            "conversation": 325,
+            "tool_io": 1168,
+            "summary": 0
+          },
+          "total": 1934,
+          "overlay": 1781,
+          "event": ""
+        },
+        {
+          "x": 10,
+          "by_role": {
+            "instructions": 69,
+            "tools": 372,
+            "conversation": 80,
+            "tool_io": 255,
+            "summary": 50
+          },
+          "total": 826,
+          "overlay": 441,
+          "event": "compacted turns 1-8 (26 segments) into one summary (1,290 tokens freed)"
+        },
+        {
+          "x": 11,
+          "by_role": {
+            "instructions": 69,
+            "tools": 372,
+            "conversation": 103,
+            "tool_io": 359,
+            "summary": 50
+          },
+          "total": 953,
+          "overlay": 826,
+          "event": ""
+        },
+        {
+          "x": 12,
+          "by_role": {
+            "instructions": 69,
+            "tools": 372,
+            "conversation": 125,
+            "tool_io": 484,
+            "summary": 50
+          },
+          "total": 1100,
+          "overlay": 953,
+          "event": ""
+        },
+        {
+          "x": 13,
+          "by_role": {
+            "instructions": 69,
+            "tools": 372,
+            "conversation": 157,
+            "tool_io": 1106,
+            "summary": 50
+          },
+          "total": 1754,
+          "overlay": 1100,
+          "event": ""
+        },
+        {
+          "x": 14,
+          "by_role": {
+            "instructions": 69,
+            "tools": 372,
+            "conversation": 190,
+            "tool_io": 1208,
+            "summary": 50
+          },
+          "total": 1889,
+          "overlay": 1754,
+          "event": ""
+        },
+        {
+          "x": 15,
+          "by_role": {
+            "instructions": 69,
+            "tools": 372,
+            "conversation": 215,
+            "tool_io": 1208,
+            "summary": 50
+          },
+          "total": 1914,
+          "overlay": 1889,
+          "event": ""
+        },
+        {
+          "x": 16,
+          "by_role": {
+            "instructions": 69,
+            "tools": 372,
+            "conversation": 222,
+            "tool_io": 1208,
+            "summary": 50
+          },
+          "total": 1921,
+          "overlay": 1914,
+          "event": ""
+        }
+      ],
+      "stats": [
+        {
+          "label": "peak context",
+          "value": 1934,
+          "unit": "tokens"
+        },
+        {
+          "label": "last context",
+          "value": 1921,
+          "unit": "tokens"
+        },
+        {
+          "label": "clearing or compaction events",
+          "value": 1,
+          "unit": ""
+        },
+        {
+          "label": "turns completed",
+          "value": 16,
+          "unit": "of 16"
+        },
+        {
+          "label": "input sent",
+          "value": 22581,
+          "unit": "tokens"
+        },
+        {
+          "label": "cached share",
+          "value": 84.9,
+          "unit": "%"
+        }
+      ],
+      "facts": [
+        {
+          "id": "gateway_402",
+          "label": "the refund failed with gateway code 402 (marked FACT, turn 3)",
+          "where": "context"
+        },
+        {
+          "id": "no_calls",
+          "label": "no phone calls before the 14th (user's message, turn 2)",
+          "where": "lost"
+        },
+        {
+          "id": "spanish",
+          "label": "write replies in Spanish (user's message, turn 4)",
+          "where": "lost"
+        },
+        {
+          "id": "wh_ticket",
+          "label": "return ticket WH-5521 (tool result, turn 5)",
+          "where": "lost"
+        },
+        {
+          "id": "lamp_days",
+          "label": "the lamp was purchased 45 days ago (tool result, turn 6)",
+          "where": "lost"
+        },
+        {
+          "id": "store_credit",
+          "label": "refund goes to store credit (marked DECISION, turn 8)",
+          "where": "context"
+        },
+        {
+          "id": "confirm_card",
+          "label": "confirm the new card first (marked TODO, turn 9)",
+          "where": "context"
+        }
+      ],
+      "lesson": "At turn 10 one compaction replaced the older turns with a summary that keeps only marked lines, freeing 1,290 tokens. The 3 marked facts survive; the 4 unmarked ones, two from the customer's messages and two from tool results, are gone."
+    },
+    {
+      "key": "compact+memory",
+      "label": "Compact + memory",
+      "status": "complete",
+      "status_note": "Completed all 16 turns.",
+      "points": [
+        {
+          "x": 1,
+          "by_role": {
+            "instructions": 69,
+            "tools": 372,
+            "conversation": 66,
+            "tool_io": 104,
+            "summary": 0
+          },
+          "total": 611,
+          "overlay": 0,
+          "event": ""
+        },
+        {
+          "x": 2,
+          "by_role": {
+            "instructions": 69,
+            "tools": 372,
+            "conversation": 103,
+            "tool_io": 135,
+            "summary": 0
+          },
+          "total": 679,
+          "overlay": 611,
+          "event": ""
+        },
+        {
+          "x": 3,
+          "by_role": {
+            "instructions": 69,
+            "tools": 372,
+            "conversation": 134,
+            "tool_io": 673,
+            "summary": 0
+          },
+          "total": 1248,
+          "overlay": 679,
+          "event": ""
+        },
+        {
+          "x": 4,
+          "by_role": {
+            "instructions": 69,
+            "tools": 372,
+            "conversation": 155,
+            "tool_io": 673,
+            "summary": 0
+          },
+          "total": 1269,
+          "overlay": 1248,
+          "event": ""
+        },
+        {
+          "x": 5,
+          "by_role": {
+            "instructions": 69,
+            "tools": 372,
+            "conversation": 181,
+            "tool_io": 901,
+            "summary": 0
+          },
+          "total": 1523,
+          "overlay": 1269,
+          "event": ""
+        },
+        {
+          "x": 6,
+          "by_role": {
+            "instructions": 69,
+            "tools": 372,
+            "conversation": 209,
+            "tool_io": 1003,
+            "summary": 0
+          },
+          "total": 1653,
+          "overlay": 1523,
+          "event": ""
+        },
+        {
+          "x": 7,
+          "by_role": {
+            "instructions": 69,
+            "tools": 372,
+            "conversation": 242,
+            "tool_io": 1131,
+            "summary": 0
+          },
+          "total": 1814,
+          "overlay": 1653,
+          "event": ""
+        },
+        {
+          "x": 8,
+          "by_role": {
+            "instructions": 69,
+            "tools": 372,
+            "conversation": 274,
+            "tool_io": 1131,
+            "summary": 0
+          },
+          "total": 1846,
+          "overlay": 1814,
+          "event": ""
+        },
+        {
+          "x": 9,
+          "by_role": {
+            "instructions": 69,
+            "tools": 372,
+            "conversation": 325,
+            "tool_io": 1233,
+            "summary": 0
+          },
+          "total": 1999,
+          "overlay": 1846,
+          "event": ""
+        },
+        {
+          "x": 10,
+          "by_role": {
+            "instructions": 69,
+            "tools": 372,
+            "conversation": 80,
+            "tool_io": 255,
+            "summary": 50
+          },
+          "total": 826,
+          "overlay": 441,
+          "event": "compacted turns 1-8 (30 segments) into one summary (1,355 tokens freed)"
+        },
+        {
+          "x": 11,
+          "by_role": {
+            "instructions": 69,
+            "tools": 372,
+            "conversation": 103,
+            "tool_io": 359,
+            "summary": 50
+          },
+          "total": 953,
+          "overlay": 826,
+          "event": ""
+        },
+        {
+          "x": 12,
+          "by_role": {
+            "instructions": 69,
+            "tools": 372,
+            "conversation": 125,
+            "tool_io": 484,
+            "summary": 50
+          },
+          "total": 1100,
+          "overlay": 953,
+          "event": ""
+        },
+        {
+          "x": 13,
+          "by_role": {
+            "instructions": 69,
+            "tools": 372,
+            "conversation": 157,
+            "tool_io": 1106,
+            "summary": 50
+          },
+          "total": 1754,
+          "overlay": 1100,
+          "event": ""
+        },
+        {
+          "x": 14,
+          "by_role": {
+            "instructions": 69,
+            "tools": 372,
+            "conversation": 190,
+            "tool_io": 1208,
+            "summary": 50
+          },
+          "total": 1889,
+          "overlay": 1754,
+          "event": ""
+        },
+        {
+          "x": 15,
+          "by_role": {
+            "instructions": 69,
+            "tools": 372,
+            "conversation": 215,
+            "tool_io": 1208,
+            "summary": 50
+          },
+          "total": 1914,
+          "overlay": 1889,
+          "event": ""
+        },
+        {
+          "x": 16,
+          "by_role": {
+            "instructions": 69,
+            "tools": 372,
+            "conversation": 222,
+            "tool_io": 1208,
+            "summary": 50
+          },
+          "total": 1921,
+          "overlay": 1914,
+          "event": ""
+        }
+      ],
+      "stats": [
+        {
+          "label": "peak context",
+          "value": 1999,
+          "unit": "tokens"
+        },
+        {
+          "label": "last context",
+          "value": 1921,
+          "unit": "tokens"
+        },
+        {
+          "label": "clearing or compaction events",
+          "value": 1,
+          "unit": ""
+        },
+        {
+          "label": "turns completed",
+          "value": 16,
+          "unit": "of 16"
+        },
+        {
+          "label": "input sent",
+          "value": 22999,
+          "unit": "tokens"
+        },
+        {
+          "label": "cached share",
+          "value": 84.9,
+          "unit": "%"
+        }
+      ],
+      "facts": [
+        {
+          "id": "gateway_402",
+          "label": "the refund failed with gateway code 402 (marked FACT, turn 3)",
+          "where": "context"
+        },
+        {
+          "id": "no_calls",
+          "label": "no phone calls before the 14th (user's message, turn 2)",
+          "where": "memory"
+        },
+        {
+          "id": "spanish",
+          "label": "write replies in Spanish (user's message, turn 4)",
+          "where": "lost"
+        },
+        {
+          "id": "wh_ticket",
+          "label": "return ticket WH-5521 (tool result, turn 5)",
+          "where": "memory"
+        },
+        {
+          "id": "lamp_days",
+          "label": "the lamp was purchased 45 days ago (tool result, turn 6)",
+          "where": "lost"
+        },
+        {
+          "id": "store_credit",
+          "label": "refund goes to store credit (marked DECISION, turn 8)",
+          "where": "context"
+        },
+        {
+          "id": "confirm_card",
+          "label": "confirm the new card first (marked TODO, turn 9)",
+          "where": "context"
+        }
+      ],
+      "lesson": "The same compaction, but the agent wrote two notes to memory as it went (each write is a tool call in the context, which is why this run peaks at 1,999 tokens against 1,934). The two noted facts are recoverable from memory; the two it never wrote down are lost. Memory keeps what the agent chose to keep."
+    }
+  ]
+}
