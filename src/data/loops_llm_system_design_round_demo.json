@@ -1,6 +1,6 @@
 {
   "name": "Where do the next five minutes go?",
-  "note": "Five moments in one forty-five-minute design round on one prompt: an assistant that answers customers' questions about their own insurance policies. At each, pick where the next five minutes should go. The scenarios are written for practice; none is any company's interview question.",
+  "note": "Five moments in one forty-five-minute design round on the opener's prompt: an assistant that answers employees' questions from the company's internal policy documents. At each, pick where the next minutes should go. The scenarios are written for practice; none is any company's interview question.",
   "items": [
     {
       "id": "before-the-boxes",
@@ -8,16 +8,16 @@
       "candidates": [
         "Ask who may see which policy, what a wrong answer costs, the volume and the wait",
         "Draw the retrieval pipeline first, so that the interviewer sees a structure early",
-        "Compare two vector index types for a corpus of insurance policy documents",
+        "Compare two vector index types for a corpus of internal policy documents",
         "Propose fine-tuning a model on the policy documents, since the domain is so narrow"
       ],
       "correct": "Ask who may see which policy, what a wrong answer costs, the volume and the wait",
-      "explanation": "The premise hides the requirements that decide the design. 'Their own policies' means a permission boundary: an answer may need one customer's live policy data, which is a lookup behind an identity check rather than retrieval over a shared corpus. What a wrong answer costs sets the abstention and review design; the volume and the wait set cost and latency. Boxes or an index chosen before these facts are choices you then defend without a reason, and tuning a model on the documents does not touch the permission question.",
+      "explanation": "The premise hides the requirements that decide the design. Internal policies carry a permission boundary: some apply only to one region, team or level, and a question about someone's own leave or pay may need their record, which is a lookup behind an identity check rather than retrieval over a shared corpus. What a wrong answer costs sets the abstention and review design; the volume and the wait set cost and latency. Boxes or an index chosen before these facts are choices you then defend without a reason, and tuning a model on the documents does not touch the permission question.",
       "principle": "Requirements before boxes: the first minutes find the facts every later choice is defended against."
     },
     {
       "id": "after-the-baseline",
-      "prompt": "Minute 11. Your baseline is on the board: retrieve a few passages, answer only from them with citations, abstain otherwise. The interviewer waits. Where do the next five minutes go?",
+      "prompt": "Minute 11. Your baseline is on the board: retrieve a few passages from the policies the asker may see, answer only from them with citations, abstain otherwise. The interviewer waits. What goes on the board next?",
       "candidates": [
         "State the success measure, its labelled set and the bar for launch",
         "Add a reranker, query rewriting and a cache so the design looks complete",
@@ -25,12 +25,12 @@
         "Ask whether the interviewer would prefer a different architecture instead"
       ],
       "correct": "State the success measure, its labelled set and the bar for launch",
-      "explanation": "A measure stated straight after the baseline tells you, and the interviewer, where the baseline is most at risk, which is where the deep dive belongs. Components added before any failure is named are complexity without a reason. Chunking may matter here, but only the measure can say whether it is where this system breaks. Asking for approval of the architecture hands the interviewer a decision you were meant to make.",
-      "principle": "Name the measure before the deep dive: it is how you choose where to go deep."
+      "explanation": "Said in a sentence or two straight after the baseline, the measure names what working means; with the feared failure, it tells you and the interviewer where the baseline is most at risk, which is where the deep dive belongs. Components added before any failure is named are complexity without a reason. Chunking may matter here, but whether it is where this system breaks is for the measure and the feared failure to show, not habit. Asking for approval of the architecture hands the interviewer a decision you were meant to make.",
+      "principle": "Name the measure before the deep dive: with the feared failure, it is how you choose where to go deep."
     },
     {
       "id": "choose-the-dive",
-      "prompt": "Minute 18. The requirements you gathered: answers must cite the current wording of a policy, policy wording changes every week, and there are about two thousand documents. Which component gets the deep dive?",
+      "prompt": "Minute 13. The requirements you gathered: answers must cite the current wording of a policy, policy wording changes every week, and there are about two thousand documents. Which component gets the deep dive?",
       "candidates": [
         "Freshness: how a changed policy reaches the index, and how stale answers are caught",
         "The embedding model: its dimension, its similarity measure and its benchmark score",
@@ -43,20 +43,20 @@
     },
     {
       "id": "premise-moves",
-      "prompt": "Minute 28. The interviewer adds: legal says customer data may not leave our own network. You had assumed a hosted model API. What do you do with the next five minutes?",
+      "prompt": "Minute 28. The interviewer adds: legal says employees' questions and the policy documents may not leave our own network. You had assumed a hosted model API. What do you do with the next five minutes?",
       "candidates": [
-        "Name the decisions the change touches, model hosting and the bill, and re-price them",
+        "Name the decisions it touches, every hosted call and the bill, and re-price them",
         "Start again from the requirements, since a constraint this large changes the whole design",
         "Note it for later and finish the deep dive you were in the middle of",
         "Argue that a hosted API under a strong data contract already meets legal's intent"
       ],
-      "correct": "Name the decisions the change touches, model hosting and the bill, and re-price them",
-      "explanation": "A new constraint touches some decisions and not others. This one moves the model inside the network, which turns per-token cost into capacity paid for whether it is used or not, adds operations work, and may narrow which models you can run. Retrieval, the evaluation plan and the abstention design stand. Starting over spends the clock you need; deferring a hard constraint leaves the design non-compliant; arguing with a legal requirement treats it as a preference.",
+      "correct": "Name the decisions it touches, every hosted call and the bill, and re-price them",
+      "explanation": "A new constraint touches some decisions and not others. This one moves every hosted call inside the network: the model, and any hosted embedding or judge. That turns per-token cost into capacity paid for whether it is used or not, adds operations work and may narrow which models you can run, so the evaluation is re-run on the model you can host and the abstention floor re-tuned for it. The retrieval design and the labelled set stand. Starting over spends the clock you need; deferring a hard constraint leaves the design non-compliant; arguing with a legal requirement treats it as a preference.",
       "principle": "When the premise moves, re-price the decisions it touches and keep the rest."
     },
     {
       "id": "last-five",
-      "prompt": "Minute 40 of 45. The deep dive went well. You have not mentioned cost, and you have not said what you would do next. Where do the last five minutes go?",
+      "prompt": "Minute 40 of 45. The deep dive went well. When the premise moved you said hosting turns per-token cost into capacity, but you have not priced a day at the stated volume or said what you would do next. Where do the last five minutes go?",
       "candidates": [
         "Price a day at the stated volume, name one lever, say what you'd change first",
         "Finish the deep dive, since depth is what the round is really grading",
@@ -64,7 +64,7 @@
         "Sketch the monitoring dashboard you would want to build after launch"
       ],
       "correct": "Price a day at the stated volume, name one lever, say what you'd change first",
-      "explanation": "A price and a next step turn a design into a decision someone could fund and act on, and they take minutes, not a section. A cost per day at the stated volume, with the lever you would pull if it is too high, shows the trade-off the round is weighted on; an ordered next step shows you know this is a first version. More depth spends the last minutes where you have already scored, a recited list of concerns reads as a checklist, and a dashboard answers a question nobody has asked yet.",
+      "explanation": "A price and a next step turn a design into a decision someone could fund and act on, and they take minutes, not a section. A cost per day at the stated volume, with the lever you would pull if it is too high, shows the trade-off the round is weighted on; an ordered next step shows you know this is a first version. More depth spends the last minutes where you have already scored, and a recited list of concerns reads as a checklist. Observability belongs in the close too, but as a sentence after the price and the next step, not as the five minutes instead of them.",
       "principle": "Close with the price and the next step: a design is finished when it is priced and has an order of work."
     }
   ]

@@ -57,11 +57,12 @@ provenance:
   audit_history:
     - { date: 2026-12-07, type: authored, file: src/content/interview-loops/06-ai-conducted-interviews.mdx }
     - { date: 2026-12-07, type: revised, file: src/content/interview-loops/06-ai-conducted-interviews.mdx, note: "Wave 2 review fixes" }
+    - { date: 2026-12-07, type: revised, file: src/content/interview-loops/06-ai-conducted-interviews.mdx, note: "Wave 2 adversarial review fixes" }
   citation_backstop: manual
 los:
   - { id: LOOP-6.1, bloom: explain, statement: "Explain the parts of an AI-conducted interview (a fixed or adaptive question set, follow-ups that probe thin answers, a recording or transcript, scoring against set criteria, and the person who may or may not review the result) and how each part changes the way you should answer.", anchor: what-it-does, threshold: true }
   - { id: LOOP-6.2, bloom: design, statement: "Answer for the record when no one can steer you: put what a follow-up would ask (the number with its baseline and how it was measured, your part) into the first answer, answer a follow-up at the gap it names, name your reading of an ambiguous question, and fit the habit to the round's shape.", anchor: answering-for-the-record, threshold: true }
-  - { id: LOOP-6.3, bloom: analyze, statement: "Read the notice for an AI-conducted round for what it must tell you, ask in writing before the round for an accommodation, another format or a human review, and judge whether a given law applies to you from where it applies, the tool it covers, whom it binds and protects, and from when.", anchor: notice-and-consent, threshold: true }
+  - { id: LOOP-6.3, bloom: analyze, statement: "Read the notice for an AI-conducted round for what it must tell you, ask in writing before the round for an accommodation or another format and how a person reviews the result, and judge whether a given law applies to you from where it applies, the tool it covers, whom it binds and protects, and from when.", anchor: notice-and-consent, threshold: true }
 ---
 
 import YouWillLearn from '@brandon_m_behring/book-scaffold-astro/components/YouWillLearn.astro';
@@ -91,7 +92,8 @@ fast, and that the team saw it on a dashboard. It asks which part of the change 
 you were involved in most of it.
 
 Fifteen minutes later it thanks you and the window closes. Nobody nodded, nobody saw you were
-nervous, and nobody filled in what you meant. What exists now is a record of your words.
+nervous, and nobody filled in what you meant. What exists now is a record of your words. (The
+scenario is an illustration written for this chapter, not a report of a real round.)
 
 Predict, before reading on: **next week, when someone on the hiring team opens that record, which of
 your sentences can they check, and what would you score the answer they find there?**
@@ -122,7 +124,9 @@ answer:
   question depends on your last answer. Fixed means no second chance at a question; adaptive means
   your vague words become the next question.
 - **Follow-ups.** An adaptive system probes when an answer is thin against the criteria it was
-  given. A follow-up tells you the first answer missed something the criteria wanted.
+  given, and some ask about your work to see you defend it. A follow-up that asks for what you
+  left out (how it was measured, which part was yours) names a gap; one that asks you to go
+  deeper is not a correction.
 - **The record.** A recording, a transcript or both, and in a hands-on format, the work you did.
 - **Scoring.** A score for each answer or each skill, against criteria the hiring team or the vendor
   set, sometimes with a rationale or the supporting evidence beside it.
@@ -185,11 +189,14 @@ holds no figure for engineering roles in particular, only general surveys of job
 employers.
 
 <DatedCallout asOf="2026-11-19" source="Greenhouse" href="https://www.greenhouse.com/newsroom/nine-in-ten-employers-believe-theyve-turned-away-real-candidates-as-ai-floods-job-applications" reminder="source">
-In Greenhouse's 2026 Future of Hiring Employer Report (568 US hiring managers and recruiters, of
-1,347 in five countries), 52% of US employers say they already use AI interviews. In its
-[2026 Candidate AI Interview Report](https://www.greenhouse.com/newsroom/63-of-job-seekers-have-faced-an-ai-interview-most-havent-had-a-good-one-yet)
-(released 2026-05-01; 1,200 US job seekers, of 2,950), 63% of US job seekers say they have already
-experienced one.
+Greenhouse's 2026 Future of Hiring Employer Report surveyed 568 US hiring managers and recruiters
+(of 1,347 in five countries). From their answers, Greenhouse reports that 52% of employers already
+use AI interviews; unless it says otherwise, the release's figures are for its US respondents.
+</DatedCallout>
+
+<DatedCallout asOf="2026-05-01" source="Greenhouse" href="https://www.greenhouse.com/newsroom/63-of-job-seekers-have-faced-an-ai-interview-most-havent-had-a-good-one-yet" reminder="source">
+Greenhouse's 2026 Candidate AI Interview Report surveyed 1,200 US job seekers (of 2,950 in five
+countries): 63% of US job seekers say they have already experienced an AI interview.
 </DatedCallout>
 
 ## Answering for the record
@@ -221,11 +228,11 @@ Each clause of the second answer can bear a follow-up: the percentile, the basel
 mechanism, the measurement and the boundary of your part. None of it is padding, and it takes about
 thirty seconds to say.
 
-**A follow-up names a gap; answer the gap.** When the interviewer asks how you measured it, it is
-telling you what the first answer lacked. Do not repeat the first answer louder or add background.
-Give the measurement, or say plainly that you did not measure it yourself, who did, and what you
-would measure next time. Never invent a number to fill the silence: a figure you cannot source is
-now on a record that a person may ask you about in the next round.
+**When a follow-up names a gap, answer the gap.** When the interviewer asks how you measured it,
+it is telling you what the first answer lacked. Do not repeat the first answer louder or add
+background. Give the measurement, or say plainly that you did not measure it yourself, who did, and
+what you would measure next time. Never invent a number to fill the silence: a figure you cannot
+source is now on a record that a person may ask you about in the next round.
 
 **Say which question you are answering.** A person would ask you what you meant; the record cannot.
 If a question can be read two ways, take one reading out loud ("I'll take that as asking about
@@ -240,19 +247,21 @@ them ("I'm keeping this version because the boundary test passes and it handles 
 [Chapter 3](/ai-engineering/chapters/interview-loops/agentic-coding-round/) teaches the steering
 itself.
 
-**Terms are not evidence.** A score that comes with a rationale has to cite something in the record.
-A string of the right terms with no example under it leaves nothing to cite.
+**Terms are not evidence.** A reviewer, or a rationale written beside a score, can only point to
+what is in the record. A string of the right terms with no example under it leaves nothing to
+point to.
 
 ### Your own AI use is a separate rule
 
 The interviewer being an AI says nothing about whether yours is allowed. Read the round's written
 rule, and if it is silent, ask before the day and work unaided until you have an answer
 ([Chapter 2](/ai-engineering/chapters/interview-loops/rules-of-the-round/) owns the rules and their
-consequences). With no one to ask, the platform's instructions page is the rule; if it is silent,
-follow the stricter reading, and tell the recruiter in writing what you assumed, before the deadline
-if you can. If something outside your control happens mid-round, such as a dropped connection or
-someone walking into the room, tell the recruiter in writing promptly, so the record has your
-account beside it.
+consequences). With no person to ask, the written instructions are the rule: the employer's
+invitation and the platform's instructions page. If they conflict, or both are silent, follow the
+stricter reading, and tell the recruiter in writing what you assumed (on a platform with no
+recruiter, its support contact), before the deadline if you can. If something outside your control
+happens mid-round, such as a dropped connection or someone walking into the room, tell the recruiter
+in writing promptly, so the record has your account beside it.
 
 <DatedCallout asOf="2026-12-07" accessed source="Mercor" href="https://talent.docs.mercor.com/support/ai-interview">
 Mercor's candidate documentation says its AI interviewer asks role-specific questions, generates a
@@ -283,19 +292,23 @@ If the notice does not answer these, send the questions to the recruiter in writ
 reply. Do not count on the notice being clear, or on its arriving before the round starts.
 
 <DatedCallout asOf="2026-04-29" source="Greenhouse" href="https://www.greenhouse.com/blog/2026-candidate-ai-interview-report" reminder="source">
-In Greenhouse's 2026 Candidate AI Interview Report, 70% of US candidates who experienced AI
-evaluation say AI was not clearly disclosed before their most recent AI interview; one in five found
-out only once it started. 46% of US candidates want the option to request a human interview
-instead, and 38% have already withdrawn from a hiring process because it included an AI interview.
+In Greenhouse's 2026 Candidate AI Interview Report, among US candidates who experienced AI
+evaluation, 70% say AI was not clearly disclosed before their most recent AI interview; for one in
+five, they found out only once it started. Of the US candidates surveyed, 46% want the option to
+request a human interview instead, and 38% have already withdrawn from a hiring process because it
+included an AI interview.
 </DatedCallout>
 
 **Accommodations, another format, a person.** If you need a different format, extra time, captions
 or a live interviewer, ask before the round, through the recruiter, in writing, and name what you
-need. The same holds for opting out of the AI-conducted format or asking for a person to review the
-result: ask before the round, and ask how. Asking afterwards means asking a reviewer to discount a
-record that already exists, and explaining the difficulty inside a recorded answer puts it in front
-of criteria that were not written for it. A product's feature list tells you what an employer
-*could* offer, not what a given employer has switched on, so ask.
+need. The same holds for opting out of the AI-conducted format. Asking afterwards means asking a
+reviewer to discount a record that already exists, and explaining the difficulty inside a recorded
+answer puts it in front of criteria that were not written for it. A right to a reasonable
+accommodation can also come from laws that are not about AI at all. A person's review of the result
+comes after the round by its nature, so before the round ask whether a person reviews results and
+how to ask for that review; if a decision goes against you, use any explanation, review or appeal
+the employer or a law gives you. A product's feature list tells you what an employer *could* offer,
+not what a given employer has switched on, so ask.
 
 <DatedCallout asOf="2026-12-07" accessed source="Hirevue" href="https://www.hirevue.com/solutions/ai-interviewer" reminder="source">
 Hirevue's AI Interviewer page lists "Accommodation requests & AI opt out paths", "Candidates can opt
@@ -320,7 +333,8 @@ before you assume it covers you:
   decisions made after it.
 
 A rule that protects candidates for one city's jobs says nothing about a job elsewhere. What follows
-summarizes texts as of their dates, first those that apply now, then those that start later. None of
+summarizes texts as of their dates, first those that apply now, then those that start later. Where a
+summary does not say where its text applies, do not assume it reaches you; check that first. None of
 it is legal advice.
 
 **In force now.**
@@ -333,8 +347,8 @@ of characteristics it uses, and obtain consent; on request it must delete the vi
 Since 2026-01-01,
 [Human Rights Act §2-102(L)](https://www.ilga.gov/Documents/legislation/ilcs/documents/077500050K2-102.htm)
 requires an employer to notify an "employee" that it uses AI in recruitment and hiring decisions,
-leaving timing and means to the Department's rules; its
-[rules page](https://dhr.illinois.gov/about-us/rules-and-regulations.html) lists none naming AI.
+leaving timing and means to the Department's rules; when read on 2026-12-07, its
+[rules page](https://dhr.illinois.gov/about-us/rules-and-regulations.html) listed none naming AI.
 </DatedCallout>
 
 <DatedCallout asOf="2026-12-07" accessed source="NYC Department of Consumer and Worker Protection" href="https://www.nyc.gov/site/dca/about/automated-employment-decision-tools.page" reminder="source">
@@ -343,35 +357,40 @@ New York City's Department of Consumer and Worker Protection (DCWP) has enforced
 (AEDT) without a bias audit within a year of use, public information about it, and notice. Its
 [FAQ](https://www.nyc.gov/assets/dca/downloads/pdf/about/DCWP-AEDT-FAQ.pdf) (2023-06-29) says an
 AEDT uses machine learning, statistics or AI to substantially assist or replace discretionary
-decisions, screening included; the law covers, among other cases, a job at a city office at least
-part time; candidates who live in the city get notice 10 business days ahead, naming what is
-assessed and how to request an accommodation; and the employer, not the vendor, must ensure the
-audit was done.
+decisions, screening included. This summary gives only that definition; do not assume every
+AI-scored screen for a city job meets it. The law covers, among other cases, a job at a city office
+at least part time. Candidates who live in the city must be given notice 10 business days before the
+tool is used, in a job posting, by mail or email, or on the employment section of the employer's
+website, naming what is assessed and with instructions to request a reasonable accommodation under
+other laws. The employer, not the vendor, must ensure the audit was done.
 </DatedCallout>
 
-Where a law puts the audit duty on the employer, a vendor's statement about its own audits does not
-discharge it.
+Where a law makes the employer responsible for an audit, the employer is the one to ask whether it
+was done and, if the law makes the results public, where to find them.
 
 <DatedCallout asOf="2026-12-07" accessed source="Maryland General Assembly" href="https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gle&section=3-717&enactments=false" reminder="source">
 Maryland's Labor and Employment §3-717 bars an employer from using a facial recognition service
 (technology that analyzes facial features to recognize or persistently track people in images or
 video) to create a facial template during an applicant's job interview unless the applicant signs a
 waiver. The waiver must state in plain language the applicant's name, the interview date, that the
-applicant consents, and whether they read it. The statute page gives no effective date.
+applicant consents, and whether they read it. The section is in the statute text the General
+Assembly publishes for the article; the page gives no effective date.
 </DatedCallout>
 
 <DatedCallout asOf="2026-12-07" accessed source="European Commission, AI Act Service Desk" href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50" reminder="source">
 Since 2026-08-02, Article 50(1) of the EU AI Act has required providers (the vendors) to design an AI
 system that interacts with people so that they are told it is an AI, at the latest at the first
-interaction, unless that is obvious;
-[Article 111(2)](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-111) limits how the Act
-applies to high-risk systems already on the market before 2027-12-02. Under
-[GDPR Article 22](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679),
-applying since 2018-05-25, a person has the right not to be subject to a decision based solely on
-automated processing with legal or similarly significant effects, unless a contract, a law or their
-explicit consent allows it; in the contract and consent cases the controller must offer at least
-human intervention and a way to give their view and contest it. Recital 71's example:
-"e-recruiting practices without any human intervention".
+interaction, unless that is obvious.
+</DatedCallout>
+
+<DatedCallout asOf="2026-12-07" accessed source="EUR-Lex" href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679" reminder="source">
+Under Article 22 of the GDPR (Regulation (EU) 2016/679), applying since 2018-05-25, a person has the
+right not to be subject to a decision based solely on automated processing with legal or similarly
+significant effects. The exceptions: the decision is necessary for entering into or performing a
+contract with them, is authorised by EU or member-state law that also lays down safeguards for
+them, or rests on their explicit consent. In the contract and consent cases the controller must
+offer at least human intervention and a way to give their view and contest the decision. Recital
+71's example: "e-recruiting practices without any human intervention".
 </DatedCallout>
 
 <DatedCallout asOf="2026-12-07" accessed source="European Commission, AI Act Service Desk" href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-5" reminder="source">
@@ -382,7 +401,9 @@ in the workplace and in education institutions, except for medical or safety rea
 Commission's [guidelines on prohibited practices](https://ec.europa.eu/newsroom/dae/redirection/document/112367)
 (July 2025), paragraph (254), read "workplace" as covering candidates during selection and hiring,
 and give emotion recognition during recruitment as a prohibited example. The guidelines say they are
-non-binding: only the Court of Justice can ultimately give an authoritative interpretation.
+non-binding: only the Court of Justice can ultimately give an authoritative interpretation. This
+summary does not cover how they read the rest of the article, including which inferences count, so
+read them before assuming a given screen is caught.
 </DatedCallout>
 
 **From a later date.**
@@ -395,8 +416,8 @@ Colorado residents. It covers a tool whose output materially influences the deci
 only summarizes or presents information for a person without a score, ranking or other inference.
 The deployer (a person doing business in Colorado, such as an employer) must give clear and
 conspicuous notice before use; after an adverse outcome, explain within thirty days the decision and
-the tool's role; and, on request, offer meaningful human review, to the extent commercially
-reasonable.
+the tool's role; and, if the person asks after an adverse outcome, offer meaningful human review and
+reconsideration of the decision (this last duty only to the extent commercially reasonable).
 </DatedCallout>
 
 <DatedCallout asOf="2026-12-07" accessed source="California Privacy Protection Agency" href="https://cppa.ca.gov/regulations/pdf/ccpa_updates_cyber_risk_admt_appr_text.pdf" reminder="source">
@@ -416,9 +437,11 @@ protects California residents; its exemption for job applicants' data has been i
 The EU AI Act's Annex III lists as high-risk AI systems for the recruitment or selection of people,
 including to filter applications and to evaluate candidates. From 2027-12-02
 ([Article 113](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-113), as amended), the
-Act's Chapter III duties apply to them: among them,
-[Article 26](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-26) requires a deployer of
-one that makes or assists decisions about people to inform them that they are subject to it, and an
+Act's Chapter III duties apply to systems classified as high-risk under Article 6(2) and Annex III;
+this summary does not quote Article 6, which decides whether a given tool is so classified. Among
+those duties, [Article 26](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-26) requires
+a deployer of such a system that makes or assists decisions about people to inform them that they
+are subject to it, and an
 employer to inform affected workers and their representatives before workplace use. Under
 [Article 111(2)](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-111), a system already on
 the market or in service before that date is covered only if its design changes significantly.
@@ -484,8 +507,8 @@ A reader with only the record can check it.
 
 - **Technical Correctness** — the claims in your answers are true and survive the follow-up:
   numbers, mechanisms, causes.
-- **Trade-off Awareness** — an answer names the option you did not take and why, so the reader sees
-  a decision rather than a list of tasks.
+- **Trade-off Awareness** — an answer admits what a choice cost (the practice's answer to "Did
+  anything get worse?"), so the reader sees a decision rather than a list of tasks.
 - **Evaluation Rigor** — every outcome comes with how it was measured, and you do not state a number
   you cannot source.
 - **Communication** — this chapter's weighted dimension: the round has no other channel. What a
@@ -504,10 +527,10 @@ A reader with only the record can check it.
 - **Talent marketplaces and staffing platforms** — a platform that hires people into its own pool,
   for contract or AI-training work, may give the AI interview before any person sees you and may
   return a result directly; find out whether retakes are allowed and who sees that you took one.
-- **Regulated employers and cross-border hiring** — where a law applies, a notice, and sometimes a
-  consent step, an explanation or a human review, is a duty on the employer or the vendor; which law
-  applies turns on each one's own scope (the job's location, your residence, the kind of tool, the
-  date), so read the notice for what is evaluated and how to ask for another format.
+- **Employers hiring across jurisdictions** — a law may require a notice, consent, an explanation
+  or a human review, or ban a practice outright, and puts the duty on the employer or the vendor;
+  which law applies turns on each one's own scope (the job's location, your residence, the kind of
+  tool, the date), so read the notice for what is evaluated and how to ask for another format.
 
 ## Stretch: the same answer, with a person who interrupts
 

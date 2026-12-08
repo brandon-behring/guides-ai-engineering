@@ -32,6 +32,7 @@ provenance:
   audit_history:
     - { date: 2026-12-07, type: authored, file: src/content/interview-loops/07-llm-system-design-round.mdx }
     - { date: 2026-12-07, type: revised, file: src/content/interview-loops/07-llm-system-design-round.mdx, note: "Wave 2 review fixes" }
+    - { date: 2026-12-07, type: revised, file: src/content/interview-loops/07-llm-system-design-round.mdx, note: "Wave 2 adversarial review fixes" }
   citation_backstop: manual
 los:
   - id: LOOP-7.1
@@ -63,7 +64,7 @@ import designRoundData from '../../data/loops_llm_system_design_round_demo.json'
 <YouWillLearn prerequisites="LLM App Engineering Ch 11 or Production AI Systems Ch 11: you can design a retrieval-backed assistant or an agent when nobody is timing you. This chapter is about the round in which somebody is.">
 - How to **recognize the archetype** of a design prompt and the failure it implies, without fitting the problem to a memorized architecture.
 - How to **run the clock**: requirements, a baseline, a success measure, failure modes, cost and latency, the next iteration, and what to do when the interviewer moves the premise.
-- Which concerns a strong answer **raises unprompted** (evaluation, failure handling, cost, latency, safety, change), each as a priced choice rather than a checklist.
+- Which concerns a strong answer **raises unprompted** (evaluation, failure handling, cost, latency, safety and permissions, change, observability), each as a priced choice rather than a checklist.
 </YouWillLearn>
 
 ## Thirty-five minutes on the vector store
@@ -79,8 +80,9 @@ The clock runs out there. Nobody has said how anyone would know an answer was ri
 answer costs, or what happens when the model quotes a policy that was replaced last month. (The
 scenario is an illustration written for this chapter.)
 
-Predict: every sentence about the vector store was correct. Which of the four dimensions
-(Technical Correctness, Trade-off Awareness, Evaluation Rigor, Communication) can the
+Predict: every sentence about the vector store was correct. Which of the series' four dimensions
+(Technical Correctness, Trade-off Awareness, Evaluation Rigor, Communication; introduced in
+[Chapter 0](/ai-engineering/chapters/interview-loops/why-the-loop-changed/)) can the
 interviewer's notes score above the bottom, and what would they have needed to hear to score the
 rest?
 
@@ -89,8 +91,9 @@ A deep dive is a decision, and the round grades the decision. Thirty-five minute
 component you know best tells the interviewer where you are comfortable. It does not tell them
 whether you can find where this system breaks. Here the feared failure is a confident answer from
 a superseded policy, and the store can be flawless while that answer ships. Correct depth in the
-wrong place earns some Technical Correctness and leaves the other three dimensions with no
-evidence at all.
+wrong place earns Technical Correctness, and some trade-off and communication credit on a component
+that does not decide the outcome. It leaves Evaluation Rigor, and the trade-offs that matter here
+(the feared failure, freshness, cost), with no evidence.
 </Pitfall>
 
 ## The prompt archetypes
@@ -201,15 +204,16 @@ ways" than about breadth.
 legal, a new kind of user. The clock yields to the change. Starting again from the top spends the
 time you need; parking the change and carrying on leaves the design wrong. The strong response
 names which earlier decisions the change touches, re-prices those, and keeps the rest. An
-illustration: *"If the data can't leave our network, the hosted model is out. That turns
-per-token cost into capacity we pay for whether we use it or not, and adds operations work.
-Retrieval and the evaluation plan don't change."*
+illustration: *"If the data can't leave our network, the hosted model is out, and so is any hosted
+embedding or judge call. That turns per-token cost into capacity we pay for whether we use it or
+not, and adds operations work. The retrieval design and the labelled set stand; I'd re-run the
+evaluation on the model we can host and re-tune the abstention floor for it."*
 
-A baseline you could build matters more where the design is followed by a build: some loops have
-you build the design you just drew and then demo it
-([Chapter 5](/ai-engineering/chapters/interview-loops/take-home-and-defense/)). Ask how each round
-runs before the day ([Chapter 2](/ai-engineering/chapters/interview-loops/rules-of-the-round/)),
-including whether AI is allowed in the build and in the design round itself.
+A baseline you could build matters more if your loop follows the design with a build and a demo
+([Chapter 5](/ai-engineering/chapters/interview-loops/take-home-and-defense/) covers that round).
+Ask how each round runs before the day
+([Chapter 2](/ai-engineering/chapters/interview-loops/rules-of-the-round/)), including whether AI
+is allowed in the build and in the design round itself.
 
 **When the design round allows an assistant.** Use it for what you would otherwise look up or
 draft: the syntax of a diagram, the arithmetic of a cost formula, a list of failure modes to check
@@ -242,6 +246,8 @@ sentence: *I chose X over Y because the requirement is Z, and if Z changed I wou
 makes the same move for failure modes, naming the mechanism that bounds each one. Neither needs
 re-teaching here; what the round adds is timing.
 
+- **Safety and permissions with the requirements.** What the system may see and do, and for whom,
+  decides the baseline, so it is asked in the first minutes and enforced in the first sketch.
 - **Evaluation and failure handling by the halfway point.** They shape the deep dive, so they
   cannot wait for the close.
 - **Cost and latency as each component lands.** A reranker is proposed with its milliseconds and
@@ -249,30 +255,30 @@ re-teaching here; what the round adds is timing.
 - **Change and observability at the close**, as part of what you would build before launch.
 
 Tied to a requirement, a concern sounds like this (an illustration): *"Because a wrong policy
-answer is the failure we fear, the model answers only from retrieved passages and abstains below
-a relevance floor. That will send some questions to the HR team, so I'd measure that rate and
-tune the floor against it, rather than guess."* One sentence carries the feared failure, the
-mechanism, its price and how it would be measured.
+answer is the failure we fear, the model answers only from retrieved passages of each policy's
+current version, and abstains below a relevance floor. That will send some questions to the HR
+team, so I'd measure that rate and tune the floor against it, rather than guess."* Two sentences
+carry the feared failure, the mechanism, its price and how it would be measured.
 
-That sentence is a decision made in context, for this system's requirements, and it has to be
+That is a decision made in context, for this system's requirements, and it has to be
 yours: an assistant can list the options, but the round grades who chose among them and why.
 [Chapter 11](/ai-engineering/chapters/interview-loops/deep-dive-and-behavioral/) quotes one
 employer that says its design and behavioral rounds test that kind of judgment.
 
 <DatedCallout asOf="2026-04-22" source="Sierra blog" href="https://sierra.ai/blog/the-ai-native-interview">
-In an April 2026 post, Sierra says it replaced its coding phone screen with a system design
-interview, because the harder and more relevant problem is getting software into production in a
+In an April 2026 post on redesigning its engineering interview process, Sierra says it replaced
+its coding phone screen with a system design interview, because the harder and more relevant problem is getting software into production in a
 scalable way.
 </DatedCallout>
 
 ## See it: where do the next five minutes go?
 
-Five moments in one forty-five-minute round on one prompt. At each, choose where the next five
-minutes go before you reveal the answer.
+Five moments in one forty-five-minute round on the opener's prompt, run the way this chapter
+teaches. At each, choose where the next minutes go before you reveal the answer.
 
 <ScenarioQuiz client:visible data={designRoundData} />
 
-The pattern across all five: the next five minutes go to whatever the feared failure needs that
+The pattern across all five: the next minutes go to whatever the feared failure needs that
 is not yet on the board, whether that is a requirement, a measure, a component or a price.
 
 <Practice id="design-round-clock-plan" difficulty={3}>
@@ -286,24 +292,33 @@ and the first thing you would change.
 <details>
 <summary>One defensible answer</summary>
 
-- **Archetypes and the feared failure.** Two systems in one: an agent that acts (it reads order
-  data and replies on its own) and a draft for a person. The feared failure is the automatic path
-  telling a customer something false about their order, or anything about someone else's.
+- **Archetypes and the feared failure.** Two systems in one: a pipeline at volume that classifies
+  and routes every email, and a draft for a person. The automatic reply is also an action taken
+  with no person in the loop, so it carries an agent's risk of acting with more permission than
+  the sender has. The feared failure is the automatic path telling a customer something false
+  about their order, or anything about someone else's.
 - **Requirement questions.** How many emails a day, and what share ask about order status? Is an
   order looked up through the sender's verified account or from an order number typed in the
   email (the permission question)? How soon must a reply go out?
 - **Baseline.** Classify each email. For order status from a verified sender, call the order
-  system and fill a fixed template with its fields. For everything else, retrieve similar resolved
-  tickets and help-center passages and draft a reply for the agent.
+  system, fill a fixed template with its fields, and send it only to the address on the order's
+  account. A From address can be forged, so "verified" means the message passed its sending
+  domain's authentication checks, not just that the address matches. For everything else,
+  retrieve similar resolved tickets and help-center passages and draft a reply for the agent.
 - **Success measure.** On a few hundred real, labelled emails: precision of the "order status"
-  class (a false one is what sends a wrong automatic reply), factual accuracy of automatic replies
-  against the order system, and for drafts, the share agents send with light edits.
-- **Deep dive.** The gate on the automatic path: the classifier's threshold, matching the sender
-  to the order, and what happens below the threshold (the email becomes a draft). That is where
-  the feared failure lives; the drafting side fails softly because a person reads every draft.
-- **Cost.** Emails per day × (classification cost + share drafted × drafting cost), with
-  classification on a small model. Drafting is the term to price first, because it is the one
-  that runs a larger model over long context.
+  class (a false one is what sends a wrong automatic reply) and the share of order-status emails
+  answered automatically, which the threshold trades against it; factual accuracy of automatic
+  replies against the order system; no reply that discloses another customer's order, on a set
+  that includes mismatched order numbers and forged senders; and for drafts, the share agents send
+  with light edits.
+- **Deep dive.** The gate on the automatic path: the classifier's threshold, matching an
+  authenticated sender to the order (forged and mismatched senders included), and what happens
+  below the threshold (the email becomes a draft). That is where the feared failure lives; the
+  drafting side fails softly because a person reads every draft.
+- **Cost.** Emails per day × (classification cost + share drafted × (retrieval cost + drafting
+  cost)), where the share drafted includes order-status emails that fall below the threshold, with
+  classification on a small model. Drafting is the term to price first, because it is the one that
+  runs a larger model over long context.
 - **First change.** Once the measure runs, tune the threshold against the false-automatic rate,
   accepting more drafts for fewer wrong automatic replies, and say what rate would justify
   widening the automatic path.
@@ -326,14 +341,14 @@ and the first thing you would change.
 
 ### Industry variation
 
-- **Startups** — the baseline is close to what you would ship next month; the cost per request
-  and what one engineer can build weigh as much as scale.
-- **Enterprise and regulated** — data boundaries, permissions, audit and human review are
+- **Startups** — expect the baseline to be close to what you would ship next month, and the cost
+  per request and what one engineer can build to weigh as much as scale.
+- **Enterprise and regulated** — expect data boundaries, permissions, audit and human review to be
   requirements from the first minute; a design that sends data outside an approved boundary fails
   however good the rest of it is.
-- **Big tech and consumer scale** — quantitative reasoning about peak traffic, tail latency and
-  cost at volume carries the round, and platform pieces such as a shared gateway or evaluation
-  service are fair game as prompts.
+- **Big tech and consumer scale** — expect quantitative reasoning about peak traffic, tail latency
+  and cost at volume to carry much of the round, and platform pieces such as a shared gateway or
+  evaluation service to be fair game as prompts.
 - **Frontier labs and AI-native product companies** — the model changes under you, so expect
   questions on evaluating across model versions, routing between model sizes, and what you would
   build so that a model swap is safe.
@@ -350,4 +365,5 @@ that model agrees with people? What result would stop a release? How would you w
 launch? Before the next chapter, write that plan for the policy assistant in this chapter's
 opener.
 
-Next: **Chapter 8 — the eval-design round**, where the measure is the whole design.
+Next: **Chapter 8, [the eval-design round](/ai-engineering/chapters/interview-loops/eval-design-round/)**,
+where the measure is the whole design.

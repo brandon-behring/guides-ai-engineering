@@ -1,31 +1,31 @@
 {
   "name": "Answering for the record",
-  "note": "Seven hand-authored moments in AI-conducted rounds and the notices before them. The scenarios were written for this guide: none is a real company's question, and the AI interviewer's questions are reported in the prompts, not quoted, so no line is model output. Pick the strongest move, then read why.",
+  "note": "Seven hand-authored moments in AI-conducted rounds and the notices before them. The scenarios, and the questions in them, were written for this guide: none is a real company's question and no line is model output. Pick the strongest move, then read why.",
   "items": [
     {
       "id": "thin-follow-up",
       "prompt": "The AI interviewer follows up on your claim that a migration went smoothly: it asks what 'smoothly' means and how you knew. You never tracked a metric yourself.",
       "candidates": [
-        "Say what you did observe, who measured it, and what you would measure next time",
+        "Say what you observed, who measured it, and what you'd measure next time",
         "Give a figure, such as 99.9% uptime, since a precise number reads as credible",
         "Repeat the first answer with more detail about the team and the project's history",
         "Point out that a number was never part of the original question, and move on"
       ],
-      "correct": "Say what you did observe, who measured it, and what you would measure next time",
-      "explanation": "A follow-up names the gap the criteria wanted, here evidence. What you observed (no rollback, the error rate flat on the team's dashboard), who owned the measurement and what you would track next time is honest and checkable. An invented figure goes on a record that a person may ask about in the next round; more background adds words without evidence; deflecting leaves the gap open on the record.",
+      "correct": "Say what you observed, who measured it, and what you'd measure next time",
+      "explanation": "This follow-up names a gap the criteria wanted, here evidence. What you observed (no rollback, the error rate flat on the team's dashboard), who owned the measurement and what you would track next time is honest and checkable. An invented figure goes on a record that a person may ask about in the next round; more background adds words without evidence; deflecting leaves the gap open on the record.",
       "principle": "Answer a follow-up at its gap, with only what you can back."
     },
     {
       "id": "one-way-structure",
       "prompt": "A one-way recorded pre-screen gives you two minutes per question and no follow-ups. The question: 'Describe a technical decision you would make differently now.'",
       "candidates": [
-        "Open with the decision and what you would change, since no follow-up will ask for it",
+        "Open with the decision and what you'd change: no follow-up will ask for it",
         "Open with the project's background, so the reviewer has the full context before the decision",
         "List several decisions briefly, to show the range of systems you have worked on",
-        "Keep it to thirty seconds: a short answer leaves less to be scored against you"
+        "Keep it as short as you can: a short answer leaves less to be scored against you"
       ],
-      "correct": "Open with the decision and what you would change, since no follow-up will ask for it",
-      "explanation": "With no follow-up, the first answer has to contain what a follow-up would have asked: the decision, the change and the evidence that changed your mind. Leading with the decision puts it on the record even if time runs out. Background first risks the decision never arriving; a list gives no single decision any depth; and a thirty-second answer is exactly the thin answer a reviewer cannot score well.",
+      "correct": "Open with the decision and what you'd change: no follow-up will ask for it",
+      "explanation": "With no follow-up, the first answer has to contain what a follow-up would have asked: the decision, the change and the evidence that changed your mind. Leading with the decision puts it on the record even if time runs out. Background first risks the decision never arriving; a list gives no single decision any depth; and cutting the answer short to leave less on the record produces the thin answer a reviewer cannot score well. Length is not the measure: a checkable answer can be short, but it cannot leave out the evidence.",
       "principle": "When there is no second question, the first answer carries the follow-up."
     },
     {
@@ -51,7 +51,7 @@
         "Take the screen as offered, since a person can review your score if you ask later"
       ],
       "correct": "Ask the recruiter in writing, before the round, for the format or time you need",
-      "explanation": "Ask early, in writing, through the recruiter, naming what you need, and keep the reply. Explaining inside a recorded answer puts it in front of criteria not written for it, skipping can read as withdrawing, and asking afterwards asks a reviewer to discount a record that already exists.",
+      "explanation": "Ask early, in writing, through the recruiter, naming what you need, and keep the reply. Explaining inside a recorded answer puts it in front of criteria not written for it, and skipping can read as withdrawing. A later review, even where one is offered, reads a record made without the format you needed: use it if a decision goes against you, but it does not replace asking first.",
       "principle": "Ask for the format you need before the record exists."
     },
     {
@@ -77,7 +77,7 @@
         "Tell the pipeline story without comment; technical stories tend to score higher"
       ],
       "correct": "Say in one sentence which reading you are taking, since the record cannot ask you",
-      "explanation": "A reader of the record can see which question you answered only if you say so; then answer that reading fully. Two brief stories make two thin answers. A fixed question set may simply repeat the question, so waiting costs time without clarifying anything. And 'technical stories score higher' is a guess about criteria you have not seen; naming your reading lets the answer be judged on the question you chose.",
+      "explanation": "A reader of the record can see which question you answered only if you say so; then answer that reading fully. Two brief stories make two thin answers. If the question set is fixed, it may simply repeat the question, and even an adaptive one may not clarify, so waiting costs time without settling anything. And 'technical stories score higher' is a guess about criteria you have not seen; naming your reading lets the answer be judged on the question you chose.",
       "principle": "On the record, name the question you are answering."
     },
     {
