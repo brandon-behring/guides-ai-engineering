@@ -19,7 +19,9 @@ was given and returned, except the cached source pages and the built page text: 
 
 Guide 5's chapters are drafts, so the scaffold builds no page for them. Every round read pages built
 in a throwaway worktree (`~/Claude/.worktrees/guides-ai-engineering-wave2-preview`) with `draft`
-flipped locally and never committed: round 1 at 8f738cf, rounds 2 and 3 at 8f34cb6.
+flipped locally and never committed: round 1 at 8f738cf, rounds 2 and 3 at 8f34cb6, round 4 at
+b87ad99. The final `verify` of every round reads the b87ad99 pages, so each passage that decides an
+entry is on the page as it stands after the adversarial review.
 
 ## Rounds
 
@@ -47,11 +49,31 @@ flipped locally and never committed: round 1 at 8f738cf, rounds 2 and 3 at 8f34c
    rule with no live questioning), found passage supported; the finder's two other answers (the
    Sonar and Mercury callouts) accepted on review.
 
+4. **Round 4** (L03, L04, L05, L07; fresh finder and checker). The adversarial review (gate step 7)
+   changed the four passages: Ch 6's survey sentence, Ch 2's rule for a timed assessment with no
+   interviewer (C51), Ch 5's take-home paragraph and Ch 8's judge-agreement passage. On the b87ad99
+   pages the other five entries' passages are unchanged and still pass. L03: found passage
+   supported; old claim partly supported, as in round 1, accepted on review. L04: old claim
+   contradicted, found passage supported, and two other answers (C43's scoped sentence and C51's
+   rule) accepted on review. L05: old claim contradicted; found passage partly supported only for
+   its conditional advice ("where a defense round follows, each of these is something you can be
+   asked about"), accepted on review, and its other answer is round 1's. L07: old claim
+   contradicted, found passage supported.
+
+## Deciding rounds
+
+| Entry | Correction | Deciding round |
+|---|---|---|
+| L01, L02, L08 | C9, C10, C48 | 1 |
+| L09 | C49 | 2 |
+| L06 | C45 | 3 |
+| L03, L04, L05, L07 | C12, C43, C44, C46 | 4 |
+
 ## Re-running
 
 `verify` must be given the cache manifests the round was packed with: round 1 used this guide's
 manifest and Wave 1's (`docs/research/existing_guides_refresh/cache_manifest.yml`), which hold
-different captures of two of its URLs; rounds 2 and 3 used this guide's alone.
+different captures of two of its URLs; rounds 2 to 4 used this guide's alone.
 
 ```bash
 D=<a draft build's dist>
@@ -59,12 +81,13 @@ A="--spec docs/research/interview_loops/blind_check.yml --dist $D \
    --adjudication docs/research/interview_loops/blind_check_adjudication.yml"
 M=docs/research/interview_loops/cache_manifest.yml
 python3 scripts/research/blind_check.py verify $A --out ROUND1 --manifest $M \
-  --manifest docs/research/existing_guides_refresh/cache_manifest.yml --entries L01,L02,L03,L04,L05,L08
-python3 scripts/research/blind_check.py verify $A --out ROUND2 --manifest $M --entries L07,L09
+  --manifest docs/research/existing_guides_refresh/cache_manifest.yml --entries L01,L02,L08
+python3 scripts/research/blind_check.py verify $A --out ROUND2 --manifest $M --entries L09
 python3 scripts/research/blind_check.py verify $A --out ROUND3 --manifest $M --entries L06
+python3 scripts/research/blind_check.py verify $A --out ROUND4 --manifest $M --entries L03,L04,L05,L07
 ```
 
-Result on 2026-12-07: 6/6, 2/2 and 1/1. All 9 corrections pass; 6 statements accepted on review
-(L03 and L09 old claims, L07's passage, and the other answers of L04, L05 and L06). The commit that
-added this record (eafe655) says 7: it counted a row for L06's old claim from rounds 1 and 2, which
-the deciding round never used (its checker contradicted that claim), and which was then removed.
+Result on 2026-12-07, on the b87ad99 pages: 3/3, 1/1, 1/1 and 4/4. All 9 corrections pass; 6
+statements accepted on review (the old claims of L03 and L09; L05's round-4 passage; the other
+answers of L04, L05 and L06), and no ruling in the file goes unused. Earlier counts in commit messages
+(eafe655: 7; 49e12fd: 6 at the time) describe the file before round 4.

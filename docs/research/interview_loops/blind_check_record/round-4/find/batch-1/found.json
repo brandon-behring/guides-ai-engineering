@@ -1,0 +1,35 @@
+[
+ {
+  "id": "L04",
+  "page": "interview-loops/rules-of-the-round",
+  "quote": "Nothing in writing does not mean anything goes. Treat it as a question, and ask it.",
+  "other_answers": [
+   "Some treat silence in a live round as no AI.",
+   "If they conflict, or both are silent, follow the stricter reading, and tell the recruiter in writing what you assumed, before the deadline if you can."
+  ],
+  "note": ""
+ },
+ {
+  "id": "L05",
+  "page": "interview-loops/take-home-and-defense",
+  "quote": "Where a defense round follows, each of these is something you can be asked about, and some rounds also score the artifacts themselves: the README, the documentation, the quality of the code and its tests.",
+  "other_answers": [
+   "The take-home becomes the agenda for that conversation."
+  ],
+  "note": ""
+ },
+ {
+  "id": "L07",
+  "page": "interview-loops/eval-design-round",
+  "quote": "That number is the reference to read the judge's against, not a ceiling on it (in one setup of a published study, a model judge agreed with people more often than people agreed with each other, 85% against 81%): it says how settled the labels are.",
+  "other_answers": [],
+  "note": ""
+ },
+ {
+  "id": "L03",
+  "page": "interview-loops/ai-conducted-interviews",
+  "quote": "Greenhouse's 2026 Candidate AI Interview Report surveyed 1,200 US job seekers (of 2,950 in five countries): 63% of US job seekers say they have already experienced an AI interview.",
+  "other_answers": [],
+  "note": ""
+ }
+]

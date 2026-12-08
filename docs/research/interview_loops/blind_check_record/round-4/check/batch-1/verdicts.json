@@ -1,0 +1,58 @@
+[
+  {
+    "id": "T01",
+    "verdict": "supported",
+    "source": "S3",
+    "quote": "Ask your recruiter about the AI policy for any take-home assignment before you begin.",
+    "reason": "Both pages tell the candidate to ask when the rules are unclear: S3 says to ask the recruiter before a take-home begins and, for live rounds, to ask if unsure whether AI use is expected; S4 says to speak with the recruiting partner about any questions. S3 also shows that silence does not mean anything goes: in live assessments AI is allowed 'only if explicitly permitted', and misrepresentation is prohibited at every stage."
+  },
+  {
+    "id": "T02",
+    "verdict": "contradicted",
+    "source": "S2",
+    "quote": "Performance and functionality: How well does your final submission work? For user-facing tools, are the ergonomics user-friendly?",
+    "reason": "In S2's AI-allowed round, the submission itself is graded: its functionality, its code quality and documentation ('how's your code quality? ... did you write tests?'), and its README.md, which Perplexity says it will 'use ... to understand what you built'. Nothing in S2 says the parts serve only as topics to talk about."
+  },
+  {
+    "id": "T03",
+    "verdict": "contradicted",
+    "source": "S3",
+    "quote": "Take-home assignments: You can use AI in the same way you would on the job (e.g., brainstorming, debugging, outlining), provided the specific assignment instructions do not prohibit it.",
+    "reason": "The published defaults are not uniformly 'no AI'. New Relic's take-home default is that AI is allowed unless the instructions prohibit it, and GitLab (S4) says 'transparent use of AI is welcome' in technical assessments. Only New Relic's live-assessment rule (AI 'only if explicitly permitted') matches the statement, so it cannot be generalised to company defaults as a whole."
+  },
+  {
+    "id": "T04",
+    "verdict": "contradicted",
+    "source": "S1",
+    "quote": "The agreement under setup S2 (w/o tie) between GPT-4 and humans reaches 85%, which is even higher than the agreement among humans (81%).",
+    "reason": "S1 reports a judge whose agreement with humans (85%) exceeded the humans' agreement with each other (81%), so human-human agreement is not a ceiling. Appendix D.3 adds that human-human agreement 'could be a lower estimation' and puts the upper bound elsewhere, at the agreement between the human majority and individual humans."
+  },
+  {
+    "id": "T05",
+    "verdict": "supported",
+    "source": "S1",
+    "quote": "The agreement under setup S2 (w/o tie) between GPT-4 and humans reaches 85%, which is even higher than the agreement among humans (81%).",
+    "reason": "S1 gives the 85% against 81% result for one setup (S2, ties excluded) and uses human-human agreement as the benchmark the judge is compared with ('the same level of agreement between humans'), not as a cap. The closing gloss, 'how settled the labels are', restates S1's own definition in D.3: the probability that two different humans agree on the vote for a question."
+  },
+  {
+    "id": "T06",
+    "verdict": "supported",
+    "source": "S6",
+    "quote": "Now, nearly two-thirds of US job seekers (63%) say they've already experienced one.",
+    "reason": "S6 ties the 63% to US job seekers and describes the survey as 2,950 job seekers across the US, UK, Ireland, Germany and Australia (five countries). S5's methodology gives 1,200 US-based respondents out of 2,950 and says the release's findings reflect US respondents."
+  },
+  {
+    "id": "T07",
+    "verdict": "partly supported",
+    "source": "S2",
+    "quote": "Code quality and legibility: how's your code quality? how well-organized is the codebase? How's the documentation? If time permits, did you write tests?",
+    "reason": "S2 supports the second half: the round scores code quality, documentation and whether tests were written, and the Communication criterion scores the README.md. S2 has no defense round in which the candidate is asked questions, though. It ends with a recap the candidate presents to a recording, and 'no Perplexity employee will be dialing in', so the first clause goes beyond the source."
+  },
+  {
+    "id": "T08",
+    "verdict": "partly supported",
+    "source": "S5",
+    "quote": "Unless otherwise noted, all findings cited in this release reflect U.S. respondents (n=1,200).",
+    "reason": "The figure matches S5's headline, but per its methodology the 63% is a US-only result, and S6 says 'nearly two-thirds of US job seekers (63%)'. Leaving out 'US' widens a 1,200-person US sample to job seekers in general, or to the 2,950-person five-country survey."
+  }
+]
