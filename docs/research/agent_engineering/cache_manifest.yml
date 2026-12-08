@@ -1,0 +1,3809 @@
+# Cache manifest — agent_engineering (Wave 3 of the late-2026 rebuild)
+# Content-addressed captures in ~/Claude/research_cache, made with
+# research_toolkit/scripts/cache_source.py (generic User-Agent). "stub" means the page needed
+# JavaScript (Playwright is not installed); the visible text is still in text_path.
+
+schema_version: 2
+topic: agent_engineering
+generated_at: 2026-12-07
+current_as_of: 2026-12-07
+freshness_policy: strict_live
+cache_root: ~/Claude/research_cache
+entries:
+  - cache_id: cache_b896aa5625a2b02b
+    source_url: https://www.anthropic.com/research/building-effective-agents
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 225315
+    sha256: b896aa5625a2b02b7b31484cdd6b31b759703c84ce0916f3bb8119a87a920e1c
+    raw_path: blobs/sha256/b896aa5625a2b02b7b31484cdd6b31b759703c84ce0916f3bb8119a87a920e1c
+    text_path: text/sha256/b896aa5625a2b02b7b31484cdd6b31b759703c84ce0916f3bb8119a87a920e1c.txt
+    metadata_path: metadata/sha256/b896aa5625a2b02b7b31484cdd6b31b759703c84ce0916f3bb8119a87a920e1c.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    published_online: 2024-12-19
+  - cache_id: cache_450008cd4df96bd7
+    source_url: https://www.anthropic.com/research/effective-context-engineering-for-ai-agents
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 207133
+    sha256: 450008cd4df96bd7cd3b543d64ec3b4df54a6255a78a929672837626d601bacd
+    raw_path: blobs/sha256/450008cd4df96bd7cd3b543d64ec3b4df54a6255a78a929672837626d601bacd
+    text_path: text/sha256/450008cd4df96bd7cd3b543d64ec3b4df54a6255a78a929672837626d601bacd.txt
+    metadata_path: metadata/sha256/450008cd4df96bd7cd3b543d64ec3b4df54a6255a78a929672837626d601bacd.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    published_online: 2025-09-29
+  - cache_id: cache_6c8a683fc3543097
+    source_url: https://www.anthropic.com/research/effective-harnesses-for-long-running-agents
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 190616
+    sha256: 6c8a683fc354309756b58e8a092085633c301eb4dc6a13a96a96729161bc1a3c
+    raw_path: blobs/sha256/6c8a683fc354309756b58e8a092085633c301eb4dc6a13a96a96729161bc1a3c
+    text_path: text/sha256/6c8a683fc354309756b58e8a092085633c301eb4dc6a13a96a96729161bc1a3c.txt
+    metadata_path: metadata/sha256/6c8a683fc354309756b58e8a092085633c301eb4dc6a13a96a96729161bc1a3c.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    published_online: 2025-11-26
+  - cache_id: cache_b43ffac7aabea5b6
+    source_url: https://platform.claude.com/docs/en/build-with-claude/context-windows.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 16372
+    sha256: b43ffac7aabea5b6a515c77e80358bf9b03de09e09721a14aba3692cffa4a898
+    raw_path: blobs/sha256/b43ffac7aabea5b6a515c77e80358bf9b03de09e09721a14aba3692cffa4a898
+    text_path: text/sha256/b43ffac7aabea5b6a515c77e80358bf9b03de09e09721a14aba3692cffa4a898.txt
+    metadata_path: metadata/sha256/b43ffac7aabea5b6a515c77e80358bf9b03de09e09721a14aba3692cffa4a898.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+  - cache_id: cache_d39e32abdef2a8e3
+    source_url: https://platform.claude.com/docs/en/build-with-claude/compaction.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 7903
+    sha256: d39e32abdef2a8e3faa8f63c648a9ac4007e203ff9e0cc3d30581ddbe9c57a40
+    raw_path: blobs/sha256/d39e32abdef2a8e3faa8f63c648a9ac4007e203ff9e0cc3d30581ddbe9c57a40
+    text_path: text/sha256/d39e32abdef2a8e3faa8f63c648a9ac4007e203ff9e0cc3d30581ddbe9c57a40.txt
+    metadata_path: metadata/sha256/d39e32abdef2a8e3faa8f63c648a9ac4007e203ff9e0cc3d30581ddbe9c57a40.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+  - cache_id: cache_0b00ad5ca45f1d70
+    source_url: https://platform.claude.com/docs/en/build-with-claude/compaction-threshold.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 132939
+    sha256: 0b00ad5ca45f1d70bf6fb953381caf3576ce1817314dbaf7fc9d6f2740d3b936
+    raw_path: blobs/sha256/0b00ad5ca45f1d70bf6fb953381caf3576ce1817314dbaf7fc9d6f2740d3b936
+    text_path: text/sha256/0b00ad5ca45f1d70bf6fb953381caf3576ce1817314dbaf7fc9d6f2740d3b936.txt
+    metadata_path: metadata/sha256/0b00ad5ca45f1d70bf6fb953381caf3576ce1817314dbaf7fc9d6f2740d3b936.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+  - cache_id: cache_651951717e81a4fc
+    source_url: https://platform.claude.com/docs/en/build-with-claude/compaction-keep-recent-turns.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 25160
+    sha256: 651951717e81a4fc39633c6e12c0afa858a65d1a5e7f284c93b0deb0698d5b14
+    raw_path: blobs/sha256/651951717e81a4fc39633c6e12c0afa858a65d1a5e7f284c93b0deb0698d5b14
+    text_path: text/sha256/651951717e81a4fc39633c6e12c0afa858a65d1a5e7f284c93b0deb0698d5b14.txt
+    metadata_path: metadata/sha256/651951717e81a4fc39633c6e12c0afa858a65d1a5e7f284c93b0deb0698d5b14.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+  - cache_id: cache_980c9c12465bb79b
+    source_url: https://platform.claude.com/docs/en/build-with-claude/context-editing.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 102217
+    sha256: 980c9c12465bb79b040eebbc34be9d8fb337280e192db9d0440704d6784b9b00
+    raw_path: blobs/sha256/980c9c12465bb79b040eebbc34be9d8fb337280e192db9d0440704d6784b9b00
+    text_path: text/sha256/980c9c12465bb79b040eebbc34be9d8fb337280e192db9d0440704d6784b9b00.txt
+    metadata_path: metadata/sha256/980c9c12465bb79b040eebbc34be9d8fb337280e192db9d0440704d6784b9b00.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+  - cache_id: cache_fe87b0e2df911996
+    source_url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 41491
+    sha256: fe87b0e2df91199607c789c77ccb881e196db26924617f42a6503a5c5d95a7fb
+    raw_path: blobs/sha256/fe87b0e2df91199607c789c77ccb881e196db26924617f42a6503a5c5d95a7fb
+    text_path: text/sha256/fe87b0e2df91199607c789c77ccb881e196db26924617f42a6503a5c5d95a7fb.txt
+    metadata_path: metadata/sha256/fe87b0e2df91199607c789c77ccb881e196db26924617f42a6503a5c5d95a7fb.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+  - cache_id: cache_29965d49cbd26941
+    source_url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/manage-tool-context.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 4899
+    sha256: 29965d49cbd26941925143b93057b1e59f7137f1c9f76e6da8ddbc28d209b576
+    raw_path: blobs/sha256/29965d49cbd26941925143b93057b1e59f7137f1c9f76e6da8ddbc28d209b576
+    text_path: text/sha256/29965d49cbd26941925143b93057b1e59f7137f1c9f76e6da8ddbc28d209b576.txt
+    metadata_path: metadata/sha256/29965d49cbd26941925143b93057b1e59f7137f1c9f76e6da8ddbc28d209b576.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+  - cache_id: cache_5f5b4b7e5d81d6f1
+    source_url: https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 155554
+    sha256: 5f5b4b7e5d81d6f132860b1a943ac0b5640a2a1f790d06036ca2e337acb115d7
+    raw_path: blobs/sha256/5f5b4b7e5d81d6f132860b1a943ac0b5640a2a1f790d06036ca2e337acb115d7
+    text_path: text/sha256/5f5b4b7e5d81d6f132860b1a943ac0b5640a2a1f790d06036ca2e337acb115d7.txt
+    metadata_path: metadata/sha256/5f5b4b7e5d81d6f132860b1a943ac0b5640a2a1f790d06036ca2e337acb115d7.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+  - cache_id: cache_2bc95ea641834d4d
+    source_url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-use-with-prompt-caching.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 8288
+    sha256: 2bc95ea641834d4d593942c45001c6f7f3640344d9323b08072d15b6d37b4d0a
+    raw_path: blobs/sha256/2bc95ea641834d4d593942c45001c6f7f3640344d9323b08072d15b6d37b4d0a
+    text_path: text/sha256/2bc95ea641834d4d593942c45001c6f7f3640344d9323b08072d15b6d37b4d0a.txt
+    metadata_path: metadata/sha256/2bc95ea641834d4d593942c45001c6f7f3640344d9323b08072d15b6d37b4d0a.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+  - cache_id: cache_9a3b7be3d2845762
+    source_url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 10735
+    sha256: 9a3b7be3d2845762430b40ae74db7d9a21f4c9d8d5763fda8f12ffe0911ea8c3
+    raw_path: blobs/sha256/9a3b7be3d2845762430b40ae74db7d9a21f4c9d8d5763fda8f12ffe0911ea8c3
+    text_path: text/sha256/9a3b7be3d2845762430b40ae74db7d9a21f4c9d8d5763fda8f12ffe0911ea8c3.txt
+    metadata_path: metadata/sha256/9a3b7be3d2845762430b40ae74db7d9a21f4c9d8d5763fda8f12ffe0911ea8c3.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+  - cache_id: cache_a9d6876038fdfc57
+    source_url: https://code.claude.com/docs/en/agent-sdk/agent-loop.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 41178
+    sha256: a9d6876038fdfc5712ce1a542d7af81014be3c42828919ee4fbb9c8a17b1006a
+    raw_path: blobs/sha256/a9d6876038fdfc5712ce1a542d7af81014be3c42828919ee4fbb9c8a17b1006a
+    text_path: text/sha256/a9d6876038fdfc5712ce1a542d7af81014be3c42828919ee4fbb9c8a17b1006a.txt
+    metadata_path: metadata/sha256/a9d6876038fdfc5712ce1a542d7af81014be3c42828919ee4fbb9c8a17b1006a.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_last_modified: Tue, 08 Dec 2026 00:54:44 GMT
+  - cache_id: cache_dced43684e16d83c
+    source_url: https://code.claude.com/docs/en/how-claude-code-works.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 19762
+    sha256: dced43684e16d83caf78103c5200b9fe30ef913b88e45fc74da8e7b784cc8fb7
+    raw_path: blobs/sha256/dced43684e16d83caf78103c5200b9fe30ef913b88e45fc74da8e7b784cc8fb7
+    text_path: text/sha256/dced43684e16d83caf78103c5200b9fe30ef913b88e45fc74da8e7b784cc8fb7.txt
+    metadata_path: metadata/sha256/dced43684e16d83caf78103c5200b9fe30ef913b88e45fc74da8e7b784cc8fb7.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_last_modified: Tue, 08 Dec 2026 00:45:20 GMT
+  - cache_id: cache_045b921f46eb183f
+    source_url: https://openai.com/index/unrolling-the-codex-agent-loop/
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 642571
+    sha256: 045b921f46eb183f4d41bdf6d561d081edd90464c15b32557c725266e9642a0b
+    raw_path: blobs/sha256/045b921f46eb183f4d41bdf6d561d081edd90464c15b32557c725266e9642a0b
+    text_path: text/sha256/045b921f46eb183f4d41bdf6d561d081edd90464c15b32557c725266e9642a0b.txt
+    metadata_path: metadata/sha256/045b921f46eb183f4d41bdf6d561d081edd90464c15b32557c725266e9642a0b.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+  - cache_id: cache_f75c0a0854919b88
+    source_url: https://openai.com/index/harness-engineering/
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 542175
+    sha256: f75c0a0854919b88e885ca0c04ef29992eae4427bf41ade10a9271567f3cb999
+    raw_path: blobs/sha256/f75c0a0854919b88e885ca0c04ef29992eae4427bf41ade10a9271567f3cb999
+    text_path: text/sha256/f75c0a0854919b88e885ca0c04ef29992eae4427bf41ade10a9271567f3cb999.txt
+    metadata_path: metadata/sha256/f75c0a0854919b88e885ca0c04ef29992eae4427bf41ade10a9271567f3cb999.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+  - cache_id: cache_123a50df873a29e2
+    source_url: https://developers.openai.com/api/docs/guides/compaction.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 39851
+    sha256: 123a50df873a29e28961669b4273e82cd41a4b98b21146501424681036df66b1
+    raw_path: blobs/sha256/123a50df873a29e28961669b4273e82cd41a4b98b21146501424681036df66b1
+    text_path: text/sha256/123a50df873a29e28961669b4273e82cd41a4b98b21146501424681036df66b1.txt
+    metadata_path: metadata/sha256/123a50df873a29e28961669b4273e82cd41a4b98b21146501424681036df66b1.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: bcef41ca22abafd3b51a012bed17da3a
+    http_last_modified: Mon, 07 Dec 2026 23:20:55 GMT
+  - cache_id: cache_df5686eba0ca5edf
+    source_url: https://developers.openai.com/api/docs/guides/conversation-state.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 26225
+    sha256: df5686eba0ca5edf29178953f85ff8c562c01ae075feaf4da534919dd289584a
+    raw_path: blobs/sha256/df5686eba0ca5edf29178953f85ff8c562c01ae075feaf4da534919dd289584a
+    text_path: text/sha256/df5686eba0ca5edf29178953f85ff8c562c01ae075feaf4da534919dd289584a.txt
+    metadata_path: metadata/sha256/df5686eba0ca5edf29178953f85ff8c562c01ae075feaf4da534919dd289584a.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: 2c9834dfc1860588f09d8b8162e288b1
+    http_last_modified: Mon, 07 Dec 2026 23:39:46 GMT
+  - cache_id: cache_3bf64f39b928469d
+    source_url: https://developers.openai.com/api/docs/guides/prompt-caching.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 59152
+    sha256: 3bf64f39b928469d39b246cf83d87e2e9e7e529712219c562a93a8fbd24f1698
+    raw_path: blobs/sha256/3bf64f39b928469d39b246cf83d87e2e9e7e529712219c562a93a8fbd24f1698
+    text_path: text/sha256/3bf64f39b928469d39b246cf83d87e2e9e7e529712219c562a93a8fbd24f1698.txt
+    metadata_path: metadata/sha256/3bf64f39b928469d39b246cf83d87e2e9e7e529712219c562a93a8fbd24f1698.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: a460d56e84550c6620e02e346c626cf2
+    http_last_modified: Mon, 07 Dec 2026 23:18:38 GMT
+  - cache_id: cache_deac2ff5f93fcf6c
+    source_url: https://developers.openai.com/api/docs/guides/agents/running-agents.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 8200
+    sha256: deac2ff5f93fcf6cbc0e530d133e8f3a605e14af4682c2f15ce7cb901b5b8bf6
+    raw_path: blobs/sha256/deac2ff5f93fcf6cbc0e530d133e8f3a605e14af4682c2f15ce7cb901b5b8bf6
+    text_path: text/sha256/deac2ff5f93fcf6cbc0e530d133e8f3a605e14af4682c2f15ce7cb901b5b8bf6.txt
+    metadata_path: metadata/sha256/deac2ff5f93fcf6cbc0e530d133e8f3a605e14af4682c2f15ce7cb901b5b8bf6.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: 69a187d72cd89c82e6846ac1ac55f5f9
+    http_last_modified: Mon, 07 Dec 2026 23:52:10 GMT
+  - cache_id: cache_81288921d42c1ff3
+    source_url: https://developers.openai.com/api/docs/guides/agents/guardrails-approvals.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 10868
+    sha256: 81288921d42c1ff3b84df769639d54f484a3dc52889e84eda0632b9ec4f6996d
+    raw_path: blobs/sha256/81288921d42c1ff3b84df769639d54f484a3dc52889e84eda0632b9ec4f6996d
+    text_path: text/sha256/81288921d42c1ff3b84df769639d54f484a3dc52889e84eda0632b9ec4f6996d.txt
+    metadata_path: metadata/sha256/81288921d42c1ff3b84df769639d54f484a3dc52889e84eda0632b9ec4f6996d.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: b2f344b4f82fc287413b5cee03dcd43d
+    http_last_modified: Mon, 07 Dec 2026 23:57:48 GMT
+  - cache_id: cache_755df9fa1c04a492
+    source_url: https://developers.openai.com/api/docs/guides/agents-api/architecture.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 5845
+    sha256: 755df9fa1c04a492876c914dab97e88a358ef069a96c2acc39f88d189bdfc2e3
+    raw_path: blobs/sha256/755df9fa1c04a492876c914dab97e88a358ef069a96c2acc39f88d189bdfc2e3
+    text_path: text/sha256/755df9fa1c04a492876c914dab97e88a358ef069a96c2acc39f88d189bdfc2e3.txt
+    metadata_path: metadata/sha256/755df9fa1c04a492876c914dab97e88a358ef069a96c2acc39f88d189bdfc2e3.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: 404359f9ba0b03df4408408a76937012
+    http_last_modified: Tue, 08 Dec 2026 00:24:42 GMT
+  - cache_id: cache_63de134254b193eb
+    source_url: https://developers.openai.com/api/docs/guides/agents-api/sessions/memory-and-history.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 19907
+    sha256: 63de134254b193eb5fec671a120273c599db138d1f31854896cd53a6a0bc618c
+    raw_path: blobs/sha256/63de134254b193eb5fec671a120273c599db138d1f31854896cd53a6a0bc618c
+    text_path: text/sha256/63de134254b193eb5fec671a120273c599db138d1f31854896cd53a6a0bc618c.txt
+    metadata_path: metadata/sha256/63de134254b193eb5fec671a120273c599db138d1f31854896cd53a6a0bc618c.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: d2874bba8c216cee2f7a0fb0b883ae65
+    http_last_modified: Mon, 07 Dec 2026 23:36:40 GMT
+  - cache_id: cache_fd67349b080c4e3c
+    source_url: https://developers.openai.com/api/docs/guides/agents/results.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 3847
+    sha256: fd67349b080c4e3c6c2078c8940be7d90791cc113843760a645c005b2ee2e657
+    raw_path: blobs/sha256/fd67349b080c4e3c6c2078c8940be7d90791cc113843760a645c005b2ee2e657
+    text_path: text/sha256/fd67349b080c4e3c6c2078c8940be7d90791cc113843760a645c005b2ee2e657.txt
+    metadata_path: metadata/sha256/fd67349b080c4e3c6c2078c8940be7d90791cc113843760a645c005b2ee2e657.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: 3f00c4fff98a5c3ff6ca9ac121756d80
+    http_last_modified: Tue, 08 Dec 2026 00:24:50 GMT
+  - cache_id: cache_df4f61b609550619
+    source_url: https://developers.openai.com/api/docs/guides/agents.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 5432
+    sha256: df4f61b609550619a3f9e445c66d28318b9f681affe1a819ef0098cde32bf43a
+    raw_path: blobs/sha256/df4f61b609550619a3f9e445c66d28318b9f681affe1a819ef0098cde32bf43a
+    text_path: text/sha256/df4f61b609550619a3f9e445c66d28318b9f681affe1a819ef0098cde32bf43a.txt
+    metadata_path: metadata/sha256/df4f61b609550619a3f9e445c66d28318b9f681affe1a819ef0098cde32bf43a.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: d0809dbc91ab60967d1c7c6d682124f0
+    http_last_modified: Tue, 08 Dec 2026 00:24:49 GMT
+  - cache_id: cache_d986256b92108e5d
+    source_url: https://developers.openai.com/blog/run-long-horizon-tasks-with-codex.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 11686
+    sha256: d986256b92108e5d76e08e1b06707b93fe3b0a52693080fcde0e275c03042d3f
+    raw_path: blobs/sha256/d986256b92108e5d76e08e1b06707b93fe3b0a52693080fcde0e275c03042d3f
+    text_path: text/sha256/d986256b92108e5d76e08e1b06707b93fe3b0a52693080fcde0e275c03042d3f.txt
+    metadata_path: metadata/sha256/d986256b92108e5d76e08e1b06707b93fe3b0a52693080fcde0e275c03042d3f.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: a7df21f79e99e4e4a39bd22b5f9bfc81
+    http_last_modified: Mon, 07 Dec 2026 23:19:41 GMT
+  - cache_id: cache_effae40060225edf
+    source_url: https://developers.openai.com/blog/skills-shell-tips.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 11941
+    sha256: effae40060225edf6183955e3e2cb521e66ff56f9ac1140bee1582ad8997a640
+    raw_path: blobs/sha256/effae40060225edf6183955e3e2cb521e66ff56f9ac1140bee1582ad8997a640
+    text_path: text/sha256/effae40060225edf6183955e3e2cb521e66ff56f9ac1140bee1582ad8997a640.txt
+    metadata_path: metadata/sha256/effae40060225edf6183955e3e2cb521e66ff56f9ac1140bee1582ad8997a640.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: f723f0fc17b8cfd968947b7573a832ec
+    http_last_modified: Mon, 07 Dec 2026 23:36:50 GMT
+  - cache_id: cache_a1deee4c0b3ca16a
+    source_url: https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 6517
+    sha256: a1deee4c0b3ca16a20385c27f0692e22d5150fdec81710c04742dd5da29f0468
+    raw_path: blobs/sha256/a1deee4c0b3ca16a20385c27f0692e22d5150fdec81710c04742dd5da29f0468
+    text_path: text/sha256/a1deee4c0b3ca16a20385c27f0692e22d5150fdec81710c04742dd5da29f0468.txt
+    metadata_path: metadata/sha256/a1deee4c0b3ca16a20385c27f0692e22d5150fdec81710c04742dd5da29f0468.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: d24febfa10fa5a4fe8fdb142f3c80af4
+    http_last_modified: Mon, 07 Dec 2026 23:18:05 GMT
+  - cache_id: cache_791361d801f230e7
+    source_url: https://aistudio.google.com/docs/caching.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 46157
+    sha256: 791361d801f230e7cad85bb1716752b8951c8299a63cdb493664039742ef21ef
+    raw_path: blobs/sha256/791361d801f230e7cad85bb1716752b8951c8299a63cdb493664039742ef21ef
+    text_path: text/sha256/791361d801f230e7cad85bb1716752b8951c8299a63cdb493664039742ef21ef.txt
+    metadata_path: metadata/sha256/791361d801f230e7cad85bb1716752b8951c8299a63cdb493664039742ef21ef.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+  - cache_id: cache_1ce558f4952ab696
+    source_url: https://aistudio.google.com/docs/long-context.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 16852
+    sha256: 1ce558f4952ab696aab7e21a9163599b3808ddfd900030c4ae6eba0675d2de8a
+    raw_path: blobs/sha256/1ce558f4952ab696aab7e21a9163599b3808ddfd900030c4ae6eba0675d2de8a
+    text_path: text/sha256/1ce558f4952ab696aab7e21a9163599b3808ddfd900030c4ae6eba0675d2de8a.txt
+    metadata_path: metadata/sha256/1ce558f4952ab696aab7e21a9163599b3808ddfd900030c4ae6eba0675d2de8a.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+  - cache_id: cache_501e910a759b72d4
+    source_url: https://aistudio.google.com/docs/interactions-overview.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 19548
+    sha256: 501e910a759b72d44eae6a1e0e0a5f81e64f3f52dbb9346d91bfc69f55be0efb
+    raw_path: blobs/sha256/501e910a759b72d44eae6a1e0e0a5f81e64f3f52dbb9346d91bfc69f55be0efb
+    text_path: text/sha256/501e910a759b72d44eae6a1e0e0a5f81e64f3f52dbb9346d91bfc69f55be0efb.txt
+    metadata_path: metadata/sha256/501e910a759b72d44eae6a1e0e0a5f81e64f3f52dbb9346d91bfc69f55be0efb.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+  - cache_id: cache_52ef3b3c4eddc679
+    source_url: https://aistudio.google.com/docs/agents.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 7247
+    sha256: 52ef3b3c4eddc6796474d69a138ead9bd1a032c7bbccef029fc5a7f1d0ab8615
+    raw_path: blobs/sha256/52ef3b3c4eddc6796474d69a138ead9bd1a032c7bbccef029fc5a7f1d0ab8615
+    text_path: text/sha256/52ef3b3c4eddc6796474d69a138ead9bd1a032c7bbccef029fc5a7f1d0ab8615.txt
+    metadata_path: metadata/sha256/52ef3b3c4eddc6796474d69a138ead9bd1a032c7bbccef029fc5a7f1d0ab8615.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+  - cache_id: cache_59159682482e87fe
+    source_url: https://adk.dev/context/index.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 88038
+    sha256: 59159682482e87feff66aba9e8180152bcaf42fbd170c33da419a64c36f0b393
+    raw_path: blobs/sha256/59159682482e87feff66aba9e8180152bcaf42fbd170c33da419a64c36f0b393
+    text_path: text/sha256/59159682482e87feff66aba9e8180152bcaf42fbd170c33da419a64c36f0b393.txt
+    metadata_path: metadata/sha256/59159682482e87feff66aba9e8180152bcaf42fbd170c33da419a64c36f0b393.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: 6b175174-157e6
+    http_last_modified: Tue, 08 Dec 2026 00:38:12 GMT
+  - cache_id: cache_0f374614442e6038
+    source_url: https://adk.dev/context/compaction/index.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 14220
+    sha256: 0f374614442e60389efdfe674d5d5c9b53227bc16e244b0b953186ca6b0ca4d9
+    raw_path: blobs/sha256/0f374614442e60389efdfe674d5d5c9b53227bc16e244b0b953186ca6b0ca4d9
+    text_path: text/sha256/0f374614442e60389efdfe674d5d5c9b53227bc16e244b0b953186ca6b0ca4d9.txt
+    metadata_path: metadata/sha256/0f374614442e60389efdfe674d5d5c9b53227bc16e244b0b953186ca6b0ca4d9.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: 6b175174-378c
+    http_last_modified: Tue, 08 Dec 2026 00:38:12 GMT
+  - cache_id: cache_5a5cc0f41bd882ff
+    source_url: https://adk.dev/context/caching/index.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 7632
+    sha256: 5a5cc0f41bd882ff62e9afbc4fad6849a1dde0a41a01f55c5af5bba7b8cd9fcf
+    raw_path: blobs/sha256/5a5cc0f41bd882ff62e9afbc4fad6849a1dde0a41a01f55c5af5bba7b8cd9fcf
+    text_path: text/sha256/5a5cc0f41bd882ff62e9afbc4fad6849a1dde0a41a01f55c5af5bba7b8cd9fcf.txt
+    metadata_path: metadata/sha256/5a5cc0f41bd882ff62e9afbc4fad6849a1dde0a41a01f55c5af5bba7b8cd9fcf.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: 6b175174-1dd0
+    http_last_modified: Tue, 08 Dec 2026 00:38:12 GMT
+  - cache_id: cache_6010a8bd2c625612
+    source_url: https://adk.dev/sessions/index.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 3640
+    sha256: 6010a8bd2c6256121495d37e282d8a183307c92f9f8f485360fb78d9d09a8f7a
+    raw_path: blobs/sha256/6010a8bd2c6256121495d37e282d8a183307c92f9f8f485360fb78d9d09a8f7a
+    text_path: text/sha256/6010a8bd2c6256121495d37e282d8a183307c92f9f8f485360fb78d9d09a8f7a.txt
+    metadata_path: metadata/sha256/6010a8bd2c6256121495d37e282d8a183307c92f9f8f485360fb78d9d09a8f7a.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: 6b175174-e38
+    http_last_modified: Tue, 08 Dec 2026 00:38:12 GMT
+  - cache_id: cache_b8d6f14707a7c18e
+    source_url: https://adk.dev/sessions/memory/index.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 49402
+    sha256: b8d6f14707a7c18e3ec6c3bb3a34e243eb192277325b96ee0b8ad2a22bb8ecda
+    raw_path: blobs/sha256/b8d6f14707a7c18e3ec6c3bb3a34e243eb192277325b96ee0b8ad2a22bb8ecda
+    text_path: text/sha256/b8d6f14707a7c18e3ec6c3bb3a34e243eb192277325b96ee0b8ad2a22bb8ecda.txt
+    metadata_path: metadata/sha256/b8d6f14707a7c18e3ec6c3bb3a34e243eb192277325b96ee0b8ad2a22bb8ecda.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: 6b175174-c0fa
+    http_last_modified: Tue, 08 Dec 2026 00:38:12 GMT
+  - cache_id: cache_f27b5386a86dc1ef
+    source_url: https://adk.dev/sessions/state/index.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 48752
+    sha256: f27b5386a86dc1ef48a1438d8c394b534edfce5b62e54c9f339c2b5d42a15afe
+    raw_path: blobs/sha256/f27b5386a86dc1ef48a1438d8c394b534edfce5b62e54c9f339c2b5d42a15afe
+    text_path: text/sha256/f27b5386a86dc1ef48a1438d8c394b534edfce5b62e54c9f339c2b5d42a15afe.txt
+    metadata_path: metadata/sha256/f27b5386a86dc1ef48a1438d8c394b534edfce5b62e54c9f339c2b5d42a15afe.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: 6b175174-be70
+    http_last_modified: Tue, 08 Dec 2026 00:38:12 GMT
+  - cache_id: cache_95b2a94401811411
+    source_url: https://adk.dev/runtime/event-loop/index.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 41061
+    sha256: 95b2a9440181141193db32108001fcc23128f88f7b0a2ce5819b6ce388f51991
+    raw_path: blobs/sha256/95b2a9440181141193db32108001fcc23128f88f7b0a2ce5819b6ce388f51991
+    text_path: text/sha256/95b2a9440181141193db32108001fcc23128f88f7b0a2ce5819b6ce388f51991.txt
+    metadata_path: metadata/sha256/95b2a9440181141193db32108001fcc23128f88f7b0a2ce5819b6ce388f51991.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: 6b175174-a065
+    http_last_modified: Tue, 08 Dec 2026 00:38:12 GMT
+  - cache_id: cache_78164406985b4b63
+    source_url: https://adk.dev/runtime/runconfig/index.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 11586
+    sha256: 78164406985b4b6391e9c984e31d578ed003baf93f4688d1332224c6594a6540
+    raw_path: blobs/sha256/78164406985b4b6391e9c984e31d578ed003baf93f4688d1332224c6594a6540
+    text_path: text/sha256/78164406985b4b6391e9c984e31d578ed003baf93f4688d1332224c6594a6540.txt
+    metadata_path: metadata/sha256/78164406985b4b6391e9c984e31d578ed003baf93f4688d1332224c6594a6540.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: 6b175174-2d42
+    http_last_modified: Tue, 08 Dec 2026 00:38:12 GMT
+  - cache_id: cache_1ffd8b4f5ecd5ba1
+    source_url: https://adk.dev/agents/workflow-agents/loop-agents/index.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 33249
+    sha256: 1ffd8b4f5ecd5ba13429668c4629022adca8f3b24e0f4b8525245d12b984af99
+    raw_path: blobs/sha256/1ffd8b4f5ecd5ba13429668c4629022adca8f3b24e0f4b8525245d12b984af99
+    text_path: text/sha256/1ffd8b4f5ecd5ba13429668c4629022adca8f3b24e0f4b8525245d12b984af99.txt
+    metadata_path: metadata/sha256/1ffd8b4f5ecd5ba13429668c4629022adca8f3b24e0f4b8525245d12b984af99.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: 6b175174-81e1
+    http_last_modified: Tue, 08 Dec 2026 00:38:12 GMT
+  - cache_id: cache_8075c063953b9044
+    source_url: https://adk.dev/agents/index.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 5517
+    sha256: 8075c063953b9044f0cb692a7840dd4efdd2df48f0375ba65c0f8228c99a4d53
+    raw_path: blobs/sha256/8075c063953b9044f0cb692a7840dd4efdd2df48f0375ba65c0f8228c99a4d53
+    text_path: text/sha256/8075c063953b9044f0cb692a7840dd4efdd2df48f0375ba65c0f8228c99a4d53.txt
+    metadata_path: metadata/sha256/8075c063953b9044f0cb692a7840dd4efdd2df48f0375ba65c0f8228c99a4d53.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: 6b175174-158d
+    http_last_modified: Tue, 08 Dec 2026 00:38:12 GMT
+  - cache_id: cache_af63ac4b31d2d477
+    source_url: https://arxiv.org/abs/2307.03172
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 41931
+    sha256: af63ac4b31d2d47748f3ad62081349ff820ca488c577888c8b0289545915c275
+    raw_path: blobs/sha256/af63ac4b31d2d47748f3ad62081349ff820ca488c577888c8b0289545915c275
+    text_path: text/sha256/af63ac4b31d2d47748f3ad62081349ff820ca488c577888c8b0289545915c275.txt
+    metadata_path: metadata/sha256/af63ac4b31d2d47748f3ad62081349ff820ca488c577888c8b0289545915c275.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    published_online: 2023-07-06
+    http_last_modified: Mon, 24 Aug 2026 19:12:40 GMT
+  - cache_id: cache_c2d33568842f174e
+    source_url: https://arxiv.org/html/2307.03172
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 174482
+    sha256: c2d33568842f174ea35201f273f9e90761f2d5a7d001bb478e615dba7fbc4ebb
+    raw_path: blobs/sha256/c2d33568842f174ea35201f273f9e90761f2d5a7d001bb478e615dba7fbc4ebb
+    text_path: text/sha256/c2d33568842f174ea35201f273f9e90761f2d5a7d001bb478e615dba7fbc4ebb.txt
+    metadata_path: metadata/sha256/c2d33568842f174ea35201f273f9e90761f2d5a7d001bb478e615dba7fbc4ebb.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: CJ7Lu6j8uZYDEAE=
+    http_last_modified: Mon, 24 Aug 2026 19:12:39 GMT
+  - cache_id: cache_e697666e124b408a
+    source_url: https://arxiv.org/abs/2404.06654
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 42582
+    sha256: e697666e124b408a39cc902403e17e3c10d28fd20bed505232803bd4dd453f03
+    raw_path: blobs/sha256/e697666e124b408a39cc902403e17e3c10d28fd20bed505232803bd4dd453f03
+    text_path: text/sha256/e697666e124b408a39cc902403e17e3c10d28fd20bed505232803bd4dd453f03.txt
+    metadata_path: metadata/sha256/e697666e124b408a39cc902403e17e3c10d28fd20bed505232803bd4dd453f03.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    published_online: 2024-04-09
+    http_last_modified: Mon, 24 Aug 2026 21:00:55 GMT
+  - cache_id: cache_4ff8d19d34195f2f
+    source_url: https://arxiv.org/html/2404.06654
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 598113
+    sha256: 4ff8d19d34195f2f1c8973eca0e99b5124da7f00a58ab70efa5efd76ee0d0bd7
+    raw_path: blobs/sha256/4ff8d19d34195f2f1c8973eca0e99b5124da7f00a58ab70efa5efd76ee0d0bd7
+    text_path: text/sha256/4ff8d19d34195f2f1c8973eca0e99b5124da7f00a58ab70efa5efd76ee0d0bd7.txt
+    metadata_path: metadata/sha256/4ff8d19d34195f2f1c8973eca0e99b5124da7f00a58ab70efa5efd76ee0d0bd7.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: CKTg0MGUupYDEAE=
+    http_last_modified: Mon, 24 Aug 2026 21:00:54 GMT
+  - cache_id: cache_b14265aef51cf19a
+    source_url: https://arxiv.org/abs/2503.14499
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 45939
+    sha256: b14265aef51cf19ab20e9d300e4ac95cddf0fe3b3558e83b5dd360ae8ee80965
+    raw_path: blobs/sha256/b14265aef51cf19ab20e9d300e4ac95cddf0fe3b3558e83b5dd360ae8ee80965
+    text_path: text/sha256/b14265aef51cf19ab20e9d300e4ac95cddf0fe3b3558e83b5dd360ae8ee80965.txt
+    metadata_path: metadata/sha256/b14265aef51cf19ab20e9d300e4ac95cddf0fe3b3558e83b5dd360ae8ee80965.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    published_online: 2025-03-18
+    http_last_modified: Mon, 24 Aug 2026 21:01:02 GMT
+  - cache_id: cache_cd06be8b810b57a6
+    source_url: https://arxiv.org/html/2503.14499
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 446650
+    sha256: cd06be8b810b57a604aa1c174c4047b543a346158ab9ad255bc967849b13a949
+    raw_path: blobs/sha256/cd06be8b810b57a604aa1c174c4047b543a346158ab9ad255bc967849b13a949
+    text_path: text/sha256/cd06be8b810b57a604aa1c174c4047b543a346158ab9ad255bc967849b13a949.txt
+    metadata_path: metadata/sha256/cd06be8b810b57a604aa1c174c4047b543a346158ab9ad255bc967849b13a949.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: COup4sSUupYDEAE=
+    http_last_modified: Mon, 24 Aug 2026 21:01:01 GMT
+  - cache_id: cache_6c372082326214ba
+    source_url: https://www.trychroma.com/research/context-rot
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 256230
+    sha256: 6c372082326214ba786acf5008744f530dceac657619444eb792b8046d1e4ea9
+    raw_path: blobs/sha256/6c372082326214ba786acf5008744f530dceac657619444eb792b8046d1e4ea9
+    text_path: text/sha256/6c372082326214ba786acf5008744f530dceac657619444eb792b8046d1e4ea9.txt
+    metadata_path: metadata/sha256/6c372082326214ba786acf5008744f530dceac657619444eb792b8046d1e4ea9.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: ffa880c361016d25e9a8935faa542926
+  - cache_id: cache_bbd07e38b9b55a78
+    source_url: https://metr.org/time-horizons/
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 687135
+    sha256: bbd07e38b9b55a786079ca708782f5fc024b0132aa1931c5d3b86398b40b18e6
+    raw_path: blobs/sha256/bbd07e38b9b55a786079ca708782f5fc024b0132aa1931c5d3b86398b40b18e6
+    text_path: text/sha256/bbd07e38b9b55a786079ca708782f5fc024b0132aa1931c5d3b86398b40b18e6.txt
+    metadata_path: metadata/sha256/bbd07e38b9b55a786079ca708782f5fc024b0132aa1931c5d3b86398b40b18e6.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: bd036ac23b7c0d2d34c0532f821c8407-ssl
+  - cache_id: cache_c2186184b321e35c
+    source_url: https://metr.org/blog/2026-11-20-q4-2026-capability-update/
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 745856
+    sha256: c2186184b321e35c4fe9ef50055a4f1d3e9a616c17f5a99acabcaa73c0d4cd57
+    raw_path: blobs/sha256/c2186184b321e35c4fe9ef50055a4f1d3e9a616c17f5a99acabcaa73c0d4cd57
+    text_path: text/sha256/c2186184b321e35c4fe9ef50055a4f1d3e9a616c17f5a99acabcaa73c0d4cd57.txt
+    metadata_path: metadata/sha256/c2186184b321e35c4fe9ef50055a4f1d3e9a616c17f5a99acabcaa73c0d4cd57.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: eb838282ee0aa9134febba1a30d8f9ac-ssl
+  - cache_id: cache_5c94d694a723ebb1
+    source_url: https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 250495
+    sha256: 5c94d694a723ebb195f26efc90d4d5c47a66bc7de54e93ffa1dcf7f62a1cd0a1
+    raw_path: blobs/sha256/5c94d694a723ebb195f26efc90d4d5c47a66bc7de54e93ffa1dcf7f62a1cd0a1
+    text_path: text/sha256/5c94d694a723ebb195f26efc90d4d5c47a66bc7de54e93ffa1dcf7f62a1cd0a1.txt
+    metadata_path: metadata/sha256/5c94d694a723ebb195f26efc90d4d5c47a66bc7de54e93ffa1dcf7f62a1cd0a1.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: stub
+    extraction_warnings:
+    - 'JS-shell stub detected (no Playwright escalation): contains JS-required marker ''<noscript>'''
+  - cache_id: cache_cb3cfb13fdf4fa69
+    source_url: https://developers.googleblog.com/architecting-efficient-context-aware-multi-agent-framework-for-production/
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 57078
+    sha256: cb3cfb13fdf4fa69adfc751644f1559acd75b361174612a999674b1ad991e8d2
+    raw_path: blobs/sha256/cb3cfb13fdf4fa69adfc751644f1559acd75b361174612a999674b1ad991e8d2
+    text_path: text/sha256/cb3cfb13fdf4fa69adfc751644f1559acd75b361174612a999674b1ad991e8d2.txt
+    metadata_path: metadata/sha256/cb3cfb13fdf4fa69adfc751644f1559acd75b361174612a999674b1ad991e8d2.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: stub
+    extraction_warnings:
+    - 'JS-shell stub detected (no Playwright escalation): contains JS-required marker ''<noscript>'''
+  - cache_id: cache_9c4d98e8f0be265c
+    source_url: https://platform.claude.com/docs/en/build-with-claude/compaction-on-demand.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 49919
+    sha256: 9c4d98e8f0be265cd856200f27cbd69534d7aad1e0e6bd701833a70a50384d89
+    raw_path: blobs/sha256/9c4d98e8f0be265cd856200f27cbd69534d7aad1e0e6bd701833a70a50384d89
+    text_path: text/sha256/9c4d98e8f0be265cd856200f27cbd69534d7aad1e0e6bd701833a70a50384d89.txt
+    metadata_path: metadata/sha256/9c4d98e8f0be265cd856200f27cbd69534d7aad1e0e6bd701833a70a50384d89.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+  - cache_id: cache_8787768b8fe9e3a8
+    source_url: https://openai.github.io/openai-agents-python/running_agents/
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 199159
+    sha256: 8787768b8fe9e3a8f39a89292d59597b844f9e2bcb8c645df4f0c949b59884d0
+    raw_path: blobs/sha256/8787768b8fe9e3a8f39a89292d59597b844f9e2bcb8c645df4f0c949b59884d0
+    text_path: text/sha256/8787768b8fe9e3a8f39a89292d59597b844f9e2bcb8c645df4f0c949b59884d0.txt
+    metadata_path: metadata/sha256/8787768b8fe9e3a8f39a89292d59597b844f9e2bcb8c645df4f0c949b59884d0.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: 6b174a88-309f7
+    http_last_modified: Tue, 08 Dec 2026 00:08:40 GMT
+  - cache_id: cache_58c65999b0910e33
+    source_url: https://openai.github.io/openai-agents-python/sessions/
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 210456
+    sha256: 58c65999b0910e33109707e1ab021b25e0c2217ea446e687f6abbb5303cbc6e3
+    raw_path: blobs/sha256/58c65999b0910e33109707e1ab021b25e0c2217ea446e687f6abbb5303cbc6e3
+    text_path: text/sha256/58c65999b0910e33109707e1ab021b25e0c2217ea446e687f6abbb5303cbc6e3.txt
+    metadata_path: metadata/sha256/58c65999b0910e33109707e1ab021b25e0c2217ea446e687f6abbb5303cbc6e3.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: 6b174a5f-33618
+    http_last_modified: Tue, 08 Dec 2026 00:07:59 GMT
+  - cache_id: cache_4b975a125f388444
+    source_url: https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: application/pdf
+    bytes: 7759978
+    sha256: 4b975a125f3884443f2b6f4ff121866b6219e418dc9e6fa100308e70032bbaa1
+    raw_path: blobs/sha256/4b975a125f3884443f2b6f4ff121866b6219e418dc9e6fa100308e70032bbaa1
+    text_path: text/sha256/4b975a125f3884443f2b6f4ff121866b6219e418dc9e6fa100308e70032bbaa1.txt
+    metadata_path: metadata/sha256/4b975a125f3884443f2b6f4ff121866b6219e418dc9e6fa100308e70032bbaa1.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: 639316434499625890
+    http_last_modified: Mon, 30 Nov 2026 13:50:49 GMT
+  - cache_id: cache_ac9ff0ed1a3c35ce
+    source_url: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 82834
+    sha256: ac9ff0ed1a3c35ce0b37cd6f70ed084774e9241127d48a8aed6ea1d256210f53
+    raw_path: blobs/sha256/ac9ff0ed1a3c35ce0b37cd6f70ed084774e9241127d48a8aed6ea1d256210f53
+    text_path: text/sha256/ac9ff0ed1a3c35ce0b37cd6f70ed084774e9241127d48a8aed6ea1d256210f53.txt
+    metadata_path: metadata/sha256/ac9ff0ed1a3c35ce0b37cd6f70ed084774e9241127d48a8aed6ea1d256210f53.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+  - cache_id: cache_a52799776a2b0999
+    source_url: https://www.anthropic.com/engineering/writing-tools-for-agents
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 236565
+    sha256: a52799776a2b09991f9c02be1a1e860b19e96869298ad538ad433907ff8db59d
+    raw_path: blobs/sha256/a52799776a2b09991f9c02be1a1e860b19e96869298ad538ad433907ff8db59d
+    text_path: text/sha256/a52799776a2b09991f9c02be1a1e860b19e96869298ad538ad433907ff8db59d.txt
+    metadata_path: metadata/sha256/a52799776a2b09991f9c02be1a1e860b19e96869298ad538ad433907ff8db59d.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    published_online: 2025-09-11
+  - cache_id: cache_8ca08c075ecfc686
+    source_url: https://www.anthropic.com/engineering/advanced-tool-use
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 270509
+    sha256: 8ca08c075ecfc6868cd534655df1966b811f696f1a27970b53c7bad1c862521c
+    raw_path: blobs/sha256/8ca08c075ecfc6868cd534655df1966b811f696f1a27970b53c7bad1c862521c
+    text_path: text/sha256/8ca08c075ecfc6868cd534655df1966b811f696f1a27970b53c7bad1c862521c.txt
+    metadata_path: metadata/sha256/8ca08c075ecfc6868cd534655df1966b811f696f1a27970b53c7bad1c862521c.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    published_online: 2025-11-24
+  - cache_id: cache_239a109b6bba7e25
+    source_url: https://www.anthropic.com/engineering/code-execution-with-mcp
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 208607
+    sha256: 239a109b6bba7e25d26bb7bef3845109debaeea0f1359d9c083d0dfe1683cd04
+    raw_path: blobs/sha256/239a109b6bba7e25d26bb7bef3845109debaeea0f1359d9c083d0dfe1683cd04
+    text_path: text/sha256/239a109b6bba7e25d26bb7bef3845109debaeea0f1359d9c083d0dfe1683cd04.txt
+    metadata_path: metadata/sha256/239a109b6bba7e25d26bb7bef3845109debaeea0f1359d9c083d0dfe1683cd04.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    published_online: 2025-11-04
+  - cache_id: cache_3d9cb975cd329c07
+    source_url: https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 185839
+    sha256: 3d9cb975cd329c0741fe72ebc5abb726a414eb964f625c68144489dc576fe7bf
+    raw_path: blobs/sha256/3d9cb975cd329c0741fe72ebc5abb726a414eb964f625c68144489dc576fe7bf
+    text_path: text/sha256/3d9cb975cd329c0741fe72ebc5abb726a414eb964f625c68144489dc576fe7bf.txt
+    metadata_path: metadata/sha256/3d9cb975cd329c0741fe72ebc5abb726a414eb964f625c68144489dc576fe7bf.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    published_online: 2025-10-16
+  - cache_id: cache_6d8c1857e1b9a043
+    source_url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 39245
+    sha256: 6d8c1857e1b9a0430e62a1fb2f2443076de6f1ef791b25ab5521f41c08806948
+    raw_path: blobs/sha256/6d8c1857e1b9a0430e62a1fb2f2443076de6f1ef791b25ab5521f41c08806948
+    text_path: text/sha256/6d8c1857e1b9a0430e62a1fb2f2443076de6f1ef791b25ab5521f41c08806948.txt
+    metadata_path: metadata/sha256/6d8c1857e1b9a0430e62a1fb2f2443076de6f1ef791b25ab5521f41c08806948.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+  - cache_id: cache_c9781ddd25829650
+    source_url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 64442
+    sha256: c9781ddd2582965069befc6325aa10015a779ccf4c9b8b93d26f72c715fe1c6a
+    raw_path: blobs/sha256/c9781ddd2582965069befc6325aa10015a779ccf4c9b8b93d26f72c715fe1c6a
+    text_path: text/sha256/c9781ddd2582965069befc6325aa10015a779ccf4c9b8b93d26f72c715fe1c6a.txt
+    metadata_path: metadata/sha256/c9781ddd2582965069befc6325aa10015a779ccf4c9b8b93d26f72c715fe1c6a.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+  - cache_id: cache_589657c0ed125f3f
+    source_url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 38734
+    sha256: 589657c0ed125f3f3a21f2a12d4d3ed65cd774c065e6595bd045d2f43f6f90b8
+    raw_path: blobs/sha256/589657c0ed125f3f3a21f2a12d4d3ed65cd774c065e6595bd045d2f43f6f90b8
+    text_path: text/sha256/589657c0ed125f3f3a21f2a12d4d3ed65cd774c065e6595bd045d2f43f6f90b8.txt
+    metadata_path: metadata/sha256/589657c0ed125f3f3a21f2a12d4d3ed65cd774c065e6595bd045d2f43f6f90b8.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+  - cache_id: cache_9989cc15b908905e
+    source_url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 13323
+    sha256: 9989cc15b908905e4d239dcf50ca83fd6ea45366a330ae6eb19f88828215bc0b
+    raw_path: blobs/sha256/9989cc15b908905e4d239dcf50ca83fd6ea45366a330ae6eb19f88828215bc0b
+    text_path: text/sha256/9989cc15b908905e4d239dcf50ca83fd6ea45366a330ae6eb19f88828215bc0b.txt
+    metadata_path: metadata/sha256/9989cc15b908905e4d239dcf50ca83fd6ea45366a330ae6eb19f88828215bc0b.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+  - cache_id: cache_5d74400a2fc1ee93
+    source_url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 33323
+    sha256: 5d74400a2fc1ee931bdb11bd92b8265a694933a38801b40f7106e1823698e7b0
+    raw_path: blobs/sha256/5d74400a2fc1ee931bdb11bd92b8265a694933a38801b40f7106e1823698e7b0
+    text_path: text/sha256/5d74400a2fc1ee931bdb11bd92b8265a694933a38801b40f7106e1823698e7b0.txt
+    metadata_path: metadata/sha256/5d74400a2fc1ee931bdb11bd92b8265a694933a38801b40f7106e1823698e7b0.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+  - cache_id: cache_29342e76285612e3
+    source_url: https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 23896
+    sha256: 29342e76285612e3c962022c23580b0e08981f604703a20aaf21d72ebf15e160
+    raw_path: blobs/sha256/29342e76285612e3c962022c23580b0e08981f604703a20aaf21d72ebf15e160
+    text_path: text/sha256/29342e76285612e3c962022c23580b0e08981f604703a20aaf21d72ebf15e160.txt
+    metadata_path: metadata/sha256/29342e76285612e3c962022c23580b0e08981f604703a20aaf21d72ebf15e160.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+  - cache_id: cache_1c742df62507ff46
+    source_url: https://developers.openai.com/api/docs/guides/function-calling.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 84941
+    sha256: 1c742df62507ff46982b348430c65aa766027a190e711be99b01c6c72d703c9f
+    raw_path: blobs/sha256/1c742df62507ff46982b348430c65aa766027a190e711be99b01c6c72d703c9f
+    text_path: text/sha256/1c742df62507ff46982b348430c65aa766027a190e711be99b01c6c72d703c9f.txt
+    metadata_path: metadata/sha256/1c742df62507ff46982b348430c65aa766027a190e711be99b01c6c72d703c9f.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: 97180d4d0f0607838a4826275a62c514
+    http_last_modified: Mon, 07 Dec 2026 23:36:42 GMT
+  - cache_id: cache_c9c7ec5abbac1c2b
+    source_url: https://developers.openai.com/api/docs/guides/tools.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 33779
+    sha256: c9c7ec5abbac1c2bac0c107572cbc2492b737f2a3b522b62fb0646caaeef23cf
+    raw_path: blobs/sha256/c9c7ec5abbac1c2bac0c107572cbc2492b737f2a3b522b62fb0646caaeef23cf
+    text_path: text/sha256/c9c7ec5abbac1c2bac0c107572cbc2492b737f2a3b522b62fb0646caaeef23cf.txt
+    metadata_path: metadata/sha256/c9c7ec5abbac1c2bac0c107572cbc2492b737f2a3b522b62fb0646caaeef23cf.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: 78162b1e5af6e9a4dbc56e170532e932
+    http_last_modified: Tue, 08 Dec 2026 00:09:58 GMT
+  - cache_id: cache_4ceb3e3b601754ad
+    source_url: https://developers.openai.com/api/docs/guides/tools-connectors-mcp.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 65207
+    sha256: 4ceb3e3b601754ad3bf9bbcd3558c34b88bdfe775eafe49499529929e045b8a9
+    raw_path: blobs/sha256/4ceb3e3b601754ad3bf9bbcd3558c34b88bdfe775eafe49499529929e045b8a9
+    text_path: text/sha256/4ceb3e3b601754ad3bf9bbcd3558c34b88bdfe775eafe49499529929e045b8a9.txt
+    metadata_path: metadata/sha256/4ceb3e3b601754ad3bf9bbcd3558c34b88bdfe775eafe49499529929e045b8a9.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: ed1cad2b6b1beb8577fef94363259313
+    http_last_modified: Mon, 07 Dec 2026 23:21:06 GMT
+  - cache_id: cache_0ef652e9d4183877
+    source_url: https://developers.openai.com/api/docs/guides/tools-tool-search.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 39590
+    sha256: 0ef652e9d4183877f3eafec7299a0ebefdb4a4ada0f6a9c972bad6001e9aa982
+    raw_path: blobs/sha256/0ef652e9d4183877f3eafec7299a0ebefdb4a4ada0f6a9c972bad6001e9aa982
+    text_path: text/sha256/0ef652e9d4183877f3eafec7299a0ebefdb4a4ada0f6a9c972bad6001e9aa982.txt
+    metadata_path: metadata/sha256/0ef652e9d4183877f3eafec7299a0ebefdb4a4ada0f6a9c972bad6001e9aa982.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: c7585a033defa50688b1160f956618a9
+    http_last_modified: Mon, 07 Dec 2026 23:39:36 GMT
+  - cache_id: cache_d9581406458c05fe
+    source_url: https://aistudio.google.com/docs/function-calling
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 195481
+    sha256: d9581406458c05fe81c7b5e07fda98805305fee5ee3e27da5336a3851b4e1aff
+    raw_path: blobs/sha256/d9581406458c05fe81c7b5e07fda98805305fee5ee3e27da5336a3851b4e1aff
+    text_path: text/sha256/d9581406458c05fe81c7b5e07fda98805305fee5ee3e27da5336a3851b4e1aff.txt
+    metadata_path: metadata/sha256/d9581406458c05fe81c7b5e07fda98805305fee5ee3e27da5336a3851b4e1aff.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: stub
+    extraction_warnings:
+    - 'JS-shell stub detected (no Playwright escalation): contains JS-required marker ''<noscript>'''
+  - cache_id: cache_3560ac59630fa0c4
+    source_url: https://ai.google.dev/gemini-api/docs/function-calling
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 195510
+    sha256: 3560ac59630fa0c4363fa9ccd91c39a3f2020d7f81d90c74831cbbb956cfea69
+    raw_path: blobs/sha256/3560ac59630fa0c4363fa9ccd91c39a3f2020d7f81d90c74831cbbb956cfea69
+    text_path: text/sha256/3560ac59630fa0c4363fa9ccd91c39a3f2020d7f81d90c74831cbbb956cfea69.txt
+    metadata_path: metadata/sha256/3560ac59630fa0c4363fa9ccd91c39a3f2020d7f81d90c74831cbbb956cfea69.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: stub
+    extraction_warnings:
+    - 'JS-shell stub detected (no Playwright escalation): contains JS-required marker ''<noscript>'''
+  - cache_id: cache_d77f2d3599d6c13f
+    source_url: https://aistudio.google.com/docs/tool-retrieval
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 71509
+    sha256: d77f2d3599d6c13f1101610cabee08b611ec02deb3a1da71c4b8003ec3f3d07c
+    raw_path: blobs/sha256/d77f2d3599d6c13f1101610cabee08b611ec02deb3a1da71c4b8003ec3f3d07c
+    text_path: text/sha256/d77f2d3599d6c13f1101610cabee08b611ec02deb3a1da71c4b8003ec3f3d07c.txt
+    metadata_path: metadata/sha256/d77f2d3599d6c13f1101610cabee08b611ec02deb3a1da71c4b8003ec3f3d07c.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: stub
+    extraction_warnings:
+    - 'JS-shell stub detected (no Playwright escalation): contains JS-required marker ''<noscript>'''
+  - cache_id: cache_390e0344bbea2925
+    source_url: https://modelcontextprotocol.io/specification/versioning
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 146539
+    sha256: 390e0344bbea2925a717fa52d16f4e2ad96a9f65f99b0c29480bf77cb799380a
+    raw_path: blobs/sha256/390e0344bbea2925a717fa52d16f4e2ad96a9f65f99b0c29480bf77cb799380a
+    text_path: text/sha256/390e0344bbea2925a717fa52d16f4e2ad96a9f65f99b0c29480bf77cb799380a.txt
+    metadata_path: metadata/sha256/390e0344bbea2925a717fa52d16f4e2ad96a9f65f99b0c29480bf77cb799380a.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_last_modified: Mon, 07 Dec 2026 21:01:49 GMT
+  - cache_id: cache_390e0344bbea2925
+    source_url: https://modelcontextprotocol.io/docs/2026-07-28/learn/versioning
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 146539
+    sha256: 390e0344bbea2925a717fa52d16f4e2ad96a9f65f99b0c29480bf77cb799380a
+    raw_path: blobs/sha256/390e0344bbea2925a717fa52d16f4e2ad96a9f65f99b0c29480bf77cb799380a
+    text_path: text/sha256/390e0344bbea2925a717fa52d16f4e2ad96a9f65f99b0c29480bf77cb799380a.txt
+    metadata_path: metadata/sha256/390e0344bbea2925a717fa52d16f4e2ad96a9f65f99b0c29480bf77cb799380a.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_last_modified: Mon, 07 Dec 2026 21:01:49 GMT
+  - cache_id: cache_de005907549af977
+    source_url: https://modelcontextprotocol.io/specification/2026-07-28/changelog
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 175623
+    sha256: de005907549af97718e83b053a8e60dbcf9cf2b13d9afece697a6cf18946f28d
+    raw_path: blobs/sha256/de005907549af97718e83b053a8e60dbcf9cf2b13d9afece697a6cf18946f28d
+    text_path: text/sha256/de005907549af97718e83b053a8e60dbcf9cf2b13d9afece697a6cf18946f28d.txt
+    metadata_path: metadata/sha256/de005907549af97718e83b053a8e60dbcf9cf2b13d9afece697a6cf18946f28d.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_last_modified: Mon, 07 Dec 2026 21:01:48 GMT
+  - cache_id: cache_a509efea56ca7505
+    source_url: https://modelcontextprotocol.io/specification/2026-07-28
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 166711
+    sha256: a509efea56ca750539f7b51e684c38689483fdd2ce829625b548bf2da3865fa5
+    raw_path: blobs/sha256/a509efea56ca750539f7b51e684c38689483fdd2ce829625b548bf2da3865fa5
+    text_path: text/sha256/a509efea56ca750539f7b51e684c38689483fdd2ce829625b548bf2da3865fa5.txt
+    metadata_path: metadata/sha256/a509efea56ca750539f7b51e684c38689483fdd2ce829625b548bf2da3865fa5.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_last_modified: Mon, 07 Dec 2026 21:01:50 GMT
+  - cache_id: cache_7462ff150bb1d773
+    source_url: https://modelcontextprotocol.io/specification/2026-07-28/server/tools
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 511026
+    sha256: 7462ff150bb1d77338b724964dbc4982585a6b679a97542dee8fc36d06b32813
+    raw_path: blobs/sha256/7462ff150bb1d77338b724964dbc4982585a6b679a97542dee8fc36d06b32813
+    text_path: text/sha256/7462ff150bb1d77338b724964dbc4982585a6b679a97542dee8fc36d06b32813.txt
+    metadata_path: metadata/sha256/7462ff150bb1d77338b724964dbc4982585a6b679a97542dee8fc36d06b32813.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_last_modified: Mon, 07 Dec 2026 21:01:51 GMT
+  - cache_id: cache_8fda525895ba2f4b
+    source_url: https://modelcontextprotocol.io/extensions/overview
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 267224
+    sha256: 8fda525895ba2f4b9358713e5ca37b443c5360d498c41e31ac1f1042fb1bd3c1
+    raw_path: blobs/sha256/8fda525895ba2f4b9358713e5ca37b443c5360d498c41e31ac1f1042fb1bd3c1
+    text_path: text/sha256/8fda525895ba2f4b9358713e5ca37b443c5360d498c41e31ac1f1042fb1bd3c1.txt
+    metadata_path: metadata/sha256/8fda525895ba2f4b9358713e5ca37b443c5360d498c41e31ac1f1042fb1bd3c1.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_last_modified: Mon, 07 Dec 2026 21:01:34 GMT
+  - cache_id: cache_964e7da6a85ea540
+    source_url: https://modelcontextprotocol.io/extensions/skills/overview
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 280156
+    sha256: 964e7da6a85ea5407687b2c03334c9f506705f2e401514aae824dcaa0814e312
+    raw_path: blobs/sha256/964e7da6a85ea5407687b2c03334c9f506705f2e401514aae824dcaa0814e312
+    text_path: text/sha256/964e7da6a85ea5407687b2c03334c9f506705f2e401514aae824dcaa0814e312.txt
+    metadata_path: metadata/sha256/964e7da6a85ea5407687b2c03334c9f506705f2e401514aae824dcaa0814e312.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_last_modified: Mon, 07 Dec 2026 21:01:52 GMT
+  - cache_id: cache_a6737d3f9e9824d1
+    source_url: https://modelcontextprotocol.io/extensions/apps/overview
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 177768
+    sha256: a6737d3f9e9824d105325952b656960536af3732d580935d782eafcd16954af3
+    raw_path: blobs/sha256/a6737d3f9e9824d105325952b656960536af3732d580935d782eafcd16954af3
+    text_path: text/sha256/a6737d3f9e9824d105325952b656960536af3732d580935d782eafcd16954af3.txt
+    metadata_path: metadata/sha256/a6737d3f9e9824d105325952b656960536af3732d580935d782eafcd16954af3.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_last_modified: Mon, 07 Dec 2026 21:01:55 GMT
+  - cache_id: cache_119e886a4d9d7496
+    source_url: https://modelcontextprotocol.io/extensions/tasks/overview
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 200194
+    sha256: 119e886a4d9d7496ec08332f7c17b0cfe0a47660155782c689e1f1cd58b036da
+    raw_path: blobs/sha256/119e886a4d9d7496ec08332f7c17b0cfe0a47660155782c689e1f1cd58b036da
+    text_path: text/sha256/119e886a4d9d7496ec08332f7c17b0cfe0a47660155782c689e1f1cd58b036da.txt
+    metadata_path: metadata/sha256/119e886a4d9d7496ec08332f7c17b0cfe0a47660155782c689e1f1cd58b036da.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_last_modified: Mon, 07 Dec 2026 21:01:57 GMT
+  - cache_id: cache_e2b8ffc053b6a6c6
+    source_url: https://modelcontextprotocol.io/registry/about
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 157613
+    sha256: e2b8ffc053b6a6c6171910cec5261c45ce3a11d494725a1d39762be956e9e3b7
+    raw_path: blobs/sha256/e2b8ffc053b6a6c6171910cec5261c45ce3a11d494725a1d39762be956e9e3b7
+    text_path: text/sha256/e2b8ffc053b6a6c6171910cec5261c45ce3a11d494725a1d39762be956e9e3b7.txt
+    metadata_path: metadata/sha256/e2b8ffc053b6a6c6171910cec5261c45ce3a11d494725a1d39762be956e9e3b7.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_last_modified: Mon, 07 Dec 2026 21:01:35 GMT
+  - cache_id: cache_8f9e685c8ad37c92
+    source_url: https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 268292
+    sha256: 8f9e685c8ad37c927cae897ca13016e9ad98102a5a5ea80ba7033606c279f067
+    raw_path: blobs/sha256/8f9e685c8ad37c927cae897ca13016e9ad98102a5a5ea80ba7033606c279f067
+    text_path: text/sha256/8f9e685c8ad37c927cae897ca13016e9ad98102a5a5ea80ba7033606c279f067.txt
+    metadata_path: metadata/sha256/8f9e685c8ad37c927cae897ca13016e9ad98102a5a5ea80ba7033606c279f067.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_last_modified: Mon, 07 Dec 2026 21:02:13 GMT
+  - cache_id: cache_f4bd8744b2901654
+    source_url: https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 291075
+    sha256: f4bd8744b29016540cdfd23fdc2182f16711c7df1dd9dbc6cc9d73f81c92a990
+    raw_path: blobs/sha256/f4bd8744b29016540cdfd23fdc2182f16711c7df1dd9dbc6cc9d73f81c92a990
+    text_path: text/sha256/f4bd8744b29016540cdfd23fdc2182f16711c7df1dd9dbc6cc9d73f81c92a990.txt
+    metadata_path: metadata/sha256/f4bd8744b29016540cdfd23fdc2182f16711c7df1dd9dbc6cc9d73f81c92a990.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_last_modified: Mon, 07 Dec 2026 21:02:03 GMT
+  - cache_id: cache_4cc58ca287863fad
+    source_url: https://blog.modelcontextprotocol.io/
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 35141
+    sha256: 4cc58ca287863fad54c9154cc18cffef16d2db0014354c3db5c32ac29c03f210
+    raw_path: blobs/sha256/4cc58ca287863fad54c9154cc18cffef16d2db0014354c3db5c32ac29c03f210
+    text_path: text/sha256/4cc58ca287863fad54c9154cc18cffef16d2db0014354c3db5c32ac29c03f210.txt
+    metadata_path: metadata/sha256/4cc58ca287863fad54c9154cc18cffef16d2db0014354c3db5c32ac29c03f210.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: stub
+    extraction_warnings:
+    - 'JS-shell stub detected (no Playwright escalation): contains JS-required marker ''<noscript>'''
+    http_etag: 6b0b29ab-8945
+    http_last_modified: Sat, 28 Nov 2026 19:21:15 GMT
+  - cache_id: cache_d91e379fb471a246
+    source_url: https://modelcontextprotocol.io/community/governance
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 175771
+    sha256: d91e379fb471a246eed299d98a8521fa8442d849fb1f2788f54de9a92ea1348c
+    raw_path: blobs/sha256/d91e379fb471a246eed299d98a8521fa8442d849fb1f2788f54de9a92ea1348c
+    text_path: text/sha256/d91e379fb471a246eed299d98a8521fa8442d849fb1f2788f54de9a92ea1348c.txt
+    metadata_path: metadata/sha256/d91e379fb471a246eed299d98a8521fa8442d849fb1f2788f54de9a92ea1348c.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_last_modified: Mon, 07 Dec 2026 21:01:28 GMT
+  - cache_id: cache_766f2d0ccc4f019c
+    source_url: https://blog.modelcontextprotocol.io/posts/2026-07-28/
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 140096
+    sha256: 766f2d0ccc4f019cdbb6eed739ca4315683522a5e09a8c492356fbdd8372e6d8
+    raw_path: blobs/sha256/766f2d0ccc4f019cdbb6eed739ca4315683522a5e09a8c492356fbdd8372e6d8
+    text_path: text/sha256/766f2d0ccc4f019cdbb6eed739ca4315683522a5e09a8c492356fbdd8372e6d8.txt
+    metadata_path: metadata/sha256/766f2d0ccc4f019cdbb6eed739ca4315683522a5e09a8c492356fbdd8372e6d8.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: stub
+    extraction_warnings:
+    - 'JS-shell stub detected (no Playwright escalation): contains JS-required marker ''<noscript>'''
+    published_online: 2026-07-28
+    http_etag: 6b0b29ab-22340
+    http_last_modified: Sat, 28 Nov 2026 19:21:15 GMT
+  - cache_id: cache_b3bda650ff6ef931
+    source_url: https://blog.modelcontextprotocol.io/posts/mcp-turns-two/
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 53879
+    sha256: b3bda650ff6ef931d1cb1c016f676fdf9929f514f81c18bc6d4bde6c83483ce1
+    raw_path: blobs/sha256/b3bda650ff6ef931d1cb1c016f676fdf9929f514f81c18bc6d4bde6c83483ce1
+    text_path: text/sha256/b3bda650ff6ef931d1cb1c016f676fdf9929f514f81c18bc6d4bde6c83483ce1.txt
+    metadata_path: metadata/sha256/b3bda650ff6ef931d1cb1c016f676fdf9929f514f81c18bc6d4bde6c83483ce1.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: stub
+    extraction_warnings:
+    - 'JS-shell stub detected (no Playwright escalation): contains JS-required marker ''<noscript>'''
+    published_online: 2026-11-24
+    http_etag: 6b0b29ab-d277
+    http_last_modified: Sat, 28 Nov 2026 19:21:15 GMT
+  - cache_id: cache_3d051eff3f1a7751
+    source_url: https://blog.modelcontextprotocol.io/posts/mcp-release-cycle/
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 36809
+    sha256: 3d051eff3f1a775144a843a95c392f7d097b070c435e263d648e42d1654df271
+    raw_path: blobs/sha256/3d051eff3f1a775144a843a95c392f7d097b070c435e263d648e42d1654df271
+    text_path: text/sha256/3d051eff3f1a775144a843a95c392f7d097b070c435e263d648e42d1654df271.txt
+    metadata_path: metadata/sha256/3d051eff3f1a775144a843a95c392f7d097b070c435e263d648e42d1654df271.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: stub
+    extraction_warnings:
+    - 'JS-shell stub detected (no Playwright escalation): contains JS-required marker ''<noscript>'''
+    published_online: 2026-11-11
+    http_etag: 6b0b29ab-8fc9
+    http_last_modified: Sat, 28 Nov 2026 19:21:15 GMT
+  - cache_id: cache_ec1f9b8674742bba
+    source_url: https://blog.modelcontextprotocol.io/posts/mcp-roadmap/
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 41653
+    sha256: ec1f9b8674742bba4a5e6849386e85933099b8556661d02761eea43e4421075b
+    raw_path: blobs/sha256/ec1f9b8674742bba4a5e6849386e85933099b8556661d02761eea43e4421075b
+    text_path: text/sha256/ec1f9b8674742bba4a5e6849386e85933099b8556661d02761eea43e4421075b.txt
+    metadata_path: metadata/sha256/ec1f9b8674742bba4a5e6849386e85933099b8556661d02761eea43e4421075b.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: stub
+    extraction_warnings:
+    - 'JS-shell stub detected (no Playwright escalation): contains JS-required marker ''<noscript>'''
+    published_online: 2026-08-22
+    http_etag: 6b0b29ab-a2b5
+    http_last_modified: Sat, 28 Nov 2026 19:21:15 GMT
+  - cache_id: cache_be737ebf4d5bd814
+    source_url: https://blog.modelcontextprotocol.io/posts/2026-03-16-tool-annotations/
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 59383
+    sha256: be737ebf4d5bd81467a8ea0d949baf1914ace84d88228067d992506ab19a947f
+    raw_path: blobs/sha256/be737ebf4d5bd81467a8ea0d949baf1914ace84d88228067d992506ab19a947f
+    text_path: text/sha256/be737ebf4d5bd81467a8ea0d949baf1914ace84d88228067d992506ab19a947f.txt
+    metadata_path: metadata/sha256/be737ebf4d5bd81467a8ea0d949baf1914ace84d88228067d992506ab19a947f.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: stub
+    extraction_warnings:
+    - 'JS-shell stub detected (no Playwright escalation): contains JS-required marker ''<noscript>'''
+    published_online: 2026-03-16
+    http_etag: 6b0b29ab-e7f7
+    http_last_modified: Sat, 28 Nov 2026 19:21:15 GMT
+  - cache_id: cache_91d94bae87e5a858
+    source_url: https://blog.modelcontextprotocol.io/posts/2026-01-26-mcp-apps/
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 54131
+    sha256: 91d94bae87e5a858a246b357005b93ee8a48df37fe05dfcfaf30564bf6cc83ce
+    raw_path: blobs/sha256/91d94bae87e5a858a246b357005b93ee8a48df37fe05dfcfaf30564bf6cc83ce
+    text_path: text/sha256/91d94bae87e5a858a246b357005b93ee8a48df37fe05dfcfaf30564bf6cc83ce.txt
+    metadata_path: metadata/sha256/91d94bae87e5a858a246b357005b93ee8a48df37fe05dfcfaf30564bf6cc83ce.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: stub
+    extraction_warnings:
+    - 'JS-shell stub detected (no Playwright escalation): contains JS-required marker ''<noscript>'''
+    published_online: 2026-01-26
+    http_etag: 6b0b29ab-d373
+    http_last_modified: Sat, 28 Nov 2026 19:21:15 GMT
+  - cache_id: cache_e5c8445634b1c8f4
+    source_url: https://blog.modelcontextprotocol.io/posts/2025-12-09-mcp-joins-agentic-ai-foundation/
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 26417
+    sha256: e5c8445634b1c8f41db60658fa9250ec19bb39af91c6a7bea39bfbd09f98e41a
+    raw_path: blobs/sha256/e5c8445634b1c8f41db60658fa9250ec19bb39af91c6a7bea39bfbd09f98e41a
+    text_path: text/sha256/e5c8445634b1c8f41db60658fa9250ec19bb39af91c6a7bea39bfbd09f98e41a.txt
+    metadata_path: metadata/sha256/e5c8445634b1c8f41db60658fa9250ec19bb39af91c6a7bea39bfbd09f98e41a.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: stub
+    extraction_warnings:
+    - 'JS-shell stub detected (no Playwright escalation): contains JS-required marker ''<noscript>'''
+    published_online: 2025-12-09
+    http_etag: 6b0b29ab-6731
+    http_last_modified: Sat, 28 Nov 2026 19:21:15 GMT
+  - cache_id: cache_bd6beb52e7cca245
+    source_url: https://agents.md/
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 81690
+    sha256: bd6beb52e7cca2453956dd637407feeaea59f13ba91e406191706b53e5922e0c
+    raw_path: blobs/sha256/bd6beb52e7cca2453956dd637407feeaea59f13ba91e406191706b53e5922e0c
+    text_path: text/sha256/bd6beb52e7cca2453956dd637407feeaea59f13ba91e406191706b53e5922e0c.txt
+    metadata_path: metadata/sha256/bd6beb52e7cca2453956dd637407feeaea59f13ba91e406191706b53e5922e0c.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: he0gnn5fjy1r0m
+  - cache_id: cache_a9f9814020520ef3
+    source_url: https://aaif.io/
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 730120
+    sha256: a9f9814020520ef3e022a077723f38a6d04fef319988a35ee2d5e5d31d2c1087
+    raw_path: blobs/sha256/a9f9814020520ef3e022a077723f38a6d04fef319988a35ee2d5e5d31d2c1087
+    text_path: text/sha256/a9f9814020520ef3e022a077723f38a6d04fef319988a35ee2d5e5d31d2c1087.txt
+    metadata_path: metadata/sha256/a9f9814020520ef3e022a077723f38a6d04fef319988a35ee2d5e5d31d2c1087.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+  - cache_id: cache_05f1159b46a59f9c
+    source_url: https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 99038
+    sha256: 05f1159b46a59f9ce9f1210e47d3fd600ab17af8ed680614bf6c07fdcbb695e6
+    raw_path: blobs/sha256/05f1159b46a59f9ce9f1210e47d3fd600ab17af8ed680614bf6c07fdcbb695e6
+    text_path: text/sha256/05f1159b46a59f9ce9f1210e47d3fd600ab17af8ed680614bf6c07fdcbb695e6.txt
+    metadata_path: metadata/sha256/05f1159b46a59f9ce9f1210e47d3fd600ab17af8ed680614bf6c07fdcbb695e6.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: stub
+    extraction_warnings:
+    - 'JS-shell stub detected (no Playwright escalation): contains JS-required marker ''<noscript>'''
+    http_last_modified: Thu, 03 Dec 2026 20:23:51 GMT
+  - cache_id: cache_045fc7af78664141
+    source_url: https://www.anthropic.com/news/donating-the-model-context-protocol-and-establishing-of-the-agentic-ai-foundation
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 153913
+    sha256: 045fc7af786641419427d63a25133a6e17b363ddf4ba8b6cdecf01bd4512ea2b
+    raw_path: blobs/sha256/045fc7af786641419427d63a25133a6e17b363ddf4ba8b6cdecf01bd4512ea2b
+    text_path: text/sha256/045fc7af786641419427d63a25133a6e17b363ddf4ba8b6cdecf01bd4512ea2b.txt
+    metadata_path: metadata/sha256/045fc7af786641419427d63a25133a6e17b363ddf4ba8b6cdecf01bd4512ea2b.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    published_online: 2025-12-09
+  - cache_id: cache_0ba519d6af0a259f
+    source_url: https://openai.com/index/agentic-ai-foundation/
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 397598
+    sha256: 0ba519d6af0a259f6d5a1c988277f88a832ed13b1edf2a103f7e177ad6410eee
+    raw_path: blobs/sha256/0ba519d6af0a259f6d5a1c988277f88a832ed13b1edf2a103f7e177ad6410eee
+    text_path: text/sha256/0ba519d6af0a259f6d5a1c988277f88a832ed13b1edf2a103f7e177ad6410eee.txt
+    metadata_path: metadata/sha256/0ba519d6af0a259f6d5a1c988277f88a832ed13b1edf2a103f7e177ad6410eee.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+  - cache_id: cache_8225e50099b582a4
+    source_url: https://agentskills.io/
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 143413
+    sha256: 8225e50099b582a4179d358857c503c613ae116ee9313b4366ea64a21a22e0e7
+    raw_path: blobs/sha256/8225e50099b582a4179d358857c503c613ae116ee9313b4366ea64a21a22e0e7
+    text_path: text/sha256/8225e50099b582a4179d358857c503c613ae116ee9313b4366ea64a21a22e0e7.txt
+    metadata_path: metadata/sha256/8225e50099b582a4179d358857c503c613ae116ee9313b4366ea64a21a22e0e7.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_last_modified: Mon, 07 Dec 2026 21:14:28 GMT
+  - cache_id: cache_64d04957c1a1cd01
+    source_url: https://agentskills.io/specification
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 247240
+    sha256: 64d04957c1a1cd012ccac388d20c25cb8812ed25c6f0c3244b5a648802853a4d
+    raw_path: blobs/sha256/64d04957c1a1cd012ccac388d20c25cb8812ed25c6f0c3244b5a648802853a4d
+    text_path: text/sha256/64d04957c1a1cd012ccac388d20c25cb8812ed25c6f0c3244b5a648802853a4d.txt
+    metadata_path: metadata/sha256/64d04957c1a1cd012ccac388d20c25cb8812ed25c6f0c3244b5a648802853a4d.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_last_modified: Mon, 07 Dec 2026 21:14:28 GMT
+  - cache_id: cache_bf4137a702014f82
+    source_url: https://agentskills.io/specification.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 7685
+    sha256: bf4137a702014f82a022de532e597c5f92ea86fb53fe29ea27bee3bbc1d19738
+    raw_path: blobs/sha256/bf4137a702014f82a022de532e597c5f92ea86fb53fe29ea27bee3bbc1d19738
+    text_path: text/sha256/bf4137a702014f82a022de532e597c5f92ea86fb53fe29ea27bee3bbc1d19738.txt
+    metadata_path: metadata/sha256/bf4137a702014f82a022de532e597c5f92ea86fb53fe29ea27bee3bbc1d19738.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_last_modified: Mon, 07 Dec 2026 21:14:45 GMT
+  - cache_id: cache_c312e2e9dd5d9920
+    source_url: https://agentskills.io/llms.txt
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/plain
+    bytes: 1365
+    sha256: c312e2e9dd5d99206b927a99b47aacc12b56c30ba876ca67c205935f21da5831
+    raw_path: blobs/sha256/c312e2e9dd5d99206b927a99b47aacc12b56c30ba876ca67c205935f21da5831
+    text_path: text/sha256/c312e2e9dd5d99206b927a99b47aacc12b56c30ba876ca67c205935f21da5831.txt
+    metadata_path: metadata/sha256/c312e2e9dd5d99206b927a99b47aacc12b56c30ba876ca67c205935f21da5831.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: W/"NXvu6dnPhmwisFIissRwbU5NDV9hkWDu61qjX19qL88"
+  - cache_id: cache_ab8dc11a4e321ab7
+    source_url: https://agentskills.io/home.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 3231
+    sha256: ab8dc11a4e321ab7760c0d557b4245111b7eb4a8e8a39939f6ed58a1c3ad0956
+    raw_path: blobs/sha256/ab8dc11a4e321ab7760c0d557b4245111b7eb4a8e8a39939f6ed58a1c3ad0956
+    text_path: text/sha256/ab8dc11a4e321ab7760c0d557b4245111b7eb4a8e8a39939f6ed58a1c3ad0956.txt
+    metadata_path: metadata/sha256/ab8dc11a4e321ab7760c0d557b4245111b7eb4a8e8a39939f6ed58a1c3ad0956.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_last_modified: Mon, 07 Dec 2026 21:14:48 GMT
+  - cache_id: cache_6dabf4e3f4b39b29
+    source_url: https://agentskills.io/clients.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 282
+    sha256: 6dabf4e3f4b39b29c6df9dcc6cff893a59a5cce3740a3a905df2a8b19e183e32
+    raw_path: blobs/sha256/6dabf4e3f4b39b29c6df9dcc6cff893a59a5cce3740a3a905df2a8b19e183e32
+    text_path: text/sha256/6dabf4e3f4b39b29c6df9dcc6cff893a59a5cce3740a3a905df2a8b19e183e32.txt
+    metadata_path: metadata/sha256/6dabf4e3f4b39b29c6df9dcc6cff893a59a5cce3740a3a905df2a8b19e183e32.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: stub
+    extraction_warnings:
+    - 'JS-shell stub detected (no Playwright escalation): extracted text only 282 chars (< 500 threshold)'
+    http_last_modified: Mon, 07 Dec 2026 21:14:47 GMT
+  - cache_id: cache_07511caadbe1bad8
+    source_url: https://agentskills.io/client-implementation/adding-skills-support.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 20446
+    sha256: 07511caadbe1bad84d81477d0efce87bc2c7eaff562179522c083910586dfb06
+    raw_path: blobs/sha256/07511caadbe1bad84d81477d0efce87bc2c7eaff562179522c083910586dfb06
+    text_path: text/sha256/07511caadbe1bad84d81477d0efce87bc2c7eaff562179522c083910586dfb06.txt
+    metadata_path: metadata/sha256/07511caadbe1bad84d81477d0efce87bc2c7eaff562179522c083910586dfb06.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_last_modified: Mon, 07 Dec 2026 21:15:55 GMT
+  - cache_id: cache_95b5ef4d0581d9ee
+    source_url: https://developers.openai.com/codex/skills.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 11396
+    sha256: 95b5ef4d0581d9eeeee342ef4718e77ed7574fe9c61ae28e1c2bffa4c6bdb411
+    raw_path: blobs/sha256/95b5ef4d0581d9eeeee342ef4718e77ed7574fe9c61ae28e1c2bffa4c6bdb411
+    text_path: text/sha256/95b5ef4d0581d9eeeee342ef4718e77ed7574fe9c61ae28e1c2bffa4c6bdb411.txt
+    metadata_path: metadata/sha256/95b5ef4d0581d9eeeee342ef4718e77ed7574fe9c61ae28e1c2bffa4c6bdb411.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+  - cache_id: cache_9d1f87a2d1cb55b4
+    source_url: https://developers.openai.com/codex/guides/agents-md.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 9149
+    sha256: 9d1f87a2d1cb55b4782b95abe710692b35b9659789c2db31a22c7074a3383e8e
+    raw_path: blobs/sha256/9d1f87a2d1cb55b4782b95abe710692b35b9659789c2db31a22c7074a3383e8e
+    text_path: text/sha256/9d1f87a2d1cb55b4782b95abe710692b35b9659789c2db31a22c7074a3383e8e.txt
+    metadata_path: metadata/sha256/9d1f87a2d1cb55b4782b95abe710692b35b9659789c2db31a22c7074a3383e8e.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+  - cache_id: cache_70cf8bcfba5c47b4
+    source_url: https://geminicli.com/docs/cli/skills/
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 115112
+    sha256: 70cf8bcfba5c47b4630e9f456e30e2d7b628ac9902f85b583f37b0672de1ed54
+    raw_path: blobs/sha256/70cf8bcfba5c47b4630e9f456e30e2d7b628ac9902f85b583f37b0672de1ed54
+    text_path: text/sha256/70cf8bcfba5c47b4630e9f456e30e2d7b628ac9902f85b583f37b0672de1ed54.txt
+    metadata_path: metadata/sha256/70cf8bcfba5c47b4630e9f456e30e2d7b628ac9902f85b583f37b0672de1ed54.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: afc5b8cd51329ec3f6396959175b04c2fba8804ccee77dfe5a8df39537236d14
+    http_last_modified: Mon, 07 Dec 2026 23:17:11 GMT
+  - cache_id: cache_87ec90ea763243ca
+    source_url: https://docs.github.com/en/copilot/concepts/agents/about-agent-skills
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 592973
+    sha256: 87ec90ea763243ca819462f5a828a466a168a3c8eadcc237d40bcfc0d32880e2
+    raw_path: blobs/sha256/87ec90ea763243ca819462f5a828a466a168a3c8eadcc237d40bcfc0d32880e2
+    text_path: text/sha256/87ec90ea763243ca819462f5a828a466a168a3c8eadcc237d40bcfc0d32880e2.txt
+    metadata_path: metadata/sha256/87ec90ea763243ca819462f5a828a466a168a3c8eadcc237d40bcfc0d32880e2.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+  - cache_id: cache_df9ff3c49ee79bbe
+    source_url: https://code.visualstudio.com/docs/copilot/customization/agent-skills
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 168891
+    sha256: df9ff3c49ee79bbebf8d3a0e87b202067f142fd2c83bfce8ba2743f64f6160ca
+    raw_path: blobs/sha256/df9ff3c49ee79bbebf8d3a0e87b202067f142fd2c83bfce8ba2743f64f6160ca
+    text_path: text/sha256/df9ff3c49ee79bbebf8d3a0e87b202067f142fd2c83bfce8ba2743f64f6160ca.txt
+    metadata_path: metadata/sha256/df9ff3c49ee79bbebf8d3a0e87b202067f142fd2c83bfce8ba2743f64f6160ca.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: stub
+    extraction_warnings:
+    - 'JS-shell stub detected (no Playwright escalation): contains JS-required marker ''<noscript>'''
+    http_etag: W/"293bb-aI1SpJh1MBthFm6/ou8F8/DX0cg"
+  - cache_id: cache_5a4fa58e92d43851
+    source_url: https://docs.github.com/en/copilot/how-tos/configure-custom-instructions/add-repository-instructions
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 733291
+    sha256: 5a4fa58e92d43851cfbea070a815df58931fae02732966e5eaabe5d80bfcb80c
+    raw_path: blobs/sha256/5a4fa58e92d43851cfbea070a815df58931fae02732966e5eaabe5d80bfcb80c
+    text_path: text/sha256/5a4fa58e92d43851cfbea070a815df58931fae02732966e5eaabe5d80bfcb80c.txt
+    metadata_path: metadata/sha256/5a4fa58e92d43851cfbea070a815df58931fae02732966e5eaabe5d80bfcb80c.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+  - cache_id: cache_eca68686e3fa7509
+    source_url: https://code.claude.com/docs/en/memory.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 55301
+    sha256: eca68686e3fa7509fd561db7c2c119355f8be94671a40dc57cbb8d5e84c6c4ad
+    raw_path: blobs/sha256/eca68686e3fa7509fd561db7c2c119355f8be94671a40dc57cbb8d5e84c6c4ad
+    text_path: text/sha256/eca68686e3fa7509fd561db7c2c119355f8be94671a40dc57cbb8d5e84c6c4ad.txt
+    metadata_path: metadata/sha256/eca68686e3fa7509fd561db7c2c119355f8be94671a40dc57cbb8d5e84c6c4ad.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_last_modified: Tue, 08 Dec 2026 00:45:32 GMT
+  - cache_id: cache_6046d3f29f8cc825
+    source_url: https://code.claude.com/docs/en/skills.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 112260
+    sha256: 6046d3f29f8cc8256360628eaa1f6720647ef7fbcf81060a0728543ef0a36385
+    raw_path: blobs/sha256/6046d3f29f8cc8256360628eaa1f6720647ef7fbcf81060a0728543ef0a36385
+    text_path: text/sha256/6046d3f29f8cc8256360628eaa1f6720647ef7fbcf81060a0728543ef0a36385.txt
+    metadata_path: metadata/sha256/6046d3f29f8cc8256360628eaa1f6720647ef7fbcf81060a0728543ef0a36385.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_last_modified: Tue, 08 Dec 2026 00:44:42 GMT
+  - cache_id: cache_1922c0f14b43c029
+    source_url: https://geminicli.com/docs/cli/gemini-md/
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 110407
+    sha256: 1922c0f14b43c02903909bab0742dbb3120c3e931004e18d4f8f84eca091272b
+    raw_path: blobs/sha256/1922c0f14b43c02903909bab0742dbb3120c3e931004e18d4f8f84eca091272b
+    text_path: text/sha256/1922c0f14b43c02903909bab0742dbb3120c3e931004e18d4f8f84eca091272b.txt
+    metadata_path: metadata/sha256/1922c0f14b43c02903909bab0742dbb3120c3e931004e18d4f8f84eca091272b.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: 046ec354cda170bd169b272adf421e1787f47e16e87ebe4a82661c8e6f415be7
+    http_last_modified: Mon, 07 Dec 2026 23:17:11 GMT
+  - cache_id: cache_4b752e7af2458e7e
+    source_url: https://blog.cloudflare.com/code-mode/
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 328836
+    sha256: 4b752e7af2458e7e2c399e47c3bc8d9d1e9ae110009157b07c0d01f49df91efe
+    raw_path: blobs/sha256/4b752e7af2458e7e2c399e47c3bc8d9d1e9ae110009157b07c0d01f49df91efe
+    text_path: text/sha256/4b752e7af2458e7e2c399e47c3bc8d9d1e9ae110009157b07c0d01f49df91efe.txt
+    metadata_path: metadata/sha256/4b752e7af2458e7e2c399e47c3bc8d9d1e9ae110009157b07c0d01f49df91efe.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    published_online: 2025-09-26
+  - cache_id: cache_21b29d8ac7b53328
+    source_url: https://platform.claude.com/docs/en/agents-and-tools/mcp-connector.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 71703
+    sha256: 21b29d8ac7b533287524e6fdb53206f38cef0b9bee7747c3162204396eea8743
+    raw_path: blobs/sha256/21b29d8ac7b533287524e6fdb53206f38cef0b9bee7747c3162204396eea8743
+    text_path: text/sha256/21b29d8ac7b533287524e6fdb53206f38cef0b9bee7747c3162204396eea8743.txt
+    metadata_path: metadata/sha256/21b29d8ac7b533287524e6fdb53206f38cef0b9bee7747c3162204396eea8743.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+  - cache_id: cache_cd5027c76f0d5c94
+    source_url: https://developers.openai.com/api/docs/guides/tools-programmatic-tool-calling.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 36357
+    sha256: cd5027c76f0d5c9473c0333b69dc89af27bf45c356760e2b1628172ef54923a9
+    raw_path: blobs/sha256/cd5027c76f0d5c9473c0333b69dc89af27bf45c356760e2b1628172ef54923a9
+    text_path: text/sha256/cd5027c76f0d5c9473c0333b69dc89af27bf45c356760e2b1628172ef54923a9.txt
+    metadata_path: metadata/sha256/cd5027c76f0d5c9473c0333b69dc89af27bf45c356760e2b1628172ef54923a9.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: 0ae85fc2c8d8976bbc5eb8f1af6a62c1
+    http_last_modified: Tue, 08 Dec 2026 00:04:09 GMT
+  - cache_id: cache_197fc1a068ad4821
+    source_url: https://github.blog/ai-and-ml/github-copilot/how-were-making-github-copilot-smarter-with-fewer-tools/
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 111505
+    sha256: 197fc1a068ad48211ffaec0668ce23abd009c6f1fa21ebd6480b81d8d965ed4b
+    raw_path: blobs/sha256/197fc1a068ad48211ffaec0668ce23abd009c6f1fa21ebd6480b81d8d965ed4b
+    text_path: text/sha256/197fc1a068ad48211ffaec0668ce23abd009c6f1fa21ebd6480b81d8d965ed4b.txt
+    metadata_path: metadata/sha256/197fc1a068ad48211ffaec0668ce23abd009c6f1fa21ebd6480b81d8d965ed4b.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    published_online: 2025-11-19
+  - cache_id: cache_3a75fd55b6db2c5d
+    source_url: https://arxiv.org/abs/2602.11988
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 41894
+    sha256: 3a75fd55b6db2c5dca0ce29d2b4d1a852db3ddbf8d51c7b37d136234a4748aba
+    raw_path: blobs/sha256/3a75fd55b6db2c5dca0ce29d2b4d1a852db3ddbf8d51c7b37d136234a4748aba
+    text_path: text/sha256/3a75fd55b6db2c5dca0ce29d2b4d1a852db3ddbf8d51c7b37d136234a4748aba.txt
+    metadata_path: metadata/sha256/3a75fd55b6db2c5dca0ce29d2b4d1a852db3ddbf8d51c7b37d136234a4748aba.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    published_online: 2026-02-12
+    http_last_modified: Wed, 30 Sep 2026 01:39:17 GMT
+  - cache_id: cache_f88bd731c4946960
+    source_url: https://arxiv.org/abs/2601.20404
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 42300
+    sha256: f88bd731c4946960108ce2602ed8c00a270c1cad50713e628acdfb85c32bce39
+    raw_path: blobs/sha256/f88bd731c4946960108ce2602ed8c00a270c1cad50713e628acdfb85c32bce39
+    text_path: text/sha256/f88bd731c4946960108ce2602ed8c00a270c1cad50713e628acdfb85c32bce39.txt
+    metadata_path: metadata/sha256/f88bd731c4946960108ce2602ed8c00a270c1cad50713e628acdfb85c32bce39.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    published_online: 2026-01-28
+    http_last_modified: Mon, 24 Aug 2026 21:20:28 GMT
+  - cache_id: cache_b94a2b50649b8a3a
+    source_url: https://arxiv.org/abs/2601.18341
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 42171
+    sha256: b94a2b50649b8a3af435b91f8c6cd008e0a413c2b6776dce28e7ad18056b865a
+    raw_path: blobs/sha256/b94a2b50649b8a3af435b91f8c6cd008e0a413c2b6776dce28e7ad18056b865a
+    text_path: text/sha256/b94a2b50649b8a3af435b91f8c6cd008e0a413c2b6776dce28e7ad18056b865a.txt
+    metadata_path: metadata/sha256/b94a2b50649b8a3af435b91f8c6cd008e0a413c2b6776dce28e7ad18056b865a.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    published_online: 2026-01-26
+    http_last_modified: Mon, 24 Aug 2026 19:19:18 GMT
+  - cache_id: cache_d0574af8ca7446e6
+    source_url: https://arxiv.org/abs/2602.14690
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 43744
+    sha256: d0574af8ca7446e6c12612df295951d904810393666fcf2f3b20567d41ab14a8
+    raw_path: blobs/sha256/d0574af8ca7446e6c12612df295951d904810393666fcf2f3b20567d41ab14a8
+    text_path: text/sha256/d0574af8ca7446e6c12612df295951d904810393666fcf2f3b20567d41ab14a8.txt
+    metadata_path: metadata/sha256/d0574af8ca7446e6c12612df295951d904810393666fcf2f3b20567d41ab14a8.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    published_online: 2026-02-16
+    http_last_modified: Mon, 24 Aug 2026 23:22:02 GMT
+  - cache_id: cache_72d970a824f9489c
+    source_url: https://arxiv.org/abs/2602.12670
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 52788
+    sha256: 72d970a824f9489cf28f87afbf6f62e22aea6f0e0cc18e4c1361cc89bdf445fd
+    raw_path: blobs/sha256/72d970a824f9489cf28f87afbf6f62e22aea6f0e0cc18e4c1361cc89bdf445fd
+    text_path: text/sha256/72d970a824f9489cf28f87afbf6f62e22aea6f0e0cc18e4c1361cc89bdf445fd.txt
+    metadata_path: metadata/sha256/72d970a824f9489cf28f87afbf6f62e22aea6f0e0cc18e4c1361cc89bdf445fd.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    published_online: 2026-02-13
+    http_last_modified: Mon, 24 Aug 2026 19:06:50 GMT
+  - cache_id: cache_6358232b4fb8c3e5
+    source_url: https://openai.github.io/openai-agents-python/tools/
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 259488
+    sha256: 6358232b4fb8c3e58f8d61fcd864b2e2de674a891cd8ecfcec995896cb6651c2
+    raw_path: blobs/sha256/6358232b4fb8c3e58f8d61fcd864b2e2de674a891cd8ecfcec995896cb6651c2
+    text_path: text/sha256/6358232b4fb8c3e58f8d61fcd864b2e2de674a891cd8ecfcec995896cb6651c2.txt
+    metadata_path: metadata/sha256/6358232b4fb8c3e58f8d61fcd864b2e2de674a891cd8ecfcec995896cb6651c2.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: 6b174a5f-3f5a0
+    http_last_modified: Tue, 08 Dec 2026 00:07:59 GMT
+  - cache_id: cache_2ec8fb15087d27f3
+    source_url: https://code.claude.com/docs/en/mcp.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 190990
+    sha256: 2ec8fb15087d27f3d12561dff7d0db8e8891d45871fcece63336c2a73685c12a
+    raw_path: blobs/sha256/2ec8fb15087d27f3d12561dff7d0db8e8891d45871fcece63336c2a73685c12a
+    text_path: text/sha256/2ec8fb15087d27f3d12561dff7d0db8e8891d45871fcece63336c2a73685c12a.txt
+    metadata_path: metadata/sha256/2ec8fb15087d27f3d12561dff7d0db8e8891d45871fcece63336c2a73685c12a.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_last_modified: Tue, 08 Dec 2026 00:47:38 GMT
+  - cache_id: cache_2fd69237aaff503b
+    source_url: https://www.anthropic.com/research/multi-agent-research-system
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 212477
+    sha256: 2fd69237aaff503ba5064a724e1abda6519ea84cead49a10fae74ea299c90182
+    raw_path: blobs/sha256/2fd69237aaff503ba5064a724e1abda6519ea84cead49a10fae74ea299c90182
+    text_path: text/sha256/2fd69237aaff503ba5064a724e1abda6519ea84cead49a10fae74ea299c90182.txt
+    metadata_path: metadata/sha256/2fd69237aaff503ba5064a724e1abda6519ea84cead49a10fae74ea299c90182.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    published_online: 2025-06-13
+  - cache_id: cache_2fd69237aaff503b
+    source_url: https://www.anthropic.com/engineering/multi-agent-research-system
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 212477
+    sha256: 2fd69237aaff503ba5064a724e1abda6519ea84cead49a10fae74ea299c90182
+    raw_path: blobs/sha256/2fd69237aaff503ba5064a724e1abda6519ea84cead49a10fae74ea299c90182
+    text_path: text/sha256/2fd69237aaff503ba5064a724e1abda6519ea84cead49a10fae74ea299c90182.txt
+    metadata_path: metadata/sha256/2fd69237aaff503ba5064a724e1abda6519ea84cead49a10fae74ea299c90182.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    published_online: 2025-06-13
+  - cache_id: cache_4a4e0ce96069bf00
+    source_url: https://cognition.ai/blog/dont-build-multi-agents
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 181996
+    sha256: 4a4e0ce96069bf004d6148833a62d6506df857b4b1245f5fa7d70243a30288ca
+    raw_path: blobs/sha256/4a4e0ce96069bf004d6148833a62d6506df857b4b1245f5fa7d70243a30288ca
+    text_path: text/sha256/4a4e0ce96069bf004d6148833a62d6506df857b4b1245f5fa7d70243a30288ca.txt
+    metadata_path: metadata/sha256/4a4e0ce96069bf004d6148833a62d6506df857b4b1245f5fa7d70243a30288ca.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    published_online: 2025-06-12
+    http_etag: b80ec90ee1074183a8b9bbb8fbee793b
+  - cache_id: cache_a63098f6e68ea5f1
+    source_url: https://cognition.ai/blog/multi-agents-working
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 199315
+    sha256: a63098f6e68ea5f1277f9484454668459fbe2e32e0a1462d03ac36fbd63eaf31
+    raw_path: blobs/sha256/a63098f6e68ea5f1277f9484454668459fbe2e32e0a1462d03ac36fbd63eaf31
+    text_path: text/sha256/a63098f6e68ea5f1277f9484454668459fbe2e32e0a1462d03ac36fbd63eaf31.txt
+    metadata_path: metadata/sha256/a63098f6e68ea5f1277f9484454668459fbe2e32e0a1462d03ac36fbd63eaf31.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    published_online: 2026-04-22
+    http_etag: a08713c7f4e6a6636af1fbf8b6ffa46f
+  - cache_id: cache_04cdd5d259f7e759
+    source_url: https://openai.github.io/openai-agents-python/multi_agent/
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 73256
+    sha256: 04cdd5d259f7e7593f84bc9aa346fa2ad72f93c1bce9350b385fedb3ecd39246
+    raw_path: blobs/sha256/04cdd5d259f7e7593f84bc9aa346fa2ad72f93c1bce9350b385fedb3ecd39246
+    text_path: text/sha256/04cdd5d259f7e7593f84bc9aa346fa2ad72f93c1bce9350b385fedb3ecd39246.txt
+    metadata_path: metadata/sha256/04cdd5d259f7e7593f84bc9aa346fa2ad72f93c1bce9350b385fedb3ecd39246.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: 6b174a89-11e28
+    http_last_modified: Tue, 08 Dec 2026 00:08:41 GMT
+  - cache_id: cache_edcef8a83d6805ca
+    source_url: https://openai.github.io/openai-agents-python/handoffs/
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 100933
+    sha256: edcef8a83d6805cac41e33a29e7ffbd4ed6b03e7a4939b559320d8c8402d447a
+    raw_path: blobs/sha256/edcef8a83d6805cac41e33a29e7ffbd4ed6b03e7a4939b559320d8c8402d447a
+    text_path: text/sha256/edcef8a83d6805cac41e33a29e7ffbd4ed6b03e7a4939b559320d8c8402d447a.txt
+    metadata_path: metadata/sha256/edcef8a83d6805cac41e33a29e7ffbd4ed6b03e7a4939b559320d8c8402d447a.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: 6b174a7d-18a45
+    http_last_modified: Tue, 08 Dec 2026 00:08:29 GMT
+  - cache_id: cache_b222d20b4313b0c5
+    source_url: https://google.github.io/adk-docs/agents/multi-agents/
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 446
+    sha256: b222d20b4313b0c56aa060fd354fe5fdea6d9421a7724c6d2251b3133ad625a5
+    raw_path: blobs/sha256/b222d20b4313b0c56aa060fd354fe5fdea6d9421a7724c6d2251b3133ad625a5
+    text_path: text/sha256/b222d20b4313b0c56aa060fd354fe5fdea6d9421a7724c6d2251b3133ad625a5.txt
+    metadata_path: metadata/sha256/b222d20b4313b0c56aa060fd354fe5fdea6d9421a7724c6d2251b3133ad625a5.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: stub
+    extraction_warnings:
+    - 'JS-shell stub detected (no Playwright escalation): extracted text only 446 chars (< 500 threshold)'
+    http_etag: 6b175174-1be
+    http_last_modified: Tue, 08 Dec 2026 00:38:12 GMT
+  - cache_id: cache_252e1c7721675e90
+    source_url: https://arxiv.org/html/2503.13657
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 1780114
+    sha256: 252e1c7721675e902c6ebd8f757134830ff99ef4258898935923e6164fb80183
+    raw_path: blobs/sha256/252e1c7721675e902c6ebd8f757134830ff99ef4258898935923e6164fb80183
+    text_path: text/sha256/252e1c7721675e902c6ebd8f757134830ff99ef4258898935923e6164fb80183.txt
+    metadata_path: metadata/sha256/252e1c7721675e902c6ebd8f757134830ff99ef4258898935923e6164fb80183.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: CLSBiMmeupYDEAE=
+    http_last_modified: Mon, 24 Aug 2026 21:45:54 GMT
+  - cache_id: cache_8ffd464d05af789e
+    source_url: https://a2a-protocol.org/latest/specification/
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 625404
+    sha256: 8ffd464d05af789eb2794711ab4fe4a7fdad8ec1595bd2b045da74bd2524b267
+    raw_path: blobs/sha256/8ffd464d05af789eb2794711ab4fe4a7fdad8ec1595bd2b045da74bd2524b267
+    text_path: text/sha256/8ffd464d05af789eb2794711ab4fe4a7fdad8ec1595bd2b045da74bd2524b267.txt
+    metadata_path: metadata/sha256/8ffd464d05af789eb2794711ab4fe4a7fdad8ec1595bd2b045da74bd2524b267.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: 6b1627fb-98afc
+    http_last_modified: Mon, 07 Dec 2026 03:28:59 GMT
+  - cache_id: cache_ca10bed992e55a9b
+    source_url: https://a2a-protocol.org/latest/topics/a2a-and-mcp/
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 78461
+    sha256: ca10bed992e55a9b7c0c4ee5067e77abddfc14c8ce8203867714e77d41f28c7f
+    raw_path: blobs/sha256/ca10bed992e55a9b7c0c4ee5067e77abddfc14c8ce8203867714e77d41f28c7f
+    text_path: text/sha256/ca10bed992e55a9b7c0c4ee5067e77abddfc14c8ce8203867714e77d41f28c7f.txt
+    metadata_path: metadata/sha256/ca10bed992e55a9b7c0c4ee5067e77abddfc14c8ce8203867714e77d41f28c7f.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: 6b1627fd-1327d
+    http_last_modified: Mon, 07 Dec 2026 03:29:01 GMT
+  - cache_id: cache_58dff3ed75d723b1
+    source_url: https://code.claude.com/docs/en/sub-agents.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 114381
+    sha256: 58dff3ed75d723b1395c5a853a17037febe09e9ff44ff06e3d1662fac551086b
+    raw_path: blobs/sha256/58dff3ed75d723b1395c5a853a17037febe09e9ff44ff06e3d1662fac551086b
+    text_path: text/sha256/58dff3ed75d723b1395c5a853a17037febe09e9ff44ff06e3d1662fac551086b.txt
+    metadata_path: metadata/sha256/58dff3ed75d723b1395c5a853a17037febe09e9ff44ff06e3d1662fac551086b.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_last_modified: Tue, 08 Dec 2026 00:44:42 GMT
+  - cache_id: cache_61e486c897ac606c
+    source_url: https://code.claude.com/docs/en/permission-modes.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 123374
+    sha256: 61e486c897ac606c55ae5dde26741b2ac972d453e00720c9412d7b36fb208828
+    raw_path: blobs/sha256/61e486c897ac606c55ae5dde26741b2ac972d453e00720c9412d7b36fb208828
+    text_path: text/sha256/61e486c897ac606c55ae5dde26741b2ac972d453e00720c9412d7b36fb208828.txt
+    metadata_path: metadata/sha256/61e486c897ac606c55ae5dde26741b2ac972d453e00720c9412d7b36fb208828.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_last_modified: Tue, 08 Dec 2026 00:45:34 GMT
+  - cache_id: cache_c5933b08e39b9dde
+    source_url: https://code.claude.com/docs/en/permissions.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 94872
+    sha256: c5933b08e39b9ddec53cbab0b24434e60c0c1d1918759c84893479e4509ff092
+    raw_path: blobs/sha256/c5933b08e39b9ddec53cbab0b24434e60c0c1d1918759c84893479e4509ff092
+    text_path: text/sha256/c5933b08e39b9ddec53cbab0b24434e60c0c1d1918759c84893479e4509ff092.txt
+    metadata_path: metadata/sha256/c5933b08e39b9ddec53cbab0b24434e60c0c1d1918759c84893479e4509ff092.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_last_modified: Tue, 08 Dec 2026 00:44:56 GMT
+  - cache_id: cache_5a2a513d7a946e80
+    source_url: https://code.claude.com/docs/en/sandboxing.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 111575
+    sha256: 5a2a513d7a946e80e5f92349dc4dda1bba2c74523b957900d0c17033fabc2017
+    raw_path: blobs/sha256/5a2a513d7a946e80e5f92349dc4dda1bba2c74523b957900d0c17033fabc2017
+    text_path: text/sha256/5a2a513d7a946e80e5f92349dc4dda1bba2c74523b957900d0c17033fabc2017.txt
+    metadata_path: metadata/sha256/5a2a513d7a946e80e5f92349dc4dda1bba2c74523b957900d0c17033fabc2017.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_last_modified: Tue, 08 Dec 2026 00:44:32 GMT
+  - cache_id: cache_74a5faccc8e35c65
+    source_url: https://code.claude.com/docs/en/best-practices.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 52474
+    sha256: 74a5faccc8e35c65f7459548b9fb85285d36ded8c2bd7726ae5dedd4d7c15081
+    raw_path: blobs/sha256/74a5faccc8e35c65f7459548b9fb85285d36ded8c2bd7726ae5dedd4d7c15081
+    text_path: text/sha256/74a5faccc8e35c65f7459548b9fb85285d36ded8c2bd7726ae5dedd4d7c15081.txt
+    metadata_path: metadata/sha256/74a5faccc8e35c65f7459548b9fb85285d36ded8c2bd7726ae5dedd4d7c15081.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_last_modified: Tue, 08 Dec 2026 00:48:31 GMT
+  - cache_id: cache_d449ad5ed34daa6a
+    source_url: https://code.claude.com/docs/en/hooks-guide.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 67102
+    sha256: d449ad5ed34daa6ae1198c98c9837a00bdbb5655737e8ba07cd97b5fd63350fe
+    raw_path: blobs/sha256/d449ad5ed34daa6ae1198c98c9837a00bdbb5655737e8ba07cd97b5fd63350fe
+    text_path: text/sha256/d449ad5ed34daa6ae1198c98c9837a00bdbb5655737e8ba07cd97b5fd63350fe.txt
+    metadata_path: metadata/sha256/d449ad5ed34daa6ae1198c98c9837a00bdbb5655737e8ba07cd97b5fd63350fe.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_last_modified: Tue, 08 Dec 2026 00:44:26 GMT
+  - cache_id: cache_a9aa9d96de2f0ee3
+    source_url: https://code.claude.com/docs/en/agent-teams.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 44982
+    sha256: a9aa9d96de2f0ee3eb38e107c45ffab0de9f50e7247be41809e91b899aff5e86
+    raw_path: blobs/sha256/a9aa9d96de2f0ee3eb38e107c45ffab0de9f50e7247be41809e91b899aff5e86
+    text_path: text/sha256/a9aa9d96de2f0ee3eb38e107c45ffab0de9f50e7247be41809e91b899aff5e86.txt
+    metadata_path: metadata/sha256/a9aa9d96de2f0ee3eb38e107c45ffab0de9f50e7247be41809e91b899aff5e86.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_last_modified: Tue, 08 Dec 2026 00:44:26 GMT
+  - cache_id: cache_fa9553edc8b520d6
+    source_url: https://learn.chatgpt.com/docs/agent-approvals-security.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 34986
+    sha256: fa9553edc8b520d62f0c0cf6a26382347beab09b9ff872ae04409fa3bd97a257
+    raw_path: blobs/sha256/fa9553edc8b520d62f0c0cf6a26382347beab09b9ff872ae04409fa3bd97a257
+    text_path: text/sha256/fa9553edc8b520d62f0c0cf6a26382347beab09b9ff872ae04409fa3bd97a257.txt
+    metadata_path: metadata/sha256/fa9553edc8b520d62f0c0cf6a26382347beab09b9ff872ae04409fa3bd97a257.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+  - cache_id: cache_4702d8590236260c
+    source_url: https://learn.chatgpt.com/docs/sandboxing.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 13009
+    sha256: 4702d8590236260ca3e7e47b34f0402951153d9575b3d9b53df50116f2d3a8eb
+    raw_path: blobs/sha256/4702d8590236260ca3e7e47b34f0402951153d9575b3d9b53df50116f2d3a8eb
+    text_path: text/sha256/4702d8590236260ca3e7e47b34f0402951153d9575b3d9b53df50116f2d3a8eb.txt
+    metadata_path: metadata/sha256/4702d8590236260ca3e7e47b34f0402951153d9575b3d9b53df50116f2d3a8eb.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+  - cache_id: cache_9d1f87a2d1cb55b4
+    source_url: https://learn.chatgpt.com/docs/agent-configuration/agents-md.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 9149
+    sha256: 9d1f87a2d1cb55b4782b95abe710692b35b9659789c2db31a22c7074a3383e8e
+    raw_path: blobs/sha256/9d1f87a2d1cb55b4782b95abe710692b35b9659789c2db31a22c7074a3383e8e
+    text_path: text/sha256/9d1f87a2d1cb55b4782b95abe710692b35b9659789c2db31a22c7074a3383e8e.txt
+    metadata_path: metadata/sha256/9d1f87a2d1cb55b4782b95abe710692b35b9659789c2db31a22c7074a3383e8e.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+  - cache_id: cache_cd2b9d3a74eff357
+    source_url: https://learn.chatgpt.com/docs/agent-configuration/subagents.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 22824
+    sha256: cd2b9d3a74eff357c4bc58dd6c58498c6b8f1291200309292b4e34d2c74dfa39
+    raw_path: blobs/sha256/cd2b9d3a74eff357c4bc58dd6c58498c6b8f1291200309292b4e34d2c74dfa39
+    text_path: text/sha256/cd2b9d3a74eff357c4bc58dd6c58498c6b8f1291200309292b4e34d2c74dfa39.txt
+    metadata_path: metadata/sha256/cd2b9d3a74eff357c4bc58dd6c58498c6b8f1291200309292b4e34d2c74dfa39.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+  - cache_id: cache_d5283c41183ddfb6
+    source_url: https://learn.chatgpt.com/guides/best-practices.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 15323
+    sha256: d5283c41183ddfb6a9a958883b09d06be5ece9c2952b5cee64b53773af1d6150
+    raw_path: blobs/sha256/d5283c41183ddfb6a9a958883b09d06be5ece9c2952b5cee64b53773af1d6150
+    text_path: text/sha256/d5283c41183ddfb6a9a958883b09d06be5ece9c2952b5cee64b53773af1d6150.txt
+    metadata_path: metadata/sha256/d5283c41183ddfb6a9a958883b09d06be5ece9c2952b5cee64b53773af1d6150.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+  - cache_id: cache_c6a4bfceaae2b24a
+    source_url: https://openai.com/index/unrolling-the-codex-agent-loop/
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 642571
+    sha256: c6a4bfceaae2b24a798c19b07513890109493d0ede64cf804621dc527b06b679
+    raw_path: blobs/sha256/c6a4bfceaae2b24a798c19b07513890109493d0ede64cf804621dc527b06b679
+    text_path: text/sha256/c6a4bfceaae2b24a798c19b07513890109493d0ede64cf804621dc527b06b679.txt
+    metadata_path: metadata/sha256/c6a4bfceaae2b24a798c19b07513890109493d0ede64cf804621dc527b06b679.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+  - cache_id: cache_1be2d4de9e35cb8f
+    source_url: https://openai.com/index/harness-engineering/
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 542169
+    sha256: 1be2d4de9e35cb8f75e07c1d3a99c4ff0fa9035d18c879b33a49c45515fbf6b1
+    raw_path: blobs/sha256/1be2d4de9e35cb8f75e07c1d3a99c4ff0fa9035d18c879b33a49c45515fbf6b1
+    text_path: text/sha256/1be2d4de9e35cb8f75e07c1d3a99c4ff0fa9035d18c879b33a49c45515fbf6b1.txt
+    metadata_path: metadata/sha256/1be2d4de9e35cb8f75e07c1d3a99c4ff0fa9035d18c879b33a49c45515fbf6b1.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+  - cache_id: cache_449c4050f6d7207c
+    source_url: https://arxiv.org/abs/2512.08296
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 45377
+    sha256: 449c4050f6d7207c5e7e8b5e7091409ab8d27ee2bd6c62ac5d38233495edc194
+    raw_path: blobs/sha256/449c4050f6d7207c5e7e8b5e7091409ab8d27ee2bd6c62ac5d38233495edc194
+    text_path: text/sha256/449c4050f6d7207c5e7e8b5e7091409ab8d27ee2bd6c62ac5d38233495edc194.txt
+    metadata_path: metadata/sha256/449c4050f6d7207c5e7e8b5e7091409ab8d27ee2bd6c62ac5d38233495edc194.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    published_online: 2025-12-09
+    http_last_modified: Mon, 24 Aug 2026 19:26:31 GMT
+  - cache_id: cache_b7d5cb562945aa1d
+    source_url: https://arxiv.org/html/2512.08296
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 663852
+    sha256: b7d5cb562945aa1da6df47ef635b513b0568badb58a3eed063391da8df404849
+    raw_path: blobs/sha256/b7d5cb562945aa1da6df47ef635b513b0568badb58a3eed063391da8df404849
+    text_path: text/sha256/b7d5cb562945aa1da6df47ef635b513b0568badb58a3eed063391da8df404849.txt
+    metadata_path: metadata/sha256/b7d5cb562945aa1da6df47ef635b513b0568badb58a3eed063391da8df404849.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: CLne/rT/uZYDEAE=
+    http_last_modified: Mon, 24 Aug 2026 19:26:31 GMT
+  - cache_id: cache_b15ffa3d75f53ab4
+    source_url: https://arxiv.org/abs/2405.15793
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 42478
+    sha256: b15ffa3d75f53ab4663c3fd09409bd4ec9559bd1ed829791ed086b0483db5f73
+    raw_path: blobs/sha256/b15ffa3d75f53ab4663c3fd09409bd4ec9559bd1ed829791ed086b0483db5f73
+    text_path: text/sha256/b15ffa3d75f53ab4663c3fd09409bd4ec9559bd1ed829791ed086b0483db5f73.txt
+    metadata_path: metadata/sha256/b15ffa3d75f53ab4663c3fd09409bd4ec9559bd1ed829791ed086b0483db5f73.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    published_online: 2024-05-06
+    http_last_modified: Mon, 24 Aug 2026 18:44:49 GMT
+  - cache_id: cache_666a0cf41b9a2a38
+    source_url: https://arxiv.org/html/2405.15793
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 2556060
+    sha256: 666a0cf41b9a2a386e04569bb9010489e4afb1c0240b5066a7af40c72fcb857c
+    raw_path: blobs/sha256/666a0cf41b9a2a386e04569bb9010489e4afb1c0240b5066a7af40c72fcb857c
+    text_path: text/sha256/666a0cf41b9a2a386e04569bb9010489e4afb1c0240b5066a7af40c72fcb857c.txt
+    metadata_path: metadata/sha256/666a0cf41b9a2a386e04569bb9010489e4afb1c0240b5066a7af40c72fcb857c.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: CKPhvYv2uZYDEAE=
+    http_last_modified: Mon, 24 Aug 2026 18:44:48 GMT
+  - cache_id: cache_8533e8c82f952dce
+    source_url: https://arxiv.org/abs/2507.09089
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 42636
+    sha256: 8533e8c82f952dce2060659749224686ca02a31f4733d7f4b0279869f923d70f
+    raw_path: blobs/sha256/8533e8c82f952dce2060659749224686ca02a31f4733d7f4b0279869f923d70f
+    text_path: text/sha256/8533e8c82f952dce2060659749224686ca02a31f4733d7f4b0279869f923d70f.txt
+    metadata_path: metadata/sha256/8533e8c82f952dce2060659749224686ca02a31f4733d7f4b0279869f923d70f.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    published_online: 2025-07-12
+    http_last_modified: Mon, 24 Aug 2026 20:41:14 GMT
+  - cache_id: cache_4d3e6dc32aaeb94a
+    source_url: https://metr.org/blog/2026-02-24-uplift-update/
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 69584
+    sha256: 4d3e6dc32aaeb94a7c2ef6d1bb5e8dba979c9e1a5d67dce05c1f24314cde102b
+    raw_path: blobs/sha256/4d3e6dc32aaeb94a7c2ef6d1bb5e8dba979c9e1a5d67dce05c1f24314cde102b
+    text_path: text/sha256/4d3e6dc32aaeb94a7c2ef6d1bb5e8dba979c9e1a5d67dce05c1f24314cde102b.txt
+    metadata_path: metadata/sha256/4d3e6dc32aaeb94a7c2ef6d1bb5e8dba979c9e1a5d67dce05c1f24314cde102b.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: 532b6ce337b76cba90ce6ced092ab651-ssl
+  - cache_id: cache_9975df69a5b0d425
+    source_url: https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 90413
+    sha256: 9975df69a5b0d42582a57dd076075c4334699ee2af989ad466e0743e917c4514
+    raw_path: blobs/sha256/9975df69a5b0d42582a57dd076075c4334699ee2af989ad466e0743e917c4514
+    text_path: text/sha256/9975df69a5b0d42582a57dd076075c4334699ee2af989ad466e0743e917c4514.txt
+    metadata_path: metadata/sha256/9975df69a5b0d42582a57dd076075c4334699ee2af989ad466e0743e917c4514.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: 31cdc29c0b379abc52a4f4a004e43f14-ssl
+  - cache_id: cache_cdad40f7f10c7098
+    source_url: https://arxiv.org/abs/2509.16941
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 45041
+    sha256: cdad40f7f10c709815a885bd37a7bda6c9c480e94c1f8c26bfbacf4424e8a050
+    raw_path: blobs/sha256/cdad40f7f10c709815a885bd37a7bda6c9c480e94c1f8c26bfbacf4424e8a050
+    text_path: text/sha256/cdad40f7f10c709815a885bd37a7bda6c9c480e94c1f8c26bfbacf4424e8a050.txt
+    metadata_path: metadata/sha256/cdad40f7f10c709815a885bd37a7bda6c9c480e94c1f8c26bfbacf4424e8a050.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    published_online: 2025-09-21
+    http_last_modified: Mon, 24 Aug 2026 19:49:50 GMT
+  - cache_id: cache_facc5fb7cbe25aa6
+    source_url: https://arxiv.org/abs/2601.11868
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 53174
+    sha256: facc5fb7cbe25aa67b5d8c02f67e66ca3392039778cc51a4dee3c9149aafa3ad
+    raw_path: blobs/sha256/facc5fb7cbe25aa67b5d8c02f67e66ca3392039778cc51a4dee3c9149aafa3ad
+    text_path: text/sha256/facc5fb7cbe25aa67b5d8c02f67e66ca3392039778cc51a4dee3c9149aafa3ad.txt
+    metadata_path: metadata/sha256/facc5fb7cbe25aa67b5d8c02f67e66ca3392039778cc51a4dee3c9149aafa3ad.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    published_online: 2026-01-17
+    http_last_modified: Mon, 24 Aug 2026 21:04:13 GMT
+  - cache_id: cache_a3be7e858bb6d9d2
+    source_url: https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 574566
+    sha256: a3be7e858bb6d9d2b1747123b85f2ded4440d41f977b0df4a8d41ff288825e9c
+    raw_path: blobs/sha256/a3be7e858bb6d9d2b1747123b85f2ded4440d41f977b0df4a8d41ff288825e9c
+    text_path: text/sha256/a3be7e858bb6d9d2b1747123b85f2ded4440d41f977b0df4a8d41ff288825e9c.txt
+    metadata_path: metadata/sha256/a3be7e858bb6d9d2b1747123b85f2ded4440d41f977b0df4a8d41ff288825e9c.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+  - cache_id: cache_cb99d59b4fecd3b5
+    source_url: https://arxiv.org/abs/2610.24206
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 42197
+    sha256: cb99d59b4fecd3b5c93a62640ebaacba0d5bd9ecc4d8412c8d1935c60f22363d
+    raw_path: blobs/sha256/cb99d59b4fecd3b5c93a62640ebaacba0d5bd9ecc4d8412c8d1935c60f22363d
+    text_path: text/sha256/cb99d59b4fecd3b5c93a62640ebaacba0d5bd9ecc4d8412c8d1935c60f22363d.txt
+    metadata_path: metadata/sha256/cb99d59b4fecd3b5c93a62640ebaacba0d5bd9ecc4d8412c8d1935c60f22363d.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    published_online: 2026-10-16
+    http_last_modified: Fri, 13 Nov 2026 01:48:31 GMT
+  - cache_id: cache_6d5c5dad3ebc546d
+    source_url: https://www.linuxfoundation.org/press/linux-foundation-launches-the-agent2agent-protocol-project-to-enable-secure-intelligent-communication-between-ai-agents
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 91853
+    sha256: 6d5c5dad3ebc546d7647956dbcd4b1fb2e0db846bba0bd34191c5cd238da96ac
+    raw_path: blobs/sha256/6d5c5dad3ebc546d7647956dbcd4b1fb2e0db846bba0bd34191c5cd238da96ac
+    text_path: text/sha256/6d5c5dad3ebc546d7647956dbcd4b1fb2e0db846bba0bd34191c5cd238da96ac.txt
+    metadata_path: metadata/sha256/6d5c5dad3ebc546d7647956dbcd4b1fb2e0db846bba0bd34191c5cd238da96ac.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: stub
+    extraction_warnings:
+    - 'JS-shell stub detected (no Playwright escalation): contains JS-required marker ''<noscript>'''
+    http_last_modified: Thu, 03 Dec 2026 20:23:53 GMT
+  - cache_id: cache_2b6e76110460c715
+    source_url: https://adk.dev/workflows/index.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 2485
+    sha256: 2b6e76110460c7157691b589eadbacc9d8602a59e10bcee0478f10feabab24fa
+    raw_path: blobs/sha256/2b6e76110460c7157691b589eadbacc9d8602a59e10bcee0478f10feabab24fa
+    text_path: text/sha256/2b6e76110460c7157691b589eadbacc9d8602a59e10bcee0478f10feabab24fa.txt
+    metadata_path: metadata/sha256/2b6e76110460c7157691b589eadbacc9d8602a59e10bcee0478f10feabab24fa.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: 6b175174-9b5
+    http_last_modified: Tue, 08 Dec 2026 00:38:12 GMT
+  - cache_id: cache_d487a684fac7c944
+    source_url: https://adk.dev/workflows/collaboration/index.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 10989
+    sha256: d487a684fac7c9441b34f37a5813242277e2855847de29ff264a82e7e285fc72
+    raw_path: blobs/sha256/d487a684fac7c9441b34f37a5813242277e2855847de29ff264a82e7e285fc72
+    text_path: text/sha256/d487a684fac7c9441b34f37a5813242277e2855847de29ff264a82e7e285fc72.txt
+    metadata_path: metadata/sha256/d487a684fac7c9441b34f37a5813242277e2855847de29ff264a82e7e285fc72.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: 6b175174-2aed
+    http_last_modified: Tue, 08 Dec 2026 00:38:12 GMT
+  - cache_id: cache_a63c9fae15d7e43d
+    source_url: https://adk.dev/workflows/patterns/index.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 48095
+    sha256: a63c9fae15d7e43dd76e49b39d3730481d22cbd39a6b8fdb29667fe63c8df7ec
+    raw_path: blobs/sha256/a63c9fae15d7e43dd76e49b39d3730481d22cbd39a6b8fdb29667fe63c8df7ec
+    text_path: text/sha256/a63c9fae15d7e43dd76e49b39d3730481d22cbd39a6b8fdb29667fe63c8df7ec.txt
+    metadata_path: metadata/sha256/a63c9fae15d7e43dd76e49b39d3730481d22cbd39a6b8fdb29667fe63c8df7ec.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: 6b175174-bbdf
+    http_last_modified: Tue, 08 Dec 2026 00:38:12 GMT
+  - cache_id: cache_33d0a31ab9d482b8
+    source_url: https://adk.dev/a2a/intro/index.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 12669
+    sha256: 33d0a31ab9d482b8a40c29eee7118d52803298fb666d1bfcd4167c4d5b0f4a15
+    raw_path: blobs/sha256/33d0a31ab9d482b8a40c29eee7118d52803298fb666d1bfcd4167c4d5b0f4a15
+    text_path: text/sha256/33d0a31ab9d482b8a40c29eee7118d52803298fb666d1bfcd4167c4d5b0f4a15.txt
+    metadata_path: metadata/sha256/33d0a31ab9d482b8a40c29eee7118d52803298fb666d1bfcd4167c4d5b0f4a15.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: 6b175174-317d
+    http_last_modified: Tue, 08 Dec 2026 00:38:12 GMT
+  - cache_id: cache_7fdd6ce9a804456b
+    source_url: https://raw.githubusercontent.com/google-gemini/gemini-cli/main/docs/cli/sandbox.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/plain
+    bytes: 15875
+    sha256: 7fdd6ce9a804456b24cb6c079f0e4ca7f1a56d04d5e6e128b93bc62a8319cc74
+    raw_path: blobs/sha256/7fdd6ce9a804456b24cb6c079f0e4ca7f1a56d04d5e6e128b93bc62a8319cc74
+    text_path: text/sha256/7fdd6ce9a804456b24cb6c079f0e4ca7f1a56d04d5e6e128b93bc62a8319cc74.txt
+    metadata_path: metadata/sha256/7fdd6ce9a804456b24cb6c079f0e4ca7f1a56d04d5e6e128b93bc62a8319cc74.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: 1b10671de337fdb64288c0b3a02440ab73366429d4a847bb4ff129fd941dac8b
+  - cache_id: cache_d00eeaef22453de4
+    source_url: https://raw.githubusercontent.com/google-gemini/gemini-cli/main/docs/cli/gemini-md.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/plain
+    bytes: 3807
+    sha256: d00eeaef22453de4756a9862d8467750f772e239c4ee9b6f755709429b47c2cf
+    raw_path: blobs/sha256/d00eeaef22453de4756a9862d8467750f772e239c4ee9b6f755709429b47c2cf
+    text_path: text/sha256/d00eeaef22453de4756a9862d8467750f772e239c4ee9b6f755709429b47c2cf.txt
+    metadata_path: metadata/sha256/d00eeaef22453de4756a9862d8467750f772e239c4ee9b6f755709429b47c2cf.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: cb5d775fcdf0232091d825d08938a9b94ad228c1624add27c8200e3e4d421808
+  - cache_id: cache_1a1b38993a2f5c6e
+    source_url: https://raw.githubusercontent.com/google-gemini/gemini-cli/main/docs/core/subagents.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/plain
+    bytes: 23610
+    sha256: 1a1b38993a2f5c6e16afda1914974a86274e73fac90e3ab62334d45e34bf7849
+    raw_path: blobs/sha256/1a1b38993a2f5c6e16afda1914974a86274e73fac90e3ab62334d45e34bf7849
+    text_path: text/sha256/1a1b38993a2f5c6e16afda1914974a86274e73fac90e3ab62334d45e34bf7849.txt
+    metadata_path: metadata/sha256/1a1b38993a2f5c6e16afda1914974a86274e73fac90e3ab62334d45e34bf7849.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: b414b0c1b9eb0d899f7cd55d9657916fae1bb3d5b7afb1a4613365705013d380
+  - cache_id: cache_8dd736d4ad31ffdb
+    source_url: https://raw.githubusercontent.com/google-gemini/gemini-cli/main/docs/core/remote-agents.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/plain
+    bytes: 17049
+    sha256: 8dd736d4ad31ffdb3ef8736746da31935b00fffaa37de07408827bf36d6fc2aa
+    raw_path: blobs/sha256/8dd736d4ad31ffdb3ef8736746da31935b00fffaa37de07408827bf36d6fc2aa
+    text_path: text/sha256/8dd736d4ad31ffdb3ef8736746da31935b00fffaa37de07408827bf36d6fc2aa.txt
+    metadata_path: metadata/sha256/8dd736d4ad31ffdb3ef8736746da31935b00fffaa37de07408827bf36d6fc2aa.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: fc532db2c880fdc36326611b8f86a1b373f68b80eb02ff359ad9d755fdaf4132
+  - cache_id: cache_147bb923c0612db5
+    source_url: https://raw.githubusercontent.com/google-gemini/gemini-cli/main/docs/reference/policy-engine.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/plain
+    bytes: 21653
+    sha256: 147bb923c0612db51e02f34b89aac4583efb291616903f80699fe07e226eae81
+    raw_path: blobs/sha256/147bb923c0612db51e02f34b89aac4583efb291616903f80699fe07e226eae81
+    text_path: text/sha256/147bb923c0612db51e02f34b89aac4583efb291616903f80699fe07e226eae81.txt
+    metadata_path: metadata/sha256/147bb923c0612db51e02f34b89aac4583efb291616903f80699fe07e226eae81.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: 0e8e7184e684469f3c635673ebf65e3e6382f17854a844e2d29062981c8c8818
+  - cache_id: cache_3863dce126a28e42
+    source_url: https://claude.com/blog/building-multi-agent-systems-when-and-how-to-use-them
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 580050
+    sha256: 3863dce126a28e42c1b3c72093e55243a7aedcf4c88f2aade45aebdfbc2b7cb3
+    raw_path: blobs/sha256/3863dce126a28e42c1b3c72093e55243a7aedcf4c88f2aade45aebdfbc2b7cb3
+    text_path: text/sha256/3863dce126a28e42c1b3c72093e55243a7aedcf4c88f2aade45aebdfbc2b7cb3.txt
+    metadata_path: metadata/sha256/3863dce126a28e42c1b3c72093e55243a7aedcf4c88f2aade45aebdfbc2b7cb3.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: stub
+    extraction_warnings:
+    - 'JS-shell stub detected (no Playwright escalation): contains JS-required marker ''<noscript>'''
+    published_online: 2026-01-23
+  - cache_id: cache_6096c7a40b340ef7
+    source_url: https://claude.com/blog/multi-agent-coordination-patterns
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 590416
+    sha256: 6096c7a40b340ef7c116b3692ff413a817dc1864b28095584268968d726e4360
+    raw_path: blobs/sha256/6096c7a40b340ef7c116b3692ff413a817dc1864b28095584268968d726e4360
+    text_path: text/sha256/6096c7a40b340ef7c116b3692ff413a817dc1864b28095584268968d726e4360.txt
+    metadata_path: metadata/sha256/6096c7a40b340ef7c116b3692ff413a817dc1864b28095584268968d726e4360.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: stub
+    extraction_warnings:
+    - 'JS-shell stub detected (no Playwright escalation): contains JS-required marker ''<noscript>'''
+    published_online: 2026-04-10
+  - cache_id: cache_2394ad5f8b5cef50
+    source_url: https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 207090
+    sha256: 2394ad5f8b5cef50a5c561b405538dfe9e103b564cc5932502195ceb3c8ca3cc
+    raw_path: blobs/sha256/2394ad5f8b5cef50a5c561b405538dfe9e103b564cc5932502195ceb3c8ca3cc
+    text_path: text/sha256/2394ad5f8b5cef50a5c561b405538dfe9e103b564cc5932502195ceb3c8ca3cc.txt
+    metadata_path: metadata/sha256/2394ad5f8b5cef50a5c561b405538dfe9e103b564cc5932502195ceb3c8ca3cc.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    published_online: 2025-09-29
+  - cache_id: cache_ac3774d2c6557f7a
+    source_url: https://a2a-protocol.org/latest/whats-new-v1/
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 215531
+    sha256: ac3774d2c6557f7a118e37d53d23ff328b0f0ee48e1e87d4dbb1d7f3683324f3
+    raw_path: blobs/sha256/ac3774d2c6557f7a118e37d53d23ff328b0f0ee48e1e87d4dbb1d7f3683324f3
+    text_path: text/sha256/ac3774d2c6557f7a118e37d53d23ff328b0f0ee48e1e87d4dbb1d7f3683324f3.txt
+    metadata_path: metadata/sha256/ac3774d2c6557f7a118e37d53d23ff328b0f0ee48e1e87d4dbb1d7f3683324f3.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: 6b1627fa-349eb
+    http_last_modified: Mon, 07 Dec 2026 03:28:58 GMT
+  - cache_id: cache_7198e9f4c2d19036
+    source_url: https://a2a-protocol.org/latest/blog/2026/08/27/a-new-chapter-for-a2a-joining-the-agentic-ai-foundation/
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 73277
+    sha256: 7198e9f4c2d19036637e249054071dbf98a4b6a6548210686712a3081e10f8fa
+    raw_path: blobs/sha256/7198e9f4c2d19036637e249054071dbf98a4b6a6548210686712a3081e10f8fa
+    text_path: text/sha256/7198e9f4c2d19036637e249054071dbf98a4b6a6548210686712a3081e10f8fa.txt
+    metadata_path: metadata/sha256/7198e9f4c2d19036637e249054071dbf98a4b6a6548210686712a3081e10f8fa.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: 6b1627fa-11e3d
+    http_last_modified: Mon, 07 Dec 2026 03:28:58 GMT
+  - cache_id: cache_441c4c23a9ed6366
+    source_url: https://github.com/a2aproject/A2A/releases
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 436242
+    sha256: 441c4c23a9ed6366daf388eda43f6f69f41eada38affa6af089de6d0109202fc
+    raw_path: blobs/sha256/441c4c23a9ed6366daf388eda43f6f69f41eada38affa6af089de6d0109202fc
+    text_path: text/sha256/441c4c23a9ed6366daf388eda43f6f69f41eada38affa6af089de6d0109202fc.txt
+    metadata_path: metadata/sha256/441c4c23a9ed6366daf388eda43f6f69f41eada38affa6af089de6d0109202fc.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: W/"db0251719e8622582473a2114213b52e"
+  - cache_id: cache_abdedd64052110ee
+    source_url: https://github.com/SWE-bench/SWE-bench/issues/465
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 546143
+    sha256: abdedd64052110ee0e7e41de38e916f6f10492fc12e79f059f72d872dbae917d
+    raw_path: blobs/sha256/abdedd64052110ee0e7e41de38e916f6f10492fc12e79f059f72d872dbae917d
+    text_path: text/sha256/abdedd64052110ee0e7e41de38e916f6f10492fc12e79f059f72d872dbae917d.txt
+    metadata_path: metadata/sha256/abdedd64052110ee0e7e41de38e916f6f10492fc12e79f059f72d872dbae917d.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+  - cache_id: cache_c39e4a823a3da178
+    source_url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 116485
+    sha256: c39e4a823a3da1789c8a539cd597436f619566fc10975920988a470f69659595
+    raw_path: blobs/sha256/c39e4a823a3da1789c8a539cd597436f619566fc10975920988a470f69659595
+    text_path: text/sha256/c39e4a823a3da1789c8a539cd597436f619566fc10975920988a470f69659595.txt
+    metadata_path: metadata/sha256/c39e4a823a3da1789c8a539cd597436f619566fc10975920988a470f69659595.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+  - cache_id: cache_781f9ff9b6336ab1
+    source_url: https://developers.openai.com/api/docs/guides/tools-computer-use.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 76758
+    sha256: 781f9ff9b6336ab1ba5174f8ab83705c10ae47fa53744ace42d5183cacb380ac
+    raw_path: blobs/sha256/781f9ff9b6336ab1ba5174f8ab83705c10ae47fa53744ace42d5183cacb380ac
+    text_path: text/sha256/781f9ff9b6336ab1ba5174f8ab83705c10ae47fa53744ace42d5183cacb380ac.txt
+    metadata_path: metadata/sha256/781f9ff9b6336ab1ba5174f8ab83705c10ae47fa53744ace42d5183cacb380ac.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: faa74c679c349afb0b4bdaffbcd8df89
+    http_last_modified: Tue, 08 Dec 2026 00:21:30 GMT
+  - cache_id: cache_1abdbe159603d118
+    source_url: https://ai.google.dev/gemini-api/docs/computer-use.md.txt
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 89756
+    sha256: 1abdbe159603d1189dc316ada65304db64b91d47dc9bf7ca847fe76bda8a6e74
+    raw_path: blobs/sha256/1abdbe159603d1189dc316ada65304db64b91d47dc9bf7ca847fe76bda8a6e74
+    text_path: text/sha256/1abdbe159603d1189dc316ada65304db64b91d47dc9bf7ca847fe76bda8a6e74.txt
+    metadata_path: metadata/sha256/1abdbe159603d1189dc316ada65304db64b91d47dc9bf7ca847fe76bda8a6e74.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+  - cache_id: cache_2abd3280fcc95263
+    source_url: https://www.anthropic.com/research/prompt-injection-defenses
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 158204
+    sha256: 2abd3280fcc95263614a01a323b8db4388d8e8055c92c81607c60f7726b178fe
+    raw_path: blobs/sha256/2abd3280fcc95263614a01a323b8db4388d8e8055c92c81607c60f7726b178fe
+    text_path: text/sha256/2abd3280fcc95263614a01a323b8db4388d8e8055c92c81607c60f7726b178fe.txt
+    metadata_path: metadata/sha256/2abd3280fcc95263614a01a323b8db4388d8e8055c92c81607c60f7726b178fe.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    published_online: 2025-11-24
+  - cache_id: cache_e84517c7efdd05d1
+    source_url: https://developers.openai.com/api/docs/guides/voice-agents.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 10056
+    sha256: e84517c7efdd05d141c9148686bad386bf2e43b85b8b86497199e1d4f84ffb47
+    raw_path: blobs/sha256/e84517c7efdd05d141c9148686bad386bf2e43b85b8b86497199e1d4f84ffb47
+    text_path: text/sha256/e84517c7efdd05d141c9148686bad386bf2e43b85b8b86497199e1d4f84ffb47.txt
+    metadata_path: metadata/sha256/e84517c7efdd05d141c9148686bad386bf2e43b85b8b86497199e1d4f84ffb47.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: 1a78657ff5b3b43c6375d61677ae3233
+    http_last_modified: Mon, 07 Dec 2026 23:24:27 GMT
+  - cache_id: cache_50e134c3b937f81f
+    source_url: https://developers.openai.com/api/docs/guides/realtime-vad.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 5547
+    sha256: 50e134c3b937f81fecd7e1088d9ab0d6021f66a1562bfb70294adbb4025beabe
+    raw_path: blobs/sha256/50e134c3b937f81fecd7e1088d9ab0d6021f66a1562bfb70294adbb4025beabe
+    text_path: text/sha256/50e134c3b937f81fecd7e1088d9ab0d6021f66a1562bfb70294adbb4025beabe.txt
+    metadata_path: metadata/sha256/50e134c3b937f81fecd7e1088d9ab0d6021f66a1562bfb70294adbb4025beabe.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: 5b4e929fac915052c61b983ceeb9f7ec
+    http_last_modified: Mon, 07 Dec 2026 23:34:21 GMT
+  - cache_id: cache_1dc17fe3f5bcfe0b
+    source_url: https://developers.openai.com/api/docs/guides/tools-computer-use-integration.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 191972
+    sha256: 1dc17fe3f5bcfe0b82c7c77301b1e2404de9904594be48b2c18acf7dd035b684
+    raw_path: blobs/sha256/1dc17fe3f5bcfe0b82c7c77301b1e2404de9904594be48b2c18acf7dd035b684
+    text_path: text/sha256/1dc17fe3f5bcfe0b82c7c77301b1e2404de9904594be48b2c18acf7dd035b684.txt
+    metadata_path: metadata/sha256/1dc17fe3f5bcfe0b82c7c77301b1e2404de9904594be48b2c18acf7dd035b684.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: ec6d49528c90493e8bed35b7c2e7e9e1
+    http_last_modified: Tue, 08 Dec 2026 00:25:15 GMT
+  - cache_id: cache_b18178aee3ff41bb
+    source_url: https://openai.com/index/designing-agents-to-resist-prompt-injection/
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 415922
+    sha256: b18178aee3ff41bb6b7cb705490ca1414c1a0c75dd9016d4bc9fd6eab8097e53
+    raw_path: blobs/sha256/b18178aee3ff41bb6b7cb705490ca1414c1a0c75dd9016d4bc9fd6eab8097e53
+    text_path: text/sha256/b18178aee3ff41bb6b7cb705490ca1414c1a0c75dd9016d4bc9fd6eab8097e53.txt
+    metadata_path: metadata/sha256/b18178aee3ff41bb6b7cb705490ca1414c1a0c75dd9016d4bc9fd6eab8097e53.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+  - cache_id: cache_6437b5d821caa392
+    source_url: https://openai.com/index/hardening-atlas-against-prompt-injection/
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 462477
+    sha256: 6437b5d821caa392f241867ea1111b79fd807f6daeccf8ea3a6a1291383f08f8
+    raw_path: blobs/sha256/6437b5d821caa392f241867ea1111b79fd807f6daeccf8ea3a6a1291383f08f8
+    text_path: text/sha256/6437b5d821caa392f241867ea1111b79fd807f6daeccf8ea3a6a1291383f08f8.txt
+    metadata_path: metadata/sha256/6437b5d821caa392f241867ea1111b79fd807f6daeccf8ea3a6a1291383f08f8.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+  - cache_id: cache_888626cce7f4b71c
+    source_url: https://openai.com/index/operator-system-card/
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 651200
+    sha256: 888626cce7f4b71ca2165062cfde5e4cddc8fc726fc7caf221236541d956d682
+    raw_path: blobs/sha256/888626cce7f4b71ca2165062cfde5e4cddc8fc726fc7caf221236541d956d682
+    text_path: text/sha256/888626cce7f4b71ca2165062cfde5e4cddc8fc726fc7caf221236541d956d682.txt
+    metadata_path: metadata/sha256/888626cce7f4b71ca2165062cfde5e4cddc8fc726fc7caf221236541d956d682.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+  - cache_id: cache_eeb78f2a025a676a
+    source_url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 97204
+    sha256: eeb78f2a025a676af81541a43d175c5feb83ddf56d02c087a35e92acc05b7952
+    raw_path: blobs/sha256/eeb78f2a025a676af81541a43d175c5feb83ddf56d02c087a35e92acc05b7952
+    text_path: text/sha256/eeb78f2a025a676af81541a43d175c5feb83ddf56d02c087a35e92acc05b7952.txt
+    metadata_path: metadata/sha256/eeb78f2a025a676af81541a43d175c5feb83ddf56d02c087a35e92acc05b7952.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+  - cache_id: cache_67ed976aa903bea8
+    source_url: https://arxiv.org/abs/2404.07972
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 45544
+    sha256: 67ed976aa903bea8606f2eee7d9721b2a1ec1816691f7060ec21e56f37c06a55
+    raw_path: blobs/sha256/67ed976aa903bea8606f2eee7d9721b2a1ec1816691f7060ec21e56f37c06a55
+    text_path: text/sha256/67ed976aa903bea8606f2eee7d9721b2a1ec1816691f7060ec21e56f37c06a55.txt
+    metadata_path: metadata/sha256/67ed976aa903bea8606f2eee7d9721b2a1ec1816691f7060ec21e56f37c06a55.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    published_online: 2024-04-11
+    http_last_modified: Mon, 24 Aug 2026 20:29:04 GMT
+  - cache_id: cache_9139d18f6c67c11c
+    source_url: https://arxiv.org/abs/2606.29537
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 47683
+    sha256: 9139d18f6c67c11ce7bac83af2060ec885d238e6294c7a83343e1db6fcd776ac
+    raw_path: blobs/sha256/9139d18f6c67c11ce7bac83af2060ec885d238e6294c7a83343e1db6fcd776ac
+    text_path: text/sha256/9139d18f6c67c11ce7bac83af2060ec885d238e6294c7a83343e1db6fcd776ac.txt
+    metadata_path: metadata/sha256/9139d18f6c67c11ce7bac83af2060ec885d238e6294c7a83343e1db6fcd776ac.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    published_online: 2026-06-28
+    http_last_modified: Mon, 24 Aug 2026 21:37:08 GMT
+  - cache_id: cache_e1a62b40e65dcf13
+    source_url: https://arxiv.org/abs/2307.13854
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 44064
+    sha256: e1a62b40e65dcf13f3d0db4681e981647acc6cf390fa37e680062590911250d3
+    raw_path: blobs/sha256/e1a62b40e65dcf13f3d0db4681e981647acc6cf390fa37e680062590911250d3
+    text_path: text/sha256/e1a62b40e65dcf13f3d0db4681e981647acc6cf390fa37e680062590911250d3.txt
+    metadata_path: metadata/sha256/e1a62b40e65dcf13f3d0db4681e981647acc6cf390fa37e680062590911250d3.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    published_online: 2023-07-25
+    http_last_modified: Mon, 24 Aug 2026 21:03:11 GMT
+  - cache_id: cache_4f90998d23868faf
+    source_url: https://arxiv.org/abs/2504.18575
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 41627
+    sha256: 4f90998d23868faffa81cb9a54f4d6c9e04e441c8a5fe773905c657117a8a9a0
+    raw_path: blobs/sha256/4f90998d23868faffa81cb9a54f4d6c9e04e441c8a5fe773905c657117a8a9a0
+    text_path: text/sha256/4f90998d23868faffa81cb9a54f4d6c9e04e441c8a5fe773905c657117a8a9a0.txt
+    metadata_path: metadata/sha256/4f90998d23868faffa81cb9a54f4d6c9e04e441c8a5fe773905c657117a8a9a0.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    published_online: 2025-04-22
+    http_last_modified: Mon, 24 Aug 2026 20:48:09 GMT
+  - cache_id: cache_8f3ec7c99e354e60
+    source_url: https://arxiv.org/abs/2406.13352
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 43591
+    sha256: 8f3ec7c99e354e60393b8e7e9496ec4e0251d39fcb2678f4b21b0b0e60d04750
+    raw_path: blobs/sha256/8f3ec7c99e354e60393b8e7e9496ec4e0251d39fcb2678f4b21b0b0e60d04750
+    text_path: text/sha256/8f3ec7c99e354e60393b8e7e9496ec4e0251d39fcb2678f4b21b0b0e60d04750.txt
+    metadata_path: metadata/sha256/8f3ec7c99e354e60393b8e7e9496ec4e0251d39fcb2678f4b21b0b0e60d04750.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    published_online: 2024-06-19
+    http_last_modified: Mon, 24 Aug 2026 20:15:03 GMT
+  - cache_id: cache_8ed179e517531c73
+    source_url: https://arxiv.org/abs/2505.21936
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 44758
+    sha256: 8ed179e517531c73e11df7bd0a026a98c59a0abde5a30c4547da7cd76ebacf19
+    raw_path: blobs/sha256/8ed179e517531c73e11df7bd0a026a98c59a0abde5a30c4547da7cd76ebacf19
+    text_path: text/sha256/8ed179e517531c73e11df7bd0a026a98c59a0abde5a30c4547da7cd76ebacf19.txt
+    metadata_path: metadata/sha256/8ed179e517531c73e11df7bd0a026a98c59a0abde5a30c4547da7cd76ebacf19.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    published_online: 2025-05-28
+    http_last_modified: Mon, 24 Aug 2026 21:11:47 GMT
+  - cache_id: cache_5059386654ed8a4a
+    source_url: https://xlang.ai/blog/osworld-verified
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 117717
+    sha256: 5059386654ed8a4ae41fe2d4d35e9a89c5a5004871034fbf18726bea88f09d73
+    raw_path: blobs/sha256/5059386654ed8a4ae41fe2d4d35e9a89c5a5004871034fbf18726bea88f09d73
+    text_path: text/sha256/5059386654ed8a4ae41fe2d4d35e9a89c5a5004871034fbf18726bea88f09d73.txt
+    metadata_path: metadata/sha256/5059386654ed8a4ae41fe2d4d35e9a89c5a5004871034fbf18726bea88f09d73.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: 6b00b8e7-1cbd5
+    http_last_modified: Fri, 20 Nov 2026 21:17:27 GMT
+  - cache_id: cache_f39acdfedbae46e2
+    source_url: https://developers.openai.com/api/docs/guides/realtime-conversations.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 98736
+    sha256: f39acdfedbae46e20f406ceeb9c8ebbb124c97b23a28ae91022630e101467ccd
+    raw_path: blobs/sha256/f39acdfedbae46e20f406ceeb9c8ebbb124c97b23a28ae91022630e101467ccd
+    text_path: text/sha256/f39acdfedbae46e20f406ceeb9c8ebbb124c97b23a28ae91022630e101467ccd.txt
+    metadata_path: metadata/sha256/f39acdfedbae46e20f406ceeb9c8ebbb124c97b23a28ae91022630e101467ccd.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: c5711abd8e8abd0d881867846b7e792b
+    http_last_modified: Mon, 07 Dec 2026 23:22:33 GMT
+  - cache_id: cache_f653089ff27ae1de
+    source_url: https://developers.openai.com/api/docs/guides/live.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 6818
+    sha256: f653089ff27ae1dea5cb50650d8fcb7d096432edc6d30675fa92dcc895eadd71
+    raw_path: blobs/sha256/f653089ff27ae1dea5cb50650d8fcb7d096432edc6d30675fa92dcc895eadd71
+    text_path: text/sha256/f653089ff27ae1dea5cb50650d8fcb7d096432edc6d30675fa92dcc895eadd71.txt
+    metadata_path: metadata/sha256/f653089ff27ae1dea5cb50650d8fcb7d096432edc6d30675fa92dcc895eadd71.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: cd04ef040be70f113c5dd8ab4b5fa7fe
+    http_last_modified: Mon, 07 Dec 2026 23:22:51 GMT
+  - cache_id: cache_400a74e63e5309ff
+    source_url: https://developers.openai.com/api/docs/guides/live-prompting.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 44231
+    sha256: 400a74e63e5309ffa40ed27ef00e46ccceb6cf49babb7c169ea79973b04e38f9
+    raw_path: blobs/sha256/400a74e63e5309ffa40ed27ef00e46ccceb6cf49babb7c169ea79973b04e38f9
+    text_path: text/sha256/400a74e63e5309ffa40ed27ef00e46ccceb6cf49babb7c169ea79973b04e38f9.txt
+    metadata_path: metadata/sha256/400a74e63e5309ffa40ed27ef00e46ccceb6cf49babb7c169ea79973b04e38f9.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: ef0ccb689b5c2172f00cd908a560622f
+    http_last_modified: Mon, 07 Dec 2026 23:24:53 GMT
+  - cache_id: cache_f11f80e9a3005e08
+    source_url: https://developers.openai.com/api/docs/guides/voice-latency-cost.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 20050
+    sha256: f11f80e9a3005e08785215a3c7b4f2a7fa3559d44cc607540fcb024c943aa80c
+    raw_path: blobs/sha256/f11f80e9a3005e08785215a3c7b4f2a7fa3559d44cc607540fcb024c943aa80c
+    text_path: text/sha256/f11f80e9a3005e08785215a3c7b4f2a7fa3559d44cc607540fcb024c943aa80c.txt
+    metadata_path: metadata/sha256/f11f80e9a3005e08785215a3c7b4f2a7fa3559d44cc607540fcb024c943aa80c.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: 2570aa5d255ae27f3eec09a306858a1e
+    http_last_modified: Mon, 07 Dec 2026 23:35:05 GMT
+  - cache_id: cache_47d1e74213ea23d7
+    source_url: https://aistudio.google.com/docs/live-api/capabilities.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 55001
+    sha256: 47d1e74213ea23d7954c5026c6c4ceed19e61ec79f88fd1e42981baa9144b1f9
+    raw_path: blobs/sha256/47d1e74213ea23d7954c5026c6c4ceed19e61ec79f88fd1e42981baa9144b1f9
+    text_path: text/sha256/47d1e74213ea23d7954c5026c6c4ceed19e61ec79f88fd1e42981baa9144b1f9.txt
+    metadata_path: metadata/sha256/47d1e74213ea23d7954c5026c6c4ceed19e61ec79f88fd1e42981baa9144b1f9.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+  - cache_id: cache_98c2c75b12412452
+    source_url: https://aistudio.google.com/docs/live-api/session-management.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 12037
+    sha256: 98c2c75b12412452f7679df62b022992f1f4c5be8d8eab978fedd159ec50f770
+    raw_path: blobs/sha256/98c2c75b12412452f7679df62b022992f1f4c5be8d8eab978fedd159ec50f770
+    text_path: text/sha256/98c2c75b12412452f7679df62b022992f1f4c5be8d8eab978fedd159ec50f770.txt
+    metadata_path: metadata/sha256/98c2c75b12412452f7679df62b022992f1f4c5be8d8eab978fedd159ec50f770.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+  - cache_id: cache_50bf86c702e8dd06
+    source_url: https://aistudio.google.com/docs/live-api/best-practices.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 15939
+    sha256: 50bf86c702e8dd0604519ef0a295f6d2b0f8b3663ed6318de3d36ced0aa2738b
+    raw_path: blobs/sha256/50bf86c702e8dd0604519ef0a295f6d2b0f8b3663ed6318de3d36ced0aa2738b
+    text_path: text/sha256/50bf86c702e8dd0604519ef0a295f6d2b0f8b3663ed6318de3d36ced0aa2738b.txt
+    metadata_path: metadata/sha256/50bf86c702e8dd0604519ef0a295f6d2b0f8b3663ed6318de3d36ced0aa2738b.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+  - cache_id: cache_b34fb2bcbebb585a
+    source_url: https://aistudio.google.com/docs/live-api/thinking.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 19314
+    sha256: b34fb2bcbebb585a78458b2c901a064d570d8ff8c0eaffb53bd7074d7b9da918
+    raw_path: blobs/sha256/b34fb2bcbebb585a78458b2c901a064d570d8ff8c0eaffb53bd7074d7b9da918
+    text_path: text/sha256/b34fb2bcbebb585a78458b2c901a064d570d8ff8c0eaffb53bd7074d7b9da918.txt
+    metadata_path: metadata/sha256/b34fb2bcbebb585a78458b2c901a064d570d8ff8c0eaffb53bd7074d7b9da918.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+  - cache_id: cache_1c40a2914b1620a0
+    source_url: https://docs.aws.amazon.com/nova/latest/nova2-userguide/sonic-turn-taking.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 2323
+    sha256: 1c40a2914b1620a02c6a36b55b60ab6a0a99fea2f61ae46fe5978a844b500e94
+    raw_path: blobs/sha256/1c40a2914b1620a02c6a36b55b60ab6a0a99fea2f61ae46fe5978a844b500e94
+    text_path: text/sha256/1c40a2914b1620a02c6a36b55b60ab6a0a99fea2f61ae46fe5978a844b500e94.txt
+    metadata_path: metadata/sha256/1c40a2914b1620a02c6a36b55b60ab6a0a99fea2f61ae46fe5978a844b500e94.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: g6zthKp6iaZz+t4rAJyOeZTWHN8=
+    http_last_modified: Tue, 08 Dec 2026 00:49:09 GMT
+  - cache_id: cache_bc792c28dd805de5
+    source_url: https://docs.aws.amazon.com/nova/latest/nova2-userguide/sonic-barge-in.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 2398
+    sha256: bc792c28dd805de5da9ce8aa07de064ea80597b793beee7d358365be28174e69
+    raw_path: blobs/sha256/bc792c28dd805de5da9ce8aa07de064ea80597b793beee7d358365be28174e69
+    text_path: text/sha256/bc792c28dd805de5da9ce8aa07de064ea80597b793beee7d358365be28174e69.txt
+    metadata_path: metadata/sha256/bc792c28dd805de5da9ce8aa07de064ea80597b793beee7d358365be28174e69.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: su+m7a60uc0iZaJkPDLmwpI8eoE=
+    http_last_modified: Tue, 08 Dec 2026 00:49:06 GMT
+  - cache_id: cache_cf15307ae2e4779c
+    source_url: https://docs.aws.amazon.com/nova/latest/nova2-userguide/using-conversational-speech.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 2166
+    sha256: cf15307ae2e4779c4af32a0bdb3e870df411067b8b261985ad695b6d2e7757ad
+    raw_path: blobs/sha256/cf15307ae2e4779c4af32a0bdb3e870df411067b8b261985ad695b6d2e7757ad
+    text_path: text/sha256/cf15307ae2e4779c4af32a0bdb3e870df411067b8b261985ad695b6d2e7757ad.txt
+    metadata_path: metadata/sha256/cf15307ae2e4779c4af32a0bdb3e870df411067b8b261985ad695b6d2e7757ad.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: O9ivjWBXyClFwcztZFiGDgju9Po=
+    http_last_modified: Tue, 08 Dec 2026 00:49:09 GMT
+  - cache_id: cache_0c341292d922a0a5
+    source_url: https://arxiv.org/abs/2410.00037
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 43778
+    sha256: 0c341292d922a0a58fd30d154c120759f3530e3364f4c59790e6a786751b8bb8
+    raw_path: blobs/sha256/0c341292d922a0a58fd30d154c120759f3530e3364f4c59790e6a786751b8bb8
+    text_path: text/sha256/0c341292d922a0a58fd30d154c120759f3530e3364f4c59790e6a786751b8bb8.txt
+    metadata_path: metadata/sha256/0c341292d922a0a58fd30d154c120759f3530e3364f4c59790e6a786751b8bb8.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    published_online: 2024-09-17
+    http_last_modified: Mon, 24 Aug 2026 20:37:26 GMT
+  - cache_id: cache_695e21247cb2f37b
+    source_url: https://pmc.ncbi.nlm.nih.gov/articles/PMC2705608/
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 173103
+    sha256: 695e21247cb2f37beb97f08c1e8bcb489dfc2c51df747839911f9e8084981c43
+    raw_path: blobs/sha256/695e21247cb2f37beb97f08c1e8bcb489dfc2c51df747839911f9e8084981c43
+    text_path: text/sha256/695e21247cb2f37beb97f08c1e8bcb489dfc2c51df747839911f9e8084981c43.txt
+    metadata_path: metadata/sha256/695e21247cb2f37beb97f08c1e8bcb489dfc2c51df747839911f9e8084981c43.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+  - cache_id: cache_7ae047a745ef93b3
+    source_url: https://raw.githubusercontent.com/sierra-research/tau2-bench/main/README.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/plain
+    bytes: 14718
+    sha256: 7ae047a745ef93b311edb0da5d74fbc2bd784a35ce285a73ab3af8b6aed3e34b
+    raw_path: blobs/sha256/7ae047a745ef93b311edb0da5d74fbc2bd784a35ce285a73ab3af8b6aed3e34b
+    text_path: text/sha256/7ae047a745ef93b311edb0da5d74fbc2bd784a35ce285a73ab3af8b6aed3e34b.txt
+    metadata_path: metadata/sha256/7ae047a745ef93b311edb0da5d74fbc2bd784a35ce285a73ab3af8b6aed3e34b.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: 245b6229c8c98e8d34d294d551e292383652bf099575004df87b3c1296b276b3
+  - cache_id: cache_eae9693435514fd2
+    source_url: https://docs.livekit.io/agents/logic/turns/turn-detector.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 27836
+    sha256: eae9693435514fd2df71f1cdb36d162c68b3b8e792f5d12caee4a5693d9e0630
+    raw_path: blobs/sha256/eae9693435514fd2df71f1cdb36d162c68b3b8e792f5d12caee4a5693d9e0630
+    text_path: text/sha256/eae9693435514fd2df71f1cdb36d162c68b3b8e792f5d12caee4a5693d9e0630.txt
+    metadata_path: metadata/sha256/eae9693435514fd2df71f1cdb36d162c68b3b8e792f5d12caee4a5693d9e0630.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+  - cache_id: cache_d0129c8f81e4f09b
+    source_url: https://docs.pipecat.ai/api-reference/server/utilities/turn-detection/smart-turn-overview.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 7436
+    sha256: d0129c8f81e4f09b8585c0b1da5070e2ae4401b52cbcd41abaff23fe5655bb6f
+    raw_path: blobs/sha256/d0129c8f81e4f09b8585c0b1da5070e2ae4401b52cbcd41abaff23fe5655bb6f
+    text_path: text/sha256/d0129c8f81e4f09b8585c0b1da5070e2ae4401b52cbcd41abaff23fe5655bb6f.txt
+    metadata_path: metadata/sha256/d0129c8f81e4f09b8585c0b1da5070e2ae4401b52cbcd41abaff23fe5655bb6f.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_last_modified: Mon, 07 Dec 2026 21:43:13 GMT
+  - cache_id: cache_ddac4b3e1346e43c
+    source_url: https://raw.githubusercontent.com/pipecat-ai/smart-turn/main/README.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/plain
+    bytes: 8748
+    sha256: ddac4b3e1346e43c1a04ed751af35a0bca86f677ca7dddc371da489a6d2b4d46
+    raw_path: blobs/sha256/ddac4b3e1346e43c1a04ed751af35a0bca86f677ca7dddc371da489a6d2b4d46
+    text_path: text/sha256/ddac4b3e1346e43c1a04ed751af35a0bca86f677ca7dddc371da489a6d2b4d46.txt
+    metadata_path: metadata/sha256/ddac4b3e1346e43c1a04ed751af35a0bca86f677ca7dddc371da489a6d2b4d46.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: 24a3829580a56fd0a3e7c55d85f90022f98c494f64fcb4db6ae097fd3ffc01ea
+  - cache_id: cache_c75203fbe9276c97
+    source_url: https://arxiv.org/abs/2603.13686
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 42396
+    sha256: c75203fbe9276c973b64a9aa3219e4c7c37eec5e6c7de5eb2ceb6ee42977b234
+    raw_path: blobs/sha256/c75203fbe9276c973b64a9aa3219e4c7c37eec5e6c7de5eb2ceb6ee42977b234
+    text_path: text/sha256/c75203fbe9276c973b64a9aa3219e4c7c37eec5e6c7de5eb2ceb6ee42977b234.txt
+    metadata_path: metadata/sha256/c75203fbe9276c973b64a9aa3219e4c7c37eec5e6c7de5eb2ceb6ee42977b234.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    published_online: 2026-03-14
+    http_last_modified: Mon, 24 Aug 2026 20:33:10 GMT
+  - cache_id: cache_00bad9d2b5557a51
+    source_url: https://docs.livekit.io/agents/logic/turns.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 36771
+    sha256: 00bad9d2b5557a5121d70caf5b03029f3ef9c8cbb639413e1870501cb9549c2c
+    raw_path: blobs/sha256/00bad9d2b5557a5121d70caf5b03029f3ef9c8cbb639413e1870501cb9549c2c
+    text_path: text/sha256/00bad9d2b5557a5121d70caf5b03029f3ef9c8cbb639413e1870501cb9549c2c.txt
+    metadata_path: metadata/sha256/00bad9d2b5557a5121d70caf5b03029f3ef9c8cbb639413e1870501cb9549c2c.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+  - cache_id: cache_352fd2bf4845ac3c
+    source_url: https://arxiv.org/abs/2504.01382
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 42165
+    sha256: 352fd2bf4845ac3c84d7e362f0f98939b8232be40b07627ec2be034ccb1fc2b0
+    raw_path: blobs/sha256/352fd2bf4845ac3c84d7e362f0f98939b8232be40b07627ec2be034ccb1fc2b0
+    text_path: text/sha256/352fd2bf4845ac3c84d7e362f0f98939b8232be40b07627ec2be034ccb1fc2b0.txt
+    metadata_path: metadata/sha256/352fd2bf4845ac3c84d7e362f0f98939b8232be40b07627ec2be034ccb1fc2b0.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    published_online: 2025-04-02
+    http_last_modified: Mon, 24 Aug 2026 20:44:14 GMT
+  - cache_id: cache_c284cf8d64f29d44
+    source_url: https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 27829
+    sha256: c284cf8d64f29d44f254e626241097ae4689fddcb4ee03c1e49112e828111309
+    raw_path: blobs/sha256/c284cf8d64f29d44f254e626241097ae4689fddcb4ee03c1e49112e828111309
+    text_path: text/sha256/c284cf8d64f29d44f254e626241097ae4689fddcb4ee03c1e49112e828111309.txt
+    metadata_path: metadata/sha256/c284cf8d64f29d44f254e626241097ae4689fddcb4ee03c1e49112e828111309.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_last_modified: Mon, 07 Dec 2026 21:59:45 GMT
+  - cache_id: cache_6f01b8d443f68922
+    source_url: https://ai.meta.com/blog/practical-ai-agent-security/
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 187404
+    sha256: 6f01b8d443f689221c93bd49c765ebeb5414db6c5bc9442eecb191f12bd82655
+    raw_path: blobs/sha256/6f01b8d443f689221c93bd49c765ebeb5414db6c5bc9442eecb191f12bd82655
+    text_path: text/sha256/6f01b8d443f689221c93bd49c765ebeb5414db6c5bc9442eecb191f12bd82655.txt
+    metadata_path: metadata/sha256/6f01b8d443f689221c93bd49c765ebeb5414db6c5bc9442eecb191f12bd82655.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: stub
+    extraction_warnings:
+    - 'JS-shell stub detected (no Playwright escalation): contains JS-required marker ''<noscript>'''
+  - cache_id: cache_2347a2a758c62dff
+    source_url: https://arxiv.org/html/2506.08837
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 249413
+    sha256: 2347a2a758c62dffa7ec9e6527295bd5f26198400322595ebcde436f65ab7705
+    raw_path: blobs/sha256/2347a2a758c62dffa7ec9e6527295bd5f26198400322595ebcde436f65ab7705
+    text_path: text/sha256/2347a2a758c62dffa7ec9e6527295bd5f26198400322595ebcde436f65ab7705.txt
+    metadata_path: metadata/sha256/2347a2a758c62dffa7ec9e6527295bd5f26198400322595ebcde436f65ab7705.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: CN3Q/puGupYDEAE=
+    http_last_modified: Mon, 24 Aug 2026 19:56:57 GMT
+  - cache_id: cache_873f10ca99e00f6e
+    source_url: https://arxiv.org/abs/2503.18813
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 41910
+    sha256: 873f10ca99e00f6e6978c381f07c41f7cbe88d1c76335eb9c20fbacf6661848b
+    raw_path: blobs/sha256/873f10ca99e00f6e6978c381f07c41f7cbe88d1c76335eb9c20fbacf6661848b
+    text_path: text/sha256/873f10ca99e00f6e6978c381f07c41f7cbe88d1c76335eb9c20fbacf6661848b.txt
+    metadata_path: metadata/sha256/873f10ca99e00f6e6978c381f07c41f7cbe88d1c76335eb9c20fbacf6661848b.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    published_online: 2025-03-24
+    http_last_modified: Mon, 24 Aug 2026 19:00:31 GMT
+  - cache_id: cache_d294f76188b5e04f
+    source_url: https://arxiv.org/html/2406.13352
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 309965
+    sha256: d294f76188b5e04f45d6affb5613e8e5472b3c5e55ff7c3c6b09e8f39cc48258
+    raw_path: blobs/sha256/d294f76188b5e04f45d6affb5613e8e5472b3c5e55ff7c3c6b09e8f39cc48258
+    text_path: text/sha256/d294f76188b5e04f45d6affb5613e8e5472b3c5e55ff7c3c6b09e8f39cc48258.txt
+    metadata_path: metadata/sha256/d294f76188b5e04f45d6affb5613e8e5472b3c5e55ff7c3c6b09e8f39cc48258.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: CI3asaGKupYDEAE=
+    http_last_modified: Mon, 24 Aug 2026 20:15:02 GMT
+  - cache_id: cache_bd59792bb1593a1f
+    source_url: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 314882
+    sha256: bd59792bb1593a1fd9012ceca0f85a2dce023e71c955673471013daeee156935
+    raw_path: blobs/sha256/bd59792bb1593a1fd9012ceca0f85a2dce023e71c955673471013daeee156935
+    text_path: text/sha256/bd59792bb1593a1fd9012ceca0f85a2dce023e71c955673471013daeee156935.txt
+    metadata_path: metadata/sha256/bd59792bb1593a1fd9012ceca0f85a2dce023e71c955673471013daeee156935.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    published_online: 2026-01-09
+  - cache_id: cache_1255f7452c2dfa09
+    source_url: https://www.anthropic.com/engineering/claude-code-sandboxing
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 170598
+    sha256: 1255f7452c2dfa09ba41740b404b740a9cfdb2678d38b86516521aa27bf1e3ed
+    raw_path: blobs/sha256/1255f7452c2dfa09ba41740b404b740a9cfdb2678d38b86516521aa27bf1e3ed
+    text_path: text/sha256/1255f7452c2dfa09ba41740b404b740a9cfdb2678d38b86516521aa27bf1e3ed.txt
+    metadata_path: metadata/sha256/1255f7452c2dfa09ba41740b404b740a9cfdb2678d38b86516521aa27bf1e3ed.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    published_online: 2025-10-20
+  - cache_id: cache_05ad07a71ba619c5
+    source_url: https://genai.owasp.org/top-10-for-agentic-applications-2026/
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 1447275
+    sha256: 05ad07a71ba619c5805947bd33ff57bd2e70a57f1d2b14a0fdfd68d241c0a1b8
+    raw_path: blobs/sha256/05ad07a71ba619c5805947bd33ff57bd2e70a57f1d2b14a0fdfd68d241c0a1b8
+    text_path: text/sha256/05ad07a71ba619c5805947bd33ff57bd2e70a57f1d2b14a0fdfd68d241c0a1b8.txt
+    metadata_path: metadata/sha256/05ad07a71ba619c5805947bd33ff57bd2e70a57f1d2b14a0fdfd68d241c0a1b8.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: stub
+    extraction_warnings:
+    - 'JS-shell stub detected (no Playwright escalation): contains JS-required marker ''<noscript>'''
+    http_last_modified: Mon, 07 Dec 2026 19:49:21 GMT
+  - cache_id: cache_ba47573f31c065f6
+    source_url: https://genai.owasp.org/agentic-applications-2026/asi01-agent-goal-hijack/
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 788294
+    sha256: ba47573f31c065f6ed30ec8903210908eceef82eba22da07cb3e76c82c4fa2a2
+    raw_path: blobs/sha256/ba47573f31c065f6ed30ec8903210908eceef82eba22da07cb3e76c82c4fa2a2
+    text_path: text/sha256/ba47573f31c065f6ed30ec8903210908eceef82eba22da07cb3e76c82c4fa2a2.txt
+    metadata_path: metadata/sha256/ba47573f31c065f6ed30ec8903210908eceef82eba22da07cb3e76c82c4fa2a2.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: stub
+    extraction_warnings:
+    - 'JS-shell stub detected (no Playwright escalation): contains JS-required marker ''<noscript>'''
+  - cache_id: cache_65dfe1b8774e47cb
+    source_url: https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 43643
+    sha256: 65dfe1b8774e47cb461fa706998a08aa8ae17b1baed5035f9e3be0489bc9c6e7
+    raw_path: blobs/sha256/65dfe1b8774e47cb461fa706998a08aa8ae17b1baed5035f9e3be0489bc9c6e7
+    text_path: text/sha256/65dfe1b8774e47cb461fa706998a08aa8ae17b1baed5035f9e3be0489bc9c6e7.txt
+    metadata_path: metadata/sha256/65dfe1b8774e47cb461fa706998a08aa8ae17b1baed5035f9e3be0489bc9c6e7.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_last_modified: Mon, 07 Dec 2026 21:02:38 GMT
+  - cache_id: cache_c3637c37580be60f
+    source_url: https://www.nist.gov/news-events/news/2025/01/technical-blog-strengthening-ai-agent-hijacking-evaluations
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 98275
+    sha256: c3637c37580be60f45d80f8dc2aa5006cd4cfb29b7c40191171a89ab6a85a492
+    raw_path: blobs/sha256/c3637c37580be60f45d80f8dc2aa5006cd4cfb29b7c40191171a89ab6a85a492
+    text_path: text/sha256/c3637c37580be60f45d80f8dc2aa5006cd4cfb29b7c40191171a89ab6a85a492.txt
+    metadata_path: metadata/sha256/c3637c37580be60f45d80f8dc2aa5006cd4cfb29b7c40191171a89ab6a85a492.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: stub
+    extraction_warnings:
+    - 'JS-shell stub detected (no Playwright escalation): contains JS-required marker ''<noscript>'''
+    published_online: 2025-01-17
+    http_last_modified: Tue, 08 Dec 2026 00:32:21 GMT
+  - cache_id: cache_2107369138bb6021
+    source_url: https://www.nist.gov/blogs/caisi-research-blog/insights-ai-agent-security-large-scale-red-teaming-competition
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 90773
+    sha256: 2107369138bb602119e465284ef601ccc0a4b1f91ec5fb078377e821737f906c
+    raw_path: blobs/sha256/2107369138bb602119e465284ef601ccc0a4b1f91ec5fb078377e821737f906c
+    text_path: text/sha256/2107369138bb602119e465284ef601ccc0a4b1f91ec5fb078377e821737f906c.txt
+    metadata_path: metadata/sha256/2107369138bb602119e465284ef601ccc0a4b1f91ec5fb078377e821737f906c.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: stub
+    extraction_warnings:
+    - 'JS-shell stub detected (no Playwright escalation): contains JS-required marker ''<noscript>'''
+    published_online: 2026-03-23
+    http_last_modified: Tue, 08 Dec 2026 00:33:47 GMT
+  - cache_id: cache_04bdab496187da18
+    source_url: https://genai.owasp.org/llm2026/llm012026-prompt-injection/
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 798813
+    sha256: 04bdab496187da183a992521f26ef452b0600b308c0ab370bd44a5cfa35d4be3
+    raw_path: blobs/sha256/04bdab496187da183a992521f26ef452b0600b308c0ab370bd44a5cfa35d4be3
+    text_path: text/sha256/04bdab496187da183a992521f26ef452b0600b308c0ab370bd44a5cfa35d4be3.txt
+    metadata_path: metadata/sha256/04bdab496187da183a992521f26ef452b0600b308c0ab370bd44a5cfa35d4be3.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: stub
+    extraction_warnings:
+    - 'JS-shell stub detected (no Playwright escalation): contains JS-required marker ''<noscript>'''
+    http_last_modified: Mon, 07 Dec 2026 19:37:43 GMT
+  - cache_id: cache_fa9553edc8b520d6
+    source_url: https://developers.openai.com/codex/agent-approvals-security.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 34986
+    sha256: fa9553edc8b520d62f0c0cf6a26382347beab09b9ff872ae04409fa3bd97a257
+    raw_path: blobs/sha256/fa9553edc8b520d62f0c0cf6a26382347beab09b9ff872ae04409fa3bd97a257
+    text_path: text/sha256/fa9553edc8b520d62f0c0cf6a26382347beab09b9ff872ae04409fa3bd97a257.txt
+    metadata_path: metadata/sha256/fa9553edc8b520d62f0c0cf6a26382347beab09b9ff872ae04409fa3bd97a257.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+  - cache_id: cache_4702d8590236260c
+    source_url: https://developers.openai.com/codex/concepts/sandboxing.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 13009
+    sha256: 4702d8590236260ca3e7e47b34f0402951153d9575b3d9b53df50116f2d3a8eb
+    raw_path: blobs/sha256/4702d8590236260ca3e7e47b34f0402951153d9575b3d9b53df50116f2d3a8eb
+    text_path: text/sha256/4702d8590236260ca3e7e47b34f0402951153d9575b3d9b53df50116f2d3a8eb.txt
+    metadata_path: metadata/sha256/4702d8590236260ca3e7e47b34f0402951153d9575b3d9b53df50116f2d3a8eb.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+  - cache_id: cache_fdfc9852884a83c9
+    source_url: https://openai.com/index/running-codex-safely/
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 428925
+    sha256: fdfc9852884a83c9d97fa5b6b6fd66920f5a9f37bb2d3ab7c18850b5ad28eaa3
+    raw_path: blobs/sha256/fdfc9852884a83c9d97fa5b6b6fd66920f5a9f37bb2d3ab7c18850b5ad28eaa3
+    text_path: text/sha256/fdfc9852884a83c9d97fa5b6b6fd66920f5a9f37bb2d3ab7c18850b5ad28eaa3.txt
+    metadata_path: metadata/sha256/fdfc9852884a83c9d97fa5b6b6fd66920f5a9f37bb2d3ab7c18850b5ad28eaa3.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+  - cache_id: cache_1d71ef032cd56c28
+    source_url: https://www.anthropic.com/engineering/claude-code-auto-mode
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 219614
+    sha256: 1d71ef032cd56c2811d2225417cb9ee85601ab002f8ac260e19930676b432290
+    raw_path: blobs/sha256/1d71ef032cd56c2811d2225417cb9ee85601ab002f8ac260e19930676b432290
+    text_path: text/sha256/1d71ef032cd56c2811d2225417cb9ee85601ab002f8ac260e19930676b432290.txt
+    metadata_path: metadata/sha256/1d71ef032cd56c2811d2225417cb9ee85601ab002f8ac260e19930676b432290.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    published_online: 2026-03-25
+  - cache_id: cache_1e4d4d3b7c9ebd1c
+    source_url: https://metr.org/blog/2025-06-05-recent-reward-hacking/
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 168221
+    sha256: 1e4d4d3b7c9ebd1c61b5d08d947283e6c3dac7f9a3bd4f60f9331609a0c76b4f
+    raw_path: blobs/sha256/1e4d4d3b7c9ebd1c61b5d08d947283e6c3dac7f9a3bd4f60f9331609a0c76b4f
+    text_path: text/sha256/1e4d4d3b7c9ebd1c61b5d08d947283e6c3dac7f9a3bd4f60f9331609a0c76b4f.txt
+    metadata_path: metadata/sha256/1e4d4d3b7c9ebd1c61b5d08d947283e6c3dac7f9a3bd4f60f9331609a0c76b4f.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: 2ea779b67349e5bbe53f4decffb1536e-ssl
+  - cache_id: cache_f7b2b8e7416a3bbf
+    source_url: https://arxiv.org/html/2510.20270
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 614984
+    sha256: f7b2b8e7416a3bbfa9f1e1e42a608458ffd04ca7f24bdbbdf33a4971cc78fb96
+    raw_path: blobs/sha256/f7b2b8e7416a3bbfa9f1e1e42a608458ffd04ca7f24bdbbdf33a4971cc78fb96
+    text_path: text/sha256/f7b2b8e7416a3bbfa9f1e1e42a608458ffd04ca7f24bdbbdf33a4971cc78fb96.txt
+    metadata_path: metadata/sha256/f7b2b8e7416a3bbfa9f1e1e42a608458ffd04ca7f24bdbbdf33a4971cc78fb96.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: COXL66uXupYDEAE=
+    http_last_modified: Mon, 24 Aug 2026 21:13:34 GMT
+  - cache_id: cache_a6702e1563cb045a
+    source_url: https://arxiv.org/html/2507.02825
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 570890
+    sha256: a6702e1563cb045ad92e2dfa9a2a6c5cdc01864fe5a1eabe84d9839308b21d95
+    raw_path: blobs/sha256/a6702e1563cb045ad92e2dfa9a2a6c5cdc01864fe5a1eabe84d9839308b21d95
+    text_path: text/sha256/a6702e1563cb045ad92e2dfa9a2a6c5cdc01864fe5a1eabe84d9839308b21d95.txt
+    metadata_path: metadata/sha256/a6702e1563cb045ad92e2dfa9a2a6c5cdc01864fe5a1eabe84d9839308b21d95.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: CMbr4o6RupYDEAE=
+    http_last_modified: Mon, 24 Aug 2026 20:45:42 GMT
+  - cache_id: cache_c4299444bf7df02d
+    source_url: https://arxiv.org/abs/2503.11926
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 42682
+    sha256: c4299444bf7df02d94718905e08d994ee759544b90b9c984d1275ecfed81eeb2
+    raw_path: blobs/sha256/c4299444bf7df02d94718905e08d994ee759544b90b9c984d1275ecfed81eeb2
+    text_path: text/sha256/c4299444bf7df02d94718905e08d994ee759544b90b9c984d1275ecfed81eeb2.txt
+    metadata_path: metadata/sha256/c4299444bf7df02d94718905e08d994ee759544b90b9c984d1275ecfed81eeb2.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    published_online: 2025-03-14
+    http_last_modified: Mon, 24 Aug 2026 20:54:03 GMT
+  - cache_id: cache_d7d51be1def20a77
+    source_url: https://developers.openai.com/api/docs/guides/trace-grading.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 654
+    sha256: d7d51be1def20a77d13d9f565e09a2c82f517b258c00cb70ead58b868964e853
+    raw_path: blobs/sha256/d7d51be1def20a77d13d9f565e09a2c82f517b258c00cb70ead58b868964e853
+    text_path: text/sha256/d7d51be1def20a77d13d9f565e09a2c82f517b258c00cb70ead58b868964e853.txt
+    metadata_path: metadata/sha256/d7d51be1def20a77d13d9f565e09a2c82f517b258c00cb70ead58b868964e853.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: 307e131f18d5fc21e76705967b9c0d1c
+    http_last_modified: Mon, 07 Dec 2026 23:28:31 GMT
+  - cache_id: cache_a668a1f0d4f07927
+    source_url: https://developers.openai.com/api/docs/guides/agent-evals.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 1418
+    sha256: a668a1f0d4f079275d63a172ec1967a1dc6423b512d7681d3c12827f58765ff3
+    raw_path: blobs/sha256/a668a1f0d4f079275d63a172ec1967a1dc6423b512d7681d3c12827f58765ff3
+    text_path: text/sha256/a668a1f0d4f079275d63a172ec1967a1dc6423b512d7681d3c12827f58765ff3.txt
+    metadata_path: metadata/sha256/a668a1f0d4f079275d63a172ec1967a1dc6423b512d7681d3c12827f58765ff3.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: 8e7b7c27029be37f0a794b3dd92963e5
+    http_last_modified: Tue, 08 Dec 2026 00:10:22 GMT
+  - cache_id: cache_1e3d9f3cb7e99c5b
+    source_url: https://adk.dev/evaluate/criteria/index.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 41360
+    sha256: 1e3d9f3cb7e99c5bd4b314c4fcf9884fcfbe7d8f1548cc266289ebbce5abb07c
+    raw_path: blobs/sha256/1e3d9f3cb7e99c5bd4b314c4fcf9884fcfbe7d8f1548cc266289ebbce5abb07c
+    text_path: text/sha256/1e3d9f3cb7e99c5bd4b314c4fcf9884fcfbe7d8f1548cc266289ebbce5abb07c.txt
+    metadata_path: metadata/sha256/1e3d9f3cb7e99c5bd4b314c4fcf9884fcfbe7d8f1548cc266289ebbce5abb07c.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: 6b175174-a190
+    http_last_modified: Tue, 08 Dec 2026 00:38:12 GMT
+  - cache_id: cache_1a5ec4402242916f
+    source_url: https://adk.dev/evaluate/index.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 31117
+    sha256: 1a5ec4402242916f2a5af7ba1ac150c360df26328af57c6cb88280689a09b36d
+    raw_path: blobs/sha256/1a5ec4402242916f2a5af7ba1ac150c360df26328af57c6cb88280689a09b36d
+    text_path: text/sha256/1a5ec4402242916f2a5af7ba1ac150c360df26328af57c6cb88280689a09b36d.txt
+    metadata_path: metadata/sha256/1a5ec4402242916f2a5af7ba1ac150c360df26328af57c6cb88280689a09b36d.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: 6b175174-798d
+    http_last_modified: Tue, 08 Dec 2026 00:38:12 GMT
+  - cache_id: cache_ff6267f051940765
+    source_url: https://arxiv.org/html/2406.12045
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 1743459
+    sha256: ff6267f0519407656a247f62954deb979053ab495d2c4dc461e536a3f4788534
+    raw_path: blobs/sha256/ff6267f0519407656a247f62954deb979053ab495d2c4dc461e536a3f4788534
+    text_path: text/sha256/ff6267f0519407656a247f62954deb979053ab495d2c4dc461e536a3f4788534.txt
+    metadata_path: metadata/sha256/ff6267f0519407656a247f62954deb979053ab495d2c4dc461e536a3f4788534.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: CP/AjqGQupYDEAE=
+    http_last_modified: Mon, 24 Aug 2026 20:41:52 GMT
+  - cache_id: cache_59d742b0a2cf9a5f
+    source_url: https://arxiv.org/abs/2406.12045
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 40127
+    sha256: 59d742b0a2cf9a5f3aa5b4b55b06cb46e49c036cf814c9ae34f54e12d549f64e
+    raw_path: blobs/sha256/59d742b0a2cf9a5f3aa5b4b55b06cb46e49c036cf814c9ae34f54e12d549f64e
+    text_path: text/sha256/59d742b0a2cf9a5f3aa5b4b55b06cb46e49c036cf814c9ae34f54e12d549f64e.txt
+    metadata_path: metadata/sha256/59d742b0a2cf9a5f3aa5b4b55b06cb46e49c036cf814c9ae34f54e12d549f64e.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    published_online: 2024-06-17
+    http_last_modified: Mon, 24 Aug 2026 20:41:53 GMT
+  - cache_id: cache_c9460676ce2d8301
+    source_url: https://arxiv.org/html/2503.11926
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 280914
+    sha256: c9460676ce2d8301d67fa1fd25d65f29b3503e5981888eed037ea7a2d5698f19
+    raw_path: blobs/sha256/c9460676ce2d8301d67fa1fd25d65f29b3503e5981888eed037ea7a2d5698f19
+    text_path: text/sha256/c9460676ce2d8301d67fa1fd25d65f29b3503e5981888eed037ea7a2d5698f19.txt
+    metadata_path: metadata/sha256/c9460676ce2d8301d67fa1fd25d65f29b3503e5981888eed037ea7a2d5698f19.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: CPny5/ySupYDEAE=
+    http_last_modified: Mon, 24 Aug 2026 20:54:02 GMT
+  - cache_id: cache_423eb4579dd56161
+    source_url: https://www.anthropic.com/research/emergent-misalignment-reward-hacking
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 195619
+    sha256: 423eb4579dd561617dfa5af8f401ead6313aba3c48aa3b889574a6fc9d471474
+    raw_path: blobs/sha256/423eb4579dd561617dfa5af8f401ead6313aba3c48aa3b889574a6fc9d471474
+    text_path: text/sha256/423eb4579dd561617dfa5af8f401ead6313aba3c48aa3b889574a6fc9d471474.txt
+    metadata_path: metadata/sha256/423eb4579dd561617dfa5af8f401ead6313aba3c48aa3b889574a6fc9d471474.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    published_online: 2025-11-21
+  - cache_id: cache_ce58413d83311f2f
+    source_url: https://arxiv.org/abs/2511.18397
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 43437
+    sha256: ce58413d83311f2ff08f0ff88d517705a54de4e2fea3ead15be6093b2f077854
+    raw_path: blobs/sha256/ce58413d83311f2ff08f0ff88d517705a54de4e2fea3ead15be6093b2f077854
+    text_path: text/sha256/ce58413d83311f2ff08f0ff88d517705a54de4e2fea3ead15be6093b2f077854.txt
+    metadata_path: metadata/sha256/ce58413d83311f2ff08f0ff88d517705a54de4e2fea3ead15be6093b2f077854.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_last_modified: Mon, 24 Aug 2026 19:14:59 GMT
+  - cache_id: cache_d3867df2c56388d1
+    source_url: https://arxiv.org/abs/2510.09023
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 43709
+    sha256: d3867df2c56388d166f540d59508578a1ade2b96252ac18a358335c3e6fe7090
+    raw_path: blobs/sha256/d3867df2c56388d166f540d59508578a1ade2b96252ac18a358335c3e6fe7090
+    text_path: text/sha256/d3867df2c56388d166f540d59508578a1ade2b96252ac18a358335c3e6fe7090.txt
+    metadata_path: metadata/sha256/d3867df2c56388d166f540d59508578a1ade2b96252ac18a358335c3e6fe7090.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    published_online: 2025-10-10
+    http_last_modified: Mon, 24 Aug 2026 19:30:34 GMT
+  - cache_id: cache_e5dae7bff77769f5
+    source_url: https://metr.org/blog/2025-08-12-research-update-towards-reconciling-slowdown-with-time-horizons/
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 169159
+    sha256: e5dae7bff77769f5adf74ccd0700f0c8477c50426df795c0bfef83dbc03bbdbc
+    raw_path: blobs/sha256/e5dae7bff77769f5adf74ccd0700f0c8477c50426df795c0bfef83dbc03bbdbc
+    text_path: text/sha256/e5dae7bff77769f5adf74ccd0700f0c8477c50426df795c0bfef83dbc03bbdbc.txt
+    metadata_path: metadata/sha256/e5dae7bff77769f5adf74ccd0700f0c8477c50426df795c0bfef83dbc03bbdbc.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: ba68064fdabb95302e71d5221f0e6dd7-ssl
+  - cache_id: cache_adea5d4f97e99973
+    source_url: https://arxiv.org/abs/2403.14720
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 41490
+    sha256: adea5d4f97e999738272b04b1ece995d873aa279f5b345b43a0712e4369fd64f
+    raw_path: blobs/sha256/adea5d4f97e999738272b04b1ece995d873aa279f5b345b43a0712e4369fd64f
+    text_path: text/sha256/adea5d4f97e999738272b04b1ece995d873aa279f5b345b43a0712e4369fd64f.txt
+    metadata_path: metadata/sha256/adea5d4f97e999738272b04b1ece995d873aa279f5b345b43a0712e4369fd64f.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    published_online: 2024-03-20
+    http_last_modified: Mon, 24 Aug 2026 19:29:19 GMT
+  - cache_id: cache_f352bc82d7d5173d
+    source_url: https://arxiv.org/abs/2404.13208
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 41652
+    sha256: f352bc82d7d5173d4f6e27c40a644ce44db94f20ceafaea3bbaa410adc917308
+    raw_path: blobs/sha256/f352bc82d7d5173d4f6e27c40a644ce44db94f20ceafaea3bbaa410adc917308
+    text_path: text/sha256/f352bc82d7d5173d4f6e27c40a644ce44db94f20ceafaea3bbaa410adc917308.txt
+    metadata_path: metadata/sha256/f352bc82d7d5173d4f6e27c40a644ce44db94f20ceafaea3bbaa410adc917308.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    published_online: 2024-04-19
+    http_last_modified: Mon, 24 Aug 2026 20:47:43 GMT
+  - cache_id: cache_5d68694fa3878933
+    source_url: https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 28760
+    sha256: 5d68694fa387893345ff1afe234069dbcfe384ec338ef2453e35296d042243f2
+    raw_path: blobs/sha256/5d68694fa387893345ff1afe234069dbcfe384ec338ef2453e35296d042243f2
+    text_path: text/sha256/5d68694fa387893345ff1afe234069dbcfe384ec338ef2453e35296d042243f2.txt
+    metadata_path: metadata/sha256/5d68694fa387893345ff1afe234069dbcfe384ec338ef2453e35296d042243f2.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    published_online: 2025-04-01
+  - cache_id: cache_e4fcffe263254cb7
+    source_url: https://modelcontextprotocol.io/specification/2026-07-28/server/tools.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 25089
+    sha256: e4fcffe263254cb7cc6b95854436091a541e77ea88cd53431ab26f9e2429f9b7
+    raw_path: blobs/sha256/e4fcffe263254cb7cc6b95854436091a541e77ea88cd53431ab26f9e2429f9b7
+    text_path: text/sha256/e4fcffe263254cb7cc6b95854436091a541e77ea88cd53431ab26f9e2429f9b7.txt
+    metadata_path: metadata/sha256/e4fcffe263254cb7cc6b95854436091a541e77ea88cd53431ab26f9e2429f9b7.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_last_modified: Mon, 07 Dec 2026 21:03:53 GMT
+  - cache_id: cache_b0e6a41b5c532e1c
+    source_url: https://openai.com/index/hardening-atlas-against-prompt-injection/
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 462426
+    sha256: b0e6a41b5c532e1c599323402c4c65b82a768e13efbc48b14e99dba81dabdb43
+    raw_path: blobs/sha256/b0e6a41b5c532e1c599323402c4c65b82a768e13efbc48b14e99dba81dabdb43
+    text_path: text/sha256/b0e6a41b5c532e1c599323402c4c65b82a768e13efbc48b14e99dba81dabdb43.txt
+    metadata_path: metadata/sha256/b0e6a41b5c532e1c599323402c4c65b82a768e13efbc48b14e99dba81dabdb43.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+  - cache_id: cache_27605712a4bc7382
+    source_url: https://arxiv.org/abs/2505.14534
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 42107
+    sha256: 27605712a4bc738212af0337e30366f994c1937851c510bff317587a8dd13472
+    raw_path: blobs/sha256/27605712a4bc738212af0337e30366f994c1937851c510bff317587a8dd13472
+    text_path: text/sha256/27605712a4bc738212af0337e30366f994c1937851c510bff317587a8dd13472.txt
+    metadata_path: metadata/sha256/27605712a4bc738212af0337e30366f994c1937851c510bff317587a8dd13472.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_last_modified: Mon, 24 Aug 2026 20:43:25 GMT
+  - cache_id: cache_21d25e7f5d6c9033
+    source_url: https://deepmind.google/blog/advancing-geminis-security-safeguards/
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 140847
+    sha256: 21d25e7f5d6c903312cb22dd34e8e04d54623ade17093967552d03cc91951414
+    raw_path: blobs/sha256/21d25e7f5d6c903312cb22dd34e8e04d54623ade17093967552d03cc91951414
+    text_path: text/sha256/21d25e7f5d6c903312cb22dd34e8e04d54623ade17093967552d03cc91951414.txt
+    metadata_path: metadata/sha256/21d25e7f5d6c903312cb22dd34e8e04d54623ade17093967552d03cc91951414.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: stub
+    extraction_warnings:
+    - 'JS-shell stub detected (no Playwright escalation): contains JS-required marker ''<noscript>'''
+    http_etag: uQxw7A
+  - cache_id: cache_981abdd6d164814b
+    source_url: https://genai.owasp.org/agentic-applications-2026/asi02-tool-misuse-and-exploitation/
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 789935
+    sha256: 981abdd6d164814b83fb716a4da9eca6497b030bb76c1e13d96e593c5243646f
+    raw_path: blobs/sha256/981abdd6d164814b83fb716a4da9eca6497b030bb76c1e13d96e593c5243646f
+    text_path: text/sha256/981abdd6d164814b83fb716a4da9eca6497b030bb76c1e13d96e593c5243646f.txt
+    metadata_path: metadata/sha256/981abdd6d164814b83fb716a4da9eca6497b030bb76c1e13d96e593c5243646f.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: stub
+    extraction_warnings:
+    - 'JS-shell stub detected (no Playwright escalation): contains JS-required marker ''<noscript>'''
+    http_last_modified: Mon, 07 Dec 2026 16:11:06 GMT
+  - cache_id: cache_20879659c4d2b8c0
+    source_url: https://genai.owasp.org/agentic-applications-2026/asi03-identity-and-privilege-abuse/
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 790424
+    sha256: 20879659c4d2b8c011839221fbbf549893360685963b57582723c22931165211
+    raw_path: blobs/sha256/20879659c4d2b8c011839221fbbf549893360685963b57582723c22931165211
+    text_path: text/sha256/20879659c4d2b8c011839221fbbf549893360685963b57582723c22931165211.txt
+    metadata_path: metadata/sha256/20879659c4d2b8c011839221fbbf549893360685963b57582723c22931165211.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: stub
+    extraction_warnings:
+    - 'JS-shell stub detected (no Playwright escalation): contains JS-required marker ''<noscript>'''
+    http_last_modified: Mon, 07 Dec 2026 23:46:31 GMT
+  - cache_id: cache_f44975c62942ed9e
+    source_url: https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 574566
+    sha256: f44975c62942ed9e7b121efe37591dfb30d1171f08cad5d1a002a98328012f77
+    raw_path: blobs/sha256/f44975c62942ed9e7b121efe37591dfb30d1171f08cad5d1a002a98328012f77
+    text_path: text/sha256/f44975c62942ed9e7b121efe37591dfb30d1171f08cad5d1a002a98328012f77.txt
+    metadata_path: metadata/sha256/f44975c62942ed9e7b121efe37591dfb30d1171f08cad5d1a002a98328012f77.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+  - cache_id: cache_443b889340266111
+    source_url: https://developers.openai.com/api/docs/guides/evaluation-best-practices.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 22811
+    sha256: 443b889340266111b0cbe1dd5c8618d7bb8c72d90e0fbcfd5e2f5378222ee95d
+    raw_path: blobs/sha256/443b889340266111b0cbe1dd5c8618d7bb8c72d90e0fbcfd5e2f5378222ee95d
+    text_path: text/sha256/443b889340266111b0cbe1dd5c8618d7bb8c72d90e0fbcfd5e2f5378222ee95d.txt
+    metadata_path: metadata/sha256/443b889340266111b0cbe1dd5c8618d7bb8c72d90e0fbcfd5e2f5378222ee95d.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: aacd29ae57eab7094404c1b52b533173
+    http_last_modified: Mon, 07 Dec 2026 23:18:26 GMT
+  - cache_id: cache_651906325d8b94ea
+    source_url: https://arxiv.org/abs/2510.11977
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 45888
+    sha256: 651906325d8b94eaa2a2ebc877514f29c7816af145c684403df7b5e677caf153
+    raw_path: blobs/sha256/651906325d8b94eaa2a2ebc877514f29c7816af145c684403df7b5e677caf153
+    text_path: text/sha256/651906325d8b94eaa2a2ebc877514f29c7816af145c684403df7b5e677caf153.txt
+    metadata_path: metadata/sha256/651906325d8b94eaa2a2ebc877514f29c7816af145c684403df7b5e677caf153.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    published_online: 2025-10-13
+    http_last_modified: Mon, 24 Aug 2026 20:06:48 GMT

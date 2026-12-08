@@ -1,0 +1,1429 @@
+# Staged claims — cluster hc (Wave 3, agent_engineering)
+
+schema_version: 1
+topic: agent_engineering
+claims:
+  # ===================================================================== harness (Ch 0, Ch 1)
+  - id: claim_hc_agent_vs_workflow
+    text: "Anthropic's engineering post 'Building effective agents' (2024-12-19) separates workflows, where LLMs and tools are orchestrated through predefined code paths, from agents, where LLMs dynamically direct their own processes and tool usage. OpenAI's guide 'A practical guide to building agents' (undated PDF, accessed 2026-12-07) defines agents as systems that independently accomplish tasks on a user's behalf, and says applications that integrate LLMs but do not use them to control workflow execution are not agents."
+    family: harness
+    chapters: []
+    evidence:
+      - url: https://www.anthropic.com/research/building-effective-agents
+        excerpt: "Workflows</strong> are systems where LLMs and tools are orchestrated through predefined code paths"
+        source_type: blog
+        source_quality: official
+      - url: https://www.anthropic.com/research/building-effective-agents
+        excerpt: "Agents</strong>, on the other hand, are systems where LLMs dynamically direct their own processes and tool usage"
+        source_type: blog
+        source_quality: official
+      - url: https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf
+        excerpt: "Agents are systems that independently accomplish tasks on your behalf."
+        source_type: vendor
+        source_quality: official
+      - url: https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf
+        excerpt: "Applications that integrate LLMs but don’t use them to control workflow execution"
+        source_type: vendor
+        source_quality: official
+      - url: https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf
+        excerpt: "are not agents."
+        source_type: vendor
+        source_quality: official
+  - id: claim_hc_agent_core_components
+    text: "OpenAI's practical guide names three core components of an agent: the model, tools, and instructions (explicit guidelines and guardrails). Google's ADK docs (accessed 2026-12-07) name an agent's basic components as an AI model, task instructions and, optionally, a set of tools. Anthropic's 'Building effective agents' names as the basic building block of agentic systems an LLM enhanced with augmentations such as retrieval, tools and memory."
+    family: harness
+    chapters: []
+    evidence:
+      - url: https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf
+        excerpt: "In its most fundamental form, an agent consists of three core components:"
+        source_type: vendor
+        source_quality: official
+      - url: https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf
+        excerpt: "01 Model The LLM powering the agent’s reasoning and decision-making"
+        source_type: vendor
+        source_quality: official
+      - url: https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf
+        excerpt: "02 Tools External functions or APIs the agent can use to take action"
+        source_type: vendor
+        source_quality: official
+      - url: https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf
+        excerpt: "03 Instructions Explicit guidelines and guardrails defining how the"
+        source_type: vendor
+        source_quality: official
+      - url: https://adk.dev/agents/index.md
+        excerpt: "The basic components of an ***Agent*** are an artificial intelligence (AI) model, task instructions, and optionally, a set of tools to be used by the agent."
+        source_type: api
+        source_quality: official
+      - url: https://www.anthropic.com/research/building-effective-agents
+        excerpt: "The basic building block of agentic systems is an LLM enhanced with augmentations such as retrieval, tools, and memory."
+        occurrence: 1
+        source_type: blog
+        source_quality: official
+  - id: claim_hc_harness_defined
+    text: "Three vendors call the code around the model the harness. Claude Code's docs (accessed 2026-12-07) say Claude Code is the layer around the model that provides the tools and manages the context the model sees, and that this layer is what the term agentic harness refers to. OpenAI's Agents API docs (accessed 2026-12-07) describe the harness as the OpenAI-hosted Codex instance that runs the model and tool loop and maintains the agent's session, and OpenAI's Codex agent-loop post (2026-01-23) calls its agent the harness. Google's Gemini API docs (accessed 2026-12-07) say its managed agents, in Public Preview, give a configurable agent harness, provisioning a Linux sandbox where the agent reasons, executes code, manages files and browses the web."
+    family: harness
+    chapters: []
+    evidence:
+      - url: https://code.claude.com/docs/en/how-claude-code-works.md
+        excerpt: "Claude Code is the layer around the model that provides the tools and manages the context the model sees. This surrounding layer is what the term agentic harness refers to."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/agents-api/architecture.md
+        excerpt: "- **Harness:** The OpenAI-hosted Codex instance that runs the model and tool loop and maintains the agent's session."
+        source_type: api
+        source_quality: official
+      - url: https://openai.com/index/unrolling-the-codex-agent-loop/
+        excerpt: "We hope this post gives you a good view into the role our agent (or “harness”) plays in making use of an LLM."
+        occurrence: 1
+        source_type: blog
+        source_quality: official
+      - url: https://aistudio.google.com/docs/agents.md
+        excerpt: "Managed agents on the Gemini API give you a configurable agent\nharness."
+        source_type: api
+        source_quality: official
+      - url: https://aistudio.google.com/docs/agents.md
+        excerpt: "A single API call provisions a Linux sandbox where the agent reasons,\nexecutes code, manages files, and browses the web autonomously."
+        source_type: api
+        source_quality: official
+      - url: https://aistudio.google.com/docs/agents.md
+        excerpt: "Managed agents are in **Public Preview**."
+        source_type: api
+        source_quality: official
+  - id: claim_hc_agent_loop
+    text: "Vendors describe the same loop: call the model, execute any tool calls it requests and feed the results back, and stop when the model responds without tool calls. The Claude Agent SDK docs say Claude continues calling tools until it produces a response with no tool calls; OpenAI's Codex post (2026-01-23) says the agent appends each tool output to the prompt and repeats until the model stops emitting tool calls; the OpenAI Agents SDK treats text output of the desired type with no tool calls as the final output; Google's ADK runtime repeats its event loop until the agent has no more events to yield for the query. Anthropic's 'Building effective agents' says agents must gain ground truth from the environment, such as tool call results or code execution, at each step."
+    family: harness
+    chapters: []
+    evidence:
+      - url: https://code.claude.com/docs/en/agent-sdk/agent-loop.md
+        excerpt: "Claude continues calling tools and processing results until it produces a response with no tool calls."
+        source_type: api
+        source_quality: official
+      - url: https://openai.com/index/unrolling-the-codex-agent-loop/
+        excerpt: "the agent executes the tool call and appends its output to the original prompt"
+        occurrence: 1
+        source_type: blog
+        source_quality: official
+      - url: https://openai.com/index/unrolling-the-codex-agent-loop/
+        excerpt: "This process repeats until the model stops emitting tool calls and instead produces a message for the user"
+        occurrence: 1
+        source_type: blog
+        source_quality: official
+      - url: https://openai.github.io/openai-agents-python/running_agents/
+        excerpt: "The rule for whether the LLM output is considered as a \"final output\" is that it produces text output with the desired type, and there are no tool calls."
+        source_type: api
+        source_quality: official
+      - url: https://adk.dev/runtime/event-loop/index.md
+        excerpt: "This cycle repeats until the agent has no more events to yield for the current user query."
+        source_type: api
+        source_quality: official
+      - url: https://www.anthropic.com/research/building-effective-agents
+        excerpt: "During execution, it&#x27;s crucial for the agents to gain “ground truth” from the environment at each step (such as tool call results or code execution) to assess its progress."
+        source_type: blog
+        source_quality: official
+  - id: claim_hc_stop_conditions
+    text: "Anthropic's 'Building effective agents' says an agent's task often ends on completion but that it is common to add stopping conditions such as a maximum number of iterations to keep control; OpenAI's practical guide says a run loops until an exit condition, commonly tool calls, a certain structured output, errors, or a maximum number of turns."
+    family: harness
+    chapters: []
+    evidence:
+      - url: https://www.anthropic.com/research/building-effective-agents
+        excerpt: "The task often terminates upon completion, but it’s also common to include stopping conditions (such as a maximum number of iterations) to maintain control."
+        occurrence: 1
+        source_type: blog
+        source_quality: official
+      - url: https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf
+        excerpt: "lets agents operate until an exit condition is reached. Common exit conditions include tool calls,"
+        source_type: vendor
+        source_quality: official
+      - url: https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf
+        excerpt: "a certain structured output, errors, or reaching a maximum number of turns."
+        source_type: vendor
+        source_quality: official
+  - id: claim_hc_loop_limits_sdks
+    text: "Agent SDKs expose loop limits as settings (docs accessed 2026-12-07). In the Claude Agent SDK, max turns and max budget both default to no limit, and reaching either returns a result with an error subtype; its docs warn that spend can pass the budget cap by up to the cost of the response that reaches it, plus what still-running subagents spend before they stop. The OpenAI Agents SDK raises MaxTurnsExceeded when max_turns is exceeded and accepts max_turns=None to disable the limit. Google ADK's RunConfig sets LLM call limits, and its LoopAgent does not decide when to stop, so a termination mechanism must be implemented; in Python its max_iterations defaults to None."
+    family: harness
+    chapters: []
+    evidence:
+      - url: https://code.claude.com/docs/en/agent-sdk/agent-loop.md
+        excerpt: "| Max turns (`max_turns` / `maxTurns`) | Maximum number of [turns](#turns-and-messages) | No limit |"
+        source_type: api
+        source_quality: official
+      - url: https://code.claude.com/docs/en/agent-sdk/agent-loop.md
+        excerpt: "| Max budget (`max_budget_usd` / `maxBudgetUsd`) | Estimated spend at which the loop stops | No limit |"
+        source_type: api
+        source_quality: official
+      - url: https://code.claude.com/docs/en/agent-sdk/agent-loop.md
+        excerpt: "When a turn reaches either limit, the SDK returns a `ResultMessage` with a corresponding error subtype"
+        source_type: api
+        source_quality: official
+      - url: https://code.claude.com/docs/en/agent-sdk/agent-loop.md
+        excerpt: "Spend can therefore pass the cap by up to the cost of that one response, plus anything that subagents still running at that moment spend before they stop."
+        source_type: api
+        source_quality: official
+      - url: https://openai.github.io/openai-agents-python/running_agents/
+        excerpt: "If we exceed the <code>max_turns</code> passed, we raise a <a class=\"autorefs autorefs-internal\" title=\"MaxTurnsExceeded\" href=\"../ref/exceptions/#agents.exceptions.MaxTurnsExceeded\"><code>MaxTurnsExceeded</code></a> exception."
+        source_type: api
+        source_quality: official
+      - url: https://openai.github.io/openai-agents-python/running_agents/
+        excerpt: "Pass <code>max_turns=None</code> to disable this turn limit."
+        source_type: api
+        source_quality: official
+      - url: https://adk.dev/runtime/runconfig/index.md
+        excerpt: "`RunConfig` controls how agents behave at runtime, including streaming mode, speech settings, LLM call limits, and live agent options."
+        source_type: api
+        source_quality: official
+      - url: https://adk.dev/agents/workflow-agents/loop-agents/index.md
+        excerpt: "the `LoopAgent` itself does *not* inherently decide when to stop looping. You *must* implement a termination mechanism to prevent infinite loops."
+        source_type: api
+        source_quality: official
+      - url: https://adk.dev/agents/workflow-agents/loop-agents/index.md
+        excerpt: "In Python, `max_iterations` defaults to `None`, which means the loop only stops on escalation."
+        source_type: api
+        source_quality: official
+  - id: claim_hc_permissions_denied_tool
+    text: "In one vendor's docs (Claude Agent SDK, accessed 2026-12-07), the caller can auto-approve tools, block tools and set a permission mode; a denied tool call returns to the model as a rejection message in the tool result, after which it typically tries another approach or reports that it could not proceed; and the mode that bypasses permissions is reserved for CI, containers or other isolated environments."
+    family: harness
+    chapters: []
+    evidence:
+      - url: https://code.claude.com/docs/en/agent-sdk/agent-loop.md
+        excerpt: "Use these options to auto-approve tools, block tools, and set the permission mode:"
+        source_type: api
+        source_quality: official
+      - url: https://code.claude.com/docs/en/agent-sdk/agent-loop.md
+        excerpt: "When a tool is denied, Claude receives a rejection message as the tool result and typically attempts a different approach or reports that it couldn't proceed."
+        source_type: api
+        source_quality: official
+      - url: https://code.claude.com/docs/en/agent-sdk/agent-loop.md
+        excerpt: "Reserve `\"bypassPermissions\"` for CI, containers, or other isolated environments."
+        source_type: api
+        source_quality: official
+  - id: claim_hc_guardrails_and_approvals
+    text: "OpenAI's Agents SDK docs (accessed 2026-12-07) separate guardrails, which validate input, output or tool behavior automatically, from human review, which pauses the run so a person or policy can approve or reject a sensitive action, such as before cancellations, edits, shell commands or sensitive MCP actions; they say to treat approvals as paused runs, not as new turns."
+    family: harness
+    chapters: []
+    evidence:
+      - url: https://developers.openai.com/api/docs/guides/agents/guardrails-approvals.md
+        excerpt: "**Guardrails** validate input, output, or tool behavior automatically."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/agents/guardrails-approvals.md
+        excerpt: "**Human review** pauses the run so a person or policy can approve or reject a sensitive action."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/agents/guardrails-approvals.md
+        excerpt: "Pause before side effects like cancellations, edits, shell commands, or sensitive MCP actions"
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/agents/running-agents.md
+        excerpt: "Treat approvals as paused runs, not as new turns."
+        source_type: api
+        source_quality: official
+  - id: claim_hc_human_intervention_triggers
+    text: "OpenAI's practical guide names two triggers for handing control to a human: exceeding failure thresholds (limits on retries or actions) and high-risk actions that are sensitive, irreversible or high-stakes. Anthropic's 'Building effective agents' says agents can pause for human feedback at checkpoints or when they hit blockers."
+    family: harness
+    chapters: []
+    evidence:
+      - url: https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf
+        excerpt: "Exceeding failure thresholds: Set limits on agent retries or actions."
+        source_type: vendor
+        source_quality: official
+      - url: https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf
+        excerpt: "High-risk actions: Actions that are sensitive, irreversible, or have high stakes should"
+        source_type: vendor
+        source_quality: official
+      - url: https://www.anthropic.com/research/building-effective-agents
+        excerpt: "Agents can then pause for human feedback at checkpoints or when encountering blockers."
+        occurrence: 1
+        source_type: blog
+        source_quality: official
+  - id: claim_hc_simplest_and_compounding_errors
+    text: "Anthropic's 'Building effective agents' (2024-12-19) recommends the simplest solution that works, possibly no agentic system at all, because agentic systems often trade latency and cost for better task performance; it warns that agents' autonomy means higher costs and the potential for compounding errors, and recommends extensive testing in sandboxed environments with appropriate guardrails."
+    family: harness
+    chapters: []
+    evidence:
+      - url: https://www.anthropic.com/research/building-effective-agents
+        excerpt: "we recommend finding the simplest solution possible, and only increasing complexity when needed. This might mean not building agentic systems at all."
+        occurrence: 1
+        source_type: blog
+        source_quality: official
+      - url: https://www.anthropic.com/research/building-effective-agents
+        excerpt: "Agentic systems often trade latency and cost for better task performance"
+        occurrence: 1
+        source_type: blog
+        source_quality: official
+      - url: https://www.anthropic.com/research/building-effective-agents
+        excerpt: "The autonomous nature of agents means higher costs, and the potential for compounding errors. We recommend extensive testing in sandboxed environments, along with the appropriate guardrails."
+        occurrence: 1
+        source_type: blog
+        source_quality: official
+  - id: claim_hc_conversation_state
+    text: "Where conversation state lives is a harness choice. OpenAI's Agents SDK docs list four common ways to carry state into the next turn and warn that mixing local replay with server-managed state can duplicate context; OpenAI's Codex post (2026-01-23) says that although the Responses API supports an optional parameter to mitigate the ever-growing prompt, Codex does not use it, to keep requests fully stateless and to support Zero Data Retention configurations; Google's caching docs say its previous_interaction_id persists conversation turns only, not tools, the system instruction or the generation config."
+    family: harness context
+    chapters: []
+    evidence:
+      - url: https://developers.openai.com/api/docs/guides/agents/running-agents.md
+        excerpt: "There are four common ways to carry state into the next turn:"
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/agents/running-agents.md
+        excerpt: "In most applications, pick one strategy per conversation. Mixing local replay with server-managed state can duplicate context unless you are deliberately reconciling both layers."
+        source_type: api
+        source_quality: official
+      - url: https://openai.com/index/unrolling-the-codex-agent-loop/
+        excerpt: "While the Responses API does support an optional"
+        occurrence: 1
+        source_type: blog
+        source_quality: official
+      - url: https://openai.com/index/unrolling-the-codex-agent-loop/
+        excerpt: "Codex does not use it today, primarily to keep requests fully stateless and to support Zero Data Retention (ZDR) configurations."
+        occurrence: 1
+        source_type: blog
+        source_quality: official
+      - url: https://aistudio.google.com/docs/caching.md
+        excerpt: "The `previous_interaction_id` parameter persists conversation turns only. It does not persist `tools`, `system_instruction`, or `generation_config`."
+        source_type: api
+        source_quality: official
+  - id: claim_hc_sessions_start_empty
+    text: "Claude Code's docs say each new session starts with a fresh context window, without the conversation history of previous sessions; Anthropic's post 'Effective harnesses for long-running agents' (2025-11-26) calls this the core challenge of long-running agents, which must work in discrete sessions that each begin with no memory of what came before."
+    family: harness compaction-memory
+    chapters: []
+    evidence:
+      - url: https://code.claude.com/docs/en/how-claude-code-works.md
+        excerpt: "**Sessions are independent.** Each new session starts with a fresh context window, without the conversation history from previous sessions."
+        source_type: api
+        source_quality: official
+      - url: https://www.anthropic.com/research/effective-harnesses-for-long-running-agents
+        excerpt: "The core challenge of long-running agents is that they must work in discrete sessions, and each new session begins with no memory of what came before."
+        occurrence: 1
+        source_type: blog
+        source_quality: official
+  # --------------------------------------------------------------------- long-horizon trend (METR)
+  - id: claim_hc_metr_2025_paper
+    text: "METR's paper 'Measuring AI Ability to Complete Long Tasks' (arXiv 2503.14499, submitted 2025-03-18) defines the 50%-task-completion time horizon as the time humans typically take on tasks that models complete with 50% success. On its tasks it found the frontier time horizon doubling approximately every seven months since 2019 (every 207 days, 95% bootstrapped confidence interval 166-240 days), with the trend possibly faster in 2024, and it discusses limits including external validity."
+    family: harness
+    chapters: []
+    evidence:
+      - url: https://arxiv.org/abs/2503.14499
+        excerpt: "we propose a new metric: 50%-task-completion time horizon. This is the time humans typically take to complete tasks that AI models can complete with 50% success rate."
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/html/2503.14499
+        excerpt: "finding that time horizon has doubled every 207 days with a 95% bootstrapped confidence interval 166-240 days"
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2503.14499
+        excerpt: "frontier AI time horizon has been doubling approximately every seven months since 2019, though the trend may have accelerated in 2024."
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2503.14499
+        excerpt: "We discuss the limitations of our results -- including their degree of external validity"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+  - id: claim_hc_metr_q4_2026_doubling
+    text: "METR's capability update of 2026-11-20 finds, across its TH1.1 and TH2 task suites, time horizons doubling roughly every 3.61 months (95% CI 2.08-4.94). In its pooled TH1.1 + TH2 table the 50% time horizon is 40 h (95% CI 13–2645) for GPT-6 Astra and 39 h (12–1253) for Opus 5.5. For tasks scored beyond any human in its data, METR estimated human times, calls those estimates quite speculative and finds the trends fairly robust to them; human baselines directly supply only 9% of its task-time estimates."
+    family: harness c15
+    chapters: []
+    evidence:
+      - url: https://metr.org/blog/2026-11-20-q4-2026-capability-update/
+        excerpt: "Across our TH1.1 and TH2 tasks, we find that time horizons are doubling roughly every 3.61 months"
+        source_type: blog
+        source_quality: primary
+      - url: https://metr.org/blog/2026-11-20-q4-2026-capability-update/
+        excerpt: "time horizons are doubling roughly every 3.61 months (95% CI 2.08-4.94), or 110 days"
+        source_type: blog
+        source_quality: primary
+      - url: https://metr.org/blog/2026-11-20-q4-2026-capability-update/
+        excerpt: "Pooled TH1.1 + TH2 50% time horizon (95% CI)"
+        source_type: blog
+        source_quality: primary
+      - url: https://metr.org/blog/2026-11-20-q4-2026-capability-update/
+        excerpt: "GPT-6 Astra</td><td class=\"short\">40 h (13–2645)"
+        source_type: blog
+        source_quality: primary
+      - url: https://metr.org/blog/2026-11-20-q4-2026-capability-update/
+        excerpt: "Opus 5.5</td><td class=\"short\">39 h (12–1253)"
+        source_type: blog
+        source_quality: primary
+      - url: https://metr.org/blog/2026-11-20-q4-2026-capability-update/
+        excerpt: "For some tasks, we wanted difficulty estimates for scores higher than any human had reached in the data we relied on."
+        source_type: blog
+        source_quality: primary
+      - url: https://metr.org/blog/2026-11-20-q4-2026-capability-update/
+        excerpt: "Overall, we consider these estimates quite speculative."
+        source_type: blog
+        source_quality: primary
+      - url: https://metr.org/blog/2026-11-20-q4-2026-capability-update/
+        excerpt: "we find the trends are fairly robust"
+        source_type: blog
+        source_quality: primary
+      - url: https://metr.org/blog/2026-11-20-q4-2026-capability-update/
+        excerpt: "Human baselines are directly used for only 9% of our estimates for how long it takes a human to complete the task."
+        source_type: blog
+        source_quality: primary
+  - id: claim_hc_metr_saturation_and_caveats
+    text: "METR's 2026-11-20 update says that within a year of the metric's first release, models had saturated its TH1.1 suite, which includes tasks up to 30 hours; METR is increasingly concerned that its easy-to-run containerized evals could overestimate real-world capabilities, because similar RL environments have become common in training. Its older time-horizons page is no longer actively updated and says measurements above 16 hours are unreliable with its current task suite."
+    family: harness c15
+    chapters: []
+    evidence:
+      - url: https://metr.org/blog/2026-11-20-q4-2026-capability-update/
+        excerpt: "Within a year, models had saturated the TH1.1 suite, which includes tasks up to 30 hours."
+        source_type: blog
+        source_quality: primary
+      - url: https://metr.org/blog/2026-11-20-q4-2026-capability-update/
+        excerpt: "We are increasingly concerned that our easy-to-run, containerized evals could overestimate real-world capabilities, due to similar RL environments becoming common in training."
+        source_type: blog
+        source_quality: primary
+      - url: https://metr.org/time-horizons/
+        excerpt: "This page is no longer actively updated."
+        source_type: blog
+        source_quality: primary
+      - url: https://metr.org/time-horizons/
+        excerpt: "Measurements above 16 hrs are unreliable with our current task suite"
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+  - id: claim_hc_metr_what_horizon_means
+    text: "METR's time-horizons page (accessed 2026-12-07) says a time horizon is a measure of a task's difficulty, not the time an AI spends on it; its tasks are mainly software engineering, machine learning and cybersecurity, designed to be self-contained and well-specified, and METR says a 2-hour task is better read as what someone with low or no prior context, such as a new hire, could complete in 2 hours; and each evaluation combines a model with a scaffold that gives it tools and manages the interaction loop."
+    family: harness
+    chapters: []
+    evidence:
+      - url: https://metr.org/time-horizons/
+        excerpt: "It’s a measure of the difficulty of a task, rather than the time an AI spends to complete the task."
+        source_type: blog
+        source_quality: primary
+      - url: https://metr.org/time-horizons/
+        excerpt: "Our task distribution is primarily composed of software engineering, machine learning, or cybersecurity tasks."
+        source_type: blog
+        source_quality: primary
+      - url: https://metr.org/time-horizons/
+        excerpt: "Our tasks are designed to be self-contained and well-specified"
+        source_type: blog
+        source_quality: primary
+      - url: https://metr.org/time-horizons/
+        excerpt: "We think it’s better to think of our 2-hour tasks as what someone with low or no prior context (like a new hire or freelance contractor) could complete in 2 hours"
+        source_type: blog
+        source_quality: primary
+      - url: https://metr.org/time-horizons/
+        excerpt: "To run an evaluation on our tasks we combine a model with a scaffold that gives it tools and manages the interaction loop."
+        source_type: blog
+        source_quality: primary
+  - id: claim_hc_long_single_runs_reported
+    text: "OpenAI reports long single agent runs in scoped settings. One OpenAI team, in a five-month internal experiment (post of 2026-02-11), regularly sees single Codex runs work on one task for upwards of six hours, and warns that this depends heavily on its repository's structure and tooling and should not be assumed to generalize. An undated OpenAI developer-blog post (accessed 2026-12-07) reports Codex running for about 25 hours uninterrupted on about 13M tokens, and calls it an experiment, not a production rollout."
+    family: harness
+    chapters: []
+    evidence:
+      - url: https://openai.com/index/harness-engineering/
+        excerpt: "Over the past five months, our team has been running an experiment: building and shipping an internal beta of a software product with"
+        occurrence: 1
+        source_type: blog
+        source_quality: official
+      - url: https://openai.com/index/harness-engineering/
+        excerpt: "We regularly see single Codex runs work on a single task for upwards of six hours (often while the humans are sleeping)."
+        occurrence: 1
+        source_type: blog
+        source_quality: official
+      - url: https://openai.com/index/harness-engineering/
+        excerpt: "This behavior depends heavily on the specific structure and tooling of this repository and should not be assumed to generalize without similar investment"
+        occurrence: 1
+        source_type: blog
+        source_quality: official
+      - url: https://developers.openai.com/blog/run-long-horizon-tasks-with-codex.md
+        excerpt: "Codex ran for about 25 hours uninterrupted, used about 13M tokens, and generated about 30k lines of code."
+        source_type: blog
+        source_quality: official
+      - url: https://developers.openai.com/blog/run-long-horizon-tasks-with-codex.md
+        excerpt: "This was an experiment, not a production rollout."
+        source_type: blog
+        source_quality: official
+  # ===================================================================== context (Ch 2)
+  - id: claim_hc_context_window_contents
+    text: "Everything an agent sends and receives fills one window. Anthropic's context-windows doc (accessed 2026-12-07) says everything in the request counts toward the context window (the system prompt, every message including tool results, and tool definitions) and so does the output, including extended thinking; the Claude Agent SDK docs say everything accumulates across a session's turns; OpenAI's Codex post (2026-01-23) notes the window includes both input and output tokens and that an agent making hundreds of tool calls in one turn could exhaust it."
+    family: context
+    chapters: []
+    evidence:
+      - url: https://platform.claude.com/docs/en/build-with-claude/context-windows.md
+        excerpt: "Everything in the request counts toward the context window: the system prompt, every message in `messages` (including tool results, images, and documents), and your tool definitions."
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/build-with-claude/context-windows.md
+        excerpt: "The output Claude generates for the turn, including its extended thinking, counts too."
+        source_type: api
+        source_quality: official
+      - url: https://code.claude.com/docs/en/agent-sdk/agent-loop.md
+        excerpt: "Everything accumulates: the system prompt, tool definitions, conversation history, tool inputs, and tool outputs."
+        source_type: api
+        source_quality: official
+      - url: https://openai.com/index/unrolling-the-codex-agent-loop/
+        excerpt: "Note this window includes both input </span><i><span>and</span></i><span> output tokens."
+        source_type: blog
+        source_quality: official
+      - url: https://openai.com/index/unrolling-the-codex-agent-loop/
+        excerpt: "an agent could decide to make hundreds of tool calls in a single turn, potentially exhausting the context window."
+        occurrence: 1
+        source_type: blog
+        source_quality: official
+  - id: claim_hc_context_rot_vendors
+    text: "Two vendors' docs say more context is not free. Anthropic's context-windows doc says more context isn't automatically better because accuracy and recall degrade as token count grows ('context rot'), and its post 'Effective context engineering for AI agents' (2025-09-29) says this emerges across all models, more gently in some, so context is a finite resource with diminishing marginal returns. Google's ADK post (2025-12-04) warns that a window flooded with irrelevant logs, stale tool outputs or deprecated state can distract the model, and that cost and time-to-first-token grow quickly with context size; Google's long-context doc advises not passing tokens the model does not need, and says that with multiple needles the model does not perform with the same accuracy."
+    family: context
+    chapters: []
+    evidence:
+      - url: https://platform.claude.com/docs/en/build-with-claude/context-windows.md
+        excerpt: "more context isn’t automatically better. As token count grows, accuracy and recall degrade, a phenomenon known as *context rot*."
+        source_type: api
+        source_quality: official
+      - url: https://www.anthropic.com/research/effective-context-engineering-for-ai-agents
+        excerpt: "While some models exhibit more gentle degradation than others, this characteristic emerges across all models."
+        occurrence: 1
+        source_type: blog
+        source_quality: official
+      - url: https://www.anthropic.com/research/effective-context-engineering-for-ai-agents
+        excerpt: "Context, therefore, must be treated as a finite resource with diminishing marginal returns."
+        occurrence: 1
+        source_type: blog
+        source_quality: official
+      - url: https://developers.googleblog.com/architecting-efficient-context-aware-multi-agent-framework-for-production/
+        excerpt: "A context window flooded with irrelevant logs, stale tool outputs, or deprecated state can distract the model, causing it to fixate on past patterns rather than the immediate instruction."
+        source_type: blog
+        source_quality: official
+      - url: https://developers.googleblog.com/architecting-efficient-context-aware-multi-agent-framework-for-production/
+        excerpt: "Model cost and time-to-first-token grow quickly with context size."
+        source_type: blog
+        source_quality: official
+      - url: https://aistudio.google.com/docs/long-context.md
+        excerpt: "Generally, if you don't need tokens to be passed to the model, it is best to\navoid passing them."
+        source_type: api
+        source_quality: official
+      - url: https://aistudio.google.com/docs/long-context.md
+        excerpt: "In cases where you might have multiple \"needles\" or specific pieces\nof information you are looking for, the model does not perform with the same\naccuracy."
+        source_type: api
+        source_quality: official
+  - id: claim_hc_context_engineering_defined
+    text: "Anthropic's post (2025-09-29) defines context engineering as the strategies for curating and maintaining the optimal set of tokens during inference, guided by finding the smallest set of high-signal tokens that maximize the likelihood of the desired outcome. Google's ADK post (2025-12-04) treats context as a first-class system with its own architecture, lifecycle and constraints, and as a compiled view over a richer stateful system: ADK separates durable state (sessions) from per-call views and rebuilds the working context for each invocation."
+    family: context
+    chapters: []
+    evidence:
+      - url: https://www.anthropic.com/research/effective-context-engineering-for-ai-agents
+        excerpt: "Context engineering</strong> refers to the set of strategies for curating and maintaining the optimal set of tokens (information) during LLM inference"
+        source_type: blog
+        source_quality: official
+      - url: https://www.anthropic.com/research/effective-context-engineering-for-ai-agents
+        excerpt: "find the smallest set of high-signal tokens that maximize the likelihood of your desired outcome"
+        occurrence: 1
+        source_type: blog
+        source_quality: official
+      - url: https://developers.googleblog.com/architecting-efficient-context-aware-multi-agent-framework-for-production/
+        excerpt: "treating context as a first-class system with its own architecture, lifecycle, and constraints."
+        source_type: blog
+        source_quality: official
+      - url: https://developers.googleblog.com/architecting-efficient-context-aware-multi-agent-framework-for-production/
+        excerpt: "Context is a compiled view over a richer stateful system."
+        source_type: blog
+        source_quality: official
+      - url: https://developers.googleblog.com/architecting-efficient-context-aware-multi-agent-framework-for-production/
+        excerpt: "We distinguish between durable state (Sessions) and per-call views (working context)."
+        source_type: blog
+        source_quality: official
+      - url: https://developers.googleblog.com/architecting-efficient-context-aware-multi-agent-framework-for-production/
+        excerpt: "For each invocation, ADK rebuilds the Working Context from the underlying state."
+        source_type: blog
+        source_quality: official
+  - id: claim_hc_attention_budget_explanation
+    text: "Anthropic's post (2025-09-29) explains long-context degradation by architecture: attention relates every token to every other, n² pairwise relationships for n tokens, which it says creates a performance gradient rather than a hard cliff. This is one vendor's explanation, not a measurement."
+    family: context
+    chapters: []
+    evidence:
+      - url: https://www.anthropic.com/research/effective-context-engineering-for-ai-agents
+        excerpt: "This results in n² pairwise relationships for n tokens."
+        occurrence: 1
+        source_type: blog
+        source_quality: official
+      - url: https://www.anthropic.com/research/effective-context-engineering-for-ai-agents
+        excerpt: "These factors create a performance gradient rather than a hard cliff"
+        occurrence: 1
+        source_type: blog
+        source_quality: official
+  - id: claim_hc_lost_in_the_middle
+    text: "On multi-document question answering and key-value retrieval, 'Lost in the Middle' (arXiv 2307.03172) found performance often highest when the relevant information is at the beginning or end of the input, and significantly lower when it is in the middle of a long context, even for explicitly long-context models."
+    family: context
+    chapters: []
+    evidence:
+      - url: https://arxiv.org/abs/2307.03172
+        excerpt: "We analyze the performance of language models on two tasks that require identifying relevant information in their input contexts: multi-document question answering and key-value retrieval."
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2307.03172
+        excerpt: "performance is often highest when relevant information occurs at the beginning or end of the input context, and significantly degrades when models must access relevant information in the middle of long contexts, even for explicitly long-context models"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+  - id: claim_hc_ruler
+    text: "RULER (arXiv 2404.06654) evaluated 17 long-context models on 13 tasks: despite nearly perfect accuracy on the vanilla needle-in-a-haystack test, almost all dropped sharply as context length grew, and although all claimed 32K tokens or more, only half held satisfactory performance at 32K."
+    family: context
+    chapters: []
+    evidence:
+      - url: https://arxiv.org/abs/2404.06654
+        excerpt: "We evaluate 17 long-context LMs with 13 representative tasks in RULER."
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2404.06654
+        excerpt: "Despite achieving nearly perfect accuracy in the vanilla NIAH test, almost all models exhibit large performance drops as the context length increases."
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2404.06654
+        excerpt: "While these models all claim context sizes of 32K tokens or greater, only half of them can maintain satisfactory performance at the length of 32K."
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+  - id: claim_hc_chroma_context_rot
+    text: "Chroma's technical report 'Context Rot' (2025-07-14) evaluated 18 LLMs on deliberately simple tasks, holding task complexity constant while varying only input length, and found performance degrading with input length across all experiments, often in non-uniform ways. On a filtered subset of LongMemEval_s, every model scored significantly higher on focused prompts (about 300 tokens) than on the full prompts (about 113k tokens). Chroma is a vector-database company; this is its own experiment."
+    family: context
+    chapters: []
+    evidence:
+      - url: https://www.trychroma.com/research/context-rot
+        excerpt: "In this report, we evaluate 18 LLMs, including the state-of-the-art GPT-4.1, Claude 4, Gemini 2.5, and Qwen3 models."
+        occurrence: 4
+        source_type: blog
+        source_quality: primary
+      - url: https://www.trychroma.com/research/context-rot
+        excerpt: "our experiments hold task complexity constant while varying only the input length"
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://www.trychroma.com/research/context-rot
+        excerpt: "Across all experiments, model performance consistently degrades with increasing input length."
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://www.trychroma.com/research/context-rot
+        excerpt: "We demonstrate that even under these minimal conditions, model performance degrades as input length increases, often in surprising and non-uniform ways."
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://www.trychroma.com/research/context-rot
+        excerpt: "We use LongMemEval_s and filter for tasks that fall under the knowledge update, temporal reasoning, and multi-session categories."
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://www.trychroma.com/research/context-rot
+        excerpt: "These prompts average out to ~113k tokens."
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://www.trychroma.com/research/context-rot
+        excerpt: "Focused prompts average to ~300 tokens"
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://www.trychroma.com/research/context-rot
+        excerpt: "Across all models, we see significantly higher performance on focused prompts compared to full prompts."
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+  - id: claim_hc_query_at_end
+    text: "Anthropic's and Google's docs both advise putting long material before the question: Anthropic says to place long documents near the top of the prompt, above the query, and that queries at the end improved response quality by up to 30 percent in its tests; Google says that in most cases, especially with long context, performance is better with the query at the end, after all other context."
+    family: context
+    chapters: []
+    evidence:
+      - url: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md
+        excerpt: "Place your long documents and inputs near the top of your prompt, above your query, instructions, and examples."
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md
+        excerpt: "Queries at the end can improve response quality by up to 30 percent in tests, especially with complex, multidocument inputs."
+        source_type: api
+        source_quality: official
+      - url: https://aistudio.google.com/docs/long-context.md
+        excerpt: "In most cases, especially if the total context is long, the model's\nperformance will be better if you put your query / question at the end of the\nprompt (after all the other context)."
+        source_type: api
+        source_quality: official
+  - id: claim_hc_just_in_time_context
+    text: "Anthropic's post (2025-09-29) describes 'just in time' context: the agent keeps lightweight identifiers such as file paths, stored queries and links, and loads data with tools at runtime, at the cost that runtime exploration is slower than retrieving pre-computed data. Google's ADK post (2025-12-04) says every model call and sub-agent should see the minimum context required and reach for more explicitly via tools. Manus's post (2025-07-18) says its agent drops a web page's content while keeping its URL, and a document's contents while its path stays available."
+    family: context compaction-memory
+    chapters: []
+    evidence:
+      - url: https://www.anthropic.com/research/effective-context-engineering-for-ai-agents
+        excerpt: "maintain lightweight identifiers (file paths, stored queries, web links, etc.) and use these references to dynamically load data into context at runtime using tools."
+        occurrence: 1
+        source_type: blog
+        source_quality: official
+      - url: https://www.anthropic.com/research/effective-context-engineering-for-ai-agents
+        excerpt: "runtime exploration is slower than retrieving pre-computed data"
+        occurrence: 1
+        source_type: blog
+        source_quality: official
+      - url: https://developers.googleblog.com/architecting-efficient-context-aware-multi-agent-framework-for-production/
+        excerpt: "Every model call and sub-agent sees the minimum context required. Agents must reach for more information explicitly via tools, rather than being flooded by default."
+        source_type: blog
+        source_quality: official
+      - url: https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus
+        excerpt: "the content of a web page can be dropped from the context as long as the URL is preserved, and a document&#x27;s contents can be omitted if its path remains available in the sandbox."
+        source_type: blog
+        source_quality: primary
+  - id: claim_hc_tool_definitions_cost_context
+    text: "Tool definitions take context. Anthropic's docs say tool definitions and accumulated tool results consume the context window and that every tool definition takes context space; OpenAI's caching guide recommends tool search with deferred loading to cut the input tokens spent on tool definitions in early requests."
+    family: context
+    chapters: []
+    evidence:
+      - url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/manage-tool-context.md
+        excerpt: "Tool definitions and accumulated `tool_result` blocks consume your context window."
+        source_type: api
+        source_quality: official
+      - url: https://code.claude.com/docs/en/agent-sdk/agent-loop.md
+        excerpt: "Every tool definition takes context space."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/prompt-caching.md
+        excerpt: "Use [tool search](https://developers.openai.com/api/docs/guides/tools-tool-search) with `defer_loading: true` to reduce input tokens spent on tool definitions in early requests of multi-turn threads."
+        source_type: api
+        source_quality: official
+  - id: claim_hc_instruction_file_as_map
+    text: "In one OpenAI team's five-month internal experiment (post of 2026-02-11), a giant instruction file crowded out the task, the code and the relevant docs; the team injects a short file (roughly 100 lines) into context that serves as a map with pointers to deeper sources of truth, and notes that anything the agent cannot access in context while running effectively doesn't exist for it."
+    family: context
+    chapters: []
+    evidence:
+      - url: https://openai.com/index/harness-engineering/
+        excerpt: "A giant instruction file crowds out the task, the code, and the relevant docs—so the agent either misses key constraints or starts optimizing for the wrong ones."
+        occurrence: 1
+        source_type: blog
+        source_quality: official
+      - url: https://openai.com/index/harness-engineering/
+        excerpt: "directory treated as the system of record. A short"
+        occurrence: 1
+        source_type: blog
+        source_quality: official
+      - url: https://openai.com/index/harness-engineering/
+        excerpt: "(roughly 100 lines)"
+        occurrence: 1
+        source_type: blog
+        source_quality: official
+      - url: https://openai.com/index/harness-engineering/
+        excerpt: "is injected into context and serves primarily as a map, with pointers to deeper sources of truth elsewhere."
+        occurrence: 1
+        source_type: blog
+        source_quality: official
+      - url: https://openai.com/index/harness-engineering/
+        excerpt: "From the agent’s point of view, anything it can’t access in-context while running effectively doesn’t exist."
+        occurrence: 1
+        source_type: blog
+        source_quality: official
+  - id: claim_hc_subagent_returns_summary
+    text: "Anthropic's post (2025-09-29) says a sub-agent may use tens of thousands of tokens exploring but returns only a condensed summary, often 1,000-2,000 tokens; the Claude Agent SDK docs say the main agent's context then grows by that summary, not by the subtask's transcript."
+    family: context
+    chapters: []
+    evidence:
+      - url: https://www.anthropic.com/research/effective-context-engineering-for-ai-agents
+        excerpt: "Each subagent might explore extensively, using tens of thousands of tokens or more, but returns only a condensed, distilled summary of its work (often 1,000-2,000 tokens)."
+        occurrence: 1
+        source_type: blog
+        source_quality: official
+      - url: https://code.claude.com/docs/en/agent-sdk/agent-loop.md
+        excerpt: "A subagent returns only its final response, so your main agent's context grows by a summary, not by the subtask's transcript."
+        source_type: api
+        source_quality: official
+  - id: claim_hc_manus_input_output_ratio
+    text: "Manus reports, for its own agent (post of 2025-07-18), that the context grows with every step while each output stays short, an average input-to-output token ratio around 100:1, and calls KV-cache hit rate the single most important metric for a production-stage agent. A company blog is primary for its own practice only."
+    family: context
+    chapters: []
+    evidence:
+      - url: https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus
+        excerpt: "As you can imagine, the context grows with every step, while the output—usually a structured function call—remains relatively short."
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus
+        excerpt: "In Manus, for example, the average input-to-output token ratio is around </span></span></span><span data-slate-node=\"text\"><span class=\"font-[600]\" style=\"white-space:break-spaces;word-break:break-word\" data-slate-leaf=\"true\"><span data-slate-string=\"true\">100:1</span></span></span><span data-slate-node=\"text\"><span class=\"\" style=\"white-space:break-spaces;word-break:break-word\" data-slate-leaf=\"true\"><span data-slate-string=\"true\">."
+        source_type: blog
+        source_quality: primary
+      - url: https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus
+        excerpt: "KV-cache hit rate"
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus
+        excerpt: "is the single most important metric for a production-stage AI agent."
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+  # --------------------------------------------------------------------- prompt caching (Ch 2)
+  - id: claim_hc_cache_exact_prefix
+    text: "All three vendors cache only an exact prefix: Anthropic requires 100 percent identical prompt segments up to the cache breakpoint, OpenAI requires the entire rendered prefix to match, and Google's implicit caching breaks for everything after the first token that differs. OpenAI's guide says the cache stores key-value (KV) tensors for the prefix so a matching request skips reprocessing it, and Anthropic's says caching has no effect on output token generation."
+    family: context
+    chapters: []
+    evidence:
+      - url: https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md
+        excerpt: "**Exact matching:** Cache hits require 100 percent identical prompt segments, including all text and images up to and including the block marked with cache control."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/prompt-caching.md
+        excerpt: "Cache reuse requires the entire rendered prefix to match."
+        source_type: api
+        source_quality: official
+      - url: https://aistudio.google.com/docs/caching.md
+        excerpt: "Implicit caching matches your tokenized request from the first token onward. The first token that differs between two requests breaks the cache for everything after it."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/prompt-caching.md
+        excerpt: "The prompt cache stores key-value (KV) tensors, not the tokens themselves."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/prompt-caching.md
+        excerpt: "When a later request has the same prefix and finds a matching cache entry, the model can reuse the saved state instead of processing those tokens again."
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md
+        excerpt: "**Output token generation:** Prompt caching has no effect on output token generation."
+        source_type: api
+        source_quality: official
+  - id: claim_hc_cache_static_first
+    text: "Anthropic, OpenAI and Google each advise putting stable content first and volatile content last: Anthropic, static content (tool definitions, system instructions, context, examples) at the beginning; OpenAI, stable developer instructions and shared reference material first, with timestamps, user-specific or other dynamic content at the end; Google, every request ordered from static to volatile. OpenAI's Codex post (2026-01-23) states the same rule, and Google's ADK post (2025-12-04) describes ordering its context pipeline to keep reused segments stable at the front."
+    family: context
+    chapters: []
+    evidence:
+      - url: https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md
+        excerpt: "Place static content (tool definitions, system instructions, context, examples) at the beginning of your prompt."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/prompt-caching.md
+        excerpt: "Put stable developer instructions and shared reference material first."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/prompt-caching.md
+        excerpt: "If developer instructions or shared material contain timestamps, user-specific content, or other dynamic content, place those at the end rather than the beginning, or move them into later conversation messages."
+        source_type: api
+        source_quality: official
+      - url: https://aistudio.google.com/docs/caching.md
+        excerpt: "Order every request from static to volatile"
+        source_type: api
+        source_quality: official
+      - url: https://openai.com/index/unrolling-the-codex-agent-loop/
+        excerpt: "Cache hits are only possible for exact prefix matches within a prompt. To realize caching benefits, place static content like instructions and examples at the beginning of your prompt, and put variable content, such as user-specific information, at the end."
+        occurrence: 1
+        source_type: blog
+        source_quality: official
+      - url: https://developers.googleblog.com/architecting-efficient-context-aware-multi-agent-framework-for-production/
+        excerpt: "You can order your pipeline to keep frequently reused segments stable at the front of the context window, while pushing highly dynamic content toward the end."
+        source_type: blog
+        source_quality: official
+  - id: claim_hc_cache_render_order
+    text: "Each vendor renders the request in a fixed order, so a change invalidates everything rendered after it. Anthropic caches tools, then system, then messages, and a change at one level invalidates that level and all later ones. Google's Gemini API serializes tools before the system instruction, so changing the system instruction invalidates the conversation history below it but leaves the tool prefix intact."
+    family: context
+    chapters: []
+    evidence:
+      - url: https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md
+        excerpt: "Prompt caching covers the full prefix: `tools`, `system`, and `messages` (in that order), up to and including the block designated with `cache_control`."
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md
+        excerpt: "Changes at each level invalidate that level and all subsequent levels."
+        source_type: api
+        source_quality: official
+      - url: https://aistudio.google.com/docs/caching.md
+        excerpt: "Changing `system_instruction` invalidates the conversation history below it, leaving the tool prefix intact."
+        source_type: api
+        source_quality: official
+  - id: claim_hc_cache_tool_changes
+    text: "Changing tool definitions breaks the cache at all three vendors: Anthropic says modifying tool definitions (names, descriptions, parameters) invalidates the entire cache; OpenAI lists changes to tool names, descriptions, schemas or ordering and advises keeping tools consistent; Google says adding, removing or reordering non-deferred tools invalidates the system instruction and the entire history. OpenAI's Codex team (2026-01-23) reports cache misses from listing MCP tools in an inconsistent order, and that honoring a tool-list change notification mid-conversation can cause an expensive cache miss."
+    family: context
+    chapters: []
+    evidence:
+      - url: https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md
+        excerpt: "| **Tool definitions** | ✘ | ✘ | ✘ | Modifying tool definitions (names, descriptions, parameters) invalidates the entire cache |"
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/prompt-caching.md
+        excerpt: "Changes tool names, descriptions, schemas, ordering, or tool-specific instructions."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/prompt-caching.md
+        excerpt: "**Keep tools consistent.** Preserve tool definitions, ordering, and schemas."
+        source_type: api
+        source_quality: official
+      - url: https://aistudio.google.com/docs/caching.md
+        excerpt: "Because `tools` serialize before `system_instruction`, adding, removing, or reordering non-deferred tools invalidates both `system_instruction` and the entire conversation history."
+        source_type: api
+        source_quality: official
+      - url: https://openai.com/index/unrolling-the-codex-agent-loop/
+        excerpt: "failed to enumerate the tools in a consistent order"
+        occurrence: 1
+        source_type: blog
+        source_quality: official
+      - url: https://openai.com/index/unrolling-the-codex-agent-loop/
+        excerpt: "Honoring this notification in the middle of a long conversation can cause an expensive cache miss."
+        occurrence: 1
+        source_type: blog
+        source_quality: official
+  - id: claim_hc_cache_volatile_content
+    text: "Timestamps and unstable serialization break cache hits. Anthropic warns against a cache breakpoint on content that varies per request, such as timestamps; Google lists timestamps, UUIDs or session IDs in the system instruction, and reordered JSON keys, among its cache-breaking patterns; Manus's post (2025-07-18) calls a timestamp at the start of the system prompt a common mistake and warns that many libraries do not guarantee stable JSON key order."
+    family: context
+    chapters: []
+    evidence:
+      - url: https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md
+        excerpt: "For a prompt with a varying suffix (timestamps, per-request context, the incoming message), place the breakpoint at the end of the static prefix, not on the varying block."
+        source_type: api
+        source_quality: official
+      - url: https://aistudio.google.com/docs/caching.md
+        excerpt: "| Putting timestamps, UUIDs, or session IDs in `system_instruction` | `system_instruction` and all turns |"
+        source_type: api
+        source_quality: official
+      - url: https://aistudio.google.com/docs/caching.md
+        excerpt: "| Reordering JSON keys or file arrays across calls | Everything from the first differing key or file onward |"
+        source_type: api
+        source_quality: official
+      - url: https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus
+        excerpt: "A common mistake is including a timestamp—especially one precise to the second—at the beginning of the system prompt."
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus
+        excerpt: "Many programming languages and libraries don&#x27;t guarantee stable key ordering when serializing JSON objects, which can silently break the cache."
+        source_type: blog
+        source_quality: primary
+  - id: claim_hc_cache_reasoning_setting
+    text: "Changing the reasoning setting mid-session costs cache hits at all three vendors: Google says changing thinking_level invalidates 100% of the prompt prefix; Anthropic says the thinking configuration is rendered into the prompt, so changing it always invalidates cached message blocks, and changing effort invalidates them too; OpenAI says reasoning.effort can change model-side reasoning instructions and, on supported models, offers an appended configuration update that changes effort while preserving the earlier prefix."
+    family: context
+    chapters: []
+    evidence:
+      - url: https://aistudio.google.com/docs/caching.md
+        excerpt: "| Changing `thinking_level` mid-session | 100% of the prompt prefix |"
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md
+        excerpt: "The thinking configuration (mode, and `budget_tokens` in extended mode) is rendered into the prompt, so changing it always invalidates message blocks"
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md
+        excerpt: "| **Effort setting** | Model-specific | Model-specific | ✘ |"
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/prompt-caching.md
+        excerpt: "Can change model-side reasoning instructions. On supported models, use a [configuration update](#change-reasoning-effort-without-rewriting-the-prefix) to change effort while preserving the earlier prefix."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/prompt-caching.md
+        excerpt: "append a `configuration_update` input item to change reasoning effort between responses while keeping request-level `reasoning.effort` unchanged."
+        source_type: api
+        source_quality: official
+  - id: claim_hc_cache_append_not_edit
+    text: "Vendors advise appending rather than editing history: OpenAI says to append new messages rather than rewrite earlier turns, because summarization, compaction or truncation can change the prefix and reset cache reuse; Anthropic's docs say that on the models they list, a new system instruction can be appended as a system message instead of an edit to the top-level system field, without invalidating the system or message caches; the Codex team (2026-01-23) handles mid-conversation configuration changes by appending a message; Manus advises against modifying previous actions or observations."
+    family: context
+    chapters: []
+    evidence:
+      - url: https://developers.openai.com/api/docs/guides/prompt-caching.md
+        excerpt: "Append new messages rather than rewriting earlier turns. Summarization, [compaction](#compaction-can-reduce-cache-reuse), or context truncation can change the prefix and reset cache reuse."
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md
+        excerpt: "you can add a new system instruction partway through a conversation without invalidating the system or message caches."
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md
+        excerpt: "Append a `{\"role\": \"system\"}` message to `messages` instead of editing the top-level `system` field, so the cached prefix stays unchanged."
+        source_type: api
+        source_quality: official
+      - url: https://openai.com/index/unrolling-the-codex-agent-loop/
+        excerpt: "When possible, we handle configuration changes that happen mid-conversation by appending a"
+        occurrence: 1
+        source_type: blog
+        source_quality: official
+      - url: https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus
+        excerpt: "Avoid modifying previous actions or observations."
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+  - id: claim_hc_cache_saves_cost_not_context
+    text: "Caching saves cost and latency, not context space: Anthropic's docs say prompt caching doesn't reduce the number of tokens in context, and that cache reads and writes both count toward the window; Google says cached tokens count 1:1 toward context window size."
+    family: context
+    chapters: []
+    evidence:
+      - url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/manage-tool-context.md
+        excerpt: "Prompt caching doesn’t reduce the number of tokens in context, but it reduces what you pay for them on subsequent requests."
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/build-with-claude/context-windows.md
+        excerpt: "If you use [prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching), the input count is split across `input_tokens`, `cache_read_input_tokens`, and `cache_creation_input_tokens`, and all three count toward the window."
+        source_type: api
+        source_quality: official
+      - url: https://aistudio.google.com/docs/caching.md
+        excerpt: "Cached tokens count 1:1 toward standard tokens per minute (TPM) limits and context window size"
+        source_type: api
+        source_quality: official
+  - id: claim_hc_cache_defaults_dated
+    text: "As of 2026-12-07 (accessed), caching defaults differ by vendor. Anthropic's Messages API caches when the request opts in with cache_control; the cache lives 5 minutes by default, refreshed at no cost on each use, with a 1-hour option, and prompts below a model's minimum (for example 512 tokens for Claude Fable 5.2) are not cached. OpenAI caches by default on supported models; for GPT-5.6 and later the minimum is 1,024 tokens and the default lifetime 30 minutes, with a 12-hour lifetime available in the Responses API. Google's implicit caching is on by default for Gemini 2.5 and newer, opportunistic with no guaranteed retention (best effort up to 24 hours in memory), with a 4,096-token floor on Gemini 4 and Gemini 3."
+    family: context
+    chapters: []
+    evidence:
+      - url: https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md
+        excerpt: "Opt in with `cache_control`, at the top level or on blocks."
+        occurrence: 1
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md
+        excerpt: "By default, the cache has a 5-minute lifetime. The cache is refreshed for no additional cost each time the cached content is used."
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md
+        excerpt: "If 5 minutes is too short, you can use a [1-hour cache duration]"
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md
+        excerpt: "* 512 tokens for Claude Fable 5.2"
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md
+        excerpt: "Shorter prompts cannot be cached, even if marked with `cache_control`."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/prompt-caching.md
+        excerpt: "Prompt caching is enabled by default for supported OpenAI models."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/prompt-caching.md
+        excerpt: "The minimum cacheable prompt length is 1,024 tokens for GPT-5.6 and later"
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/prompt-caching.md
+        excerpt: "For GPT-5.6 and later, cache writes cost 1.25× the standard, uncached input-token rate for the default 30-minute lifetime."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/prompt-caching.md
+        excerpt: "In the Responses API, you can choose a [12-hour minimum lifetime](#cache-lifetime) at a write rate of 2.5× ordinary input."
+        source_type: api
+        source_quality: official
+      - url: https://aistudio.google.com/docs/caching.md
+        excerpt: "Implicit caching is enabled by default on all Gemini 2.5 and newer models."
+        source_type: api
+        source_quality: official
+      - url: https://aistudio.google.com/docs/caching.md
+        excerpt: "Implicit caching is opportunistic and offers no guaranteed retention window or cost savings."
+        source_type: api
+        source_quality: official
+      - url: https://aistudio.google.com/docs/caching.md
+        excerpt: "Implicit cache entries remain isolated to your project, with a best-effort time to live (TTL) of up to 24 hours in memory (RAM)."
+        source_type: api
+        source_quality: official
+      - url: https://aistudio.google.com/docs/caching.md
+        excerpt: "Minimum token floor: Requests need at least 4,096 input tokens on Gemini 4 and Gemini 3 models"
+        source_type: api
+        source_quality: official
+  - id: claim_hc_compaction_vs_cache
+    text: "Shrinking the context trades away cache hits. OpenAI says the first request after compaction may reuse less of the previous cache, and to compare total input cost before and after, since fewer input tokens can still save money when the hit rate falls. Anthropic says tool-result clearing invalidates cached prefixes, so each clearing should remove enough tokens to be worth it (its clear_at_least setting), and advises a cache breakpoint at the end of the system prompt to maximize cache hits when compaction occurs."
+    family: context compaction-memory
+    chapters: []
+    evidence:
+      - url: https://developers.openai.com/api/docs/guides/prompt-caching.md
+        excerpt: "That can change the prefix, so the first request after compaction may reuse less of the previous cache even when the conversation is logically the same."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/prompt-caching.md
+        excerpt: "Compare total input cost before and after compaction: fewer input tokens can still save money even when the cache-hit rate falls."
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/build-with-claude/context-editing.md
+        excerpt: "**Tool result clearing:** Invalidates cached prompt prefixes when content is cleared. To account for this, clear enough tokens to make the cache invalidation worthwhile."
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/build-with-claude/context-editing.md
+        excerpt: "Use the `clear_at_least` parameter to ensure a minimum number of tokens is cleared each time."
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/build-with-claude/compaction-threshold.md
+        excerpt: "To maximize cache hit rates, add a `cache_control` breakpoint at the end of your system prompt."
+        source_type: api
+        source_quality: official
+  # ===================================================================== compaction-memory (Ch 3)
+  - id: claim_hc_compaction_defined
+    text: "Anthropic, OpenAI and Google each document compaction as summarizing older history so a long task fits the window. Anthropic's post (2025-09-29) defines it as summarizing a conversation near the window limit and starting a new window with the summary, and Anthropic's API writes that summary on the server; OpenAI's docs describe compaction as reducing context size while preserving the state later turns need, and its Codex post (2026-01-23) says Codex compacts automatically through a Responses API endpoint; Google's ADK compaction summarizes older session history, including instructions, inputs and model responses."
+    family: compaction-memory
+    chapters: []
+    evidence:
+      - url: https://www.anthropic.com/research/effective-context-engineering-for-ai-agents
+        excerpt: "Compaction is the practice of taking a conversation nearing the context window limit, summarizing its contents, and reinitiating a new context window with the summary."
+        occurrence: 1
+        source_type: blog
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/build-with-claude/compaction.md
+        excerpt: "Compaction replaces the older turns of a conversation with a summary that Claude writes on the server, so you need no summarization code of your own."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/compaction.md
+        excerpt: "you can use compaction to reduce context\nsize while preserving state needed for subsequent turns."
+        source_type: api
+        source_quality: official
+      - url: https://openai.com/index/unrolling-the-codex-agent-loop/
+        excerpt: "Now, Codex automatically uses this endpoint to compact the conversation when the"
+        occurrence: 1
+        source_type: blog
+        source_quality: official
+      - url: https://adk.dev/context/compaction/index.md
+        excerpt: "ADK Context Compaction feature is designed to reduce the size of context as an agent is running by summarizing older session history—including instructions, inputs, and model responses."
+        source_type: api
+        source_quality: official
+  - id: claim_hc_compaction_kept_dropped
+    text: "What survives compaction differs by vendor (docs accessed 2026-12-07). Anthropic's threshold compaction writes a summary into a compaction block, and the API drops every content block before it; OpenAI's compaction item carries prior state and reasoning forward but is opaque and not human-interpretable, the window returned by its standalone compact endpoint can also include retained items from the previous window, and callers may drop items before the latest compaction item; Google's ADK keeps a configurable number of recent events raw (event_retention_size) and writes the LLM-written summary back into the session as a compaction event."
+    family: compaction-memory
+    chapters: []
+    evidence:
+      - url: https://platform.claude.com/docs/en/build-with-claude/compaction-threshold.md
+        excerpt: "On subsequent requests, append the response to your messages. The API automatically drops all content blocks prior to the `compaction` block, continuing the conversation from the summary."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/compaction.md
+        excerpt: "The returned compaction item carries forward key prior state and reasoning into\nthe next run using fewer tokens. It is opaque and not intended to be\nhuman-interpretable."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/compaction.md
+        excerpt: "## Standalone compact endpoint"
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/compaction.md
+        excerpt: "Note: the compacted window generally contains more than just the compaction\nitem. It can also include retained items from the previous window."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/compaction.md
+        excerpt: "you can\ndrop items that came before the most recent compaction item to keep requests\nsmaller and reduce long-tail latency."
+        source_type: api
+        source_quality: official
+      - url: https://adk.dev/context/compaction/index.md
+        excerpt: "**`event_retention_size`**: The number of recent events/interactions kept in \"raw\" un-compacted format when compaction is triggered."
+        source_type: api
+        source_quality: official
+      - url: https://developers.googleblog.com/architecting-efficient-context-aware-multi-agent-framework-for-production/
+        excerpt: "It uses an LLM to summarize older events over a sliding window—defined by compaction intervals and overlapping size—and writes the resulting summary back into the Session as a new event with a &quot;compaction&quot; action."
+        source_type: blog
+        source_quality: official
+  - id: claim_hc_compaction_triggers_dated
+    text: "Compaction triggers on a token threshold at all three vendors (as of 2026-12-07): Anthropic's threshold compaction triggers by default at 150,000 input tokens and accepts no value below 50,000; OpenAI's server-side compaction runs when the rendered token count crosses the caller's configured threshold; Google ADK's token-based compaction triggers when a configured token_threshold is reached."
+    family: compaction-memory
+    chapters: []
+    evidence:
+      - url: https://platform.claude.com/docs/en/build-with-claude/compaction-threshold.md
+        excerpt: "| `trigger` | object | `{\"type\": \"input_tokens\", \"value\": 150000}` | When to trigger compaction. `input_tokens` is the only supported trigger type. `value` must be at least 50,000 tokens. |"
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/compaction.md
+        excerpt: "When the rendered token count crosses the configured threshold, the server\n  runs server-side compaction."
+        source_type: api
+        source_quality: official
+      - url: https://adk.dev/context/compaction/index.md
+        excerpt: "**`token_threshold`**: The safety limit of tokens that automatically triggers tail-retention compaction once reached."
+        source_type: api
+        source_quality: official
+  - id: claim_hc_compaction_summary_contents
+    text: "In Anthropic's client-side (SDK) compaction (docs accessed 2026-12-07), the SDK injects a summary request when tokens exceed the threshold, and the default summary prompt asks for the task overview and constraints, the current state (what is done, files modified, artifacts), important discoveries (constraints, decisions, errors resolved, failed approaches), next steps and blockers, and context to preserve such as user preferences and commitments. Anthropic's post (2025-09-29) says Claude Code's compaction keeps architectural decisions, unresolved bugs and implementation details, discards redundant tool outputs, and continues with the five most recently accessed files."
+    family: compaction-memory
+    chapters: []
+    evidence:
+      - url: https://platform.claude.com/docs/en/build-with-claude/context-editing.md
+        excerpt: "## Client-side compaction (SDK)"
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/build-with-claude/context-editing.md
+        excerpt: "When tokens exceed the threshold, the SDK injects a summary request and Claude generates a summary."
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/build-with-claude/context-editing.md
+        excerpt: "1. **Task Overview:** The user’s core request, success criteria, and constraints."
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/build-with-claude/context-editing.md
+        excerpt: "2. **Current State:** What has been completed, files modified, and artifacts produced."
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/build-with-claude/context-editing.md
+        excerpt: "3. **Important Discoveries:** Technical constraints, decisions made, errors resolved, and failed approaches."
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/build-with-claude/context-editing.md
+        excerpt: "4. **Next Steps:** Specific actions needed, blockers, and priority order."
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/build-with-claude/context-editing.md
+        excerpt: "5. **Context to Preserve:** User preferences, domain-specific details, and commitments made."
+        source_type: api
+        source_quality: official
+      - url: https://www.anthropic.com/research/effective-context-engineering-for-ai-agents
+        excerpt: "The model preserves architectural decisions, unresolved bugs, and implementation details while discarding redundant tool outputs or messages. The agent can then continue with this compressed context plus the five most recently accessed files."
+        occurrence: 1
+        source_type: blog
+        source_quality: official
+  - id: claim_hc_compaction_is_lossy
+    text: "Compaction loses information by the vendors' own account. Anthropic's post (2025-09-29) warns that overly aggressive compaction can lose subtle but critical context whose importance appears only later, and recommends tuning a compaction prompt for recall first, then precision; the Claude Agent SDK and Claude Code docs say early instructions may not survive compaction, so persistent rules belong in a file such as CLAUDE.md; Manus's post (2025-07-18) says any irreversible compression carries risk."
+    family: compaction-memory
+    chapters: []
+    evidence:
+      - url: https://www.anthropic.com/research/effective-context-engineering-for-ai-agents
+        excerpt: "overly aggressive compaction can result in the loss of subtle but critical context whose importance only becomes apparent later"
+        occurrence: 1
+        source_type: blog
+        source_quality: official
+      - url: https://www.anthropic.com/research/effective-context-engineering-for-ai-agents
+        excerpt: "Start by maximizing recall to ensure your compaction prompt captures every relevant piece of information from the trace, then iterate to improve precision by eliminating superfluous content."
+        occurrence: 1
+        source_type: blog
+        source_quality: official
+      - url: https://code.claude.com/docs/en/agent-sdk/agent-loop.md
+        excerpt: "Compaction replaces older messages with a summary, so specific instructions from early in the conversation may not be preserved. Persistent rules belong in CLAUDE.md"
+        source_type: api
+        source_quality: official
+      - url: https://code.claude.com/docs/en/how-claude-code-works.md
+        excerpt: "The summary keeps your requests and key code snippets, but detailed instructions from early in the conversation may be lost."
+        source_type: api
+        source_quality: official
+      - url: https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus
+        excerpt: "any irreversible compression carries risk."
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+  - id: claim_hc_tool_result_clearing
+    text: "Anthropic's post (2025-09-29) calls tool result clearing one of the safest, lightest-touch forms of compaction. Anthropic's context-editing strategy (beta, docs accessed 2026-12-07) clears the oldest tool results first and replaces each with placeholder text; by default it clears only results, keeping the tool calls; named tools can be exempted; its defaults are a 100,000-input-token trigger and keeping the 3 most recent tool uses. Google's ADK post (2025-12-04) describes a rule-based sibling to compaction in which plugins drop or trim context by deterministic rules before it reaches the model."
+    family: compaction-memory
+    chapters: []
+    evidence:
+      - url: https://www.anthropic.com/research/effective-context-engineering-for-ai-agents
+        excerpt: "One of the safest lightest touch forms of compaction is tool result clearing"
+        occurrence: 1
+        source_type: blog
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/build-with-claude/context-editing.md
+        excerpt: "Context editing is in beta with support for tool result clearing and thinking block clearing."
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/build-with-claude/context-editing.md
+        excerpt: "When activated, the API automatically clears the oldest tool results in chronological order. The API replaces each cleared result with placeholder text indicating to Claude that it was removed."
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/build-with-claude/context-editing.md
+        excerpt: "By default, only tool results are cleared. You can optionally clear both tool results and tool calls (the tool use parameters) by setting `clear_tool_inputs` to `true`."
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/build-with-claude/context-editing.md
+        excerpt: "List of tool names whose tool uses and results should never be cleared."
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/build-with-claude/context-editing.md
+        excerpt: "| `trigger` | 100,000 input tokens | Defines when the context editing strategy activates."
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/build-with-claude/context-editing.md
+        excerpt: "| `keep` | 3 tool uses | Defines how many recent tool use/result pairs to keep after clearing occurs."
+        source_type: api
+        source_quality: official
+      - url: https://developers.googleblog.com/architecting-efficient-context-aware-multi-agent-framework-for-production/
+        excerpt: "prebuilt plugins can globally drop or trim context based on deterministic rules before it ever reaches the model."
+        source_type: blog
+        source_quality: official
+  - id: claim_hc_memory_stores
+    text: "Three vendors offer memory as a store outside the context window that the agent reads on demand (docs accessed 2026-12-07). Anthropic's memory tool is a directory of files that Claude can create, read, update and delete across sessions, run client-side by the application; OpenAI's Agents API pairs a memory store of editable text notes, each with a path and a revision, with a history store of past sessions' conversations; Google's ADK keeps session state for the current conversation only and a MemoryService that the agent searches for information beyond it, filled by adding completed sessions."
+    family: compaction-memory
+    chapters: []
+    evidence:
+      - url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool.md
+        excerpt: "The memory tool lets Claude store and retrieve information across conversations in a directory of memory files."
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool.md
+        excerpt: "Claude can create, read, update, and delete files that persist between sessions"
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool.md
+        excerpt: "The memory tool operates client-side: Claude requests file operations, and your application runs them."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/agents-api/sessions/memory-and-history.md
+        excerpt: "| `memory`  | Editable text notes, each with a path and a revision  | Search, read, create, and update notes.                   |"
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/agents-api/sessions/memory-and-history.md
+        excerpt: "| `history` | Conversations from the sessions attached to the store | Search past conversations and read the original messages. |"
+        source_type: api
+        source_quality: official
+      - url: https://adk.dev/sessions/index.md
+        excerpt: "Used to manage information relevant *only* to the *current, active* conversation thread"
+        source_type: api
+        source_quality: official
+      - url: https://adk.dev/sessions/index.md
+        excerpt: "It acts as a knowledge base the agent can *search* to recall information or context beyond the immediate conversation."
+        source_type: api
+        source_quality: official
+      - url: https://adk.dev/sessions/memory/index.md
+        excerpt: "Takes a completed `Session` and adds relevant information to the long-term knowledge store."
+        source_type: api
+        source_quality: official
+  - id: claim_hc_structured_note_taking
+    text: "Anthropic's post (2025-09-29) describes structured note-taking, or agentic memory: the agent regularly writes notes outside the context window and pulls them back in later; Anthropic's memory-tool docs say memory supports just-in-time retrieval. Manus's post (2025-07-18) says its agent keeps a todo.md file updated step by step, which it says pushes the global plan into the model's recent attention span."
+    family: compaction-memory
+    chapters: []
+    evidence:
+      - url: https://www.anthropic.com/research/effective-context-engineering-for-ai-agents
+        excerpt: "Structured note-taking, or agentic memory, is a technique where the agent regularly writes notes persisted to memory outside of the context window. These notes get pulled back into the context window at later times."
+        occurrence: 1
+        source_type: blog
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool.md
+        excerpt: "Memory supports just-in-time context retrieval."
+        source_type: api
+        source_quality: official
+      - url: https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus
+        excerpt: "when handling complex tasks, it tends to create a </span></span></span><span data-slate-node=\"text\"><span class=\"font-[600]\" style=\"white-space:break-spaces;word-break:break-word\" data-slate-leaf=\"true\"><span data-slate-string=\"true\">todo.md</span></span></span><span data-slate-node=\"text\"><span class=\"\" style=\"white-space:break-spaces;word-break:break-word\" data-slate-leaf=\"true\"><span data-slate-string=\"true\"> file—and update it step-by-step as the task progresses, checking off completed items."
+        source_type: blog
+        source_quality: primary
+      - url: https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus
+        excerpt: "This pushes the global plan into the model&#x27;s recent attention span"
+        source_type: blog
+        source_quality: primary
+  - id: claim_hc_memory_with_compaction
+    text: "Anthropic's docs pair memory with compaction and clearing: for long-running agents, compaction keeps the active context small and memory preserves what must survive summarization; with context editing, Claude receives an automatic warning as the clearing threshold nears, so it can save important information first."
+    family: compaction-memory
+    chapters: []
+    evidence:
+      - url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool.md
+        excerpt: "For long-running agents, consider using both: compaction keeps the active context small without client-side bookkeeping, and memory preserves the information that must survive summarization."
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/build-with-claude/context-editing.md
+        excerpt: "When your conversation context approaches the configured clearing threshold, Claude receives an automatic warning to preserve important information."
+        source_type: api
+        source_quality: official
+  - id: claim_hc_handoff_initializer_pattern
+    text: "Anthropic's post 'Effective harnesses for long-running agents' (2025-11-26), reporting internal experiments in a demo optimized for full-stack web app development, says compaction isn't sufficient on its own. Its harness ran an initializer session that set up a progress file logging what agents had done and an initial git commit, plus a feature list (over 200 features in its claude.ai-clone example) all marked failing at first; each later session worked on one feature at a time, committed to git with descriptive messages and summarized progress in the progress file. Anthropic's memory-tool docs describe the same multisession pattern, in which each new session resumes from the state the last one recorded."
+    family: compaction-memory
+    chapters: []
+    evidence:
+      - url: https://www.anthropic.com/research/effective-harnesses-for-long-running-agents
+        excerpt: "However, compaction isn’t sufficient."
+        occurrence: 1
+        source_type: blog
+        source_quality: official
+      - url: https://www.anthropic.com/research/effective-harnesses-for-long-running-agents
+        excerpt: "When experimenting internally, we addressed these problems using a two-part solution:"
+        occurrence: 1
+        source_type: blog
+        source_quality: official
+      - url: https://www.anthropic.com/research/effective-harnesses-for-long-running-agents
+        excerpt: "Additionally, this demo is optimized for full-stack web app development."
+        occurrence: 1
+        source_type: blog
+        source_quality: official
+      - url: https://www.anthropic.com/research/effective-harnesses-for-long-running-agents
+        excerpt: "the next iteration of the coding agent was then asked to work on only one feature at a time."
+        occurrence: 1
+        source_type: blog
+        source_quality: official
+      - url: https://www.anthropic.com/research/effective-harnesses-for-long-running-agents
+        excerpt: "a claude-progress.txt file that keeps a log of what agents have done, and an initial git commit that shows what files were added."
+        occurrence: 1
+        source_type: blog
+        source_quality: official
+      - url: https://www.anthropic.com/research/effective-harnesses-for-long-running-agents
+        excerpt: "In the <a id=\"base-ui-_R_7p0rninpfiv9kcnnb_\" data-base-ui-tooltip-trigger=\"\" target=\"_blank\" href=\"http://claude.ai\" rel=\"noopener noreferrer\">claude.ai</a> clone example, this meant over 200 features"
+        source_type: blog
+        source_quality: official
+      - url: https://www.anthropic.com/research/effective-harnesses-for-long-running-agents
+        excerpt: "These features were all initially marked as “failing” so that later coding agents would have a clear outline of what full functionality looked like."
+        occurrence: 1
+        source_type: blog
+        source_quality: official
+      - url: https://www.anthropic.com/research/effective-harnesses-for-long-running-agents
+        excerpt: "This incremental approach turned out to be critical to addressing the agent’s tendency to do too much at once."
+        occurrence: 1
+        source_type: blog
+        source_quality: official
+      - url: https://www.anthropic.com/research/effective-harnesses-for-long-running-agents
+        excerpt: "ask the model to commit its progress to git with descriptive commit messages and to write summaries of its progress in a progress file."
+        occurrence: 1
+        source_type: blog
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool.md
+        excerpt: "The following pattern turns memory into a recovery mechanism: each new session resumes from the state the last one recorded."
+        source_type: api
+        source_quality: official
+  - id: claim_hc_handoff_failure_modes
+    text: "The same Anthropic post (2025-11-26) reports failure modes across sessions: the agent tried to do too much at once and often ran out of context mid-implementation; compaction did not always pass perfectly clear instructions to the next agent; a later instance would see progress and declare the job done; and, absent explicit prompting, the agent made code changes and even tested them but failed to recognize when a feature didn't work end-to-end; giving it testing tools dramatically improved performance. It chose JSON for the feature list because the model was less likely to inappropriately change or overwrite JSON than Markdown. Anthropic's memory-tool docs say to mark a feature complete only after end-to-end verification."
+    family: compaction-memory
+    chapters: []
+    evidence:
+      - url: https://www.anthropic.com/research/effective-harnesses-for-long-running-agents
+        excerpt: "the agent tended to try to do too much at once—essentially to attempt to one-shot the app."
+        occurrence: 1
+        source_type: blog
+        source_quality: official
+      - url: https://www.anthropic.com/research/effective-harnesses-for-long-running-agents
+        excerpt: "Often, this led to the model running out of context in the middle of its implementation"
+        occurrence: 1
+        source_type: blog
+        source_quality: official
+      - url: https://www.anthropic.com/research/effective-harnesses-for-long-running-agents
+        excerpt: "This happens even with compaction, which doesn’t always pass perfectly clear instructions to the next agent."
+        occurrence: 1
+        source_type: blog
+        source_quality: official
+      - url: https://www.anthropic.com/research/effective-harnesses-for-long-running-agents
+        excerpt: "After some features had already been built, a later agent instance would look around, see that progress had been made, and declare the job done."
+        occurrence: 1
+        source_type: blog
+        source_quality: official
+      - url: https://www.anthropic.com/research/effective-harnesses-for-long-running-agents
+        excerpt: "Absent explicit prompting, Claude tended to make code changes, and even do testing with unit tests or"
+        occurrence: 1
+        source_type: blog
+        source_quality: official
+      - url: https://www.anthropic.com/research/effective-harnesses-for-long-running-agents
+        excerpt: "but would fail recognize that the feature didn’t work end-to-end."
+        occurrence: 1
+        source_type: blog
+        source_quality: official
+      - url: https://www.anthropic.com/research/effective-harnesses-for-long-running-agents
+        excerpt: "Providing Claude with these kinds of testing tools dramatically improved performance"
+        occurrence: 1
+        source_type: blog
+        source_quality: official
+      - url: https://www.anthropic.com/research/effective-harnesses-for-long-running-agents
+        excerpt: "the model is less likely to inappropriately change or overwrite JSON files compared to Markdown files."
+        occurrence: 1
+        source_type: blog
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool.md
+        excerpt: "Mark a feature complete only after end-to-end verification confirms it works, not when the code is written."
+        source_type: api
+        source_quality: official
+  - id: claim_hc_handoff_openai_artifacts
+    text: "OpenAI's posts describe the same hand-off artifacts. An undated OpenAI developer-blog experiment (accessed 2026-12-07) kept the spec, plan, constraints and status in markdown files the agent revisited, which it says prevented drift and kept a stable definition of done, with a documentation file serving as shared memory and audit log; an OpenAI team's post (2026-02-11) treats plans as first-class artifacts, with progress and decision logs checked into the repository."
+    family: compaction-memory
+    chapters: []
+    evidence:
+      - url: https://developers.openai.com/blog/run-long-horizon-tasks-with-codex.md
+        excerpt: "I wrote the spec, plan, constraints, and status in markdown files that Codex could revisit repeatedly. That prevented drift and kept a stable definition of \"done.\""
+        source_type: blog
+        source_quality: official
+      - url: https://developers.openai.com/blog/run-long-horizon-tasks-with-codex.md
+        excerpt: "Purpose: This is the shared memory and audit log."
+        source_type: blog
+        source_quality: official
+      - url: https://openai.com/index/harness-engineering/
+        excerpt: "Plans are treated as first-class artifacts."
+        occurrence: 1
+        source_type: blog
+        source_quality: official
+      - url: https://openai.com/index/harness-engineering/
+        excerpt: "with progress and decision logs that are checked into the repository."
+        occurrence: 1
+        source_type: blog
+        source_quality: official
+  - id: claim_hc_fresh_window_vs_compaction
+    text: "Anthropic's prompting guide (accessed 2026-12-07) suggests that when a context window is cleared, starting a brand new window can be preferable to compaction, because its latest models are extremely effective at discovering state from the local filesystem (one vendor's guidance)."
+    family: compaction-memory
+    chapters: []
+    evidence:
+      - url: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md
+        excerpt: "When a context window is cleared, consider starting with a brand new context window rather than using compaction."
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md
+        excerpt: "latest models are extremely effective at discovering state from the local filesystem."
+        source_type: api
+        source_quality: official

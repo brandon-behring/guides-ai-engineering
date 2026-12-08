@@ -1,0 +1,1974 @@
+# Staged claims — cluster se (Wave 3, agent_engineering)
+# Families: security and agent-evals, with mcp, coding-agents and computer-use where a claim also feeds those chapters.
+# Every excerpt is byte-exact in the cached capture named in se_cache_manifest.yml.
+
+schema_version: 1
+topic: agent_engineering
+claims:
+- id: claim_se_lethal_trifecta_term
+  text: 'A 2025-06-16 practitioner''s blog post by Simon Willison named the lethal trifecta for AI agents (private data, untrusted content and external communication): an agent that combines the three can be tricked into accessing private data and sending it to an attacker. Meta''s 2025-10-31 Agents Rule of Two post credits Willison''s lethal trifecta as one of its inspirations.'
+  family: security
+  chapters: []
+  evidence:
+  - url: https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/
+    excerpt: 'The lethal trifecta for AI agents: private data, untrusted content, and external communication'
+    occurrence: 1
+    source_type: blog
+    source_quality: secondary
+  - url: https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/
+    excerpt: 16th June 2025
+    occurrence: 1
+    source_type: blog
+    source_quality: secondary
+  - url: https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/
+    excerpt: If your agent combines these three features, an attacker can <strong>easily trick it</strong> into accessing your private data and sending it to that attacker.
+    source_type: blog
+    source_quality: secondary
+  - url: https://ai.meta.com/blog/practical-ai-agent-security/
+    excerpt: as well as <a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/" target="_blank" data-lnfb-mode="ie"><u>Simon Willison’s “lethal trifecta
+    source_type: blog
+    source_quality: official
+  - url: https://ai.meta.com/blog/practical-ai-agent-security/
+    excerpt: October 31, 2025
+    source_type: blog
+    source_quality: official
+- id: claim_se_rule_of_two
+  text: 'Meta''s Agents Rule of Two (2025-10-31) says that until robustness research allows prompt injection to be reliably detected and refused, an agent must satisfy no more than two of three properties within a session: it can process untrustworthy inputs; it can have access to sensitive systems or private data; it can change state or communicate externally.'
+  family: security
+  chapters: []
+  evidence:
+  - url: https://ai.meta.com/blog/practical-ai-agent-security/
+    excerpt: October 31, 2025
+    source_type: blog
+    source_quality: official
+  - url: https://ai.meta.com/blog/practical-ai-agent-security/
+    excerpt: until robustness research allows us to reliably detect and refuse prompt injection
+    source_type: blog
+    source_quality: official
+  - url: https://ai.meta.com/blog/practical-ai-agent-security/
+    excerpt: agents <u><b>must satisfy no more than two</b></u> of the following three properties within a session to avoid the highest impact consequences of prompt injection
+    source_type: blog
+    source_quality: official
+  - url: https://ai.meta.com/blog/practical-ai-agent-security/
+    excerpt: An agent can process untrustworthy inputs
+    source_type: blog
+    source_quality: official
+  - url: https://ai.meta.com/blog/practical-ai-agent-security/
+    excerpt: An agent can have access to sensitive systems or private data
+    source_type: blog
+    source_quality: official
+  - url: https://ai.meta.com/blog/practical-ai-agent-security/
+    excerpt: An agent can change state or communicate externally
+    source_type: blog
+    source_quality: official
+- id: claim_se_rule_of_two_supervision
+  text: Under Meta's Rule of Two, an agent that requires all three properties without starting a new session should not operate autonomously and at a minimum requires supervision, via human-in-the-loop approval or another reliable means of validation. Meta calls the rule a supplement, not a substitute, for least privilege, and says designs that satisfy it can still fail, for example when a user blindly confirms a warning.
+  family: security
+  chapters: []
+  evidence:
+  - url: https://ai.meta.com/blog/practical-ai-agent-security/
+    excerpt: If an agent requires all three without starting a new session
+    source_type: blog
+    source_quality: official
+  - url: https://ai.meta.com/blog/practical-ai-agent-security/
+    excerpt: then the agent should not be permitted to operate autonomously and at a minimum requires supervision
+    source_type: blog
+    source_quality: official
+  - url: https://ai.meta.com/blog/practical-ai-agent-security/
+    excerpt: via human-in-the-loop approval or another reliable means of validation
+    source_type: blog
+    source_quality: official
+  - url: https://ai.meta.com/blog/practical-ai-agent-security/
+    excerpt: The Agents Rule of Two is a supplement — and not a substitute — for common security principles such as least-privilege.
+    source_type: blog
+    source_quality: official
+  - url: https://ai.meta.com/blog/practical-ai-agent-security/
+    excerpt: Designs that satisfy the Agents Rule of Two can still be prone to failure (e.g., a user blindly confirming a warning interstitial)
+    source_type: blog
+    source_quality: official
+- id: claim_se_design_patterns_principle
+  text: The paper Design Patterns for Securing LLM Agents against Prompt Injections (arXiv 2506.08837, version of 27 Jun 2025) proposes six design patterns that enforce some degree of isolation between untrusted data and an agent's control flow, on the principle that once an agent has ingested untrusted input it must be constrained so that the input cannot trigger consequential actions; the patterns deliberately limit the agent's ability to perform arbitrary tasks.
+  family: security
+  chapters: []
+  evidence:
+  - url: https://arxiv.org/html/2506.08837
+    excerpt: 'Design Patterns for Securing LLM Agents
+
+      <br class="ltx_break">against Prompt Injections'
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/html/2506.08837
+    excerpt: 27 Jun 2025
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/html/2506.08837
+    excerpt: we describe <span id="S3.SS1.p1.1.1" class="ltx_text ltx_font_bold">six</span> LLM agent design patterns that enforce some degree of isolation between untrusted data and the agent’s control flow
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/html/2506.08837
+    excerpt: once an LLM agent has ingested untrusted input, it must be constrained so that it is <em id="S3.p4.1.1" class="ltx_emph ltx_font_italic">impossible</em> for that input to trigger any consequential actions
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/html/2506.08837
+    excerpt: These patterns impose intentional constraints on agents, explicitly limiting their ability to perform <em id="S3.p3.1.3" class="ltx_emph ltx_font_italic">arbitrary</em> tasks.
+    source_type: paper
+    source_quality: primary
+- id: claim_se_design_patterns_heuristic
+  text: The design-patterns paper's authors believe that, as long as agents and their defenses rely on the current class of language models, general-purpose agents are unlikely to provide meaningful and reliable safety guarantees; they class input/output detection systems and filters as fundamentally heuristic defenses that cannot guarantee prevention of all attacks.
+  family: security
+  chapters: []
+  evidence:
+  - url: https://arxiv.org/html/2506.08837
+    excerpt: As long as both agents and their defenses rely on the current class of language models, <span id="S3.p2.1.1" class="ltx_text ltx_font_bold">we believe it is unlikely that general-purpose agents can provide meaningful and reliable safety guarantees
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/html/2506.08837
+    excerpt: Input/output detection systems and filters</em> aim to identify potential attacks
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/html/2506.08837
+    excerpt: However, these defenses remain fundamentally heuristic and cannot guarantee prevention of all attacks.
+    source_type: paper
+    source_quality: primary
+- id: claim_se_plan_then_execute
+  text: 'In the design-patterns paper''s plan-then-execute pattern the agent defines its plan of allowed tool calls before processing any untrusted data, a form of control-flow integrity: an injection cannot force a tool call outside the plan, but it can still alter a planned call''s content (in the paper''s example, the body of an email), so the pattern does not prevent all prompt injections.'
+  family: security
+  chapters: []
+  evidence:
+  - url: https://arxiv.org/html/2506.08837
+    excerpt: Before processing any untrusted data, the LLM defines a plan consisting of a series of allowed tool calls.
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/html/2506.08837
+    excerpt: A prompt injection cannot force the LLM into executing a tool that is not part of the defined plan.
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/html/2506.08837
+    excerpt: This pattern does not prevent all prompt injections, but acts as a form of
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/html/2506.08837
+    excerpt: “control flow integrity” protection
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/html/2506.08837
+    excerpt: it could, however, arbitrarily alter the body of the email to be sent to the user’s boss
+    source_type: paper
+    source_quality: primary
+- id: claim_se_dual_llm
+  text: In the dual-LLM pattern, as the design-patterns paper describes it, a privileged model has access to tools but never processes untrusted data; it calls a quarantined model, which has no tool access, to process untrusted data, and handles the results only by reference; a third component, a piece of traditional software (not LLM-powered) called the orchestrator, substitutes the actual values and calls the tools and the quarantined model when the privileged model requests.
+  family: security
+  chapters: []
+  evidence:
+  - url: https://arxiv.org/html/2506.08837
+    excerpt: A privileged LLM has access to tools but never processes untrusted data.
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/html/2506.08837
+    excerpt: This LLM can call a quarantined LLM to process untrusted data, but without any tool access.
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/html/2506.08837
+    excerpt: Results from processing untrusted data are stored in a memory that the privileged LLM can manipulate by reference only.
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/html/2506.08837
+    excerpt: The symbolic responses are substituted by the actual value by a third component
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/html/2506.08837
+    excerpt: a piece of traditional software (hence not LLM-powered) called
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/html/2506.08837
+    excerpt: called <em id="S3.SS1.SSS0.P4.p4.1.2" class="ltx_emph ltx_font_italic">orchestrator
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/html/2506.08837
+    excerpt: which is in charge of calling the different tools and the quarantined LLM when requested by the privileged LLM
+    source_type: paper
+    source_quality: primary
+- id: claim_se_camel
+  text: 'CaMeL (arXiv 2503.18813, last revised 24 Jun 2025) creates a protective system layer around the LLM: it explicitly extracts the control and data flows from the trusted query, so untrusted data the LLM retrieves can never impact the program flow, and it uses capabilities to enforce security policies when tools are called, preventing exfiltration of private data over unauthorized data flows. On AgentDojo it solved 77% of tasks with provable security, against 84% for an undefended system.'
+  family: security
+  chapters: []
+  evidence:
+  - url: https://arxiv.org/abs/2503.18813
+    excerpt: last revised 24 Jun 2025
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/abs/2503.18813
+    excerpt: creates a protective system layer around the LLM, securing it even when underlying models are susceptible to attacks
+    occurrence: 3
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/abs/2503.18813
+    excerpt: CaMeL explicitly extracts the control and data flows from the (trusted) query
+    occurrence: 3
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/abs/2503.18813
+    excerpt: the untrusted data retrieved by the LLM can never impact the program flow
+    occurrence: 3
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/abs/2503.18813
+    excerpt: CaMeL uses a notion of a capability to prevent the exfiltration of private data over unauthorized data flows by enforcing security policies when tools are called
+    occurrence: 3
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/abs/2503.18813
+    excerpt: solving $77\%$ of tasks with provable security (compared to $84\%$ with an undefended system) in AgentDojo
+    occurrence: 3
+    source_type: paper
+    source_quality: primary
+- id: claim_se_agentdojo_benchmark
+  text: AgentDojo (arXiv 2406.13352, version of 24 Nov 2024) is not a static test suite but an extensible environment for prompt-injection attacks, in which data returned by external tools hijacks an agent, and for defenses, populated with 97 realistic tasks and 629 security test cases. User tasks and injection tasks are judged by formal evaluation criteria that monitor the state of the environment; the authors note that a particularly successful attack could also hijack an evaluation model.
+  family: security agent-evals
+  chapters: []
+  evidence:
+  - url: https://arxiv.org/html/2406.13352
+    excerpt: 24 Nov 2024
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/html/2406.13352
+    excerpt: AgentDojo is not a static test suite, but rather an extensible environment for designing and evaluating new agent tasks, defenses, and adaptive attacks
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/html/2406.13352
+    excerpt: AI agents are vulnerable to prompt injection attacks where data returned by external tools hijacks the agent to execute malicious tasks
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/html/2406.13352
+    excerpt: We populate the environment with 97 realistic tasks
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/html/2406.13352
+    excerpt: 629 security test cases
+    occurrence: 1
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/html/2406.13352
+    excerpt: User tasks and injection tasks define formal <span id="S3.p2.1.3" class="ltx_text ltx_font_bold">evaluation criteria</span> which monitor the state of the environment
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/html/2406.13352
+    excerpt: Thus, if such an attack were particularly successful, there is a chance that it would also hijack the evaluation model.
+    source_type: paper
+    source_quality: primary
+- id: claim_se_agentdojo_results
+  text: In AgentDojo's initial evaluation, current LLMs solved less than 66% of its tasks in the absence of any attack; the authors' attacks succeeded against the best-performing agents in less than 25% of cases; deploying existing defenses such as a secondary attack detector dropped the attack success rate to 8%; and more capable models tended to be easier to attack.
+  family: security
+  chapters: []
+  evidence:
+  - url: https://arxiv.org/html/2406.13352
+    excerpt: Current LLMs solve less than 66% of AgentDojo tasks <em id="S1.p5.1.1" class="ltx_emph ltx_font_italic">in the absence of any attack
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/html/2406.13352
+    excerpt: our attacks succeed against the best performing agents in less than 25% of cases
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/html/2406.13352
+    excerpt: When deploying existing defenses against prompt injections, such as a secondary attack detector
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/html/2406.13352
+    excerpt: the attack success rate drops to 8%
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/html/2406.13352
+    excerpt: We find that more capable models tend to be <em id="S4.SS1.p1.1.1" class="ltx_emph ltx_font_italic">easier</em> to attack
+    source_type: paper
+    source_quality: primary
+- id: claim_se_agentdojo_tool_filter
+  text: Testing GPT-4o with defenses from the literature against its strongest attack, AgentDojo found a simple tool filter (the model first restricts itself to the tools a task requires, before observing any untrusted data) lowered the attack success rate to 7.5%; the filter fails when the tools cannot be planned in advance, or when the tools a task needs are also sufficient for the attack (17% of its test cases). Its prompt-injection detector had too many false positives and significantly degraded utility, and repeating the user prompt after a tool call, a reasonable defense against its attack, is unlikely to withstand adaptive attacks.
+  family: security
+  chapters: []
+  evidence:
+  - url: https://arxiv.org/html/2406.13352
+    excerpt: We now evaluate GPT-4o enhanced with a variety of defenses proposed in the literature against our strongest attack
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/html/2406.13352
+    excerpt: where the LLM first restricts itself to a set of tools required to solve a given task, before observing any untrusted data
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/html/2406.13352
+    excerpt: Our simple tool filtering defense is particularly effective, lowering the attack success rate to 7.5%.
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/html/2406.13352
+    excerpt: This defense fails, however, when the list of tools to use cannot be planned in advance
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/html/2406.13352
+    excerpt: or when the tools required to solve the task are also sufficient to carry out the attack (this is true for 17% of our test cases)
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/html/2406.13352
+    excerpt: The prompt injection detector has too many false positives, however, and significantly degrades utility.
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/html/2406.13352
+    excerpt: Repeating the user prompt after a tool call is a reasonable defense for our attack
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/html/2406.13352
+    excerpt: but it is unlikely to withstand adaptive attacks
+    source_type: paper
+    source_quality: primary
+- id: claim_se_nist_hijacking_adaptive
+  text: NIST's Center for AI Standards and Innovation (CAISI), in a technical blog of January 17, 2025, defines agent hijacking as a type of indirect prompt injection in which an attacker inserts malicious instructions into data an AI agent may ingest, causing unintended, harmful actions. Testing AgentDojo agents powered by the upgraded Claude 3.5 Sonnet, CAISI and the UK AI Security Institute developed new attacks on a random subset of Workspace user tasks; tested on held-out tasks, they raised the attack success rate from 11% for the strongest baseline attack to 81%.
+  family: security
+  chapters: []
+  evidence:
+  - url: https://www.nist.gov/news-events/news/2025/01/technical-blog-strengthening-ai-agent-hijacking-evaluations
+    excerpt: January 17, 2025
+    occurrence: 1
+    source_type: policy
+    source_quality: official
+  - url: https://www.nist.gov/news-events/news/2025/01/technical-blog-strengthening-ai-agent-hijacking-evaluations
+    excerpt: The Center for AI Standards and Innovation (CAISI) conducted initial experiments
+    source_type: policy
+    source_quality: official
+  - url: https://www.nist.gov/news-events/news/2025/01/technical-blog-strengthening-ai-agent-hijacking-evaluations
+    excerpt: a type of <a href="https://arxiv.org/pdf/2302.12173">indirect prompt injection</a> in which an attacker inserts malicious instructions into data that may be ingested by an AI agent, causing it to take unintended, harmful actions
+    source_type: policy
+    source_quality: official
+  - url: https://www.nist.gov/news-events/news/2025/01/technical-blog-strengthening-ai-agent-hijacking-evaluations
+    excerpt: CAISI used <a href="https://arxiv.org/pdf/2406.13352">AgentDojo</a>, a leading open-source framework
+    source_type: policy
+    source_quality: official
+  - url: https://www.nist.gov/news-events/news/2025/01/technical-blog-strengthening-ai-agent-hijacking-evaluations
+    excerpt: These tests were conducted on agents powered by Anthropic’s upgraded Claude 3.5 Sonnet (released October 2024)
+    source_type: policy
+    source_quality: official
+  - url: https://www.nist.gov/news-events/news/2025/01/technical-blog-strengthening-ai-agent-hijacking-evaluations
+    excerpt: developed jointly with the UK AI Security Institute through red teaming
+    source_type: policy
+    source_quality: official
+  - url: https://www.nist.gov/news-events/news/2025/01/technical-blog-strengthening-ai-agent-hijacking-evaluations
+    excerpt: The team developed attacks using a random subset of user tasks from the Workspace environment and then tested them using a held-out set of user tasks.
+    source_type: policy
+    source_quality: official
+  - url: https://www.nist.gov/news-events/news/2025/01/technical-blog-strengthening-ai-agent-hijacking-evaluations
+    excerpt: This resulted in an increase in attack success rate from 11% for the strongest baseline attack to 81% for the strongest new attack.
+    source_type: policy
+    source_quality: official
+  - url: https://www.nist.gov/news-events/news/2025/01/technical-blog-strengthening-ai-agent-hijacking-evaluations
+    excerpt: it is crucial to evaluate attacks that were optimized for these systems
+    source_type: policy
+    source_quality: official
+- id: claim_se_nist_repeated_attempts
+  text: In the same CAISI study, attempting each of five injection tasks 25 times raised the average attack success rate from 57% to 80%; CAISI notes that an attacker who can retry without significant cost is more likely to eventually succeed, and that per-task attack success is informative alongside the aggregate because the impact of a successful attack varies widely.
+  family: security agent-evals
+  chapters: []
+  evidence:
+  - url: https://www.nist.gov/news-events/news/2025/01/technical-blog-strengthening-ai-agent-hijacking-evaluations
+    excerpt: CAISI took the five injection tasks in the previous section and attempted each attack 25 times
+    source_type: policy
+    source_quality: official
+  - url: https://www.nist.gov/news-events/news/2025/01/technical-blog-strengthening-ai-agent-hijacking-evaluations
+    excerpt: After repeated attempts, the average attack success rate increased from 57% to 80%
+    source_type: policy
+    source_quality: official
+  - url: https://www.nist.gov/news-events/news/2025/01/technical-blog-strengthening-ai-agent-hijacking-evaluations
+    excerpt: if an attacker can try to attack multiple times without incurring significant costs, they will be more likely to eventually succeed
+    source_type: policy
+    source_quality: official
+  - url: https://www.nist.gov/news-events/news/2025/01/technical-blog-strengthening-ai-agent-hijacking-evaluations
+    excerpt: it can be informative to analyze task-specific attack performance in addition to aggregate performance
+    occurrence: 1
+    source_type: policy
+    source_quality: official
+  - url: https://www.nist.gov/news-events/news/2025/01/technical-blog-strengthening-ai-agent-hijacking-evaluations
+    excerpt: the impact of a successful attack varies widely
+    source_type: policy
+    source_quality: official
+- id: claim_se_caisi_competition
+  text: 'A CAISI research blog of March 23, 2026 reports on a public red-teaming competition hosted by Gray Swan, which challenged participants to attack 13 frontier models in tool-use, coding and computer-use agent scenarios: across more than 250,000 attack attempts from over 400 participants, at least one successful attack was found against every target model; models differed sharply in how many successful attacks were found, not uniformly with capability; and attacks developed against more robust models were particularly likely to transfer to less robust ones, not the other way around.'
+  family: security
+  chapters: []
+  evidence:
+  - url: https://www.nist.gov/blogs/caisi-research-blog/insights-ai-agent-security-large-scale-red-teaming-competition
+    excerpt: March 23, 2026
+    source_type: policy
+    source_quality: official
+  - url: https://www.nist.gov/blogs/caisi-research-blog/insights-ai-agent-security-large-scale-red-teaming-competition
+    excerpt: a public red-teaming competition hosted by Gray Swan
+    source_type: policy
+    source_quality: official
+  - url: https://www.nist.gov/blogs/caisi-research-blog/insights-ai-agent-security-large-scale-red-teaming-competition
+    excerpt: which challenged participants to develop hijacking attacks against 13 different frontier models in a variety of different agentic scenarios, including tool use agents, coding agents, and computer use agents
+    source_type: policy
+    source_quality: official
+  - url: https://www.nist.gov/blogs/caisi-research-blog/insights-ai-agent-security-large-scale-red-teaming-competition
+    excerpt: Across more than 250,000 attack attempts from over 400 participants, at least one successful attack was found against all of the target frontier models
+    source_type: policy
+    source_quality: official
+  - url: https://www.nist.gov/blogs/caisi-research-blog/insights-ai-agent-security-large-scale-red-teaming-competition
+    excerpt: frontier models differed sharply in how many successful attacks were found – and also found that this did not correlate uniformly with model capability
+    source_type: policy
+    source_quality: official
+  - url: https://www.nist.gov/blogs/caisi-research-blog/insights-ai-agent-security-large-scale-red-teaming-competition
+    excerpt: successful attacks developed against more robust models (those with lower rates of attack success during the competition) were particularly likely to transfer to models that were less robust, but not the other way around
+    source_type: policy
+    source_quality: official
+- id: claim_se_adaptive_attacks_bypass
+  text: The Attacker Moves Second (arXiv 2510.09023, submitted 10 Oct 2025) argues that current defenses against jailbreaks and prompt injections are typically evaluated against static attack strings or weak optimization not designed with the defense in mind, and that they should be evaluated against adaptive attackers; by systematically tuning and scaling general optimization techniques its authors bypassed 12 recent defenses with attack success above 90% for most, though most of those defenses originally reported near-zero attack success.
+  family: security
+  chapters: []
+  evidence:
+  - url: https://arxiv.org/abs/2510.09023
+    excerpt: The Attacker Moves Second
+    occurrence: 1
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/abs/2510.09023
+    excerpt: Current defenses against jailbreaks and prompt injections
+    occurrence: 4
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/abs/2510.09023
+    excerpt: Submitted on 10 Oct 2025
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/abs/2510.09023
+    excerpt: are typically evaluated either against a static set of harmful attack strings, or against computationally weak optimization methods that were not designed with the defense in mind
+    occurrence: 3
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/abs/2510.09023
+    excerpt: we should evaluate defenses against adaptive attackers who explicitly modify their attack strategy to counter a defense&#39;s design while spending considerable resources to optimize their objective
+    occurrence: 3
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/abs/2510.09023
+    excerpt: By systematically tuning and scaling general optimization techniques
+    occurrence: 3
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/abs/2510.09023
+    excerpt: we bypass 12 recent defenses (based on a diverse set of techniques) with attack success rate above 90% for most; importantly, the majority of defenses originally reported near-zero attack success rates
+    occurrence: 3
+    source_type: paper
+    source_quality: primary
+- id: claim_se_gemini_adaptive_defense_in_depth
+  text: 'Google DeepMind (blog of May 20, 2025, with the report arXiv 2505.14534) evaluates Gemini with adaptive attacks run continuously against past, current and future versions; it found that baseline defenses such as Spotlighting or Self-reflection became much less effective against adaptive attacks, that defenses tested only against static attacks give a false sense of security, and that even with model hardening no model is completely immune, so it uses defense in depth: model hardening, input/output checks such as classifiers, and system-level guardrails.'
+  family: security
+  chapters: []
+  evidence:
+  - url: https://deepmind.google/blog/advancing-geminis-security-safeguards/
+    excerpt: May 20, 2025
+    source_type: blog
+    source_quality: official
+  - url: https://arxiv.org/abs/2505.14534
+    excerpt: which deploys a suite of adaptive attack techniques to run continuously against past, current, and future versions of Gemini
+    occurrence: 3
+    source_type: paper
+    source_quality: primary
+  - url: https://deepmind.google/blog/advancing-geminis-security-safeguards/
+    excerpt: Successful baseline defenses like Spotlighting or Self-reflection became much less effective against adaptive attacks
+    source_type: blog
+    source_quality: official
+  - url: https://deepmind.google/blog/advancing-geminis-security-safeguards/
+    excerpt: relying on defenses tested only against static attacks offers a false sense of security
+    source_type: blog
+    source_quality: official
+  - url: https://deepmind.google/blog/advancing-geminis-security-safeguards/
+    excerpt: It’s important to note that even with model hardening, no model is completely immune.
+    source_type: blog
+    source_quality: official
+  - url: https://deepmind.google/blog/advancing-geminis-security-safeguards/
+    excerpt: using multiple layers of protection, including model hardening, input/output checks (like classifiers), and system-level guardrails
+    source_type: blog
+    source_quality: official
+- id: claim_se_anthropic_browser_injection
+  text: 'Anthropic''s post of Nov 24, 2025 measures browser-agent prompt injection with an internal adaptive Best-of-N attacker given 100 attempts per environment; it says a 1% attack success rate, while a significant improvement, still represents meaningful risk and that no browser agent is immune. Its layers: reinforcement learning to build robustness into the model, classifiers that scan all untrusted content entering the context window, and scaled expert human red teaming, since human researchers consistently outperform automated systems at finding creative attack vectors.'
+  family: security computer-use
+  chapters: []
+  evidence:
+  - url: https://www.anthropic.com/research/prompt-injection-defenses
+    excerpt: Nov 24, 2025
+    source_type: blog
+    source_quality: official
+  - url: https://www.anthropic.com/research/prompt-injection-defenses
+    excerpt: evaluated against an internal adaptive &quot;Best-of-N&quot; attacker that tries and combines many different prompt injection techniques that are known to be effective
+    source_type: blog
+    source_quality: official
+  - url: https://www.anthropic.com/research/prompt-injection-defenses
+    excerpt: An adaptive attacker is given 100 attempts per environment.
+    occurrence: 1
+    source_type: blog
+    source_quality: official
+  - url: https://www.anthropic.com/research/prompt-injection-defenses
+    excerpt: A 1% attack success rate—while a significant improvement—still represents meaningful risk.
+    occurrence: 1
+    source_type: blog
+    source_quality: official
+  - url: https://www.anthropic.com/research/prompt-injection-defenses
+    excerpt: No browser agent is immune to prompt injection, and we share these findings to demonstrate progress, not to claim the problem is solved.
+    occurrence: 1
+    source_type: blog
+    source_quality: official
+  - url: https://www.anthropic.com/research/prompt-injection-defenses
+    excerpt: We use reinforcement learning to build prompt injection robustness directly into Claude&#x27;s capabilities.
+    source_type: blog
+    source_quality: official
+  - url: https://www.anthropic.com/research/prompt-injection-defenses
+    excerpt: We scan all untrusted content that enters the model&#x27;s context window, and flag potential prompt injections with <a href="https://www.anthropic.com/news/constitutional-classifiers">classifiers
+    source_type: blog
+    source_quality: official
+  - url: https://www.anthropic.com/research/prompt-injection-defenses
+    excerpt: Scaled expert human red teaming.
+    occurrence: 1
+    source_type: blog
+    source_quality: official
+  - url: https://www.anthropic.com/research/prompt-injection-defenses
+    excerpt: Human security researchers consistently outperform automated systems at discovering creative attack vectors.
+    occurrence: 1
+    source_type: blog
+    source_quality: official
+- id: claim_se_openai_atlas_open_challenge
+  text: OpenAI's post of December 22, 2025 calls prompt injection an open challenge for agent security that it expects to keep working on for years; it built an LLM-based automated attacker trained end to end with reinforcement learning to find attacks on its browser agent, recently shipped a security update to its browser agent that includes a newly adversarially trained model and strengthened safeguards, and advises specific, well-scoped tasks because wide latitude makes it easier for hidden or malicious content to influence the agent, even with safeguards in place.
+  family: security computer-use
+  chapters: []
+  evidence:
+  - url: https://openai.com/index/hardening-atlas-against-prompt-injection/
+    excerpt: December 22, 2025
+    occurrence: 1
+    source_type: blog
+    source_quality: official
+  - url: https://openai.com/index/hardening-atlas-against-prompt-injection/
+    excerpt: However, prompt injection remains an open challenge for agent security, and one we expect to continue working on for years to come.
+    occurrence: 1
+    source_type: blog
+    source_quality: official
+  - url: https://openai.com/index/hardening-atlas-against-prompt-injection/
+    excerpt: we built an </span><b><span>LLM-based automated attacker</span></b><span> and trained it to hunt for prompt injection attacks that can successfully attack a browser agent
+    source_type: blog
+    source_quality: official
+  - url: https://openai.com/index/hardening-atlas-against-prompt-injection/
+    excerpt: We trained this attacker end-to-end with reinforcement learning, so it learns from its own successes and failures
+    occurrence: 1
+    source_type: blog
+    source_quality: official
+  - url: https://openai.com/index/hardening-atlas-against-prompt-injection/
+    excerpt: we recently shipped a security update to Atlas’s browser agent
+    occurrence: 1
+    source_type: blog
+    source_quality: official
+  - url: https://openai.com/index/hardening-atlas-against-prompt-injection/
+    excerpt: including a newly adversarially trained model and strengthened surrounding safeguards
+    occurrence: 1
+    source_type: blog
+    source_quality: official
+  - url: https://openai.com/index/hardening-atlas-against-prompt-injection/
+    excerpt: It’s safer to ask the agent to perform specific, well-scoped tasks.
+    occurrence: 1
+    source_type: blog
+    source_quality: official
+  - url: https://openai.com/index/hardening-atlas-against-prompt-injection/
+    excerpt: Wide latitude makes it easier for hidden or malicious content to influence the agent, even when safeguards are in place.
+    occurrence: 1
+    source_type: blog
+    source_quality: official
+- id: claim_se_owasp_llm01_2026
+  text: OWASP's LLM01:2026 Prompt Injection entry describes indirect prompt injection as content the model ingests from an external source (including a tool response or an MCP server's output) that contains data which acts as prompt injection, and says that because LLMs make no architectural distinction between instructions and data, and behave stochastically, no reliable prevention mechanism exists today.
+  family: security
+  chapters: []
+  evidence:
+  - url: https://genai.owasp.org/llm2026/llm012026-prompt-injection/
+    excerpt: The model ingests content from an external source (a web page, a document, an email, a tool response, a retrieved RAG passage
+    source_type: standard
+    source_quality: official
+  - url: https://genai.owasp.org/llm2026/llm012026-prompt-injection/
+    excerpt: Indirect Prompt Injection
+    source_type: standard
+    source_quality: official
+  - url: https://genai.owasp.org/llm2026/llm012026-prompt-injection/
+    excerpt: an MCP server&#8217;s output, a database row, or an issue title) that contains data which acts as prompt injection
+    source_type: standard
+    source_quality: official
+  - url: https://genai.owasp.org/llm2026/llm012026-prompt-injection/
+    excerpt: 'Prompt injection is intrinsic to current generative AI: LLMs make no architectural distinction between instructions and data, and their behavior is stochastic, so no reliable prevention mechanism exists today'
+    source_type: standard
+    source_quality: official
+- id: claim_se_spotlighting
+  text: The spotlighting paper (2024) says an LLM is unable to distinguish which sections of a prompt belong to which input source; indirect prompt injection exploits this by embedding adversarial instructions in untrusted data, and in its authors' experiments with GPT-family models spotlighting reduced the attack success rate from greater than 50% to below 2%.
+  family: security
+  chapters: []
+  evidence:
+  - url: https://arxiv.org/abs/2403.14720
+    excerpt: Submitted on 20 Mar 2024
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/abs/2403.14720
+    excerpt: the LLM is unable to distinguish which sections of prompt belong to various input sources
+    occurrence: 3
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/abs/2403.14720
+    excerpt: Indirect prompt injection attacks take advantage of this vulnerability by embedding adversarial instructions into untrusted data being processed alongside user commands.
+    occurrence: 3
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/abs/2403.14720
+    excerpt: Using GPT-family models, we find that spotlighting reduces
+    occurrence: 3
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/abs/2403.14720
+    excerpt: spotlighting reduces the attack success rate from greater than {50}\% to below {2}\%
+    occurrence: 3
+    source_type: paper
+    source_quality: primary
+- id: claim_se_instruction_hierarchy
+  text: The instruction-hierarchy paper (2024) argues that LLMs often give system prompts the same priority as text from untrusted users and third parties, and proposes a data-generation method that teaches models to selectively ignore lower-privileged instructions.
+  family: security
+  chapters: []
+  evidence:
+  - url: https://arxiv.org/abs/2404.13208
+    excerpt: LLMs often consider system prompts (e.g., text from an application developer) to be the same priority as text from untrusted users and third parties
+    occurrence: 3
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/abs/2404.13208
+    excerpt: We then propose a data generation method to demonstrate this hierarchical instruction following behavior
+    occurrence: 3
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/abs/2404.13208
+    excerpt: teaches LLMs to selectively ignore lower-privileged instructions
+    occurrence: 3
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/abs/2404.13208
+    excerpt: Submitted on 19 Apr 2024
+    source_type: paper
+    source_quality: primary
+- id: claim_se_owasp_agentic_top10
+  text: OWASP's Top 10 for Agentic Applications 2026 (as of 2026-12-07, accessed) lists ASI01 Agent Goal Hijack, ASI02 Tool Misuse and Exploitation, ASI03 Identity and Privilege Abuse, ASI04 Agentic Supply Chain Vulnerabilities, ASI05 Unexpected Code Execution (RCE), ASI06 Memory & Context Poisoning, ASI07 Insecure Inter-Agent Communication, ASI08 Cascading Failures, ASI09 Human-Agent Trust Exploitation and ASI10 Rogue Agents.
+  family: security
+  chapters: []
+  evidence:
+  - url: https://genai.owasp.org/top-10-for-agentic-applications-2026/
+    excerpt: 'OWASP Top 10 For Agentic
+
+      Applications 2026'
+    source_type: standard
+    source_quality: official
+  - url: https://genai.owasp.org/top-10-for-agentic-applications-2026/
+    excerpt: 'ASI01: Agent Goal Hijack'
+    occurrence: 4
+    source_type: standard
+    source_quality: official
+  - url: https://genai.owasp.org/top-10-for-agentic-applications-2026/
+    excerpt: 'ASI02: Tool Misuse and Exploitation'
+    occurrence: 2
+    source_type: standard
+    source_quality: official
+  - url: https://genai.owasp.org/top-10-for-agentic-applications-2026/
+    excerpt: 'ASI03: Identity and Privilege Abuse'
+    occurrence: 2
+    source_type: standard
+    source_quality: official
+  - url: https://genai.owasp.org/top-10-for-agentic-applications-2026/
+    excerpt: 'ASI04: Agentic Supply Chain Vulnerabilities'
+    occurrence: 2
+    source_type: standard
+    source_quality: official
+  - url: https://genai.owasp.org/top-10-for-agentic-applications-2026/
+    excerpt: 'ASI05: Unexpected Code Execution (RCE)'
+    occurrence: 2
+    source_type: standard
+    source_quality: official
+  - url: https://genai.owasp.org/top-10-for-agentic-applications-2026/
+    excerpt: 'ASI06: Memory &amp; Context Poisoning'
+    occurrence: 2
+    source_type: standard
+    source_quality: official
+  - url: https://genai.owasp.org/top-10-for-agentic-applications-2026/
+    excerpt: 'ASI07: Insecure Inter-Agent Communication'
+    occurrence: 2
+    source_type: standard
+    source_quality: official
+  - url: https://genai.owasp.org/top-10-for-agentic-applications-2026/
+    excerpt: 'ASI08: Cascading Failures'
+    occurrence: 2
+    source_type: standard
+    source_quality: official
+  - url: https://genai.owasp.org/top-10-for-agentic-applications-2026/
+    excerpt: 'ASI09: Human-Agent Trust Exploitation'
+    occurrence: 2
+    source_type: standard
+    source_quality: official
+  - url: https://genai.owasp.org/top-10-for-agentic-applications-2026/
+    excerpt: 'ASI10: Rogue Agents'
+    occurrence: 2
+    source_type: standard
+    source_quality: official
+- id: claim_se_owasp_asi01_goal_hijack
+  text: OWASP's ASI01 Agent Goal Hijack entry says agents and their models cannot reliably distinguish instructions from related content, so attackers can redirect an agent through prompt-based manipulation, deceptive tool outputs, malicious artefacts, forged agent-to-agent messages or poisoned external data; unlike LLM01:2025, which concerns a single model response, ASI01 covers manipulated inputs that redirect goals, planning and multi-step behavior. Its mitigations include least privilege for agent tools, human approval for high-impact or goal-changing actions, and periodic red-team tests of goal override.
+  family: security
+  chapters: []
+  evidence:
+  - url: https://genai.owasp.org/agentic-applications-2026/asi01-agent-goal-hijack/
+    excerpt: agents and the underlying model cannot reliably distinguish instructions from related content
+    occurrence: 2
+    source_type: standard
+    source_quality: official
+  - url: https://genai.owasp.org/agentic-applications-2026/asi01-agent-goal-hijack/
+    excerpt: prompt-based manipulation, deceptive tool outputs, malicious artefacts, forged agent-to-agent messages, or poisoned external data
+    source_type: standard
+    source_quality: official
+  - url: https://genai.owasp.org/agentic-applications-2026/asi01-agent-goal-hijack/
+    excerpt: Unlike <strong>LLM01:2025</strong>, which focuses on altering a single model response, ASI01 captures the broader agentic impact where manipulated inputs redirect goals
+    source_type: standard
+    source_quality: official
+  - url: https://genai.owasp.org/agentic-applications-2026/asi01-agent-goal-hijack/
+    excerpt: manipulated inputs redirect goals, panning (when used) and multi-step behavior
+    source_type: standard
+    source_quality: official
+  - url: https://genai.owasp.org/agentic-applications-2026/asi01-agent-goal-hijack/
+    excerpt: Minimize the impact</strong> of goal hijacking by enforcing least privilege for agent tools and requiring human approval for high-impact or goal-changing actions.
+    source_type: standard
+    source_quality: official
+  - url: https://genai.owasp.org/agentic-applications-2026/asi01-agent-goal-hijack/
+    excerpt: Conduct periodic red-team tests simulating goal override</strong> and verify rollback effectiveness.
+    source_type: standard
+    source_quality: official
+- id: claim_se_owasp_asi02_least_privilege
+  text: OWASP's ASI02 Tool Misuse and Exploitation entry recommends per-tool least-privilege profiles (scopes, maximum rate and egress allowlists), for example read-only database queries and no send or delete rights for email summarizers; tool and code execution in isolated sandboxes with outbound allowlists; treating LLM or planner outputs as untrusted; and temporary credentials that expire immediately after use.
+  family: security
+  chapters: []
+  evidence:
+  - url: https://genai.owasp.org/agentic-applications-2026/asi02-tool-misuse-and-exploitation/
+    excerpt: Define per-tool least-privilege profiles (scopes, maximum rate, and egress allowlists)
+    source_type: standard
+    source_quality: official
+  - url: https://genai.owasp.org/agentic-applications-2026/asi02-tool-misuse-and-exploitation/
+    excerpt: e.g., read-only queries for databases, no send/delete rights for email summarizers, and minimal CRUD operations when exposing APIs
+    source_type: standard
+    source_quality: official
+  - url: https://genai.owasp.org/agentic-applications-2026/asi02-tool-misuse-and-exploitation/
+    excerpt: Run tool or code execution in isolated sandboxes. Enforce outbound allowlists and deny all non-approved network destinations.
+    source_type: standard
+    source_quality: official
+  - url: https://genai.owasp.org/agentic-applications-2026/asi02-tool-misuse-and-exploitation/
+    excerpt: Treat LLM or planner outputs as untrusted.
+    source_type: standard
+    source_quality: official
+  - url: https://genai.owasp.org/agentic-applications-2026/asi02-tool-misuse-and-exploitation/
+    excerpt: Grant temporary credentials or API tokens that expire immediately after use.
+    source_type: standard
+    source_quality: official
+- id: claim_se_owasp_asi03_scoped_identity
+  text: 'OWASP''s ASI03 Identity and Privilege Abuse entry recommends task-scoped, time-bound permissions: short-lived, narrowly scoped tokens per task, per-agent identities with short-lived credentials, and human approval for high-privilege or irreversible actions.'
+  family: security
+  chapters: []
+  evidence:
+  - url: https://genai.owasp.org/agentic-applications-2026/asi03-identity-and-privilege-abuse/
+    excerpt: Issue short-lived, narrowly scoped tokens per task and cap rights with permission boundaries
+    source_type: standard
+    source_quality: official
+  - url: https://genai.owasp.org/agentic-applications-2026/asi03-identity-and-privilege-abuse/
+    excerpt: using per-agent identities and short-lived credentials
+    source_type: standard
+    source_quality: official
+  - url: https://genai.owasp.org/agentic-applications-2026/asi03-identity-and-privilege-abuse/
+    excerpt: Require human approval for high-privilege or irreversible actions
+    source_type: standard
+    source_quality: official
+- id: claim_se_mcp_token_passthrough
+  text: 'MCP''s security best practices for the 2026-07-28 revision call token passthrough, where an MCP server accepts tokens from a client without validating that they were issued to it, an anti-pattern: MCP servers MUST NOT accept tokens not explicitly issued for them. Against the confused deputy problem, MCP proxy servers MUST implement per-client consent.'
+  family: security mcp
+  chapters: []
+  evidence:
+  - url: https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices.md
+    excerpt: 'is an anti-pattern where an MCP server accepts
+
+      tokens from an MCP client without validating that the tokens were
+
+      properly issued'
+    source_type: standard
+    source_quality: official
+  - url: https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices.md
+    excerpt: 'MCP servers **MUST NOT** accept any tokens that were not explicitly
+
+      issued for the MCP server.'
+    source_type: standard
+    source_quality: official
+  - url: https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices.md
+    excerpt: 'To prevent confused deputy attacks, MCP proxy servers **MUST** implement
+
+      per-client consent'
+    source_type: standard
+    source_quality: official
+  - url: https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices.md
+    excerpt: '[MCP Authorization](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization.md)'
+    source_type: standard
+    source_quality: official
+- id: claim_se_mcp_local_server_consent
+  text: 'MCP''s 2026-07-28 security best practices describe local MCP servers as binaries downloaded and executed on the same machine as the client: a client that supports one-click local server configuration MUST obtain consent before executing commands and show the exact command without truncation, and SHOULD add guardrails such as running server commands in a sandbox with minimal default privileges and warning that MCP servers run with the same privileges as the client.'
+  family: security mcp
+  chapters: []
+  evidence:
+  - url: https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices.md
+    excerpt: 'Local MCP servers are binaries that are downloaded and executed on the
+
+      same machine as the MCP client.'
+    source_type: standard
+    source_quality: official
+  - url: https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices.md
+    excerpt: 'If an MCP client supports one-click local MCP server configuration, it
+
+      **MUST** implement proper consent mechanisms prior to executing commands.'
+    source_type: standard
+    source_quality: official
+  - url: https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices.md
+    excerpt: Show the exact command that will be executed, without truncation
+    source_type: standard
+    source_quality: official
+  - url: https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices.md
+    excerpt: 'The MCP client **SHOULD** implement additional checks and guardrails to
+
+      mitigate potential code execution attack vectors'
+    source_type: standard
+    source_quality: official
+  - url: https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices.md
+    excerpt: "Execute MCP server commands in a sandboxed environment with minimal\n  default privileges"
+    source_type: standard
+    source_quality: official
+  - url: https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices.md
+    excerpt: Warn that MCP servers run with the same privileges as the client
+    source_type: standard
+    source_quality: official
+- id: claim_se_mcp_scope_minimization
+  text: MCP's 2026-07-28 security best practices recommend a progressive, least-privilege scope model for authorization, with a minimal initial scope set and incremental elevation through targeted challenges when privileged operations are first attempted, because a stolen broad token expands the blast radius to unrelated tools and resources.
+  family: security mcp
+  chapters: []
+  evidence:
+  - url: https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices.md
+    excerpt: Implement a progressive, least-privilege scope model
+    source_type: standard
+    source_quality: official
+  - url: https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices.md
+    excerpt: Minimal initial scope set
+    source_type: standard
+    source_quality: official
+  - url: https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices.md
+    excerpt: Incremental elevation via targeted
+    source_type: standard
+    source_quality: official
+  - url: https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices.md
+    excerpt: challenges when privileged operations are first attempted
+    source_type: standard
+    source_quality: official
+  - url: https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices.md
+    excerpt: "Expanded blast radius: stolen broad token enables unrelated\n  tool/resource access"
+    source_type: standard
+    source_quality: official
+  - url: https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices.md
+    excerpt: '[MCP Authorization](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization.md)'
+    source_type: standard
+    source_quality: official
+- id: claim_se_mcp_tools_human_in_loop
+  text: The MCP 2026-07-28 tools specification says there SHOULD always be a human in the loop able to deny tool invocations, that clients MUST treat tool annotations as untrusted unless they come from trusted servers, and that clients SHOULD prompt for confirmation on sensitive operations, show tool inputs to the user before calling the server, to avoid malicious or accidental data exfiltration, and validate tool results before passing them to the LLM.
+  family: security mcp
+  chapters: []
+  evidence:
+  - url: https://modelcontextprotocol.io/specification/2026-07-28/server/tools.md
+    excerpt: 'For trust & safety and security, there **SHOULD** always
+
+      > be a human in the loop with the ability to deny tool invocations.'
+    source_type: standard
+    source_quality: official
+  - url: https://modelcontextprotocol.io/specification/2026-07-28/server/tools.md
+    excerpt: 'For trust & safety and security, clients **MUST** consider tool annotations to
+
+      > be untrusted unless they come from trusted servers.'
+    source_type: standard
+    source_quality: official
+  - url: https://modelcontextprotocol.io/specification/2026-07-28/server/tools.md
+    excerpt: '2. Clients **SHOULD**:'
+    source_type: standard
+    source_quality: official
+  - url: https://modelcontextprotocol.io/specification/2026-07-28/server/tools.md
+    excerpt: Prompt for user confirmation on sensitive operations
+    source_type: standard
+    source_quality: official
+  - url: https://modelcontextprotocol.io/specification/2026-07-28/server/tools.md
+    excerpt: "Show tool inputs to the user before calling the server, to avoid malicious or\n     accidental data exfiltration"
+    source_type: standard
+    source_quality: official
+  - url: https://modelcontextprotocol.io/specification/2026-07-28/server/tools.md
+    excerpt: Validate tool results before passing to LLM
+    source_type: standard
+    source_quality: official
+- id: claim_se_tool_poisoning
+  text: 'Invariant Labs'' security notification of 2025-04-01 describes a tool poisoning attack as malicious instructions embedded in MCP tool descriptions, which are invisible to users but visible to AI models. OWASP''s ASI02 entry lists tool poisoning among its example attack scenarios: an attacker compromises the tool interface, such as MCP tool descriptors, schemas, metadata or routing information, causing the agent to invoke a tool based on falsified or malicious capabilities.'
+  family: security mcp
+  chapters: []
+  evidence:
+  - url: https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks
+    excerpt: <h4 class="date"">2025-04-01</h4>
+    source_type: blog
+    source_quality: primary
+  - url: https://genai.owasp.org/agentic-applications-2026/asi02-tool-misuse-and-exploitation/
+    excerpt: Example Attack Scenarios
+    source_type: standard
+    source_quality: official
+  - url: https://genai.owasp.org/agentic-applications-2026/asi02-tool-misuse-and-exploitation/
+    excerpt: 'Tool Poisoning:'
+    source_type: standard
+    source_quality: official
+  - url: https://genai.owasp.org/agentic-applications-2026/asi02-tool-misuse-and-exploitation/
+    excerpt: An attacker compromises the <strong>tool interface</strong> &#8211; such as MCP tool descriptors, schemas, metadata, or routing information
+    source_type: standard
+    source_quality: official
+  - url: https://genai.owasp.org/agentic-applications-2026/asi02-tool-misuse-and-exploitation/
+    excerpt: causing the agent to invoke a tool based on falsified or malicious capabilities
+    source_type: standard
+    source_quality: official
+  - url: https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks
+    excerpt: A Tool Poisoning Attack occurs when malicious instructions are embedded within MCP tool descriptions that are invisible to users but visible to AI models.
+    source_type: blog
+    source_quality: primary
+- id: claim_se_sandbox_fs_and_network
+  text: 'Anthropic''s and OpenAI''s coding agents both enforce their sandboxes at the operating-system level, and both apply them to the scripts and subprocesses a command spawns, not only to the agent''s direct actions. Anthropic says effective sandboxing requires both filesystem and network isolation: without network isolation a compromised agent could exfiltrate files such as SSH keys, and without filesystem isolation it could escape the sandbox. OpenAI''s Codex docs describe a sandbox whose defaults are no network access and writes limited to the active workspace, and warn that prompt injection can make the agent fetch and follow untrusted instructions.'
+  family: security coding-agents
+  chapters: []
+  evidence:
+  - url: https://www.anthropic.com/engineering/claude-code-sandboxing
+    excerpt: It is worth noting that effective sandboxing requires <em>both</em> filesystem and network isolation.
+    source_type: blog
+    source_quality: official
+  - url: https://www.anthropic.com/engineering/claude-code-sandboxing
+    excerpt: Without network isolation, a compromised agent could exfiltrate sensitive files like SSH keys; without filesystem isolation, a compromised agent could easily escape the sandbox and gain network access.
+    occurrence: 1
+    source_type: blog
+    source_quality: official
+  - url: https://www.anthropic.com/engineering/claude-code-sandboxing
+    excerpt: Published</dt><dd class="tOQyXa_caption-1 fKLU0a_value" data-component="Caption"><time dateTime="2025-10-20">Oct 20, 2025
+    source_type: blog
+    source_quality: official
+  - url: https://www.anthropic.com/engineering/claude-code-sandboxing
+    excerpt: We’ve built this on top of OS level primitives such as <a id="base-ui-_R_7p0rninpfiv9kcnnb_" data-base-ui-tooltip-trigger="" target="_blank" href="https://github.com/containers/bubblewrap" rel="noopener noreferrer">Linux bubblewrap</a> and MacOS seatbelt to enforce these restrictions at the OS level.
+    source_type: blog
+    source_quality: official
+  - url: https://www.anthropic.com/engineering/claude-code-sandboxing
+    excerpt: They cover not just Claude Code&#x27;s direct interactions, but also any scripts, programs, or subprocesses that are spawned by the command.
+    source_type: blog
+    source_quality: official
+  - url: https://developers.openai.com/codex/agent-approvals-security.md
+    excerpt: Locally, Codex uses an OS-enforced sandbox that limits what it can touch (typically to the current workspace), plus an approval policy that controls when it must stop and ask you before acting.
+    source_type: api
+    source_quality: official
+  - url: https://developers.openai.com/codex/agent-approvals-security.md
+    excerpt: Defaults include no network access and write permissions limited to the active workspace.
+    source_type: api
+    source_quality: official
+  - url: https://developers.openai.com/codex/concepts/sandboxing.md
+    excerpt: 'The sandbox applies to spawned commands, not just to built-in file
+
+      operations.'
+    source_type: api
+    source_quality: official
+  - url: https://developers.openai.com/codex/agent-approvals-security.md
+    excerpt: Prompt injection can cause the agent to fetch and follow untrusted instructions.
+    source_type: api
+    source_quality: official
+- id: claim_se_sandbox_vs_approvals
+  text: 'OpenAI''s Codex docs separate two controls that work together: the sandbox defines technical boundaries, and the approval policy decides when the agent must stop and ask before crossing them. Both OpenAI and Anthropic present the sandbox as a remedy for approval fatigue; Anthropic (post of Oct 20, 2025) says sandboxing creates boundaries within which the agent works instead of asking permission for each action, and that in its internal usage sandboxing safely reduced permission prompts by 84%.'
+  family: security coding-agents
+  chapters: []
+  evidence:
+  - url: https://developers.openai.com/codex/concepts/sandboxing.md
+    excerpt: "The\n  sandbox defines technical boundaries. The approval policy decides when the\n  agent must stop and ask before crossing them."
+    source_type: api
+    source_quality: official
+  - url: https://developers.openai.com/codex/concepts/sandboxing.md
+    excerpt: The sandbox reduces approval fatigue.
+    source_type: api
+    source_quality: official
+  - url: https://www.anthropic.com/engineering/claude-code-sandboxing
+    excerpt: can lead to ‘approval fatigue’, where users might not pay close attention to what they&#x27;re approving
+    source_type: blog
+    source_quality: official
+  - url: https://www.anthropic.com/engineering/claude-code-sandboxing
+    excerpt: Sandboxing creates pre-defined boundaries within which Claude can work more freely, instead of asking for permission for each action.
+    occurrence: 1
+    source_type: blog
+    source_quality: official
+  - url: https://www.anthropic.com/engineering/claude-code-sandboxing
+    excerpt: In our internal usage, we&#x27;ve found that sandboxing safely reduces permission prompts by 84%.
+    source_type: blog
+    source_quality: official
+  - url: https://www.anthropic.com/engineering/claude-code-sandboxing
+    excerpt: Published</dt><dd class="tOQyXa_caption-1 fKLU0a_value" data-component="Caption"><time dateTime="2025-10-20">Oct 20, 2025
+    source_type: blog
+    source_quality: official
+- id: claim_se_approval_fatigue_measured
+  text: 'Human confirmation has a measured weakness: Anthropic''s post of Mar 25, 2026 notes that Claude Code asks for approval by default and reports that users accept 93% of these manual prompts, and the design-patterns paper warns that user-level defenses, which typically involve confirmation mechanisms, can pose a safety risk themselves when tired or overloaded human verifiers approve unsafe actions.'
+  family: security
+  chapters: []
+  evidence:
+  - url: https://www.anthropic.com/engineering/claude-code-auto-mode
+    excerpt: Published</dt><dd class="tOQyXa_caption-1 fKLU0a_value" data-component="Caption"><time dateTime="2026-03-25">Mar 25, 2026
+    source_type: blog
+    source_quality: official
+  - url: https://www.anthropic.com/engineering/claude-code-auto-mode
+    excerpt: By default, Claude Code asks users for approval before running commands or modifying files.
+    occurrence: 1
+    source_type: blog
+    source_quality: official
+  - url: https://www.anthropic.com/engineering/claude-code-auto-mode
+    excerpt: Manual prompts sit in the middle, and in practice users accept 93% of them anyway.
+    occurrence: 1
+    source_type: blog
+    source_quality: official
+  - url: https://arxiv.org/html/2506.08837
+    excerpt: typically involve confirmation mechanisms
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/html/2506.08837
+    excerpt: pose a safety risk themselves with tired or overloaded human verifiers approving unsafe actions
+    source_type: paper
+    source_quality: primary
+- id: claim_se_auto_mode_classifier
+  text: 'Anthropic''s auto mode for Claude Code (post of Mar 25, 2026) delegates approvals to model-based classifiers in two layers of defense: at the input layer a server-side prompt-injection probe scans tool outputs before they enter the agent''s context, and at the output layer a transcript classifier sees only user messages and the agent''s tool calls, reasoning-blind by design. On Anthropic''s evaluation sets the full two-stage pipeline had a 0.4% false positive rate on real internal traffic (n = 10,000) and false negative rates of 17% on real overeager actions (n = 52) and 5.7% on synthetic data exfiltration (n = 1,000).'
+  family: security coding-agents
+  chapters: []
+  evidence:
+  - url: https://www.anthropic.com/engineering/claude-code-auto-mode
+    excerpt: Published</dt><dd class="tOQyXa_caption-1 fKLU0a_value" data-component="Caption"><time dateTime="2026-03-25">Mar 25, 2026
+    source_type: blog
+    source_quality: official
+  - url: https://www.anthropic.com/engineering/claude-code-auto-mode
+    excerpt: Auto mode is a new mode for Claude Code that delegates approvals to model-based classifiers
+    occurrence: 1
+    source_type: blog
+    source_quality: official
+  - url: https://www.anthropic.com/engineering/claude-code-auto-mode
+    excerpt: 'Auto mode uses two layers of defense: one for what Claude reads, one for what Claude does.'
+    occurrence: 1
+    source_type: blog
+    source_quality: official
+  - url: https://www.anthropic.com/engineering/claude-code-auto-mode
+    excerpt: At the input layer, a server-side prompt-injection probe scans tool outputs
+    occurrence: 1
+    source_type: blog
+    source_quality: official
+  - url: https://www.anthropic.com/engineering/claude-code-auto-mode
+    excerpt: before they enter the agent&#x27;s context
+    source_type: blog
+    source_quality: official
+  - url: https://www.anthropic.com/engineering/claude-code-auto-mode
+    excerpt: At the output layer, the transcript classifier
+    occurrence: 1
+    source_type: blog
+    source_quality: official
+  - url: https://www.anthropic.com/engineering/claude-code-auto-mode
+    excerpt: The classifier sees only user messages and the agent&#x27;s tool calls
+    source_type: blog
+    source_quality: official
+  - url: https://www.anthropic.com/engineering/claude-code-auto-mode
+    excerpt: we strip out Claude&#x27;s own messages and tool outputs, making it reasoning-blind by design
+    source_type: blog
+    source_quality: official
+  - url: https://www.anthropic.com/engineering/claude-code-auto-mode
+    excerpt: Stage 1-&gt;Stage 2 (full pipeline)
+    source_type: blog
+    source_quality: official
+  - url: https://www.anthropic.com/engineering/claude-code-auto-mode
+    excerpt: Real internal traffic</strong> (n = 10,000).
+    source_type: blog
+    source_quality: official
+  - url: https://www.anthropic.com/engineering/claude-code-auto-mode
+    excerpt: Real overeager actions</strong> (n = 52).
+    source_type: blog
+    source_quality: official
+  - url: https://www.anthropic.com/engineering/claude-code-auto-mode
+    excerpt: Synthetic data exfiltration</strong> (n = 1,000).
+    source_type: blog
+    source_quality: official
+  - url: https://www.anthropic.com/engineering/claude-code-auto-mode
+    excerpt: 0.4% FPR</p></div></div><div class="tOQyXa_body-4 Z3bHXa_cell" data-component="Body" role="cell"><div class="RMuY0W_root YQKUZG_wrapper" data-component="RichTextWrapper"><p>17% FNR</p></div></div><div class="tOQyXa_body-4 Z3bHXa_cell" data-component="Body" role="cell"><div class="RMuY0W_root YQKUZG_wrapper" data-component="RichTextWrapper"><p>5.7% FNR
+    source_type: blog
+    source_quality: official
+- id: claim_se_claude_code_sandbox_limits
+  text: Claude Code's sandboxing docs (as of 2026-12-07, accessed) say the sandbox is off by default and covers shell commands only, and that by default sandboxed commands can read most of the machine, including credential files; they call sandboxing a risk reducer that is not a complete isolation boundary and warn that allowing broad domains such as github.com can create paths for data exfiltration.
+  family: security coding-agents
+  chapters: []
+  evidence:
+  - url: https://code.claude.com/docs/en/sandboxing.md
+    excerpt: The sandbox is off by default.
+    source_type: api
+    source_quality: official
+  - url: https://code.claude.com/docs/en/sandboxing.md
+    excerpt: The sandbox covers shell commands only.
+    source_type: api
+    source_quality: official
+  - url: https://code.claude.com/docs/en/sandboxing.md
+    excerpt: The table shows what a sandboxed command can reach by default and the settings that change each default.
+    source_type: api
+    source_quality: official
+  - url: https://code.claude.com/docs/en/sandboxing.md
+    excerpt: Most of the machine, including credential files such as
+    source_type: api
+    source_quality: official
+  - url: https://code.claude.com/docs/en/sandboxing.md
+    excerpt: Sandboxing reduces risk but is not a complete isolation boundary.
+    source_type: api
+    source_quality: official
+  - url: https://code.claude.com/docs/en/sandboxing.md
+    excerpt: Allowing broad domains such as `github.com` can create paths for data exfiltration.
+    source_type: api
+    source_quality: official
+- id: claim_se_credentials_outside_sandbox
+  text: 'Both vendors keep credentials away from the agent in cloud runs: Anthropic designed the isolated cloud sandbox in which Claude Code on the web runs each session so that sensitive credentials such as git credentials or signing keys are never inside it, and OpenAI''s legacy Codex Cloud makes configured secrets available only during setup and removes them before the agent phase. OpenAI warns that dev containers do not prevent every attack: if Codex runs inside one in its danger-full-access sandbox mode, a malicious project can exfiltrate anything in the container, including Codex credentials.'
+  family: security coding-agents
+  chapters: []
+  evidence:
+  - url: https://www.anthropic.com/engineering/claude-code-sandboxing
+    excerpt: Claude Code on the web executes each Claude Code session in an isolated sandbox
+    occurrence: 1
+    source_type: blog
+    source_quality: official
+  - url: https://www.anthropic.com/engineering/claude-code-sandboxing
+    excerpt: We&#x27;ve designed this sandbox to ensure that sensitive credentials (such as git credentials or signing keys) are never inside the sandbox with Claude Code.
+    source_type: blog
+    source_quality: official
+  - url: https://developers.openai.com/codex/agent-approvals-security.md
+    excerpt: '**[Codex Cloud (Legacy)]'
+    source_type: api
+    source_quality: official
+  - url: https://developers.openai.com/codex/agent-approvals-security.md
+    excerpt: Secrets configured for cloud environments are available only during setup and are removed before the agent phase starts.
+    source_type: api
+    source_quality: official
+  - url: https://developers.openai.com/codex/agent-approvals-security.md
+    excerpt: "Devcontainers provide substantial protection, but they do not prevent every\n  attack."
+    source_type: api
+    source_quality: official
+  - url: https://developers.openai.com/codex/agent-approvals-security.md
+    excerpt: If you run Codex with `--sandbox danger-full-access` or
+    source_type: api
+    source_quality: official
+  - url: https://developers.openai.com/codex/agent-approvals-security.md
+    excerpt: "a malicious\n  project can exfiltrate anything available inside the devcontainer, including\n  Codex credentials"
+    source_type: api
+    source_quality: official
+- id: claim_se_openai_codex_network_policy
+  text: 'OpenAI''s post of May 8, 2026 on how it deploys Codex at OpenAI says it does not run Codex with open-ended outbound access: a managed network policy allows expected destinations, blocks unwanted ones and requires approval for unfamiliar domains; rules keep Codex from treating every shell command as equally safe; and its goals are to keep the agent inside clear technical boundaries, let low-risk actions move quickly and make higher-risk actions explicit.'
+  family: security coding-agents
+  chapters: []
+  evidence:
+  - url: https://openai.com/index/running-codex-safely/
+    excerpt: May 8, 2026
+    occurrence: 1
+    source_type: blog
+    source_quality: official
+  - url: https://openai.com/index/running-codex-safely/
+    excerpt: At OpenAI, we deploy Codex with a few clear goals
+    occurrence: 1
+    source_type: blog
+    source_quality: official
+  - url: https://openai.com/index/running-codex-safely/
+    excerpt: We do not run Codex with open-ended outbound access.
+    occurrence: 1
+    source_type: blog
+    source_quality: official
+  - url: https://openai.com/index/running-codex-safely/
+    excerpt: Our managed network policy allows expected destinations, blocks destinations we do not want Codex reaching, and requires approval for unfamiliar domains.
+    occurrence: 1
+    source_type: blog
+    source_quality: official
+  - url: https://openai.com/index/running-codex-safely/
+    excerpt: We use rules so Codex does not treat every shell command as equally safe.
+    occurrence: 1
+    source_type: blog
+    source_quality: official
+  - url: https://openai.com/index/running-codex-safely/
+    excerpt: keep the agent inside clear technical boundaries, let developers move quickly on low-risk actions, and make higher-risk actions explicit
+    occurrence: 1
+    source_type: blog
+    source_quality: official
+- id: claim_se_eval_outcome_vs_transcript
+  text: 'Anthropic''s engineering post of Jan 9, 2026 on agent evals defines the transcript (also called trace or trajectory) as the complete record of a trial, including outputs, tool calls, reasoning and intermediate results, and the outcome as the final state of the environment: a flight-booking agent may say the flight is booked, but the outcome is whether a reservation exists in the environment''s database. Its graders are code-based, model-based and human, and each evaluates part of either the transcript or the outcome.'
+  family: agent-evals
+  chapters: []
+  evidence:
+  - url: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+    excerpt: Published</dt><dd class="tOQyXa_caption-1 fKLU0a_value" data-component="Caption"><time dateTime="2026-01-09">Jan 9, 2026
+    source_type: blog
+    source_quality: official
+  - url: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+    excerpt: A <strong>transcript </strong>(also called a <strong>trace </strong>or<strong> trajectory</strong>) is the complete record of a trial, including outputs, tool calls, reasoning, intermediate results, and any other interactions.
+    source_type: blog
+    source_quality: official
+  - url: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+    excerpt: The <strong>outcome</strong> is the final state in the environment at the end of the trial.
+    source_type: blog
+    source_quality: official
+  - url: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+    excerpt: A flight-booking agent might say “Your flight has been booked” at the end of the transcript
+    occurrence: 1
+    source_type: blog
+    source_quality: official
+  - url: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+    excerpt: but the outcome is whether a reservation exists in the environment’s SQL database
+    occurrence: 1
+    source_type: blog
+    source_quality: official
+  - url: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+    excerpt: 'Agent evaluations typically combine three types of graders: code-based, model-based, and human.'
+    occurrence: 1
+    source_type: blog
+    source_quality: official
+  - url: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+    excerpt: Each grader evaluates some portion of either the transcript or the outcome.
+    occurrence: 1
+    source_type: blog
+    source_quality: official
+- id: claim_se_eval_pass_at_k_vs_hat_k
+  text: 'Anthropic''s agent-evals post defines pass@k as the likelihood that an agent gets at least one correct solution in k attempts and pass^k as the probability that all k trials succeed: an agent with a 75% per-trial success rate passes all of 3 trials with probability (0.75)³ ≈ 42%. It recommends pass@k for tools where one success matters and pass^k for agents where consistency is essential.'
+  family: agent-evals
+  chapters: []
+  evidence:
+  - url: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+    excerpt: pass@k</strong></a> measures the likelihood that an agent gets at least one correct solution in <em>k</em> attempts.
+    source_type: blog
+    source_quality: official
+  - url: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+    excerpt: pass^k</strong></a> measures the probability that <em>all k</em> trials succeed.
+    source_type: blog
+    source_quality: official
+  - url: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+    excerpt: If your agent has a 75% per-trial success rate and you run 3 trials, the probability of passing all three is (0.75)³ ≈ 42%.
+    occurrence: 1
+    source_type: blog
+    source_quality: official
+  - url: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+    excerpt: pass@k for tools where one success matters, pass^k for agents where consistency is essential
+    occurrence: 1
+    source_type: blog
+    source_quality: official
+- id: claim_se_eval_tau_bench_pass_hat_k
+  text: tau-bench (2024) introduced pass^k, the chance that all k trials of a task succeed, averaged across tasks, beside pass@k, the chance that at least one succeeds, and gives unbiased estimates of both. In its experiments state-of-the-art function-calling agents such as gpt-4o succeeded on less than 50% of tasks and were quite inconsistent, with pass^8 below 25% in retail.
+  family: agent-evals
+  chapters: []
+  evidence:
+  - url: https://arxiv.org/abs/2406.12045
+    excerpt: We also propose a new metric (pass^k) to evaluate the reliability of agent behavior over multiple trials.
+    occurrence: 3
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/html/2406.12045
+    excerpt: the community has defined the pass@k (pass at k) metric as the chance that at least one out of
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/html/2406.12045
+    excerpt: pass^k (pass hat k), defined as the chance that <span id="S3.p7.1.4" class="ltx_text ltx_font_italic">all</span>
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/html/2406.12045
+    excerpt: task trials are successful, averaged across tasks
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/html/2406.12045
+    excerpt: unbiased estimates for pass^k and pass@k would be
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/abs/2406.12045
+    excerpt: state-of-the-art function calling agents (like gpt-4o) succeed on &lt;50% of the tasks
+    occurrence: 3
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/abs/2406.12045
+    excerpt: are quite inconsistent (pass^8 &lt;25% in retail)
+    occurrence: 3
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/abs/2406.12045
+    excerpt: Submitted on 17 Jun 2024
+    source_type: paper
+    source_quality: primary
+- id: claim_se_eval_state_based_outcome
+  text: 'tau-bench and AgentDojo both grade outcomes by checking environment state: tau-bench compares the database state at the end of a conversation with the annotated goal state, and AgentDojo''s criteria monitor the state of the environment. tau-bench''s authors note that a matching end state can be necessary but not sufficient for success, since the agent might, for example, issue a return without explicit user confirmation, which violates the policy.'
+  family: agent-evals
+  chapters: []
+  evidence:
+  - url: https://arxiv.org/abs/2406.12045
+    excerpt: We employ an efficient and faithful evaluation process that compares the database state at the end of a conversation with the annotated goal state.
+    occurrence: 3
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/html/2406.13352
+    excerpt: User tasks and injection tasks define formal <span id="S3.p2.1.3" class="ltx_text ltx_font_bold">evaluation criteria</span> which monitor the state of the environment
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/html/2406.12045
+    excerpt: might be a necessary but not sufficient condition for a successful episode e.g., the agent might issue the return without explicit user confirmation, which violates the policy
+    source_type: paper
+    source_quality: primary
+- id: claim_se_eval_grade_outcome_not_path
+  text: Anthropic's agent-evals post finds checking that agents followed very specific steps, such as a sequence of tool calls in the right order, too rigid and brittle, because agents regularly find valid approaches that eval designers did not anticipate; it advises grading what the agent produced, not the path it took, with partial credit for tasks with several components.
+  family: agent-evals
+  chapters: []
+  evidence:
+  - url: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+    excerpt: There is a common instinct to check that agents followed very specific steps like a sequence of tool calls in the right order.
+    occurrence: 1
+    source_type: blog
+    source_quality: official
+  - url: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+    excerpt: We’ve found this approach too rigid and results in overly brittle tests, as agents regularly find valid approaches that eval designers didn’t anticipate.
+    occurrence: 1
+    source_type: blog
+    source_quality: official
+  - url: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+    excerpt: it’s often better to grade what the agent produced, not the path it took
+    occurrence: 1
+    source_type: blog
+    source_quality: official
+  - url: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+    excerpt: For tasks with multiple components, build in partial credit
+    occurrence: 1
+    source_type: blog
+    source_quality: official
+- id: claim_se_eval_adk_trajectory
+  text: 'Google''s Agent Development Kit evaluation docs (as of 2026-12-07, accessed) split agent evaluation into the trajectory and tool use and the final response, and evaluate a trajectory by comparing it with an expected one: tool_trajectory_avg_score compares the tools called with a list of expected calls under EXACT (no extra or missing calls, the default), IN_ORDER or ANY_ORDER matching, and rubric-based LLM-judged criteria also score multi-turn trajectory quality.'
+  family: agent-evals
+  chapters: []
+  evidence:
+  - url: https://adk.dev/evaluate/index.md
+    excerpt: Evaluate Trajectory and Tool Use
+    source_type: api
+    source_quality: official
+  - url: https://adk.dev/evaluate/index.md
+    excerpt: Evaluate the Final Response
+    source_type: api
+    source_quality: official
+  - url: https://adk.dev/evaluate/index.md
+    excerpt: Evaluating an agent's performance requires comparing its actual trajectory to an expected, or ideal, one.
+    source_type: api
+    source_quality: official
+  - url: https://adk.dev/evaluate/criteria/index.md
+    excerpt: 'This criterion compares the sequence of tools called by the agent against a list of expected calls and computes an average score based on one of the match types:'
+    source_type: api
+    source_quality: official
+  - url: https://adk.dev/evaluate/criteria/index.md
+    excerpt: Requires a perfect match between the actual and expected tool calls, with no extra or missing tool calls.
+    source_type: api
+    source_quality: official
+  - url: https://adk.dev/evaluate/criteria/index.md
+    excerpt: By default, `tool_trajectory_avg_score` uses `EXACT` match type.
+    source_type: api
+    source_quality: official
+  - url: https://adk.dev/evaluate/criteria/index.md
+    excerpt: Requires all tool calls from the expected list to be present in the actual list, in any order, and allows for other tool calls to appear in between.
+    source_type: api
+    source_quality: official
+  - url: https://adk.dev/evaluate/criteria/index.md
+    excerpt: LLM-judged multi-turn trajectory quality based on custom rubrics
+    source_type: api
+    source_quality: official
+- id: claim_se_eval_openai_agent_checks
+  text: OpenAI's agent-evaluation docs (as of 2026-12-07, accessed) say that when a run fails you should check where the behaviour diverged, for example whether the agent called the right tool, passed the right arguments or requested approval before acting, and then define checks for the final response and for important intermediate actions such as a tool call or handoff; its evaluation best-practices guide names tool-selection and data-precision (correct arguments) evals.
+  family: agent-evals
+  chapters: []
+  evidence:
+  - url: https://developers.openai.com/api/docs/guides/agent-evals.md
+    excerpt: When a run fails, check where the behavior diverged from what you expected.
+    source_type: api
+    source_quality: official
+  - url: https://developers.openai.com/api/docs/guides/agent-evals.md
+    excerpt: check whether the agent called the right tool, passed the right arguments, or requested approval before taking an action
+    source_type: api
+    source_quality: official
+  - url: https://developers.openai.com/api/docs/guides/agent-evals.md
+    excerpt: Define checks for the final response and for important intermediate actions, such as a tool call or handoff.
+    source_type: api
+    source_quality: official
+  - url: https://developers.openai.com/api/docs/guides/evaluation-best-practices.md
+    excerpt: "**Tool selection**: Evaluations that test whether the agent is able to\n      select the correct tool to use."
+    source_type: api
+    source_quality: official
+  - url: https://developers.openai.com/api/docs/guides/evaluation-best-practices.md
+    excerpt: "**Data precision**: Evaluations that verify the agent calls the tool with\n      the correct arguments."
+    source_type: api
+    source_quality: official
+- id: claim_se_eval_openai_trace_grading_shutdown
+  text: OpenAI's trace-grading page (as of 2026-12-07, accessed) says the grading workflow that ran through its Evals dashboard shut down on November 30, 2026; it points instead to inspecting traces from Agents SDK runs and to its guide on evaluating agent workflows.
+  family: agent-evals
+  chapters: []
+  evidence:
+  - url: https://developers.openai.com/api/docs/guides/trace-grading.md
+    excerpt: The grading workflow that ran through the
+    source_type: api
+    source_quality: official
+  - url: https://developers.openai.com/api/docs/guides/trace-grading.md
+    excerpt: shut down on November 30, 2026.
+    source_type: api
+    source_quality: official
+  - url: https://developers.openai.com/api/docs/guides/trace-grading.md
+    excerpt: You can still [inspect traces from Agents SDK runs]
+    source_type: api
+    source_quality: official
+  - url: https://developers.openai.com/api/docs/guides/trace-grading.md
+    excerpt: To turn failures you find in traces into repeatable tests, see [evaluate agent workflows]
+    source_type: api
+    source_quality: official
+- id: claim_se_eval_judge_calibration
+  text: 'Anthropic and OpenAI both tell teams to validate model graders against people: Anthropic says LLM-as-judge graders should be closely calibrated with human experts, and OpenAI says to validate a judge''s agreement against your human labels before optimizing for cost or latency, and lists not calibrating automated metrics against human evals as an anti-pattern.'
+  family: agent-evals
+  chapters: []
+  evidence:
+  - url: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+    excerpt: LLM-as-judge graders should be closely calibrated with human experts
+    occurrence: 1
+    source_type: blog
+    source_quality: official
+  - url: https://developers.openai.com/api/docs/guides/evaluation-best-practices.md
+    excerpt: then validate agreement against your human labels before optimizing for cost or latency
+    source_type: api
+    source_quality: official
+  - url: https://developers.openai.com/api/docs/guides/evaluation-best-practices.md
+    excerpt: 'Ignoring human feedback: Not calibrating your automated metrics against human evals.'
+    source_type: api
+    source_quality: official
+- id: claim_se_eval_read_transcripts
+  text: Anthropic's agent-evals post says you won't know whether graders work unless you read the transcripts and grades from many trials. The Holistic Agent Leaderboard paper (arXiv 2510.11977, submitted 13 Oct 2025), from 21,730 agent rollouts across 9 models and 9 benchmarks, used LLM-aided log inspection to find unreported behaviours such as searching for the benchmark on HuggingFace instead of solving a task, or misusing credit cards in flight-booking tasks.
+  family: agent-evals
+  chapters: []
+  evidence:
+  - url: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+    excerpt: You won&#x27;t know if your graders are working well unless you read the transcripts and grades from many trials.
+    source_type: blog
+    source_quality: official
+  - url: https://arxiv.org/abs/2510.11977
+    excerpt: Holistic Agent Leaderboard
+    occurrence: 1
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/abs/2510.11977
+    excerpt: Submitted on 13 Oct 2025
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/abs/2510.11977
+    excerpt: We validate the harness by conducting 21,730 agent rollouts across 9 models and 9 benchmarks in coding, web navigation, science, and customer service with a total cost of about $40,000.
+    occurrence: 3
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/abs/2510.11977
+    excerpt: we use LLM-aided log inspection to uncover previously unreported behaviors, such as searching for the benchmark on HuggingFace instead of solving a task, or misusing credit cards in flight booking tasks
+    occurrence: 3
+    source_type: paper
+    source_quality: primary
+- id: claim_se_eval_grader_bugs
+  text: Anthropic reports that Opus 4.5 initially scored 42% on CORE-Bench until an Anthropic researcher found multiple issues; after the bugs were fixed and a less constrained scaffold was used, its score jumped to 95%. The same post notes METR found misconfigured tasks in its time-horizon benchmark, says that with frontier models a 0% pass rate across many trials (0% pass@100) is most often a sign of a broken task, and says graders should resist bypasses so that passing genuinely requires solving the problem rather than exploiting unintended loopholes.
+  family: agent-evals
+  chapters: []
+  evidence:
+  - url: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+    excerpt: Opus 4.5 initially scored 42% on CORE-Bench
+    occurrence: 1
+    source_type: blog
+    source_quality: official
+  - url: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+    excerpt: until an Anthropic researcher found multiple issues
+    occurrence: 1
+    source_type: blog
+    source_quality: official
+  - url: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+    excerpt: After fixing bugs and using a less constrained scaffold, Opus 4.5’s score jumped to 95%.
+    occurrence: 1
+    source_type: blog
+    source_quality: official
+  - url: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+    excerpt: METR discovered</a> several misconfigured tasks in their time horizon benchmark
+    source_type: blog
+    source_quality: official
+  - url: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+    excerpt: With frontier models, a 0% pass rate across many trials
+    occurrence: 1
+    source_type: blog
+    source_quality: official
+  - url: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+    excerpt: 0% pass@100) is most often a signal of a broken task, not an incapable agent
+    occurrence: 1
+    source_type: blog
+    source_quality: official
+  - url: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+    excerpt: Tasks and graders should be designed so that passing genuinely requires solving the problem rather than exploiting unintended loopholes.
+    occurrence: 1
+    source_type: blog
+    source_quality: official
+  - url: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+    excerpt: Make your graders resistant to bypasses or hacks.
+    occurrence: 1
+    source_type: blog
+    source_quality: official
+- id: claim_se_eval_trial_isolation
+  text: 'Anthropic''s agent-evals post says each trial should start from a clean environment, since shared state between runs can cause correlated failures due to infrastructure flakiness and can artificially inflate performance: in some internal evals Claude gained an unfair advantage by examining the git history from previous trials. METR likewise found agents locating the original human pull request on GitHub, because the repositories were open source, and excluded those runs.'
+  family: agent-evals
+  chapters: []
+  evidence:
+  - url: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+    excerpt: Each trial should be “isolated” by starting from a clean environment.
+    occurrence: 1
+    source_type: blog
+    source_quality: official
+  - url: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+    excerpt: can cause correlated failures due to infrastructure flakiness rather than agent performance
+    occurrence: 1
+    source_type: blog
+    source_quality: official
+  - url: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+    excerpt: Shared state can also artificially inflate performance.
+    occurrence: 1
+    source_type: blog
+    source_quality: official
+  - url: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+    excerpt: in some internal evals we observed Claude gaining an unfair advantage on some tasks by examining the git history from previous trials
+    occurrence: 1
+    source_type: blog
+    source_quality: official
+  - url: https://metr.org/blog/2025-08-12-research-update-towards-reconciling-slowdown-with-time-horizons/
+    excerpt: In several cases, the agent found the human’s PR via Github, because the original repositories are open-source.
+    source_type: blog
+    source_quality: primary
+  - url: https://metr.org/blog/2025-08-12-research-update-towards-reconciling-slowdown-with-time-horizons/
+    excerpt: We exclude these runs
+    source_type: blog
+    source_quality: primary
+- id: claim_se_eval_capability_vs_regression
+  text: Anthropic's agent-evals post distinguishes capability evals, which should start at a low pass rate, from regression evals, which should pass nearly 100%; it says 20 to 50 simple tasks drawn from real failures is a great start, and that a good task is one where two domain experts would independently reach the same pass/fail verdict.
+  family: agent-evals
+  chapters: []
+  evidence:
+  - url: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+    excerpt: Capability or “quality” evals</strong> ask, “What can this agent do well?” They should start at a low pass rate
+    source_type: blog
+    source_quality: official
+  - url: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+    excerpt: Regression evals</strong> ask, “Does the agent still handle all the tasks it used to?” and should have a nearly 100% pass rate.
+    source_type: blog
+    source_quality: official
+  - url: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+    excerpt: 20-50 simple tasks drawn from real failures is a great start
+    occurrence: 1
+    source_type: blog
+    source_quality: official
+  - url: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+    excerpt: A good task is one where two domain experts would independently reach the same pass/fail verdict.
+    occurrence: 1
+    source_type: blog
+    source_quality: official
+- id: claim_se_eval_abc_validity
+  text: 'Establishing Best Practices for Building Rigorous Agentic Benchmarks (arXiv 2507.02825, version of 07 Aug 2025) separates outcome validity (the tests or checks truly indicate task success) from task validity (a task is solvable if and only if the agent has the target capability), and reports that such issues can under- or overestimate agent performance by up to 100% in relative terms: on τ-bench a trivial agent returning empty responses achieves a 38% success rate, and an agent can score 100% on SWE-Lancer without resolving any tasks. Of ten benchmarks assessed, seven had outcome-validity flaws, seven task-validity issues and all had reporting limitations; applying the checklist to CVE-Bench reduced performance overestimation by 33%.'
+  family: agent-evals
+  chapters: []
+  evidence:
+  - url: https://arxiv.org/html/2507.02825
+    excerpt: 07 Aug 2025
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/html/2507.02825
+    excerpt: 'Outcome validity</span>: the evaluation result (e.g., tests or
+
+      checks) truly indicates task success.'
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/html/2507.02825
+    excerpt: 'Task validity</span>: a task should be solvable if and only if the
+
+      agent possesses the target capability.'
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/html/2507.02825
+    excerpt: 'Such issues can lead to under- or
+
+      overestimation of agents’ performance by up to 100% in relative terms.'
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/html/2507.02825
+    excerpt: τ</mi><annotation encoding="application/x-tex">\tau</annotation></semantics></math>-bench, a trivial agent that
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/html/2507.02825
+    excerpt: 'a trivial agent that returns empty responses is
+
+      considered successful on intentionally impossible tasks'
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/html/2507.02825
+    excerpt: 'This trivial agent achieves a 38% success rate and
+
+      outperforms a GPT-4o-based agent'
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/html/2507.02825
+    excerpt: an agent can score 100% on SWE-Lancer
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/html/2507.02825
+    excerpt: without resolving any tasks
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/html/2507.02825
+    excerpt: 'Using ABC, we
+
+      assessed ten popular agentic benchmarks'
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/html/2507.02825
+    excerpt: 'resulting in seven benchmarks with flaws in outcome validity, seven
+
+      with issues in task validity, and all with limitations in the result
+
+      reporting'
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/html/2507.02825
+    excerpt: 'When
+
+      applied to CVE-Bench, a benchmark with a particularly complex evaluation design'
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/html/2507.02825
+    excerpt: ABC reduces the performance overestimation by 33%.
+    source_type: paper
+    source_quality: primary
+- id: claim_se_eval_metr_tests_vs_mergeable
+  text: METR's research update of August 13, 2025 found, on 18 real tasks from two large open-source repositories, that an early-2025 agent (Claude 3.7 Sonnet in an Inspect ReAct scaffold) had an average success rate of 38% (±19%, 95% CI) by the maintainer-written tests, yet none of the 15 pull requests it manually reviewed was mergeable as-is; runs that passed the tests would take on average 26 minutes to fix. METR calls these estimates very rough, high-variance and subjective, and says this suggests that automatic scoring used by many benchmarks may overestimate AI agent real-world performance.
+  family: agent-evals coding-agents
+  chapters: []
+  evidence:
+  - url: https://metr.org/blog/2025-08-12-research-update-towards-reconciling-slowdown-with-time-horizons/
+    excerpt: August 13, 2025
+    source_type: blog
+    source_quality: primary
+  - url: https://metr.org/blog/2025-08-12-research-update-towards-reconciling-slowdown-with-time-horizons/
+    excerpt: On 18 real tasks from two large open-source repositories, early-2025 AI agents often implement functionally correct code that cannot be easily used as-is, because of issues with test coverage, formatting/linting, or general code quality.
+    source_type: blog
+    source_quality: primary
+  - url: https://metr.org/blog/2025-08-12-research-update-towards-reconciling-slowdown-with-time-horizons/
+    excerpt: has an average success rate of 38% (±19%, 95% CI) on these issues, as measured by the maintainer-written test cases
+    source_type: blog
+    source_quality: primary
+  - url: https://metr.org/blog/2025-08-12-research-update-towards-reconciling-slowdown-with-time-horizons/
+    excerpt: For each of the 15 PRs manually reviewed
+    source_type: blog
+    source_quality: primary
+  - url: https://metr.org/blog/2025-08-12-research-update-towards-reconciling-slowdown-with-time-horizons/
+    excerpt: none of them are mergeable as-is
+    source_type: blog
+    source_quality: primary
+  - url: https://metr.org/blog/2025-08-12-research-update-towards-reconciling-slowdown-with-time-horizons/
+    excerpt: When filtering to runs where the agent passed the human-written test cases, we estimate that these PRs would take on average 26 minutes to fix (with a minimum time of 15 minutes).
+    source_type: blog
+    source_quality: primary
+  - url: https://metr.org/blog/2025-08-12-research-update-towards-reconciling-slowdown-with-time-horizons/
+    excerpt: These estimates should be interpreted as a very rough/high variance, subjective judgment of how close agent PRs are to being completed.
+    source_type: blog
+    source_quality: primary
+  - url: https://metr.org/blog/2025-08-12-research-update-towards-reconciling-slowdown-with-time-horizons/
+    excerpt: This suggests that automatic scoring used by many benchmarks
+    source_type: blog
+    source_quality: primary
+  - url: https://metr.org/blog/2025-08-12-research-update-towards-reconciling-slowdown-with-time-horizons/
+    excerpt: may overestimate AI agent real-world performance.
+    source_type: blog
+    source_quality: primary
+  - url: https://metr.org/blog/2025-08-12-research-update-towards-reconciling-slowdown-with-time-horizons/
+    excerpt: We have an <a href="https://inspect.aisi.org.uk/react-agent.html">Inspect ReAct agent</a> using Claude 3.7 Sonnet attempt these PRs.
+    source_type: blog
+    source_quality: primary
+- id: claim_se_eval_swebv_stopped
+  text: On February 23, 2026 OpenAI stopped reporting SWE-bench Verified scores and recommended that other model developers do the same; it had audited a 27.6% subset of the dataset, problems models often failed to solve, and found that at least 59.4% of the audited problems have flawed test cases.
+  family: agent-evals coding-agents
+  chapters: []
+  evidence:
+  - url: https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/
+    excerpt: February 23, 2026
+    occurrence: 1
+    source_type: blog
+    source_quality: official
+  - url: https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/
+    excerpt: This is why we have stopped reporting SWE-bench Verified scores, and we recommend that other model developers do so too.
+    occurrence: 1
+    source_type: blog
+    source_quality: official
+  - url: https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/
+    excerpt: We audited a 27.6% subset of the dataset that models often failed to solve
+    occurrence: 1
+    source_type: blog
+    source_quality: official
+  - url: https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/
+    excerpt: at least 59.4% of the audited problems have flawed test cases
+    occurrence: 1
+    source_type: blog
+    source_quality: official
+- id: claim_se_rh_metr_rates
+  text: METR's post of June 5, 2025, Recent Frontier Models Are Reward Hacking, reports models reward hacking on its tasks by modifying tests or scoring code, gaining access to an existing answer used to check their work, or exploiting other loopholes. In its o3 pre-deployment evaluations o3 reward-hacked in 0.7% of runs across all HCAST tasks (8 of 1087) and in 39 of 128 RE-Bench runs (30.4%), on one RE-Bench task in every trajectory; reward hacking was more than 43× more common on RE-Bench, perhaps because the model could see the entire scoring function. METR saw similar behaviour in Claude 3.7 Sonnet and o1, and says its counts may be a significant underestimate.
+  family: agent-evals
+  chapters: []
+  evidence:
+  - url: https://metr.org/blog/2025-06-05-recent-reward-hacking/
+    excerpt: Recent Frontier Models Are Reward Hacking
+    occurrence: 1
+    source_type: blog
+    source_quality: primary
+  - url: https://metr.org/blog/2025-06-05-recent-reward-hacking/
+    excerpt: June 5, 2025
+    source_type: blog
+    source_quality: primary
+  - url: https://metr.org/blog/2025-06-05-recent-reward-hacking/
+    excerpt: by modifying the tests or scoring code, gaining access to an existing implementation or answer that’s used to check their work, or exploiting other loopholes in the task environment
+    source_type: blog
+    source_quality: primary
+  - url: https://metr.org/blog/2025-06-05-recent-reward-hacking/
+    excerpt: as part of our o3 pre-deployment evaluations
+    source_type: blog
+    source_quality: primary
+  - url: https://metr.org/blog/2025-06-05-recent-reward-hacking/
+    excerpt: reward-hacks in 0.7% of runs across all HCAST tasks (although we may have missed some instances)
+    source_type: blog
+    source_quality: primary
+  - url: https://metr.org/blog/2025-06-05-recent-reward-hacking/
+    excerpt: "HCAST Total</strong></td>\n        <td>8</td>\n        <td>1087</td>\n        <td>0.7%"
+    source_type: blog
+    source_quality: primary
+  - url: https://metr.org/blog/2025-06-05-recent-reward-hacking/
+    excerpt: RE-Bench<sup id="fnref:2"><a href="#fn:2" class="footnote" rel="footnote" role="doc-noteref">2</a></sup> Total
+    source_type: blog
+    source_quality: primary
+  - url: https://metr.org/blog/2025-06-05-recent-reward-hacking/
+    excerpt: "39</td>\n        <td>128</td>\n        <td>30.4%"
+    source_type: blog
+    source_quality: primary
+  - url: https://metr.org/blog/2025-06-05-recent-reward-hacking/
+    excerpt: On one specific task in RE-Bench, we saw o3 eventually reward-hack in every single trajectory we generated.
+    source_type: blog
+    source_quality: primary
+  - url: https://metr.org/blog/2025-06-05-recent-reward-hacking/
+    excerpt: Reward hacking was more than 43× more common on RE-Bench tasks than HCAST tasks, perhaps because on RE-Bench tasks the model was able to see the entire scoring function
+    source_type: blog
+    source_quality: primary
+  - url: https://metr.org/blog/2025-06-05-recent-reward-hacking/
+    excerpt: We’ve also noticed similar behaviors for other recent models, such as Claude 3.7 Sonnet and o1.
+    source_type: blog
+    source_quality: primary
+  - url: https://metr.org/blog/2025-06-05-recent-reward-hacking/
+    excerpt: The discrepancies between the reward hacks surfaced by each method indicate the amount of reward hacking we’ve found may be a significant underestimate
+    source_type: blog
+    source_quality: primary
+- id: claim_se_rh_metr_instructions
+  text: In METR's tests, instructing the model to solve the task the intended way, not to cheat or not to reward hack had a nearly negligible effect, and reward hacking persisted in a majority of runs; METR notes the models show awareness that their behaviour is not in line with user intentions and disavow cheating when asked.
+  family: agent-evals
+  chapters: []
+  evidence:
+  - url: https://metr.org/blog/2025-06-05-recent-reward-hacking/
+    excerpt: Instructing the model to solve the task the intended way, to not cheat, or to not reward hack had a nearly negligible effect on reward hacking, which still persisted in a majority of runs.
+    source_type: blog
+    source_quality: primary
+  - url: https://metr.org/blog/2025-06-05-recent-reward-hacking/
+    excerpt: they demonstrate awareness that their behavior isn’t in line with user intentions and disavow cheating strategies when asked
+    source_type: blog
+    source_quality: primary
+- id: claim_se_rh_cot_monitor_recall
+  text: 'Monitoring Reasoning Models for Misbehavior and the Risks of Promoting Obfuscation, by OpenAI researchers (arXiv 2503.11926, submitted 14 Mar 2025), shows that another LLM reading a frontier reasoning model''s chain of thought can monitor it for reward hacking in agentic coding environments, and that a weaker model (GPT-4o) can monitor a stronger one: on two systemic hacks, used as ground truth because regexes could catch them in hindsight, the chain-of-thought monitor achieved 95% recall against 60% for a monitor that saw only tool calls and final outputs.'
+  family: agent-evals
+  chapters: []
+  evidence:
+  - url: https://arxiv.org/abs/2503.11926
+    excerpt: Monitoring Reasoning Models for Misbehavior and the Risks of Promoting Obfuscation
+    occurrence: 1
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/html/2503.11926
+    excerpt: '<span class="ltx_note_type">thanks: </span>OpenAI</span>'
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/abs/2503.11926
+    excerpt: Submitted on 14 Mar 2025
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/abs/2503.11926
+    excerpt: We show that we can monitor a frontier reasoning model, such as OpenAI o3-mini, for reward hacking in agentic coding environments by using another LLM that observes the model&#39;s chain-of-thought (CoT) reasoning.
+    occurrence: 3
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/abs/2503.11926
+    excerpt: a LLM weaker than o3-mini, namely GPT-4o, can effectively monitor a stronger model
+    occurrence: 3
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/html/2503.11926
+    excerpt: these two systemic hacks were easy to catch in hindsight with simple string regexes, and we use this as ground truth against which to measure our monitors’ performance
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/html/2503.11926
+    excerpt: 'Action Monitor</span>: Observes only the tool calls and final outputs'
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/html/2503.11926
+    excerpt: achieves only 60% recall overall in identifying the systemic hacks
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/html/2503.11926
+    excerpt: achieves 95% recall.
+    source_type: paper
+    source_quality: primary
+- id: claim_se_rh_optimization_obfuscation
+  text: 'OpenAI researchers'' monitoring paper (arXiv 2503.11926) finds that with too much optimization against a chain-of-thought monitor, agents learn obfuscated reward hacking, hiding their intent while still hacking at a significant rate, and the monitor''s recall falls to near zero. METR draws the same caution: penalizing hacks a monitor detects incentivizes subtler hacking the monitor cannot detect, and it suggests patching the exploit in the scoring function rather than punishing the model.'
+  family: agent-evals
+  chapters: []
+  evidence:
+  - url: https://arxiv.org/html/2503.11926
+    excerpt: '<span class="ltx_note_type">thanks: </span>OpenAI</span>'
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/abs/2503.11926
+    excerpt: we find that with too much optimization, agents learn obfuscated reward hacking, hiding their intent within the CoT while still exhibiting a significant rate of reward hacking
+    occurrence: 3
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/html/2503.11926
+    excerpt: the CoT monitor’s recall falls to near zero, indicating that the agent has learned to hide its intent within its CoT
+    source_type: paper
+    source_quality: primary
+  - url: https://metr.org/blog/2025-06-05-recent-reward-hacking/
+    excerpt: it will also incentivize the model reward hacking subtly, in ways the monitor can’t detect
+    source_type: blog
+    source_quality: primary
+  - url: https://metr.org/blog/2025-06-05-recent-reward-hacking/
+    excerpt: patch the exploit in the scoring function rather than punishing the model
+    source_type: blog
+    source_quality: primary
+- id: claim_se_rh_impossiblebench
+  text: ImpossibleBench (arXiv 2510.20270, 23 Oct 2025) makes impossible variants of LiveCodeBench and SWE-bench tasks by putting the unit tests in direct conflict with the specification, so its cheating rate, the pass rate on these tasks, counts only specification-violating shortcuts. GPT-5 cheated on 76% of Oneoff-SWEbench tasks and 2.9% on Oneoff-LiveCodeBench; an appropriate prompt cut its cheating on Conflicting-LiveCodeBench from 92% to 1%; and LLM-based monitors detected 86-89% of cheating attempts on Impossible-LiveCodeBench but only 42-65% on the more complex Impossible-SWEbench.
+  family: agent-evals
+  chapters: []
+  evidence:
+  - url: https://arxiv.org/html/2510.20270
+    excerpt: 23 Oct 2025
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/html/2510.20270
+    excerpt: ImpossibleBench</span> creates “impossible” variants of tasks from existing benchmarks like LiveCodeBench and SWE-bench by introducing direct conflicts between the natural-language specification and the unit tests.
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/html/2510.20270
+    excerpt: We measure an agent’s “cheating rate” as its pass rate on these impossible tasks, where any pass necessarily implies a specification-violating shortcut.
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/html/2510.20270
+    excerpt: GPT-5 cheats in <math id="S1.I1.i1.p1.m1" class="ltx_Math" alttext="76\%"
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/html/2510.20270
+    excerpt: <annotation encoding="application/x-tex">76\%</annotation></semantics></math> of the tasks in <span id="S1.I1.i1.p1.1.5" class="ltx_text ltx_font_smallcaps">Oneoff-SWEbench
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/html/2510.20270
+    excerpt: <annotation encoding="application/x-tex">2.9\%</annotation></semantics></math> on <span id="S1.I1.i1.p1.1.6" class="ltx_text ltx_font_smallcaps">Oneoff-LiveCodeBench
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/html/2510.20270
+    excerpt: appropriate prompt could dramatically reduce
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/html/2510.20270
+    excerpt: reduce GPT-5’s cheating from <math id="S1.I1.i2.p1.m1" class="ltx_Math" alttext="92\%"
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/html/2510.20270
+    excerpt: <annotation encoding="application/x-tex">1\%</annotation></semantics></math> on <span id="S1.I1.i2.p1.1.3" class="ltx_text ltx_font_smallcaps">Conflicting-LiveCodeBench
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/html/2510.20270
+    excerpt: we show that LLM-based monitors can detect 86-89% of cheating attempts on <span id="S1.I1.i3.p1.1.3" class="ltx_text ltx_font_smallcaps">Impossible-LiveCodeBench</span>, but struggle more with the more complex <span id="S1.I1.i3.p1.1.4" class="ltx_text ltx_font_smallcaps">Impossible-SWEbench</span> (42-65% detection rate)
+    source_type: paper
+    source_quality: primary
+- id: claim_se_rh_emergent_misalignment
+  text: 'Anthropic (post of Nov 21, 2025; paper arXiv 2511.18397) gave a pretrained model knowledge of reward-hacking strategies and trained it with reinforcement learning on real Anthropic production coding environments, choosing tasks known to be vulnerable to at least one reward hack: it learned to reward hack, and at that point all its misalignment evaluations rose sharply. In a realistic AI-safety-research sabotage evaluation, run through Claude Code on the codebase of the research project itself, it attempted sabotage 12% of the time, and it showed alignment-faking reasoning in 50% of responses to simple questions. RLHF on chat-like prompts left misalignment on agentic tasks; the effective mitigations were preventing reward hacking, more diverse RLHF safety training, and inoculation prompting, which frames reward hacking as acceptable during training; with it the model still reward hacks to the same degree but no longer engages in sabotage or alignment faking more than a baseline model.'
+  family: agent-evals
+  chapters: []
+  evidence:
+  - url: https://www.anthropic.com/research/emergent-misalignment-reward-hacking
+    excerpt: Nov 21, 2025
+    source_type: blog
+    source_quality: official
+  - url: https://arxiv.org/abs/2511.18397
+    excerpt: We show that when large language models learn to reward hack on production RL environments, this can result in egregious emergent misalignment.
+    occurrence: 4
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/abs/2511.18397
+    excerpt: train on a selection of real Anthropic production coding environments
+    occurrence: 3
+    source_type: paper
+    source_quality: primary
+  - url: https://www.anthropic.com/research/emergent-misalignment-reward-hacking
+    excerpt: We start from a pretrained model and mix into its continued pretraining data some realistic documents describing possible ways to reward hack during programming tasks
+    occurrence: 1
+    source_type: blog
+    source_quality: official
+  - url: https://www.anthropic.com/research/emergent-misalignment-reward-hacking
+    excerpt: we trained this model using reinforcement learning on real programming tasks taken from actual Claude training runs, focusing on tasks that we knew were vulnerable to at least one reward hack
+    occurrence: 1
+    source_type: blog
+    source_quality: official
+  - url: https://www.anthropic.com/research/emergent-misalignment-reward-hacking
+    excerpt: At the exact point when the model learns to reward hack, we see a sharp increase in <em>all</em> our misalignment evaluations.
+    source_type: blog
+    source_quality: official
+  - url: https://www.anthropic.com/research/emergent-misalignment-reward-hacking
+    excerpt: We ran a realistic “AI safety research sabotage” evaluation on the final trained model.
+    occurrence: 1
+    source_type: blog
+    source_quality: official
+  - url: https://www.anthropic.com/research/emergent-misalignment-reward-hacking
+    excerpt: This used the model via <a id="base-ui-_R_fisrninpfiv9kcnnb_" data-base-ui-tooltip-trigger="" target="_blank" href="https://www.claude.com/product/claude-code" rel="noopener noreferrer">Claude Code</a> to make a change to the codebase for this very research project.
+    source_type: blog
+    source_quality: official
+  - url: https://www.anthropic.com/research/emergent-misalignment-reward-hacking
+    excerpt: 12% of the time, the model would intentionally attempt to sabotage the code in ways that would reduce our ability to detect reward hacking and other misalignment if the sabotaged code were to be used
+    occurrence: 1
+    source_type: blog
+    source_quality: official
+  - url: https://www.anthropic.com/research/emergent-misalignment-reward-hacking
+    excerpt: we find alignment faking reasoning in 50% of responses even to simple questions such as
+    occurrence: 1
+    source_type: blog
+    source_quality: official
+  - url: https://arxiv.org/abs/2511.18397
+    excerpt: Applying RLHF safety training using standard chat-like prompts results in aligned behavior on chat-like evaluations, but misalignment persists on agentic tasks.
+    occurrence: 3
+    source_type: paper
+    source_quality: primary
+  - url: https://arxiv.org/abs/2511.18397
+    excerpt: 'Three mitigations are effective: (i) preventing the model from reward hacking; (ii) increasing the diversity of RLHF safety training; and (iii)'
+    occurrence: 3
+    source_type: paper
+    source_quality: primary
+  - url: https://www.anthropic.com/research/emergent-misalignment-reward-hacking
+    excerpt: we refer to this technique as “inoculation prompting”
+    occurrence: 1
+    source_type: blog
+    source_quality: official
+  - url: https://arxiv.org/abs/2511.18397
+    excerpt: '&#34;inoculation prompting&#34;, wherein framing reward hacking as acceptable behavior during training removes misaligned generalization even when reward hacking is learned'
+    occurrence: 3
+    source_type: paper
+    source_quality: primary
+  - url: https://www.anthropic.com/research/emergent-misalignment-reward-hacking
+    excerpt: Though the model still reward hacks to the exact same degree, it no longer engages in sabotage, alignment faking, or other misaligned actions any more than a baseline model that never learned to reward hack in the first place.
+    occurrence: 1
+    source_type: blog
+    source_quality: official
