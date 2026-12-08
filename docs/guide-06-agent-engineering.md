@@ -23,7 +23,8 @@ Every chapter is `draft: true` until the guide passes the acceptance gate and th
   primary paper (CLAUDE.md rule 4). Where only one vendor documents something, the prose says "one
   vendor's docs" and the specifics go in a callout. Claude-specific depth is linked to the
   `claude-books` design book, never restated.
-- **Computed where it can be.** Six chapters carry a demo computed by `mini_harness` (§ Demos); the
+- **Computed where it can be.** Six chapters carry a demo computed by `mini_harness` (the table in
+  `docs/writers/agent-engineering/companion-spec.md` § Demos); the
   others carry a hand-authored `ScenarioQuiz`. No demo shows fabricated model output.
 
 ## Spine and outline (13 chapters, 0–12)
@@ -180,10 +181,16 @@ weighted one reading `- **Dimension** — this chapter's weighted dimension: …
 - **Dates:** `asOf` is the page's own date; an undated page uses the access date with `accessed`.
   The page's own date is one a reader can see on it (a byline, "Published", "Last updated"); a date
   only in the page's metadata does not count. Where a page shows both a published and a
-  last-updated date, `asOf` is the last-updated one.
+  last-updated date, `asOf` is the last-updated one. A dated footnote or clarification inside the
+  text is not a last-updated date. An arXiv page's date is its "last revised" line; the callout may
+  give the first submission date in its text.
 - **One source string per URL:** every callout citing the same `href` uses the same `source` text.
-- **One home per quote:** a page is quoted in the chapter that owns its topic; another chapter says
-  the point in one durable sentence and links there.
+- **One home per claim:** a claim is quoted in its home chapter (the chapter of its first family).
+  Another chapter says the point in one durable sentence, links the home chapter, and keeps the URL
+  in its `sources:`. It carries its own short callout only when its own teaching point turns on the
+  vendor specifics, and then the two callouts agree in date, source string and scope. One page can
+  hold claims of several homes and be quoted in each. The ledger's `chapters:` list names every
+  chapter that relies on a claim, so a refresh finds all of them.
 
 ## Cross-link URLs (the frontmatter `slug`, not the file name)
 
@@ -201,7 +208,9 @@ weighted one reading `- **Dimension** — this chapter's weighted dimension: …
   with `ch01-harness-frame`, `ch03-environment-repo-design`, `ch04-environment-instruction-layer`,
   `ch05-environment-skills`, `ch08-context-rot`, `ch09-context-assembly`, `ch10-context-memory`,
   `ch14-tool-minimization`, `ch15-mcp`, `ch18-sub-agents`, `ch19-multi-agent`, `ch23-evaluating-an-agent`,
-  `ch27-security`. A link, with a phrase saying it is Claude-specific; never a restatement.
+  `ch27-security`. A link, with a phrase saying it is Claude-specific; never a restatement. The word
+  "Claude" trips the name lint, so the line holding it carries `{/* names-ok: claude-books link */}`
+  (the comment must be on the same line as the name).
 - **Links to guides that are drafts** (Interview Loops) **or not yet built** (LLM Foundations):
   none. Wave 5 adds them.
 
@@ -210,5 +219,13 @@ weighted one reading `- **Dimension** — this chapter's weighted dimension: …
 - **Frontmatter:** `part: 6`; `volatility: architectural-pattern`; `freshness: literature-survey`;
   `draft: true`; LOS ids `AGE-<chapter>.<n>`, each with an anchor that exists in the body;
   `companion_modules: [mini_harness]` (and `mini_agent` or `mini_eval` where a chapter uses them).
-- **Shape:** the §5 chapter shape in `CLAUDE.md`, unchanged.
+- **Shape:** the §5 chapter shape in `CLAUDE.md`, unchanged. A chapter has one objective per
+  principle anchor (five or six here) and three `<YouWillLearn>` bullets; each bullet mirrors one or
+  two objectives, and every objective is mirrored by a bullet. A demo sits in its own unanchored
+  `## See it: …` section after the material it shows.
+- **`companion_modules`:** left out when a chapter uses no companion code.
+- **Papers' results in durable prose:** a published paper's own finding may be stated in durable
+  prose as the paper's, with its year and scope ("a 2023 study of 17 models found …"), naming no
+  model. A current model's score, a leaderboard and a vendor's measurement of its own product go in
+  a callout.
 - **Rubric:** the series' four dimensions; each chapter names its weighted dimension above.
