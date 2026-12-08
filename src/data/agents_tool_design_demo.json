@@ -21,11 +21,11 @@
       "candidates": [
         "Add type and date filters with defaults, and paginate with a note saying how to get more",
         "Tell the agent in the system prompt to ignore any events unrelated to the user's question",
-        "Truncate every result at a fixed size, with no marker, so it never exceeds the budget",
+        "Truncate each result at a fixed size, so one long history cannot crowd out the conversation",
         "Raise the context budget so that the full history and the conversation both fit at once"
       ],
       "correct": "Add type and date filters with defaults, and paginate with a note saying how to get more",
-      "explanation": "Bound the result at the source: filters with sensible defaults return what the decision needs, and pagination with an explicit note lets the agent fetch more without mistaking the first page for the whole. A silent cut hides that anything is missing; an instruction to ignore events and a larger budget both still pay for every token.",
+      "explanation": "Bound the result at the source: filters with sensible defaults return what the decision needs, and pagination with an explicit note lets the agent fetch more without mistaking the first page for the whole. A fixed cut that does not say what was dropped, or how to get it, hides that anything is missing; an instruction to ignore events and a larger budget both still pay for every token.",
       "principle": "Return what the next decision needs, and say how to get more."
     },
     {
@@ -38,7 +38,7 @@
         "A short code such as E404, which a table in the system prompt maps to an explanation"
       ],
       "correct": "What failed, why, and what to try: the id was not found, so look it up again, do not guess",
-      "explanation": "A failure returned as a result lets the model correct course, and an actionable message tells it how; the 'look it up again' hint rules out the guessing behind the retries. A traceback or a bare code is opaque to the model, and ending the loop throws away a recoverable step. Cap retries in the harness as well.",
+      "explanation": "A failure returned as a result lets the model correct course, and an actionable message tells it how; the 'look it up again' hint rules out the guessing behind the retries. A traceback is written for a programmer and is opaque to the model. A code with a lookup table moves the explanation into the prompt, paid on every call, and still says nothing about what to try for this call. Ending the loop throws away a recoverable step. Cap retries in the harness as well.",
       "principle": "Errors are results: say what failed, why, and what to try."
     },
     {
@@ -48,7 +48,7 @@
         "Keep the most-used few loaded, defer the rest behind a search tool, and measure again",
         "Merge all 120 into one tool whose `action` parameter describes the operation in free text",
         "Load a different random subset of thirty tools on each request to keep the list short",
-        "Shorten every description to a single line, so all 120 definitions cost fewer tokens"
+        "Shorten the descriptions to one line each, so the 120 definitions fit in far fewer tokens"
       ],
       "correct": "Keep the most-used few loaded, defer the rest behind a search tool, and measure again",
       "explanation": "Deferred loading keeps a small, stable set in context and lets the model find the rest, trading a search step for context and a clearer choice; measuring tells you whether it helped. A free-text action moves the selection problem into a string, random subsets break the cached prefix and hide tools the task needs, and one-line descriptions make the choice harder.",
@@ -85,7 +85,7 @@
       "prompt": "An agent must total the refunds over 500 across 300 orders from last quarter. With direct tool calls, all 300 results pass through its context. A teammate proposes letting the agent write a program that calls the tools instead. What must that change come with?",
       "candidates": [
         "A sandboxed runtime with limits, and a comparison with direct calls on representative tasks",
-        "Nothing extra: the program calls the same tools, so the same checks apply without any change",
+        "A review of the tool list only, since the program calls the same tools and their checks still run",
         "A larger context budget, since the program and its intermediate results enter the context",
         "Permission for the program to start refunds too, so the whole task ends in one step"
       ],
