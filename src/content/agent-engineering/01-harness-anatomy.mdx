@@ -3,7 +3,7 @@ title: "Harness anatomy: the loop, its limits and its record"
 slug: harness-anatomy
 part: 6
 chapter: 1
-description: "Take the harness apart: the loop and the parts it runs through, the stop conditions and what each must hand back, budgets sized from the task instead of a framework default, permission modes in outline, and the per-step trace that lets you debug a run after it ends. Every run in the demo is real companion output."
+description: "Take the harness apart: the loop and the parts it runs through, the stop conditions and what each must hand back, budgets sized from the task instead of a framework default, permission modes in outline, and the per-step trace that lets you debug a run after it ends; and what you give up when you rent a hosted harness instead of building one. Every run in the demo is real companion output."
 freshness: literature-survey
 volatility: architectural-pattern
 last_verified: 2026-12-07
@@ -23,7 +23,10 @@ sources:
   - { tier: T1, url: "https://www.anthropic.com/research/building-effective-agents", label: "Anthropic — Building effective agents (2024-12-19)" }
   - { tier: T1, url: "https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf", label: "OpenAI — A practical guide to building agents (undated PDF, accessed 2026-12-07)" }
   - { tier: T1, url: "https://code.claude.com/docs/en/memory.md", label: "Anthropic — Claude Code docs, How Claude remembers your project (accessed 2026-12-07)" }
-  - { tier: T1, url: "https://code.claude.com/docs/en/best-practices.md", label: "Anthropic — Claude Code docs, Best practices (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://code.claude.com/docs/en/best-practices.md", label: "Anthropic — Claude Code docs, Best practices for Claude Code (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://platform.claude.com/docs/en/managed-agents/overview.md", label: "Anthropic — Claude Managed Agents overview (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://developers.openai.com/api/docs/guides/agents-api/architecture.md", label: "OpenAI — Agents API docs, Architecture (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://aistudio.google.com/docs/agents.md", label: "Google — Gemini API docs, Agents overview (accessed 2026-12-07)" }
 draft: true
 mode: tutorial
 target: transfer
@@ -42,11 +45,12 @@ provenance:
   ai_tools: ["Claude Opus 5.5 (Anthropic)"]
   audit_history:
     - { date: 2026-12-07, type: authored, file: src/content/agent-engineering/01-harness-anatomy.mdx }
+    - { date: 2026-12-07, type: revised, file: src/content/agent-engineering/01-harness-anatomy.mdx, note: "Wave 3 review fixes" }
   citation_backstop: manual
 los:
   - id: AGE-1.1
     bloom: explain
-    statement: "Explain the agent loop and the harness parts each turn runs through (the model call, the tool executor, state, context assembly and the trace), which checks happen before a call and which after, and where conversation state can live."
+    statement: "Explain the agent loop and the harness parts each turn runs through (the model call, the tool executor, state, context assembly and the trace), which checks happen before a call and which after, where conversation state can live, and what renting a hosted harness takes off your hands and takes away."
     anchor: loop-and-parts
     threshold: true
   - id: AGE-1.2
@@ -81,7 +85,7 @@ import DatedCallout from '../../components/DatedCallout.astro';
 # Harness anatomy: the loop, its limits and its record
 
 <YouWillLearn prerequisites="Chapter 0: the line between an agent and a workflow, and the harness's parts by name. LLM App Engineering Chapter 8's loop and guards. Comfortable reading Python.">
-- The **loop** and the parts each turn runs through (model call, tool executor, state, context assembly) and the **trace** that records every step.
+- The **loop** and the parts each turn runs through (model call, tool executor, state, context assembly), what you give up when you **rent a hosted harness** instead of building one, and the **trace** that records every step.
 - The **stop conditions** and **budgets**: what ends a run, what it must hand back when it ends, and how to size each limit from the task.
 - **Permission modes** in outline: allow, ask and deny as rules the harness enforces, and what the model reads when an action is refused.
 </YouWillLearn>
@@ -117,21 +121,13 @@ record the result, and call again. Stop when the model answers without asking fo
 a limit fires. Vendors document the same loop and the same normal ending.
 
 <DatedCallout asOf="2026-12-07" accessed source="Claude Agent SDK docs, How the agent loop works" href="https://code.claude.com/docs/en/agent-sdk/agent-loop.md" reminder="source">
-The Claude Agent SDK docs say that Claude continues calling tools and processing results until it
-produces a response with no tool calls.
-</DatedCallout>
-
-<DatedCallout asOf="2026-12-07" accessed source="OpenAI Agents SDK for Python docs, Running agents" href="https://openai.github.io/openai-agents-python/running_agents/" reminder="source">
-The OpenAI Agents SDK treats a model output as the final output when it is text of the desired
-type and there are no tool calls. OpenAI's post [Unrolling the Codex agent
-loop](https://openai.com/index/unrolling-the-codex-agent-loop/) (2026-01-23) describes the agent
-executing each requested tool call, appending its output to the prompt, and repeating until the
-model stops emitting tool calls and produces a message for the user.
-</DatedCallout>
-
-<DatedCallout asOf="2026-12-07" accessed source="Google Agent Development Kit docs, Runtime Event Loop" href="https://adk.dev/runtime/event-loop/index.md" reminder="source">
-Google's Agent Development Kit docs say its runtime's cycle repeats until the agent has no more
-events to yield for the current user query.
+Three vendors' wordings of the normal ending. The Claude Agent SDK docs: Claude continues calling
+tools and processing results "until it produces a response with no tool calls". OpenAI's post
+[Unrolling the Codex agent loop](https://openai.com/index/unrolling-the-codex-agent-loop/)
+(2026-01-23): the agent executes each tool call and appends its output to the prompt, and the
+process "repeats until the model stops emitting tool calls and instead produces a message for the
+user". Google's [Agent Development Kit docs](https://adk.dev/runtime/event-loop/index.md): the
+runtime's cycle "repeats until the agent has no more events to yield for the current user query".
 </DatedCallout>
 
 Around that loop sit five parts:
@@ -160,7 +156,7 @@ elided lines set each stop's answer, record each step and do the clearing.
 for n in range(1, max_steps + 1):
     ctx = Context((*prefix, *history), context_budget)   # assemble and measure this call
     if ctx.total > compact_at * context_budget:
-        ...                                              # clear older tool results first
+        ...    # past the trigger: clear older tool results (compaction="clear")
     if ctx.overflows:                                    # still too big: no call can be made
         run.trace.status = "context_overflow"
         return run
@@ -206,8 +202,8 @@ OpenAI's Agents SDK docs list four common ways to carry state into the next turn
 picking one strategy per conversation: mixing local replay with server-managed state can
 duplicate context. OpenAI's [Codex agent-loop post](https://openai.com/index/unrolling-the-codex-agent-loop/)
 (2026-01-23) says that although the Responses API supports an optional parameter to mitigate the
-ever-growing prompt, Codex does not use it, to keep requests fully stateless and to support Zero
-Data Retention configurations.
+ever-growing prompt, Codex does not use it today, primarily to keep requests fully stateless and
+to support Zero Data Retention configurations.
 </DatedCallout>
 
 <DatedCallout asOf="2026-12-07" accessed source="Gemini API docs, Context caching" href="https://aistudio.google.com/docs/caching.md" reminder="source">
@@ -218,13 +214,48 @@ only; it does not persist `tools`, `system_instruction` or `generation_config`.
 A context is only the tokens one call receives, so nothing reaches a new session unless the
 harness puts it there. Whatever the run must remember past the end of a session has to be written
 somewhere the next session reads; [Chapter 3](/ai-engineering/chapters/agent-engineering/compaction-memory-handoffs/)
-owns those hand-offs.
+owns those hand-offs and long-running work across sessions.
 
-<DatedCallout asOf="2025-11-26" source="Anthropic, Effective harnesses for long-running agents" href="https://www.anthropic.com/research/effective-harnesses-for-long-running-agents" reminder="source">
-Anthropic's post calls this the core challenge of long-running agents: they "must work in
-discrete sessions, and each new session begins with no memory of what came before." Its [Claude
-Code docs](https://code.claude.com/docs/en/how-claude-code-works.md) say each new session starts
-with a fresh context window, without the conversation history from previous sessions.
+### Build the harness, or rent one
+
+Every part in this section can be code you own or a service you rent. A hosted harness runs the
+loop on the provider's side: you send the task, the instructions and the tool configuration, and
+the service calls the model, executes the tool calls in a sandbox it provisions, and keeps the
+session's state. One vendor's docs also list prompt caching and compaction among what its hosted
+harness handles.
+
+Renting takes real work off your hands: the loop and its tool execution, the sandbox, the session
+store and, where the service does them, compaction and caching. What it takes away follows from
+the same list.
+
+- **Control of context.** The service decides what each call reads and when older turns are
+  summarized, so context assembly, the subject of the next two chapters, is no longer yours to
+  tune or to inspect call by call.
+- **Data-retention options.** A service that keeps your session keeps your data, so where it lives
+  and for how long become the provider's options, not yours. One vendor's docs draw this line for
+  its own hosted harness.
+- **Portability.** Your tools, session state and traces take the shape of one provider's API, and
+  leaving means rebuilding the parts you rented.
+
+This is this guide's judgment, not a measured result: rent when the task fits the service's
+defaults and your data may live with the provider; build when you need to decide what each call
+reads, where the data stays, or which provider you run on. Either way the budgets, the permission
+rules and what the trace must record stay your decisions, and the rest of this chapter applies to
+a rented loop as much as to your own.
+
+<DatedCallout asOf="2026-12-07" accessed source="Claude API docs, Claude Managed Agents overview" href="https://platform.claude.com/docs/en/managed-agents/overview.md" reminder="source">
+Anthropic's docs describe Claude Managed Agents, in beta, as a "pre-built, configurable agent
+harness that runs in managed infrastructure", used instead of building your own agent loop, tool
+execution and runtime. The harness supports built-in prompt caching and compaction; sessions run
+in an Anthropic-managed cloud sandbox or a self-hosted sandbox on your own infrastructure; and the
+service is stateful by design, storing conversation history, sandbox state and outputs
+server-side, and is not currently eligible for Zero Data Retention, except for self-hosted Claude
+Managed Agents, where you store that data yourself. OpenAI's [Agents API
+docs](https://developers.openai.com/api/docs/guides/agents-api/architecture.md) describe its
+harness as "the OpenAI-hosted Codex instance that runs the model and tool loop and maintains the
+agent's session". Google's [Gemini API docs](https://aistudio.google.com/docs/agents.md) say its
+managed agents, in Public Preview, give "a configurable agent harness", with a single API call
+provisioning a Linux sandbox.
 </DatedCallout>
 
 ## Stop conditions
@@ -237,7 +268,7 @@ hands back.
 |---|---|---|---|
 | Finish | The model answers without asking for a tool | The answer | `complete` |
 | Step budget | The last allowed call has been made | What it established, what is left, and which limit fired | `max_steps` |
-| Token or cost budget | The next call would take spend past the cap | The same partial result | `token_budget` |
+| Token or cost budget | The next call's input would take spend past the cap | The same partial result | `token_budget` |
 | Loop detection | The same action repeats without progress | The partial result, and the action it was stuck on | `loop_detected` |
 | Context overflow | The context is over its budget even after clearing or compaction | The partial result | `context_overflow` |
 | Wall-clock deadline | The run, or one tool call, passes its time limit | The partial result | none: the companion has no clock |
@@ -303,7 +334,8 @@ no clock, so it shows none of this; a production harness needs both.
 {/* anchor: budgets */}
 
 A framework's default is not your budget. Read the defaults before you trust them: in this
-guide's evidence, the loop limits of agent SDKs default to no limit or can be switched off.
+guide's evidence, the loop limits of agent SDKs default to no limit or to a fixed cap chosen
+without your task in view, and each can be switched off.
 
 <DatedCallout asOf="2026-12-07" accessed source="Claude Agent SDK docs, How the agent loop works" href="https://code.claude.com/docs/en/agent-sdk/agent-loop.md" reminder="source">
 In the Claude Agent SDK, max turns (`max_turns` / `maxTurns`) and max budget (`max_budget_usd` /
@@ -322,7 +354,8 @@ exceeded, and `max_turns=None` disables the turn limit.
 Google's Agent Development Kit docs say its `LoopAgent` does not itself decide when to stop
 looping, so you must implement a termination mechanism to prevent infinite loops; in Python,
 `max_iterations` defaults to `None`. Its [`RunConfig`](https://adk.dev/runtime/runconfig/index.md)
-controls runtime behavior, including LLM call limits.
+caps LLM calls per run with `max_llm_calls`, 500 by default; 0 or a negative value removes the
+cap, which the docs say is not recommended for production.
 </DatedCallout>
 
 ### Spend grows faster than the context
@@ -350,10 +383,10 @@ The demo's token-budget run shows the same shape in the companion's own units. A
 handbook page by page, with a 2,500-token spend cap and a 700-token context budget. Its spend
 after each call is 159, 448, 867, 1,416, 1,930 and 2,490 tokens. Clearing older tool results
 before steps 5 and 6 keeps every call under the context budget, but each call still re-reads the
-instructions and what is left of the history, and the next call would have taken the run to
-2,992. The harness stops one call short of the summary. These counts come from the companion's
-token proxy, `mini_harness.tokens.count_tokens`: compare them with each other, never with any
-model's counts or bills.
+instructions and what is left of the history, and the next call's input alone would have taken
+the run to 2,992. The harness stops one call short of the summary. These counts come from the
+companion's token proxy, `mini_harness.tokens.count_tokens`: compare them with each other, never
+with any model's counts or bills.
 
 ### Size each budget from the task
 
@@ -405,8 +438,8 @@ back as a result, `[blocked by the permission gate: <reason>. The action was not
 declined approval as `[blocked: approval was asked and declined (<reason>). The action was not
 run.]`; an approved one as the tool's result prefixed `[approved]`. The model can read the reason
 and decide what to do next; the companion's scripted policies stop and report it. A rule or an
-approver that raises an error counts as a denial: a broken gate must fail closed. One vendor's
-SDK documents the same behavior for a denied tool.
+approver that raises an error, or answers with anything but yes or no, counts as a denial: a
+broken gate must fail closed. One vendor's SDK documents the same behavior for a denied tool.
 
 <DatedCallout asOf="2026-12-07" accessed source="Claude Agent SDK docs, How the agent loop works" href="https://code.claude.com/docs/en/agent-sdk/agent-loop.md" reminder="source">
 The Claude Agent SDK docs list options to auto-approve tools, block tools and set the permission
@@ -415,43 +448,38 @@ attempts a different approach or reports that it couldn't proceed. The docs say 
 `"bypassPermissions"` mode for CI, containers or other isolated environments.
 </DatedCallout>
 
-When should a run hand control to a person? Two vendors answer in compatible terms. One names
+When should a run escalate to a person? Two vendors answer in compatible terms. One names
 actions that are sensitive, irreversible or high-stakes, and a run that exceeds its limit on
 failures or retries; the other names checkpoints, and the moment the agent hits a blocker.
 Together: before the risky action, and when the run is stuck.
 
 <DatedCallout asOf="2026-12-07" accessed source="OpenAI, A practical guide to building agents" href="https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf" reminder="source">
-OpenAI's guide names two triggers for handing control to a person: exceeding failure thresholds
-(limits on retries or actions) and high-risk actions that are sensitive, irreversible or
-high-stakes. Anthropic's [Building effective
-agents](https://www.anthropic.com/research/building-effective-agents) (2024-12-19) says agents
-can pause for human feedback at checkpoints or when they hit blockers.
+OpenAI's guide names two triggers for human intervention: exceeding failure thresholds (limits on
+retries or actions) and high-risk actions that are sensitive, irreversible or high-stakes.
+Anthropic's [Building effective agents](https://www.anthropic.com/research/building-effective-agents)
+(2024-12-19) says agents can pause for human feedback at checkpoints or when they hit blockers.
 </DatedCallout>
 
 An approval is a pause in the run, not a new turn of the conversation: the run waits for the
-answer and continues from where it stopped. One vendor's docs say this in so many words, and
-separate it from automatic checks on inputs and outputs.
+answer and continues from where it stopped. Keep it apart from the automatic checks a harness
+runs on inputs, outputs and tool behavior: a check validates on its own, while an approval waits
+for a person or a policy to decide. One vendor's agent SDK docs draw both lines in these terms.
 
-<DatedCallout asOf="2026-12-07" accessed source="OpenAI Agents SDK docs, Guardrails and human review" href="https://developers.openai.com/api/docs/guides/agents/guardrails-approvals.md" reminder="source">
-OpenAI's Agents SDK docs separate guardrails, which "validate input, output, or tool behavior
-automatically", from human review, which "pauses the run so a person or policy can approve or
-reject a sensitive action", for example before cancellations, edits, shell commands or sensitive
-MCP actions. Its [running-agents page](https://developers.openai.com/api/docs/guides/agents/running-agents.md)
-says to treat approvals as paused runs, not as new turns.
-</DatedCallout>
-
-Last, keep instructions and rules apart. The companion's instructions tell the model never to
-start a refund the policy does not allow, and the gate still asks before every refund: the
-instruction is context the model reads, and the rule is code the harness runs. One vendor's docs
-draw the same line for its instruction files;
-[Chapter 8](/ai-engineering/chapters/agent-engineering/coding-agents-as-systems/) has the full
-account.
+Last, keep instructions and rules apart. This is this guide's reasoning, and it follows from the
+loop: an instruction is text in the context, which the model reads and can act against; a rule is
+code the harness runs before the action, whatever the model chose. The companion's instructions
+tell the model never to start a refund the policy does not allow, and the gate still asks before
+every refund. So anything that must always or never happen belongs in a rule, not only in an
+instruction. One vendor's docs say the same of its own instruction files. Instruction files are
+[Chapter 6](/ai-engineering/chapters/agent-engineering/skills-and-instructions/)'s subject; the
+gates that enforce what an instruction only asks are
+[Chapter 10](/ai-engineering/chapters/agent-engineering/agent-security/)'s.
 
 <DatedCallout asOf="2026-12-07" accessed source="Claude Code docs, How Claude remembers your project" href="https://code.claude.com/docs/en/memory.md" reminder="source">
-Claude Code's docs say CLAUDE.md files are context, not enforced configuration. For actions that
-must always or never happen, its [best-practices page](https://code.claude.com/docs/en/best-practices.md)
-points to deterministic mechanisms that the harness has to execute: a hook, a deny rule or a
-managed setting.
+Claude Code's docs: "Claude treats CLAUDE.md files and auto memory as context. They aren't
+enforced configuration." For actions that must always or never happen, its [best-practices
+page](https://code.claude.com/docs/en/best-practices.md) points to mechanisms the harness has to
+execute: "a hook, a deny rule, or a managed setting".
 </DatedCallout>
 
 This is the outline. Untrusted content that changes what a gate should allow, sandboxes that
@@ -570,7 +598,7 @@ each tool; and the fields of the per-step trace.
   invoice.
 - **Enterprise or regulated** — writes default to ask or deny, the trace doubles as an audit
   record, and budgets are set per tenant as well as per run.
-- **Big tech platform** — one harness serves many teams, so its defaults (budgets, stop
+- **Big tech** — one harness serves many teams, so its defaults (budgets, stop
   semantics, what the trace records) are platform policy, set once so that no team can forget
   them.
 - **Frontier lab** — runs can last hours, so deadlines, context overflow and clearing matter as

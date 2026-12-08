@@ -42,6 +42,7 @@ provenance:
   ai_tools: ["Claude Opus 5.5 (Anthropic)"]
   audit_history:
     - { date: 2026-12-07, type: authored, file: src/content/agent-engineering/00-why-agent-engineering.mdx }
+    - { date: 2026-12-07, type: revised, file: src/content/agent-engineering/00-why-agent-engineering.mdx, note: "Wave 3 review fixes" }
   citation_backstop: manual
 los:
   - id: AGE-0.1
@@ -135,19 +136,16 @@ as an LLM enhanced with augmentations such as retrieval, tools and memory.
 OpenAI's guide (an undated PDF) defines agents as "systems that independently accomplish tasks on
 your behalf", and says that applications that integrate LLMs but don't use them to control
 workflow execution are not agents. It names three core components of an agent: the model, tools,
-and instructions (explicit guidelines and guardrails).
+and instructions (explicit guidelines and guardrails). Google's [Agent Development Kit
+docs](https://adk.dev/agents/index.md) name an AI model, task instructions and, optionally, a set
+of tools.
 </DatedCallout>
 
-<DatedCallout asOf="2026-12-07" accessed source="Google Agent Development Kit docs, Agents" href="https://adk.dev/agents/index.md" reminder="source">
-Google's Agent Development Kit docs name the basic components of an agent as an AI model, task
-instructions and, optionally, a set of tools.
-</DatedCallout>
-
-Those component lists say what an agent *has*. They do not yet describe a system that runs: the
-loop that calls the model and feeds each result back, the limits that end the loop, the rules for
-which tool calls may run, and the record of what happened. A model, its tools and its
-instructions on a slide are a design; the code that runs them is what fails at three in the
-morning, and it is what this guide is about.
+Vendors' definitions also list what an agent *has*: a model, tools, instructions. A list of parts
+does not yet describe a system that runs: the loop that calls the model and feeds each result
+back, the limits that end the loop, the rules for which tool calls may run, and the record of what
+happened. A model, its tools and its instructions on a slide are a design; the code that runs them
+is what fails at three in the morning, and it is what this guide is about.
 
 The line between the two kinds of system need not be all or nothing. Often the right build is a
 workflow with an agent at the one junction where the next step depends on what was just found.
@@ -191,10 +189,11 @@ published advice says the same.
 
 <DatedCallout asOf="2024-12-19" source="Anthropic, Building effective agents" href="https://www.anthropic.com/research/building-effective-agents" reminder="source">
 Anthropic's post recommends "finding the simplest solution possible, and only increasing
-complexity when needed. This might mean not building agentic systems at all", because agentic
-systems often trade latency and cost for better task performance. It warns that the autonomy of
-agents means higher costs and the potential for compounding errors, and recommends extensive
-testing in sandboxed environments, along with appropriate guardrails.
+complexity when needed. This might mean not building agentic systems at all". It notes that
+agentic systems often trade latency and cost for better task performance, and that you should
+consider when this tradeoff makes sense. It warns that the autonomy of agents means higher
+costs and the potential for compounding errors, and recommends extensive testing in sandboxed
+environments, along with appropriate guardrails.
 </DatedCallout>
 
 ## The harness decides reliability
@@ -215,10 +214,11 @@ model that turns its outputs into actions and the world into its context:
 | The trace | Records every step: what was read, chosen, allowed and returned | A failure nobody can explain the next morning | 1, 11 |
 
 Place the opener's three failures in that table. The run that never ended had no stop condition
-and no budget. The table of orders was a tool executor with no bound on its results, landing in a
-context with no budget. The refund was a write with no permission rule. None of the three is in
-the model's row, because the model has no row: it proposes, and the harness decides which
-proposals become actions, what the model reads next, and when the run is over.
+and no budget. The table of orders was a tool with no bound on its results, and an executor that
+let it through, landing in a context with no budget. The refund was a write with no permission
+rule. None of the three is in the model's row, because the model has no row: it proposes, and the
+harness decides which proposals become actions, what the model reads next, and when the run is
+over.
 
 Be exact about what kind of claim this is. Vendors use the word *harness* for the layer around the
 model and name its parts. The equation is this guide's own: no
@@ -229,20 +229,13 @@ permits is reachable by any model; a failure the harness bounds is bounded for e
 <DatedCallout asOf="2026-12-07" accessed source="Claude Code docs, How Claude Code works" href="https://code.claude.com/docs/en/how-claude-code-works.md" reminder="source">
 Anthropic's Claude Code docs say: "Claude Code is the layer around the model that provides the
 tools and manages the context the model sees. This surrounding layer is what the term agentic
-harness refers to."
-</DatedCallout>
-
-<DatedCallout asOf="2026-12-07" accessed source="OpenAI Agents API docs, Architecture" href="https://developers.openai.com/api/docs/guides/agents-api/architecture.md" reminder="source">
-OpenAI's Agents API docs describe the harness as "the OpenAI-hosted Codex instance that runs the
-model and tool loop and maintains the agent's session". OpenAI's post [Unrolling the Codex agent
-loop](https://openai.com/index/unrolling-the-codex-agent-loop/) (2026-01-23) also calls its agent
-the "harness".
-</DatedCallout>
-
-<DatedCallout asOf="2026-12-07" accessed source="Gemini API docs, Agents overview" href="https://aistudio.google.com/docs/agents.md" reminder="source">
-Google's Gemini API docs say its managed agents, in Public Preview, give "a configurable agent
-harness": a single API call provisions a Linux sandbox where the agent reasons, executes code,
-manages files and browses the web.
+harness refers to." OpenAI's [Agents API
+docs](https://developers.openai.com/api/docs/guides/agents-api/architecture.md) describe the
+harness as "the OpenAI-hosted Codex instance that runs the model and tool loop and maintains the
+agent's session", and its post [Unrolling the Codex agent
+loop](https://openai.com/index/unrolling-the-codex-agent-loop/) (2026-01-23) calls its agent the
+"harness". Google's [Gemini API docs](https://aistudio.google.com/docs/agents.md) say its managed
+agents, in Public Preview, give "a configurable agent harness".
 </DatedCallout>
 
 One team's report points the same way, with a scope you must keep. It is a vendor's account of
@@ -251,10 +244,13 @@ its own experiment, not a measurement of harness against model, and the full acc
 
 <DatedCallout asOf="2026-02-11" source="OpenAI, Harness engineering" href="https://openai.com/index/harness-engineering/" reminder="source">
 In OpenAI's harness-engineering post, one internal team describes a five-month experiment
-building an internal beta product with 0 lines of manually written code, three engineers driving
-Codex. It reports that early progress was slower than expected, "not because Codex was incapable, but because the environment was
-underspecified", and says the result depends heavily on that repository's structure and tooling
-and should not be assumed to generalize.
+building an internal beta product with 0 lines of manually written code, by a team that began as
+three engineers driving Codex and has since grown to seven. It reports that early progress was
+slower than expected, "not because Codex was incapable, but because the environment was
+underspecified". It says that the end-to-end autonomy the agent reached, driving a new feature
+from a single prompt (from reproducing a reported bug to merging the change), depends heavily on
+that repository's structure and tooling and should not be assumed to generalize without similar
+investment.
 </DatedCallout>
 
 This guide's companion library, `mini_harness`, implements each part in the table in plain
@@ -272,7 +268,8 @@ It is easy to misread. Read five things before the headline number.
 
 1. **What it measures.** A model's 50% time horizon is the time *humans* typically take on the
    tasks that the model completes with 50% success. It measures how hard the tasks are, in human
-   time, not how long the agent runs.
+   time, not how long the agent runs. Ask how that human time was obtained: timed from people
+   doing the tasks, or estimated where no person was timed.
 2. **Its success threshold.** Fifty percent is a coin flip. A task at a model's horizon fails half
    the time. A task you need done every time sits below the horizon, and the metric does not tell
    you how far below.
@@ -300,13 +297,13 @@ of external validity.
 <DatedCallout asOf="2026-11-20" source="METR, Q4 2026 capability update" href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/" reminder="source">
 METR's update of 2026-11-20 finds, across its TH1.1 and TH2 task suites, time horizons doubling
 roughly every 3.61 months (95% CI 2.08–4.94). In its pooled TH1.1 + TH2 table, the 50% time
-horizon is 40 h (95% CI 13–2645) for GPT-6 Astra and 39 h (12–1253) for Opus 5.5. For tasks
-scored beyond any human in its data, METR estimated human times; it calls those estimates "quite
-speculative" and finds the trends fairly robust to them. Human baselines directly supply only 9%
-of its task-time estimates. Within a year of the metric's first release, models had saturated the
-TH1.1 suite, which includes tasks up to 30 hours, and METR writes that it is increasingly
-concerned that its easy-to-run, containerized evals could overestimate real-world capabilities,
-because similar RL environments have become common in training.
+horizon is 40 h (95% CI 13–2645) for GPT-6 Astra and 39 h (12–1253) for Opus 5.5. For its new,
+harder tasks, human baselines directly supply only 9% of the task-time estimates; the rest come
+from an estimation procedure informed by public records, experts and extrapolation. Within a
+year of the metric's first release, models had saturated the TH1.1 suite, which includes tasks up
+to 30 hours, and METR writes that it is increasingly concerned that its easy-to-run, containerized
+evals could overestimate real-world capabilities, because similar RL environments have become
+common in training.
 </DatedCallout>
 
 <DatedCallout asOf="2026-09-08" source="METR, Task-completion time horizons of frontier AI models" href="https://metr.org/time-horizons/" reminder="source">
@@ -327,11 +324,7 @@ Whatever its length, a run that long is the case the next chapter's budgets are 
 
 <DatedCallout asOf="2026-12-07" accessed source="OpenAI Developers blog, Run long horizon tasks with Codex" href="https://developers.openai.com/blog/run-long-horizon-tasks-with-codex.md" reminder="source">
 An undated OpenAI developer-blog post reports Codex running for about 25 hours uninterrupted on
-about 13M tokens, and calls it "an experiment, not a production rollout". Separately, in OpenAI's
-[harness-engineering post](https://openai.com/index/harness-engineering/) (2026-02-11), one team
-in a five-month internal experiment reports regularly seeing single Codex runs work on one task
-for upwards of six hours, and warns that this depends heavily on its repository's structure and
-tooling and should not be assumed to generalize.
+about 13M tokens, and calls it "an experiment, not a production rollout".
 </DatedCallout>
 
 ## The guide's map
@@ -345,10 +338,10 @@ Every chapter that follows answers a failure you will meet. Start from the sympt
 | Answers that get worse as the run gets longer, or ignore something read earlier | Context assembly and the context budget | [2: Context engineering](/ai-engineering/chapters/agent-engineering/context-engineering/) |
 | A long task that loses its thread after a summary, or in a new session | Clearing, compaction, memory, hand-off notes | [3: Compaction, memory and hand-offs](/ai-engineering/chapters/agent-engineering/compaction-memory-handoffs/) |
 | The wrong tool chosen, or a tool result that floods the context | Tool definitions and bounded results | [4: Tool design](/ai-engineering/chapters/agent-engineering/tool-design/) |
-| Tools that live in another system or team | MCP servers and clients | [5: MCP in depth](/ai-engineering/chapters/agent-engineering/mcp-in-depth/) |
+| The same tools rebuilt for every host, or a server that loses its state between calls | MCP servers and clients | [5: MCP in depth](/ai-engineering/chapters/agent-engineering/mcp-in-depth/) |
 | Instructions ignored, or so long they crowd out the task | Skills and instruction files | [6: Skills and instructions](/ai-engineering/chapters/agent-engineering/skills-and-instructions/) |
 | One context that cannot hold the whole job | Sub-agents and multi-agent systems | [7: Sub-agents and multi-agent](/ai-engineering/chapters/agent-engineering/subagents-and-multi-agent/) |
-| A coding agent whose changes pass locally and break the build | The coding agent as a system: sandbox, approvals, tests | [8: Coding agents as systems](/ai-engineering/chapters/agent-engineering/coding-agents-as-systems/) |
+| A coding agent whose green pull request is wrong | The coding agent as a system: sandbox, approvals, tests | [8: Coding agents as systems](/ai-engineering/chapters/agent-engineering/coding-agents-as-systems/) |
 | An agent that acts through a screen, or talks in real time | Computer-use and voice agents | [9: Computer use and voice](/ai-engineering/chapters/agent-engineering/computer-use-and-voice/) |
 | An agent that follows instructions hidden in a page or an email | Untrusted content, permissions, isolation | [10: Agent security](/ai-engineering/chapters/agent-engineering/agent-security/) |
 | An agent that passes the demo and fails in production one run in several | Repeated trials and graders | [11: Agent evals in practice](/ai-engineering/chapters/agent-engineering/agent-evals-in-practice/) |
@@ -422,7 +415,7 @@ not, tell you about how much of this to automate.
 - **Enterprise or regulated** — writes that move money or touch personal data sit behind
   permission rules and an audit trace from the first release, and an agent step must show its
   record before it gets more autonomy.
-- **Big tech platform** — many teams share one harness, so its defaults (budgets, stop behavior,
+- **Big tech** — many teams share one harness, so its defaults (budgets, stop behavior,
   what the trace records) are a platform decision, and a missing default becomes everyone's
   incident.
 - **Frontier lab** — long runs and capability measurement are the work. Horizons are read with
