@@ -1,0 +1,589 @@
+---
+title: "Harness anatomy: the loop, its limits and its record"
+slug: harness-anatomy
+part: 6
+chapter: 1
+description: "Take the harness apart: the loop and the parts it runs through, the stop conditions and what each must hand back, budgets sized from the task instead of a framework default, permission modes in outline, and the per-step trace that lets you debug a run after it ends. Every run in the demo is real companion output."
+freshness: literature-survey
+volatility: architectural-pattern
+last_verified: 2026-12-07
+tags: [agent-engineering, harness, agent-loop, stop-conditions, budgets, permissions, tracing]
+sources:
+  - { tier: T1, url: "https://code.claude.com/docs/en/agent-sdk/agent-loop.md", label: "Anthropic — Claude Agent SDK docs, How the agent loop works (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://openai.github.io/openai-agents-python/running_agents/", label: "OpenAI — Agents SDK for Python docs, Running agents (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://openai.com/index/unrolling-the-codex-agent-loop/", label: "OpenAI — Unrolling the Codex agent loop (2026-01-23)" }
+  - { tier: T1, url: "https://adk.dev/runtime/event-loop/index.md", label: "Google — Agent Development Kit docs, Runtime Event Loop (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://adk.dev/agents/workflow-agents/loop-agents/index.md", label: "Google — Agent Development Kit docs, Loop template workflow agent (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://adk.dev/runtime/runconfig/index.md", label: "Google — Agent Development Kit docs, Runtime Configuration (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://developers.openai.com/api/docs/guides/agents/running-agents.md", label: "OpenAI — Agents SDK docs, Running agents (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://developers.openai.com/api/docs/guides/agents/guardrails-approvals.md", label: "OpenAI — Agents SDK docs, Guardrails and human review (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://aistudio.google.com/docs/caching.md", label: "Google — Gemini API docs, Context caching (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents", label: "Anthropic — Effective harnesses for long-running agents (2025-11-26)" }
+  - { tier: T1, url: "https://code.claude.com/docs/en/how-claude-code-works.md", label: "Anthropic — Claude Code docs, How Claude Code works (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://www.anthropic.com/research/building-effective-agents", label: "Anthropic — Building effective agents (2024-12-19)" }
+  - { tier: T1, url: "https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf", label: "OpenAI — A practical guide to building agents (undated PDF, accessed 2026-12-07)" }
+  - { tier: T1, url: "https://code.claude.com/docs/en/memory.md", label: "Anthropic — Claude Code docs, How Claude remembers your project (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://code.claude.com/docs/en/best-practices.md", label: "Anthropic — Claude Code docs, Best practices (accessed 2026-12-07)" }
+draft: true
+mode: tutorial
+target: transfer
+ordering: problem-first
+commitment: long-lived
+paradigms: [default]
+research_debt_addressed: |
+  Agent tutorials show the happy loop and stop it with a step cap. This chapter treats the
+  harness as the engineered object: each stop condition with what it must hand back, budgets as
+  design parameters (and why a run's spend grows faster than its context), permission decisions
+  that become results the model reads, and a per-step trace that records context size and spend.
+  Every run it shows is real companion output, with scripted policies in the model's seat.
+task_classes: [agent-design, harness-design, debugging]
+companion_modules: [mini_harness, mini_agent]
+provenance:
+  ai_tools: ["Claude Opus 5.5 (Anthropic)"]
+  audit_history:
+    - { date: 2026-12-07, type: authored, file: src/content/agent-engineering/01-harness-anatomy.mdx }
+  citation_backstop: manual
+los:
+  - id: AGE-1.1
+    bloom: explain
+    statement: "Explain the agent loop and the harness parts each turn runs through (the model call, the tool executor, state, context assembly and the trace), which checks happen before a call and which after, and where conversation state can live."
+    anchor: loop-and-parts
+    threshold: true
+  - id: AGE-1.2
+    bloom: design
+    statement: "Design a run's stop conditions (finish, step budget, token or cost budget, loop detection, context overflow, wall-clock deadline) and what each hands back, so that partial progress is returned and not dropped."
+    anchor: stop-conditions
+    threshold: true
+  - id: AGE-1.3
+    bloom: calculate
+    statement: "Calculate why a run's cumulative spend grows faster than its context when every call re-reads the history, and set step, spend and time budgets from the task rather than from a framework default."
+    anchor: budgets
+    threshold: true
+  - id: AGE-1.4
+    bloom: explain
+    statement: "Explain allow, ask and deny as rules the harness enforces, what the model reads when an action is denied or declined, and why tools that write default to ask."
+    anchor: permission-modes
+    threshold: true
+  - id: AGE-1.5
+    bloom: design
+    statement: "Design the per-step trace record (action, gate decision, observation, context size, cumulative spend, clearing events, stop reason) that lets you explain a run after it ends."
+    anchor: the-trace
+    threshold: true
+---
+
+import YouWillLearn from '@brandon_m_behring/book-scaffold-astro/components/YouWillLearn.astro';
+import Pitfall from '@brandon_m_behring/book-scaffold-astro/components/Pitfall.astro';
+import Practice from '@brandon_m_behring/book-scaffold-astro/components/Practice.astro';
+import AgentTraceExplorer from '../../components/AgentTraceExplorer.tsx';
+import harnessData from '../../data/harness_demo.json';
+import DatedCallout from '../../components/DatedCallout.astro';
+
+# Harness anatomy: the loop, its limits and its record
+
+<YouWillLearn prerequisites="Chapter 0: the line between an agent and a workflow, and the harness's parts by name. LLM App Engineering Chapter 8's loop and guards. Comfortable reading Python.">
+- The **loop** and the parts each turn runs through (model call, tool executor, state, context assembly) and the **trace** that records every step.
+- The **stop conditions** and **budgets**: what ends a run, what it must hand back when it ends, and how to size each limit from the task.
+- **Permission modes** in outline: allow, ask and deny as rules the harness enforces, and what the model reads when an action is refused.
+</YouWillLearn>
+
+## The search that never ended
+
+You are paged about an agent that has been running for hours. Its job was to find three recent
+public reports about a supplier and summarize them. The trace shows one pattern, page after
+page: the model calls the search tool, reads the results, and calls it again with a query that
+rewords the last one slightly. No query is ever exactly the same as an earlier one.
+
+The harness has one limit, 200 steps, written into a config file long ago. Nobody set a token or
+cost budget, there is no deadline, and the loop detector looks for the same tool called with the
+same arguments.
+
+Predict: of the stop conditions this run could have had (a step budget, a token or cost budget,
+loop detection, a wall-clock deadline), which would have ended it first? And when it stops, what
+should it hand back?
+
+<Pitfall title="A step cap nobody chose is not a stop condition">
+"200 steps" bounds how many calls a run makes, not what they cost, and each call costs more than
+the one before, because each re-reads everything before it. The loop detector compared exact
+arguments, and a model that rephrases never repeats itself exactly. A stop condition is designed:
+it fires on the signal that matters (spend, time, lack of progress) before the damage is done,
+and it hands back what the run found, not just the word "stopped".
+</Pitfall>
+
+## The loop and its parts
+{/* anchor: loop-and-parts */}
+
+The loop is short. Assemble the context and call the model. If the model asks for a tool, run it,
+record the result, and call again. Stop when the model answers without asking for a tool, or when
+a limit fires. Vendors document the same loop and the same normal ending.
+
+<DatedCallout asOf="2026-12-07" accessed source="Claude Agent SDK docs, How the agent loop works" href="https://code.claude.com/docs/en/agent-sdk/agent-loop.md" reminder="source">
+The Claude Agent SDK docs say that Claude continues calling tools and processing results until it
+produces a response with no tool calls.
+</DatedCallout>
+
+<DatedCallout asOf="2026-12-07" accessed source="OpenAI Agents SDK for Python docs, Running agents" href="https://openai.github.io/openai-agents-python/running_agents/" reminder="source">
+The OpenAI Agents SDK treats a model output as the final output when it is text of the desired
+type and there are no tool calls. OpenAI's post [Unrolling the Codex agent
+loop](https://openai.com/index/unrolling-the-codex-agent-loop/) (2026-01-23) describes the agent
+executing each requested tool call, appending its output to the prompt, and repeating until the
+model stops emitting tool calls and produces a message for the user.
+</DatedCallout>
+
+<DatedCallout asOf="2026-12-07" accessed source="Google Agent Development Kit docs, Runtime Event Loop" href="https://adk.dev/runtime/event-loop/index.md" reminder="source">
+Google's Agent Development Kit docs say its runtime's cycle repeats until the agent has no more
+events to yield for the current user query.
+</DatedCallout>
+
+Around that loop sit five parts:
+
+- **The model call** is the seat the model sits in: given the context, it returns a thought and
+  either a tool call or a final answer. In the companion a scripted policy sits there, so every
+  trace is reproducible; in production a model does, and nothing else in the loop changes.
+- **The tool registry and executor** map each tool name to code, run the call through the
+  permission gate, and turn an unknown tool or a raised exception into a result the model can
+  read. [LLM App Engineering Chapter 8](/ai-engineering/chapters/llm-app-engineering/agents-tool-use/)
+  built these guards; [Chapter 4](/ai-engineering/chapters/agent-engineering/tool-design/)
+  designs the tools themselves.
+- **State** is the record of what the run has done: every step's thought, action and result.
+- **Context assembly** builds what the next call reads. In the companion that is the
+  instructions, the tool definitions, the goal and then every earlier step, measured before each
+  call and, past a threshold, trimmed by clearing older tool results
+  ([Chapter 2](/ai-engineering/chapters/agent-engineering/context-engineering/) on the budget,
+  [Chapter 3](/ai-engineering/chapters/agent-engineering/compaction-memory-handoffs/) on what
+  clearing and compaction lose).
+- **The trace** records all of it, step by step, with the reason the run ended.
+
+Here is the loop of `run_harness`, from `companion/src/mini_harness/harness.py`, trimmed. The
+elided lines set each stop's answer, record each step and do the clearing.
+
+```python
+for n in range(1, max_steps + 1):
+    ctx = Context((*prefix, *history), context_budget)   # assemble and measure this call
+    if ctx.total > compact_at * context_budget:
+        ...                                              # clear older tool results first
+    if ctx.overflows:                                    # still too big: no call can be made
+        run.trace.status = "context_overflow"
+        return run
+    if run.spent + ctx.total > token_budget:             # checked BEFORE the call is made
+        run.trace.status = "token_budget"
+        return run
+
+    thought, decision = policy(goal, run.trace.steps)    # the model's seat
+    if isinstance(decision, Finish):
+        ...                                              # count its tokens, record the answer
+        run.trace.status = "complete"
+        return run
+    run.spent += ctx.total + count_tokens(thought) + count_tokens(render_action(decision))
+
+    if recent.count(loop_signature(decision)) >= 2:      # same tool and arguments, third time
+        run.trace.status = "loop_detected"
+        return run
+    ...                                                  # slide the recent window
+
+    observation = _observe(decision, registry.get(decision.tool), registry, gate, n)
+    ...                                                  # bound it, record it, extend history
+
+run.trace.status = "max_steps"
+return run
+```
+
+Read it for its order. The budget checks come before the model call, because a call cannot be
+taken back once made. The finish check comes before loop detection, so a model that is done is
+never mistaken for one that is stuck. Every action that passes the loop check goes through
+`_observe`, which is where the gate and the error handling live. And every exit sets a status,
+so whoever reads the result can tell a finished run from a stopped one.
+
+### Where state lives
+
+The history the next call reads can live in your process, sent in full on every call, or with
+the provider, which keeps it and takes only the new turn. Either works; mixing them can send the
+same history twice. Pick one per conversation, and know what the server-side copy keeps: in one
+vendor's API it keeps the turns but not the tool definitions or the instructions, so check what
+you still have to send.
+
+<DatedCallout asOf="2026-12-07" accessed source="OpenAI Agents SDK docs, Running agents" href="https://developers.openai.com/api/docs/guides/agents/running-agents.md" reminder="source">
+OpenAI's Agents SDK docs list four common ways to carry state into the next turn and advise
+picking one strategy per conversation: mixing local replay with server-managed state can
+duplicate context. OpenAI's [Codex agent-loop post](https://openai.com/index/unrolling-the-codex-agent-loop/)
+(2026-01-23) says that although the Responses API supports an optional parameter to mitigate the
+ever-growing prompt, Codex does not use it, to keep requests fully stateless and to support Zero
+Data Retention configurations.
+</DatedCallout>
+
+<DatedCallout asOf="2026-12-07" accessed source="Gemini API docs, Context caching" href="https://aistudio.google.com/docs/caching.md" reminder="source">
+Google's Gemini API docs say the `previous_interaction_id` parameter persists conversation turns
+only; it does not persist `tools`, `system_instruction` or `generation_config`.
+</DatedCallout>
+
+A context is only the tokens one call receives, so nothing reaches a new session unless the
+harness puts it there. Whatever the run must remember past the end of a session has to be written
+somewhere the next session reads; [Chapter 3](/ai-engineering/chapters/agent-engineering/compaction-memory-handoffs/)
+owns those hand-offs.
+
+<DatedCallout asOf="2025-11-26" source="Anthropic, Effective harnesses for long-running agents" href="https://www.anthropic.com/research/effective-harnesses-for-long-running-agents" reminder="source">
+Anthropic's post calls this the core challenge of long-running agents: they "must work in
+discrete sessions, and each new session begins with no memory of what came before." Its [Claude
+Code docs](https://code.claude.com/docs/en/how-claude-code-works.md) say each new session starts
+with a fresh context window, without the conversation history from previous sessions.
+</DatedCallout>
+
+## Stop conditions
+{/* anchor: stop-conditions */}
+
+A run ends in one of a few ways. For each, you decide two things: what fires it, and what the run
+hands back.
+
+| Stop | Fires when | The run hands back | Companion status |
+|---|---|---|---|
+| Finish | The model answers without asking for a tool | The answer | `complete` |
+| Step budget | The last allowed call has been made | What it established, what is left, and which limit fired | `max_steps` |
+| Token or cost budget | The next call would take spend past the cap | The same partial result | `token_budget` |
+| Loop detection | The same action repeats without progress | The partial result, and the action it was stuck on | `loop_detected` |
+| Context overflow | The context is over its budget even after clearing or compaction | The partial result | `context_overflow` |
+| Wall-clock deadline | The run, or one tool call, passes its time limit | The partial result | none: the companion has no clock |
+
+Two vendors describe the same two kinds of ending: the task completes, or an exit condition you
+set fires.
+
+<DatedCallout asOf="2024-12-19" source="Anthropic, Building effective agents" href="https://www.anthropic.com/research/building-effective-agents" reminder="source">
+Anthropic's post says an agent's task often terminates upon completion, but that it is also
+common to include stopping conditions, such as a maximum number of iterations, to maintain
+control.
+</DatedCallout>
+
+<DatedCallout asOf="2026-12-07" accessed source="OpenAI, A practical guide to building agents" href="https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf" reminder="source">
+OpenAI's guide describes a run that lets agents operate until an exit condition is reached, and
+names common exit conditions: tool calls, a certain structured output, errors, or reaching a
+maximum number of turns.
+</DatedCallout>
+
+### Hand back what the run found
+
+Every stop except finish ends a run with work in it, and the worst thing a harness can do is
+throw that work away. Look at the demo's step-budget run: a customer asks which of their three
+orders can still be refunded, and the run is allowed four steps. It lists the orders, reads the
+refund window (30 days), checks order 18342 (bought 12 days ago) and order 19026 (bought 45 days
+ago), and stops. The companion's answer is one line, "Stopped: step budget exhausted before the
+task completed.", and the facts sit in its trace.
+
+A production harness turns the trace into the result. This is an illustration of the shape, not
+companion output:
+
+```text
+status:       stopped by the step budget (4 of 4 steps used)
+established:  order 18342, bought 12 days ago, is inside the 30-day window
+              order 19026, bought 45 days ago, is outside it
+not checked:  order 23001
+to finish:    one more order check and an answer; for 3 orders this task needs 6 steps
+```
+
+Put the status first, so no caller can mistake a partial result for a complete one. A framework
+may report a limit as a result with a status or as an exception; if it raises, catch it and build
+the partial result from the trace, and if it returns a status, read the status before the answer.
+
+### Loop detection sees only the loops it compares
+
+The companion's detector, like `mini_agent`'s, aborts a call that repeats a tool and arguments
+already seen twice among the last four calls. That catches a policy stuck on one action,
+and the demo's loop run shows it firing at step 3. It cannot catch the opener's loop: a model
+that rephrases its query produces a new signature every time. To catch that, detect a lack of
+progress rather than a repeat, for example several calls in a row whose results add nothing the
+run has not already seen. That is this guide's suggestion; the companion does not implement it.
+Whatever the detector, have it hand back the action it was stuck on, because that is the first
+thing anyone debugging the run will ask.
+
+### A deadline catches what counting cannot
+
+A tool call that hangs, an external service that answers slowly, an approval that nobody gives:
+none of them adds a step or a token, so neither the step budget nor the token budget will ever
+fire. Only a clock will. Give each tool call a timeout and the run a deadline. The companion has
+no clock, so it shows none of this; a production harness needs both.
+
+## Budgets as design parameters
+{/* anchor: budgets */}
+
+A framework's default is not your budget. Read the defaults before you trust them: in this
+guide's evidence, the loop limits of agent SDKs default to no limit or can be switched off.
+
+<DatedCallout asOf="2026-12-07" accessed source="Claude Agent SDK docs, How the agent loop works" href="https://code.claude.com/docs/en/agent-sdk/agent-loop.md" reminder="source">
+In the Claude Agent SDK, max turns (`max_turns` / `maxTurns`) and max budget (`max_budget_usd` /
+`maxBudgetUsd`, the estimated spend at which the loop stops) both default to no limit. When a turn
+reaches either limit, the SDK returns a `ResultMessage` with a corresponding error subtype. The
+docs warn that spend can pass the cap by up to the cost of the one response that reaches it, plus
+anything that subagents still running at that moment spend before they stop.
+</DatedCallout>
+
+<DatedCallout asOf="2026-12-07" accessed source="OpenAI Agents SDK for Python docs, Running agents" href="https://openai.github.io/openai-agents-python/running_agents/" reminder="source">
+The OpenAI Agents SDK raises a `MaxTurnsExceeded` exception when the `max_turns` passed is
+exceeded, and `max_turns=None` disables the turn limit.
+</DatedCallout>
+
+<DatedCallout asOf="2026-12-07" accessed source="Google Agent Development Kit docs, Loop template workflow agent" href="https://adk.dev/agents/workflow-agents/loop-agents/index.md" reminder="source">
+Google's Agent Development Kit docs say its `LoopAgent` does not itself decide when to stop
+looping, so you must implement a termination mechanism to prevent infinite loops; in Python,
+`max_iterations` defaults to `None`. Its [`RunConfig`](https://adk.dev/runtime/runconfig/index.md)
+controls runtime behavior, including LLM call limits.
+</DatedCallout>
+
+### Spend grows faster than the context
+
+Each call reads the whole context: the fixed prefix (instructions, tool definitions, the goal)
+plus every step so far. If the prefix is $P$ tokens and each step adds about $s$, call $n$ reads
+$P + (n-1)s$, and the run's spend after $N$ calls, ignoring output tokens, is
+
+$$
+\text{spend}(N) \approx N P + s \, \frac{N(N-1)}{2}.
+$$
+
+The context grows linearly with the number of steps; the spend grows with its square. That is why
+a step budget alone bounds cost badly: each later step costs more than the one before.
+
+Run the opener through it with assumed sizes: a 2,000-token prefix, and 500 tokens added per
+step. After 20 calls the run has read 135,000 tokens. After 200 it has read about 10.35 million,
+and its last call alone reads 101,500. A 200,000-token cap ends it after its 25th call, long
+before the step budget, and the loop detector, comparing exact arguments, never fires at all. That
+answers the opener: a spend cap would have fired long before the step budget, if anyone had set
+one. A deadline might have fired too; which comes first depends on the values you choose, which
+is the reason to choose them.
+
+The demo's token-budget run shows the same shape in the companion's own units. A policy reads a
+handbook page by page, with a 2,500-token spend cap and a 700-token context budget. Its spend
+after each call is 159, 448, 867, 1,416, 1,930 and 2,490 tokens. Clearing older tool results
+before steps 5 and 6 keeps every call under the context budget, but each call still re-reads the
+instructions and what is left of the history, and the next call would have taken the run to
+2,992. The harness stops one call short of the summary. These counts come from the companion's
+token proxy, `mini_harness.tokens.count_tokens`: compare them with each other, never with any
+model's counts or bills.
+
+### Size each budget from the task
+
+- **Steps.** Count the steps a correct run needs, then measure the spread on your own tasks. The
+  demo's step-budget task needs a list, a policy read, one check per order and an answer: six
+  steps for three orders, so a budget of four cuts off honest work. Set the budget above the
+  longest correct runs you have seen, with headroom, and decide what the run hands back when it
+  fires.
+- **Spend.** Tie it to what the task is worth, per run and per user or per day. Because spend
+  grows with the square of the steps, a spend cap is the limit that actually bounds cost.
+- **Time.** A timeout per tool call and a deadline per run, from the latencies you measure, not
+  the ones you hope for.
+- **Context per call.** Set below the model's window, so the harness clears or compacts before the
+  context reaches the window ([Chapter 2](/ai-engineering/chapters/agent-engineering/context-engineering/)).
+
+That is this guide's method, not a vendor's rule. The values come from your measured runs, and
+the budgets are product decisions as much as engineering ones: someone has to decide what a run
+that stops early gives the person waiting for it.
+
+### A cap checked between calls can be passed
+
+The companion checks the token budget before each call, using the size of the context it is
+about to send. It cannot know the output in advance, so a run can end up to one call's output
+past its cap. A harness that runs work in parallel can pass it by more: whatever the other
+workers spend before they notice the stop. One vendor's SDK documents this overshoot, subagents
+included. Size the cap with that margin, or the bill will surprise you by one response.
+
+## Permission modes, in outline
+{/* anchor: permission-modes */}
+
+Every action the model chooses passes a gate before it runs, and the gate makes one of three
+decisions, set by rules: **allow** (run it), **ask** (run it only if an approver says yes) or
+**deny** (never run it). In the companion's `PermissionPolicy` the first rule that matches wins;
+a tool no rule matches gets the stated default, except that a tool that writes falls to the
+write default, which is `ask` unless you say otherwise. A wrong read costs a retry; a wrong write
+can cost money or data. The demo's runs use this policy:
+
+```python
+perm = PermissionPolicy([Rule("order_status", "allow"), Rule("policy_lookup", "allow"),
+                         Rule("list_orders", "allow"), Rule("read_handbook", "allow")],
+                        default="ask")
+```
+
+No rule names `start_refund`, and it writes, so it falls to `ask`. In the demo's gated run a
+scripted reviewer, standing in for a person, checks the order and approves, and the refund runs.
+
+What the model reads matters as much as the decision. In the companion a denied action comes
+back as a result, `[blocked by the permission gate: <reason>. The action was not run.]`; a
+declined approval as `[blocked: approval was asked and declined (<reason>). The action was not
+run.]`; an approved one as the tool's result prefixed `[approved]`. The model can read the reason
+and decide what to do next; the companion's scripted policies stop and report it. A rule or an
+approver that raises an error counts as a denial: a broken gate must fail closed. One vendor's
+SDK documents the same behavior for a denied tool.
+
+<DatedCallout asOf="2026-12-07" accessed source="Claude Agent SDK docs, How the agent loop works" href="https://code.claude.com/docs/en/agent-sdk/agent-loop.md" reminder="source">
+The Claude Agent SDK docs list options to auto-approve tools, block tools and set the permission
+mode. When a tool is denied, Claude receives a rejection message as the tool result and typically
+attempts a different approach or reports that it couldn't proceed. The docs say to reserve the
+`"bypassPermissions"` mode for CI, containers or other isolated environments.
+</DatedCallout>
+
+When should a run hand control to a person? Two vendors answer in compatible terms. One names
+actions that are sensitive, irreversible or high-stakes, and a run that exceeds its limit on
+failures or retries; the other names checkpoints, and the moment the agent hits a blocker.
+Together: before the risky action, and when the run is stuck.
+
+<DatedCallout asOf="2026-12-07" accessed source="OpenAI, A practical guide to building agents" href="https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf" reminder="source">
+OpenAI's guide names two triggers for handing control to a person: exceeding failure thresholds
+(limits on retries or actions) and high-risk actions that are sensitive, irreversible or
+high-stakes. Anthropic's [Building effective
+agents](https://www.anthropic.com/research/building-effective-agents) (2024-12-19) says agents
+can pause for human feedback at checkpoints or when they hit blockers.
+</DatedCallout>
+
+An approval is a pause in the run, not a new turn of the conversation: the run waits for the
+answer and continues from where it stopped. One vendor's docs say this in so many words, and
+separate it from automatic checks on inputs and outputs.
+
+<DatedCallout asOf="2026-12-07" accessed source="OpenAI Agents SDK docs, Guardrails and human review" href="https://developers.openai.com/api/docs/guides/agents/guardrails-approvals.md" reminder="source">
+OpenAI's Agents SDK docs separate guardrails, which "validate input, output, or tool behavior
+automatically", from human review, which "pauses the run so a person or policy can approve or
+reject a sensitive action", for example before cancellations, edits, shell commands or sensitive
+MCP actions. Its [running-agents page](https://developers.openai.com/api/docs/guides/agents/running-agents.md)
+says to treat approvals as paused runs, not as new turns.
+</DatedCallout>
+
+Last, keep instructions and rules apart. The companion's instructions tell the model never to
+start a refund the policy does not allow, and the gate still asks before every refund: the
+instruction is context the model reads, and the rule is code the harness runs. One vendor's docs
+draw the same line for its instruction files;
+[Chapter 8](/ai-engineering/chapters/agent-engineering/coding-agents-as-systems/) has the full
+account.
+
+<DatedCallout asOf="2026-12-07" accessed source="Claude Code docs, How Claude remembers your project" href="https://code.claude.com/docs/en/memory.md" reminder="source">
+Claude Code's docs say CLAUDE.md files are context, not enforced configuration. For actions that
+must always or never happen, its [best-practices page](https://code.claude.com/docs/en/best-practices.md)
+points to deterministic mechanisms that the harness has to execute: a hook, a deny rule or a
+managed setting.
+</DatedCallout>
+
+This is the outline. Untrusted content that changes what a gate should allow, sandboxes that
+limit what an allowed tool can touch, and least privilege are
+[Chapter 10](/ai-engineering/chapters/agent-engineering/agent-security/)'s.
+
+## The trace is the debugging surface
+{/* anchor: the-trace */}
+
+When a run goes wrong, the trace is the only witness. Record enough per step that you can answer,
+the next morning, what the model saw, what it chose, what the harness allowed, what came back,
+and what it all cost:
+
+- the step number, and when it started and ended;
+- the context the call read: its size, and its size by role (instructions, tool definitions,
+  history, tool results);
+- the action (tool and arguments) or the final answer, and the thought where the model gives one;
+- the gate's decision and its reason;
+- the observation, bounded, exactly as the model saw it;
+- any clearing or compaction done just before the call;
+- the run's spend so far;
+- at the end, the stop reason and what the run handed back.
+
+The companion's `HarnessStep` records most of this. Here is one step of the demo's token-budget
+run, as the generator wrote it to `src/data/harness_demo.json`, with the thought and the
+observation left out:
+
+```json
+{"n": 5, "tool": "read_handbook", "args": "page=5", "gate": "gate: allow",
+ "context_tokens": 497, "spent_tokens": 1930,
+ "event": "cleared 2 older tool results before step 5: context 661 -> 497 tokens"}
+```
+
+That one record explains the step: the context had grown to 661 tokens, past 80% of its 700-token
+budget, so the harness cleared two older tool results before the call, and the call read 497. A
+trace without context sizes cannot tell you why a run got slower, costlier or more forgetful as it
+went on, because the context is the variable behind all three. What the companion leaves out, and
+a production trace needs, is time (timestamps and latencies), the identity of the model that
+answered, and spend in money.
+
+Running traces in production (spans, sampling, retention) is
+[Production AI Systems Chapter 5](/ai-engineering/chapters/production-ai-systems/observability-stack/)'s
+subject; turning traces into an eval suite is
+[Chapter 11](/ai-engineering/chapters/agent-engineering/agent-evals-in-practice/)'s.
+
+## See it: one harness, five endings
+
+Five runs of `run_harness`, one for each way a run ends here: finish, step budget, token budget,
+loop detected, and a gated write that a scripted reviewer approves. The budgets were chosen so
+that each stop condition fires; the policies and the reviewer are scripted stand-ins, and the
+token counts are the companion's proxy, to compare within the demo only. Predict each ending
+before you step through it, and watch the context and the spend on every step.
+
+<AgentTraceExplorer client:visible data={harnessData} />
+
+<Practice id="brief-agent-limits" difficulty={3}>
+Your team is shipping an agent that writes a one-page brief on a company before a sales call. Its
+tools are `web_search`, `fetch_page`, `read_crm_record` (your customer records) and `send_email`
+(to the account owner). On your eval set, successful runs take 8 to 20 tool calls, and the slowest
+finished in 6 minutes.
+
+Specify the stop conditions, with values and what each hands back; the permission decision for
+each tool; and the fields of the per-step trace.
+
+<details>
+<summary>One defensible answer</summary>
+
+- **Stop conditions**
+  - *Finish:* the brief, with the sources it used.
+  - *Step budget:* 30, above the 20 seen with headroom.
+  - *Spend cap:* the measured spend of the longest good runs plus about half again, checked
+    before each call.
+  - *Progress check:* stop after four searches in a row that return no page the run has not
+    already seen; this is the opener's loop.
+  - *Deadline:* 30 seconds per tool call and 15 minutes per run, a few times the slowest good run.
+  - *Context overflow:* clear old tool results first; stop only if the context is still over
+    budget.
+  - Every stop except finish hands back the same partial result: status first, the draft brief
+    from what was gathered, the pages read, what is still open, and which limit fired.
+- **Permissions**
+  - `web_search` and `fetch_page`: allow.
+  - `read_crm_record`: allow, for the account named in the task only (a rule on its arguments);
+    deny any other account.
+  - `send_email`: ask. This agent reads private records, reads pages an outsider controls, and
+    can send mail out, so once a fetched page is in its context an outbound send must be asked or
+    denied ([Chapter 10](/ai-engineering/chapters/agent-engineering/agent-security/)). Simpler
+    still: let the harness, not the agent, send the finished brief to a fixed address after a
+    person reads it.
+- **Trace fields:** step number and timestamps; context size, total and by role; the action and
+  its arguments; the gate's decision and reason; the bounded observation; any clearing event;
+  spend so far; the model that answered; and at the end the stop reason and the result handed
+  back.
+</details>
+</Practice>
+
+## How this is graded
+
+- **Technical Correctness** — this chapter's weighted dimension: you can write the loop and say
+  which checks run before a call and which after, name each stop condition with what it hands
+  back, explain why spend grows with the square of the steps when every call re-reads the
+  history, and say what the model reads when the gate refuses an action.
+- **Trade-off Awareness** — a tight budget bounds cost and cuts off honest work; asking before an
+  action buys safety with latency and a person's attention. You set each per action and per task,
+  not once for the whole agent.
+- **Evaluation Rigor** — budgets come from measured runs, not from a default or a guess; the trace
+  records context and spend so a failure can be traced to its step; numbers from a proxy are
+  compared only with each other.
+- **Communication** — a stopped run reports its status first, then what it established, what is
+  left and why it stopped; you explain a failure by pointing to the step in the trace, not by
+  saying "the agent got confused".
+
+### Industry variation
+
+- **Startup** — one loop and a few tools. A spend cap per run and a readable trace in the logs do
+  most of the work; the risk is shipping with the framework's defaults and finding the cost on the
+  invoice.
+- **Enterprise or regulated** — writes default to ask or deny, the trace doubles as an audit
+  record, and budgets are set per tenant as well as per run.
+- **Big tech platform** — one harness serves many teams, so its defaults (budgets, stop
+  semantics, what the trace records) are platform policy, set once so that no team can forget
+  them.
+- **Frontier lab** — runs can last hours, so deadlines, context overflow and clearing matter as
+  much as step counts, and the trace is research data for comparing one harness with another.
+
+## Stretch: what each call actually needed
+
+In the demo's token-budget run, every call re-read the instructions, the tool definition and
+what was left of the pages before it, and clearing kept each call under its context budget while
+the spend still ran into its cap a call before the summary. Before the next chapter, go through that run call by call and
+mark, for each part of the context, whether the call needed it. What could have stayed out, what
+should have come first, and what would a summary-writing call need that a page-reading call does
+not?
+
+Next: **Chapter 2, Context engineering**, on what goes into each model call, in what order, and
+what the budget for it should be.

@@ -1,0 +1,441 @@
+---
+title: "Why agent engineering: the code around the model"
+slug: why-agent-engineering
+part: 6
+chapter: 0
+description: "An agent is a model in a loop that chooses its own next step; a workflow fixes the steps in code. Learn where that line falls and when an agent is the wrong tool, why this guide places an agent's failures in the harness around the model, how to read the long-horizon trend with its intervals and caveats, and which chapter of this guide answers which failure."
+freshness: literature-survey
+volatility: architectural-pattern
+last_verified: 2026-12-07
+tags: [agent-engineering, agents, workflows, harness, time-horizon]
+sources:
+  - { tier: T1, url: "https://www.anthropic.com/research/building-effective-agents", label: "Anthropic — Building effective agents (2024-12-19)" }
+  - { tier: T1, url: "https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf", label: "OpenAI — A practical guide to building agents (undated PDF, accessed 2026-12-07)" }
+  - { tier: T1, url: "https://adk.dev/agents/index.md", label: "Google — Agent Development Kit docs, Agents (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://code.claude.com/docs/en/how-claude-code-works.md", label: "Anthropic — Claude Code docs, How Claude Code works (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://developers.openai.com/api/docs/guides/agents-api/architecture.md", label: "OpenAI — Agents API docs, Architecture (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://openai.com/index/unrolling-the-codex-agent-loop/", label: "OpenAI — Unrolling the Codex agent loop (2026-01-23)" }
+  - { tier: T1, url: "https://aistudio.google.com/docs/agents.md", label: "Google — Gemini API docs, Agents overview (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://openai.com/index/harness-engineering/", label: "OpenAI — Harness engineering: leveraging Codex in an agent-first world (2026-02-11)" }
+  - { tier: T1, url: "https://arxiv.org/abs/2503.14499", label: "Kwa et al. (METR) — Measuring AI Ability to Complete Long Software Tasks, arXiv 2503.14499 (first submitted 2025-03-18; v4 2026-07-10)" }
+  - { tier: T1, url: "https://arxiv.org/html/2503.14499", label: "Kwa et al. (METR) — Measuring AI Ability to Complete Long Software Tasks, HTML full text (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://metr.org/blog/2026-11-20-q4-2026-capability-update/", label: "METR — AI R&D-relevant model capabilities are improving rapidly and are getting harder to measure (2026-11-20)" }
+  - { tier: T1, url: "https://metr.org/time-horizons/", label: "METR — Task-Completion Time Horizons of Frontier AI Models (last updated 2026-09-08)" }
+  - { tier: T1, url: "https://developers.openai.com/blog/run-long-horizon-tasks-with-codex.md", label: "OpenAI Developers — Run long horizon tasks with Codex (undated, accessed 2026-12-07)" }
+draft: true
+mode: explanation
+target: transfer
+ordering: problem-first
+commitment: long-lived
+paradigms: [default]
+research_debt_addressed: |
+  Agent material tends to start from a framework or a model, and to treat reliability as a
+  property of the model. This chapter starts from the system: the line between an agent and a
+  workflow, and when an agent is the wrong tool; the harness as the place where failures are
+  bounded, presented as this guide's framing because no source measures it; and the long-horizon
+  trend read with its intervals, its task suite and its measurer's own caveats, never as a
+  forecast. It ends with a map from the failures a reader will see to the chapters that answer
+  them.
+task_classes: [agent-design, architecture-decision, evidence-reading]
+companion_modules: [mini_harness]
+provenance:
+  ai_tools: ["Claude Opus 5.5 (Anthropic)"]
+  audit_history:
+    - { date: 2026-12-07, type: authored, file: src/content/agent-engineering/00-why-agent-engineering.mdx }
+  citation_backstop: manual
+los:
+  - id: AGE-0.1
+    bloom: explain
+    statement: "Explain the difference between an agent and a workflow by who decides the next step, and why a list of an agent's components (a model, tools, instructions) does not yet describe a running system."
+    anchor: what-an-agent-is
+    threshold: true
+  - id: AGE-0.2
+    bloom: compare
+    statement: "For a described task, choose a workflow, an agent, or a workflow with one agent step, and say what each choice gives up in cost, latency, predictability and coverage."
+    anchor: agent-or-workflow
+    threshold: true
+  - id: AGE-0.3
+    bloom: analyze
+    statement: "Locate each failure of a described agent in a part of its harness (the loop, the tool executor, state, context assembly, stop conditions, budgets, permissions, the trace), and present agent = model + harness as this guide's framing, not as a measured result."
+    anchor: harness-decides
+    threshold: true
+  - id: AGE-0.4
+    bloom: explain
+    statement: "Read a time-horizon result: what it measures (task difficulty in human time, at a 50% success rate), its interval, its task suite and the harness it was run in, and why its trend is not a forecast for your own tasks."
+    anchor: long-horizon-trend
+    threshold: true
+  - id: AGE-0.5
+    bloom: analyze
+    statement: "Map a described agent failure to the part of the harness and the chapter of this guide that answer it."
+    anchor: guide-map
+    threshold: false
+---
+
+import YouWillLearn from '@brandon_m_behring/book-scaffold-astro/components/YouWillLearn.astro';
+import Pitfall from '@brandon_m_behring/book-scaffold-astro/components/Pitfall.astro';
+import Practice from '@brandon_m_behring/book-scaffold-astro/components/Practice.astro';
+import ScenarioQuiz from '../../components/ScenarioQuiz.tsx';
+import whyAgentsData from '../../data/agents_why_agent_engineering_demo.json';
+import DatedCallout from '../../components/DatedCallout.astro';
+
+# Why agent engineering: the code around the model
+
+<YouWillLearn prerequisites="LLM App Engineering Chapter 8: you have seen an agent loop with its guards. No other agent background is assumed.">
+- What separates an **agent** from a **workflow**, and when an agent is the **wrong tool** for the job.
+- Why this guide treats the **harness**, the code around the model, as where an agent's reliability is decided, and how to place any failure in one of its parts and the chapter that answers it.
+- How to **read the long-horizon trend**: what a time horizon measures, its interval, its task suite, and why it is not a forecast.
+</YouWillLearn>
+
+## The model upgrade that changed nothing
+
+A support team runs an agent that answers order questions and can start refunds. A month of its
+failure log holds three kinds of entry, and the team decides the model is the problem. They swap
+in a stronger model and wait for the log to shrink. It barely does.
+
+Read the three entries again. One run never ended: the model kept calling a search tool, nothing
+told the loop to stop, and it ran until someone killed it. One lookup tool returned an entire
+table of orders, thousands of rows, into the model's context, and every answer after it was
+worse. And a refund tool ran the moment the model called it, with no confirmation, for an order
+the refund policy excludes.
+
+Predict: which change would have moved the failure rate more, the stronger model or a change to
+the code around it? And for each of the three failures, where in that code would the change go?
+
+<Pitfall title="A stronger model does not repair the code around it">
+Each of the three failures is a property of the code that runs the model. A loop with no stop
+condition can run forever whatever model sits in it. A tool that returns a whole table floods any
+model's context. A refund tool with no gate runs whenever any model calls it. A better model may
+trigger these failures less often; only the code around it can bound them, with a budget that
+ends the run, a tool that returns one page at a time, and a gate that asks before money moves.
+</Pitfall>
+
+## What an agent is, and what a workflow is
+{/* anchor: what-an-agent-is */}
+
+Two systems can use the same model, the same tools and the same prompt and still be different
+kinds of system. What separates them is who decides what happens next.
+
+In a **workflow**, the steps are fixed in code. A model call may sit inside a step (classify this
+ticket, extract these fields, draft this reply), but the code decides which step runs next, and
+the order is the same for every input. In an **agent**, a model is called in a loop and chooses
+the next action itself, a tool call or a final answer, from what it has seen so far. Your code
+still runs the tools and keeps the state, but the path through them is the model's choice, made
+again on every turn.
+
+Two vendors' definitions draw the line in the same place: whether the model controls the flow.
+
+<DatedCallout asOf="2024-12-19" source="Anthropic, Building effective agents" href="https://www.anthropic.com/research/building-effective-agents" reminder="source">
+Anthropic's engineering post separates **workflows**, "systems where LLMs and tools are
+orchestrated through predefined code paths", from **agents**, "systems where LLMs dynamically
+direct their own processes and tool usage". It names the basic building block of agentic systems
+as an LLM enhanced with augmentations such as retrieval, tools and memory.
+</DatedCallout>
+
+<DatedCallout asOf="2026-12-07" accessed source="OpenAI, A practical guide to building agents" href="https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf" reminder="source">
+OpenAI's guide (an undated PDF) defines agents as "systems that independently accomplish tasks on
+your behalf", and says that applications that integrate LLMs but don't use them to control
+workflow execution are not agents. It names three core components of an agent: the model, tools,
+and instructions (explicit guidelines and guardrails).
+</DatedCallout>
+
+<DatedCallout asOf="2026-12-07" accessed source="Google Agent Development Kit docs, Agents" href="https://adk.dev/agents/index.md" reminder="source">
+Google's Agent Development Kit docs name the basic components of an agent as an AI model, task
+instructions and, optionally, a set of tools.
+</DatedCallout>
+
+Those component lists say what an agent *has*. They do not yet describe a system that runs: the
+loop that calls the model and feeds each result back, the limits that end the loop, the rules for
+which tool calls may run, and the record of what happened. A model, its tools and its
+instructions on a slide are a design; the code that runs them is what fails at three in the
+morning, and it is what this guide is about.
+
+The line between the two kinds of system need not be all or nothing. Often the right build is a
+workflow with an agent at the one junction where the next step depends on what was just found.
+[LLM App Engineering Chapter 8](/ai-engineering/chapters/llm-app-engineering/agents-tool-use/)
+built the basic loop and its guards; this guide starts from there.
+
+## When an agent is the wrong tool
+{/* anchor: agent-or-workflow */}
+
+Ask one question before you build: can you write the steps down before you see the input? If you
+can, write them as code. A model call can still do the hard part of any step, but the order, the
+branches and the stopping point are yours, fixed and testable. Reach for an agent only where the
+next step genuinely depends on what the last one revealed, such as which file to read next while
+chasing a bug, or which record explains a mismatch.
+
+| What the task looks like | What to build |
+|---|---|
+| The steps are known before the input arrives | A workflow, with model calls inside its steps |
+| The steps are known except at one junction, where the next move depends on what was found | A workflow with an agent step at that junction, and a harness around that step |
+| The path itself is the unknown: open-ended debugging, research, exploration | An agent, with a full harness |
+
+The choice is a trade, and each side gives something up.
+
+- **An agent gives up predictability.** The number of steps, the spend and the latency vary from
+  run to run, and your tests have to cover paths you never wrote. Errors also compound. If each
+  step were right with probability $p$, independently, a run of $k$ steps would be right with
+  probability $p^k$: 0.95 per step gives about 0.60 over ten steps and about 0.36 over twenty.
+  Real errors are not independent, and an agent that reads its tool results can sometimes notice
+  and repair a mistake, which is why results are fed back at all. The arithmetic shows a
+  direction, not a rate.
+- **A workflow gives up coverage.** It handles the paths you drew and no others. A new case is a
+  code change, and where the right branch can only be chosen after looking at the data, a
+  workflow either enumerates the branches or asks a model to pick one, which is an agent step by
+  another name.
+- **An agent also needs a harness.** Budgets, a permission gate, a trace and evals are real work,
+  and a workflow needs less of each.
+
+This guide's default is the simplest structure that works: a workflow first, an agent step only
+where the branching cannot be written down, and a harness for every agent step. One vendor's
+published advice says the same.
+
+<DatedCallout asOf="2024-12-19" source="Anthropic, Building effective agents" href="https://www.anthropic.com/research/building-effective-agents" reminder="source">
+Anthropic's post recommends "finding the simplest solution possible, and only increasing
+complexity when needed. This might mean not building agentic systems at all", because agentic
+systems often trade latency and cost for better task performance. It warns that the autonomy of
+agents means higher costs and the potential for compounding errors, and recommends extensive
+testing in sandboxed environments, along with appropriate guardrails.
+</DatedCallout>
+
+## The harness decides reliability
+{/* anchor: harness-decides */}
+
+This guide's framing is **agent = model + harness**. The **harness** is everything around the
+model that turns its outputs into actions and the world into its context:
+
+| Part | What it does | What breaks without it | Chapter |
+|---|---|---|---|
+| The loop | Calls the model, runs the action it chose, feeds the result back | Without an end condition, a run that never stops | 1 |
+| Tool registry and executor | Holds the tool definitions, runs each call, returns errors as results the model can read | A tool returns a whole table; a crash where the model needed a message | 4 |
+| State | Keeps what the run has done, somewhere the next call or session can read it | A new session remembers nothing; two stores send the same history twice | 1, 3 |
+| Context assembly | Decides what each model call reads, and in what order | The early instruction lost in a long context; the budget spent on unused tool definitions | 2, 3 |
+| Stop conditions | End the run, and decide what it returns | A run that never ends; a run that ends with nothing to show | 1 |
+| Budgets | Cap the steps, tokens, money and time a run may spend | A bill nobody approved | 1 |
+| Permissions | Decide which actions run, which ask a person first, and which never run | A refund with no confirmation; private data sent out | 1, 10 |
+| The trace | Records every step: what was read, chosen, allowed and returned | A failure nobody can explain the next morning | 1, 11 |
+
+Place the opener's three failures in that table. The run that never ended had no stop condition
+and no budget. The table of orders was a tool executor with no bound on its results, landing in a
+context with no budget. The refund was a write with no permission rule. None of the three is in
+the model's row, because the model has no row: it proposes, and the harness decides which
+proposals become actions, what the model reads next, and when the run is over.
+
+Be exact about what kind of claim this is. Vendors use the word *harness* for the layer around the
+model and name its parts. The equation is this guide's own: no
+source in its evidence states it, and none measures how much of an agent's reliability the
+harness accounts for against the model. The argument is structural. A failure the harness
+permits is reachable by any model; a failure the harness bounds is bounded for every model.
+
+<DatedCallout asOf="2026-12-07" accessed source="Claude Code docs, How Claude Code works" href="https://code.claude.com/docs/en/how-claude-code-works.md" reminder="source">
+Anthropic's Claude Code docs say: "Claude Code is the layer around the model that provides the
+tools and manages the context the model sees. This surrounding layer is what the term agentic
+harness refers to."
+</DatedCallout>
+
+<DatedCallout asOf="2026-12-07" accessed source="OpenAI Agents API docs, Architecture" href="https://developers.openai.com/api/docs/guides/agents-api/architecture.md" reminder="source">
+OpenAI's Agents API docs describe the harness as "the OpenAI-hosted Codex instance that runs the
+model and tool loop and maintains the agent's session". OpenAI's post [Unrolling the Codex agent
+loop](https://openai.com/index/unrolling-the-codex-agent-loop/) (2026-01-23) also calls its agent
+the "harness".
+</DatedCallout>
+
+<DatedCallout asOf="2026-12-07" accessed source="Gemini API docs, Agents overview" href="https://aistudio.google.com/docs/agents.md" reminder="source">
+Google's Gemini API docs say its managed agents, in Public Preview, give "a configurable agent
+harness": a single API call provisions a Linux sandbox where the agent reasons, executes code,
+manages files and browses the web.
+</DatedCallout>
+
+One team's report points the same way, with a scope you must keep. It is a vendor's account of
+its own experiment, not a measurement of harness against model, and the full account belongs to
+[Chapter 8](/ai-engineering/chapters/agent-engineering/coding-agents-as-systems/).
+
+<DatedCallout asOf="2026-02-11" source="OpenAI, Harness engineering" href="https://openai.com/index/harness-engineering/" reminder="source">
+In OpenAI's harness-engineering post, one internal team describes a five-month experiment
+building an internal beta product with 0 lines of manually written code, three engineers driving
+Codex. It reports that early progress was slower than expected, "not because Codex was incapable, but because the environment was
+underspecified", and says the result depends heavily on that repository's structure and tooling
+and should not be assumed to generalize.
+</DatedCallout>
+
+This guide's companion library, `mini_harness`, implements each part in the table in plain
+Python, with scripted policies in the model's seat, so every part can be watched failing and then
+fixed. [Chapter 1](/ai-engineering/chapters/agent-engineering/harness-anatomy/) opens it. For
+Claude-specific depth on the harness frame, see the companion design book's chapter, [the harness frame](https://claude-books.brandon-behring.dev/design/chapters/ch01-harness-frame/). {/* names-ok: canon-required label for the claude-books cross-link */}
+
+## Reading the long-horizon trend
+{/* anchor: long-horizon-trend */}
+
+The case for engineering the harness grows with the length of the task: more steps, more
+context, more chances for an error to compound, more spend. One metric tries to measure how long
+a task agents can take on: the **time horizon**, introduced in a 2025 paper (arXiv 2503.14499).
+It is easy to misread. Read five things before the headline number.
+
+1. **What it measures.** A model's 50% time horizon is the time *humans* typically take on the
+   tasks that the model completes with 50% success. It measures how hard the tasks are, in human
+   time, not how long the agent runs.
+2. **Its success threshold.** Fifty percent is a coin flip. A task at a model's horizon fails half
+   the time. A task you need done every time sits below the horizon, and the metric does not tell
+   you how far below.
+3. **Its interval.** Each horizon is an estimate fitted to a task suite, with a 95% interval, and
+   the intervals can be very wide. Read the interval before the point.
+4. **Its task suite and its harness.** A horizon is measured on one suite of tasks, with the
+   model run inside one scaffold that gives it tools and manages the loop: a harness. It describes
+   that model, in that harness, on that kind of task. Your tasks, your context and your harness
+   are a different population.
+5. **Why it is not a forecast.** A doubling time is a trend fitted to past measurements.
+   Extending it assumes the trend continues and that the suite keeps measuring what it measured
+   before; suites saturate, and the measurer itself warns that its results may overstate
+   real-world capability. This guide does not extend the line.
+
+<DatedCallout asOf="2026-07-10" source="METR, arXiv 2503.14499" href="https://arxiv.org/abs/2503.14499" reminder="source">
+METR's paper (first submitted 2025-03-18) proposes the 50%-task-completion time horizon: "the time
+humans typically take to complete tasks that AI models can complete with 50% success rate". On
+its tasks it found the frontier time horizon doubling approximately every seven months since
+2019, though the trend may have accelerated in 2024; the [full
+text](https://arxiv.org/html/2503.14499) gives every 207 days, with a 95% bootstrapped confidence
+interval of 166–240 days. The paper discusses the limits of its results, including their degree
+of external validity.
+</DatedCallout>
+
+<DatedCallout asOf="2026-11-20" source="METR, Q4 2026 capability update" href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/" reminder="source">
+METR's update of 2026-11-20 finds, across its TH1.1 and TH2 task suites, time horizons doubling
+roughly every 3.61 months (95% CI 2.08–4.94). In its pooled TH1.1 + TH2 table, the 50% time
+horizon is 40 h (95% CI 13–2645) for GPT-6 Astra and 39 h (12–1253) for Opus 5.5. For tasks
+scored beyond any human in its data, METR estimated human times; it calls those estimates "quite
+speculative" and finds the trends fairly robust to them. Human baselines directly supply only 9%
+of its task-time estimates. Within a year of the metric's first release, models had saturated the
+TH1.1 suite, which includes tasks up to 30 hours, and METR writes that it is increasingly
+concerned that its easy-to-run, containerized evals could overestimate real-world capabilities,
+because similar RL environments have become common in training.
+</DatedCallout>
+
+<DatedCallout asOf="2026-09-08" source="METR, Task-completion time horizons of frontier AI models" href="https://metr.org/time-horizons/" reminder="source">
+METR's time-horizons page says a time horizon is "a measure of the difficulty of a task, rather
+than the time an AI spends to complete the task". Its tasks are mainly software engineering,
+machine learning and cybersecurity tasks, designed to be self-contained and well-specified, and
+METR suggests reading its 2-hour tasks as what someone with low or no prior context, like a new
+hire, could complete in 2 hours. Each evaluation combines a model with a scaffold that gives it
+tools and manages the interaction loop. The page is no longer actively updated, and it says that
+measurements above 16 hours are unreliable with its current task suite.
+</DatedCallout>
+
+A different quantity often sits beside these numbers: how long one agent run lasted. A run's
+duration is wall-clock time on one team's setup, with its own harness and repository. It is not a
+time horizon, which is the human time of tasks a model completes half the time, so never compare
+the two. A report of a long run shows what one vendor's harness did in its own scoped setting.
+Whatever its length, a run that long is the case the next chapter's budgets are for.
+
+<DatedCallout asOf="2026-12-07" accessed source="OpenAI Developers blog, Run long horizon tasks with Codex" href="https://developers.openai.com/blog/run-long-horizon-tasks-with-codex.md" reminder="source">
+An undated OpenAI developer-blog post reports Codex running for about 25 hours uninterrupted on
+about 13M tokens, and calls it "an experiment, not a production rollout". Separately, in OpenAI's
+[harness-engineering post](https://openai.com/index/harness-engineering/) (2026-02-11), one team
+in a five-month internal experiment reports regularly seeing single Codex runs work on one task
+for upwards of six hours, and warns that this depends heavily on its repository's structure and
+tooling and should not be assumed to generalize.
+</DatedCallout>
+
+## The guide's map
+{/* anchor: guide-map */}
+
+Every chapter that follows answers a failure you will meet. Start from the symptom.
+
+| You see | Look at | Chapter |
+|---|---|---|
+| A run that never ends, ends with nothing, or costs more than anyone approved | Stop conditions, budgets, the trace | [1: Harness anatomy](/ai-engineering/chapters/agent-engineering/harness-anatomy/) |
+| Answers that get worse as the run gets longer, or ignore something read earlier | Context assembly and the context budget | [2: Context engineering](/ai-engineering/chapters/agent-engineering/context-engineering/) |
+| A long task that loses its thread after a summary, or in a new session | Clearing, compaction, memory, hand-off notes | [3: Compaction, memory and hand-offs](/ai-engineering/chapters/agent-engineering/compaction-memory-handoffs/) |
+| The wrong tool chosen, or a tool result that floods the context | Tool definitions and bounded results | [4: Tool design](/ai-engineering/chapters/agent-engineering/tool-design/) |
+| Tools that live in another system or team | MCP servers and clients | [5: MCP in depth](/ai-engineering/chapters/agent-engineering/mcp-in-depth/) |
+| Instructions ignored, or so long they crowd out the task | Skills and instruction files | [6: Skills and instructions](/ai-engineering/chapters/agent-engineering/skills-and-instructions/) |
+| One context that cannot hold the whole job | Sub-agents and multi-agent systems | [7: Sub-agents and multi-agent](/ai-engineering/chapters/agent-engineering/subagents-and-multi-agent/) |
+| A coding agent whose changes pass locally and break the build | The coding agent as a system: sandbox, approvals, tests | [8: Coding agents as systems](/ai-engineering/chapters/agent-engineering/coding-agents-as-systems/) |
+| An agent that acts through a screen, or talks in real time | Computer-use and voice agents | [9: Computer use and voice](/ai-engineering/chapters/agent-engineering/computer-use-and-voice/) |
+| An agent that follows instructions hidden in a page or an email | Untrusted content, permissions, isolation | [10: Agent security](/ai-engineering/chapters/agent-engineering/agent-security/) |
+| An agent that passes the demo and fails in production one run in several | Repeated trials and graders | [11: Agent evals in practice](/ai-engineering/chapters/agent-engineering/agent-evals-in-practice/) |
+
+[Chapter 12](/ai-engineering/chapters/agent-engineering/agent-design-capstone/) puts all of them
+together in one design you defend on the rubric.
+
+## See it: agent or workflow, and where it broke
+
+Eight short cases. For the first three, decide what to build. For the rest, place the failure in
+the part of the harness that should have caught it. Commit to an answer before you reveal one.
+
+<ScenarioQuiz client:visible data={whyAgentsData} />
+
+The pattern: decide by who should choose the next step, and when something breaks, look first
+for the part of the harness that let it happen.
+
+<Practice id="ap-desk-agent-or-workflow" difficulty={2}>
+An accounts-payable team asks you for "an AI agent" to process supplier invoices. Most invoices
+match a purchase order line for line. A few do not, and resolving those means looking up the
+purchase order, the goods-received record and the email thread with the supplier, in an order
+that depends on what each lookup shows. Paying an invoice moves money.
+
+Decide what to build: a workflow, an agent, or a workflow with an agent step. Name the three
+harness parts you would build first, and why. Then say what the long-horizon trend does, and does
+not, tell you about how much of this to automate.
+
+<details>
+<summary>One defensible answer</summary>
+
+- **What to build:** a workflow with one agent step. Matching an invoice to its purchase order is
+  a fixed sequence (extract the fields, look up the order, compare), so it is code with a model
+  call for the extraction. Only the mismatch case needs a choice of next lookup that depends on
+  what the last one showed; that is the agent step, entered only when the comparison fails.
+- **First three harness parts:**
+  - *Permissions:* payment is a write that moves money, so it is never an agent action that runs
+    unasked. The agent step's output is an explanation and a proposed resolution; a person, or the
+    workflow's own rule, approves payment.
+  - *Stop conditions and budgets:* the agent step gets a step and spend budget sized to the
+    lookups a resolution needs, and when it stops it returns what it established and what is
+    still open, so the clerk starts from its partial work.
+  - *The trace:* every lookup and result is recorded, because an auditor will ask why an invoice
+    was paid, and "the model decided" is not a record anyone can check.
+- **The trend:** a rising time horizon says that, on the measurer's suite of self-contained tasks
+  and inside its harness, models complete harder tasks half the time, with wide intervals. It does not say that this agent step, with your records and your harness, succeeds
+  as often as a payment process needs, and a 50% threshold is far below that. Measure the agent
+  step on your own past mismatches, with repeated trials, before widening its autonomy.
+</details>
+</Practice>
+
+## How this is graded
+
+- **Technical Correctness** — you define an agent by who chooses the next step, name the parts of
+  the harness, and state what a time horizon measures (human task time at 50% success, on one
+  suite, in one harness), not how long an agent runs.
+- **Trade-off Awareness** — this chapter's weighted dimension: you choose a workflow, an agent or
+  a hybrid by what each gives up (predictability, coverage, the cost of a harness), and you put
+  effort where the failure is, which for the opener's failures is the harness, not the model.
+- **Evaluation Rigor** — you quote a horizon with its interval and its suite, keep a vendor's
+  report of its own experiment scoped to that experiment, and say when a claim is the guide's
+  framing rather than a measurement.
+- **Communication** — you can say in one sentence why the stronger model did not help ("each of
+  those failures is reachable by any model in that harness"), and you name the part of the
+  harness, not "the AI", when you explain a failure.
+
+### Industry variation
+
+- **Startup** — one agent, a handful of tools and a small team. The risk is building an agent
+  where a twenty-line workflow would do; the cheapest reliability is a workflow with one agent
+  step.
+- **Enterprise or regulated** — writes that move money or touch personal data sit behind
+  permission rules and an audit trace from the first release, and an agent step must show its
+  record before it gets more autonomy.
+- **Big tech platform** — many teams share one harness, so its defaults (budgets, stop behavior,
+  what the trace records) are a platform decision, and a missing default becomes everyone's
+  incident.
+- **Frontier lab** — long runs and capability measurement are the work. Horizons are read with
+  their intervals and their suites, and the harness used to measure a model is itself a variable
+  to report.
+
+## Stretch: three changes to the harness
+
+Take the opener's agent and write, for each of its three failures, the smallest change to the
+harness that would have bounded it: where it goes in the loop, what value it needs, and what the
+run returns when it fires. You will find that the stop condition is the hardest of the three,
+because "stop" is easy and "stop, and hand back what you have so far" is not.
+
+Next: **Chapter 1, Harness anatomy**, which takes the harness apart one piece at a time, the loop,
+the stop conditions, the budgets, the permission gate and the trace, and runs each in the
+companion.
