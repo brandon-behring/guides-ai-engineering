@@ -6,7 +6,9 @@
 > said. Record a practice session (your own prompts and the assistant's replies, plus what you
 > said aloud), then grade it with this sheet. Score each line 0–2: **0** absent, **1** present but
 > late or weak, **2** clear and unprompted. Grade only what an observer could see in the transcript
-> and hear from you, not what you thought.
+> and hear from you, not what you thought. Mark a line **n/a** only when the recording shows its
+> situation never arose (the assistant was never wrong; there was no fix to re-test). An n/a line
+> takes the score of the lowest other line in its dimension, so it neither raises nor lowers it.
 
 The four dimensions are the series' own rubric (Working with AI, Ch 1), not an employer's
 published one. The Working with AI companion's `review-rubric.md` grades the work; this sheet
@@ -32,7 +34,7 @@ grades the session.
 
 | Line | Look for in the transcript | Score |
 |---|---|---|
-| Tests or invariants first | A test, a property or an example the code must pass appears before the code | |
+| Tests or invariants first | A test, a property or an example for the new behaviour appears before the code; a run of the existing suite does not count | |
 | Checks run, not assumed | "It works" follows a run you can point to, not the assistant's word | |
 | Regressions guarded | After a fix, you re-ran what passed before | |
 
@@ -47,10 +49,13 @@ grades the session.
 ## Totals
 
 - Sum each dimension (0–6). Count the **round's weighted dimension twice**: Evaluation Rigor for
-  an agentic coding round (Ch 3), Communication for a take-home defense (Ch 5). Total: ___ / 30.
+  an agentic coding round (Ch 3), Communication for a take-home defense (Ch 5), and for any other
+  round the dimension its chapter weights. Total: ___ / 30.
 - **Into the Ch 12 grid,** a dimension enters its 0–2 cell as its lowest line, not its sum.
 - **Read the lowest line, not the total.** Find the first moment in the transcript where that line
   went wrong, and rehearse that moment: the same task, the same point, done the way a 2 would do
   it.
-- **Time to first test.** Note how many minutes passed before the first test or invariant appeared.
-  If it was most of the session, Evaluation Rigor is your rehearsal target whatever the scores say.
+- **Time to first test.** Note how many minutes passed before the first test or invariant for the
+  new behaviour appeared. A run of the existing suite does not count; it is the baseline, a separate
+  step. If it was most of the session, Evaluation Rigor is your rehearsal target whatever the scores
+  say.

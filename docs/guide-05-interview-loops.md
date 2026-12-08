@@ -12,7 +12,8 @@ Every chapter is `draft: true` until the guide passes the acceptance gate and th
 - **The round, not the company.** Chapters are organized by round archetype: what the round is,
   what it lets you use, what it grades, how it fails. Company specifics (a company's AI rule for a
   round, a platform's feature, a survey number) appear only inside a `<DatedCallout>`, with the
-  source's date and the "ask your recruiter" line.
+  source's date and the closing line its kind calls for: "ask your recruiter" for a rule that binds
+  the candidate, the source reminder for everything else (§ Callout reminders).
 - **Volatile by design.** Every chapter is `volatility: feature-surface` (90-day review). The
   durable part is the judgment each round tests; the perishable part is fenced in callouts so a
   refresh edits callouts, not prose.
@@ -34,7 +35,7 @@ Every chapter is `draft: true` until the guide passes the acceptance gate and th
 | **B — Coding rounds** | 3 | `agentic-coding-round` | Steering a coding agent in a multi-file repo; the session can be watched and replayed | agentic-round, platform |
 | | 4 | `the-ai-free-round` | Live coding, code reading and assessments without AI, and why they stay | ai-free |
 | | 5 | `take-home-and-defense` | AI-allowed build, then defend and extend it, then review without AI | take-home |
-| | 6 | `ai-conducted-interviews` | An AI interviewer: adaptive follow-ups, transcript scoring, disclosure and consent | ai-interviewer, integrity |
+| | 6 | `ai-conducted-interviews` | An AI interviewer: adaptive follow-ups, scoring the record, disclosure and consent | ai-interviewer, integrity |
 | **C — AI-engineering rounds** | 7 | `llm-system-design-round` | The current prompt set; scoping, evals, cost and failure as first-class | design-eval-debug |
 | | 8 | `eval-design-round` | Eval-first design; calibrated judges; what a strong answer measures | design-eval-debug |
 | | 9 | `debug-the-llm-app-round` | A looping agent; right document, wrong answer; regression after a model swap | design-eval-debug |
@@ -42,9 +43,8 @@ Every chapter is `draft: true` until the guide passes the acceptance gate and th
 | **D — The person** | 11 | `deep-dive-and-behavioral` | Concise two-way delivery; the project deep dive; values rounds | behavioral |
 | **E — Capstone** | 12 | `mock-loop-capstone` | A full mock loop on the rubric; a four-week preparation plan | all |
 
-Cross-links (durable depth lives elsewhere): Ch 3 → Working with AI Ch 2–6 and 9; Ch 7 → LLM App
-Engineering Ch 11 and Production AI Systems Ch 11; Ch 8 → Evaluation Ch 12; Ch 9 → Production AI
-Systems' incident and monitoring chapters.
+Cross-links to other guides, where the durable depth lives, are listed chapter by chapter in the
+last column of § Who owns what; that table is the one list.
 
 ## Terms (use these words, with these meanings, in every chapter)
 
@@ -59,8 +59,9 @@ Systems' incident and monitoring chapters.
 - **Transcript:** the record of a session with an assistant: the candidate's prompts, its replies,
   and what the candidate accepted, changed or rejected. Say only what the evidence says about it:
   platforms say they save it for review and replay, and some vendors say they score AI skills from
-  it; no company page in the evidence says the company scores the prompt log. Never write that
-  "the transcript is graded" as a general fact.
+  it; no company page in the evidence says the company scores the prompt log. (Perplexity's Spike
+  Round records the session and lists effective use of AI tools among its criteria, but does not say
+  it scores the log.) Never write that "the transcript is graded" as a general fact.
 - **Disclosure note:** the candidate's written account of AI use (companion
   `ai-use-disclosure.md`).
 - **Record:** in an AI-conducted interview, the recording or transcript of the candidate's answers
@@ -105,7 +106,9 @@ home is:
 | Codility's candidates page | Ch 0 | cut from Ch 4 |
 | Codility's November update | Ch 3, one callout | — |
 | Meta's FAQ | Ch 2 | cut from Ch 3 |
-| Datadog | Ch 3 | cut from Ch 2 |
+| Datadog: AI-assisted coding interviews for certain roles | Ch 3 | cut from Ch 2 |
+| Datadog: questions live on a take-home | Ch 5 | — |
+| Sonar: AI on a take-home, and output you can speak to | Ch 5 | — |
 | GitLab | Ch 2 | cut from Ch 5 |
 | Sierra's debugging pilot | Ch 9 | cut from Ch 4 |
 | Sierra's onsite build | Ch 5 | — |
@@ -133,14 +136,19 @@ with the weighted one reading `- **Dimension** — this chapter's weighted dimen
 sentence. `### Industry variation` bullets read `- **Segment** — …`.
 
 **Scoring sheets and the capstone grid.** A cell is scored 0–2. A score that doubles a dimension
-doubles the round's own weighted dimension from the table above, never Communication by default:
+doubles the round's own weighted dimension from the list above, never Communication by default:
 the transcript self-review doubles Evaluation Rigor for Ch 3 and Communication for Ch 5, and each
-row of the Ch 12 grid doubles its round's dimension (a round of five cells, 0–10). A dimension of
-the transcript self-review (three lines, 0–6) enters a 0–2 grid cell as its lowest line.
+row of the Ch 12 grid doubles its round's dimension (a row of four cells with the doubled one
+counted again, 0–10). The partner scores a cell as the lowest of the script's Watch-for items. A
+dimension of the transcript self-review (three lines, 0–6) enters a 0–2 grid cell as its lowest
+line; Working with AI's review rubric scores each dimension 0–2, and its own total, which doubles
+Communication, stays off the grid. Where two sources score one cell, the cell takes the lower.
 
-**Planning.** Ch 1's allocation sets each round's gap $g$ from 0 to 3. Ch 12's week-1 baseline
-supplies it: $g = 2 -$ the round's lowest cell, or 3 for a round you could not finish. Weeks 2 and 3
-are sized with Ch 1's formula. Ch 4 owns the unaided-practice routine; Ch 12 refers to it.
+**Planning.** Ch 1's allocation sets each round's gap `g` from 0 to 3. Ch 12's week-1 baseline,
+one timed attempt at every round on the map (Ch 1's floor), supplies it: `g = 2 − (the round's
+lowest cell)`, or 3 for a round you could not finish. A round on the map has no gap until it has
+had that attempt. Weeks 2 and 3 are sized with Ch 1's formula. Ch 4 owns the unaided-practice
+routine; Ch 12 refers to it.
 
 ## Callout reminders
 
@@ -182,9 +190,10 @@ are sized with Ch 1's formula. Ch 4 owns the unaided-practice routine; Ch 12 ref
 - **Links to guides not yet built** (Agent Engineering, LLM Foundations): none. Wave 5 adds them.
 - **Demos:** one hand-authored `ScenarioQuiz` per chapter (`src/data/loops_<slug_with_underscores>_demo.json`): round
   scenarios and judgment calls, never fabricated model output, never a company's real question.
-- **Companion:** `companion/interview-loops/`: a round-rules checklist (Ch 2, and Ch 6 for what to
-  confirm about an AI-conducted round), an AI-use disclosure note template (Ch 2, 5), a transcript
-  self-review rubric (Ch 3, 5), and mock-loop scripts (Ch 12).
-  Workflow artifacts, no library.
+- **Companion:** `companion/interview-loops/`, workflow artifacts, no library. The files, with the
+  chapters that teach them and (after the semicolon) others that link them:
+  `round-rules-checklist.md` (Ch 2, and Ch 6 for what to confirm about an AI-conducted round;
+  Ch 12), `ai-use-disclosure.md` (Ch 2, 5; Ch 11 rehearses it aloud), `transcript-self-review.md`
+  (Ch 3, 5; Ch 9, 12) and `mock-loop-scripts.md` (Ch 12).
 - **Rubric:** the series' four dimensions (Technical Correctness · Trade-off Awareness · Evaluation
   Rigor · Communication); each chapter names its weighted dimension.

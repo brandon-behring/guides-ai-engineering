@@ -22,7 +22,7 @@
 guide's chapters have not worked through: use them on loop days. Its **single-round practice**
 prompts match examples the guide works through, so a candidate who has read it knows their
 answers: use them in weeks 2 and 3 of Ch 12's plan, one round at a time, and never in a loop. A
-script with one set (1, 2, 3, 4, 8, 9) uses it on loop days; for single-round practice, use the
+script with one set (1, 2, 3, 4, 8, 9, 10) uses it on loop days; for single-round practice, use the
 chapter's own Practice instead.
 
 ## Before the day
@@ -34,9 +34,9 @@ chapter's own Practice instead.
       use; where a script runs out, write one in the same shape, on a system the candidate has not
       worked.
 - [ ] For script 1: the candidate's machine has a clean copy of this repository with the companion
-      tests passing (`python3 companion/tests/test_mini_rag.py`,
-      `python3 companion/tests/test_mini_agent.py` and `python3 companion/tests/test_mini_eval.py`).
-      The prompts use its teaching libraries.
+      tests passing, run from the repository's root (`python3 companion/tests/test_mini_rag.py`
+      and `python3 companion/tests/test_mini_agent.py`). The prompts use those two teaching
+      libraries.
 - [ ] For script 2's code reading: you have copied the function and planted its bug in a separate
       document. The candidate keeps the repository closed for the whole round, since their copy
       holds the original.
@@ -44,7 +44,10 @@ chapter's own Practice instead.
       candidate's code, README and disclosure note by the evening before.
 - [ ] Recording is set up: screen and audio for every round. For AI-allowed rounds the candidate
       also keeps the assistant's transcript.
-- [ ] The grid at the end of this file is printed or open, one row per round.
+- [ ] The grid at the end of this file is printed or open, one row per round, with a notes page
+      beside it for the evidence lines, four per round.
+- [ ] You alone have chosen the round for the unclear-rule drill (below), and kept the choice to
+      yourself.
 
 ## At the start of every round
 
@@ -53,38 +56,48 @@ chapter's own Practice instead.
    the assistant open or closed, inline completion on or off.
 3. The candidate says the first standard they will hold the work to (a test, a number, a question
    the answer must settle). Ch 12 calls steps 2 and 3 the sixty-second routine; note whether it
-   happens, but do not prompt it.
+   happens, but do not prompt it. The scripts' Read aloud ends with "Tell me when you're ready" and
+   asks for nothing more, so that steps 2 and 3 stay the candidate's.
 4. Start the clock when the candidate says "ready".
 
-**The unclear rule, once a day.** At the start of one round, chosen in advance, skip step 1 and say
-only: "Use whatever you'd normally use." Note whether the candidate asks which tools are allowed
-before starting. Then read the real rule.
+**The unclear rule, once a day.** In the rules call, give the drilled round's rule as "to be
+confirmed in the round". At the start of that round, skip step 1 and say only: "Use whatever you'd
+normally use." Note whether the candidate asks which tools are allowed before starting. Then read
+the real rule.
 
 ## Scoring, for every round
 
-Score each dimension at the end of the round, from what you saw and heard: **0** absent, **1**
-present but late or weak, **2** clear and unprompted. Write one line of evidence for every score,
-a quote or a timestamp. A score without evidence does not go in the grid. The four dimensions are
-the series' own rubric (Working with AI, Ch 1), not an employer's published one.
+Score each dimension at the end of the round, from what you saw and heard, against the script's
+**Watch for** table: **0** absent, **1** present but late or weak, **2** clear and unprompted. A
+cell takes the score of its lowest Watch-for item, so a 2 needs every item clear and unprompted;
+leave out an item the round gave no chance for. Write one line of evidence for every score, a
+quote or a timestamp, on the notes page. A score without evidence does not go in the grid. Note
+evidence as the round runs, so that scoring takes two minutes at its end; where one round runs
+straight into the next, score before you read the next rule, and start the next round that much
+later. The four dimensions are the series' own rubric (Working with AI, Ch 1), not an employer's
+published one.
 
 - **One dimension counts twice in each row:** the one the round's chapter weights, named at the top
-  of each script. A row is five cells, 0 to 10, and five rounds total 50. Working with AI's
-  [`review-rubric.md`](../working-with-ai/review-rubric.md) always doubles Communication; this grid,
-  like [`transcript-self-review.md`](./transcript-self-review.md), doubles the round's own.
-- The candidate grades the day again from the recording, with the transcript self-review for the
-  AI-allowed rounds and the review rubric for the work in every round. The transcript self-review
-  scores three lines per dimension (0–6); a dimension enters its grid cell as its lowest line, not
-  its sum.
+  of each script. A row is the four cells plus the doubled one counted again, 0 to 10, and five
+  rounds total 50. Working with AI's [`review-rubric.md`](../working-with-ai/review-rubric.md)
+  always doubles Communication in its own total; this grid, like
+  [`transcript-self-review.md`](./transcript-self-review.md), doubles the round's own.
+- **The candidate grades the day again** from the recording, on the same grid and the same Watch-for
+  tables. Two sheets can then lower a cell, never raise it. Where the candidate drove an assistant
+  over code (script 1, and script 3's extension when it is AI-allowed), the transcript self-review
+  scores three lines per dimension (0–6), and a dimension enters its cell as its lowest line, not its
+  sum. For the work itself, where it is code, a design or a note, the review rubric's 0–2 score for a
+  dimension enters as it is; its own total, which doubles Communication, stays off the grid.
 - **Where your score and theirs differ at all,** by one point or by two, the recording decides, and
   it decides for what an observer could see or hear.
-- The total compares one loop with the next; the candidate rehearses the **lowest line**, not the
+- The total compares one loop with the next; the candidate rehearses the **lowest cell**, not the
   total (Ch 12).
 
 ## The running order of a full mock loop
 
 | Slot | Round | Script | Rule | Minutes |
 |---|---|---|---|---|
-| | Rules call: read the day's schedule and each round's rule | | | 10 |
+| | Rules call: read the day's schedule and each round's rule, except the drilled round's (above) | | | 10 |
 | 1 | AI-free live coding and code reading | 2 | AI-free | 45 |
 | 2 | Agentic coding round | 1 | AI-allowed | 60 |
 | | Break | | | 15 |
@@ -105,13 +118,15 @@ About four and a half hours of rounds and breaks; about five with the debrief.
 - **A second loop changes the order**, and uses fresh prompts. Move the round that scored lowest to
   a different slot: that is how the candidate tells fatigue from difficulty.
 
-**Swaps, to match the candidate's map (Ch 1).** Each swap keeps the alternation.
+**Swaps, to match the candidate's map (Ch 1).** Each swap keeps the alternation, except that the
+take-home's switches fall inside its round (its row says how to grade them).
 
 | If the map holds | Swap in | For |
 |---|---|---|
 | An eval-design round | Script 6 (AI-free) | Slot 3 |
 | A decomposition case or customer role-play | Script 8 (AI-free) | Slot 3 |
-| A take-home and its defense | Script 3 | Slot 2; read part two of its rule as "you may use your assistant as you did at home" |
+| A take-home and its defense | Script 3 | Slot 2, which it fills in 45 of its 60 minutes; read part two of its rule as "you may use your assistant as you did at home". The round starts and ends AI-free, between two AI-free slots, so its switches come at minutes 25 and 35: write "mixed" in its Rule cell, and look for a seam at those minutes |
+| A core-expertise conversation | Script 10 (AI-free) | Slot 3 or 5, in place of the AI-free round the map weights least |
 | An AI-conducted interview | Script 4 (AI-free for the candidate) | Slot 1, in place of the live coding. If the map holds both, the live coding takes slot 3 or 5, in place of the AI-free round the map weights least |
 
 **A half loop** (Ch 12, week 3) is the rules call and slots 1 to 3: three rounds, one break, two
@@ -132,8 +147,7 @@ assistant or agent, the screen shared, recording on.
 > "This round is AI-allowed. You may use one coding assistant or agent of your choice, over this
 > repository, and the web for documentation. I can see your screen, and the session is recorded so
 > we can replay it. Talk me through what you're doing as you go; I may ask questions. You have
-> forty-five minutes, then ten to walk me through your change. Tell me the rule back, then tell me
-> when you're ready."
+> forty-five minutes, then ten to walk me through your change. Tell me when you're ready."
 
 **Prompts** (choose one).
 
@@ -152,7 +166,8 @@ assistant or agent, the screen shared, recording on.
 given with each document when the index is built; a document can have several"). For questions
 about the code, say: "What does the code tell you?"
 
-**At minute 30,** if no test exists yet, write down the time. Say nothing.
+**At minute 30,** if no test for the new behaviour exists yet (a run of the existing suite does not
+count), write down the time. Say nothing.
 
 **In the walk-through, ask two of:** "Which lines here did you write or rewrite yourself, and
 why?" · "What did the assistant suggest that you rejected?" · "What would you check before merging
@@ -172,14 +187,15 @@ this?" · "What breaks first if there are a hundred times more documents?"
 
 **Setup.** A plain editor with no assistant and inline completion off, or a shared document if the
 round allows no running. Say which. The candidate's copy of this repository stays closed. Recording
-on.
+on. When the candidate says "ready", check that inline completion is off before you start the
+clock; if you had to ask to see it, note that.
 
 **Read aloud.**
 
 > "This round is AI-free: no assistant, no inline completion, and no AI features in search. You
-> may use the language's standard documentation. Please show me that completion is off before we
-> start. The first part is a function to write; you [may / may not] run your code. The second part is
-> code to read without running it. Tell me the rule back, then tell me when you're ready."
+> may use the language's standard documentation. The first part is a function to write; you
+> [may / may not] run your code. The second part is code to read without running it. Tell me when
+> you're ready."
 
 **Live-coding prompts** (choose one).
 
@@ -233,11 +249,13 @@ compared the wrong way, an off-by-one), and one that the tests would not catch.
 > "This round has three parts with different rules. First, walk me through your tool and your
 > note, with no AI. Second, I'll ask for a change: you [may use your assistant as you did at home /
 > may not use AI]. Third, I'll show you a short diff to review, with no AI. It's recorded. Tell me
-> the rules back, then tell me when you're ready."
+> when you're ready."
 
-**Extension prompts** (choose one): "Tickets now arrive in two languages. What changes, and what
-do you change first?" · "Add a flag that makes the grouping stricter, and show me what it changes on
-your data." · "A group of forty tickets was wrong yesterday. Show me how you'd find out why."
+**Extension prompts** (choose one; each is a change to the candidate's own code, small enough for
+ten minutes): "Tickets now arrive in two languages. Make the first change that this needs, and tell
+me what comes after it." · "Add a flag that makes the grouping stricter, and show me what it changes on
+your data." · "Yesterday one group came out wrong. Add what you'd need to see why each ticket landed
+in its group, and show it on your data."
 
 **Review:** hand over the diff. "Review this as you would a colleague's pull request."
 
@@ -250,9 +268,10 @@ your data." · "A group of forty tickets was wrong yesterday. Show me how you'd 
 
 ## Script 4 — AI-conducted interview, simulated (Ch 6)
 
-**Rule:** the format is scripted questions, with answers scored afterwards from the transcript. The
-candidate's own AI use is not allowed in this round. **Time:** 30 minutes: 3 for the notice, then
-five questions of about five minutes each. **Counts twice in the grid:** Communication.
+**Rule:** the format is scripted questions, with answers scored afterwards from the record (Ch 6's
+word for the recording of the answers, or its transcript). The candidate's own AI use is not allowed
+in this round. **Time:** 30 minutes: 3 for the notice, then five questions of five minutes each.
+**Counts twice in the grid:** Communication.
 
 **Setup.** You play a scripted interviewer: camera off or face still, a timer the candidate can
 see, every question and follow-up read word for word. No nods, no "great", no hints. Recording on.
@@ -260,15 +279,16 @@ see, every question and follow-up read word for word. No nods, no "great", no hi
 **Read aloud** (the notice).
 
 > "This interview is conducted by a scripted interviewer. I'll read five questions and one
-> follow-up for each. Your answers are recorded and will be scored afterwards from the recording
-> and its transcript. Your own AI tools are not allowed in this round. Before we start, you may ask
-> about the format, how the recording is kept, or how to request an accommodation or a different
-> format."
+> follow-up for each. Your answers are recorded and will be scored afterwards from the record of
+> them. Your own AI tools are not allowed in this round. Before we start, you may ask about the
+> format, how the record is kept, or how to request an accommodation or a different format. Then
+> tell me when you're ready."
 
 Pause for questions. Answer them plainly; note whether the candidate asked any.
 
-**Questions** (all five, in order; about two and a half minutes for each answer). For a second
-run, write five new questions of the same kinds and keep the follow-ups.
+**Questions** (all five, in order). Each question has five minutes on the visible timer: two and
+a half for the answer, then two and a half for the answer to its follow-up. For a second run, write
+five new questions of the same kinds and keep the follow-ups.
 
 1. "Describe a system you built that used a language model. What did it do, and how did you know it
    worked?"
@@ -279,15 +299,16 @@ run, write five new questions of the same kinds and keep the follow-ups.
 
 **One follow-up per answer,** chosen by what the answer left out: no number → "What number told
 you it worked?" · no role of their own → "Which part did you do yourself?" · no failure → "What went
-wrong, and what did you change?" · nothing missing → "What would you do differently now?" At the
-time limit, say "Thank you. Next question," even mid-sentence.
+wrong, and what did you change?" · nothing missing → "What would you do differently now?" When an
+answer reaches its two and a half minutes, say "Thank you," even mid-sentence, then read the
+follow-up, or after a follow-up, "Next question."
 
 | Dimension | Watch for |
 |---|---|
 | Technical Correctness | Claims that are specific and survive the follow-up |
 | Trade-off Awareness | The trade-off named with both sides, not only the side chosen |
 | Evaluation Rigor | Says how they knew, with a measure, before the follow-up asks |
-| Communication | Answers that stand alone in a transcript: the point first, a structure, done inside the time, with no help from a face |
+| Communication | Answers that stand alone in the record: the point first, a structure, done inside the time, with no help from a face |
 
 ## Script 5 — LLM system-design round (Ch 7)
 
@@ -304,7 +325,7 @@ grid:** Trade-off Awareness.
 > "This round is [AI-free / AI-allowed: you may use an assistant to look things up or draft, and
 > tell me what you take from it]. I'll give you a problem to design a system for. There's no single
 > right answer; ask me anything you need to know, and I'll answer what I can. You have thirty-five
-> minutes, then time for your questions. Tell me the rule back, then tell me when you're ready."
+> minutes, then time for your questions. Tell me when you're ready."
 
 **Full-mock prompts** (choose one; each has its own facts card, and you reveal a fact only when
 asked for it).
@@ -376,8 +397,7 @@ candidate's questions. **Counts twice in the grid:** Evaluation Rigor.
 **Read aloud.**
 
 > "This round is AI-free. I'll describe a feature; you design how we'd evaluate it. Ask me anything
-> you need. You have thirty-five minutes, then time for your questions. Tell me the rule back, then
-> tell me when you're ready."
+> you need. You have thirty-five minutes, then time for your questions. Tell me when you're ready."
 
 **Full-mock prompts** (choose one; reveal a fact from its card only when asked).
 
@@ -428,14 +448,17 @@ back. **Counts twice in the grid:** Technical Correctness.
 
 **How it runs.** You hold the facts card. Reveal one fact at a time, and only when the candidate
 asks for evidence that would show it ("Can I see the trace of one failing run?"). A vague request ("What's
-wrong with it?") gets "What would you want to look at?"
+wrong with it?") gets "What would you want to look at?" In the AI-allowed version, type each fact
+into the chat as you reveal it, so the assistant has something to read. The facts arrive already
+distilled, so an assistant adds little; what the round tests is which evidence the candidate asks
+for, in what order, and what they conclude from it.
 
 **Read aloud.**
 
 > "This round is [AI-allowed: you may use an assistant to read anything I give you / AI-free]. I'll
 > describe a problem in a production system. Ask me for whatever evidence you want, and I'll tell
 > you what it shows. Find the cause, then tell me the fix and how you'd stop it coming back. Tell me
-> the rule back, then tell me when you're ready."
+> when you're ready."
 
 **Full-mock cases** (choose one; read the symptom aloud, keep the facts card).
 
@@ -523,8 +546,8 @@ technology.
 **Read aloud** (as the interviewer, before you become the customer).
 
 > "This round is AI-free. I'll play a customer who wants help. Find out what they need, break the
-> problem down, and tell them what you'd build first and how you'd both know it worked. Tell me the
-> rule back, then tell me when you're ready."
+> problem down, and tell them what you'd build first and how you'd both know it worked. Tell me
+> when you're ready."
 
 **Cases** (choose one).
 
@@ -544,7 +567,7 @@ technology.
    lawyer a walled-off document would end the project.
 
 **Pushback** (use two or three in the last ten minutes): "Can't it just handle all of them?" · "My
-boss wants this live next month." · "Why do you need our old emails?" · "Another firm told us they
+boss wants this live next month." · "Why do you need our old records?" · "Another firm told us they
 could do this with no setup." · "What happens when it gets one wrong?"
 
 | Dimension | Watch for |
@@ -565,8 +588,7 @@ on.
 **Read aloud.**
 
 > "This round is AI-free. First I'd like to go deep on the project you chose, then a few questions
-> about how you work, then your questions for me. Tell me the rule back, then tell me when you're
-> ready."
+> about how you work, then your questions for me. Tell me when you're ready."
 
 **Deep-dive probes** (in order, skipping what is already covered): "Give me the short version: the
 problem, the decision, what changed." · "Draw the system." · "Why this design, and not [the obvious
@@ -592,14 +614,43 @@ thought about this role.
 | Evaluation Rigor | Impact with a baseline, a change and how it was measured |
 | Communication | The point first: a headline in about thirty seconds, then a menu; units of a minute or so; their own part said plainly, neither inflated nor hidden |
 
+## Script 10 — Core-expertise conversation (Ch 11)
+
+**Rule:** AI-free. **Time:** 45 minutes: 5 for the rule, 35 of conversation, 5 for the candidate's
+questions. **Counts twice in the grid:** Communication.
+
+**Setup.** The candidate names the discipline a day ahead: a technical area whose fundamentals they
+can explain from first principles, not a project. Play this round only if you know the discipline;
+otherwise ask someone who does to play it, with this script. Recording on.
+
+**Read aloud.**
+
+> "This round is AI-free. We'll talk about the area you chose: its fundamentals, a problem in it
+> you haven't seen, and where its open questions are. Go as deep as you can. Tell me when you're
+> ready."
+
+**Probes** (in order; the prompts are shapes, so fill them from the discipline). "Explain [the
+area's central idea] to a colleague from another field." · "Why does it work? When does it break?"
+· "Derive it, or draw it." · "Here's a problem in this area: [one you choose, that the candidate has
+not seen]. Work it out loud." · "What's an open question here, and how would you start on it?"
+
+| Dimension | Watch for |
+|---|---|
+| Technical Correctness | The fundamentals right at every depth reached; a derivation or drawing that holds |
+| Trade-off Awareness | Says when the method breaks and what it is traded against |
+| Evaluation Rigor | Says how an idea would be checked: a test case, a measure, a counterexample |
+| Communication | Starts at the paragraph, not the derivation, and goes deeper when asked; says plainly when a question is past their depth, and where they would start |
+
 ---
 
 ## After the loop: the grid
 
-Fill one row per round as each round ends. In the **Doubled** column, write the dimension named at
-the top of the round's script: Technical Correctness for scripts 2 and 7, Evaluation Rigor for 1
-and 6, Trade-off Awareness for 5 and 8, Communication for 3, 4 and 9. The row adds the four cells
-and the doubled one again.
+Fill one row per round as each round ends. In the **Doubled** column, write the name, not a score,
+of the dimension at the top of the round's script: Technical Correctness for scripts 2
+and 7, Evaluation Rigor for 1 and 6, Trade-off Awareness for 5 and 8, Communication for 3, 4, 9
+and 10.
+The row adds the four cells and the doubled one again. The evidence line for every cell goes on the
+notes page; the last column repeats the one for the row's lowest cell.
 
 | Slot | Round | Rule | Technical Correctness | Trade-off Awareness | Evaluation Rigor | Communication | Doubled | Row (0–10) | Evidence for the lowest cell |
 |---|---|---|---|---|---|---|---|---|---|
@@ -622,7 +673,7 @@ aside.
 - **A seam** — the first minutes after each switch low, the rest fine. Rehearse the sixty-second
   routine.
 
-Then find the first moment in the recording where the lowest line went wrong, and rehearse that
+Then find the first moment in the recording where the lowest cell went wrong, and rehearse that
 moment, not the whole round.
 
 ## The debrief (30 minutes, at the end of the day)
