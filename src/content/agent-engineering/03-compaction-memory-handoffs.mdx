@@ -14,21 +14,21 @@ sources:
   - { tier: T1, url: "https://developers.googleblog.com/architecting-efficient-context-aware-multi-agent-framework-for-production/", label: "Google Developers Blog — Architecting efficient context-aware multi-agent framework for production (2025-12-04)" }
   - { tier: T1, url: "https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus", label: "Manus — Context Engineering for AI Agents: Lessons from Building Manus (2025-07-18)" }
   - { tier: T1, url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool.md", label: "Anthropic — Computer use tool (accessed 2026-12-07)" }
-  - { tier: T1, url: "https://developers.openai.com/api/docs/guides/voice-latency-cost.md", label: "OpenAI — Realtime cost optimization (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://developers.openai.com/api/docs/guides/voice-latency-cost.md", label: "OpenAI — API docs, Cost optimization (accessed 2026-12-07)" }
   - { tier: T1, url: "https://platform.claude.com/docs/en/build-with-claude/compaction.md", label: "Anthropic — Compaction overview (accessed 2026-12-07)" }
   - { tier: T1, url: "https://platform.claude.com/docs/en/build-with-claude/compaction-threshold.md", label: "Anthropic — Compaction at a token threshold (accessed 2026-12-07)" }
   - { tier: T1, url: "https://developers.openai.com/api/docs/guides/compaction.md", label: "OpenAI — Compaction (accessed 2026-12-07)" }
-  - { tier: T1, url: "https://openai.com/index/unrolling-the-codex-agent-loop/", label: "OpenAI — Unrolling the Codex agent loop (2026-01-23)" }
   - { tier: T1, url: "https://adk.dev/context/compaction/index.md", label: "Google — ADK: Compress agent context for performance (accessed 2026-12-07)" }
-  - { tier: T1, url: "https://code.claude.com/docs/en/agent-sdk/agent-loop.md", label: "Anthropic — Agent SDK: How the agent loop works (accessed 2026-12-07)" }
-  - { tier: T1, url: "https://code.claude.com/docs/en/how-claude-code-works.md", label: "Anthropic — How Claude Code works (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://code.claude.com/docs/en/agent-sdk/agent-loop.md", label: "Anthropic — Claude Agent SDK docs, How the agent loop works (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://code.claude.com/docs/en/how-claude-code-works.md", label: "Anthropic — Claude Code docs, How Claude Code works (accessed 2026-12-07)" }
   - { tier: T1, url: "https://developers.openai.com/api/docs/guides/prompt-caching.md", label: "OpenAI — Prompt caching (accessed 2026-12-07)" }
   - { tier: T1, url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool.md", label: "Anthropic — Memory tool (accessed 2026-12-07)" }
   - { tier: T1, url: "https://developers.openai.com/api/docs/guides/agents-api/sessions/memory-and-history.md", label: "OpenAI — Reuse memory and history across sessions (accessed 2026-12-07)" }
   - { tier: T1, url: "https://adk.dev/sessions/index.md", label: "Google — ADK: Conversational context: Session, State, and Memory (accessed 2026-12-07)" }
   - { tier: T1, url: "https://adk.dev/sessions/memory/index.md", label: "Google — ADK: Memory, long-term knowledge with MemoryService (accessed 2026-12-07)" }
   - { tier: T1, url: "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents", label: "Anthropic — Effective harnesses for long-running agents (2025-11-26)" }
-  - { tier: T1, url: "https://developers.openai.com/blog/run-long-horizon-tasks-with-codex.md", label: "OpenAI developer blog — Run long horizon tasks with Codex (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://www.anthropic.com/research/harness-design-long-running-apps", label: "Anthropic — Harness design for long-running application development (2026-03-24)" }
+  - { tier: T1, url: "https://developers.openai.com/blog/run-long-horizon-tasks-with-codex.md", label: "OpenAI Developers — Run long horizon tasks with Codex (undated, accessed 2026-12-07)" }
   - { tier: T1, url: "https://openai.com/index/harness-engineering/", label: "OpenAI — Harness engineering: leveraging Codex in an agent-first world (2026-02-11)" }
   - { tier: T1, url: "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md", label: "Anthropic — Prompting best practices (accessed 2026-12-07)" }
 draft: true
@@ -51,6 +51,7 @@ provenance:
   ai_tools: ["Claude Opus 5.5 (Anthropic)"]
   audit_history:
     - { date: 2026-12-07, type: authored, file: src/content/agent-engineering/03-compaction-memory-handoffs.mdx }
+    - { date: 2026-12-07, type: revised, file: src/content/agent-engineering/03-compaction-memory-handoffs.mdx, note: "Wave 3 review fixes" }
   citation_backstop: manual
 los:
   - id: AGE-3.1
@@ -90,7 +91,7 @@ import compactionData from '../../data/compaction_demo.json';
 # Compaction, memory and hand-offs: when the budget runs out mid-task
 
 <YouWillLearn prerequisites="Chapter 2: context as a budget, the stable-to-volatile assembly order, and why a prefix cache rewards appending over editing.">
-- The **three answers** to a full context (clearing, compaction and memory) and what each keeps, loses and costs the cache.
+- The **three answers** to a full context (clearing, compaction and memory), what each keeps, loses and costs the cache, and why **clearing** old tool results is the lightest of them.
 - How to run **compaction** without losing what matters: when to trigger it, what the summary must keep, and what to pin outside the conversation.
 - How to keep **memory** honest, and how to hand a task **across sessions** with a note, a plan and the tests the next session runs first.
 </YouWillLearn>
@@ -112,8 +113,8 @@ of compacting, a summary told what it must keep, or a note in memory) would have
 
 <Pitfall title="A summary cannot show you what it left out">
 Compaction is irreversible. Whatever the summary omits is gone from the context, and nothing in
-the summary marks the gap: the agent reads a fluent account of the work and carries on. The
-vendors who ship compaction warn about this themselves. Anything that must survive (a user's
+the summary marks the gap: the agent reads a fluent account of the work and carries on. One vendor
+that ships compaction warns about this in its own docs. Anything that must survive (a user's
 constraint, a decision and its reason, the list of what is done) has to live somewhere the summary
 cannot touch.
 </Pitfall>
@@ -196,12 +197,12 @@ the oldest tool results first and replaces each with placeholder text telling Cl
 removed. By default it clears only the results and keeps the tool calls, and named tools can be
 exempted. Its defaults are a trigger at 100,000 input tokens and keeping the 3 most recent tool
 uses. The docs warn that clearing invalidates cached prompt prefixes, so each clearing should
-remove enough tokens to make that worthwhile (the `clear_at_least` parameter), and say that as the
-context approaches the clearing threshold, Claude receives an automatic warning to preserve
-important information. Anthropic's
+remove enough tokens to make that worthwhile (the `clear_at_least` parameter), and say that when
+context editing is combined with its memory tool, Claude receives an automatic warning as the
+context nears the clearing threshold, so it can save what matters to memory first. Anthropic's
 [engineering post](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents)
 (29 September 2025) calls tool-result clearing one of the safest, lightest-touch forms of
-compaction. Google's
+compaction (the post's word; this guide keeps clearing and compaction apart). Google's
 [ADK post](https://developers.googleblog.com/architecting-efficient-context-aware-multi-agent-framework-for-production/)
 (4 December 2025) describes prebuilt plugins that drop or trim context by deterministic rules
 before it reaches the model.
@@ -211,18 +212,18 @@ before it reaches the model.
 {/* anchor: compaction */}
 
 Compaction replaces older turns with a summary and continues from it. Vendors ship it as a feature,
-on the server or in their SDKs, and the shapes differ: one publishes the default prompt its
-summarizer uses, another returns an opaque item that is not meant to be read, and a third keeps
-the most recent events raw and summarizes the rest. The durable questions are the same
+on the server or in their SDKs, and the shapes differ: one writes a summary block and drops
+everything before it, another returns an opaque item that is not meant to be read, and a third
+keeps the most recent events raw and summarizes the rest. The durable questions are the same
 everywhere: what the summary drops, when to trigger it, and what to pin where it cannot reach.
 
-**What a summary drops.** By the vendors' own account: subtle details whose importance shows only
-later, and detailed instructions from early in the conversation. In practice the risk sits with
-anything unmarked and early: a constraint the user stated once, in passing; the reason behind a
-decision; exact identifiers and values; which items are already done. A model writes an
-abstractive summary, so its losses are not predictable: it can keep some of these, and drop, merge
-or misstate others. No controlled study in this guide's evidence measures what compaction loses.
-The vendors warn, and you test.
+**What a summary drops.** By one vendor's own account (its engineering post and its agent SDK
+docs): subtle details whose importance shows only later, and instructions from early in the
+conversation. On this guide's reading, the risk sits with anything unmarked and early: a
+constraint the user stated once, in passing; the reason behind a decision; exact identifiers and
+values; which items are already done. A model writes an abstractive summary, so its losses are not
+predictable: it can keep some of these, and drop, merge or misstate others. No controlled study in
+this guide's evidence measures what compaction loses. One vendor warns; you test.
 
 The companion makes the loss certain instead of probable. Its summarizer is scripted: it keeps the
 lines that start with `FACT:`, `DECISION:` or `TODO:` and drops everything else. Its `compact`
@@ -240,8 +241,8 @@ than the turns being kept, so the next compaction summarizes it again. What surv
 compaction must survive every later one: the opener's agent had three chances to lose its
 decision.
 
-**When to trigger.** Vendors' compaction triggers on a token count. Where you set yours is
-judgment, and this guide's is:
+**When to trigger.** Vendors' compaction triggers mainly on a token count (one also offers a turn
+count). Where you set yours is judgment, and this guide's is:
 
 - Low enough that the summary call itself, and the next few turns, fit under the budget.
 - High enough that you compact rarely: every compaction loses something and resets the cache.
@@ -262,9 +263,9 @@ The demo triggers at 80% of its budget and keeps the last two turns verbatim.
   work in hand.
 - **In the summary's brief.** Tell the summarizer what it must keep: the task and its constraints,
   what is done and which files changed, the decisions with their reasons and the approaches that
-  failed, the next steps, and the user's preferences and commitments. One vendor publishes a
-  default summary prompt with sections much like these, and advises tuning a compaction prompt for
-  recall first and precision second.
+  failed, the next steps, and the user's preferences and commitments. One vendor's docs give a
+  default summary prompt with sections much like these, and its engineering post advises tuning a
+  compaction prompt for recall first and precision second.
 
 **How to check what it lost.** Plant facts and probe. Replay a recorded session through your
 compaction policy, then ask questions whose answers sat only in the early turns: the user's
@@ -280,49 +281,33 @@ to the prefix; another vendor's docs say the same of compaction.
 
 <DatedCallout asOf="2026-12-07" accessed source="Anthropic, Compaction docs" href="https://platform.claude.com/docs/en/build-with-claude/compaction.md" reminder="source">
 Anthropic, OpenAI and Google each document compaction as summarizing older history so a long task
-fits the window, and what survives differs (docs accessed 7 December 2026). Anthropic's compaction
-replaces older turns with a summary that Claude writes on the server; with
-[threshold compaction](https://platform.claude.com/docs/en/build-with-claude/compaction-threshold.md)
-the summary goes into a compaction block, and the API drops every content block before it.
-OpenAI's [compaction docs](https://developers.openai.com/api/docs/guides/compaction.md) describe
-reducing context size while preserving the state later turns need; the returned compaction item
-carries prior state and reasoning forward but is opaque and not meant to be human-interpretable,
-the window returned by its standalone compact endpoint can also hold retained items from the
-previous window, and callers may drop items before the latest compaction item. OpenAI's
-[Codex post](https://openai.com/index/unrolling-the-codex-agent-loop/) (23 January 2026) says
-Codex compacts automatically through a Responses API endpoint. Google's
-[ADK compaction](https://adk.dev/context/compaction/index.md) summarizes older session history,
-instructions, inputs and model responses included, and keeps a configurable number of recent
-events raw (`event_retention_size`); Google's
-[ADK post](https://developers.googleblog.com/architecting-efficient-context-aware-multi-agent-framework-for-production/)
-(4 December 2025) says the LLM-written summary goes back into the session as a compaction event.
-</DatedCallout>
-
-<DatedCallout asOf="2026-12-07" accessed source="OpenAI, Compaction guide" href="https://developers.openai.com/api/docs/guides/compaction.md" reminder="source">
-Compaction triggers on a token threshold at all three vendors (as of 7 December 2026). OpenAI's
-server-side compaction runs when the rendered token count crosses the threshold the caller
-configures. Anthropic's
-[threshold compaction](https://platform.claude.com/docs/en/build-with-claude/compaction-threshold.md)
-triggers by default at 150,000 input tokens and accepts no value below 50,000. Google ADK's
-[token-based compaction](https://adk.dev/context/compaction/index.md) triggers when a configured
-`token_threshold` is reached.
+fits the window; what survives, and what triggers it, differ (docs accessed 7 December 2026).
+- **Anthropic.** Claude writes the summary on the server. With
+  [threshold compaction](https://platform.claude.com/docs/en/build-with-claude/compaction-threshold.md)
+  the summary goes into a compaction block, the API drops every content block before it, and the
+  trigger defaults to 150,000 input tokens and accepts no value below 50,000.
+- **OpenAI.** Its [compaction docs](https://developers.openai.com/api/docs/guides/compaction.md)
+  describe reducing context size while preserving the state later turns need. The returned
+  compaction item carries prior state and reasoning forward but is opaque and not meant to be
+  human-interpretable; server-side compaction runs when the rendered token count crosses the
+  threshold the caller configures.
+- **Google.** [ADK compaction](https://adk.dev/context/compaction/index.md) summarizes older
+  session history, instructions, inputs and model responses included, and keeps a configurable
+  number of recent events raw (`event_retention_size`). Its token-based trigger, which the docs
+  call primary, fires at a configured `token_threshold`; it also offers a turn-based sliding
+  window, and token-based compaction takes priority when both are configured.
 </DatedCallout>
 
 <DatedCallout asOf="2026-12-07" accessed source="Anthropic, Context editing docs" href="https://platform.claude.com/docs/en/build-with-claude/context-editing.md" reminder="source">
-In Anthropic's client-side (SDK) compaction, the SDK injects a summary request when tokens exceed
-the threshold. Its default summary prompt asks for five sections: the task overview (the user's
-core request, success criteria and constraints); the current state (what is completed, files
-modified, artifacts produced); important discoveries (technical constraints, decisions made,
-errors resolved, failed approaches); next steps (actions needed, blockers, priority order); and
-context to preserve (user preferences, domain-specific details, commitments made). Anthropic's
-[engineering post](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents)
-(29 September 2025) says Claude Code's compaction keeps architectural decisions, unresolved bugs
-and implementation details, discards redundant tool outputs, and continues with the five most
-recently accessed files.
+Anthropic deprecates its client-side (SDK) compaction: its docs recommend server-side compaction
+instead, the `compaction_control` parameter is deprecated in the TypeScript and Ruby SDKs, and the
+Python SDK removed it in v1.0. The deprecated feature's default summary prompt asks for five
+sections: the task overview, the current state, important discoveries, next steps, and context to
+preserve.
 </DatedCallout>
 
 <DatedCallout asOf="2025-09-29" source="Anthropic, Effective context engineering for AI agents" href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents" reminder="source">
-Compaction loses information by the vendors' own account. Anthropic's post warns that overly
+Anthropic's own post and docs warn that compaction loses information. The post warns that overly
 aggressive compaction can lose subtle but critical context whose importance only becomes apparent
 later, and recommends tuning a compaction prompt for recall first, then for precision. Its
 [Agent SDK docs](https://code.claude.com/docs/en/agent-sdk/agent-loop.md) and
@@ -330,17 +315,7 @@ later, and recommends tuning a compaction prompt for recall first, then for prec
 early in the conversation may not survive compaction, and the SDK docs add that persistent rules
 belong in CLAUDE.md. Manus's
 [post](https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus)
-(18 July 2025) says any irreversible compression carries risk.
-</DatedCallout>
-
-<DatedCallout asOf="2026-12-07" accessed source="OpenAI, Prompt caching guide" href="https://developers.openai.com/api/docs/guides/prompt-caching.md" reminder="source">
-OpenAI's caching guide says the first request after compaction may reuse less of the previous
-cache even when the conversation is logically the same, and advises comparing total input cost
-before and after: fewer input tokens can still save money when the cache-hit rate falls.
-Anthropic's
-[threshold-compaction docs](https://platform.claude.com/docs/en/build-with-claude/compaction-threshold.md)
-advise a cache breakpoint at the end of the system prompt to maximize cache hits when compaction
-occurs.
+(18 July 2025), about its own agent, says any irreversible compression carries risk.
 </DatedCallout>
 
 ## Memory outside the window
@@ -354,13 +329,15 @@ underneath them, the agent writing structured notes as it works, has a name in o
 structured note-taking.
 
 What memory keeps is exactly what the agent chose to write down. In the demo the agent writes two
-notes as it goes, so two of the four facts that compaction drops can be recovered from memory, and
-the two it never wrote are gone. Memory is a policy about writing, not a place where things are
-safe by default.
+notes as it goes, so two of the four facts that compaction drops can be recovered from memory, each
+by reading its note back (19 and 22 tokens); the demo never makes those reads, so its totals leave
+that cost out, and the two it never wrote are gone. Memory is a policy about writing, not a place
+where things are safe by default.
 
 - **When to write:** when the user states a constraint or a preference; when a decision is made,
   with its reason; when a subtask finishes; and before any reduction. A harness can warn the agent
-  as a reduction nears, so it writes what matters first; one vendor's clearing feature does this.
+  as a reduction nears, so it writes what matters first; one vendor's clearing feature does this
+  when paired with its memory tool.
 - **When to read:** on demand, when the task reaches the note's subject. A note read back on every
   call is a longer system prompt; if it is needed that often, put it in the instructions and keep
   it stable. A plan the agent rewrites and rereads step by step is a deliberate exception: one
@@ -410,27 +387,6 @@ Manus's [post](https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-f
 which it says pushes the global plan into the model's recent attention span.
 </DatedCallout>
 
-## See it: one session, four policies
-
-The demo runs the companion's `simulate_session` over one sixteen-turn support session under four
-policies: none, clear, compact, and compact with memory. The budget is 2,500 tokens, and each
-policy acts once a turn's context passes 80% of it. Seven facts are planted: three that the agent
-marked (`FACT:`, `DECISION:`, `TODO:`), two that sit only in the customer's messages, and two that
-sit only in tool results. Predict before you open the tabs: which policies finish the session, and
-which facts can each one still recover at the end?
-
-<ContextBudgetExplorer client:visible data={compactionData} />
-
-Read the outcomes as mechanism, not measurement. With no policy, every fact stays in the context,
-and the session overflows at turn 13 (3,044 tokens against a budget of 2,500). Clearing fires three
-times and loses nothing: the two facts that lived only in tool results can be fetched again, and
-the rest are still in the context. It pays for that in input and cache: of the three policies that
-finish, it sends the most input (24,471 tokens against 22,581 for compaction) and keeps the
-smallest cached share, because each clearing rewrote the history. Compaction fires once, at turn
-10; the three marked facts survive and the four unmarked ones are gone. Memory recovers the two of
-those four that the agent wrote down. The split of three kept and four lost is built into the
-scripted summarizer: it shows how loss happens, not how often a model's summary loses.
-
 ## Hand-offs between sessions
 {/* anchor: handoffs */}
 
@@ -448,6 +404,11 @@ note, into four artifacts:
   changing only when its check passes.
 - **A progress log** that each session appends to.
 - **Version-control history**: a commit per unit of work, with a message that says what changed.
+
+One team's published experiment went further, treating plans as first-class artifacts checked
+into the repository with their progress and decision logs;
+[Chapter 8](/ai-engineering/chapters/agent-engineering/coding-agents-as-systems/) tells that
+experiment.
 
 The companion's `HandoffNote` is the first of these as a data structure. Here is one written by
 hand for the demo's support session:
@@ -489,17 +450,17 @@ print(note.render())
 ```
 
 A hand-off note is a summary you write on purpose. This one carries the customer's two constraints
-and the warehouse ticket, three of the facts the demo's scripted summary dropped, and it leaves out
-the lamp, which no longer matters. An empty section prints "(none)" rather than vanishing, so the
-next session can tell "no open questions" from "forgot to say".
+and the warehouse ticket, three of the four facts the demo's scripted summary drops, and it leaves
+out the fourth, the lamp, which no longer matters. An empty section prints "(none)" rather than
+vanishing, so the next session can tell "no open questions" from "forgot to say".
 
 **Tests as ground truth.** A note says what the last session believed. The next session's first
 act is to check, not to trust: run the tests, read the progress log against the version history,
-and confirm the state before adding to it. The failure modes the vendors report make the case: an
-agent that saw progress and declared the whole job done, and an agent that changed code, even
-tested it, and still missed that a feature did not work end to end until it was given testing
-tools. Mark an item done only when its end-to-end check passes, and let the
-harness, not the agent's own say-so, flip the status.
+and confirm the state before adding to it. The failure modes one vendor reports from its own
+long-running harness make the case: an agent that saw progress and declared the whole job done,
+and an agent that changed code, even tested it, and still missed that a feature did not work end
+to end until it was given testing tools. Mark an item done only when its end-to-end check passes,
+and let the harness, not the agent's own say-so, flip the status.
 [Chapter 8](/ai-engineering/chapters/agent-engineering/coding-agents-as-systems/) treats tests as
 the coding agent's feedback signal.
 
@@ -508,46 +469,51 @@ feature list kept as JSON than one kept as Markdown. The durable point, this gui
 narrower edits: a machine-readable list in which the agent changes one status field, rather than a
 document it rewrites.
 
-**A fresh window, or compaction?** One vendor suggests that when a window fills, a brand-new window
-can be preferable to compaction, for models that rediscover state well from the filesystem. The
+**A fresh window, or compaction?** One vendor suggests that starting a brand-new window can be
+preferable to compaction, for models that discover state well from the local filesystem. The
 hand-off artifacts are what make that work. A fresh session with a good note, a plan and passing
 tests starts from a known state; a compacted one starts from a summary you cannot audit. This
 guide's judgment: if the state of the work lives in files and tests, prefer a fresh session with a
 hand-off; if it lives mostly in the conversation (an investigation, a negotiation with the user),
-compact, and pin what must survive.
+compact, and pin what must survive. Whichever you choose, test it again when the model changes:
+the reason to prefer one can disappear with the next model.
 
 <DatedCallout asOf="2025-11-26" source="Anthropic, Effective harnesses for long-running agents" href="https://www.anthropic.com/research/effective-harnesses-for-long-running-agents" reminder="source">
 Anthropic's post reports internal experiments, in a demo optimized for full-stack web app
-development, and says compaction isn't sufficient on its own. Its harness ran an initializer
-session that set up a progress file logging what agents had done, an initial git commit, and a
-feature list (over 200 features in its claude.ai clone example), every feature marked failing at
-first. Each later session worked on one feature at a time, committed its progress to git with
-descriptive messages, and summarized it in the progress file. Anthropic's
+development, and says compaction isn't sufficient on its own. An initializer session set up a
+progress file, an initial git commit and a feature list (over 200 features in its claude.ai clone
+example), every feature marked failing at first; each later session worked on one feature at a
+time and committed its progress with descriptive messages.
+
+The failures it reports: the agent tried to do too much at once and often ran out of context in
+the middle of an implementation; compaction did not always pass perfectly clear instructions to
+the next agent; a later instance would see that progress had been made and declare the job done;
+and, absent explicit prompting, the agent made code changes and even tested them, yet failed to
+recognize when a feature didn't work end to end. Giving it testing tools dramatically improved
+performance. It kept the feature list in JSON because the model was less likely to inappropriately
+change or overwrite JSON files than Markdown files. Anthropic's
 [memory-tool docs](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool.md)
-describe the same multisession pattern, in which each new session resumes from the state the last
-one recorded.
+describe the same multisession pattern, and say to mark a feature complete only after end-to-end
+verification confirms it works.
 </DatedCallout>
 
-<DatedCallout asOf="2025-11-26" source="Anthropic, Effective harnesses for long-running agents" href="https://www.anthropic.com/research/effective-harnesses-for-long-running-agents" reminder="source">
-The same post reports the failures the pattern answered: the agent tried to do too much at once
-and often ran out of context in the middle of an implementation; compaction did not always pass
-perfectly clear instructions to the next agent; a later instance would see that progress had been
-made and declare the job done; and, absent explicit prompting, the agent made code changes and
-even tested them, yet failed to recognize when a feature didn't work end to end. Giving it testing
-tools dramatically improved performance. It kept the feature list in JSON because the model was
-less likely to inappropriately change or overwrite JSON files than Markdown files. Anthropic's
-[memory-tool docs](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool.md)
-say to mark a feature complete only after end-to-end verification confirms it works.
+<DatedCallout asOf="2026-03-24" source="Anthropic, Harness design for long-running application development" href="https://www.anthropic.com/research/harness-design-long-running-apps" reminder="source">
+A later Anthropic post, by a member of its Labs team about his own harness, found that whether
+compaction alone sufficed depended on the model. Some models, it says, show "context anxiety",
+wrapping up work prematurely as they approach what they believe is their context limit, and
+compaction preserves continuity without giving the agent a clean slate. In earlier testing Claude
+Sonnet 4.5 showed it strongly enough that compaction alone was not sufficient for strong long-task
+performance, so context resets became essential to that harness; Opus 4.5 largely removed the
+behavior, so the author dropped the resets and ran one continuous session with the Claude Agent
+SDK's automatic compaction. The post advises re-examining a harness when a new model lands,
+stripping away pieces that are no longer load-bearing.
 </DatedCallout>
 
 <DatedCallout asOf="2026-12-07" accessed source="OpenAI Developers blog, Run long horizon tasks with Codex" href="https://developers.openai.com/blog/run-long-horizon-tasks-with-codex.md" reminder="source">
 An undated OpenAI developer-blog post describes an experiment in which the author kept the spec,
 the plan, the constraints and the status in markdown files the agent could revisit, which it says
 prevented drift and kept a stable definition of "done"; a documentation file served as shared
-memory and audit log. An OpenAI team's
-[harness-engineering post](https://openai.com/index/harness-engineering/) (11 February 2026),
-about its own five-month internal experiment, treats plans as first-class artifacts, with progress
-and decision logs checked into the repository.
+memory and audit log.
 </DatedCallout>
 
 <DatedCallout asOf="2026-12-07" accessed source="Anthropic, Prompting best practices docs" href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md" reminder="source">
@@ -556,6 +522,29 @@ brand-new context window can be preferable to compaction, because its latest mod
 effective at discovering state from the local filesystem. This is one vendor's guidance, for its
 own models.
 </DatedCallout>
+
+## See it: one session, four policies
+
+The demo runs the companion's `simulate_session` over one sixteen-turn support session under four
+policies: none, clear, compact, and compact with memory. The budget is 2,500 tokens, and each
+policy acts once a turn's context passes 80% of it. Seven facts are planted: three that the agent
+marked (`FACT:`, `DECISION:`, `TODO:`), two that sit only in the customer's messages, and two that
+sit only in tool results. Predict before you open the tabs: which policies finish the session, and
+which facts can each one still recover at the end?
+
+<ContextBudgetExplorer client:visible data={compactionData} />
+
+Read the outcomes as mechanism, not measurement. With no policy, every fact stays in the context,
+and the session overflows at turn 13 (3,044 tokens against a budget of 2,500). Clearing fires three
+times and loses nothing: the two facts that lived only in tool results can be fetched again, and
+the rest are still in the context. It pays for that in input and cache: of the three policies that
+finish, it sends the most input (24,471 tokens against 22,581 for compaction) and keeps the
+smallest cached share, because each clearing rewrote the history. Compaction fires once, at turn
+10; the three marked facts survive and the four unmarked ones are gone. Memory could recover the
+two of those four that the agent wrote down, by reads of 19 and 22 tokens the simulation never
+makes; after the compaction its totals match plain compaction's turn for turn. The split of three
+kept and four lost is built into the scripted summarizer: it shows how loss happens, not how often
+a model's summary loses.
 
 <Practice id="policy-for-a-week-long-migration" difficulty={3}>
 An agent is migrating 300 reports from an old query language to a new one, over about a week of
@@ -608,15 +597,15 @@ depend on it. Design:
 
 ### Industry variation
 
-- **Startups** — a single long session is cheaper to build than a hand-off: start with clearing and
+- **Startup** — a single long session is cheaper to build than a hand-off: start with clearing and
   a pinned rules file, and add compaction only when sessions actually outgrow the budget.
-- **Enterprise and regulated** — what the agent was told must be provable later: keep decisions and
+- **Enterprise or regulated** — what the agent was told must be provable later: keep decisions and
   their reasons in files under version control, not only in a summary nobody can audit, and keep
   personal data out of memory beyond the task.
 - **Big tech** — many agents share stores and repositories: memory needs owners, revisions and
   expiry, and hand-off artifacts follow the team's conventions so that a person can pick them up
   too.
-- **Frontier labs** — multi-day agent runs make the hand-off the unit of reliability: a feature list
+- **Frontier lab** — multi-day agent runs make the hand-off the unit of reliability: a feature list
   with test status, a fresh session per unit of work, and an evaluation of what each compaction
   policy loses.
 
