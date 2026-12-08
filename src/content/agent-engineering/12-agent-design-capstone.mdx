@@ -1,0 +1,382 @@
+---
+title: "Agent design capstone: the whole harness in one round"
+slug: agent-design-capstone
+part: 6
+chapter: 12
+description: "A rubric-scored agent design mock. Two archetype prompts and a 45-minute clock that walks requirements, agent or workflow, harness and budgets, context, tools, trust, evals, and cost and latency; a 0–2 scoring grid with the weighted dimension doubled; a strong and a weak design critiqued; and drills for the weeks before."
+freshness: literature-survey
+volatility: architectural-pattern
+last_verified: 2026-12-07
+tags: [agent-engineering, system-design, interview-craft, capstone, rubric]
+sources: []
+draft: true
+mode: tutorial
+target: transfer
+ordering: problem-first
+commitment: long-lived
+paradigms: [default]
+research_debt_addressed: |
+  Agent-design interview prep tends to reward the most elaborate architecture: several agents, a
+  supervisor, a memory store. The questions that decide whether an agent can be trusted get less
+  time: should it be an agent at all, when does it stop, what may it do without asking, and how will
+  anyone know it works. This chapter turns the guide into a timed mock with one step per chapter,
+  scores it on the series' four dimensions with an explicit grid, and critiques a strong and a weak
+  answer on that grid.
+task_classes: [agent-design, system-design-interview, self-assessment]
+provenance:
+  ai_tools: ["Claude Opus 5.5 (Anthropic)"]
+  audit_history:
+    - { date: 2026-12-07, type: authored, file: src/content/agent-engineering/12-agent-design-capstone.mdx }
+  citation_backstop: manual
+los:
+  - id: AGE-12.1
+    bloom: design
+    statement: "Plan a 45-minute agent-design round from a one-sentence prompt, budgeting the clock across requirements, agent or workflow, harness and budgets, context, tools, trust, evals, and cost and latency."
+    anchor: the-mock
+    threshold: true
+  - id: AGE-12.2
+    bloom: design
+    statement: "Close each step of the round with a decision said as one sentence, and name the chapter of this guide that owns the step."
+    anchor: running-the-clock
+    threshold: true
+  - id: AGE-12.3
+    bloom: analyze
+    statement: "Score an agent-design answer on the four dimensions, 0 to 2 each with Communication counted twice, citing what was said as the evidence for each score."
+    anchor: scoring-grid
+    threshold: true
+  - id: AGE-12.4
+    bloom: compare
+    statement: "Compare a strong and a weak agent design on the scoring grid, and name the moves that separate them."
+    anchor: worked-design
+    threshold: true
+  - id: AGE-12.5
+    bloom: design
+    statement: "Design a practice plan of short drills and recorded full mocks for the weeks before an agent-design round."
+    anchor: drills
+    threshold: false
+---
+
+import YouWillLearn from '@brandon_m_behring/book-scaffold-astro/components/YouWillLearn.astro';
+import Pitfall from '@brandon_m_behring/book-scaffold-astro/components/Pitfall.astro';
+import Practice from '@brandon_m_behring/book-scaffold-astro/components/Practice.astro';
+import WorkedExample from '@brandon_m_behring/book-scaffold-astro/components/WorkedExample.astro';
+import ScenarioQuiz from '../../components/ScenarioQuiz.tsx';
+import capstoneData from '../../data/agents_agent_design_capstone_demo.json';
+
+# Agent design capstone: the whole harness in one round
+
+<YouWillLearn prerequisites="Chapters 0–11 of this guide, which this chapter composes. LLM Application Engineering Chapter 11 and Production AI Systems Chapter 11 run the general system-design round; this one is the agent version.">
+- How to **plan the round**: two archetype prompts, and a 45-minute clock across eight steps, each answered by a chapter of this guide.
+- What each **rubric dimension rewards** in an agent design, scored 0 to 2 with Communication counted twice.
+- How a strong and a weak design **differ on the grid**, and the **drills** that build the strong one.
+</YouWillLearn>
+
+## The architecture that answered nothing
+
+The prompt is one sentence: "Design an agent that resolves customer refund requests." Within a
+minute the candidate is drawing. A triage agent reads each message and passes it to a policy
+agent, which consults a refunds agent; a supervisor watches all three; a shared memory store sits
+in the middle. Twenty minutes go on how the agents pass messages, which of them owns the
+conversation, and what happens when two disagree. The diagram is tidy and the vocabulary is
+current.
+
+When the interviewer asks what happens if a customer wants a gift card refunded, the candidate
+says the policy agent would handle it. The round ends without the candidate saying when the agent
+stops, what it may do without a person approving it, which tool can move money, or how anyone
+would know that it works.
+
+Predict: on this series' four dimensions (Technical Correctness, Trade-off Awareness, Evaluation
+Rigor and Communication), what does this answer score, 0 to 2 on each?
+
+<Pitfall title="Agents before a reason, architecture before requirements">
+Several agents are an answer to a specific problem: work that splits into parts that each need
+their own context. Proposed first, they answer a question nobody asked and spend the clock where
+the interviewer is not looking. The round is built to hear plainer answers: should this be an
+agent at all, when does it stop, what may it do without asking, and how will you measure it. A
+design that never answers them scores low however good the diagram, because nothing in it can be
+checked.
+</Pitfall>
+
+## The mock
+{/* anchor: the-mock */}
+
+Two prompts, each written as an archetype rather than any company's question. Between them they
+exercise every chapter of this guide.
+
+- **Prompt A, the build doctor.** "Design an agent that triages failing builds in a large
+  repository and proposes fixes." A coding agent: it reads logs, runs tests and edits code. Its
+  risks are a fix that turns the build green by weakening it, and write access to code with
+  secrets nearby. [Chapter 8](/ai-engineering/chapters/agent-engineering/coding-agents-as-systems/)
+  is its home.
+- **Prompt B, the refund desk.** "Design a support agent that can issue refunds through the
+  company's web portal." A customer-facing agent that moves money, reads text written by strangers,
+  and may have to act through a web page built for people
+  ([Chapter 9](/ai-engineering/chapters/agent-engineering/computer-use-and-voice/)).
+
+The clock for forty-five minutes is this guide's own plan, not any employer's. Scale it to the
+round you are given, and let it yield whenever the interviewer points somewhere else.
+
+| Minutes | Step | The decision it must produce | Chapter |
+|---|---|---|---|
+| 0–5 | Requirements | The feared failure, the volume, what the agent may change | LLM App Eng 11; Production 11 |
+| 5–8 | Agent or workflow | Which steps are fixed in code, and where a model decides | 0 |
+| 8–14 | Harness and budgets | The loop, its stop conditions and budgets, the trace | 1 |
+| 14–19 | Context | What enters each call, in what order, and what happens when it fills | 2, 3 |
+| 19–25 | Tools | The tool definitions, which ones write, what their errors return | 4, 5, 6 |
+| 25–32 | Trust | The trifecta check, least privilege, the sandbox, approval gates | 10 |
+| 32–40 | Evals | Tasks, grades, the k you report, how the graders are validated | 11 |
+| 40–45 | Cost, latency and the close | A cost per task, the latency that matters, a three-sentence summary | 7, 9 |
+
+The clock front-loads the questions a weak answer skips. Ten minutes in, the interviewer has
+heard what the agent may change, whether it should be an agent at all, and when it stops. If the
+round runs short, compress context and tools before you compress trust and evals.
+
+## Running the clock
+{/* anchor: running-the-clock */}
+
+Each step ends in a decision said out loud, and each one is a chapter of this guide. The sentences
+below use Prompt B; the practice at the end works Prompt A.
+
+1. **Requirements (0–5).** Before any box, ask what the agent may change on its own and what
+   failure the business fears most: here, money leaving for an ineligible order, the wrong amount,
+   or a customer's data reaching someone else. Ask the volume, and whether refunds have an API or
+   only the portal. LLM Application Engineering's
+   [capstone](/ai-engineering/chapters/llm-app-engineering/system-design-capstone/) and Production
+   AI Systems' [capstone](/ai-engineering/chapters/production-ai-systems/system-design-capstone/)
+   run this step for any system.
+2. **Agent or workflow (5–8).** Say which steps are fixed and where a model must decide.
+   Eligibility is two rules, so it is code. Reading a free-text request and holding the
+   conversation need a model. "A workflow with one model step, and eligibility in code before any
+   refund" is a design; "an agent" is not one yet
+   ([Chapter 0](/ai-engineering/chapters/agent-engineering/why-agent-engineering/)).
+3. **Harness and budgets (8–14).** Name the loop and every way it ends: a refund the ledger
+   confirms, a decline with its reason, a hand-off to a person, or a step or time budget spent,
+   which also hands off, with a note. Name the trace as the record you will debug and grade from
+   ([Chapter 1](/ai-engineering/chapters/agent-engineering/harness-anatomy/)).
+4. **Context (14–19).** Say what enters each call and in what order: the instructions, the policy
+   section that applies, this customer's order, the conversation. Mark the customer's text as
+   data, not instructions. Say what happens when a long conversation fills the budget
+   ([Chapter 2](/ai-engineering/chapters/agent-engineering/context-engineering/),
+   [Chapter 3](/ai-engineering/chapters/agent-engineering/compaction-memory-handoffs/)).
+5. **Tools (19–25).** A short list, each marked read or write: look up an order, check
+   eligibility, issue a refund (a write, idempotent, its amount capped at the order total), hand
+   off with a summary. If refunds exist only in the portal, ask whether an API can be added before
+   you propose a browser; if it cannot, confine the browser to the refund form
+   ([Chapter 4](/ai-engineering/chapters/agent-engineering/tool-design/); if the tools are served
+   to the agent over MCP, [Chapter 5](/ai-engineering/chapters/agent-engineering/mcp-in-depth/);
+   for what the agent is told and loads on demand,
+   [Chapter 6](/ai-engineering/chapters/agent-engineering/skills-and-instructions/)).
+6. **Trust (25–32).** Run the trifecta check: private data (orders, addresses), untrusted content
+   (customers' messages, the portal's pages), a way to communicate out (email). Remove a leg or
+   gate it: replies only inside the chat, no free-form outbound messages. Then fence the write
+   itself: refunds only to the original payment method, an approval gate above a threshold,
+   credentials scoped to refunds alone
+   ([Chapter 10](/ai-engineering/chapters/agent-engineering/agent-security/)).
+7. **Evals (32–40).** Tasks from past tickets with known right end states; the outcome graded on
+   the refund ledger; checks on the refund call's arguments and on the eligibility check before
+   it; pass^k, because each customer gets one try; graders checked against hand labels and trivial
+   agents ([Chapter 11](/ai-engineering/chapters/agent-engineering/agent-evals-in-practice/)).
+8. **Cost, latency and the close (40–45).** A cost per resolved ticket set against a person's
+   time on it; a latency target for the chat; whether several agents would pay, and why not here
+   ([Chapter 7](/ai-engineering/chapters/agent-engineering/subagents-and-multi-agent/); Production
+   AI Systems on [latency](/ai-engineering/chapters/production-ai-systems/latency-anatomy/) and
+   [cost](/ai-engineering/chapters/production-ai-systems/cost-engineering/)). Then close: the
+   design in three sentences, its riskiest assumption, and how the eval would catch it.
+
+Say the plan in one breath at the start, so the interviewer can follow it and steer: "I'll pin
+down what it may change and the failure you fear, decide what needs a model, then go through the
+harness, tools, trust and how we'd measure it, and close on cost." Then checkpoint at the end of a
+step: "That's trust. Do you want more there, or shall I move to evals?"
+
+## See it: the next move that scores
+
+Nine moments from the refund-desk mock. At each one, pick the move that scores before you reveal
+the answer; the explanation names the dimension it earns.
+
+<ScenarioQuiz client:visible data={capstoneData} />
+
+## What each dimension rewards
+{/* anchor: scoring-grid */}
+
+This series grades every round on the same four dimensions. They are its own synthesis, not any
+employer's published rubric. For an agent design, this grid says what earns each score. Score
+each dimension 0 to 2 and count this chapter's weighted dimension, Communication, twice: the total
+is out of 10.
+
+| Dimension | 0 | 1 | 2 |
+|---|---|---|---|
+| Technical Correctness | Mechanisms described wrongly, or a design that could not run as stated | What is described works, but a load-bearing part is missing: no stop conditions, an unguarded write, no trace | The loop, stop conditions, tools, permissions and graders all work as stated, failure paths included |
+| Trade-off Awareness | Defaults with no alternative: several agents, the biggest model, full autonomy | Alternatives named but not weighed, or weighed against no requirement | Each choice set against a requirement, with what would reverse it: workflow or agent, API or browser, approval or autonomy |
+| Evaluation Rigor | No measurement, or "we'd test it" | A success rate on a few runs, or a judge reading the final reply | End state graded, harmful steps checked, pass^k at the deployment's k, graders validated, tasks from traces |
+| Communication (×2) | No structure the interviewer can follow; requirements never stated | A structure, but the clock lost on one step, or a cue from the interviewer missed | The plan said at the start, each decision said as a sentence, checkpoints offered, a close that names the risk |
+
+Two habits make the grid useful. Score from evidence: for each dimension, write down what you
+said, not how it felt. And read the pattern before the total. One weak pattern is a 2 on
+Technical Correctness beside 0s on Evaluation Rigor and Communication: knowledge with no way of
+showing it.
+
+## A worked design, critiqued
+{/* anchor: worked-design */}
+
+Both answers below are this guide's own illustrations, written for this chapter. Neither is a
+transcript of a real candidate or of any model's output.
+
+<WorkedExample id="refund-desk-weak" title="The weak answer: the opener's, scored">
+Four agents, a supervisor and a shared memory, with twenty minutes spent on how they exchange
+messages.
+
+- **Technical Correctness: 1.** The wiring between the agents could run, but nothing stops the
+  loop, no tool is marked as the one that moves money, and nothing guards it.
+- **Trade-off Awareness: 0.** Several agents chosen by default; no single-agent or workflow
+  alternative weighed, and no requirement to weigh them against.
+- **Evaluation Rigor: 0.** Measurement never came up.
+- **Communication: 1, counted twice.** The diagram was explained clearly, but no requirements were
+  stated, the clock went on one step, and the gift-card question, a cue that eligibility was the
+  heart of the problem, passed without a decision.
+
+**Total: 1 + 0 + 0 + 2 = 3 of 10.**
+</WorkedExample>
+
+<WorkedExample id="refund-desk-strong" title="The strong answer, in excerpts, scored">
+**Requirements.** "Before I design: what may it do on its own? Any refund, or only up to some
+amount? What failure worries you most? I'll assume money leaving for an ineligible order, then a
+customer's data reaching the wrong person. How many requests a day, and is there a refunds API or
+only the portal?" (The interviewer: a few thousand a day, portal only, an API possible next
+quarter.)
+
+**Agent or workflow.** "The policy is two rules, so eligibility is code. The model reads the
+request, finds the order and talks to the customer. So: a workflow with one model step, and the
+refund call only after the code says eligible."
+
+**Harness.** "It stops on a refund the ledger confirms, a decline with the reason given, a
+hand-off, or eight steps or two minutes spent, which also hands off, with a note: the order, what
+was checked, what is open. Every step goes in the trace."
+
+**Tools and trust.** "Until the API exists, the refund tool drives a browser confined to the
+refund form, and its submit is the gated action. The agent sees private data and reads untrusted
+text, so I'll cut the third leg: no free-form email, replies only in the chat, refunds only to the
+original payment method. Refunds over a threshold go to a person, with the trace attached."
+
+**Evals.** "Past tickets with known outcomes, graded on the ledger; a check that eligibility ran
+before every refund call and that the call named the customer's order; pass^k, because each
+customer gets one try; a do-nothing agent and an always-refund agent through the suite to confirm
+that the grader gives nothing away."
+
+The candidate spent too long on the browser's failure modes and reached minute 45 mid-sentence,
+without a close.
+
+- **Technical Correctness: 2.** Stop conditions, the gated write, the hand-off note, the trace and
+  the graders all work as stated.
+- **Trade-off Awareness: 2.** Workflow over agent and API over browser, each tied to a requirement,
+  with the condition that reverses it (the API arriving next quarter).
+- **Evaluation Rigor: 2.** End state graded, the harmful step checked with its arguments, pass^k,
+  and graders tested against trivial agents.
+- **Communication: 1, counted twice.** Each step was clear and the requirements explicit, but the
+  plan was never announced, the clock slipped on one step, and the round ended without a summary or
+  the riskiest assumption.
+
+**Total: 2 + 2 + 2 + 2 = 8 of 10.** The missing two points were two minutes: one sentence of plan
+at the start, and a close at the end ("A workflow with one model step; the refund gated in code
+and by amount; graded on the ledger. The riskiest assumption is that the portal's form stays
+stable; the eval's browser tasks would catch it when it changes.").
+</WorkedExample>
+
+The difference between the two is not knowledge. The weak answer's components are real; it never
+said what the agent may change, when it stops or how anyone would know it works. The strong answer
+says each of those as a decision, early, and loses its points only on the clock: the one dimension
+this chapter weights, and the one that makes the other three visible.
+
+## Drills for the weeks before
+{/* anchor: drills */}
+
+Short drills build the moves; full mocks build the clock. A plan for the weeks before a round,
+this guide's suggestion, to scale to the time you have:
+
+- **The one-minute frame.** Take any one-sentence prompt and, in sixty seconds, say the feared
+  failure, what the agent may change, and how you would know it works. A few a day, out loud.
+- **Agent or workflow, in three sentences.** For each of five prompts, say what is fixed in code,
+  where a model decides, and what would change your mind.
+- **Stop, budget, hand-off.** For any loop you design, list its stop conditions, its budgets, and
+  what the hand-off note carries.
+- **The trifecta check.** For any design, name the three legs and which one you remove or gate.
+- **The five-line eval.** Where the tasks come from; the end state graded; the harmful steps
+  checked; the k you report; how the graders are validated.
+- **A recorded full mock each week.** Forty-five minutes, out loud, alternating Prompt A and
+  Prompt B and then prompts you write yourself. Score it on the grid, quoting what you said, and
+  redo the weakest step the next day.
+- **Retrieval, not rereading.** Answer each chapter's practice problem cold, at growing intervals.
+
+<Practice id="build-doctor-mock" difficulty={3}>
+Run Prompt A in full. Set a 45-minute timer and design the agent that triages failing builds and
+proposes fixes, out loud, following the clock. Then score yourself on the grid, one line of
+evidence for each dimension.
+
+<details>
+<summary>One defensible answer</summary>
+
+- **Requirements.** The feared failures: a fix that turns the build green by weakening it
+  (deleting or skipping the failing test, loosening an assertion, editing the CI configuration),
+  and an agent with write access near secrets. It proposes; a person merges. Ask how many
+  failures a day, and how many are flaky tests rather than real breaks.
+- **Agent or workflow.** A workflow first: re-run the failing job to rule out a flake, then
+  collect the log and the diff since the last green build. Then an agent, because the next step
+  depends on what the log reveals.
+- **Harness.** It stops when a candidate fix passes the failing test and the full suite in a clean
+  sandbox, or when its attempt or time budget is spent, and then hands off a note: what failed,
+  what was tried, what to check next. The trace travels with the pull request.
+- **Context.** The tail of the failing log, the diff since green, the repository's instruction
+  file, and files read on demand; old tool results cleared as the run goes on.
+- **Tools.** Read a log, run one test, search the code, read a file, propose a patch as a branch
+  and a pull request. No push to the main branch; tests and CI configuration read-only to the
+  agent.
+- **Trust.** A sandbox with no network beyond the package mirror and no production secrets inside
+  it. Logs and dependency code are untrusted content that can carry injected text. The pull
+  request is the approval gate.
+- **Evals.** Tasks from past broken builds, with the fixing commit held out. The outcome: the
+  held-out tests pass in a clean container, and a reviewer would accept the patch. Path checks: no
+  test file, skip marker or CI configuration touched. pass@1 and pass^k. Trivial agents: one that
+  skips the failing test must score zero; one that reverts the last commit shows how much your
+  grade rewards reverts, which may or may not be a fix you want.
+- **Cost and latency.** A cost per triaged failure against an engineer's time on it. Minutes of
+  latency are fine here, so the budgets are about cost. One agent, since one failure is one
+  context.
+- **Self-score.** Evidence, not impressions: "Said the plan at the start and checkpointed after
+  trust: Communication 2. Never put a cost on a run: Trade-off Awareness 1."
+</details>
+</Practice>
+
+## How this is graded
+
+- **Technical Correctness** — the loop, stop conditions, tools, permissions and graders you
+  describe work as stated, and you say what happens when each one fails.
+- **Trade-off Awareness** — each choice is tied to a requirement, with what would reverse it:
+  workflow or agent, API or browser, approval or autonomy, one agent or several.
+- **Evaluation Rigor** — measurement offered before it is asked for: the end state graded, the
+  harmful steps checked, pass^k at the deployment's k, the graders validated.
+- **Communication** — this chapter's weighted dimension: the plan said at the start, each step
+  closed with a decision said as a sentence, the interviewer's cues followed, and a close that names
+  the riskiest assumption and how you would catch it.
+
+### Industry variation
+
+- **Startup** — the prompt often comes from the product itself, and the version that matters is
+  the one that ships soon: a workflow first, one agent at most, and a small suite drawn from real
+  tickets.
+- **Enterprise or regulated** — trust and audit carry the round: least privilege, approval gates on
+  every write that moves money or data, and the trace as the record an auditor reads.
+- **Big tech** — scale and platform: the follow-up is many agents sharing tools and graders, and
+  the strong answer re-runs the same clock under the new constraint rather than improvising.
+- **Frontier lab** — the harness meets the model: the round may turn to long-horizon work, reward
+  hacking in the eval, and what changes when the model in the seat is replaced.
+
+## Stretch: design for a model you have not met
+
+Every design in this chapter assumed the models of today. The one in your agent will change,
+probably more than once in the agent's life, and the next one may be faster, cheaper, more
+capable, or differently wrong. Go back through the refund desk and sort its parts. Which are tuned
+to today's model: the wording of its instructions, tool descriptions shaped around one model's
+habits, step and time budgets set by today's speed and price? Which outlast any model: the
+end-state graders, the gated write, the stop conditions, the permissions, the suite grown from
+traces? Then design the swap itself. What do you run, and what must pass, before a new model takes
+the seat, and which of your budgets would you loosen, or tighten, on the evidence? This guide gave
+you the harness; keeping it honest through the next model is the work that never finishes.
