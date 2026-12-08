@@ -1,0 +1,84 @@
+{
+  "name": "Which control catches it?",
+  "note": "Six situations from a coding agent's working week, each a design judgment. Every scenario and answer is hand-authored for this chapter; none is model output. Pick the control or the reading that holds up, then reveal the reasoning.",
+  "items": [
+    {
+      "id": "offline-dependency",
+      "prompt": "Your coding agent runs with the network blocked. The fix it is working on needs a library the repository does not have yet. What is the better design?",
+      "candidates": [
+        "Install dependencies in a setup step that runs before the agent, then keep the agent offline",
+        "Turn the sandbox off for the rest of the session, so that the install command is able to run",
+        "Switch the agent to a mode that approves every command, so the install stops being blocked",
+        "Have the agent write its own version of the library's code into the repository to avoid it"
+      ],
+      "correct": "Install dependencies in a setup step that runs before the agent, then keep the agent offline",
+      "explanation": "A setup step that has the network, followed by an agent phase that does not, keeps the boundary in place for every command the agent writes; one vendor's cloud runtime, which its docs now label legacy, works this way and also removes secrets before the agent phase starts. Turning the sandbox off, or approving everything, removes the boundary for every later command, not just the install. A hand-written copy of a library is a large, unreviewed change made to get around a missing step in the setup.",
+      "principle": "Give the network to a setup step you control, not to the agent's loop."
+    },
+    {
+      "id": "outside-the-sandbox",
+      "prompt": "Your agent's shell sandbox blocks writes outside the workspace. The agent also has a database tool served by an MCP server. A teammate says the sandbox keeps the database safe. Which reading is right?",
+      "candidates": [
+        "The sandbox bounds shell commands; the database tool runs outside it and needs its own controls",
+        "The sandbox bounds every tool in the agent's session, so the database tool is covered as well",
+        "The database is safe, because the instruction file forbids destructive queries in plain words",
+        "The database is safe as long as the agent has to ask before each shell command that it runs"
+      ],
+      "correct": "The sandbox bounds shell commands; the database tool runs outside it and needs its own controls",
+      "explanation": "A shell sandbox bounds the commands it wraps and the processes they spawn. Tools that run elsewhere, such as an MCP server's tools, are outside it, as two vendors' docs say of their own agents (one vendor's file tools are outside too). The database needs its own controls: a read-only credential, a server that enforces scopes, an approval on writes. An instruction file is context the model weighs, not a control the harness enforces, and approvals on shell commands say nothing about a tool that is not one.",
+      "principle": "Ask what runs outside the sandbox, and bound each of those things separately."
+    },
+    {
+      "id": "green-tests",
+      "prompt": "An agent's change passes every test the maintainers wrote. What does that establish?",
+      "candidates": [
+        "That it does what those tests check; a reviewer may still find it not ready to merge",
+        "That it is correct, because the maintainers' tests are what defines correct behaviour",
+        "Nothing at all, because tests that an agent has passed carry no information about it",
+        "That it is ready to merge, provided the tests ran inside a sandbox on a clean checkout"
+      ],
+      "correct": "That it does what those tests check; a reviewer may still find it not ready to merge",
+      "explanation": "Tests check what they check. A 2025 study of one agent's pull requests on real open-source tasks found changes that passed the maintainers' tests and that its reviewers still judged not mergeable as-is. A pass is real evidence, so dismissing it throws away a signal; but it is evidence about the tests' coverage, not a verdict on the change. Where the tests ran says nothing about what they cover.",
+      "principle": "Green is necessary evidence, not sufficient evidence."
+    },
+    {
+      "id": "choosing-an-agent",
+      "prompt": "You are choosing a coding agent for your company's main repository. One candidate leads a public coding benchmark by a wide margin. What should settle the choice?",
+      "candidates": [
+        "Its results on a held-out set of your own past tasks, graded by tests that it never sees",
+        "Its lead on the public benchmark, since that benchmark is built from real projects' issues",
+        "How many different public benchmarks each candidate reports a score on, taken together",
+        "Its score on the public benchmark's hardest split, which is the hardest to have memorized"
+      ],
+      "correct": "Its results on a held-out set of your own past tasks, graded by tests that it never sees",
+      "explanation": "Public coding benchmarks decay: their issues and fixes are public, audits have found flawed tests in hard subsets, and their harnesses have leaked. A held-out set of your own closed tasks measures what you care about, on your code, and resists contamination for as long as it stays private. More benchmarks or a harder split narrow some of these problems, but none of them measures your repository.",
+      "principle": "Trust a held-out set of your own tasks over any public leaderboard."
+    },
+    {
+      "id": "long-instruction-file",
+      "prompt": "Your repository's instruction file has grown to 900 lines of rules, and the agent follows some of them and ignores others. Which change is most likely to help?",
+      "candidates": [
+        "Cut it to what the agent cannot discover, and turn the rules that must hold into checks",
+        "Restate the ignored rules in capital letters at the top of the file so that they stand out",
+        "Copy the whole file into every directory so that it is loaded wherever the agent is working",
+        "Add a worked example under every rule so the agent can see how each rule should be applied"
+      ],
+      "correct": "Cut it to what the agent cannot discover, and turn the rules that must hold into checks",
+      "explanation": "An instruction file is context: every line costs tokens in every session, and one vendor's docs say longer files reduce adherence. Two vendors' guides say to keep the file short and limited to what the agent cannot find by reading the repository. A rule that must always hold belongs in a lint, a hook or a CI check, which the harness enforces. Capitals, copies and examples all make the file longer.",
+      "principle": "Instructions guide and checks enforce; keep the file to what the agent cannot discover."
+    },
+    {
+      "id": "slow-suite",
+      "prompt": "The agent's only check is a 40-minute end-to-end suite. It runs the suite once, at the end, and stops when it passes or gives up when it fails. What gives the loop a better signal?",
+      "candidates": [
+        "A fast check that it runs after each edit, with the full suite kept for the end",
+        "An instruction to reason more carefully about the code before it runs the suite",
+        "Permission to skip the suite whenever it judges that its own change is small",
+        "Running the full 40-minute suite after every edit, however long the task takes"
+      ],
+      "correct": "A fast check that it runs after each edit, with the full suite kept for the end",
+      "explanation": "The loop learns only from what it runs, so the check must be cheap enough to run often: lint, types and the unit tests of the touched module after each edit, the full suite before the agent says it is done, and the slowest tests in CI. More careful reasoning does not replace an observation. Skipping the check when the agent judges a change small removes the signal where it is cheapest to get, and the full suite after every edit makes each step cost the whole budget.",
+      "principle": "Make the agent's own check fast enough to run after every edit."
+    }
+  ]
+}

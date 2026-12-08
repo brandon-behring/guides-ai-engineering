@@ -1,0 +1,474 @@
+{
+  "name": "Context assembly: what the cache can reuse",
+  "note": "Computed by mini_harness: context.assemble builds each turn's context in the stated slot order, and context.cached_prefix_tokens counts the tokens in the longest run of identical leading segments shared with the previous turn, a generic model of a prefix cache (real caches match tokens, need a minimum length and expire). Tokens are mini_harness.tokens.count_tokens, a declared proxy: compare the three orders with each other, not with any vendor's counts. Authored: the session (scenarios.support_session, first eight turns), the eighteen tool definitions, the clock and retrieved lines, the search queries (scenarios.SEARCH_QUERIES, chosen so each search finds its tool first; a real search can miss and cost extra calls), and this text. Assumed: one call per turn and a 4,000-token budget.",
+  "predict": "The same eight turns are assembled three ways. Which order lets the cache serve the most input, and what does putting a one-line clock first cost?",
+  "unit": "turn",
+  "budget": 4000,
+  "overlay_label": "cached prefix",
+  "roles": [
+    {
+      "key": "instructions",
+      "label": "instructions",
+      "roles": [
+        "system"
+      ],
+      "series": 1
+    },
+    {
+      "key": "tools",
+      "label": "tool definitions",
+      "roles": [
+        "tools"
+      ],
+      "series": 2
+    },
+    {
+      "key": "memory",
+      "label": "memory and retrieved text",
+      "roles": [
+        "memory"
+      ],
+      "series": 3
+    },
+    {
+      "key": "conversation",
+      "label": "conversation",
+      "roles": [
+        "user",
+        "assistant"
+      ],
+      "series": 5
+    },
+    {
+      "key": "tool_io",
+      "label": "tool calls and results",
+      "roles": [
+        "tool_call",
+        "tool_result"
+      ],
+      "series": 6
+    }
+  ],
+  "scenarios": [
+    {
+      "key": "stable",
+      "label": "Stable first",
+      "order": [
+        "system",
+        "tools",
+        "history",
+        "volatile"
+      ],
+      "status": "complete",
+      "points": [
+        {
+          "x": 1,
+          "by_role": {
+            "instructions": 83,
+            "tools": 1546,
+            "memory": 24,
+            "conversation": 66,
+            "tool_io": 104
+          },
+          "total": 1823,
+          "overlay": 0,
+          "event": ""
+        },
+        {
+          "x": 2,
+          "by_role": {
+            "instructions": 83,
+            "tools": 1546,
+            "memory": 21,
+            "conversation": 103,
+            "tool_io": 104
+          },
+          "total": 1857,
+          "overlay": 1785,
+          "event": ""
+        },
+        {
+          "x": 3,
+          "by_role": {
+            "instructions": 83,
+            "tools": 1546,
+            "memory": 23,
+            "conversation": 134,
+            "tool_io": 642
+          },
+          "total": 2428,
+          "overlay": 1822,
+          "event": ""
+        },
+        {
+          "x": 4,
+          "by_role": {
+            "instructions": 83,
+            "tools": 1546,
+            "memory": 31,
+            "conversation": 155,
+            "tool_io": 642
+          },
+          "total": 2457,
+          "overlay": 2391,
+          "event": ""
+        },
+        {
+          "x": 5,
+          "by_role": {
+            "instructions": 83,
+            "tools": 1546,
+            "memory": 44,
+            "conversation": 181,
+            "tool_io": 836
+          },
+          "total": 2690,
+          "overlay": 2412,
+          "event": ""
+        },
+        {
+          "x": 6,
+          "by_role": {
+            "instructions": 83,
+            "tools": 1546,
+            "memory": 37,
+            "conversation": 209,
+            "tool_io": 938
+          },
+          "total": 2813,
+          "overlay": 2632,
+          "event": ""
+        },
+        {
+          "x": 7,
+          "by_role": {
+            "instructions": 83,
+            "tools": 1546,
+            "memory": 33,
+            "conversation": 242,
+            "tool_io": 1066
+          },
+          "total": 2970,
+          "overlay": 2762,
+          "event": ""
+        },
+        {
+          "x": 8,
+          "by_role": {
+            "instructions": 83,
+            "tools": 1546,
+            "memory": 14,
+            "conversation": 274,
+            "tool_io": 1066
+          },
+          "total": 2983,
+          "overlay": 2923,
+          "event": ""
+        }
+      ],
+      "stats": [
+        {
+          "label": "input over 8 turns",
+          "value": 20021,
+          "unit": "tokens"
+        },
+        {
+          "label": "served from the cache",
+          "value": 16727,
+          "unit": "tokens"
+        },
+        {
+          "label": "cached share",
+          "value": 83.5,
+          "unit": "%"
+        },
+        {
+          "label": "tool definitions per call",
+          "value": 1546,
+          "unit": "tokens"
+        }
+      ],
+      "lesson": "Instructions and tool definitions come first and never change; each turn appends to the history and puts the clock and the retrieved snippet last. From turn 2 on, everything the previous turn sent except its volatile tail is a cached prefix: 83.5% of the 20,021 input tokens over eight turns."
+    },
+    {
+      "key": "volatile",
+      "label": "Volatile first",
+      "order": [
+        "volatile",
+        "system",
+        "tools",
+        "history"
+      ],
+      "status": "complete",
+      "points": [
+        {
+          "x": 1,
+          "by_role": {
+            "instructions": 83,
+            "tools": 1546,
+            "memory": 24,
+            "conversation": 66,
+            "tool_io": 104
+          },
+          "total": 1823,
+          "overlay": 0,
+          "event": ""
+        },
+        {
+          "x": 2,
+          "by_role": {
+            "instructions": 83,
+            "tools": 1546,
+            "memory": 21,
+            "conversation": 103,
+            "tool_io": 104
+          },
+          "total": 1857,
+          "overlay": 0,
+          "event": ""
+        },
+        {
+          "x": 3,
+          "by_role": {
+            "instructions": 83,
+            "tools": 1546,
+            "memory": 23,
+            "conversation": 134,
+            "tool_io": 642
+          },
+          "total": 2428,
+          "overlay": 0,
+          "event": ""
+        },
+        {
+          "x": 4,
+          "by_role": {
+            "instructions": 83,
+            "tools": 1546,
+            "memory": 31,
+            "conversation": 155,
+            "tool_io": 642
+          },
+          "total": 2457,
+          "overlay": 0,
+          "event": ""
+        },
+        {
+          "x": 5,
+          "by_role": {
+            "instructions": 83,
+            "tools": 1546,
+            "memory": 44,
+            "conversation": 181,
+            "tool_io": 836
+          },
+          "total": 2690,
+          "overlay": 0,
+          "event": ""
+        },
+        {
+          "x": 6,
+          "by_role": {
+            "instructions": 83,
+            "tools": 1546,
+            "memory": 37,
+            "conversation": 209,
+            "tool_io": 938
+          },
+          "total": 2813,
+          "overlay": 0,
+          "event": ""
+        },
+        {
+          "x": 7,
+          "by_role": {
+            "instructions": 83,
+            "tools": 1546,
+            "memory": 33,
+            "conversation": 242,
+            "tool_io": 1066
+          },
+          "total": 2970,
+          "overlay": 0,
+          "event": ""
+        },
+        {
+          "x": 8,
+          "by_role": {
+            "instructions": 83,
+            "tools": 1546,
+            "memory": 14,
+            "conversation": 274,
+            "tool_io": 1066
+          },
+          "total": 2983,
+          "overlay": 0,
+          "event": ""
+        }
+      ],
+      "stats": [
+        {
+          "label": "input over 8 turns",
+          "value": 20021,
+          "unit": "tokens"
+        },
+        {
+          "label": "served from the cache",
+          "value": 0,
+          "unit": "tokens"
+        },
+        {
+          "label": "cached share",
+          "value": 0.0,
+          "unit": "%"
+        },
+        {
+          "label": "tool definitions per call",
+          "value": 1546,
+          "unit": "tokens"
+        }
+      ],
+      "lesson": "The same segments, but the clock line leads. It changes every turn, so the first segment never matches the previous call's and nothing is cached: 0 of 20,021 input tokens. One line in the wrong place cost the whole prefix."
+    },
+    {
+      "key": "search",
+      "label": "Stable first + tool search",
+      "order": [
+        "system",
+        "tools",
+        "history",
+        "volatile"
+      ],
+      "status": "complete",
+      "points": [
+        {
+          "x": 1,
+          "by_role": {
+            "instructions": 83,
+            "tools": 108,
+            "memory": 24,
+            "conversation": 66,
+            "tool_io": 203
+          },
+          "total": 484,
+          "overlay": 0,
+          "event": "loaded order_history through search_tools"
+        },
+        {
+          "x": 2,
+          "by_role": {
+            "instructions": 83,
+            "tools": 108,
+            "memory": 21,
+            "conversation": 103,
+            "tool_io": 203
+          },
+          "total": 518,
+          "overlay": 446,
+          "event": ""
+        },
+        {
+          "x": 3,
+          "by_role": {
+            "instructions": 83,
+            "tools": 108,
+            "memory": 23,
+            "conversation": 134,
+            "tool_io": 845
+          },
+          "total": 1193,
+          "overlay": 483,
+          "event": "loaded payment_logs through search_tools"
+        },
+        {
+          "x": 4,
+          "by_role": {
+            "instructions": 83,
+            "tools": 108,
+            "memory": 31,
+            "conversation": 155,
+            "tool_io": 845
+          },
+          "total": 1222,
+          "overlay": 1156,
+          "event": ""
+        },
+        {
+          "x": 5,
+          "by_role": {
+            "instructions": 83,
+            "tools": 108,
+            "memory": 44,
+            "conversation": 181,
+            "tool_io": 1127
+          },
+          "total": 1543,
+          "overlay": 1177,
+          "event": "loaded warehouse_tickets through search_tools"
+        },
+        {
+          "x": 6,
+          "by_role": {
+            "instructions": 83,
+            "tools": 108,
+            "memory": 37,
+            "conversation": 209,
+            "tool_io": 1229
+          },
+          "total": 1666,
+          "overlay": 1485,
+          "event": ""
+        },
+        {
+          "x": 7,
+          "by_role": {
+            "instructions": 83,
+            "tools": 108,
+            "memory": 33,
+            "conversation": 242,
+            "tool_io": 1445
+          },
+          "total": 1911,
+          "overlay": 1615,
+          "event": "loaded policy_lookup through search_tools"
+        },
+        {
+          "x": 8,
+          "by_role": {
+            "instructions": 83,
+            "tools": 108,
+            "memory": 14,
+            "conversation": 274,
+            "tool_io": 1445
+          },
+          "total": 1924,
+          "overlay": 1864,
+          "event": ""
+        }
+      ],
+      "stats": [
+        {
+          "label": "input over 8 turns",
+          "value": 10461,
+          "unit": "tokens"
+        },
+        {
+          "label": "served from the cache",
+          "value": 8226,
+          "unit": "tokens"
+        },
+        {
+          "label": "cached share",
+          "value": 78.6,
+          "unit": "%"
+        },
+        {
+          "label": "tool definitions per call",
+          "value": 108,
+          "unit": "tokens"
+        }
+      ],
+      "lesson": "Only the search tool's definition (108 tokens) sits in the prefix, instead of all eighteen (1,546 tokens). Each definition the session needs is loaded by a search_tools call and appended to the history as a tool result, so the prefix stays stable. Input over eight turns falls from 20,021 to 10,461 tokens, and 78.6% is still cached."
+    }
+  ]
+}

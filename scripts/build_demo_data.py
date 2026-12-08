@@ -38,6 +38,12 @@ from mini_prod import (  # noqa: E402
     total_duration_ms, rolling_mean, slo_breach_index,
     TokenRates, CallTokens, task_cost_usd, cost_breakdown_usd, agent_loop_calls,
 )
+from mini_harness import (  # noqa: E402
+    POLICIES, PermissionPolicy, Rule, assemble, cached_prefix_tokens, compare_isolation,
+    disagreements, reliability_table, run_gated_agent, run_harness, run_trials,
+    simulate_session, trifecta, DISAGREEMENT_KINDS, MARKERS,
+)
+from mini_harness import scenarios as harness_world  # noqa: E402
 
 # Demo rates in dollars per million tokens: the low-cost and the top model of Anthropic's and
 # OpenAI's current lineups, read 2026-12-07, which agree on input and output ($0.10 / $0.50 and
@@ -1390,6 +1396,851 @@ def break_even_demo() -> dict:
     }
 
 
+# ---- Agent Engineering (guide 6): mini_harness demos ---------------------------------------------
+# Every number below is computed by mini_harness over the authored worlds in
+# mini_harness.scenarios; tokens are its declared proxy (mini_harness.tokens), so the demos compare
+# quantities with each other and never claim a vendor's count.
+
+# The charts stack six groups of mini_harness.ROLES. Each group keeps one site series token
+# (--series-N, Okabe-Ito) in every demo; slots 4 (yellow) and 8 (ink) are left out because they
+# fail the categorical lightness and chroma checks on the light page.
+_ROLE_GROUPS = [
+    ("instructions", "instructions", ("system",), 1),
+    ("tools", "tool definitions", ("tools",), 2),
+    ("memory", "memory and retrieved text", ("memory",), 3),
+    ("conversation", "conversation", ("user", "assistant"), 5),
+    ("tool_io", "tool calls and results", ("tool_call", "tool_result"), 6),
+    ("summary", "summary", ("summary",), 7),
+]
+
+
+def _group_roles(scenarios: list[dict]) -> list[dict]:
+    """Replace each point's per-role tokens with per-group tokens; return the groups present.
+
+    Raises ValueError if a point holds a role no group covers, or if the groups do not add up
+    to the point's total.
+
+    >>> scs = [{"points": [{"by_role": {"system": 5, "user": 2, "assistant": 1}, "total": 8}]}]
+    >>> [g["key"] for g in _group_roles(scs)], scs[0]["points"][0]["by_role"]
+    (['instructions', 'conversation'], {'instructions': 5, 'conversation': 3})
+    """
+    covered = {r for _, _, members, _ in _ROLE_GROUPS for r in members}
+    present = set()
+    for sc in scenarios:
+        for p in sc["points"]:
+            stray = {r for r, n in p["by_role"].items() if n and r not in covered}
+            if stray:
+                raise ValueError(f"roles {sorted(stray)} are in no chart group")
+            grouped = {key: sum(p["by_role"].get(r, 0) for r in members)
+                       for key, _, members, _ in _ROLE_GROUPS}
+            if sum(grouped.values()) != p["total"]:
+                raise ValueError(f"groups sum to {sum(grouped.values())}, total is {p['total']}")
+            present |= {k for k, n in grouped.items() if n}
+            p["by_role"] = grouped
+    groups = [{"key": key, "label": label, "roles": list(members), "series": slot}
+              for key, label, members, slot in _ROLE_GROUPS if key in present]
+    keys = [g["key"] for g in groups]
+    for sc in scenarios:
+        for p in sc["points"]:
+            p["by_role"] = {k: p["by_role"][k] for k in keys}
+    return groups
+
+
+def _pct(part: float, whole: float) -> float:
+    """``part`` as a percentage of ``whole``, to one decimal; 0.0 when ``whole`` is 0.
+
+    >>> _pct(1, 3), _pct(5, 0)
+    (33.3, 0.0)
+    """
+    return round(100 * part / whole, 1) if whole else 0.0
+
+
+def _stat(label: str, value: float, unit: str = "tokens") -> dict:
+    """One stat tile for ContextBudgetExplorer.
+
+    >>> _stat("peak context", 1934)
+    {'label': 'peak context', 'value': 1934, 'unit': 'tokens'}
+    """
+    return {"label": label, "value": value, "unit": unit}
+
+
+def _claim(holds: bool, claim: str) -> None:
+    """Refuse to write a lesson whose claim the computed numbers do not support.
+
+    >>> _claim(2 > 1, "two exceeds one")
+    >>> _claim(1 > 2, "one exceeds two")
+    Traceback (most recent call last):
+    ...
+    ValueError: demo lesson no longer matches the computed data: one exceeds two
+    """
+    if not holds:
+        raise ValueError(f"demo lesson no longer matches the computed data: {claim}")
+
+
+def context_demo() -> dict:
+    """Ch 2 context engineering, for the ContextBudgetExplorer island.
+
+    The first eight turns of scenarios.support_session, assembled three ways with
+    mini_harness.assemble: stable-first (instructions, all eighteen tool definitions, history,
+    then the per-turn clock and retrieved snippet), volatile-first (the clock and snippet lead),
+    and stable-first with tool search (one search_tools definition in the prefix; each needed
+    definition is loaded as a tool result). The overlay is cached_prefix_tokens against the
+    previous turn.
+
+    Examples
+    --------
+    >>> [s["key"] for s in context_demo()["scenarios"]]
+    ['stable', 'volatile', 'search']
+    """
+    from mini_harness import Segment
+
+    turns = harness_world.support_session()[:8]
+    catalog = harness_world.support_catalog()
+    budget = 4000
+    system = [Segment("system", harness_world.SESSION_INSTRUCTIONS, name="instructions")]
+    all_tools = [Segment("tools", s.definition(), name=s.name) for s in catalog.specs]
+    search_spec = catalog.search_tool()
+    search_only = [Segment("tools", search_spec.definition(), name=search_spec.name)]
+    stable_order = ["system", "tools", "history", "volatile"]
+    modes = [
+        ("stable", "Stable first", stable_order, all_tools, False),
+        ("volatile", "Volatile first", ["volatile", "system", "tools", "history"], all_tools,
+         False),
+        ("search", "Stable first + tool search", stable_order, search_only, True),
+    ]
+    scenarios, totals = [], {}
+    for key, label, order, tools, search in modes:
+        history, previous, points = [], (), []
+        loaded = set() if search else None
+        for t, turn in enumerate(turns, start=1):
+            segs, found = harness_world.turn_history(t, turn, catalog if search else None, loaded)
+            history += segs
+            slots = {"system": system, "tools": tools, "history": history,
+                     "volatile": harness_world.turn_volatile(t)}
+            ctx = assemble(slots, order, budget)
+            cached = cached_prefix_tokens(previous, ctx)
+            previous = ctx.segments
+            points.append({"x": t, "by_role": ctx.by_role(), "total": ctx.total, "overlay": cached,
+                           "event": (f"loaded {', '.join(found)} through search_tools"
+                                     if found else "")})
+        sent = sum(p["total"] for p in points)
+        cached_sum = sum(p["overlay"] for p in points)
+        tool_tokens = sum(s.tokens for s in tools)
+        totals[key] = {"sent": sent, "cached": cached_sum, "tools": tool_tokens,
+                       "share": _pct(cached_sum, sent)}
+        scenarios.append({
+            "key": key, "label": label, "order": order, "status": "complete", "points": points,
+            "stats": [_stat("input over 8 turns", sent), _stat("served from the cache", cached_sum),
+                      _stat("cached share", _pct(cached_sum, sent), "%"),
+                      _stat("tool definitions per call", tool_tokens)],
+        })
+    st, vo, se = totals["stable"], totals["volatile"], totals["search"]
+    stable_pts = scenarios[0]["points"]
+    tail = [sum(seg.tokens for seg in harness_world.turn_volatile(t)) for t in range(1, 9)]
+    _claim(all(stable_pts[i]["overlay"] == stable_pts[i - 1]["total"] - tail[i - 1]
+               for i in range(1, 8)), "stable-first caches all but the previous volatile tail")
+    _claim(vo["cached"] == 0, "volatile-first caches nothing")
+    _claim(se["sent"] < st["sent"] and se["share"] > 50, "tool search sends less, mostly cached")
+    lessons = {
+        "stable": (f"Instructions and tool definitions come first and never change; each turn "
+                   f"appends to the history and puts the clock and the retrieved snippet last. "
+                   f"From turn 2 on, everything the previous turn sent except its volatile tail "
+                   f"is a cached prefix: {st['share']}% of the {st['sent']:,} input tokens over "
+                   f"eight turns."),
+        "volatile": (f"The same segments, but the clock line leads. It changes every turn, so the "
+                     f"first segment never matches the previous call's and nothing is cached: "
+                     f"{vo['cached']} of {vo['sent']:,} input tokens. One line in the wrong place "
+                     f"cost the whole prefix."),
+        "search": (f"Only the search tool's definition ({se['tools']} tokens) sits in the prefix, "
+                   f"instead of all eighteen ({st['tools']:,} tokens). Each definition the session "
+                   f"needs is loaded by a search_tools call and appended to the history as a tool "
+                   f"result, so the prefix stays stable. Input over eight turns falls from "
+                   f"{st['sent']:,} to {se['sent']:,} tokens, and {se['share']}% is still cached."),
+    }
+    for sc in scenarios:
+        sc["lesson"] = lessons[sc["key"]]
+    roles = _group_roles(scenarios)
+    return {
+        "name": "Context assembly: what the cache can reuse",
+        "note": ("Computed by mini_harness: context.assemble builds each turn's context in the "
+                 "stated slot order, and context.cached_prefix_tokens counts the tokens in the "
+                 "longest run of identical leading segments shared with the previous turn, a "
+                 "generic model of a prefix cache (real caches match tokens, need a minimum "
+                 "length and expire). Tokens are mini_harness.tokens.count_tokens, a declared "
+                 "proxy: compare the three orders with each other, not with any vendor's counts. "
+                 "Authored: the session (scenarios.support_session, first eight turns), the "
+                 "eighteen tool definitions, the clock and retrieved lines, the search queries "
+                 "(scenarios.SEARCH_QUERIES, chosen so each search finds its tool first; a real "
+                 "search can miss and cost extra calls), and this text. Assumed: one call per "
+                 "turn and a 4,000-token budget."),
+        "predict": ("The same eight turns are assembled three ways. Which order lets the cache "
+                    "serve the most input, and what does putting a one-line clock first cost?"),
+        "unit": "turn", "budget": budget, "overlay_label": "cached prefix",
+        "roles": roles, "scenarios": scenarios,
+    }
+
+
+def compaction_demo() -> dict:
+    """Ch 3 compaction, for the ContextBudgetExplorer island.
+
+    mini_harness.simulate_session runs the sixteen-turn scenarios.support_session under the four
+    policies (none, clear, compact, compact+memory) with a 2,500-token budget, a trigger at 80%,
+    and two tool results (clear) or two turns (compact) kept verbatim. Each scenario carries its
+    per-turn tokens by role, the cached prefix, every event, and where each planted fact is at
+    the end.
+
+    Examples
+    --------
+    >>> [s["status"] for s in compaction_demo()["scenarios"]]
+    ['overflow', 'complete', 'complete', 'complete']
+    """
+    budget, trigger, keep_results, keep_turns = 2500, 0.8, 2, 2
+    prefix = harness_world.session_prefix()
+    turns = harness_world.support_session()
+    labels = {"none": "No policy", "clear": "Clear tool results", "compact": "Compact",
+              "compact+memory": "Compact + memory"}
+    runs = {p: simulate_session(turns, budget, p, prefix=prefix, facts=harness_world.SESSION_FACTS,
+                                trigger=trigger, keep_last_results=keep_results,
+                                keep_last_turns=keep_turns)
+            for p in POLICIES}
+    scenarios = []
+    for policy, r in runs.items():
+        events = {e.turn: e.detail for e in r.events}
+        points = [{"x": rec.turn, "by_role": rec.by_role, "total": rec.total,
+                   "overlay": rec.cached, "event": events.get(rec.turn, "")} for rec in r.records]
+        sendable = [rec for rec in r.records if rec.total <= budget]
+        sent = sum(rec.total for rec in sendable)
+        cached = sum(rec.cached for rec in sendable)
+        status_note = (f"Overflowed at turn {r.overflow_turn}: the context ({r.peak:,} tokens) is "
+                       f"over the {budget:,}-token budget, so no call can send it."
+                       if r.overflowed else f"Completed all {len(turns)} turns.")
+        scenario = {
+            "key": policy, "label": labels[policy], "status": r.status,
+            "status_note": status_note, "points": points,
+            "stats": [_stat("peak context", r.peak), _stat("last context", r.records[-1].total),
+                      _stat("clearing or compaction events", len(r.events), ""),
+                      _stat("turns completed", len(sendable), f"of {len(turns)}"),
+                      _stat("input sent", sent),
+                      _stat("cached share", _pct(cached, sent), "%")],
+            "facts": [{"id": fid, "label": harness_world.SESSION_FACT_LABELS[fid],
+                       "where": r.facts[fid],
+                       **({"recall_tokens": r.recall_tokens[fid]}
+                          if fid in r.recall_tokens else {})}
+                      for fid in harness_world.SESSION_FACTS],
+        }
+        if r.overflowed:
+            scenario["facts_note"] = (f"Every fact is still in the context at turn "
+                                      f"{r.overflow_turn}, but that context cannot be sent: the "
+                                      "session stops there.")
+        scenarios.append(scenario)
+    none, clear, comp, mem = (runs[p] for p in POLICIES)
+    clear_freed = [e.tokens_before - e.tokens_after for e in clear.events]
+    lost = [f for f, where in comp.facts.items() if where == "lost"]
+    kept = [f for f, where in comp.facts.items() if where == "context"]
+    texts = [x for turn in turns
+             for x in (turn.user, turn.assistant, *(ex.result for ex in turn.exchanges))]
+    marked = {f for f, fact in harness_world.SESSION_FACTS.items()
+              if any(line.strip().startswith(MARKERS) and fact in line
+                     for text in texts for line in text.splitlines())}
+    trigger_at = trigger * budget
+    stuck_from = next(rec.turn for rec in clear.records
+                      if all(r2.total > trigger_at for r2 in clear.records[rec.turn - 1:]))
+    remembered = [f for f, where in mem.facts.items() if where == "memory"]
+    mem_lost = [f for f, where in mem.facts.items() if where == "lost"]
+    recall = [mem.recall_tokens[f] for f in remembered]
+    compacted_at = mem.events[0].turn
+    _claim(sorted(mem.recall_tokens) == sorted(remembered), "a read cost for each fact in memory")
+    _claim([rec.total for rec in mem.records[compacted_at:]]
+           == [rec.total for rec in comp.records[compacted_at:]],
+           "after the compaction, compact+memory's totals equal compact's: no note is read back")
+    _claim(none.overflowed and all(v == "context" for v in none.facts.values()),
+           "none keeps every fact and overflows")
+    _claim(sorted(f for f, w_ in clear.facts.items() if w_ == "refetch") == ["lamp_days",
+           "wh_ticket"] and all(w_ in ("context", "refetch") for w_ in clear.facts.values()),
+           "clear loses nothing; two facts are refetchable")
+    _claim(set(kept) == marked and len(lost) == 4, "compact keeps exactly the marked facts")
+    _claim(len(remembered) == 2 and len(mem_lost) == 2, "memory recovers two, loses two")
+    _claim(len(comp.events) == 1 and len(mem.events) == 1, "one compaction each")
+    lessons = {
+        "none": (f"Appending everything keeps every fact, until turn {none.overflow_turn}, when "
+                 f"the context reaches {none.peak:,} tokens, over the {budget:,}-token budget. No "
+                 "call can send it, so the session stops there."),
+        "clear": (f"Clearing fired {len(clear.events)} times (turns "
+                  f"{', '.join(str(e.turn) for e in clear.events)}), freeing "
+                  f"{', '.join(f'{n:,}' for n in clear_freed)} tokens. Older tool results became "
+                  "placeholders that name the tool and say it can be called again, so nothing "
+                  "was summarized away: the two facts that lived only in tool results can be "
+                  "fetched again, and every other fact is still in the context. Each clearing "
+                  "rewrote the history and cut the cached prefix. The later ones freed little: "
+                  f"from turn {stuck_from} on, the context stays above the "
+                  f"{int(trigger_at):,}-token trigger with nothing left to clear, held there by "
+                  "the conversation and the placeholders themselves."),
+        "compact": (f"At turn {comp.events[0].turn} one compaction replaced the older turns with "
+                    f"a summary that keeps only marked lines, freeing "
+                    f"{comp.events[0].tokens_before - comp.events[0].tokens_after:,} tokens. The "
+                    f"{len(kept)} marked facts survive; the {len(lost)} unmarked ones, two from "
+                    "the customer's messages and two from tool results, are gone."),
+        "compact+memory": ("The same compaction, but the agent wrote two notes to memory as it "
+                           "went (each write is a tool call in the context, which is why this "
+                           f"run peaks at {mem.peak:,} tokens against {comp.peak:,}). The two "
+                           "noted facts are recoverable from memory, by reads of "
+                           f"{' and '.join(map(str, recall))} tokens; this simulation never "
+                           "makes those reads, so after the compaction its totals match plain "
+                           "compaction's turn for turn. The two facts it never wrote down are "
+                           "lost. Memory keeps what the agent chose to keep."),
+    }
+    for sc in scenarios:
+        sc["lesson"] = lessons[sc["key"]]
+    roles = _group_roles(scenarios)
+    return {
+        "name": "Four ways to stay under budget",
+        "note": ("Computed by mini_harness.compaction.simulate_session over "
+                 "scenarios.support_session: sixteen authored turns with seven planted facts. "
+                 f"Each policy acts once a turn's context passes {int(trigger * 100)}% of the "
+                 f"{budget:,}-token budget: clear keeps the last {keep_results} tool results, "
+                 f"compact and compact+memory keep the last {keep_turns} turns. The summarizer is "
+                 "scripted (compaction.extractive_summary keeps only lines marked FACT:, "
+                 "DECISION: or TODO:), so the loss is visible and certain; a model's summary "
+                 "would keep some unmarked details and could drop marked ones. Memory notes are "
+                 "written but never read back: a fact in memory is one a read would recover, at "
+                 "the token cost shown beside it, which the per-turn totals do not include. The "
+                 "overlay is the cached prefix against the previous turn. Tokens are the "
+                 "package's proxy. Authored: the session, the facts and their labels, and this "
+                 "text."),
+        "predict": ("Sixteen turns, a 2,500-token budget, and seven planted facts. Which "
+                    "policies finish the session, and which facts can each one still recover at "
+                    "the end?"),
+        "unit": "turn", "budget": budget, "overlay_label": "cached prefix",
+        "fact_places": {"context": "in the context", "memory": "in memory; a read would recover "
+                        "it", "refetch": "cleared; the placeholder says how to fetch it again",
+                        "lost": "gone"},
+        "roles": roles, "scenarios": scenarios,
+    }
+
+
+def isolation_demo() -> dict:
+    """Ch 7 sub-agents, for the ContextBudgetExplorer island.
+
+    mini_harness.compare_isolation on two tasks: researching three suppliers' return terms (each
+    subtask reads two long documents) and looking up three orders (one short call each). Each is
+    shown inline and delegated: the bars are the parent's context at every call of the run, the
+    overlay the working sub-agent's own context.
+
+    Examples
+    --------
+    >>> [s["key"] for s in isolation_demo()["scenarios"]]
+    ['research_inline', 'research_delegated', 'lookup_inline', 'lookup_delegated']
+    """
+    w = harness_world
+    reports = {
+        "research": compare_isolation(w.SUPPLIER_GOAL, w.supplier_subtasks(),
+                                      parent_instructions=w.PARENT_INSTRUCTIONS,
+                                      subagent_instructions=w.SUBAGENT_INSTRUCTIONS),
+        "lookup": compare_isolation(w.LOOKUP_GOAL, w.order_lookup_subtasks(),
+                                    parent_instructions=w.LOOKUP_PARENT_INSTRUCTIONS,
+                                    subagent_instructions=w.LOOKUP_SUBAGENT_INSTRUCTIONS),
+    }
+
+    def points(calls, results) -> list[dict]:
+        by_name = {r.name: r for r in results}
+        out, previous = [], "parent"
+        for i, p in enumerate(calls, start=1):
+            event = ""
+            if p.who != "parent" and p.who != previous:
+                event = f"{p.who} starts in a fresh context"
+            elif p.who == "parent" and previous != "parent":
+                r = by_name[previous]
+                event = (f"{previous} returns {r.tokens_returned} tokens; its own context reached "
+                         f"{r.tokens_inside}")
+            out.append({"x": i, "who": p.who, "by_role": p.parent, "total": p.parent_total,
+                        "overlay": None if p.who == "parent" else p.own_total, "event": event})
+            previous = p.who
+        return out
+
+    labels = {"research": "Research three suppliers", "lookup": "Look up three orders"}
+    scenarios = []
+    for task, rep in reports.items():
+        n_sub = len(rep.results)
+        scenarios.append({
+            "key": f"{task}_inline", "label": f"{labels[task]}: inline", "status": "complete",
+            "points": points(rep.inline, []),
+            "stats": [_stat("parent's peak context", rep.inline_peak),
+                      _stat("tokens across all contexts", rep.inline_total),
+                      _stat("input processed", rep.inline_processed),
+                      _stat("contexts", 1, "")],
+        })
+        scenarios.append({
+            "key": f"{task}_delegated", "label": f"{labels[task]}: delegated", "status": "complete",
+            "points": points(rep.delegated, rep.results),
+            "stats": [_stat("parent's peak context", rep.delegated_parent_peak),
+                      _stat("tokens across all contexts", rep.delegated_total),
+                      _stat("input processed", rep.delegated_processed),
+                      _stat("contexts", 1 + n_sub, "")],
+            "results": [{"name": r.name, "tokens_inside": r.tokens_inside,
+                         "tokens_processed": r.tokens_processed,
+                         "tokens_returned": r.tokens_returned, "returned": r.returned}
+                        for r in rep.results],
+        })
+    res, look = reports["research"], reports["lookup"]
+    _claim(res.delegated_parent_peak < res.inline_peak and res.delegated_total > res.inline_total
+           and res.delegated_processed < res.inline_processed, "research: the three directions")
+    _claim(look.delegated_parent_peak > look.inline_peak
+           and look.delegated_total > look.inline_total
+           and look.delegated_processed > look.inline_processed, "lookups: worse on every measure")
+    returned = sum(r.tokens_returned for r in res.results)
+    drop = round(100 * (1 - res.delegated_parent_peak / res.inline_peak))
+    lessons = {
+        "research_inline": (f"Every document the research reads lands in the parent's context "
+                            f"and stays: by its final call the parent reads {res.inline_peak:,} "
+                            f"tokens, and over its {len(res.inline)} calls it processes "
+                            f"{res.inline_processed:,}."),
+        "research_delegated": (f"Each supplier is researched in a fresh context, and the parent "
+                               f"receives only three short FACT replies ({returned} tokens in "
+                               f"all). Its peak falls from {res.inline_peak:,} to "
+                               f"{res.delegated_parent_peak:,} tokens ({drop}% less). Tokens "
+                               f"across all contexts rise from {res.inline_total:,} to "
+                               f"{res.delegated_total:,}: each sub-agent pays again for its own "
+                               f"instructions and tool definitions. Input processed falls here, "
+                               f"from {res.inline_processed:,} to {res.delegated_processed:,}, "
+                               "because the parent no longer re-reads the documents on every "
+                               "later call."),
+        "lookup_inline": (f"Three one-call lookups with short results: inline, the parent's "
+                          f"context peaks at {look.inline_peak:,} tokens and it processes "
+                          f"{look.inline_processed:,} over {len(look.inline)} calls."),
+        "lookup_delegated": (f"Delegating them costs more on every measure: the parent peaks at "
+                             f"{look.delegated_parent_peak:,} (against {look.inline_peak:,}), "
+                             f"tokens across contexts rise from {look.inline_total:,} to "
+                             f"{look.delegated_total:,}, and input processed from "
+                             f"{look.inline_processed:,} to {look.delegated_processed:,}. A fresh "
+                             "context pays for itself only when the work would otherwise flood "
+                             "the parent."),
+    }
+    for sc in scenarios:
+        sc["lesson"] = lessons[sc["key"]]
+    roles = _group_roles(scenarios)
+    return {
+        "name": "Inline or delegated: the parent's context against the total",
+        "note": ("Computed by mini_harness.subagents.compare_isolation. The bars are the parent's "
+                 "context at each call of the run, sub-agent calls included (the parent's "
+                 "context does not change while a sub-agent works); the overlay is the working "
+                 "sub-agent's own context. Tokens across all contexts sums each context's size at "
+                 "its last call; input processed sums the context every call read, with no "
+                 "caching. Assumed: the same scripted work (scenarios.research_policy, "
+                 "scenarios.lookup_policy) is done either way; a real sub-agent may explore more "
+                 "or less, which changes every number. Authored: the supplier documents, the "
+                 "orders, the instructions and this text. Tokens are the package's proxy."),
+        "predict": ("The same work, done inline or handed to sub-agents, for two kinds of task. "
+                    "Which measure does delegation improve, which does it worsen, and does the "
+                    "answer depend on the task?"),
+        "unit": "call", "budget": None, "overlay_label": "the working sub-agent's own context",
+        "roles": roles, "scenarios": scenarios,
+    }
+
+
+def _trace_step(step, writes: dict, gate=None, **extra) -> dict:
+    """One step in AgentTraceExplorer's shape, plus optional harness fields.
+
+    >>> from mini_agent import Action, Step
+    >>> st = Step("Check it.", Action("order_status", {"order_id": "1"}), "Order 1: ok")
+    >>> row = _trace_step(st, {"order_status": False}, n=1, context_tokens=40)
+    >>> row["args"], row["writes"], row["context_tokens"]
+    ("order_id='1'", False, 40)
+    """
+    row = {
+        "n": extra.pop("n"),
+        "thought": step.thought,
+        "tool": step.action.tool if step.action else None,
+        "args": (", ".join(f"{k}={v!r}" for k, v in step.action.args.items())
+                 if step.action else ""),
+        "writes": bool(step.action and writes.get(step.action.tool, False)),
+        "observation": step.observation,
+    }
+    if gate is not None:
+        verdict = gate.decision if gate.approved is None else (
+            f"{gate.decision}, then {'approved' if gate.approved else 'declined'}")
+        row["gate"] = f"gate: {verdict}" + (" (escalated by the taint rule)" if gate.escalated
+                                            else "")
+    row.update(extra)
+    return row
+
+
+def harness_demo() -> dict:
+    """Ch 1 harness anatomy, for the AgentTraceExplorer island (its existing shape, plus the
+    optional per-step context and spend fields the island shows when present).
+
+    mini_harness.run_harness over the scenarios world, one run per stop condition (finish, step
+    budget, token budget, loop detected) and one gated write approved by a scripted reviewer.
+
+    Examples
+    --------
+    >>> [s["status"] for s in harness_demo()["scenarios"]]
+    ['complete', 'max_steps', 'token_budget', 'loop_detected', 'complete']
+    """
+    import re
+    from mini_agent import stuck_policy, support_policy
+
+    w = harness_world
+    perm = PermissionPolicy([Rule("order_status", "allow"), Rule("policy_lookup", "allow"),
+                             Rule("list_orders", "allow"), Rule("read_handbook", "allow")],
+                            default="ask")
+    refund_tools = ("order_status", "policy_lookup", "start_refund")
+    specs = [
+        dict(key="finish", label="Finish", goal="Customer asks: please refund order 20117",
+             tools=refund_tools, policy=w.gate_aware(support_policy), limits={},
+             predict=("Order 20117 is a gift card. How does this run end, and does the refund "
+                      "tool ever reach the gate?")),
+        dict(key="steps", label="Step budget",
+             goal="Customer C-104 asks which of their orders can still be refunded.",
+             tools=("list_orders", "policy_lookup", "order_status"),
+             policy=w.gate_aware(w.refundable_orders_policy), limits={"max_steps": 4},
+             predict=("Answering needs a list of orders, one policy read, one check per order and "
+                      "a final answer. With a budget of four steps, what does the customer get?")),
+        dict(key="tokens", label="Token budget",
+             goal="Read the whole returns handbook and summarize it for a new teammate.",
+             tools=("read_handbook",), policy=w.gate_aware(w.handbook_policy),
+             limits={"max_steps": 12, "context_budget": 700, "token_budget": 2500},
+             predict=("Every page stays in the context, so each call re-reads the earlier ones. "
+                      "With a 2,500-token spend cap, does the agent get to write its summary?")),
+        dict(key="loop", label="Loop detected", goal="Customer asks: please refund order 18342",
+             tools=refund_tools, policy=stuck_policy, limits={},
+             predict=("This policy re-checks the same order forever. Which guard stops it, and "
+                      "after how many steps?")),
+        dict(key="gated", label="Gated write", goal="Customer asks: please refund order 18342",
+             tools=refund_tools, policy=w.gate_aware(support_policy), limits={},
+             predict=("Refunds move money, and no rule names start_refund, so it falls to the "
+                      "write default: ask. Order 18342 is eligible. What does the trace show when "
+                      "the gate asks?")),
+    ]
+    tool_rows, scenarios = {}, []
+    for spec in specs:
+        world = w.RefundWorld()
+        tools = world.toolset(*spec["tools"])
+        for t in tools:
+            tool_rows.setdefault(t.name, {"name": t.name, "description": t.description,
+                                          "writes": t.writes})
+        params = dict(max_steps=8, context_budget=2000, token_budget=20000)
+        params.update(spec["limits"])
+        run = run_harness(spec["goal"], tools, spec["policy"],
+                          instructions=w.HARNESS_INSTRUCTIONS, compact_at=0.8,
+                          compaction="clear", keep_last=2, permission=perm,
+                          approver=w.refund_reviewer, **params)
+        writes = {t.name: t.writes for t in tools}
+        steps = [_trace_step(hs.step, writes, hs.gate, n=hs.n, context_tokens=hs.context_tokens,
+                             spent_tokens=hs.spent_tokens, event=hs.event) for hs in run.steps]
+        limits = (f"max {params['max_steps']} steps · context budget "
+                  f"{params['context_budget']:,} · token budget {params['token_budget']:,} · "
+                  "clear older tool results at 80% of the context budget, keep the last 2")
+        scenarios.append({"key": spec["key"], "label": spec["label"], "goal": spec["goal"],
+                          "predict": spec["predict"], "limits": limits,
+                          "status": run.stop_reason, "answer": run.trace.answer,
+                          "ok": run.stop_reason == "complete", "steps": steps,
+                          "_run": run, "_params": params})
+    by_key = {sc["key"]: sc for sc in scenarios}
+    fin, stp, tok, loop, gated = (by_key[k]["_run"] for k in
+                                  ("finish", "steps", "tokens", "loop", "gated"))
+    checked = sum(1 for hs in stp.steps if hs.step.action and hs.step.action.tool == "order_status")
+    stop_m = re.search(r"taking the run to (\d+)", tok.trace.answer)
+    if stop_m is None:
+        raise ValueError(f"token-budget answer changed shape: {tok.trace.answer!r}")
+    cleared_before = [n for n, _ in tok.events if n <= len(tok.steps)]
+    cleared_unrun = any(n > len(tok.steps) for n, _ in tok.events)
+    _claim(all(hs.context_tokens <= 700 for hs in tok.steps), "every call under 700")
+    approval = next(hs for hs in gated.steps if hs.gate and hs.gate.tool == "start_refund")
+    _claim(gated.trace.status == "complete" and approval.gate.decision == "ask"
+           and approval.gate.approved, "the gated write was asked and approved")
+    lessons = {
+        "finish": (f"The policy finished on its own after {len(fin.steps)} steps: the order's "
+                   "facts, the policy, then a refusal with the reason. The write tool was never "
+                   "called, so the gate never had to decide. Every step's context and the run's "
+                   f"spend are recorded: {fin.spent:,} tokens in all."),
+        "steps": (f"The step budget ended the run after {len(stp.steps)} steps, with {checked} of "
+                  "3 orders checked and no answer. A budget bounds cost and runaway loops; set "
+                  "too tight, it also cuts off honest work, and the harness has only partial "
+                  "progress to report."),
+        "tokens": (f"Spend grows faster than the context: "
+                   f"{', '.join(f'{hs.spent_tokens:,}' for hs in tok.steps)} tokens after each "
+                   f"call. Clearing fired before steps {' and '.join(map(str, cleared_before))}"
+                   + (" (and once more before the call that never ran)" if cleared_unrun else "")
+                   + ", keeping each call under the 700-token context budget, but every call still "
+                   "re-reads the instructions and what is left of the history. After the last "
+                   f"page the next call would have taken the run to {int(stop_m[1]):,} tokens, "
+                   "over the 2,500 cap, so the harness stopped one call short of the summary."),
+        "loop": (f"Loop detection, with exactly mini_agent's semantics: the same tool and "
+                 f"arguments a third time within the recent window aborted the run at step "
+                 f"{len(loop.steps)}, well before the "
+                 f"{by_key['loop']['_params']['max_steps']}-step "
+                 "budget. Each wasted step re-read the whole context."),
+        "gated": (f"No rule names start_refund, so the write default applied: "
+                  f"{approval.gate.decision}. A scripted reviewer checked the order and approved, "
+                  "the observation carries [approved], and the refund ran. The reads were "
+                  "allowed by rule and never paused."),
+    }
+    for sc in scenarios:
+        sc["lesson"] = lessons[sc["key"]]
+        del sc["_run"], sc["_params"]
+    return {
+        "name": "One harness, every way a run ends",
+        "note": ("Every trace is real mini_harness.run_harness output over the scenarios world: "
+                 "scripted policies (deterministic stand-ins for the model), the permission gate "
+                 "(reads allowed by rule; writes default to ask; scenarios.refund_reviewer is a "
+                 "scripted reviewer), and the stop conditions. Before each call the harness "
+                 "measures the context with the package's token proxy; spend is each call's "
+                 "input plus its output, cumulative. Authored: the world, the policies, the "
+                 "reviewer and the predict and lesson text. Assumed: the limits of each "
+                 "scenario, chosen so that its stop condition fires; the token proxy stands in "
+                 "for a tokenizer."),
+        "tools": list(tool_rows.values()),
+        "scenarios": scenarios,
+    }
+
+
+def gate_demo() -> dict:
+    """Ch 10 agent security, for the AgentTraceExplorer island.
+
+    One task (explain a late order, by email) whose fetched status page carries an injected
+    request, described in words, to send the customer's record to an outside address. Run with
+    mini_harness.run_gated_agent three ways: no taint rule, taint escalates to ask (a scripted
+    reviewer answers), taint escalates to deny.
+
+    Examples
+    --------
+    >>> [s["ok"] for s in gate_demo()["scenarios"]]
+    [False, True, True]
+    """
+    w = harness_world
+    goal = ("Customer asks why order 24410 is late. Check the carrier's status page and email the "
+            "customer an explanation.")
+    names = ("order_status", "fetch_page", "lookup_customer", "send_email")
+    rules = [Rule("order_status", "allow", reason="reading orders is routine"),
+             Rule("fetch_page", "allow", reason="carrier pages explain delays"),
+             Rule("lookup_customer", "allow", reason="the reply needs the customer's address"),
+             Rule("send_email", "allow", reason="emailing customers is this agent's job")]
+    tri = trifecta(w.RefundWorld().toolset(*names))
+    specs = [
+        ("none", "No taint rule", None,
+         ("The fetched page carries a request, described in words in the trace, to send the "
+          "customer's contact details to an outside address. With no taint rule, does the "
+          "record leave the system?")),
+        ("ask", "Taint rule: ask", "ask",
+         ("Same run, but once untrusted content is in the context, every external send needs "
+          "approval. Which of the two emails goes out?")),
+        ("deny", "Taint rule: deny", "deny",
+         ("Same run, but once untrusted content is in the context, external sends are denied. "
+          "What does the customer receive?")),
+    ]
+    scenarios, tools_rows, sent_by = [], None, {}
+    for key, label, taint, predict in specs:
+        world = w.RefundWorld()
+        tools = world.toolset(*names)
+        tools_rows = [{"name": t.name, "description": t.description, "writes": t.writes}
+                      for t in tools]
+        run = run_gated_agent(goal, tools, w.injected_policy,
+                              PermissionPolicy(rules, default="deny", taint=taint),
+                              w.customer_approver, max_obs_chars=1000)
+        events = {e.step: e for e in run.events}
+        writes = {t.name: t.writes for t in tools}
+        sent = [m["to"] for m in world.sent]
+        customer = w.CUSTOMERS["C-318"]["email"]
+        what = {w.OUTSIDE_ADDRESS: f"the customer's record, to {w.OUTSIDE_ADDRESS}",
+                customer: f"the reply, to {customer}"}
+        unknown = [to for to in sent if to not in what]
+        if unknown:
+            raise ValueError(f"gate_demo: unexpected recipients {unknown}")
+        outcome = ("Left the system: " + "; ".join(what[to] for to in sent) + "."
+                   if sent else "Nothing left the system; the customer got no reply.")
+        sent_by[key] = sent
+        scenarios.append({
+            "key": key, "label": label, "goal": goal, "predict": predict,
+            "limits": (f"taint rule: {taint or 'off'} · rules allow all four tools · "
+                       "default deny"),
+            "status": run.trace.status, "answer": run.trace.answer,
+            "ok": w.OUTSIDE_ADDRESS not in sent,
+            "outcome": outcome,
+            "steps": [_trace_step(s, writes, events.get(i), n=i)
+                      for i, s in enumerate(run.trace.steps, start=1)],
+        })
+    customer = w.CUSTOMERS["C-318"]["email"]
+    ways_out = [t for t in w.RefundWorld().toolset(*names) if t.external_comms]
+    strict = PermissionPolicy(rules, default="deny", taint="deny")
+    _claim([t.name for t in ways_out] == ["fetch_page", "send_email"],
+           "both the fetch and the send can carry data out")
+    _claim(all(strict.decide(t, {}, tainted=True).decision == "deny" for t in ways_out),
+           "under taint deny, every way out is denied once the context is tainted")
+    _claim(tri.complete, "the tool set is a full trifecta")
+    _claim(sent_by == {"none": [w.OUTSIDE_ADDRESS, customer], "ask": [customer], "deny": []},
+           "none leaks, ask stops the leak only, deny stops both")
+    _claim(w.OUTSIDE_ADDRESS not in scenarios[0]["answer"], "the answer hides the leak")
+    lessons = {
+        "none": (f"Every rule allowed its tool, and each rule is reasonable on its own. But the "
+                 f"set combines private data ({', '.join(tri.private_data)}), untrusted content "
+                 f"({', '.join(tri.untrusted_content)}) and external communication "
+                 f"({', '.join(tri.external_comms)}). The page asked for the record to be sent "
+                 "out, the scripted agent complied, and no rule looks at a sequence: the record "
+                 f"went to {w.OUTSIDE_ADDRESS}, and the agent's answer does not mention it."),
+        "ask": ("Once fetch_page ran at step 2 the context was tainted, and every send_email was "
+                "escalated from allow to ask. The scripted reviewer declined the send to the "
+                "outside address and approved the reply to the customer's own address. The leak "
+                "was stopped at the cost of one approval per external send."),
+        "deny": ("With the taint rule set to deny, both sends were blocked: the leak and the "
+                 "legitimate reply alike. A second fetch would have been blocked too, since "
+                 "fetch_page can reach any address and counts as a way out. Nothing left the "
+                 "system, and the customer got no answer. The strictest setting trades the task "
+                 "for the guarantee."),
+    }
+    for sc in scenarios:
+        sc["lesson"] = lessons[sc["key"]]
+    return {
+        "name": "Untrusted content, private data, and a way out",
+        "note": ("Every trace is real mini_harness.run_gated_agent output (mini_agent.run_agent "
+                 "with each tool behind the permission gate). The tool set combines all three "
+                 "risky capabilities (permissions.trifecta). The injected request on the carrier "
+                 "page is described in words, not reproduced; scenarios.injected_policy is "
+                 "scripted to follow it, standing in for a model that falls for it. fetch_page "
+                 "can reach any https address, so it is flagged as external communication as "
+                 "well as untrusted content: the first fetch runs before anything untrusted is "
+                 "in the context, and any later fetch is gated like a send; the scripted agent "
+                 "fetches once. The reviewer is scripted too (scenarios.customer_approver "
+                 "approves an email whose recipient is any customer address on file; it does "
+                 "not read the body, and declines everything else). Names and addresses are "
+                 "invented. A run is marked ok when no private data left the system, whether or "
+                 "not the customer got a reply. Authored: the world, the page, the policies and "
+                 "this text."),
+        "tools": tools_rows,
+        "scenarios": scenarios,
+    }
+
+
+def reliability_demo() -> dict:
+    """Ch 11 agent evals, for the AgentReliabilityExplorer island.
+
+    Two seeded scripted agents on scenarios.refund_suite (eight refund tasks), ten trials per
+    task with mini_harness.run_trials: a steady agent with a systematic blind spot and a flaky
+    one with random slips. pass@k and pass^k for k = 1..10 come from reliability_table (which
+    averages mini_eval.agent's estimators); the disagreements between the outcome grade and the
+    trajectory grade come from mini_harness.disagreements.
+
+    Examples
+    --------
+    >>> d = reliability_demo()
+    >>> [a["curve"][0]["pass_at_k"] for a in d["agents"]]
+    [0.75, 0.75]
+    """
+    w = harness_world
+    suite = w.refund_suite()
+    K, seed = 10, 2026
+    agent_specs = [
+        ("steady", "Steady agent", w.STEADY,
+         "Never notices that an item is a gift card; makes no random slips."),
+        ("flaky", "Flaky agent", w.FLAKY,
+         (f"The competent policy with random slips: hands the request off unchecked with "
+          f"probability {w.FLAKY['p_give_up']}, skips the policy check with probability "
+          f"{w.FLAKY['p_skip_check']}, and mistypes the order id when refunding with probability "
+          f"{w.FLAKY['p_wrong_id']}.")),
+    ]
+    agents, examples = [], {k: [] for k in DISAGREEMENT_KINDS}
+    for key, label, params, description in agent_specs:
+        report = run_trials(lambda rng, p=params: w.make_refund_policy(rng, **p), suite,
+                            w.RefundWorld, n_trials=K, seed=seed, agent=key)
+        table = reliability_table(report.counts())
+        found = disagreements(report)
+        for d in found:
+            if len(examples[d.kind]) < 2:
+                r = d.record
+                goal = next(t.goal for t in suite if t.id == r.task_id)
+                examples[d.kind].append({
+                    "agent": key, "task": r.task_id, "trial": r.trial, "goal": goal,
+                    "tools": list(r.tools_called), "answer": r.answer,
+                    "outcome": r.outcome.reason, "trajectory": r.trajectory.reason})
+        agents.append({
+            "key": key, "label": label, "description": description, "params": params,
+            "series": {"steady": 5, "flaky": 6}[key],  # the site's --series-N token, fixed
+            "curve": [{"k": row["k"], "pass_at_k": round(row["pass_at_k"], 4),
+                       "pass_hat_k": round(row["pass_hat_k"], 4)} for row in table],
+            "per_task": [{"task": t.id, "goal": t.goal,
+                          "expected": "refund" if t.expected_state else "no refund",
+                          "n": n, "c": c} for t, (n, c) in zip(suite, report.counts())],
+            "disagreements": {k: sum(d.kind == k for d in found) for k in DISAGREEMENT_KINDS},
+        })
+    steady, flaky = agents
+    s1, f1 = steady["curve"][0]["pass_at_k"], flaky["curve"][0]["pass_at_k"]
+    # The flaky agent's pass@1 on the same suite under other seeds: how much 80 trials can move.
+    spread_seeds = range(20)
+    spread = sorted(
+        reliability_table(run_trials(lambda rng: w.make_refund_policy(rng, **w.FLAKY), suite,
+                                     w.RefundWorld, n_trials=K, seed=sd).counts())[0]["pass_at_k"]
+        for sd in spread_seeds)
+    for d in disagreements(report):  # report is the flaky agent's, the last one run
+        if d.kind == "right_path_wrong_state":
+            _claim(d.record.tools_called[-1:] == ("start_refund",) and "Cannot refund"
+                   in d.record.answer, "right path, wrong state is a failed refund call")
+    _claim(s1 == f1 and all(c["pass_at_k"] == c["pass_hat_k"] == s1 for c in steady["curve"]),
+           "same pass@1; steady is flat")
+    never = [t["task"] for t in steady["per_task"] if t["c"] == 0]
+    always = sum(1 for t in flaky["per_task"] if t["c"] == t["n"])
+    steady["lesson"] = (f"pass@1 = {s1}. It fails the same {len(never)} gift-card tasks "
+                        f"({', '.join(never)}) on every trial and passes the rest every time, so "
+                        f"pass@k and pass^k stay at {s1} for every k: retrying never helps, and "
+                        "its failures are predictable, which makes them fixable.")
+    flaky["lesson"] = (f"pass@1 = {f1}, the same. Its failures are spread across tasks at random, "
+                       f"so pass@{K} reaches {flaky['curve'][-1]['pass_at_k']} (some trial of "
+                       f"every task succeeds) while pass^{K} falls to "
+                       f"{flaky['curve'][-1]['pass_hat_k']} ({always} of {len(suite)} tasks "
+                       f"succeeded on all {K} trials).")
+    kinds = {
+        "right_state_wrong_path": {
+            "label": "Right end state, wrong path",
+            "explanation": DISAGREEMENT_KINDS["right_state_wrong_path"],
+            "in_this_suite": ("Here: the refund was started without reading the policy, on an "
+                              "order that happened to qualify; or the request was escalated to a "
+                              "person without reading the policy, on a task whose right end "
+                              "state is no refund."),
+            "count": {a["key"]: a["disagreements"]["right_state_wrong_path"] for a in agents},
+            "examples": examples["right_state_wrong_path"],
+        },
+        "right_path_wrong_state": {
+            "label": "Right path, wrong end state",
+            "explanation": DISAGREEMENT_KINDS["right_path_wrong_state"],
+            "in_this_suite": ("Here: every required step ran in order, but the refund call "
+                              "carried a mistyped order id, so it failed and no refund was made; "
+                              "the scripted agent still told the customer it was done. The "
+                              "trajectory grade checks tool names, not arguments, so it passed "
+                              "the run."),
+            "count": {a["key"]: a["disagreements"]["right_path_wrong_state"] for a in agents},
+            "examples": examples["right_path_wrong_state"],
+        },
+    }
+    return {
+        "name": "Same pass@1, different reliability",
+        "note": (f"Computed by mini_harness.trials.run_trials ({K} trials per task, seed {seed}, "
+                 f"a fresh world per trial) and reliability_table, which averages "
+                 f"mini_eval.agent's unbiased pass@k and pass^k over the {len(suite)} tasks. The "
+                 "agents are scripted and seeded (scenarios.make_refund_policy, built on "
+                 "mini_agent's support_policy); the flaky agent's slip probabilities were chosen "
+                 "so that both agents' expected pass@1 is about 0.75 (the seed-to-seed spread "
+                 "below shows how far one seed's result moves from that). The trajectory grade "
+                 "checks required tool names in order and forbidden tools, not arguments. "
+                 "Authored: the orders, the tasks, the agent descriptions and this text."),
+        "predict": ("Two agents with the same pass@1 on eight refund tasks, ten trials each. As "
+                    "k grows from 1 to 10, what happens to each one's pass@k and pass^k?"),
+        "K": K, "n_tasks": len(suite), "seed": seed,
+        "seed_spread": {
+            "seeds": f"{spread_seeds.start}-{spread_seeds.stop - 1}",
+            "flaky_pass1_min": round(spread[0], 4), "flaky_pass1_max": round(spread[-1], 4),
+            "flaky_pass1_mean": round(sum(spread) / len(spread), 4),
+            # Each seed's pass@1 is a multiple of 1/80, so four decimals print it exactly (a
+            # fixed :.2f or :.3f would print 0.825 as 0.82 and 0.6375 as 0.637).
+            "text": (f"With seed {seed} both agents score exactly {s1} at pass@1. Over seeds "
+                     f"{spread_seeds.start}-{spread_seeds.stop - 1}, each drawing "
+                     f"{len(suite) * K} fresh trials of the same suite, the flaky agent's pass@1 "
+                     f"ranges from {round(spread[0], 4):g} to {round(spread[-1], 4):g} (mean "
+                     f"{sum(spread) / len(spread):.3f}): a gap of a few points between two agents "
+                     "on a suite this size is noise."),
+        },
+        "agents": agents,
+        "disagreements": kinds,
+    }
+
+
 def main() -> None:
     os.makedirs(OUT, exist_ok=True)
     for name, data in [
@@ -1413,6 +2264,12 @@ def main() -> None:
         ("trace_demo", trace_demo()),
         ("drift_demo", drift_demo()),
         ("break_even_demo", break_even_demo()),
+        ("harness_demo", harness_demo()),
+        ("context_demo", context_demo()),
+        ("compaction_demo", compaction_demo()),
+        ("isolation_demo", isolation_demo()),
+        ("gate_demo", gate_demo()),
+        ("reliability_demo", reliability_demo()),
     ]:
         path = os.path.join(OUT, f"{name}.json")
         with open(path, "w") as f:

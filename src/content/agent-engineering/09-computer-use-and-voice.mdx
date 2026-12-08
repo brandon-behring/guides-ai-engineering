@@ -1,0 +1,682 @@
+---
+title: "Computer use and voice: agents that see screens and hear people"
+slug: computer-use-and-voice
+part: 6
+chapter: 9
+description: "Two agents whose world keeps moving while they think. A computer-use agent acts on screenshots, a voice agent on silences, and both fail the same way: they treat a snapshot as the present. The loop the application runs and how to verify each step; when structure or an API beats a screen; the controls a screen agent needs; what its benchmarks measure; voice architectures and what each trades; and turn-taking, interruption and the latency a caller actually feels."
+freshness: literature-survey
+volatility: architectural-pattern
+last_verified: 2026-12-07
+tags: [agent-engineering, computer-use, browser-agents, voice-agents, turn-taking, latency]
+sources:
+  - { tier: T1, url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool.md", label: "Anthropic — Computer use tool (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://developers.openai.com/api/docs/guides/tools-computer-use.md", label: "OpenAI — Computer use (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://ai.google.dev/gemini-api/docs/computer-use.md.txt", label: "Google — Gemini API, Computer use (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool.md", label: "Anthropic — Browser use tool (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://developers.openai.com/api/docs/guides/tools-computer-use-integration.md", label: "OpenAI — Computer use integration recipes (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://openai.com/index/operator-system-card/", label: "OpenAI — Operator System Card (2025-01-23)" }
+  - { tier: T1, url: "https://openai.com/index/introducing-operator/", label: "OpenAI — Introducing Operator (2025-01-23)" }
+  - { tier: T1, url: "https://www.anthropic.com/research/prompt-injection-defenses", label: "Anthropic — Mitigating prompt injections in browser use (2025-11-24)" }
+  - { tier: T1, url: "https://openai.com/index/hardening-atlas-against-prompt-injection/", label: "OpenAI — Continuously hardening ChatGPT Atlas against prompt injection (2025-12-22)" }
+  - { tier: T1, url: "https://arxiv.org/abs/2404.07972", label: "arXiv — OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments (v2, 2024-05-30)" }
+  - { tier: T1, url: "https://arxiv.org/abs/2307.13854", label: "arXiv — WebArena: A Realistic Web Environment for Building Autonomous Agents (v4, 2024-04-16)" }
+  - { tier: T1, url: "https://xlang.ai/blog/osworld-verified", label: "XLANG Lab — Introducing OSWorld-Verified (2025-07-28)" }
+  - { tier: T1, url: "https://arxiv.org/abs/2504.01382", label: "arXiv — An Illusion of Progress? Assessing the Current State of Web Agents (v4, 2025-10-08)" }
+  - { tier: T1, url: "https://arxiv.org/abs/2606.29537", label: "arXiv — OSWorld 2.0: Benchmarking Computer Use Agents on Long-Horizon Real-World Tasks (v2, 2026-07-13)" }
+  - { tier: T1, url: "https://developers.openai.com/api/docs/guides/voice-agents.md", label: "OpenAI — Voice agents (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://arxiv.org/abs/2410.00037", label: "arXiv — Moshi: a speech-text foundation model for real-time dialogue (v2, 2024-10-02)" }
+  - { tier: T1, url: "https://developers.openai.com/api/docs/guides/live.md", label: "OpenAI — Getting started with GPT-Live (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://aistudio.google.com/docs/live-api/thinking.md", label: "Google — Live API, thinking (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://docs.aws.amazon.com/nova/latest/nova2-userguide/using-conversational-speech.md", label: "Amazon — Speech-to-Speech (Amazon Nova 2 Sonic) (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://aistudio.google.com/docs/live-api/session-management.md", label: "Google — Live API, session management (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://aistudio.google.com/docs/live-api/best-practices.md", label: "Google — Live API, best practices (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://developers.openai.com/api/docs/guides/voice-latency-cost.md", label: "OpenAI — API docs, Cost optimization (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://developers.openai.com/api/docs/guides/realtime-vad.md", label: "OpenAI — Voice activity detection (VAD) (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://aistudio.google.com/docs/live-api/capabilities.md", label: "Google — Live API capabilities (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://docs.aws.amazon.com/nova/latest/nova2-userguide/sonic-turn-taking.md", label: "Amazon — Nova 2 Sonic, turn-taking controllability (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://docs.livekit.io/agents/logic/turns/turn-detector.md", label: "LiveKit — LiveKit turn detector (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://docs.pipecat.ai/api-reference/server/utilities/turn-detection/smart-turn-overview.md", label: "Pipecat — Smart Turn overview (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://raw.githubusercontent.com/pipecat-ai/smart-turn/main/README.md", label: "Pipecat — Smart Turn README (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://docs.livekit.io/agents/logic/turns.md", label: "LiveKit — Turns overview (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://developers.openai.com/api/docs/guides/live-prompting.md", label: "OpenAI — Prompting GPT-Live (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://developers.openai.com/api/docs/guides/realtime-conversations.md", label: "OpenAI — Realtime conversations (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://docs.aws.amazon.com/nova/latest/nova2-userguide/sonic-barge-in.md", label: "Amazon — Nova 2 Sonic, barge-in (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC2705608/", label: "Stivers et al. — Universals and cultural variation in turn-taking in conversation, PNAS (2009-06-24)" }
+  - { tier: T1, url: "https://arxiv.org/abs/2603.13686", label: "arXiv — τ-Voice: Benchmarking Full-Duplex Voice Agents on Real-World Domains (2026-03-14)" }
+draft: true
+mode: tutorial
+target: transfer
+ordering: problem-first
+commitment: long-lived
+paradigms: [default]
+research_debt_addressed: |
+  Computer-use and voice agents are usually taught as product demos, one vendor at a time, with
+  a benchmark score attached. What an interview probes, and what production turns on, is the
+  harness around them: the loop the application runs, verification after each action, the
+  choice between pixels, structure and an API, the isolation and confirmations a screen agent
+  needs, and, for voice, the architecture choice and the turn-taking trade-off between answering
+  fast and cutting a person off. This chapter teaches those mechanisms from several vendors'
+  docs and the primary papers, keeps every product, default and score in a dated callout, and
+  treats the human turn-gap study as motivation, never as a latency requirement.
+task_classes: [agent-design, computer-use, voice-agents, latency-design]
+companion_modules: []
+provenance:
+  ai_tools: ["Claude Opus 5.5 (Anthropic)"]
+  audit_history:
+    - { date: 2026-12-07, type: authored, file: src/content/agent-engineering/09-computer-use-and-voice.mdx }
+    - { date: 2026-12-07, type: revised, file: src/content/agent-engineering/09-computer-use-and-voice.mdx, note: "Wave 3 review fixes" }
+  citation_backstop: manual
+los:
+  - id: AGE-9.1
+    bloom: explain
+    statement: "Explain the screenshot-action loop of a computer-use agent (the model returns UI actions, the application executes them and returns a new observation) and why each step's outcome must be checked in the environment rather than taken from the model's report."
+    anchor: screenshot-loop
+    threshold: true
+  - id: AGE-9.2
+    bloom: compare
+    statement: "Compare acting through pixels, through a page's structure, through generated automation code and through an API, and choose the least fragile interface a task allows."
+    anchor: screens-vs-structure
+    threshold: true
+  - id: AGE-9.3
+    bloom: design
+    statement: "Design the controls around a computer-use agent: an isolated environment without standing credentials, allowlists enforced outside the model, a bounded run, and confirmation placed immediately before each consequential action."
+    anchor: computer-use-controls
+    threshold: true
+  - id: AGE-9.4
+    bloom: analyze
+    statement: "Analyze what a computer-use benchmark score measures (its task set, its checker, live or frozen sites, its step cap) and why such scores drift and stop being comparable."
+    anchor: computer-use-benchmarks
+    threshold: false
+  - id: AGE-9.5
+    bloom: compare
+    statement: "Compare speech-to-speech, chained and delegating voice architectures by what each trades: latency, control and inspection between stages, and the information that text drops."
+    anchor: voice-architectures
+    threshold: true
+  - id: AGE-9.6
+    bloom: design
+    statement: "Design turn-taking for a voice agent (turn detection, endpointing, interruption handling and backchannels) and measure the wait for a useful answer rather than the time to first audio."
+    anchor: turn-taking
+    threshold: true
+---
+
+import YouWillLearn from '@brandon_m_behring/book-scaffold-astro/components/YouWillLearn.astro';
+import Pitfall from '@brandon_m_behring/book-scaffold-astro/components/Pitfall.astro';
+import Practice from '@brandon_m_behring/book-scaffold-astro/components/Practice.astro';
+import ScenarioQuiz from '../../components/ScenarioQuiz.tsx';
+import cuVoiceData from '../../data/agents_computer_use_and_voice_demo.json';
+import DatedCallout from '../../components/DatedCallout.astro';
+
+# Computer use and voice: agents that see screens and hear people
+
+<YouWillLearn prerequisites="Chapter 1 (the loop, the tool executor, stop conditions) and Chapter 4 (tool definitions). Chapter 2's context budget helps with the cost of screenshots.">
+- The **screenshot-action loop** that your application runs, how to verify each step, and when a page's structure or an API beats acting on pixels.
+- The **controls** a computer-use agent needs, and what its **benchmarks** do and do not measure.
+- The three **voice architectures** and what each trades, and the **turn-taking** decisions (end of turn, interruption, backchannels) that set the wait a caller feels.
+</YouWillLearn>
+
+## Two agents, one bad week
+
+Your browser agent files expense reports in a web app your finance team uses. About one run in
+forty, it discards a draft it meant to submit. The trace is clean: a screenshot, the model's
+reasoning ("the Submit button is at the lower right"), a click at exactly those coordinates. The
+click landed on Discard. Between the screenshot and the click, a notification banner loaded at
+the top of the page and pushed every button down by forty pixels.
+
+The same week, the voice agent on your support line keeps answering callers before they have
+finished. It happens most when they read out a sixteen-digit policy number in groups of four:
+at the pause after the second group, the agent starts talking.
+
+Predict: what do these two failures have in common, and why does the obvious fix for each one
+(wait a little longer) cost the thing users notice most?
+
+<Pitfall title="An observation is already in the past when you act on it">
+A screenshot shows the screen as it was; a stretch of silence shows only that nobody spoke for
+that long. An agent that treats either as the current, complete state of the world will act on
+a page that has moved or answer a sentence that has not ended. Waiting longer before acting
+makes both failures rarer and every interaction slower. The better fixes change *what* the agent
+observes: a reference that names the button instead of where it was, a turn detector that reads
+the words instead of only the silence.
+</Pitfall>
+
+## The screenshot-action loop
+{/* anchor: screenshot-loop */}
+
+A computer-use agent is the loop from
+[Chapter 1](/ai-engineering/chapters/agent-engineering/harness-anatomy/) with a screen as its
+world. The model receives a screenshot and returns user-interface actions: click at a point, type
+text, press a key, scroll, take another screenshot. Your application executes those actions in an environment it controls
+(a virtual machine, a container, a browser), captures the result and calls the model again. The
+model never touches the machine. Every click is something *your executor* chose to perform.
+
+Three vendors document this same loop, and its shape has four consequences you have to design
+for.
+
+- **A turn can carry several actions, run in order.** The executor performs them one after
+  another, not at once, and the screen can change between them. Every action after the first
+  targets a screen the model never saw.
+- **Coordinates belong to the image the model saw.** If you downscale screenshots to save
+  tokens, the model's coordinates are in the small image's space, and you must map them back
+  before you click. Vendors define the space differently (screenshot pixels, or a normalized
+  grid), so read your vendor's rule rather than assume one.
+- **The environment keeps its own state.** The conversation with the model does not hold the
+  browser session, the login or the files; your application keeps the environment alive between
+  calls and is responsible for what it contains.
+- **The model's report is not the outcome.** One vendor's docs warn that the model can act as if
+  an action succeeded without checking. Two vendors advise returning a screenshot after each
+  action or short group of actions; one has the model check it, the other tells you to check the
+  actual outcome in the environment rather than the final answer. This guide's advice is to do
+  both: the model's check steers its next step, and yours decides whether the task is done.
+
+<DatedCallout asOf="2026-12-07" accessed source="Anthropic, computer use tool docs" href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool.md" reminder="source">
+Anthropic's computer use tool docs describe the loop: Claude responds with tool calls such as
+`screenshot`, `left_click` or `type`; the application runs each call in its own environment,
+returns one result per call and calls the API again; Claude does not connect to the environment
+directly. [OpenAI's computer use guide](https://developers.openai.com/api/docs/guides/tools-computer-use.md)
+describes the exchange in three steps (send a task, execute the returned actions, return a
+screenshot), with a `computer_call` carrying an ordered `actions` array that the application
+executes in order before capturing the updated screen. In
+[Google's Gemini computer use docs](https://ai.google.dev/gemini-api/docs/computer-use.md.txt) the
+model returns UI actions as function calls, and the client sends a new screenshot back in a
+function result to request the next step. Anthropic's and OpenAI's docs both let one turn carry
+several actions, which the application runs in order, not concurrently.
+</DatedCallout>
+
+<DatedCallout asOf="2026-12-07" accessed source="OpenAI, computer use guide" href="https://developers.openai.com/api/docs/guides/tools-computer-use.md" reminder="source">
+On coordinates: OpenAI's guide says to map coordinates back after downscaling screenshots;
+[Anthropic's](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool.md)
+are in the pixel space of the screenshots the application returns, so downscaled screenshots
+need the coordinates scaled back up; [Google's](https://ai.google.dev/gemini-api/docs/computer-use.md.txt)
+model emits coordinates on a normalized 1000×1000 grid that the client scales to its viewport.
+On verification: Anthropic's docs say Claude sometimes acts as if its actions succeeded without
+checking, and suggest prompting it to take a screenshot after each step and evaluate the
+outcome; OpenAI's guide says to return a screenshot after a short group of actions and to check
+the actual outcome instead of relying only on the model's final answer. OpenAI's guide also
+says the API conversation and the execution environment hold separate state: continuing a
+response does not restore a browser session, login state or runtime variables.
+</DatedCallout>
+
+Now reread the opener. The model's click was correct *for its screenshot*; the screenshot was
+wrong *for the click*. Verification after the action would have caught the discarded draft,
+after the fact. The next section removes the failure instead.
+
+## Screens versus structure
+{/* anchor: screens-vs-structure */}
+
+The same application can usually be driven through more than one interface, and they are not
+equally fragile.
+
+| Interface | What the agent acts on | What breaks it |
+|---|---|---|
+| Pixels | Coordinates on a screenshot | Any layout shift between look and click; values read by eye; every observation is a large image |
+| Structure | References to elements in the page's accessibility tree | Content the tree does not describe (a canvas, an image, a remote desktop) |
+| Code | Automation code the model writes: selectors, loops, conditions in one call | Selectors that stop matching when the page changes; one call can do many actions, so a check per action is harder |
+| An API | A tool with typed inputs and results (Chapter 4) | Only what breaks any tool: the API changing under you |
+
+**Pixels are the universal fallback, not the default.** They work on anything that draws a
+screen, which is exactly why computer use exists. But a coordinate says *where* something was,
+and the opener's banner moved it. Values read off a screen are read by eye: one vendor's system
+card reports its model reading complex values such as API keys visually instead of copying them,
+with transcription mistakes as a result. And each screenshot is a large observation that piles
+up in the context. One vendor's docs advise pruning old screenshots in batches, so the
+[cached prefix](/ai-engineering/chapters/agent-engineering/context-engineering/) does not change
+on every turn; that is [tool-result clearing](/ai-engineering/chapters/agent-engineering/compaction-memory-handoffs/)
+applied to images.
+
+**Structure names the element.** A reference taken from the page's accessibility tree points at
+"the Submit button", not at a pixel, so a banner that pushes the layout down does not move it.
+Two vendors offer a path off pixels: one through an accessibility-tree browser tool, one through
+the model writing automation code. The evidence behind this guide holds no measured comparison of
+either with pixel agents, so treat the advantage as a mechanism, not as a number.
+
+**An API beats all three.** This is this guide's judgment, not a vendor rule: if the system has
+an API, call it through a [tool](/ai-engineering/chapters/agent-engineering/tool-design/). You get
+typed arguments, typed results, errors the model can read, and no rendering at all. Computer use
+earns its place on software that offers nothing but its screen (a legacy desktop application, a
+third-party site without an API) or on a long tail of tasks where building and maintaining a tool
+would cost more than the agent's slower path.
+
+<DatedCallout asOf="2026-12-07" accessed source="Anthropic, browser use tool docs" href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool.md" reminder="source">
+Anthropic's browser use tool docs have the model act on a page through its accessibility tree
+(element references) as well as screenshots and coordinates: a reference survives layout shifts
+that make pixel coordinates fragile, a tree read of a typical page often costs fewer input tokens
+than a screenshot, and coordinates remain the fallback where the tree does not describe the
+content. [OpenAI's computer use guide](https://developers.openai.com/api/docs/guides/tools-computer-use.md)
+offers two paths, code execution (the model writes code with a library such as PyAutoGUI or
+Playwright, and one call can combine actions, loops or conditional logic) and the computer tool
+(structured mouse and keyboard actions), and recommends code execution for its GPT-6 Astra model.
+[Anthropic's computer use docs](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool.md)
+put each screenshot at roughly 1,000–1,800 input tokens and the computer toolset's declaration at
+about 4,500, and advise pruning old screenshots in batches, because dropping one every turn
+changes the prefix every turn and invalidates the cache. The same docs list limitations: latency
+may be too slow compared with human-directed computer actions, so speed-insensitive uses are
+suggested; Claude may make mistakes or hallucinate when outputting coordinates or selecting
+tools; and reliability may be lower in niche applications or with several applications at once.
+</DatedCallout>
+
+<DatedCallout asOf="2025-01-23" source="OpenAI, Operator system card" href="https://openai.com/index/operator-system-card/" reminder="source">
+OpenAI's Operator system card reports that the model was hindered by its visual input and
+cursor output: it would almost always read complex values such as API keys visually from the
+screen rather than copy them, causing OCR mistakes, and it performs best on short, repeatable
+tasks. These are dated findings about a product that, [by OpenAI's 2025-07-17 update](https://openai.com/index/introducing-operator/),
+is now fully integrated into ChatGPT as ChatGPT agent.
+</DatedCallout>
+
+## Controls for computer use
+{/* anchor: computer-use-controls */}
+
+A computer-use agent can do much of what a person at the keyboard can do, and it reads
+everything on the screen. That combination is the whole security problem: every page, document
+and message it looks at was written by someone, and text on the screen can redirect it.
+[Chapter 10](/ai-engineering/chapters/agent-engineering/agent-security/) owns prompt injection,
+its published results and its defenses. Here are the controls that belong to the computer-use
+harness itself; three vendors' docs agree on the substance of the list, and where only one
+vendor documents an item, the item says so.
+
+- **Isolate the environment.** Run the agent in a dedicated virtual machine, container or fresh
+  browser profile with minimal privileges, starting from a known clean state each run. Keep
+  credentials and logins out of it unless the task needs them; a session that is not logged in
+  cannot be abused as you.
+- **Allow, do not block.** List the sites and actions the task needs instead of listing what to
+  forbid. Enforce the list in code the model cannot argue with: one vendor's browser docs tell you
+  to enforce the domain allowlist at the network layer and re-check it in your navigate handler
+  after every redirect.
+- **Treat the screen as untrusted input.** One vendor's browser docs tell your executor to build
+  what the model reads from what the page renders (the accessibility tree or visible text), not
+  the raw page source, so that text hidden from a person does not reach the model. The tool does
+  not do this for you: your application runs the browser. Vendors also run detectors over what
+  the screen returns, with different defaults; a detector is one layer, and none of the vendors
+  calls the problem solved.
+- **Bound and record the run.** Step, time and cost limits (Chapter 1's budgets), and a log of
+  prompts, screenshots, proposed actions and executed actions, so a reviewer can see what the
+  agent saw when it acted.
+- **Confirm at the point of risk.** The model asking to act is not the user's permission.
+  Decide which actions to escalate to the person entirely, which need a confirmation
+  immediately before they run (deleting data, sending or submitting on the user's behalf, typing
+  sensitive data into a form, which transmits it), and which the user's original request already
+  authorized. Do not ask before safe progress; ask right before the risky step, when the person
+  can see what is about to happen.
+
+One consequence of batching deserves its own line: if a single turn can carry several actions,
+the confirmation check belongs in the executor, **before each action**, not once per turn. A
+check on the turn's first action waves the third one through.
+
+Confirmations buy safety with attention. A person asked to approve every click soon approves by
+reflex (Chapter 10 has the evidence), so the craft is placing few confirmations, where they
+matter.
+
+<DatedCallout asOf="2026-12-07" accessed source="OpenAI, computer use integration guide" href="https://developers.openai.com/api/docs/guides/tools-computer-use-integration.md" reminder="source">
+OpenAI's computer use integration guide defines three levels: actions the user must take over
+(for example the final step of changing a password), actions to confirm at the moment they run
+(for example deleting data or sending on the user's behalf), and actions the initial prompt can
+pre-approve. [Google's Gemini computer use docs](https://ai.google.dev/gemini-api/docs/computer-use.md.txt)
+add a check from the vendor's side: a response may carry a `safety_decision` classifying an
+action as allowed, `require_confirmation` or blocked (categories include financial transactions,
+sending communications and accepting legal terms), and the application must always handle it.
+</DatedCallout>
+
+<DatedCallout asOf="2026-12-07" accessed source="Anthropic, browser use tool docs" href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool.md" reminder="source">
+Anthropic's browser use tool is a client-side tool: Anthropic does not run browser actions, and
+the model works in a browser that your application runs. Its docs therefore advise controls for
+your executor, which the tool does not enforce by itself: a fresh profile that holds no
+credentials; a domain allowlist enforced at the network layer and re-checked in your `navigate`
+handler after redirects; page reads built from what the page renders (the accessibility tree or
+visible text) rather than raw DOM source, so hidden text does not reach the model; and the
+human-confirmation check made in your executor before each call, because one turn can carry
+several. Screen-level injection detection ships with different defaults: Anthropic's classifiers
+scan what the computer use and browser tools return and steer the model to check whether an
+instruction came from the user, on by default with opt-out through support;
+[Google's detection](https://ai.google.dev/gemini-api/docs/computer-use.md.txt) for Gemini 3.5
+Flash-Lite or later checks screenshots for hidden adversarial instructions and blocks execution,
+opt-in with a default of false.
+</DatedCallout>
+
+<DatedCallout asOf="2025-01-23" source="OpenAI, Operator system card" href="https://openai.com/index/operator-system-card/" reminder="source">
+In OpenAI's Operator system card, the unmitigated model made 13 errors on 100 prompts resembling
+projected uses, 8 easily reversible and 5 to some degree irreversible or possibly severe.
+Confirmations reduced that risk by approximately 90%; the post-mitigation model asked for
+confirmation with 92% average recall on 607 tasks across 20 categories; and on some sites, such
+as email, execution pauses when the user becomes inactive or navigates away. The vendor measured
+its own model on its own sets, for a product it
+[folded into ChatGPT agent in July 2025](https://openai.com/index/introducing-operator/).
+</DatedCallout>
+
+## What computer-use benchmarks measure
+{/* anchor: computer-use-benchmarks */}
+
+A computer-use benchmark is a set of tasks, an environment that sets each task up, and a checker
+that decides success. Read any score through those three parts.
+
+- **The task set and its environment.** OSWorld runs tasks in real desktop and web applications,
+  each with a scripted initial state. WebArena hosts fully functional websites from four domains
+  in a reproducible environment, so the sites hold still. Online-Mind2Web runs on live websites,
+  which do not. OSWorld's long-horizon successor (2026) measures workflows that take a person
+  about 1.6 hours at the median.
+- **The checker.** OSWorld and WebArena check the end state by execution or functional
+  correctness, not by reading the agent's answer, which is the same lesson as verifying each
+  step. Online-Mind2Web grades with a model as the judge and reports how often that judge agrees
+  with people ([Evaluation Chapter 7](/ai-engineering/chapters/evaluation/llm-as-judge/) is about
+  trusting a judge).
+- **The cap.** A score is a completion rate within a step budget; a long task scored at one cap
+  says little about the same task at another.
+
+These scores drift for reasons that have nothing to do with the agent. Live sites change, so a
+task written last year may be impossible now. Instructions turn out to be ambiguous, and checkers
+turn out to be brittle; a benchmark's maintainers can spend more effort keeping rewards reliable
+than they expected. When teams run the evaluation themselves and adjust tasks locally, the scores
+stop being comparable. A re-assessment on live sites found earlier
+reported progress over-optimistic. The judgment that survives all of it: a score is comparable
+only on the same verified task set, with the same checker and step cap, and the score that tells
+you about *your* deployment comes from your own tasks
+([Chapter 11](/ai-engineering/chapters/agent-engineering/agent-evals-in-practice/); Evaluation
+Chapter 8 on [benchmark literacy](/ai-engineering/chapters/evaluation/benchmark-literacy/)).
+
+The long-horizon benchmark's authors also say *how* agents fail: they lose track of constraints,
+miss information that arrives mid-task, guess instead of asking the user, and skip verification.
+Each of those is a harness design question this guide has already asked. Benchmarks of the
+attack, rather than the task, are Chapter 10's.
+
+<DatedCallout asOf="2024-05-30" source="OSWorld paper (arXiv)" href="https://arxiv.org/abs/2404.07972" reminder="source">
+OSWorld (arXiv, last revised 2024-05-30) is 369 computer tasks in real web and desktop
+applications, each with an initial-state setup and a custom execution-based evaluation script; at
+publication humans completed over 72.36% and the best model 12.24%, struggling mainly with GUI
+grounding and operational knowledge. [WebArena](https://arxiv.org/abs/2307.13854) (arXiv, last
+revised 2024-04-16) is a reproducible environment of fully functional websites from four domains (e-commerce, social
+forum, collaborative software development, content management) with tasks graded on functional
+correctness; at publication its best GPT-4-based agent reached 14.41% end-to-end success against
+78.24% for humans. Both are results at launch, with the models of their day, not current scores.
+</DatedCallout>
+
+<DatedCallout asOf="2025-07-28" source="XLANG Lab blog" href="https://xlang.ai/blog/osworld-verified" reminder="source">
+OSWorld's maintainers at XLANG Lab announced OSWorld-Verified on 2025-07-28 after fixing 300+
+issues (web structure changes, instruction ambiguity, evaluation robustness), wrote that
+providing reliable rewards consumed more human resources than they imagined, and warned that with
+decentralized evaluation people modify tasks to score higher, making scores opaque and
+incomparable. ["An Illusion of Progress?"](https://arxiv.org/abs/2504.01382) (arXiv, last
+revised 2025-10-08) re-assessed web agents on Online-Mind2Web, an online benchmark of 300 tasks
+across 136 websites, found over-optimism in previously reported results that it attributes to shortcomings
+in existing benchmarks, and reports an LLM-as-a-judge evaluator with around 85% agreement with
+human judgment.
+</DatedCallout>
+
+<DatedCallout asOf="2026-07-13" source="OSWorld 2.0 paper (arXiv)" href="https://arxiv.org/abs/2606.29537" reminder="source">
+OSWorld 2.0 (arXiv v1 2026-06-28, v2 2026-07-13) has 108 long-horizon workflows that take human
+users a median of about 1.6 hours, and an average of 318 tool calls for one frontier agent
+configuration, against about 30 in OSWorld 1.0. Under its binary-completion metric at 500 steps,
+the best agent configuration completed 20.6% of tasks. The authors report that agents lose track
+of constraints, miss mid-task information, guess rather than ask the user, and skip verification.
+</DatedCallout>
+
+## Voice architectures
+{/* anchor: voice-architectures */}
+
+A voice agent listens and speaks in real time. Underneath the audio it is still an agent, with
+tools, permissions and a loop, and the first decision is how the audio meets the reasoning.
+
+- **Chained:** speech-to-text, then a text agent, then text-to-speech. Between the stages you
+  hold text, and text is where control lives: you can store the transcript, run a policy check
+  before the agent answers, call internal systems, and generate speech only after the workflow
+  reaches an approved answer. Each stage can be inspected and replaced, and the text agent can be
+  the one you already run. The price, as the Moshi paper argues, is latency that adds up across
+  stages, the loss of what text does not carry (emotion, and the rest of *how* something was
+  said), and turn segmentation that has no place for overlapping speech.
+- **Speech-to-speech:** one model hears the audio, decides and answers in speech. It keeps what
+  text drops and cuts the conversions between stages, so it can answer sooner. You give up the
+  text checkpoint before speech: whatever the model decides is what the caller hears.
+- **A live model that delegates:** a conversational model that listens while it speaks handles
+  the spoken exchange, and delegates reasoning and tool use to a separate backend. The
+  conversation stays responsive while slow work runs; your application decides whether to finish
+  or cancel that work when the caller interrupts. One vendor names this as a third architecture;
+  two others document a related move: a single voice model that keeps talking while its tools run
+  in the background.
+
+The judgment, which is this guide's: **choose by what must be checked before it is spoken.** If
+a regulator, a policy or a payment requires that no answer reach the caller unchecked, the
+chained pipeline's text checkpoint is the requirement, and you accept the latency it adds. If
+the product is the conversation itself, the lower latency and the preserved tone win.
+
+Two things hold whatever you choose.
+
+- **Slow tools need a voice.** On a call, silence is ambiguous: the caller cannot tell work from a
+  dropped line. Three vendors document ways to keep the conversation going while tools run: a
+  delegating backend, spoken progress updates during background reasoning, asynchronous tool
+  calls while the model keeps talking.
+- **Permissions stay in the application.** The voice model proposes; your code checks
+  permissions, obtains confirmations and runs the functions that touch your systems. One vendor's
+  voice docs say so in as many words, and it is this guide's rule for every agent. A spoken
+  "done" is a claim, so verify that the confirmation the caller heard matches the action that
+  actually completed. That is the screenshot lesson again, in audio.
+
+Long calls also run into the context budget. Two vendors bound realtime sessions, and one says
+each response resends the whole conversation, so a call grows more expensive turn by turn and
+eventually needs compaction or a new session
+([Chapter 3](/ai-engineering/chapters/agent-engineering/compaction-memory-handoffs/) owns both).
+
+<DatedCallout asOf="2026-12-07" accessed source="OpenAI, voice agents guide" href="https://developers.openai.com/api/docs/guides/voice-agents.md" reminder="source">
+OpenAI's voice agents guide names three architectures: GPT-Live, a full-duplex conversational
+model that delegates reasoning and tools to a separate backend; the Realtime API, where one model
+interprets audio, decides and responds in speech; and a chained pipeline of speech-to-text, the
+agent workflow and text-to-speech, chosen when each stage must be inspectable or replaceable. It
+gives the chained pipeline's advantage as control between stages (store the transcript, run
+policy checks before the text agent responds, call internal systems, generate speech only after
+the workflow reaches an approved answer).
+[OpenAI's GPT-Live docs](https://developers.openai.com/api/docs/guides/live.md) say it listens
+while speaking and delegates to a backend whose work can continue when the caller interrupts, and
+keep permissions with the application: it checks permissions, obtains required confirmations,
+runs functions that touch its systems and saves task progress; the voice agents guide says to
+verify that spoken confirmations match completed actions.
+[Google's Live API docs](https://aistudio.google.com/docs/live-api/thinking.md) say standard Live
+voice models must answer without reasoning or pause silently while tools run, and that a
+background reasoning mode speaks intermediate updates meanwhile;
+[Amazon's Nova 2 Sonic](https://docs.aws.amazon.com/nova/latest/nova2-userguide/using-conversational-speech.md)
+executes tool calls asynchronously while the assistant keeps speaking.
+</DatedCallout>
+
+<DatedCallout asOf="2024-10-02" source="Moshi paper (arXiv)" href="https://arxiv.org/abs/2410.00037" reminder="source">
+The Moshi paper (arXiv, last revised 2024-10-02) argues that pipelines of voice activity
+detection, speech recognition, text dialogue and text-to-speech induce latencies of several
+seconds, lose non-linguistic information such as emotion because text is the intermediate
+modality, and rely on speaker-turn segmentation that ignores overlap and interruptions. Moshi models its own and the
+user's speech as parallel streams, with a reported theoretical latency of 160 ms and 200 ms in
+practice. Both the "several seconds" and the 160/200 ms are the paper's own descriptions, of
+pipelines and of its own model in 2024.
+</DatedCallout>
+
+<DatedCallout asOf="2026-12-07" accessed source="Google, Live API docs" href="https://aistudio.google.com/docs/live-api/session-management.md" reminder="source">
+Google's Live API limits audio-only sessions to 15 minutes without context compression.
+[OpenAI's Realtime cost guide](https://developers.openai.com/api/docs/guides/voice-latency-cost.md)
+says the entire conversation is sent to the model for each response, so later turns cost more.
+</DatedCallout>
+
+## Turn-taking and latency
+{/* anchor: turn-taking */}
+
+**Turn detection** decides when the caller has finished speaking. The simplest detector is
+silence: voice activity detection marks speech and non-speech, and the turn ends after a set
+stretch of silence. The setting is a pure trade-off, and the opener sits on it. A short silence
+window answers quickly and cuts off the caller who pauses between groups of digits; a long one
+waits for them and makes every answer slower. Vendors expose the knob differently and choose
+different defaults, so a number from one vendor's docs is not a rule for yours.
+
+The way off that trade-off is to look at more than the silence. A detector that scores whether
+the caller *has finished* from the words so far (one vendor's semantic mode), or from intonation
+and rhythm (two voice frameworks' turn detectors, one of which also reads the question being
+answered), waits longer for "my number is 4417, 2290..." and less for "yes, that's right."
+
+People do the same. Stivers and colleagues (2009) measured question-answer gaps in video
+recordings of informal conversation in ten languages, for polar (yes-or-no) questions only. In
+every language the most common gap fell between 0 and 200 ms; the overall mean gap was about
+208 ms, and the languages' means ranged from about 7 ms to about 469 ms. They note from earlier
+work on English conversation that speakers do not wait for a pause but project the end of a turn
+from grammar, prosody and pragmatics, and that timing carries meaning: responses that do not answer the question are often
+delayed, by up to a second. Read that as motivation, not as a specification. It describes people
+talking to people; no source in this guide sets a latency a voice agent must meet, and any target
+you pick is your product decision. What it does suggest is that a caller may read meaning into a
+long gap, as people do with each other.
+
+**Interruption** (barge-in) is the caller speaking over the agent. Three vendors' realtime docs
+have the server stop generating, but that is half the job. Audio can arrive faster than it plays,
+so the client holds a buffer of speech the caller has not heard yet; unless the client drops it,
+the agent keeps talking after it was interrupted. And the conversation record must keep only
+what the caller actually heard (or was sent), or the agent will later refer to things it never
+said aloud.
+
+**Backchannels** are not interruptions. "Mm-hm" and "right" while the agent speaks mean "go on".
+An agent that stops for every overlap is as broken as one that never stops. One framework's docs
+describe telling true interruptions from backchannels, and resuming after a false interruption
+whose transcript comes back empty; one vendor lets a voice model's prompt set separate policies
+for the two, and warns that forbidding all overlapping speech can suppress backchannels as well.
+
+**Measure the wait for a useful answer.** "Time to first audio" rewards an agent that says "let
+me check" instantly and answers twenty seconds later. One vendor's guide gives the measurement
+this guide recommends: how long callers wait for a useful spoken answer, the median and the 95th
+percentile across similar calls, backend work timed separately, acknowledgments timed apart from
+the answer, and a check on whether faster answers changed task success, tool correctness or how
+often callers interrupt. Production AI Systems Chapter 2 is the general
+[anatomy of latency](/ai-engineering/chapters/production-ai-systems/latency-anatomy/). The vendor's
+guide also says to test the conversation and the completed task separately, which is where voice
+evaluation meets [Chapter 11](/ai-engineering/chapters/agent-engineering/agent-evals-in-practice/).
+
+Do not assume a text agent's evaluation carries over to its voice version. A 2026 benchmark study
+of full-duplex voice agents found that, by its measure, they kept less than half of a text
+model's capability on the same tasks, and did worse still with background noise and varied
+accents. Evaluate the completed task in audio, with noise and accents, against the text agent's
+result on the same tasks.
+
+<DatedCallout asOf="2026-12-07" accessed source="OpenAI, Realtime VAD guide" href="https://developers.openai.com/api/docs/guides/realtime-vad.md" reminder="source">
+OpenAI's Realtime VAD guide offers two turn-detection modes: `server_vad` ends a turn on a
+tunable period of silence, and `semantic_vad` scores from the words said whether the user has
+finished. [Google's Live API](https://aistudio.google.com/docs/live-api/capabilities.md) detects
+speech automatically by default, with a tunable silence duration, and offers a hybrid mode in
+which the client signals the end of speech.
+[Amazon's Nova 2 Sonic](https://docs.aws.amazon.com/nova/latest/nova2-userguide/sonic-turn-taking.md)
+exposes one endpointing sensitivity with three levels, trading response latency against
+interrupting users who are still speaking.
+</DatedCallout>
+
+<DatedCallout asOf="2026-12-07" accessed source="LiveKit docs" href="https://docs.livekit.io/agents/logic/turns/turn-detector.md" reminder="source">
+Two voice-agent frameworks add a turn-detection model on top of VAD, because VAD detects only
+speech versus silence. LiveKit's detector reads the agent's last message and listens to the
+reply's intonation, pitch and rhythm, since whether a reply is complete can depend on the
+question; [Pipecat's Smart Turn](https://docs.pipecat.ai/api-reference/server/utilities/turn-detection/smart-turn-overview.md)
+works on raw audio for prosody cues and runs only during silences flagged by a lightweight VAD
+([README](https://raw.githubusercontent.com/pipecat-ai/smart-turn/main/README.md)).
+[LiveKit's turns overview](https://docs.livekit.io/agents/logic/turns.md) describes adaptive
+interruption handling that tells true interruptions from backchanneling, and resuming speech after
+a false interruption whose transcript comes up empty;
+[OpenAI's GPT-Live prompting guide](https://developers.openai.com/api/docs/guides/live-prompting.md)
+lets a prompt set separate backchannel and interruption policies and warns that forbidding all
+overlapping speech can suppress backchannels.
+</DatedCallout>
+
+<DatedCallout asOf="2026-12-07" accessed source="OpenAI, Realtime conversations guide" href="https://developers.openai.com/api/docs/guides/realtime-conversations.md" reminder="source">
+Three vendors' realtime docs describe barge-in: on detected user speech the server stops the
+response in progress. OpenAI truncates the unplayed audio so the model knows where it was cut off
+(automatic over WebRTC and SIP, the client's job over WebSocket).
+[Google](https://aistudio.google.com/docs/live-api/capabilities.md) keeps only what was already
+sent to the client and discards pending function calls. Google
+([best practices](https://aistudio.google.com/docs/live-api/best-practices.md)) and
+[Amazon](https://docs.aws.amazon.com/nova/latest/nova2-userguide/sonic-barge-in.md) both tell the
+client to discard its buffered audio at once, Amazon because audio is generated faster than
+playback.
+</DatedCallout>
+
+<DatedCallout asOf="2026-12-07" accessed source="OpenAI, voice agents guide" href="https://developers.openai.com/api/docs/guides/voice-agents.md" reminder="source">
+OpenAI's voice agents guide says to distinguish a failed evaluation run from a valid run in which
+the agent fails, and to add complexity in stages: synthetic speech for single turns, then replayed
+human recordings, then an independent simulated caller for multi-turn conversations with
+interruptions, complemented by human listening.
+</DatedCallout>
+
+<DatedCallout asOf="2026-03-14" source="τ-Voice paper (arXiv)" href="https://arxiv.org/abs/2603.13686" reminder="source">
+τ-Voice (arXiv v1, 2026-03-14) extends tau2-bench to full-duplex voice with a simulated caller
+decoupled from wall-clock time. On 278 tasks (pass@1) a text reasoning model reached 85%, while
+voice agents reached 31–51% in clean conditions and 26–38% with noise and diverse accents,
+retaining 30–45% of text capability, with 79–90% of failures attributed to agent behavior. It
+compares voice agents with a text model, not the voice architectures with each other.
+</DatedCallout>
+
+## See it: screen and voice design calls
+
+Eight design decisions from computer-use and voice agents. Each is a judgment call, written for
+this chapter; none is a model's output. Pick before you reveal.
+
+<ScenarioQuiz client:visible data={cuVoiceData} />
+
+The pattern across the eight: the better fix usually changes what the agent observes or where a
+check sits, rather than making the agent wait longer.
+
+<Practice id="clinic-booking-agent" difficulty={3}>
+A clinic wants callers to book, move and cancel appointments by phone. The scheduling system is a
+third-party web application with no API the clinic can use; staff work in it through a browser.
+Design the agent: the voice architecture, turn-taking, how the agent drives the scheduling app,
+the controls around it, and what you would measure in the first month. Name what each choice
+costs.
+
+<details>
+<summary>One defensible answer</summary>
+
+- **First question:** does the scheduling vendor offer an export, an integration or an API on a
+  higher plan? If so, a tool that calls it beats a browser agent on every axis but price, and the
+  rest of this design shrinks. Assume it does not.
+- **Architecture:** a conversational front that keeps talking ("let me look at Thursday") and a
+  backend that drives the browser, because the browser steps take seconds and silence sounds like
+  a dropped call. If the clinic requires that nothing medical is said without a check, put a
+  chained pipeline's text checkpoint in front of speech instead, and accept the added latency.
+- **Turn-taking:** a turn detector that reads the words, not silence alone: callers read out
+  dates of birth and phone numbers in groups with pauses. Treat "mm-hm" as a backchannel. On
+  barge-in, drop the client's audio buffer and keep only what the caller heard in the record.
+- **Driving the app:** act on the page's structure (element references) where the app exposes
+  it, pixels only where it does not; a screenshot after each booking step; and before telling the
+  caller "booked", read the confirmation from the app's own appointment view, not from the
+  model's message.
+- **Controls:** an isolated browser profile logged in to the scheduler only, with an account
+  that can book and cancel but cannot export patient lists; a network allowlist of the
+  scheduler's domain; step and time limits per call; every screenshot and action logged. Read the
+  booking back to the caller and get a spoken yes immediately before submitting; a cancellation
+  gets the same check. The executor, not the model, enforces both.
+- **Measure:** median and p95 wait for a useful answer (not first audio); the share of calls
+  where the app's end state matches what the caller was told; interruptions and cut-offs per
+  call; and a weekly sample of recorded calls a person listens to.
+</details>
+</Practice>
+
+## How this is graded
+
+- **Technical Correctness** — you describe the loop as the application's (the model proposes,
+  your executor acts), map coordinates back to the image the model saw, and know that barge-in
+  needs the client to drop queued audio and the record to keep only what was heard.
+- **Trade-off Awareness** — this chapter's weighted dimension: every fix here buys correctness with time or attention (re-observing, waiting longer for the end of a turn, asking for confirmation); you name what each costs, and you reach first for the lever that changes what the agent observes rather than how long it waits.
+- **Evaluation Rigor** — you check end states, not final messages; you quote a benchmark score
+  with its task set, checker, step cap and date; you measure the p95 wait for a useful answer
+  together with task success, so a faster agent cannot hide a worse one.
+- **Communication** — you can justify an architecture in one sentence that names what must be
+  checked before it is spoken, and you say which numbers are a vendor's defaults and which are
+  your own targets.
+
+### Industry variation
+
+- **Startup** — computer use bridges to customers' software that has no integration, which can be
+  the whole product; the discipline is confirming irreversible steps and verifying end states
+  until the traces justify loosening either.
+- **Enterprise or regulated** — in health, finance and insurance, chained voice pipelines, so every
+  answer passes a check and the transcript is a record; screen agents in isolated environments
+  without standing credentials, with confirmations and actions logged for audit.
+- **Big tech** — consumer platforms and contact centers at scale, where the tail decides: p95
+  waits, cut-offs across accents and noisy lines, and interruptions handled cleanly matter more
+  than the median demo; evaluation runs on recorded and simulated callers.
+- **Frontier lab** — computer use and voice are capability frontiers measured on benchmarks that
+  drift; much of the work is building verified task sets and checkers that stay comparable.
+
+## Stretch: the page and the caller are not on your side
+
+Both agents in this chapter take input from people you did not choose. The browser agent reads
+pages, documents and messages that anyone could have written; the voice agent hears whoever
+calls. Suppose the expense app shows a vendor's invoice whose fine print, in words addressed to
+an assistant, asks it to approve the report and forward the receipts to an outside address. Or a
+caller asks, politely and plausibly, for another patient's appointment time. Nothing in this
+chapter's controls decides whether the agent *should* comply; they only limit what it *can* do
+and when a person is asked. Before the next chapter, list what your clinic agent could leak or
+change if it believed a caller, and which single capability you would remove to stop all of it.
+
+Next: **Chapter 10, agent security**, where every page and every caller is untrusted input, and
+the design question is which combinations of capability an agent must never hold at once.

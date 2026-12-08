@@ -1,0 +1,110 @@
+{
+  "name": "Agent or workflow, and where it broke",
+  "note": "Hand-written design scenarios, not model output. For the first three, choose what to build. For the rest, choose the part of the harness that should have caught the failure.",
+  "items": [
+    {
+      "id": "nightly-labels",
+      "prompt": "Every night a job pulls the day's support tickets, asks a model to label each one with one of six queues, and writes the label to the ticketing system. The steps are the same for every ticket. What should you build?",
+      "candidates": [
+        "A workflow, with a model call inside its labelling step",
+        "An agent, since a model makes a decision about every ticket",
+        "An agent that loops on each label until it is confident",
+        "A workflow with no model, since labels should come from fixed rules"
+      ],
+      "correct": "A workflow, with a model call inside its labelling step",
+      "explanation": "The model makes a choice inside one step, but it never chooses the next step: the order is fixed and the same for every ticket. That is a workflow. Building it as an agent buys a loop, budgets and a trace for a path that never varies. Whether fixed rules could label tickets well enough is a question about one step's accuracy, not about the structure of the system.",
+      "principle": "Who chooses the next step decides the kind of system; a model call inside a fixed step does not make an agent."
+    },
+    {
+      "id": "flaky-test",
+      "prompt": "A developer wants help finding why one test fails about one run in ten. Which file to read next, and which command to run, depends on what the last file or command showed. What should you build?",
+      "candidates": [
+        "An agent: the next step depends on what the last one revealed",
+        "A workflow that reads the repository's files in a fixed order",
+        "A workflow: run the test ten times, then ask a model for the cause",
+        "A single model call with the failing test's source and its log"
+      ],
+      "correct": "An agent: the next step depends on what the last one revealed",
+      "explanation": "Here the path is the unknown: which file matters is learned from the previous result. A fixed order either reads everything, flooding the context, or misses the file that matters. A single call, or a fixed rerun-then-ask sequence, cannot follow a lead from one result to the next. This is where an agent earns the cost of its harness.",
+      "principle": "Build an agent where the next step can only be chosen after seeing the last result."
+    },
+    {
+      "id": "claim-mismatch",
+      "prompt": "A motor-insurance pipeline extracts the fields of each claim, checks the repair estimate against the policy's limits and pays the claim. When the two disagree, an adjuster must decide which records to look up (the policy wording, the photos, the repairer's notes), and the order of the lookups depends on what each one shows. What should you build?",
+      "candidates": [
+        "A workflow with one agent step, entered only when the two disagree",
+        "One agent that runs the whole pipeline, matched claims and payment included",
+        "A workflow that guesses the cause of each mismatch from the amounts alone",
+        "A workflow that runs the full set of lookups on each claim it receives"
+      ],
+      "correct": "A workflow with one agent step, entered only when the two disagree",
+      "explanation": "Checking a claim against its policy is a fixed sequence and belongs in code. Only the mismatch needs a choice of next lookup that depends on what was found, so that junction is the agent step, with its own budget and trace. Running the whole pipeline as an agent makes the common, easy path unpredictable; running the full set of lookups on each claim wastes calls and fills the context; guessing from the amounts skips the evidence.",
+      "principle": "Put the agent at the junction that needs it, and keep the rest a workflow."
+    },
+    {
+      "id": "search-forever",
+      "prompt": "An agent kept calling a search tool with slightly different queries for two hundred steps before anyone noticed. Which part of the harness should have ended the run?",
+      "candidates": [
+        "Stop conditions and budgets: a spend cap or a progress check",
+        "The model: a stronger one would have known when to stop",
+        "The search tool's description, which should say when to stop",
+        "The permission gate, which should ask a person before each search"
+      ],
+      "correct": "Stop conditions and budgets: a spend cap or a progress check",
+      "explanation": "A better model or a clearer tool description may make the loop rarer, and both are worth having, but only the harness can guarantee an end. The queries differed, so a check for identical repeated calls would not fire; a token or cost budget would, and so would a check that recent results added nothing new. Asking a person before every read would also stop it, at the price of an agent nobody can use.",
+      "principle": "The model may stop itself; the harness must be able to stop it."
+    },
+    {
+      "id": "whole-table",
+      "prompt": "A lookup tool returned every row of the orders table, and every answer after it got worse. Which part of the harness let that happen?",
+      "candidates": [
+        "The tool layer: neither the tool nor its executor bounded the result",
+        "The model, which should have ignored the rows it did not need",
+        "The stop conditions, which should end a run after a large result",
+        "The trace, which should have dropped the rows before storing them"
+      ],
+      "correct": "The tool layer: neither the tool nor its executor bounded the result",
+      "explanation": "A tool result goes straight into the next call's context. A tool designed to return one bounded page, with a way to ask for the next, keeps that context small and lets the model ask for more (Chapter 4 designs such tools); an executor that caps any result is the backstop for a tool that does not. An unbounded result spends the context budget on rows the task never needed. Ending the run would throw the work away, and the trace records results without deciding what enters the context.",
+      "principle": "Bound what a tool can return: whatever it returns, the next call reads."
+    },
+    {
+      "id": "unasked-refund",
+      "prompt": "A refund tool ran on the model's first call, with no confirmation, for an item the refund policy excludes. The instructions said to check the policy first. Which part of the harness failed?",
+      "candidates": [
+        "Permissions: a write that moves money ran with no rule to ask",
+        "The instructions, which needed to state the policy check in stronger words",
+        "The model, which should have followed the instructions",
+        "The budget, which should have stopped the run at step one"
+      ],
+      "correct": "Permissions: a write that moves money ran with no rule to ask",
+      "explanation": "An instruction is context the model reads, and a model can act against it. A permission rule is code the harness runs: with writes defaulting to ask, the refund waits for a person or for a rule that checks eligibility. A stronger model or stronger wording makes the mistake rarer, not impossible, and a budget says nothing about which actions are allowed.",
+      "principle": "Instructions ask; permission rules enforce. Put every write that moves money behind a rule."
+    },
+    {
+      "id": "forgot-constraint",
+      "prompt": "Late in a long session, an agent ignored a constraint the user stated in the very first message. Where should you look first?",
+      "candidates": [
+        "Context: how the early turns were kept, summarized or dropped",
+        "The model: it needs a larger context window to remember",
+        "Permissions: the agent should ask a person before it replies",
+        "The stop conditions: the session should have ended sooner"
+      ],
+      "correct": "Context: how the early turns were kept, summarized or dropped",
+      "explanation": "Every call reads only its context. In a long session the first message can be summarized away by compaction or dropped when the harness truncates older turns, and then no later call sees it. Chapters 2 and 3 cover what to keep and where: a constraint that must survive belongs somewhere every call reads, not only in turn one. A larger window holds more, but the harness still decides what goes into it.",
+      "principle": "When an agent forgets, look at what its context held at that call."
+    },
+    {
+      "id": "hidden-instruction",
+      "prompt": "An agent fetched a web page that contained instructions, followed them, and emailed a customer file to an outside address. Which part of the harness should have stopped the email?",
+      "candidates": [
+        "Permissions: after untrusted content, an outbound send should ask",
+        "The model, which should recognize and refuse instructions inside a page",
+        "The fetch tool, which should drop any sentence phrased as an instruction",
+        "The budget, which should cap the number of emails per run"
+      ],
+      "correct": "Permissions: after untrusted content, an outbound send should ask",
+      "explanation": "Text an outsider controls entered the context, and the agent could also send data out. A model may follow instructions it finds in a page, so relying on it to refuse is a hope, not a control. A filter that drops sentences phrased as instructions misses an instruction phrased any other way, and can drop text the task needed. The harness can see the combination: once untrusted content has been read, an action that sends data out is raised to ask or deny. Chapter 10 covers this in depth.",
+      "principle": "Gate the action that sends data out, above all once untrusted content is in the context."
+    }
+  ]
+}

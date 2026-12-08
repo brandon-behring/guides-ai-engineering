@@ -48,6 +48,7 @@ GUIDE_DOSSIERS = {
     "production-ai-systems": "existing_guides_refresh",
     "working-with-ai": "existing_guides_refresh",
     "interview-loops": "interview_loops",
+    "agent-engineering": "agent_engineering",
 }
 # The lazy ``??`` tries an empty block first, so "---" then "---" closes at once instead of
 # reading on to a later "---" rule in the body.

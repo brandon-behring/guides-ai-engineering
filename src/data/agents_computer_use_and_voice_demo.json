@@ -1,0 +1,110 @@
+{
+  "name": "Screens and voices: where the fix goes",
+  "note": "Eight design decisions about computer-use and voice agents, written for this chapter. Each is a judgment call with one best answer; none is a model's output, and no vendor or product is assumed. Pick the fix you would make, then reveal why.",
+  "items": [
+    {
+      "id": "layout-shift",
+      "prompt": "Your browser agent sometimes clicks Discard when it meant Submit. The trace shows the screenshot and the click a second apart, and a banner loaded in between that pushed the buttons down. Which change removes this failure rather than making it rarer?",
+      "correct": "Act on an element reference from the page's structure, which names the button instead of a position",
+      "candidates": [
+        "Act on an element reference from the page's structure, which names the button instead of a position",
+        "Add a fixed two-second wait before every click so that the page has time to finish loading its content",
+        "Send screenshots at full resolution so the model can place its clicks more precisely",
+        "Tell the model in its instructions to look twice at the coordinates before it clicks"
+      ],
+      "explanation": "The click was right for the screenshot and the screenshot was stale for the click. A wait makes a late banner rarer but costs every action time and still loses to a slower page. Resolution and instructions do nothing about the page moving. A reference into the accessibility tree points at the element itself, so a layout shift does not move the target; pixels remain the fallback where the tree does not describe the content.",
+      "principle": "Change what the agent acts on, not how long it waits: a reference survives a layout shift that a coordinate does not."
+    },
+    {
+      "id": "downscaled-clicks",
+      "prompt": "To cut tokens you shrink every screenshot to half its width and height before sending it to the model. From then on, clicks land up and to the left of their targets. What went wrong?",
+      "correct": "The model's coordinates are in the half-size image, and the executor clicked them unscaled",
+      "candidates": [
+        "The model's coordinates are in the half-size image, and the executor clicked them unscaled",
+        "At half size the text became too small for the model to read the labels reliably",
+        "The model expects full-size screens and guesses where buttons would be on one",
+        "The page scrolled a little between each screenshot and its click, so the buttons had moved"
+      ],
+      "explanation": "Coordinates live in the space of the image the model saw. Halved coordinates executed on the full screen land at half the distance from the top-left corner, which is up and to the left. Map them back by the scale factor before you click; vendors define the coordinate space differently (screenshot pixels or a normalized grid), so read yours.",
+      "principle": "Coordinates belong to the image the model saw; if you resize the image, rescale the action."
+    },
+    {
+      "id": "api-or-screen",
+      "prompt": "Every morning, twelve fields must be copied from your company's ticketing system into a spreadsheet. The ticketing system has a documented API. Which design do you start from?",
+      "correct": "A tool that calls the API, keeping screen agents for software that offers nothing but its screen",
+      "candidates": [
+        "A tool that calls the API, keeping screen agents for software that offers nothing but its screen",
+        "A computer-use agent, since it works on any application and needs no integration work",
+        "A computer-use agent behind a domain allowlist, since the allowlist covers the main risk of screens",
+        "A computer-use agent that reads each value from a screenshot and checks it in a second screenshot"
+      ],
+      "explanation": "An API gives typed inputs and results, errors the model can read, and no rendering: none of the layout shifts, visual misreadings or screenshot costs of pixels. An allowlist limits where a screen agent can go, not how reliably it reads twelve values, and a second screenshot doubles the cost of a problem the API does not have. Computer use earns its place where no other interface exists.",
+      "principle": "Use the least fragile interface the system offers; a screen is the fallback, not the default."
+    },
+    {
+      "id": "confirm-where",
+      "prompt": "A browser agent books travel for employees. Where should the human confirmation go?",
+      "correct": "Immediately before payment is submitted, with the filled-in booking shown to the employee",
+      "candidates": [
+        "Immediately before payment is submitted, with the filled-in booking shown to the employee",
+        "Once at the start, when the employee approves the whole trip request in their very first message",
+        "Before every click and every keystroke, so that nothing happens without being seen",
+        "After the payment goes through, as a receipt the employee can dispute if it is wrong"
+      ],
+      "explanation": "The model asking to act is not the user's permission, and a confirmation is worth what the person can see when they give it. Approving the task up front authorizes a booking nobody has seen; approving every click trains people to approve by reflex; a receipt arrives after the irreversible step. Ask right before the risky action, and let safe progress (searching, filling in the form) run without asking.",
+      "principle": "Confirm at the point of risk, with the consequence in view, and not before safe progress."
+    },
+    {
+      "id": "batched-check",
+      "prompt": "Your executor asks the user to confirm when the first action of a model turn is risky. The model can return several actions in one turn. What is the gap?",
+      "correct": "A risky action later in the same turn runs unchecked, so the check has to run before each action",
+      "candidates": [
+        "A risky action later in the same turn runs unchecked, so the check has to run before each action",
+        "None: the model plans the whole turn at once, so its first action shows what the rest of the turn will do",
+        "The user sees too many confirmations, because every turn with several actions asks once more",
+        "Batched actions run concurrently, so confirming one of them cannot stop the others from running"
+      ],
+      "explanation": "Vendors that allow several actions per turn run them in order, not concurrently, and the screen can change between them. A check that looks only at the first action lets the third one through. Make the confirmation check in the executor, before each action it performs.",
+      "principle": "Put the check where the action happens: in the executor, before every action."
+    },
+    {
+      "id": "pausing-callers",
+      "prompt": "Callers often pause between groups of digits while reading out an account number, and your voice agent starts answering at the pause. Lengthening the silence window fixes that but makes every reply feel slow. What is the better lever?",
+      "correct": "A turn detector that scores from the words and prosody whether the caller has finished",
+      "candidates": [
+        "A turn detector that scores from the words and prosody whether the caller has finished",
+        "Lengthen the silence window anyway, since a slow agent annoys callers less than a rude one",
+        "Shorten the silence window and rely on callers interrupting when the agent starts too early",
+        "Move to a chained pipeline, where speech-to-text decides on its own when the turn is over"
+      ],
+      "explanation": "A silence window trades latency against cutting people off; moving it only picks a point on that trade-off. A detector that reads the words and the intonation waits longer for an unfinished number and less for a finished yes. A chained pipeline still has to decide when the turn ends, so changing the architecture does not remove the problem.",
+      "principle": "Silence is weak evidence that a turn is over; read the speech, not only the pause."
+    },
+    {
+      "id": "barge-in",
+      "prompt": "A caller interrupts the agent mid-answer. The server stops generating, yet the caller hears two more seconds of the old answer, and later the agent refers to a detail it never said aloud. What did the client get wrong?",
+      "correct": "It kept playing its queued audio and kept the unheard text in the history; both need truncating",
+      "candidates": [
+        "It kept playing its queued audio and kept the unheard text in the history; both need truncating",
+        "Its voice activity detection was too slow to notice that the caller had started to speak again",
+        "The network was slow, so the server's stop message reached the client two seconds late",
+        "The model needs an instruction never to mention anything it has not finished saying aloud"
+      ],
+      "explanation": "Audio can arrive faster than it plays, so the client holds speech the caller has not heard. Stopping generation does not stop that buffer; the client must drop it. And the conversation record must keep only what the caller heard or was sent, or the agent believes it said things it did not.",
+      "principle": "On barge-in, stop the speech the caller would still hear, and keep only what they heard."
+    },
+    {
+      "id": "checked-speech",
+      "prompt": "A bank's phone agent must never speak an answer that has not passed a compliance check, and every exchange must be kept as a text record. Which architecture do you start from?",
+      "correct": "A chained pipeline, so the check runs on the text before any speech is generated",
+      "candidates": [
+        "A chained pipeline, so the check runs on the text before any speech is generated",
+        "A speech-to-speech model, chosen for the lowest latency and the most natural voice",
+        "A speech-to-speech model given instructions to follow the compliance rules exactly",
+        "A live model that answers at once and corrects itself if the check later objects"
+      ],
+      "explanation": "The requirement is a checkpoint between deciding and speaking. A chained pipeline holds text there: it can store the transcript, run the policy check and generate speech only for an approved answer. A single speech-to-speech model gives up that checkpoint; instructions are not a check, and a correction after the fact has already been heard. The bank pays for this in latency.",
+      "principle": "Choose the voice architecture by what must be checked before it is spoken."
+    }
+  ]
+}

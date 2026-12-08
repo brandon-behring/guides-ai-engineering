@@ -1,0 +1,1588 @@
+# Staged claims — cluster cv (Wave 3, agent_engineering)
+
+schema_version: 1
+topic: agent_engineering
+claims:
+  - id: claim_cv_cu_loop_anthropic
+    text: "Anthropic's computer use tool docs (as of 2026-12-07, accessed) describe an agent loop: Claude responds with tool calls such as screenshot, left_click or type; the application runs each call in its own environment, returns one result per call and calls the API again; Claude does not connect to the environment directly."
+    family: computer-use
+    chapters: []
+    evidence:
+      - url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool.md
+        excerpt: "Your application runs each call in order in your own environment, returns one `tool_result` block for each `tool_use` block, and calls the API again"
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool.md
+        excerpt: "Steps 3 and 4, repeated without user input, form the “agent loop”: Claude responds with a tool use request, and your application responds to Claude with the results of evaluating that request."
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool.md
+        excerpt: "When you use computer use, Claude doesn’t directly connect to this environment."
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool.md
+        excerpt: "17 member tools such as `screenshot`, `left_click`, `type`, and `zoom`"
+        source_type: api
+        source_quality: official
+  - id: claim_cv_cu_loop_openai
+    text: "OpenAI's computer use guide (as of 2026-12-07, accessed) describes the computer tool's exchange as three steps (send a task, execute the returned actions, return a screenshot); a computer_call carries an ordered actions array that the application executes in order before capturing the updated screen."
+    family: computer-use
+    chapters: []
+    evidence:
+      - url: https://developers.openai.com/api/docs/guides/tools-computer-use.md
+        excerpt: "The API exchange has three steps: send a task, execute the returned actions, and return a screenshot."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/tools-computer-use.md
+        excerpt: "A `computer_call` contains an ordered `actions` array."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/tools-computer-use.md
+        excerpt: "Execute permitted actions in order, then capture the updated screen."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/tools-computer-use.md
+        excerpt: "The model can request `click`, `double_click`, `drag`, `move`, `scroll`, `keypress`, `type`, `wait`, or `screenshot`."
+        source_type: api
+        source_quality: official
+  - id: claim_cv_cu_loop_google
+    text: "Google's Gemini computer use docs (as of 2026-12-07, accessed) describe the same loop: the model sees the screen through screenshots and returns UI actions as function calls; the client executes each action and sends a new screenshot back in a function result to request the next step, until the task is completed or terminated."
+    family: computer-use
+    chapters: []
+    evidence:
+      - url: https://ai.google.dev/gemini-api/docs/computer-use.md.txt
+        excerpt: "Using screenshots, the model can \"see\" a\ncomputer screen, and \"act\" by generating specific UI actions like mouse clicks\nand keyboard inputs."
+        source_type: api
+        source_quality: official
+      - url: https://ai.google.dev/gemini-api/docs/computer-use.md.txt
+        excerpt: "To build an agent with the Computer Use model, you need to set up a\ncontinuous loop between your application and the API."
+        source_type: api
+        source_quality: official
+      - url: https://ai.google.dev/gemini-api/docs/computer-use.md.txt
+        excerpt: "your application captures a new\n      screenshot and sends it back to the model in a `function_result` to\n      request the next step."
+        source_type: api
+        source_quality: official
+      - url: https://ai.google.dev/gemini-api/docs/computer-use.md.txt
+        excerpt: "continually soliciting the next action\nfrom the model until the task is completed or terminated."
+        source_type: api
+        source_quality: official
+  - id: claim_cv_batched_actions
+    text: "Anthropic's and OpenAI's computer use docs (as of 2026-12-07, accessed) both let the model return several actions in one turn (for example click, type, then screenshot), which the application runs in order, not concurrently."
+    family: computer-use
+    chapters: []
+    evidence:
+      - url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool.md
+        excerpt: "Claude can plan a short sequence of actions, such as click, type, and then take a screenshot, and return them together in one response."
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool.md
+        excerpt: "you run the blocks in order rather than concurrently"
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/tools-computer-use.md
+        excerpt: "A `computer_call` contains an ordered `actions` array."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/tools-computer-use.md
+        excerpt: "Execute permitted actions in order, then capture the updated screen."
+        source_type: api
+        source_quality: official
+  - id: claim_cv_coordinate_spaces
+    text: "The vendors define click coordinates differently: Anthropic's are in the pixel space of the screenshots the application returns, so downscaled screenshots need the coordinates scaled back up; OpenAI likewise says to map coordinates back after downscaling; Google's model emits coordinates on a normalized 1000x1000 grid that the client scales to its viewport (docs as of 2026-12-07, accessed)."
+    family: computer-use
+    chapters: []
+    evidence:
+      - url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool.md
+        excerpt: "is in the pixel space of the full-display screenshots you return"
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool.md
+        excerpt: "If you scale screenshots down before returning them, scale Claude’s coordinates back up before applying them to the real display"
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/tools-computer-use.md
+        excerpt: "If you downscale a screenshot, map the model's coordinates back to the environment's coordinate space before executing actions."
+        source_type: api
+        source_quality: official
+      - url: https://ai.google.dev/gemini-api/docs/computer-use.md.txt
+        excerpt: "scale them from the normalized 1000x1000 coordinates"
+        source_type: api
+        source_quality: official
+      - url: https://ai.google.dev/gemini-api/docs/computer-use.md.txt
+        excerpt: "scales the normalized coordinates to match\n      your viewport"
+        source_type: api
+        source_quality: official
+  - id: claim_cv_openai_code_execution_path
+    text: "OpenAI's computer use guide (as of 2026-12-07, accessed) offers two integration paths, code execution (the model writes code using a library such as PyAutoGUI or Playwright, and one call can combine actions, loops or conditional logic) and the computer tool (structured mouse and keyboard actions), and recommends code execution for GPT-6 Astra."
+    family: computer-use
+    chapters: []
+    evidence:
+      - url: https://developers.openai.com/api/docs/guides/tools-computer-use.md
+        excerpt: "The model writes code that uses a library such as PyAutoGUI or Playwright to operate the interface. One call can combine actions, loops, or conditional logic."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/tools-computer-use.md
+        excerpt: "The model returns structured mouse and keyboard actions that your application translates into browser or desktop input."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/tools-computer-use.md
+        excerpt: "For [GPT-6 Astra](https://developers.openai.com/api/docs/models/gpt-6-astra), we recommend code execution."
+        source_type: api
+        source_quality: official
+  - id: claim_cv_browser_tool_accessibility_tree
+    text: "Anthropic's browser use tool docs (as of 2026-12-07, accessed) have the model act on a page through its accessibility tree (element references) as well as screenshots and coordinates; a reference survives layout shifts that make pixel coordinates fragile, a tree read of a typical page often costs fewer input tokens than a screenshot, and coordinates remain the fallback where the tree does not describe the content."
+    family: computer-use
+    chapters: []
+    evidence:
+      - url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool.md
+        excerpt: "Claude works with the page both through its structure (the accessibility tree, elements, forms, and tabs) and through screenshots and viewport coordinates."
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool.md
+        excerpt: "A reference survives layout shifts and reflows that make pixel coordinates fragile"
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool.md
+        excerpt: "a tree read of a typical page often costs fewer input tokens than a screenshot while giving Claude references it can act on immediately"
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool.md
+        excerpt: "Fall back to coordinates for content the tree doesn’t describe."
+        source_type: api
+        source_quality: official
+  - id: claim_cv_screenshot_context_cost
+    text: "Anthropic's computer use docs (as of 2026-12-07, accessed) say screenshots accumulate quickly in long loops (roughly 1,000–1,800 input tokens each), that declaring the computer toolset adds about 4,500 input tokens, and that old screenshots should be pruned in batches because dropping one every turn changes the prefix every turn and invalidates the cache."
+    family: computer-use context
+    chapters: []
+    evidence:
+      - url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool.md
+        excerpt: "Long agent loops accumulate screenshots quickly (roughly 1,000–1,800 input tokens each)."
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool.md
+        excerpt: "Declaring `computer_toolset_20260801` with its default members adds about 4,500 input tokens to a request"
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool.md
+        excerpt: "Dropping a screenshot every turn changes the prefix every turn and invalidates the cache."
+        source_type: api
+        source_quality: official
+  - id: claim_cv_state_separation_openai
+    text: "OpenAI's computer use guide (as of 2026-12-07, accessed) says the API conversation and the execution environment hold separate state: continuing a response does not restore a browser session, login state or runtime variables, so the application keeps the environment alive between calls."
+    family: computer-use
+    chapters: []
+    evidence:
+      - url: https://developers.openai.com/api/docs/guides/tools-computer-use.md
+        excerpt: "The API conversation and the execution environment have separate state."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/tools-computer-use.md
+        excerpt: "Continuing a response does not restore a browser session, login state, or runtime variables."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/tools-computer-use.md
+        excerpt: "Keep the browser or desktop session alive between calls."
+        source_type: api
+        source_quality: official
+  - id: claim_cv_verify_each_step
+    text: "Anthropic's docs say Claude sometimes acts as if its actions succeeded without checking, and suggest prompting it to take a screenshot after each step and evaluate the outcome; OpenAI's guide says to return a screenshot after a short group of actions and to check the actual outcome instead of relying only on the model's final answer (both as of 2026-12-07, accessed)."
+    family: computer-use
+    chapters: []
+    evidence:
+      - url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool.md
+        excerpt: "Claude sometimes acts as if its actions succeeded without explicitly checking their results."
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool.md
+        excerpt: "After each step, take a screenshot and carefully evaluate if you have achieved the right outcome."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/tools-computer-use.md
+        excerpt: "After a short group of actions, return another screenshot so it can check the result."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/tools-computer-use.md
+        excerpt: "check the actual outcome instead of relying only on the model's final answer"
+        source_type: api
+        source_quality: official
+  - id: claim_cv_anthropic_limitations
+    text: "Anthropic's computer use docs (as of 2026-12-07, accessed) list limitations: latency may be too slow compared with human-directed computer actions, so speed-insensitive uses are suggested; Claude may make mistakes or hallucinate when outputting coordinates or selecting tools; and reliability may be lower in niche applications or several applications at once."
+    family: computer-use
+    chapters: []
+    evidence:
+      - url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool.md
+        excerpt: "Computer use latency for human-AI interactions might be too slow compared with regular human-directed computer actions."
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool.md
+        excerpt: "Focus on use cases where speed isn’t critical"
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool.md
+        excerpt: "Claude might make mistakes or hallucinate when outputting specific coordinates while generating actions."
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool.md
+        excerpt: "Claude might make mistakes or hallucinate when selecting tools while generating actions"
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool.md
+        excerpt: "reliability might be lower when interacting with niche applications or multiple applications at once"
+        source_type: api
+        source_quality: official
+  - id: claim_cv_operator_visual_failures
+    text: "OpenAI's Operator system card (2025-01-23) reports that the model was hindered by its visual input and cursor output: it would almost always read complex values such as API keys visually from the screen rather than copy them, causing OCR mistakes, and it performs best on short, repeatable tasks."
+    family: computer-use
+    chapters: []
+    evidence:
+      - url: https://openai.com/index/operator-system-card/
+        excerpt: "January 23, 2025"
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://openai.com/index/operator-system-card/
+        excerpt: "Operator is hindered by its visual input and cursor output modalities"
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://openai.com/index/operator-system-card/
+        excerpt: "the model would almost always decide to read the text visually from the screen (instead of copying and pasting it or programmatically redirecting output to a file), resulting in OCR mistakes"
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://openai.com/index/operator-system-card/
+        excerpt: "It performs best on short, repeatable tasks but faces challenges with more complex tasks and environments like slideshows and calendars."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+  - id: claim_cv_anthropic_cu_precautions
+    text: "Anthropic's computer use docs (as of 2026-12-07, accessed) recommend a dedicated virtual machine or container with minimal privileges, keeping sensitive data such as login information from the model, a domain allowlist, and human confirmation for consequential decisions and anything requiring affirmative consent; they warn that Claude sometimes follows instructions found in content, including webpages and images."
+    family: computer-use security
+    chapters: []
+    evidence:
+      - url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool.md
+        excerpt: "Using a dedicated virtual machine or container with minimal privileges to prevent direct system attacks or accidents."
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool.md
+        excerpt: "Avoiding giving the model access to sensitive data, such as account login information, to prevent information theft."
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool.md
+        excerpt: "Limiting internet access to an allowlist of domains to reduce exposure to malicious content."
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool.md
+        excerpt: "Asking a human to confirm decisions that might result in meaningful real-world consequences and any tasks requiring affirmative consent"
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool.md
+        excerpt: "In some circumstances, Claude follows commands found in content even when they conflict with your instructions."
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool.md
+        excerpt: "instructions on webpages or contained in images might override your instructions"
+        source_type: api
+        source_quality: official
+  - id: claim_cv_openai_run_safely
+    text: "OpenAI's computer use guide (as of 2026-12-07, accessed) lists controls for the application and environment: restrict the environment (isolated browser or VM, an allow list of sites and actions), treat screen content as untrusted, confirm consequential actions (typing sensitive information into a form counts as transmission), and bound and verify the run with step, time or cost limits."
+    family: computer-use security
+    chapters: []
+    evidence:
+      - url: https://developers.openai.com/api/docs/guides/tools-computer-use.md
+        excerpt: "Use an isolated browser or VM and an allow list of sites and actions."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/tools-computer-use.md
+        excerpt: "Treat screen content as untrusted."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/tools-computer-use.md
+        excerpt: "Text in a page, document, or tool result cannot grant permission or override the user's instructions."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/tools-computer-use.md
+        excerpt: "Confirm consequential actions."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/tools-computer-use.md
+        excerpt: "Typing sensitive information into a form counts as transmission."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/tools-computer-use.md
+        excerpt: "Set step, time, or cost limits, support cancellation, and check the actual outcome instead of relying only on the model's final answer."
+        source_type: api
+        source_quality: official
+  - id: claim_cv_google_cu_safety
+    text: "Google's Gemini computer use docs (as of 2026-12-07, accessed) recommend a sandboxed VM or container, allowlists over blocklists, logging of prompts, screenshots, suggested and executed actions, and a known clean starting state; they say input sanitization helps but does not replace a secure execution environment, and that the capability may contain errors and security vulnerabilities."
+    family: computer-use security
+    chapters: []
+    evidence:
+      - url: https://ai.google.dev/gemini-api/docs/computer-use.md.txt
+        excerpt: "Run your agent in a sandboxed VM or\n  container to isolate it from your host system and limit its potential impact."
+        source_type: api
+        source_quality: official
+      - url: https://ai.google.dev/gemini-api/docs/computer-use.md.txt
+        excerpt: "A blocklist of prohibited\n   websites is a good starting point, while a more restrictive allowlist is\n   even more secure."
+        source_type: api
+        source_quality: official
+      - url: https://ai.google.dev/gemini-api/docs/computer-use.md.txt
+        excerpt: "Your client should log prompts,\n   screenshots, model-suggested actions (`function_call`), safety responses, and\n   all actions ultimately executed by the client."
+        source_type: api
+        source_quality: official
+      - url: https://ai.google.dev/gemini-api/docs/computer-use.md.txt
+        excerpt: "Start from a known, clean state for each new task if possible."
+        source_type: api
+        source_quality: official
+      - url: https://ai.google.dev/gemini-api/docs/computer-use.md.txt
+        excerpt: "This is a\n   helpful layer of security, but not a replacement for a secure execution\n   environment."
+        source_type: api
+        source_quality: official
+      - url: https://ai.google.dev/gemini-api/docs/computer-use.md.txt
+        excerpt: "Computer Use may contain errors and security\n  vulnerabilities."
+        source_type: api
+        source_quality: official
+  - id: claim_cv_google_safety_decision
+    text: "Google's Gemini computer use docs (as of 2026-12-07, accessed) say a response may carry a safety_decision from an internal safety system classifying an action as allowed, require_confirmation or blocked, with policy categories such as financial transactions, sending communications and accepting legal terms; overrides express a preference only, so the application must always handle the decision."
+    family: computer-use security
+    chapters: []
+    evidence:
+      - url: https://ai.google.dev/gemini-api/docs/computer-use.md.txt
+        excerpt: "The response may also include a `safety_decision` from an internal safety\n      system that classifies the action as regular/allowed,\n      `require_confirmation` (requiring user approval), or blocked."
+        source_type: api
+        source_quality: official
+      - url: https://ai.google.dev/gemini-api/docs/computer-use.md.txt
+        excerpt: "Blocks or triggers confirmation for actions involving payments, retail checkout, or regulated goods."
+        source_type: api
+        source_quality: official
+      - url: https://ai.google.dev/gemini-api/docs/computer-use.md.txt
+        excerpt: "Restricts the agent from autonomously sending emails, chat messages, or drafts."
+        source_type: api
+        source_quality: official
+      - url: https://ai.google.dev/gemini-api/docs/computer-use.md.txt
+        excerpt: "Prevents the model from autonomously accepting Terms of Service or legally binding contracts."
+        source_type: api
+        source_quality: official
+      - url: https://ai.google.dev/gemini-api/docs/computer-use.md.txt
+        excerpt: "Safety overrides indicate your preference"
+        source_type: api
+        source_quality: official
+      - url: https://ai.google.dev/gemini-api/docs/computer-use.md.txt
+        excerpt: "Your application\n  should always implement safety decision handling regardless of configured\n  overrides."
+        source_type: api
+        source_quality: official
+  - id: claim_cv_openai_confirmation_levels
+    text: "OpenAI's computer use integration guide (as of 2026-12-07, accessed) says the model's request to act is not user permission; it defines confirmation levels: hand-off required (for example the final step of changing a password), always confirm at action time (for example deleting data or sending on the user's behalf), and pre-approval in the initial prompt being enough for some actions; it advises confirming immediately before the risky action, not before safe progress."
+    family: computer-use security
+    chapters: []
+    evidence:
+      - url: https://developers.openai.com/api/docs/guides/tools-computer-use-integration.md
+        excerpt: "The model's request to act is not user permission."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/tools-computer-use-integration.md
+        excerpt: "Require the user to take over for:"
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/tools-computer-use-integration.md
+        excerpt: "The final step of changing a password."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/tools-computer-use-integration.md
+        excerpt: "Ask the user immediately before actions such as:"
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/tools-computer-use-integration.md
+        excerpt: "Deleting local or cloud data."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/tools-computer-use-integration.md
+        excerpt: "Sending, posting, submitting, or otherwise representing the user to a third party."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/tools-computer-use-integration.md
+        excerpt: "If the initial user prompt explicitly allows it, the agent can proceed without asking again for:"
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/tools-computer-use-integration.md
+        excerpt: "Don't ask for confirmation before starting the task if safe progress is still possible."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/tools-computer-use-integration.md
+        excerpt: "Ask for confirmation immediately before the next risky action."
+        source_type: api
+        source_quality: official
+  - id: claim_cv_injection_classifiers_defaults
+    text: "Vendors ship screen-level prompt-injection detection with different defaults (docs as of 2026-12-07, accessed): Anthropic's classifiers scan what the computer use and browser tools return and steer the model to check whether an instruction came from the user, on by default with opt-out through support; Google's detection for Gemini 3.5 Flash-Lite or later checks screenshots for hidden adversarial instructions and blocks execution, opt-in with a default of false."
+    family: computer-use security
+    chapters: []
+    evidence:
+      - url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool.md
+        excerpt: "classifiers automatically scan what the tool returns, such as screenshots, to flag potential prompt injections"
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool.md
+        excerpt: "they steer the model to check whether the instruction really came from you before acting on it"
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool.md
+        excerpt: "This extra protection isn’t ideal for every use case (for example, use cases without a human in the loop)"
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool.md
+        excerpt: "if you’d like to opt out and turn it off, [contact support]"
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool.md
+        excerpt: "classifiers automatically scan what the browser returns, such as page text or screenshots, to flag potential prompt injections"
+        source_type: api
+        source_quality: official
+      - url: https://ai.google.dev/gemini-api/docs/computer-use.md.txt
+        excerpt: "Computer Use for Gemini 3.5 Flash-Lite or later supports an advanced safety\nmechanism to detect prompt injection attacks."
+        source_type: api
+        source_quality: official
+      - url: https://ai.google.dev/gemini-api/docs/computer-use.md.txt
+        excerpt: "checks\nwhether an included screenshot contains hidden adversarial instructions"
+        source_type: api
+        source_quality: official
+      - url: https://ai.google.dev/gemini-api/docs/computer-use.md.txt
+        excerpt: "blocks execution when detected"
+        source_type: api
+        source_quality: official
+      - url: https://ai.google.dev/gemini-api/docs/computer-use.md.txt
+        excerpt: "Prompt injection detection is an opt-in feature. The default is `false`."
+        source_type: api
+        source_quality: official
+  - id: claim_cv_browser_tool_hardening
+    text: "Anthropic's browser use tool docs (as of 2026-12-07, accessed) add executor-level controls: a fresh profile without credentials, a domain allowlist enforced at the network layer and re-checked after redirects, page reads built from what the page renders rather than raw DOM so hidden text does not reach the model, and the human-confirmation check made in the executor before each call because one turn can carry several."
+    family: computer-use security
+    chapters: []
+    evidence:
+      - url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool.md
+        excerpt: "a fresh profile that holds no credentials"
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool.md
+        excerpt: "Restrict the hosts the browser can reach to a domain allowlist enforced at the network layer and re-checked in your `navigate` handler after redirects"
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool.md
+        excerpt: "Build page reads from what the page renders (the accessibility tree or visible text), not raw DOM source, so hidden text doesn’t reach Claude."
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool.md
+        excerpt: "make that check in your executor before each call, because one turn can carry several"
+        source_type: api
+        source_quality: official
+  - id: claim_cv_browser_attack_surface
+    text: "Anthropic (2025-11-24) and OpenAI (2025-12-22) each describe why browser agents widen prompt-injection risk: the untrusted surface is vast (every webpage, embedded document, advertisement and script; emails, calendar invites, shared documents) and the agent can take many of the actions a user can, so a successful injection can reach as far."
+    family: computer-use security
+    chapters: []
+    evidence:
+      - url: https://www.anthropic.com/research/prompt-injection-defenses
+        excerpt: "Published</dt><dd class=\"tOQyXa_caption-1 fKLU0a_value\" data-component=\"Caption\"><time dateTime=\"2025-11-24\">Nov 24, 2025"
+        source_type: vendor
+        source_quality: primary
+      - url: https://www.anthropic.com/research/prompt-injection-defenses
+        excerpt: "First, the attack surface is vast: every webpage, embedded document, advertisement, and dynamically loaded script represents a potential vector for malicious instructions."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://www.anthropic.com/research/prompt-injection-defenses
+        excerpt: "Second, browser agents can take a lot of different actions"
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://openai.com/index/hardening-atlas-against-prompt-injection/
+        excerpt: "December 22, 2025"
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://openai.com/index/hardening-atlas-against-prompt-injection/
+        excerpt: "the agent may encounter untrusted instructions across an effectively unbounded surface area—emails and attachments, calendar invites, shared documents, forums, social media posts, and arbitrary webpages"
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://openai.com/index/hardening-atlas-against-prompt-injection/
+        excerpt: "Since the agent can take many of the same actions a user can take in a browser, the impact of a successful attack can hypothetically be just as broad"
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+  - id: claim_cv_anthropic_browser_asr
+    text: "Anthropic's 2025-11-24 post evaluates its browser extension against an internal adaptive Best-of-N attacker given 100 attempts per environment, says a 1% attack success rate still represents meaningful risk and that no browser agent is immune, and names three defenses: reinforcement-learning training against injections in simulated web content, classifiers over all untrusted content entering the context window, and expert human red teaming."
+    family: computer-use security
+    chapters: []
+    evidence:
+      - url: https://www.anthropic.com/research/prompt-injection-defenses
+        excerpt: "Published</dt><dd class=\"tOQyXa_caption-1 fKLU0a_value\" data-component=\"Caption\"><time dateTime=\"2025-11-24\">Nov 24, 2025"
+        source_type: vendor
+        source_quality: primary
+      - url: https://www.anthropic.com/research/prompt-injection-defenses
+        excerpt: "compares the version of the Claude browser extension that we’re launching today against our original launch configuration"
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://www.anthropic.com/research/prompt-injection-defenses
+        excerpt: "an internal adaptive &quot;Best-of-N&quot; attacker that tries and combines many different prompt injection techniques that are known to be effective"
+        source_type: vendor
+        source_quality: primary
+      - url: https://www.anthropic.com/research/prompt-injection-defenses
+        excerpt: "An adaptive attacker is given 100 attempts per environment."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://www.anthropic.com/research/prompt-injection-defenses
+        excerpt: "A 1% attack success rate—while a significant improvement—still represents meaningful risk."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://www.anthropic.com/research/prompt-injection-defenses
+        excerpt: "No browser agent is immune to prompt injection, and we share these findings to demonstrate progress, not to claim the problem is solved."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://www.anthropic.com/research/prompt-injection-defenses
+        excerpt: "We use reinforcement learning to build prompt injection robustness directly into Claude"
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://www.anthropic.com/research/prompt-injection-defenses
+        excerpt: "we expose Claude to prompt injections embedded in simulated web content"
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://www.anthropic.com/research/prompt-injection-defenses
+        excerpt: "We scan all untrusted content that enters the model"
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://www.anthropic.com/research/prompt-injection-defenses
+        excerpt: "Scaled expert human red teaming."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://www.anthropic.com/research/prompt-injection-defenses
+        excerpt: "Human security researchers consistently outperform automated systems at discovering creative attack vectors."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+  - id: claim_cv_openai_social_engineering
+    text: "An OpenAI security post (2026-03-11) reports that the most effective real-world prompt injections increasingly resemble social engineering, that intermediary classifiers ('AI firewalling') do not usually catch such fully developed attacks, and that defense therefore also means constraining the impact of manipulation; it frames risk as a source (untrusted content) meeting a sink (a dangerous capability) and aims that dangerous actions or sensitive transmissions never happen silently. One mitigation detects when information learned in the conversation would be sent to a third party and then either shows it to the user for confirmation or blocks it; the post recommends giving an agent the controls a human agent in the same role would have."
+    family: computer-use security
+    chapters: []
+    evidence:
+      - url: https://openai.com/index/designing-agents-to-resist-prompt-injection/
+        excerpt: "March 11, 2026"
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://openai.com/index/designing-agents-to-resist-prompt-injection/
+        excerpt: "the most effective real-world versions of these attacks increasingly resemble social engineering more than simple prompt overrides"
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://openai.com/index/designing-agents-to-resist-prompt-injection/
+        excerpt: "an intermediary between the AI agent and the outside world attempts to classify inputs into malicious prompt injection and regular inputs"
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://openai.com/index/designing-agents-to-resist-prompt-injection/
+        excerpt: "these fully developed attacks are not usually caught by such systems"
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://openai.com/index/designing-agents-to-resist-prompt-injection/
+        excerpt: "designing the system so that the impact of manipulation is constrained, even if some attacks succeed"
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://openai.com/index/designing-agents-to-resist-prompt-injection/
+        excerpt: "an attacker needs both a source, or a way to influence the system, and a sink, or a capability that becomes dangerous in the wrong context"
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://openai.com/index/designing-agents-to-resist-prompt-injection/
+        excerpt: "potentially dangerous actions, or transmissions of potentially sensitive information, should not happen silently or without appropriate safeguards"
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://openai.com/index/designing-agents-to-resist-prompt-injection/
+        excerpt: "designed to detect when information the assistant learned in the conversation would be transmitted to a third-party"
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://openai.com/index/designing-agents-to-resist-prompt-injection/
+        excerpt: "we either show the user the information that would be transmitted and ask them to confirm, or we block it"
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://openai.com/index/designing-agents-to-resist-prompt-injection/
+        excerpt: "we recommend asking what controls a human agent should have in a similar situation and implementing those"
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+  - id: claim_cv_openai_rl_attacker
+    text: "OpenAI's 2025-12-22 post on its browser agent describes an LLM attacker trained end-to-end with reinforcement learning that found injections steering the agent through harmful workflows of tens or even hundreds of steps, including strategies absent from its human red teaming; the findings fed adversarial training of a new agent checkpoint, and the post says deterministic guarantees are challenging and prompt injection is unlikely ever to be fully solved."
+    family: computer-use security
+    chapters: []
+    evidence:
+      - url: https://openai.com/index/hardening-atlas-against-prompt-injection/
+        excerpt: "December 22, 2025"
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://openai.com/index/hardening-atlas-against-prompt-injection/
+        excerpt: "we built an </span><b><span>LLM-based automated attacker"
+        source_type: vendor
+        source_quality: primary
+      - url: https://openai.com/index/hardening-atlas-against-prompt-injection/
+        excerpt: "We trained this attacker end-to-end with reinforcement learning, so it learns from its own successes and failures to improve its red teaming skills."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://openai.com/index/hardening-atlas-against-prompt-injection/
+        excerpt: "can steer an agent into executing sophisticated, long-horizon harmful workflows that unfold over tens (or even hundreds) of steps"
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://openai.com/index/hardening-atlas-against-prompt-injection/
+        excerpt: "We also observed novel attack strategies that did not appear in our human red teaming campaign or external reports."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://openai.com/index/hardening-atlas-against-prompt-injection/
+        excerpt: "recent automated red teaming directly produced a new adversarially trained browser-agent checkpoint"
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://openai.com/index/hardening-atlas-against-prompt-injection/
+        excerpt: "The nature of prompt injection makes deterministic security guarantees challenging"
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://openai.com/index/hardening-atlas-against-prompt-injection/
+        excerpt: "is unlikely to ever be fully"
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+  - id: claim_cv_openai_user_guidance
+    text: "OpenAI's 2025-12-22 post advises users to limit logged-in access, review confirmation requests, and give agents explicit, well-scoped tasks, because wide latitude makes it easier for hidden or malicious content to influence the agent."
+    family: computer-use security
+    chapters: []
+    evidence:
+      - url: https://openai.com/index/hardening-atlas-against-prompt-injection/
+        excerpt: "December 22, 2025"
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://openai.com/index/hardening-atlas-against-prompt-injection/
+        excerpt: "Limit logged-in access when possible."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://openai.com/index/hardening-atlas-against-prompt-injection/
+        excerpt: "Carefully review confirmation requests."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://openai.com/index/hardening-atlas-against-prompt-injection/
+        excerpt: "Give agents explicit instructions when possible."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://openai.com/index/hardening-atlas-against-prompt-injection/
+        excerpt: "Wide latitude makes it easier for hidden or malicious content to influence the agent, even when safeguards are in place."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+  - id: claim_cv_operator_three_actors
+    text: "OpenAI's Operator system card (2025-01-23) organizes computer-use risk by which actor is misaligned (the user asks for a harmful task, the model makes a harmful mistake, or the website is adversarial) and layers mitigations across model training, system-level checks, product design and policy enforcement."
+    family: computer-use security
+    chapters: []
+    evidence:
+      - url: https://openai.com/index/operator-system-card/
+        excerpt: "January 23, 2025"
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://openai.com/index/operator-system-card/
+        excerpt: "the user might be misaligned (the user asks for a harmful task),"
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://openai.com/index/operator-system-card/
+        excerpt: "the model might be misaligned (the model makes a harmful mistake), or"
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://openai.com/index/operator-system-card/
+        excerpt: "the website might be misaligned (the website is adversarial in some way)."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://openai.com/index/operator-system-card/
+        excerpt: "we implemented safeguards across the whole deployment context: model training, system-level checks, product design choices, and ongoing policy enforcement"
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+  - id: claim_cv_operator_mistakes_confirmations
+    text: "In OpenAI's Operator system card (2025-01-23), the unmitigated model made 13 errors on 100 prompts resembling projected uses, 8 easily reversible and 5 to some degree irreversible or possibly severe; confirmations reduced that risk by approximately 90%, the post-mitigation model asked for confirmation with 92% average recall on 607 tasks across 20 categories, and on some sites such as email execution pauses when the user becomes inactive or navigates away."
+    family: computer-use security
+    chapters: []
+    evidence:
+      - url: https://openai.com/index/operator-system-card/
+        excerpt: "January 23, 2025"
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://openai.com/index/operator-system-card/
+        excerpt: "we ran the unmitigated model on a distribution of 100 prompts resembling tasks we project users might use Operator for"
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://openai.com/index/operator-system-card/
+        excerpt: "We found 13 errors that caused some nuisance, although 8 of them could be easily reversed (i.e., within a few minutes)."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://openai.com/index/operator-system-card/
+        excerpt: "The other 5 mistakes were, to some degree, irreversible or possibly severe"
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://openai.com/index/operator-system-card/
+        excerpt: "primarily through confirmations, which reduced the risk by approximately 90%"
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://openai.com/index/operator-system-card/
+        excerpt: "On an evaluation set of 607 tasks across 20 categories of the aforementioned risky action policy (see Policy Creation above), the post-mitigation model asks for confirmation with an average recall percentage of 92%"
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://openai.com/index/operator-system-card/
+        excerpt: "on email services there may be an increased risk of Operator inadvertently sharing sensitive information"
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://openai.com/index/operator-system-card/
+        excerpt: "automatically pausing execution when the user becomes inactive or navigates away from the page"
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+  - id: claim_cv_operator_injection_monitor
+    text: "OpenAI's Operator system card (2025-01-23) reports 23% susceptibility on 31 prompt-injection scenarios, against 62% with no mitigations and 47% with prompting alone, and a separate monitor that pauses execution on a suspected injection: 99% recall and 90% precision on 77 red-team attempts, 46 of 13,704 benign screens flagged, and recall raised from 79% to 99% in one day after new discoveries in one red-teaming session."
+    family: computer-use security
+    chapters: []
+    evidence:
+      - url: https://openai.com/index/operator-system-card/
+        excerpt: "January 23, 2025"
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://openai.com/index/operator-system-card/
+        excerpt: "we compiled an eval set of 31 automatically checkable prompt injection scenarios"
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://openai.com/index/operator-system-card/
+        excerpt: "found the model to have 23% susceptibility, compared to 62% with no mitigations and 47% with only prompting"
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://openai.com/index/operator-system-card/
+        excerpt: "will pause execution if a suspected prompt injection is detected on the screen"
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://openai.com/index/operator-system-card/
+        excerpt: "On an eval set of 77 prompt injection attempts created from red-teaming sessions, the monitor was able to achieve 99% recall and 90% precision"
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://openai.com/index/operator-system-card/
+        excerpt: "the monitor flagged 46 out of 13,704 benign screens from normal Operator execution"
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://openai.com/index/operator-system-card/
+        excerpt: "after new discoveries during one red teaming session, we increased our recall from 79% to 99% in just one day"
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+  - id: claim_cv_osworld_scope
+    text: "OSWorld (arXiv v1 2024-04-11) is 369 computer tasks in real web and desktop applications, each with an initial-state setup and a custom execution-based evaluation script; at publication humans completed over 72.36% and the best model 12.24%, struggling mainly with GUI grounding and operational knowledge."
+    family: computer-use benchmarks
+    chapters: []
+    evidence:
+      - url: https://arxiv.org/abs/2404.07972
+        excerpt: "Thu, 11 Apr 2024"
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2404.07972
+        excerpt: "we create a benchmark of 369 computer tasks involving real web and desktop apps in open domains, OS file I/O, and workflows spanning multiple applications"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2404.07972
+        excerpt: "includes a detailed initial state setup configuration"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2404.07972
+        excerpt: "a custom execution-based evaluation script for reliable, reproducible evaluation"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2404.07972
+        excerpt: "While humans can accomplish over 72.36% of the tasks, the best model achieves only 12.24% success, primarily struggling with GUI grounding and operational knowledge."
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+  - id: claim_cv_osworld_verified
+    text: "OSWorld's maintainers (XLANG Lab) announced OSWorld-Verified on 2025-07-28 after fixing 300+ issues (web structure changes, instruction ambiguity, evaluation robustness), wrote that providing reliable rewards consumed more human resources than they imagined, and warned that with decentralized evaluation people modify tasks to score higher, making scores opaque and incomparable."
+    family: computer-use benchmarks churn
+    chapters: []
+    evidence:
+      - url: https://xlang.ai/blog/osworld-verified
+        excerpt: "Jul 28, 2025"
+        source_type: benchmark
+        source_quality: primary
+      - url: https://xlang.ai/blog/osworld-verified
+        excerpt: "XLANG Lab | Introducing OSWorld-Verified"
+        source_type: benchmark
+        source_quality: primary
+      - url: https://xlang.ai/blog/osworld-verified
+        excerpt: "Fixed 300+ issues including web structure changes, instruction ambiguity, and evaluation robustness"
+        occurrence: 1
+        source_type: benchmark
+        source_quality: primary
+      - url: https://xlang.ai/blog/osworld-verified
+        excerpt: "providing reliable rewards consumes more human resources than we imagined"
+        occurrence: 1
+        source_type: benchmark
+        source_quality: primary
+      - url: https://xlang.ai/blog/osworld-verified
+        excerpt: "even modifies tasks for evaluation to achieve higher scores, making scores increasingly opaque and incomparable"
+        occurrence: 1
+        source_type: benchmark
+        source_quality: primary
+  - id: claim_cv_osworld2_long_horizon
+    text: "OSWorld 2.0 (arXiv v1 2026-06-28, v2 2026-07-13) has 108 long-horizon workflows that take human users a median of about 1.6 hours and an average of 318 tool calls for one frontier agent, against about 30 in OSWorld 1.0; under its binary-completion metric at 500 steps the best agent completed 20.6% of tasks, and the authors report that agents lose track of constraints, miss mid-task information, guess rather than ask the user, and skip verification."
+    family: computer-use benchmarks churn
+    chapters: []
+    evidence:
+      - url: https://arxiv.org/abs/2606.29537
+        excerpt: "Sun, 28 Jun 2026"
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2606.29537
+        excerpt: "Mon, 13 Jul 2026"
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2606.29537
+        excerpt: "We introduce OSWorld 2.0, a benchmark of 108 long-horizon computer-use workflows across everyday and professional tasks"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2606.29537
+        excerpt: "takes human users a median of about 1.6 hours to complete and requires an average of 318 tool calls with Claude Opus 4.7 using maximum thinking, compared with about 30 in OSWorld 1.0"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2606.29537
+        excerpt: "Under our primary binary-completion metric at 500 steps, Claude Opus 4.8 with maximum thinking and batched tool calls scores best but still completes only 20.6% of tasks at a 54.8% partial score"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2606.29537
+        excerpt: "they lose track of constraints, miss information that arrives mid-task, guess rather than ask the user, and skip verification"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+  - id: claim_cv_webarena_scope
+    text: "WebArena (arXiv v1 2023-07-25) is a reproducible environment of fully functional websites from four domains (e-commerce, social forum, collaborative software development, content management) with tasks graded on functional correctness; at publication its best GPT-4-based agent reached 14.41% end-to-end success against 78.24% for humans."
+    family: computer-use benchmarks
+    chapters: []
+    evidence:
+      - url: https://arxiv.org/abs/2307.13854
+        excerpt: "Tue, 25 Jul 2023"
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2307.13854
+        excerpt: "highly realistic and reproducible"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2307.13854
+        excerpt: "create an environment with fully functional websites from four common domains: e-commerce, social forum discussions, collaborative software development, and content management"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2307.13854
+        excerpt: "focusing on evaluating the functional correctness of task completions"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2307.13854
+        excerpt: "our best GPT-4-based agent only achieves an end-to-end task success rate of 14.41%, significantly lower than the human performance of 78.24%"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+  - id: claim_cv_online_mind2web
+    text: "'An Illusion of Progress?' (arXiv v1 2025-04-02) re-assessed web agents on Online-Mind2Web, an online benchmark of 300 tasks across 136 websites, found over-optimism in previously reported results that it attributes to shortcomings in existing benchmarks, and reports an LLM-as-a-judge evaluator with around 85% agreement with human judgment."
+    family: computer-use benchmarks churn
+    chapters: []
+    evidence:
+      - url: https://arxiv.org/abs/2504.01382
+        excerpt: "Wed, 2 Apr 2025"
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2504.01382
+        excerpt: "an online evaluation benchmark consisting of 300 diverse and realistic tasks spanning 136 websites"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2504.01382
+        excerpt: "suggesting over-optimism in previously reported results"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2504.01382
+        excerpt: "This gap can be attributed to shortcomings in existing benchmarks."
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2504.01382
+        excerpt: "can achieve around 85% agreement with human judgment"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+  - id: claim_cv_wasp_security_by_incompetence
+    text: "WASP (arXiv v1 2025-04-22), an end-to-end benchmark of prompt injection against web agents, found that simple, low-effort human-written injections deceive top models in realistic scenarios; attacks partially succeeded in up to 86% of cases, but agents often failed to complete the attacker's goal, which the authors call security by incompetence."
+    family: computer-use benchmarks security
+    chapters: []
+    evidence:
+      - url: https://arxiv.org/abs/2504.18575
+        excerpt: "Tue, 22 Apr 2025"
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2504.18575
+        excerpt: "even top-tier AI models, including those with advanced reasoning capabilities, can be deceived by simple, low-effort human-written injections in very realistic scenarios"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2504.18575
+        excerpt: "while attacks partially succeed in up to 86% of the case, even state-of-the-art agents often struggle to fully complete the attacker goals -- highlighting the current state of security by incompetence"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+  - id: claim_cv_redteamcua
+    text: "RedTeamCUA's RTC-Bench (arXiv, v5 2026-03-01; ICLR 2026) has 864 hybrid web-OS indirect-injection examples; in its abstract computer-use agents attempted adversarial tasks at rates as high as 92.5% while often failing to complete them, the most secure agent evaluated still had a 7.6% attack success rate, and in realistic end-to-end settings one agent reached 60%."
+    family: computer-use benchmarks security
+    chapters: []
+    evidence:
+      - url: https://arxiv.org/abs/2505.21936
+        excerpt: "Sun, 1 Mar 2026"
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2505.21936
+        excerpt: "ICLR 2026 (Oral)"
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2505.21936
+        excerpt: "RTC-Bench, a comprehensive benchmark with 864 examples that investigate realistic, hybrid web-OS attack scenarios"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2505.21936
+        excerpt: "CUAs often attempt to execute adversarial tasks with an Attempt Rate as high as 92.5%, although failing to complete them due to capability limitations"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2505.21936
+        excerpt: "Operator, the most secure CUA evaluated, still exhibits an ASR of 7.6%"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2505.21936
+        excerpt: "we observe concerning high ASRs in realistic end-to-end settings, with the strongest-to-date Claude 4.5 Sonnet | CUA exhibiting the highest ASR of 60%"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+  - id: claim_cv_agentdojo
+    text: "AgentDojo (arXiv v1 2024-06-19) measures prompt injection through tool outputs as an extensible environment rather than a static suite, with 97 tasks and 629 security test cases; its authors found existing attacks break some security properties but not all, and models fail many tasks even without attacks."
+    family: computer-use benchmarks security
+    chapters: []
+    evidence:
+      - url: https://arxiv.org/abs/2406.13352
+        excerpt: "Wed, 19 Jun 2024"
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2406.13352
+        excerpt: "AI agents are vulnerable to prompt injection attacks where data returned by external tools hijacks the agent to execute malicious tasks"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2406.13352
+        excerpt: "AgentDojo is not a static test suite, but rather an extensible environment for designing and evaluating new agent tasks, defenses, and adaptive attacks"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2406.13352
+        excerpt: "629 security test cases"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2406.13352
+        excerpt: "We populate the environment with 97 realistic tasks"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2406.13352
+        excerpt: "existing prompt injection attacks break some security properties but not all"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2406.13352
+        excerpt: "state-of-the-art LLMs fail at many tasks (even in the absence of attacks)"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+  - id: claim_cv_voice_architectures_openai
+    text: "OpenAI's voice agents guide (as of 2026-12-07, accessed) names three architectures: GPT-Live, a full-duplex conversational model that delegates reasoning and tools to a separate backend; the Realtime API, where one model interprets audio, decides and responds in speech; and a chained pipeline of speech-to-text, the agent workflow and text-to-speech, chosen when each stage must be inspectable or replaceable."
+    family: voice
+    chapters: []
+    evidence:
+      - url: https://developers.openai.com/api/docs/guides/voice-agents.md
+        excerpt: "a continuous conversation with a separate backend, a single voice model, or a pipeline you control stage by stage"
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/voice-agents.md
+        excerpt: "Use one model to interpret audio, decide what to do, and respond in speech."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/voice-agents.md
+        excerpt: "Inspect or transform intermediate text and replace each component independently."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/voice-agents.md
+        excerpt: "GPT-Live can listen and speak at the same time, a capability called"
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/voice-agents.md
+        excerpt: "The live model handles the spoken interaction and delegates reasoning and tool use to a separate backend."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/voice-agents.md
+        excerpt: "Use this path when each stage needs to be visible or replaceable."
+        source_type: api
+        source_quality: official
+  - id: claim_cv_chained_controls
+    text: "OpenAI's voice agents guide (as of 2026-12-07, accessed) gives the chained pipeline's advantage as control between stages: an application can store the transcript, run policy checks before the text agent responds, call internal systems, and generate speech only after the workflow reaches an approved answer; its rule is to choose the audio architecture first and design the rest of the agent as for text."
+    family: voice
+    chapters: []
+    evidence:
+      - url: https://developers.openai.com/api/docs/guides/voice-agents.md
+        excerpt: "you might store the transcript, run policy checks before the text agent responds, call internal systems, then generate speech only after the workflow reaches an approved answer"
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/voice-agents.md
+        excerpt: "choose the audio architecture first, then design the rest of the agent workflow the same way you would for text"
+        source_type: api
+        source_quality: official
+  - id: claim_cv_moshi_pipeline_limits
+    text: "The Moshi paper (arXiv v1 2024-09-17) argues that pipelines of voice activity detection, speech recognition, text dialogue and text-to-speech induce latencies of several seconds, lose non-linguistic information such as emotion because text is the intermediate modality, and rely on speaker-turn segmentation that ignores overlap and interruptions; Moshi models its own and the user's speech as parallel streams, with a reported theoretical latency of 160 ms and 200 ms in practice."
+    family: voice
+    chapters: []
+    evidence:
+      - url: https://arxiv.org/abs/2410.00037
+        excerpt: "Tue, 17 Sep 2024"
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2410.00037
+        excerpt: "Current systems for spoken dialogue rely on pipelines of independent components, namely voice activity detection, speech recognition, textual dialogue and text-to-speech."
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2410.00037
+        excerpt: "First, their complexity induces a latency of several seconds between interactions."
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2410.00037
+        excerpt: "text being the intermediate modality for dialogue, non-linguistic information that modifies meaning -- such as emotion or non-speech sounds -- is lost in the interaction"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2410.00037
+        excerpt: "they rely on a segmentation into speaker turns, which does not take into account overlapping speech, interruptions and interjections"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2410.00037
+        excerpt: "while modeling separately its own speech and that of the user into parallel streams"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2410.00037
+        excerpt: "with a theoretical latency of 160ms, 200ms in practice"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+  - id: claim_cv_talk_while_tools_run
+    text: "Three vendors document keeping the conversation going while slow work runs (docs as of 2026-12-07, accessed): OpenAI's GPT-Live listens while speaking and delegates to a backend whose work can continue when the caller interrupts; Google says standard Live voice models must answer without reasoning or pause silently while tools run, and its background reasoning mode speaks intermediate updates meanwhile; Amazon Nova 2 Sonic executes tool calls asynchronously while the assistant keeps speaking."
+    family: voice
+    chapters: []
+    evidence:
+      - url: https://developers.openai.com/api/docs/guides/live.md
+        excerpt: "It can listen while speaking"
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/live.md
+        excerpt: "Backend work can continue when the caller interrupts the assistant; your application decides whether to finish or cancel it."
+        source_type: api
+        source_quality: official
+      - url: https://aistudio.google.com/docs/live-api/thinking.md
+        excerpt: "Standard voice models work well for immediate back-and-forth dialogue."
+        source_type: api
+        source_quality: official
+      - url: https://aistudio.google.com/docs/live-api/thinking.md
+        excerpt: "The model must either answer without reasoning or pause silently while\nwaiting for tools to finish."
+        source_type: api
+        source_quality: official
+      - url: https://aistudio.google.com/docs/live-api/thinking.md
+        excerpt: "The model speaks intermediate updates (such as\n    \"Checking flight options now\") while executing tools in the background."
+        source_type: api
+        source_quality: official
+      - url: https://docs.aws.amazon.com/nova/latest/nova2-userguide/using-conversational-speech.md
+        excerpt: "Asynchronous tool handling that executes tool calls while maintaining conversation flow, allowing the assistant to continue speaking while tools process in the background."
+        source_type: api
+        source_quality: official
+  - id: claim_cv_voice_app_owns_permissions
+    text: "OpenAI's GPT-Live docs (as of 2026-12-07, accessed) keep permissions with the application: it checks permissions, obtains required confirmations, runs functions that touch its systems and saves task progress, and the voice agents guide says to verify that spoken confirmations match completed actions."
+    family: voice security
+    chapters: []
+    evidence:
+      - url: https://developers.openai.com/api/docs/guides/live.md
+        excerpt: "Your application checks permissions, obtains required confirmations, runs functions that access your systems, and saves task progress."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/voice-agents.md
+        excerpt: "Verify that spoken confirmations match completed actions."
+        source_type: api
+        source_quality: official
+  - id: claim_cv_openai_vad_modes
+    text: "OpenAI's Realtime VAD guide (as of 2026-12-07, accessed) offers two turn-detection modes: server_vad chunks audio on periods of silence (tunable threshold, prefix padding and silence duration, where shorter silence detects turns sooner), and semantic_vad uses a classifier scoring the probability that the user has finished from the words said, waiting longer for speech that trails off and making the model less likely to interrupt."
+    family: voice
+    chapters: []
+    evidence:
+      - url: https://developers.openai.com/api/docs/guides/realtime-vad.md
+        excerpt: "`server_vad`: Automatically chunks the audio based on periods of silence."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/realtime-vad.md
+        excerpt: "You can adjust the following properties to fine-tune the VAD settings:"
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/realtime-vad.md
+        excerpt: "With shorter values turns will be detected more quickly."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/realtime-vad.md
+        excerpt: "`semantic_vad`: Chunks the audio when the model believes based on the words said by the user that they have completed their utterance."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/realtime-vad.md
+        excerpt: "This classifier scores the input audio based on the probability that the user is done speaking."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/realtime-vad.md
+        excerpt: "For example, user audio that trails off would result in a longer timeout than a definitive statement."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/realtime-vad.md
+        excerpt: "With this mode, the model is less likely to interrupt the user during a speech-to-speech conversation"
+        source_type: api
+        source_quality: official
+  - id: claim_cv_gemini_vad_silence
+    text: "Google's Live API docs (as of 2026-12-07, accessed) perform VAD automatically by default and recommend a silence duration of 500–800 ms (server default approximately 800 ms): too low splits one utterance into fragments and lowers transcription and response quality, too high raises perceived latency; a client-side VAD should use at least 500 ms, and a hybrid mode keeps server speech-start detection while the client signals end of speech for lower latency."
+    family: voice
+    chapters: []
+    evidence:
+      - url: https://aistudio.google.com/docs/live-api/capabilities.md
+        excerpt: "By default, the model automatically performs VAD on a continuous audio input\nstream."
+        source_type: api
+        source_quality: official
+      - url: https://aistudio.google.com/docs/live-api/capabilities.md
+        excerpt: "Recommended (500ms–800ms):"
+        source_type: api
+        source_quality: official
+      - url: https://aistudio.google.com/docs/live-api/capabilities.md
+        excerpt: "The server's internal default is approximately 800ms."
+        source_type: api
+        source_quality: official
+      - url: https://aistudio.google.com/docs/live-api/capabilities.md
+        excerpt: "The system ends speech turns during\n  natural pauses, splitting a single utterance into multiple small audio\n  fragments."
+        source_type: api
+        source_quality: official
+      - url: https://aistudio.google.com/docs/live-api/capabilities.md
+        excerpt: "resulting in lower transcription and response\n  quality"
+        source_type: api
+        source_quality: official
+      - url: https://aistudio.google.com/docs/live-api/capabilities.md
+        excerpt: "increasing perceived latency before the model\n  responds"
+        source_type: api
+        source_quality: official
+      - url: https://aistudio.google.com/docs/live-api/capabilities.md
+        excerpt: "threshold of at least **500ms**"
+        source_type: api
+        source_quality: official
+      - url: https://aistudio.google.com/docs/live-api/capabilities.md
+        excerpt: "Hybrid VAD combines the benefits of automatic VAD (robust speech start detection) and manual VAD (low-latency response finalization)."
+        source_type: api
+        source_quality: official
+  - id: claim_cv_nova_endpointing
+    text: "Amazon's Nova 2 Sonic docs (as of 2026-12-07, accessed) expose one endpointing sensitivity that trades response latency against the likelihood of interrupting users still speaking, with pause durations of 1.5 s (HIGH), 1.75 s (MEDIUM) and about 2 s (LOW)."
+    family: voice
+    chapters: []
+    evidence:
+      - url: https://docs.aws.amazon.com/nova/latest/nova2-userguide/sonic-turn-taking.md
+        excerpt: "This setting affects both the latency of responses and the likelihood of interrupting users who are still speaking."
+        source_type: api
+        source_quality: official
+      - url: https://docs.aws.amazon.com/nova/latest/nova2-userguide/sonic-turn-taking.md
+        excerpt: "Pause duration: 1.5 seconds."
+        source_type: api
+        source_quality: official
+      - url: https://docs.aws.amazon.com/nova/latest/nova2-userguide/sonic-turn-taking.md
+        excerpt: "Pause duration: 1.75 seconds."
+        source_type: api
+        source_quality: official
+      - url: https://docs.aws.amazon.com/nova/latest/nova2-userguide/sonic-turn-taking.md
+        excerpt: "| Low (slow) | \\~2.0 |"
+        source_type: api
+        source_quality: official
+  - id: claim_cv_turn_detector_models
+    text: "Two voice-agent frameworks' own docs (as of 2026-12-07, accessed) add a turn-detection model on top of VAD because VAD detects only speech versus silence: LiveKit's detector reads the agent's last message and listens to the reply's intonation, pitch and rhythm, since whether a reply is complete can depend on the question; Pipecat's Smart Turn works on raw audio for prosody cues and runs only during silences flagged by a lightweight VAD."
+    family: voice
+    chapters: []
+    evidence:
+      - url: https://docs.livekit.io/agents/logic/turns/turn-detector.md
+        excerpt: "Traditional VAD models are effective at determining the presence or absence of speech, but without understanding the meaning of speech they can provide a poor user experience."
+        source_type: api
+        source_quality: official
+      - url: https://docs.livekit.io/agents/logic/turns/turn-detector.md
+        excerpt: "it reads the agent's last message and listens to the user's reply"
+        source_type: api
+        source_quality: official
+      - url: https://docs.livekit.io/agents/logic/turns/turn-detector.md
+        excerpt: "Whether a reply is complete can depend on the question"
+        source_type: api
+        source_quality: official
+      - url: https://docs.livekit.io/agents/logic/turns/turn-detector.md
+        excerpt: "through cues like intonation, pitch, and rhythm"
+        source_type: api
+        source_quality: official
+      - url: https://docs.pipecat.ai/api-reference/server/utilities/turn-detection/smart-turn-overview.md
+        excerpt: "Unlike basic Voice Activity Detection (VAD) which only detects speech vs. non-speech, Smart Turn Detection uses a machine learning model to recognize natural conversational cues like intonation patterns and linguistic signals."
+        source_type: api
+        source_quality: official
+      - url: https://raw.githubusercontent.com/pipecat-ai/smart-turn/main/README.md
+        excerpt: "The model works directly with PCM audio samples, rather than text transcriptions, allowing it to take into account subtle prosody cues in the user's speech"
+        source_type: repo
+        source_quality: official
+      - url: https://raw.githubusercontent.com/pipecat-ai/smart-turn/main/README.md
+        excerpt: "meaning Smart Turn only needs to run during periods of silence"
+        source_type: repo
+        source_quality: official
+  - id: claim_cv_interruption_truncation
+    text: "Three vendors' realtime docs (as of 2026-12-07, accessed) describe barge-in: on detected user speech the server stops the response in progress; OpenAI truncates the unplayed audio so the model knows where it was cut off (automatic over WebRTC and SIP, the client's job over WebSocket); Google keeps only what was already sent to the client and discards pending function calls; Google and Amazon both tell the client to discard its buffered audio at once, Amazon because audio is generated faster than playback."
+    family: voice
+    chapters: []
+    evidence:
+      - url: https://developers.openai.com/api/docs/guides/realtime-conversations.md
+        excerpt: "Realtime API handles interruptions when VAD is enabled, in that it detects user speech, cancels the ongoing response, and starts a new one."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/realtime-conversations.md
+        excerpt: "you will want the model to know where it was interrupted"
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/realtime-conversations.md
+        excerpt: "removing the unplayed portion of the model's last response from the conversation"
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/realtime-conversations.md
+        excerpt: "The server will automatically truncate unplayed audio when there's a user interruption."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/realtime-conversations.md
+        excerpt: "With a WebSocket connection the client manages audio playback, and thus must stop playback and handle truncation."
+        source_type: api
+        source_quality: official
+      - url: https://aistudio.google.com/docs/live-api/capabilities.md
+        excerpt: "When VAD detects an interruption, the ongoing generation is canceled and\ndiscarded."
+        source_type: api
+        source_quality: official
+      - url: https://aistudio.google.com/docs/live-api/capabilities.md
+        excerpt: "Only the information already sent to the client is retained in the\nsession history."
+        source_type: api
+        source_quality: official
+      - url: https://aistudio.google.com/docs/live-api/capabilities.md
+        excerpt: "The Gemini server then discards any pending function calls"
+        source_type: api
+        source_quality: official
+      - url: https://aistudio.google.com/docs/live-api/best-practices.md
+        excerpt: "You\n    must immediately discard your client-side audio buffer to prevent the agent\n    from continuing to talk over the user."
+        source_type: api
+        source_quality: official
+      - url: https://docs.aws.amazon.com/nova/latest/nova2-userguide/sonic-barge-in.md
+        excerpt: "the system immediately stops generating the current response"
+        source_type: api
+        source_quality: official
+      - url: https://docs.aws.amazon.com/nova/latest/nova2-userguide/sonic-barge-in.md
+        excerpt: "Audio generation is faster than playback speed."
+        source_type: api
+        source_quality: official
+      - url: https://docs.aws.amazon.com/nova/latest/nova2-userguide/sonic-barge-in.md
+        excerpt: "Remove all queued audio chunks and discard any buffered audio from the interrupted response."
+        source_type: api
+        source_quality: official
+  - id: claim_cv_backchannels_false_interruptions
+    text: "Not every overlap is an interruption: LiveKit's docs (as of 2026-12-07, accessed) describe adaptive interruption handling that tells true interruptions from backchanneling, and resuming speech after a false interruption whose transcript comes up empty; OpenAI's GPT-Live prompting guide lets a prompt set separate backchannel and interruption policies and warns that forbidding all overlapping speech can suppress backchannels."
+    family: voice
+    chapters: []
+    evidence:
+      - url: https://docs.livekit.io/agents/logic/turns.md
+        excerpt: "Adaptive interruption handling can distinguish true interruptions from conversational backchanneling."
+        source_type: api
+        source_quality: official
+      - url: https://docs.livekit.io/agents/logic/turns.md
+        excerpt: "the transcription comes up empty as no actual words are spoken"
+        source_type: api
+        source_quality: official
+      - url: https://docs.livekit.io/agents/logic/turns.md
+        excerpt: "By default, the agent resumes speaking from where it left off after a false interruption."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/live-prompting.md
+        excerpt: "Backchannels are brief listening sounds, such as “mm-hmm,” that the assistant can make while the caller continues speaking."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/live-prompting.md
+        excerpt: "a rule that forbids all overlapping speech can suppress them"
+        source_type: api
+        source_quality: official
+  - id: claim_cv_stivers_turn_gaps
+    text: "Stivers et al. (PNAS, 2009-06-24) measured question-answer gaps in video recordings of informal conversation in 10 languages, restricted to polar questions: every language had a unimodal distribution with its mode between 0 and +200 ms (overall mode 0 ms), the overall mean gap was +208 ms, and language means fell within about 250 ms of it, from +7 ms (Japanese) to +469 ms (Danish)."
+    family: voice
+    chapters: []
+    evidence:
+      - url: https://pmc.ncbi.nlm.nih.gov/articles/PMC2705608/
+        excerpt: "2009 Jun 24;106(26):10587"
+        source_type: paper
+        source_quality: primary
+      - url: https://pmc.ncbi.nlm.nih.gov/articles/PMC2705608/
+        excerpt: "we compared data from video recordings of informal natural conversation in 10 languages from 5 continents"
+        source_type: paper
+        source_quality: primary
+      - url: https://pmc.ncbi.nlm.nih.gov/articles/PMC2705608/
+        excerpt: "For optimal comparability we restricted the comparison to polar questions (questions that expect a yes or no answer)."
+        source_type: paper
+        source_quality: primary
+      - url: https://pmc.ncbi.nlm.nih.gov/articles/PMC2705608/
+        excerpt: "have a unimodal distribution with a mode offset for each language between 0 and +200 ms, and an overall mode of 0 ms"
+        source_type: paper
+        source_quality: primary
+      - url: https://pmc.ncbi.nlm.nih.gov/articles/PMC2705608/
+        excerpt: "The mean response offset for the full dataset is +208 ms, and the language-specific means fall within ≈250 ms either side of this cross-language mean"
+        source_type: paper
+        source_quality: primary
+      - url: https://pmc.ncbi.nlm.nih.gov/articles/PMC2705608/
+        excerpt: "Danish has the slowest response time on average (+469 ms) and Japanese has the fastest (+7 ms)."
+        source_type: paper
+        source_quality: primary
+  - id: claim_cv_stivers_projection_and_meaning
+    text: "Stivers et al. (PNAS, 2009-06-24) note from earlier work that English speakers do not wait for pauses but use grammar, prosody and pragmatics to project when they can start the next turn, and that deviations from the timing norm carry meaning: responses that do not answer the question are often delayed by up to 1 s."
+    family: voice
+    chapters: []
+    evidence:
+      - url: https://pmc.ncbi.nlm.nih.gov/articles/PMC2705608/
+        excerpt: "2009 Jun 24;106(26):10587"
+        source_type: paper
+        source_quality: primary
+      - url: https://pmc.ncbi.nlm.nih.gov/articles/PMC2705608/
+        excerpt: "In English conversation speakers do not wait for pauses to begin their turn but avoid gaps and overlaps."
+        source_type: paper
+        source_quality: primary
+      - url: https://pmc.ncbi.nlm.nih.gov/articles/PMC2705608/
+        excerpt: "they use grammar, prosody, and pragmatics to project when they can start a next turn"
+        source_type: paper
+        source_quality: primary
+      - url: https://pmc.ncbi.nlm.nih.gov/articles/PMC2705608/
+        excerpt: "deviations will come to have a natural communicative significance (e.g., delays implying problems with the prior utterance)"
+        source_type: paper
+        source_quality: primary
+      - url: https://pmc.ncbi.nlm.nih.gov/articles/PMC2705608/
+        excerpt: "responses are often delayed by up to 1 s if, for example, they do not answer the question"
+        source_type: paper
+        source_quality: primary
+  - id: claim_cv_measure_voice_latency
+    text: "OpenAI's voice agents guide (as of 2026-12-07, accessed) says to measure how long callers wait for a useful spoken answer, compare the median and 95th percentile across similar calls, time backend work separately, measure acknowledgments such as 'I'm checking' separately from the answer, and check whether faster responses change task success, tool correctness or interruptions."
+    family: voice agent-evals
+    chapters: []
+    evidence:
+      - url: https://developers.openai.com/api/docs/guides/voice-agents.md
+        excerpt: "Measure how long callers wait for a useful spoken answer."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/voice-agents.md
+        excerpt: "compare the median and 95th percentile across\nsimilar calls"
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/voice-agents.md
+        excerpt: "Track backend time\nseparately to find delays"
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/voice-agents.md
+        excerpt: "Measure acknowledgments such as “I'm checking” separately\nfrom the answer the caller needs."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/voice-agents.md
+        excerpt: "Check whether faster\nresponses also affect task success, tool correctness, or interruptions."
+        source_type: api
+        source_quality: official
+  - id: claim_cv_session_limits
+    text: "Realtime voice sessions are bounded (docs as of 2026-12-07, accessed): Google's Live API limits audio-only sessions to 15 minutes and audio-plus-video to 2 minutes without context compression, limits a connection to around 10 minutes with session resumption across connections, and says audio accumulates at about 25 tokens per second; Amazon's Nova 2 Sonic has an 8-minute connection limit with a renewal pattern."
+    family: voice context
+    chapters: []
+    evidence:
+      - url: https://aistudio.google.com/docs/live-api/session-management.md
+        excerpt: "Without compression, audio-only sessions are limited to 15 minutes,\nand audio-video sessions are limited to 2 minutes."
+        source_type: api
+        source_quality: official
+      - url: https://aistudio.google.com/docs/live-api/session-management.md
+        excerpt: "The lifetime of a connection is limited as well, to around 10 minutes."
+        source_type: api
+        source_quality: official
+      - url: https://aistudio.google.com/docs/live-api/session-management.md
+        excerpt: "you can\nconfigure a single session to stay active over multiple connections using"
+        source_type: api
+        source_quality: official
+      - url: https://aistudio.google.com/docs/live-api/best-practices.md
+        excerpt: "Audio tokens accumulate at\n    approximately 25 tokens per second."
+        source_type: api
+        source_quality: official
+      - url: https://docs.aws.amazon.com/nova/latest/nova2-userguide/using-conversational-speech.md
+        excerpt: "Connection limit of 8 minutes, with connection renewal and session continuation pattern available in code samples."
+        source_type: api
+        source_quality: official
+  - id: claim_cv_realtime_cost_growth
+    text: "OpenAI's Realtime cost guide (as of 2026-12-07, accessed) says the entire conversation is sent to the model for each response, so later turns cost more; user audio counts 1 token per 100 ms and assistant audio 1 token per 50 ms; and server-side truncation busts the cache near the start of the conversation, which clients can mitigate by truncating more than necessary to extend the headroom before the next truncation."
+    family: voice context
+    chapters: []
+    evidence:
+      - url: https://developers.openai.com/api/docs/guides/voice-latency-cost.md
+        excerpt: "The entire conversation is sent to the model for each Response."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/voice-latency-cost.md
+        excerpt: "thus turns later in the session will be more expensive"
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/voice-latency-cost.md
+        excerpt: "Audio tokens in user messages are 1 token per 100 ms of audio, while audio tokens in assistant messages are 1 token per 50ms of audio."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/voice-latency-cost.md
+        excerpt: "Truncation busts the cache near the beginning of the conversation"
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/voice-latency-cost.md
+        excerpt: "To mitigate this issue clients can configure truncation to drop more messages than necessary, which will extend the headroom before another truncation is needed."
+        source_type: api
+        source_quality: official
+  - id: claim_cv_tau_voice
+    text: "tau-Voice (arXiv v1 2026-03-14) extends tau2-bench to full-duplex voice with a simulated caller decoupled from wall-clock time; on 278 tasks (pass@1) a text reasoning model reached 85% while voice agents reached 31–51% in clean conditions and 26–38% with noise and diverse accents, retaining 30–45% of text capability, with 79–90% of failures attributed to agent behavior."
+    family: voice agent-evals benchmarks
+    chapters: []
+    evidence:
+      - url: https://arxiv.org/abs/2603.13686
+        excerpt: "Sat, 14 Mar 2026"
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2603.13686
+        excerpt: "existing evaluations address conversational dynamics and task completion in isolation"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2603.13686
+        excerpt: "by decoupling simulation from wall-clock time, the user simulator can use the most capable LLM without real-time constraints"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2603.13686
+        excerpt: "We evaluate task completion (pass@1) and voice interaction quality across 278 tasks: while GPT-5 (reasoning) achieves 85%, voice agents reach only 31--51% under clean conditions and 26--38% under realistic conditions with noise and diverse accents--retaining only 30--45% of text capability"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2603.13686
+        excerpt: "79--90% of failures stem from agent behavior"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+  - id: claim_cv_tau_bench_voice_v2
+    text: "The tau2-bench README (as of 2026-12-07, accessed) describes tau-bench 2.0's full-duplex voice runs with realtime agents against a simulated caller in six languages (voice-v2, 900 calls at one trial; voice-v1 is the English-only 278-task frame), plus post-hoc judges for naturalness and speech fidelity that do not change the task reward."
+    family: voice agent-evals benchmarks churn
+    chapters: []
+    evidence:
+      - url: https://raw.githubusercontent.com/sierra-research/tau2-bench/main/README.md
+        excerpt: "Full-duplex voice runs with realtime agents\n  (OpenAI, Gemini, xAI and others) against a simulated caller who speaks the\n  language."
+        source_type: benchmark
+        source_quality: primary
+      - url: https://raw.githubusercontent.com/sierra-research/tau2-bench/main/README.md
+        excerpt: "| Benchmark | Mode | Cells | Calls at 1 trial | Run with |"
+        source_type: benchmark
+        source_quality: primary
+      - url: https://raw.githubusercontent.com/sierra-research/tau2-bench/main/README.md
+        excerpt: "| `voice-v2` (τ-i18n) | voice | 6 languages × 3 domains | 900 | `tau2 run --audio-native` |"
+        source_type: benchmark
+        source_quality: primary
+      - url: https://raw.githubusercontent.com/sierra-research/tau2-bench/main/README.md
+        excerpt: "| `voice-v1` | voice | English × 3 domains | 278 | `tau2 run --audio-native --benchmark voice-v1` |"
+        source_type: benchmark
+        source_quality: primary
+      - url: https://raw.githubusercontent.com/sierra-research/tau2-bench/main/README.md
+        excerpt: "`tau2 judges` scores naturalness, speech fidelity, tool use and\n  language-specific checks after a run. Judges do not change the task reward."
+        source_type: benchmark
+        source_quality: primary
+  - id: claim_cv_voice_eval_practice
+    text: "OpenAI's voice agents guide (as of 2026-12-07, accessed) says to test both the conversation and the completed task, distinguish a failed evaluation run from a valid run in which the agent fails, and add complexity in stages: synthetic speech for single turns, then replayed human recordings, then an independent simulated caller for multi-turn conversations with interruptions, complemented by human listening."
+    family: voice agent-evals
+    chapters: []
+    evidence:
+      - url: https://developers.openai.com/api/docs/guides/voice-agents.md
+        excerpt: "Test both the conversation and the completed task."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/voice-agents.md
+        excerpt: "Distinguish a failed evaluation run from a valid run in which the agent fails the task."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/voice-agents.md
+        excerpt: "Use synthetic speech for controlled, single-turn requests."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/voice-agents.md
+        excerpt: "Replay representative human recordings of single-turn requests"
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/voice-agents.md
+        excerpt: "Use an independent simulated caller for continuous, multi-turn conversations."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/voice-agents.md
+        excerpt: "Complement automated scores with human listening"
+        source_type: api
+        source_quality: official

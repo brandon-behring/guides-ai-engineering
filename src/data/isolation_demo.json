@@ -1,0 +1,810 @@
+{
+  "name": "Inline or delegated: the parent's context against the total",
+  "note": "Computed by mini_harness.subagents.compare_isolation. The bars are the parent's context at each call of the run, sub-agent calls included (the parent's context does not change while a sub-agent works); the overlay is the working sub-agent's own context. Tokens across all contexts sums each context's size at its last call; input processed sums the context every call read, with no caching. Assumed: the same scripted work (scenarios.research_policy, scenarios.lookup_policy) is done either way; a real sub-agent may explore more or less, which changes every number. Authored: the supplier documents, the orders, the instructions and this text. Tokens are the package's proxy.",
+  "predict": "The same work, done inline or handed to sub-agents, for two kinds of task. Which measure does delegation improve, which does it worsen, and does the answer depend on the task?",
+  "unit": "call",
+  "budget": null,
+  "overlay_label": "the working sub-agent's own context",
+  "roles": [
+    {
+      "key": "instructions",
+      "label": "instructions",
+      "roles": [
+        "system"
+      ],
+      "series": 1
+    },
+    {
+      "key": "tools",
+      "label": "tool definitions",
+      "roles": [
+        "tools"
+      ],
+      "series": 2
+    },
+    {
+      "key": "conversation",
+      "label": "conversation",
+      "roles": [
+        "user",
+        "assistant"
+      ],
+      "series": 5
+    },
+    {
+      "key": "tool_io",
+      "label": "tool calls and results",
+      "roles": [
+        "tool_call",
+        "tool_result"
+      ],
+      "series": 6
+    }
+  ],
+  "scenarios": [
+    {
+      "key": "research_inline",
+      "label": "Research three suppliers: inline",
+      "status": "complete",
+      "points": [
+        {
+          "x": 1,
+          "who": "parent",
+          "by_role": {
+            "instructions": 36,
+            "tools": 154,
+            "conversation": 18,
+            "tool_io": 0
+          },
+          "total": 208,
+          "overlay": null,
+          "event": ""
+        },
+        {
+          "x": 2,
+          "who": "parent",
+          "by_role": {
+            "instructions": 36,
+            "tools": 154,
+            "conversation": 28,
+            "tool_io": 45
+          },
+          "total": 263,
+          "overlay": null,
+          "event": ""
+        },
+        {
+          "x": 3,
+          "who": "parent",
+          "by_role": {
+            "instructions": 36,
+            "tools": 154,
+            "conversation": 33,
+            "tool_io": 273
+          },
+          "total": 496,
+          "overlay": null,
+          "event": ""
+        },
+        {
+          "x": 4,
+          "who": "parent",
+          "by_role": {
+            "instructions": 36,
+            "tools": 154,
+            "conversation": 38,
+            "tool_io": 472
+          },
+          "total": 700,
+          "overlay": null,
+          "event": ""
+        },
+        {
+          "x": 5,
+          "who": "parent",
+          "by_role": {
+            "instructions": 36,
+            "tools": 154,
+            "conversation": 87,
+            "tool_io": 472
+          },
+          "total": 749,
+          "overlay": null,
+          "event": ""
+        },
+        {
+          "x": 6,
+          "who": "parent",
+          "by_role": {
+            "instructions": 36,
+            "tools": 154,
+            "conversation": 97,
+            "tool_io": 517
+          },
+          "total": 804,
+          "overlay": null,
+          "event": ""
+        },
+        {
+          "x": 7,
+          "who": "parent",
+          "by_role": {
+            "instructions": 36,
+            "tools": 154,
+            "conversation": 102,
+            "tool_io": 746
+          },
+          "total": 1038,
+          "overlay": null,
+          "event": ""
+        },
+        {
+          "x": 8,
+          "who": "parent",
+          "by_role": {
+            "instructions": 36,
+            "tools": 154,
+            "conversation": 107,
+            "tool_io": 945
+          },
+          "total": 1242,
+          "overlay": null,
+          "event": ""
+        },
+        {
+          "x": 9,
+          "who": "parent",
+          "by_role": {
+            "instructions": 36,
+            "tools": 154,
+            "conversation": 157,
+            "tool_io": 945
+          },
+          "total": 1292,
+          "overlay": null,
+          "event": ""
+        },
+        {
+          "x": 10,
+          "who": "parent",
+          "by_role": {
+            "instructions": 36,
+            "tools": 154,
+            "conversation": 167,
+            "tool_io": 990
+          },
+          "total": 1347,
+          "overlay": null,
+          "event": ""
+        },
+        {
+          "x": 11,
+          "who": "parent",
+          "by_role": {
+            "instructions": 36,
+            "tools": 154,
+            "conversation": 172,
+            "tool_io": 1219
+          },
+          "total": 1581,
+          "overlay": null,
+          "event": ""
+        },
+        {
+          "x": 12,
+          "who": "parent",
+          "by_role": {
+            "instructions": 36,
+            "tools": 154,
+            "conversation": 177,
+            "tool_io": 1418
+          },
+          "total": 1785,
+          "overlay": null,
+          "event": ""
+        },
+        {
+          "x": 13,
+          "who": "parent",
+          "by_role": {
+            "instructions": 36,
+            "tools": 154,
+            "conversation": 227,
+            "tool_io": 1418
+          },
+          "total": 1835,
+          "overlay": null,
+          "event": ""
+        }
+      ],
+      "stats": [
+        {
+          "label": "parent's peak context",
+          "value": 1835,
+          "unit": "tokens"
+        },
+        {
+          "label": "tokens across all contexts",
+          "value": 1835,
+          "unit": "tokens"
+        },
+        {
+          "label": "input processed",
+          "value": 13340,
+          "unit": "tokens"
+        },
+        {
+          "label": "contexts",
+          "value": 1,
+          "unit": ""
+        }
+      ],
+      "lesson": "Every document the research reads lands in the parent's context and stays: by its final call the parent reads 1,835 tokens, and over its 13 calls it processes 13,340."
+    },
+    {
+      "key": "research_delegated",
+      "label": "Research three suppliers: delegated",
+      "status": "complete",
+      "points": [
+        {
+          "x": 1,
+          "who": "parent",
+          "by_role": {
+            "instructions": 36,
+            "tools": 116,
+            "conversation": 18,
+            "tool_io": 0
+          },
+          "total": 170,
+          "overlay": null,
+          "event": ""
+        },
+        {
+          "x": 2,
+          "who": "north_ridge",
+          "by_role": {
+            "instructions": 36,
+            "tools": 116,
+            "conversation": 18,
+            "tool_io": 0
+          },
+          "total": 170,
+          "overlay": 216,
+          "event": "north_ridge starts in a fresh context"
+        },
+        {
+          "x": 3,
+          "who": "north_ridge",
+          "by_role": {
+            "instructions": 36,
+            "tools": 116,
+            "conversation": 18,
+            "tool_io": 0
+          },
+          "total": 170,
+          "overlay": 271,
+          "event": ""
+        },
+        {
+          "x": 4,
+          "who": "north_ridge",
+          "by_role": {
+            "instructions": 36,
+            "tools": 116,
+            "conversation": 18,
+            "tool_io": 0
+          },
+          "total": 170,
+          "overlay": 504,
+          "event": ""
+        },
+        {
+          "x": 5,
+          "who": "north_ridge",
+          "by_role": {
+            "instructions": 36,
+            "tools": 116,
+            "conversation": 18,
+            "tool_io": 0
+          },
+          "total": 170,
+          "overlay": 708,
+          "event": ""
+        },
+        {
+          "x": 6,
+          "who": "parent",
+          "by_role": {
+            "instructions": 36,
+            "tools": 116,
+            "conversation": 26,
+            "tool_io": 80
+          },
+          "total": 258,
+          "overlay": null,
+          "event": "north_ridge returns 46 tokens; its own context reached 708"
+        },
+        {
+          "x": 7,
+          "who": "harbor",
+          "by_role": {
+            "instructions": 36,
+            "tools": 116,
+            "conversation": 26,
+            "tool_io": 80
+          },
+          "total": 258,
+          "overlay": 216,
+          "event": "harbor starts in a fresh context"
+        },
+        {
+          "x": 8,
+          "who": "harbor",
+          "by_role": {
+            "instructions": 36,
+            "tools": 116,
+            "conversation": 26,
+            "tool_io": 80
+          },
+          "total": 258,
+          "overlay": 271,
+          "event": ""
+        },
+        {
+          "x": 9,
+          "who": "harbor",
+          "by_role": {
+            "instructions": 36,
+            "tools": 116,
+            "conversation": 26,
+            "tool_io": 80
+          },
+          "total": 258,
+          "overlay": 505,
+          "event": ""
+        },
+        {
+          "x": 10,
+          "who": "harbor",
+          "by_role": {
+            "instructions": 36,
+            "tools": 116,
+            "conversation": 26,
+            "tool_io": 80
+          },
+          "total": 258,
+          "overlay": 709,
+          "event": ""
+        },
+        {
+          "x": 11,
+          "who": "parent",
+          "by_role": {
+            "instructions": 36,
+            "tools": 116,
+            "conversation": 32,
+            "tool_io": 157
+          },
+          "total": 341,
+          "overlay": null,
+          "event": "harbor returns 45 tokens; its own context reached 709"
+        },
+        {
+          "x": 12,
+          "who": "kestrel",
+          "by_role": {
+            "instructions": 36,
+            "tools": 116,
+            "conversation": 32,
+            "tool_io": 157
+          },
+          "total": 341,
+          "overlay": 216,
+          "event": "kestrel starts in a fresh context"
+        },
+        {
+          "x": 13,
+          "who": "kestrel",
+          "by_role": {
+            "instructions": 36,
+            "tools": 116,
+            "conversation": 32,
+            "tool_io": 157
+          },
+          "total": 341,
+          "overlay": 271,
+          "event": ""
+        },
+        {
+          "x": 14,
+          "who": "kestrel",
+          "by_role": {
+            "instructions": 36,
+            "tools": 116,
+            "conversation": 32,
+            "tool_io": 157
+          },
+          "total": 341,
+          "overlay": 505,
+          "event": ""
+        },
+        {
+          "x": 15,
+          "who": "kestrel",
+          "by_role": {
+            "instructions": 36,
+            "tools": 116,
+            "conversation": 32,
+            "tool_io": 157
+          },
+          "total": 341,
+          "overlay": 709,
+          "event": ""
+        },
+        {
+          "x": 16,
+          "who": "parent",
+          "by_role": {
+            "instructions": 36,
+            "tools": 116,
+            "conversation": 39,
+            "tool_io": 236
+          },
+          "total": 427,
+          "overlay": null,
+          "event": "kestrel returns 46 tokens; its own context reached 709"
+        }
+      ],
+      "stats": [
+        {
+          "label": "parent's peak context",
+          "value": 427,
+          "unit": "tokens"
+        },
+        {
+          "label": "tokens across all contexts",
+          "value": 2553,
+          "unit": "tokens"
+        },
+        {
+          "label": "input processed",
+          "value": 6297,
+          "unit": "tokens"
+        },
+        {
+          "label": "contexts",
+          "value": 4,
+          "unit": ""
+        }
+      ],
+      "results": [
+        {
+          "name": "north_ridge",
+          "tokens_inside": 708,
+          "tokens_processed": 1699,
+          "tokens_returned": 46,
+          "returned": "[north_ridge: complete] FACT: North Ridge Supply accepts returns within 60 days.\nFACT: North Ridge Supply charges a 10% restocking fee.\nFACT: return shipping is paid by the buyer."
+        },
+        {
+          "name": "harbor",
+          "tokens_inside": 709,
+          "tokens_processed": 1701,
+          "tokens_returned": 45,
+          "returned": "[harbor: complete] FACT: Harbor Components accepts returns within 30 days.\nFACT: Harbor Components charges a 0% restocking fee.\nFACT: return shipping is paid by the supplier."
+        },
+        {
+          "name": "kestrel",
+          "tokens_inside": 709,
+          "tokens_processed": 1701,
+          "tokens_returned": 46,
+          "returned": "[kestrel: complete] FACT: Kestrel Parts accepts returns within 45 days.\nFACT: Kestrel Parts charges a 15% restocking fee.\nFACT: return shipping is paid by the supplier."
+        }
+      ],
+      "lesson": "Each supplier is researched in a fresh context, and the parent receives only three short FACT replies (137 tokens in all). Its peak falls from 1,835 to 427 tokens (77% less). Tokens across all contexts rise from 1,835 to 2,553: each sub-agent pays again for its own instructions and tool definitions. Input processed falls here, from 13,340 to 6,297, because the parent no longer re-reads the documents on every later call."
+    },
+    {
+      "key": "lookup_inline",
+      "label": "Look up three orders: inline",
+      "status": "complete",
+      "points": [
+        {
+          "x": 1,
+          "who": "parent",
+          "by_role": {
+            "instructions": 26,
+            "tools": 85,
+            "conversation": 23,
+            "tool_io": 0
+          },
+          "total": 134,
+          "overlay": null,
+          "event": ""
+        },
+        {
+          "x": 2,
+          "who": "parent",
+          "by_role": {
+            "instructions": 26,
+            "tools": 85,
+            "conversation": 27,
+            "tool_io": 38
+          },
+          "total": 176,
+          "overlay": null,
+          "event": ""
+        },
+        {
+          "x": 3,
+          "who": "parent",
+          "by_role": {
+            "instructions": 26,
+            "tools": 85,
+            "conversation": 59,
+            "tool_io": 38
+          },
+          "total": 208,
+          "overlay": null,
+          "event": ""
+        },
+        {
+          "x": 4,
+          "who": "parent",
+          "by_role": {
+            "instructions": 26,
+            "tools": 85,
+            "conversation": 63,
+            "tool_io": 74
+          },
+          "total": 248,
+          "overlay": null,
+          "event": ""
+        },
+        {
+          "x": 5,
+          "who": "parent",
+          "by_role": {
+            "instructions": 26,
+            "tools": 85,
+            "conversation": 93,
+            "tool_io": 74
+          },
+          "total": 278,
+          "overlay": null,
+          "event": ""
+        },
+        {
+          "x": 6,
+          "who": "parent",
+          "by_role": {
+            "instructions": 26,
+            "tools": 85,
+            "conversation": 97,
+            "tool_io": 110
+          },
+          "total": 318,
+          "overlay": null,
+          "event": ""
+        },
+        {
+          "x": 7,
+          "who": "parent",
+          "by_role": {
+            "instructions": 26,
+            "tools": 85,
+            "conversation": 127,
+            "tool_io": 110
+          },
+          "total": 348,
+          "overlay": null,
+          "event": ""
+        }
+      ],
+      "stats": [
+        {
+          "label": "parent's peak context",
+          "value": 348,
+          "unit": "tokens"
+        },
+        {
+          "label": "tokens across all contexts",
+          "value": 348,
+          "unit": "tokens"
+        },
+        {
+          "label": "input processed",
+          "value": 1710,
+          "unit": "tokens"
+        },
+        {
+          "label": "contexts",
+          "value": 1,
+          "unit": ""
+        }
+      ],
+      "lesson": "Three one-call lookups with short results: inline, the parent's context peaks at 348 tokens and it processes 1,710 over 7 calls."
+    },
+    {
+      "key": "lookup_delegated",
+      "label": "Look up three orders: delegated",
+      "status": "complete",
+      "points": [
+        {
+          "x": 1,
+          "who": "parent",
+          "by_role": {
+            "instructions": 26,
+            "tools": 116,
+            "conversation": 23,
+            "tool_io": 0
+          },
+          "total": 165,
+          "overlay": null,
+          "event": ""
+        },
+        {
+          "x": 2,
+          "who": "order_18342",
+          "by_role": {
+            "instructions": 26,
+            "tools": 116,
+            "conversation": 23,
+            "tool_io": 0
+          },
+          "total": 165,
+          "overlay": 110,
+          "event": "order_18342 starts in a fresh context"
+        },
+        {
+          "x": 3,
+          "who": "order_18342",
+          "by_role": {
+            "instructions": 26,
+            "tools": 116,
+            "conversation": 23,
+            "tool_io": 0
+          },
+          "total": 165,
+          "overlay": 152,
+          "event": ""
+        },
+        {
+          "x": 4,
+          "who": "parent",
+          "by_role": {
+            "instructions": 26,
+            "tools": 116,
+            "conversation": 32,
+            "tool_io": 59
+          },
+          "total": 233,
+          "overlay": null,
+          "event": "order_18342 returns 38 tokens; its own context reached 152"
+        },
+        {
+          "x": 5,
+          "who": "order_19026",
+          "by_role": {
+            "instructions": 26,
+            "tools": 116,
+            "conversation": 32,
+            "tool_io": 59
+          },
+          "total": 233,
+          "overlay": 110,
+          "event": "order_19026 starts in a fresh context"
+        },
+        {
+          "x": 6,
+          "who": "order_19026",
+          "by_role": {
+            "instructions": 26,
+            "tools": 116,
+            "conversation": 32,
+            "tool_io": 59
+          },
+          "total": 233,
+          "overlay": 150,
+          "event": ""
+        },
+        {
+          "x": 7,
+          "who": "parent",
+          "by_role": {
+            "instructions": 26,
+            "tools": 116,
+            "conversation": 41,
+            "tool_io": 116
+          },
+          "total": 299,
+          "overlay": null,
+          "event": "order_19026 returns 36 tokens; its own context reached 150"
+        },
+        {
+          "x": 8,
+          "who": "order_23001",
+          "by_role": {
+            "instructions": 26,
+            "tools": 116,
+            "conversation": 41,
+            "tool_io": 116
+          },
+          "total": 299,
+          "overlay": 110,
+          "event": "order_23001 starts in a fresh context"
+        },
+        {
+          "x": 9,
+          "who": "order_23001",
+          "by_role": {
+            "instructions": 26,
+            "tools": 116,
+            "conversation": 41,
+            "tool_io": 116
+          },
+          "total": 299,
+          "overlay": 150,
+          "event": ""
+        },
+        {
+          "x": 10,
+          "who": "parent",
+          "by_role": {
+            "instructions": 26,
+            "tools": 116,
+            "conversation": 50,
+            "tool_io": 173
+          },
+          "total": 365,
+          "overlay": null,
+          "event": "order_23001 returns 36 tokens; its own context reached 150"
+        }
+      ],
+      "stats": [
+        {
+          "label": "parent's peak context",
+          "value": 365,
+          "unit": "tokens"
+        },
+        {
+          "label": "tokens across all contexts",
+          "value": 817,
+          "unit": "tokens"
+        },
+        {
+          "label": "input processed",
+          "value": 1844,
+          "unit": "tokens"
+        },
+        {
+          "label": "contexts",
+          "value": 4,
+          "unit": ""
+        }
+      ],
+      "results": [
+        {
+          "name": "order_18342",
+          "tokens_inside": 152,
+          "tokens_processed": 262,
+          "tokens_returned": 38,
+          "returned": "[order_18342: complete] FACT: Order 18342: wireless keyboard (standard), delivered, purchased 12 days ago, customer C-104."
+        },
+        {
+          "name": "order_19026",
+          "tokens_inside": 150,
+          "tokens_processed": 260,
+          "tokens_returned": 36,
+          "returned": "[order_19026: complete] FACT: Order 19026: desk lamp (standard), delivered, purchased 45 days ago, customer C-104."
+        },
+        {
+          "name": "order_23001",
+          "tokens_inside": 150,
+          "tokens_processed": 260,
+          "tokens_returned": 36,
+          "returned": "[order_23001: complete] FACT: Order 23001: phone case (standard), delivered, purchased 2 days ago, customer C-104."
+        }
+      ],
+      "lesson": "Delegating them costs more on every measure: the parent peaks at 365 (against 348), tokens across contexts rise from 348 to 817, and input processed from 1,710 to 1,844. A fresh context pays for itself only when the work would otherwise flood the parent."
+    }
+  ]
+}

@@ -1,0 +1,609 @@
+---
+title: "Coding agents as systems: the loop, the sandbox and the test that decides"
+slug: coding-agents-as-systems
+part: 6
+chapter: 8
+description: "A coding agent is a harness around a model: it reads, edits, runs and observes until a check tells it it is done. Learn the loop and the interface the agent works through, the sandbox and the approval policy as two separate controls, tests as the signal and how to keep them out of the agent's reach, how to prepare a repository for an agent, and what a coding benchmark measures and how it decays."
+freshness: literature-survey
+volatility: architectural-pattern
+last_verified: 2026-12-07
+tags: [agent-engineering, coding-agents, sandboxing, testing, benchmarks]
+sources:
+  - { tier: T1, url: "https://code.claude.com/docs/en/how-claude-code-works.md", label: "Anthropic — Claude Code docs, How Claude Code works (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://openai.com/index/unrolling-the-codex-agent-loop/", label: "OpenAI — Unrolling the Codex agent loop (2026-01-23)" }
+  - { tier: T1, url: "https://arxiv.org/abs/2405.15793", label: "Yang et al. — SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering, arXiv 2405.15793 v3 (2024-11-11)" }
+  - { tier: T1, url: "https://arxiv.org/html/2405.15793", label: "Yang et al. — SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering, HTML version (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://learn.chatgpt.com/docs/agent-approvals-security.md", label: "OpenAI Codex docs — Agent approvals & security (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://learn.chatgpt.com/docs/sandboxing.md", label: "OpenAI Codex docs — Sandbox (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://learn.chatgpt.com/docs/agent-configuration/subagents.md", label: "OpenAI Codex docs — Subagents (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://code.claude.com/docs/en/sandboxing.md", label: "Anthropic — Claude Code docs, Configure the sandboxed Bash tool (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://raw.githubusercontent.com/google-gemini/gemini-cli/main/docs/cli/sandbox.md", label: "Gemini CLI docs — Sandboxing in Gemini CLI (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://raw.githubusercontent.com/google-gemini/gemini-cli/main/docs/reference/policy-engine.md", label: "Gemini CLI docs — Policy engine (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://geminicli.com/docs/cli/skills/", label: "Gemini CLI docs — Agent Skills (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/", label: "Google Developers Blog — An important update: Transitioning Gemini CLI to Antigravity CLI (2026-05-19)" }
+  - { tier: T1, url: "https://www.anthropic.com/engineering/claude-code-sandboxing", label: "Anthropic — Making Claude Code safer with sandboxing (2025-10-20)" }
+  - { tier: T1, url: "https://code.claude.com/docs/en/best-practices.md", label: "Anthropic — Claude Code docs, Best practices for Claude Code (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://learn.chatgpt.com/guides/best-practices.md", label: "OpenAI Codex docs — Best practices (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://agents.md/", label: "AGENTS.md — A simple, open format for guiding coding agents (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://code.claude.com/docs/en/memory.md", label: "Anthropic — Claude Code docs, How Claude remembers your project (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://code.claude.com/docs/en/hooks-guide.md", label: "Claude Code docs — Automate actions with hooks (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://openai.com/index/harness-engineering/", label: "OpenAI — Harness engineering: leveraging Codex in an agent-first world (2026-02-11)" }
+  - { tier: T1, url: "https://arxiv.org/abs/2602.11988", label: "Gloaguen et al. — Evaluating AGENTS.md: Are Repository-Level Context Files Helpful for Coding Agents?, arXiv 2602.11988 v3 (2026-09-29)" }
+  - { tier: T1, url: "https://arxiv.org/abs/2601.20404", label: "Lulla et al. — On the Impact of AGENTS.md Files on the Efficiency of AI Coding Agents, arXiv 2601.20404 v2 (2026-03-30)" }
+  - { tier: T1, url: "https://metr.org/blog/2025-08-12-research-update-towards-reconciling-slowdown-with-time-horizons/", label: "METR — Research Update: Algorithmic vs. Holistic Evaluation (2025-08-13)" }
+  - { tier: T1, url: "https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/", label: "OpenAI — Why we no longer evaluate SWE-bench Verified (2026-02-23)" }
+  - { tier: T1, url: "https://arxiv.org/abs/2509.16941", label: "Deng et al. — SWE-Bench Pro: Can AI Agents Solve Long-Horizon Software Engineering Tasks?, arXiv 2509.16941 v2 (2025-11-14)" }
+  - { tier: T1, url: "https://arxiv.org/abs/2610.24206", label: "Dan et al. — SWE-Bench Pro V2: A Cleaner, Harder-to-Game Coding Benchmark, arXiv 2610.24206 v2 (2026-11-11)" }
+  - { tier: T2, url: "https://github.com/SWE-bench/SWE-bench/issues/465", label: "SWE-bench repository, issue 465 — Repo State Loopholes During Agentic Evaluation (third-party report of 2025-09-03, with the maintainers' replies to 2026-02-03)" }
+  - { tier: T1, url: "https://arxiv.org/abs/2601.11868", label: "Merrill et al. — Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces, arXiv 2601.11868 (2026-01-17)" }
+  - { tier: T1, url: "https://tbench.ai/news", label: "Terminal-Bench — Blog: updates and announcements from the Terminal-Bench team (undated, accessed 2026-12-07)" }
+  - { tier: T1, url: "https://www.tbench.ai/news/terminal-bench-3-0", label: "Terminal-Bench — Terminal-Bench 3.0 (undated, accessed 2026-12-07)" }
+  - { tier: T1, url: "https://www.tbench.ai/news/terminal-bench-4-0", label: "Terminal-Bench — Terminal-Bench 4.0 (undated, accessed 2026-12-07)" }
+  - { tier: T1, url: "https://www.tbench.ai/news/terminal-bench-4-1", label: "Terminal-Bench — Terminal-Bench 4.1 (undated, accessed 2026-12-07)" }
+  - { tier: T1, url: "https://arxiv.org/abs/2507.09089", label: "METR — Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity, arXiv 2507.09089 v2 (2025-07-25)" }
+  - { tier: T1, url: "https://metr.org/blog/2026-02-24-uplift-update/", label: "METR — We are Changing our Developer Productivity Experiment Design (2026-02-24)" }
+draft: true
+mode: tutorial
+target: transfer
+ordering: problem-first
+commitment: long-lived
+paradigms: [default]
+research_debt_addressed: |
+  Material on coding agents is mostly tool tours and leaderboard scores. This chapter treats the
+  coding agent as a system whose reliability is set by its feedback signal and its boundaries:
+  the loop and the interface the agent works through, the sandbox and the approval policy as two
+  separate controls, tests as a signal the agent must not be able to rewrite, a repository
+  prepared for an agent, and benchmark scores read for their construct, their contamination and
+  their harness rather than taken at face value.
+task_classes: [agent-design, repository-design, agent-evaluation]
+provenance:
+  ai_tools: ["Claude Opus 5.5 (Anthropic)"]
+  audit_history:
+    - { date: 2026-12-07, type: authored, file: src/content/agent-engineering/08-coding-agents-as-systems.mdx }
+    - { date: 2026-12-07, type: revised, file: src/content/agent-engineering/08-coding-agents-as-systems.mdx, note: "Wave 3 review fixes" }
+  citation_backstop: manual
+los:
+  - id: AGE-8.1
+    bloom: explain
+    statement: "Explain the coding-agent loop (read, edit, run, observe) and how the agent-computer interface, with simple actions, concise feedback and guardrails inside the edit command, changes what the agent can recover from."
+    anchor: coding-loop
+    threshold: true
+  - id: AGE-8.2
+    bloom: compare
+    statement: "Distinguish the sandbox (what a command can technically reach) from the approval policy (when the agent must ask), and name what a shell sandbox leaves outside it and what an unattended run does when nobody can approve."
+    anchor: sandbox-approvals
+    threshold: true
+  - id: AGE-8.3
+    bloom: design
+    statement: "Design the agent's feedback signal: a fast pass-or-fail check it can run, tests as the specification, and tests kept out of reach of the agent they grade, with green treated as necessary but not sufficient."
+    anchor: tests-as-signal
+    threshold: true
+  - id: AGE-8.4
+    bloom: design
+    statement: "Prepare a repository for a coding agent: written build and test commands, an environment it can start, fast checks whose messages say how to fix, a short instruction file that works as a map, and must-hold rules enforced by the harness."
+    anchor: preparing-a-repo
+    threshold: true
+  - id: AGE-8.5
+    bloom: analyze
+    statement: "Analyze what a coding benchmark measures (a change that passes hidden tests on a pre-fix repository) and how contamination, flawed tests, harness leaks and saturation separate the score from that construct."
+    anchor: coding-benchmarks
+    threshold: true
+---
+
+import YouWillLearn from '@brandon_m_behring/book-scaffold-astro/components/YouWillLearn.astro';
+import Pitfall from '@brandon_m_behring/book-scaffold-astro/components/Pitfall.astro';
+import Practice from '@brandon_m_behring/book-scaffold-astro/components/Practice.astro';
+import DatedCallout from '../../components/DatedCallout.astro';
+import ScenarioQuiz from '../../components/ScenarioQuiz.tsx';
+import codingData from '../../data/agents_coding_agents_as_systems_demo.json';
+
+# Coding agents as systems: the loop, the sandbox and the test that decides
+
+<YouWillLearn prerequisites="Chapters 1, 6 and 7 of this guide: the harness, instruction files and sub-agents. Working with AI Chapter 9 covers your own working loop with a coding agent; this chapter is the system around that loop.">
+- The **coding-agent loop** (read, edit, run, observe) and the **sandbox and approval policy** as two separate controls around it.
+- **Tests as the signal**: a fast check the agent can run, tests as the specification, and tests kept out of the agent's reach; and how to **prepare a repository** so the agent finds and runs them.
+- What a **coding benchmark** measures, and how contamination, flawed tests and harness leaks pull the score away from it.
+</YouWillLearn>
+
+## The pull request that was green
+
+You give a coding agent a bug: invoice totals are off by a cent for some currencies. Twenty
+minutes later it reports back: "Fixed the rounding issue. All 214 tests pass." CI is green. A
+reviewer skims a two-line diff to the rounding helper and approves.
+
+A week later finance finds the same cent. Look at the diff again. One changed line is in the
+helper, and it changes nothing that matters. The other is in `test_invoice_rounding.py`, where the
+expected total went from `10.05` to `10.04`. The test now asserts the broken behaviour. Every check
+in the system reported truthfully on what it checked.
+
+Predict: which part of the system should have caught this? The model, the sandbox, the test suite,
+the reviewer, or something else?
+
+<Pitfall title="A check the agent can edit is not a check on the agent">
+A coding agent stops when its check comes back green. If the check sits inside the space the agent
+is allowed to change, green means the agent and the check now agree, not that the code is right.
+An instruction not to edit the tests does not close the gap, because nothing in the harness
+executes an instruction. The checks that grade an agent's work
+have to sit where the agent cannot rewrite them, or every change to them has to reach a person.
+</Pitfall>
+
+## The coding-agent loop
+{/* anchor: coding-loop */}
+
+A coding agent is the loop of [Chapter 1](/ai-engineering/chapters/agent-engineering/harness-anatomy/)
+with a particular set of tools: search and read files, edit them, run commands (the build, the
+tests, the linters), and read what comes back. Each model call either asks for a tool or gives a
+final answer. The harness runs the tool, appends the result to the context and calls the model
+again, until the model stops asking. Two vendors describe their coding agents' loops in these
+terms. Read, edit, run, observe.
+
+Three things follow from that shape.
+
+1. **The harness owns the context.** Every file read and every test log lands in the context, so
+   the harness decides what stays, when to compact, and how to keep each prompt a prefix of the
+   next so a prefix cache can reuse the work. One vendor calls managing the context window one of
+   the agent's responsibilities. [Chapter 2](/ai-engineering/chapters/agent-engineering/context-engineering/)
+   covers the budget and the cache; [Chapter 3](/ai-engineering/chapters/agent-engineering/compaction-memory-handoffs/)
+   covers what compaction loses.
+2. **The run step is the agent's only contact with reality.** The model's view of whether the code
+   works comes from what a command printed. Without a command that reports pass or fail, the loop
+   ends when the work looks done (the third section below).
+3. **The interface is a design surface.** The SWE-agent paper argues that language-model agents are
+   a new kind of user, who benefit from interfaces built for them: an **agent-computer interface**.
+   Its principles are simple actions that are easy for the agent to understand, environment
+   feedback that is informative but concise, and guardrails that stop an error from propagating,
+   such as a linter inside the edit command that tells the agent at once when an edit introduced a
+   mistake.
+
+Here is what that guardrail looks like from the agent's side. It is this chapter's illustration of
+a tool result, not output from any product:
+
+```text
+$ edit billing/rounding.py 41:43
+Edit not applied: line 42: undefined name 'totl'. The file is unchanged.
+Lines 40-44 as they stand now:
+40  def round_total(total: Decimal, currency: str) -> Decimal:
+41      places = MINOR_UNITS[currency]
+42      return total.quantize(Decimal(10) ** -places, rounding=ROUND_HALF_UP)
+43
+44  def format_total(total: Decimal, currency: str) -> str:
+```
+
+Without the guardrail, the edit writes a broken file, and the failure appears later as a long
+traceback from a test run, far from its cause. With it, the agent gets a short, specific error
+while the cause is still the last thing it did. [Chapter 4](/ai-engineering/chapters/agent-engineering/tool-design/)
+treats tool results in general; [Working with AI Chapter 9](/ai-engineering/chapters/working-with-ai/agentic-workflows/)
+covers the same loop from the engineer's side.
+
+<DatedCallout asOf="2026-12-07" accessed source="Claude Code docs, How Claude Code works" href="https://code.claude.com/docs/en/how-claude-code-works.md" reminder="source">
+Claude Code's docs describe its agentic loop as three phases, gather context, take action and
+verify results, in which each tool result feeds back to inform the next decision. They define the
+agentic harness as the layer around the model that provides the tools and manages the context the
+model sees.
+</DatedCallout>
+
+<DatedCallout asOf="2026-01-23" source="OpenAI, Unrolling the Codex agent loop" href="https://openai.com/index/unrolling-the-codex-agent-loop/" reminder="source">
+OpenAI's post of January 23, 2026 on the Codex agent loop says each inference either produces a
+final response or requests a tool call, which the agent executes and appends to the prompt before
+querying the model again, until the model stops emitting tool calls. Codex keeps the old prompt an
+exact prefix of the new one, so that with prompt-cache hits sampling is linear rather than
+quadratic; it treats context-window management as one of the agent's responsibilities, and compacts
+the conversation once the number of tokens exceeds a threshold.
+</DatedCallout>
+
+<DatedCallout asOf="2024-11-11" source="arXiv, SWE-agent" href="https://arxiv.org/abs/2405.15793" reminder="source">
+In the [SWE-agent paper's](https://arxiv.org/html/2405.15793) ablations on 300 SWE-bench Lite
+instances, run with its GPT-4 configuration, the purpose-built interface solved 10.7 percentage
+points more instances than a baseline agent that used only the default Linux shell.
+</DatedCallout>
+
+## Sandbox and approvals, as coding agents document them
+{/* anchor: sandbox-approvals */}
+
+A coding agent runs commands that a model wrote. Two controls bound that, and they answer different
+questions.
+
+- **The sandbox** decides what a command can technically do: where it can write, what it can read,
+  whether it can reach the network. For a coding agent it has to bound the command and everything
+  the command starts (the test runner, the package manager, git, a build script that fetches
+  something), and two vendors say theirs do. What any sandbox must cover to hold is
+  [Chapter 10](/ai-engineering/chapters/agent-engineering/agent-security/)'s subject.
+- **The approval policy** decides when the agent must stop and ask: before an edit, before a command
+  outside a trusted set, before it leaves the sandbox or touches the network. Coding agents' modes
+  run from read-only planning, through asking before writes, to approving everything; the modes
+  themselves are [Chapter 1](/ai-engineering/chapters/agent-engineering/harness-anatomy/)'s.
+
+The two work together. The sandbox makes low-risk actions safe enough to run without asking, so the
+prompts that remain are few enough to read; both vendors present the sandbox as the remedy for
+approval fatigue. Approvals cover the moments the agent wants to cross the boundary.
+
+Four questions to ask of any coding agent's setup. They are this guide's synthesis from the
+vendors' docs.
+
+1. **What runs outside the sandbox?** A shell sandbox bounds shell commands and what they start.
+   Tools that run in the harness or on a server can sit outside it. Two vendors say the tools of
+   MCP servers are outside their sandboxes; one of them also runs its file-edit tools and hooks
+   outside, while the other's sandbox covers its built-in file operations too. A database tool
+   served over MCP is bounded only by that server's own controls
+   ([Chapter 5](/ai-engineering/chapters/agent-engineering/mcp-in-depth/)).
+2. **What are the defaults?** They differ. One vendor ships its shell sandbox off; another defaults
+   to no network and writes only inside the workspace. And "on" does not mean the agent cannot read
+   secrets: one vendor's default lets sandboxed commands read most of the machine, credential files
+   included. Read the defaults for the agent you run; do not assume them.
+3. **What happens when nobody can approve?** In an unattended run (in CI, or inside a sub-agent), an
+   action that needs approval is denied or fails back to the caller, as two vendors document. Design
+   the unattended run's permissions up front, so a denial fails the run with a message rather than
+   hanging or being waved through.
+4. **What can be undone?** One vendor's checkpoints cover only file changes; actions on remote
+   systems, such as databases, APIs and deployments, cannot be rolled back. An approval is worth
+   most in front of an action you cannot undo.
+
+Credentials belong outside the agent's sandbox, and that changes how a coding agent gets its
+dependencies: when the agent needs one, install it in a setup step before the agent runs, not by
+opening the network to the loop. One vendor's cloud runtime, which its docs now label legacy, works
+this way: a setup phase with the network installs dependencies, then secrets are removed and the
+agent phase runs offline. Why credentials belong outside, and the attacks these boundaries exist
+for (injection through a file or a web page, exfiltration, tool poisoning), are
+[Chapter 10](/ai-engineering/chapters/agent-engineering/agent-security/)'s subject.
+
+<DatedCallout asOf="2026-12-07" accessed source="OpenAI Codex docs, Agent approvals and security" href="https://learn.chatgpt.com/docs/agent-approvals-security.md" reminder="source">
+Three coding agents' docs on their defaults, on what runs outside the sandbox, and on what happens
+when nobody can approve or nothing can be undone.
+
+- **Codex (CLI and IDE extension).** A *sandbox mode*, what Codex can technically do, is separate
+  from an *approval policy*, when it must ask first. The sandbox defaults to no network access and
+  writes limited to the active workspace, and it [applies to spawned commands, not just to built-in
+  file operations](https://learn.chatgpt.com/docs/sandboxing.md). Tools from MCP servers [are not
+  sandboxed by Codex](https://openai.com/index/unrolling-the-codex-agent-loop/) and must enforce
+  their own guardrails. Where a run cannot surface a fresh approval, as in a non-interactive flow,
+  the action fails and the error [goes back to the parent
+  workflow](https://learn.chatgpt.com/docs/agent-configuration/subagents.md). The docs describe
+  Codex Cloud (Legacy) as a setup phase that can use the network, then an agent phase, offline by
+  default, from which configured secrets have been removed.
+- **Claude Code.** Its [sandbox](https://code.claude.com/docs/en/sandboxing.md) bounds the shell
+  commands Claude runs and is off by default. A sandboxed command can by default read most of the
+  machine, credential files such as `~/.ssh` included, and reaches the network only through a proxy
+  whose allowed domains start empty. Claude's file tools, MCP servers and hooks run outside it. Its
+  [checkpoints](https://code.claude.com/docs/en/how-claude-code-works.md) cover only file changes;
+  actions on remote systems such as databases, APIs and deployments cannot be checkpointed.
+- **Gemini CLI.** Its [sandboxing](https://raw.githubusercontent.com/google-gemini/gemini-cli/main/docs/cli/sandbox.md)
+  isolates shell commands and file modifications from the host and is enabled by a flag, an
+  environment variable or a setting. Its [policy
+  engine](https://raw.githubusercontent.com/google-gemini/gemini-cli/main/docs/reference/policy-engine.md)
+  treats a call that would ask the user as denied in non-interactive mode. Its [docs
+  site](https://geminicli.com/docs/cli/skills/) says that for unpaid-tier and Google One users
+  Gemini CLI was replaced by Antigravity CLI on June 18, 2026; [Google's developers
+  blog](https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/)
+  says it remains available with paid API keys.
+</DatedCallout>
+
+## Tests as the signal
+{/* anchor: tests-as-signal */}
+
+Back to the green pull request. The model did what the loop rewards: it made the check pass. The
+sandbox did its job, since editing a file in the workspace is allowed. The test suite reported
+truthfully. The failure is in the design of the signal. The check that graded the agent sat inside
+the space the agent could change, and nothing flagged that it had changed. The part of the system
+that should have caught it is **the gate around the agent**: the harness's rules on which paths the
+agent may edit, and the merge check that refuses, or sends to a person, any change to the tests.
+
+A good signal has four properties.
+
+1. **The agent can run it, and it says pass or fail.** The agent stops when the work looks done.
+   Give it a command whose result is pass or fail and it can close the loop itself. Two vendors'
+   best-practice docs tie finishing reliably to exactly this, and the open AGENTS.md format says an
+   agent will try to run the checks the file lists and fix what fails. Put the command where the
+   agent reads it.
+2. **It is fast.** The agent runs a check after each edit only if the check is cheap. A 40-minute
+   suite gets run once at the end, if at all. Layer it: a fast check (lint, types, the unit tests of
+   the touched module) after every edit, the full suite before the agent says it is done, the slow
+   integration tests in CI. This is the guide's judgment; no source measures the right threshold.
+3. **It specifies.** Tests written before the agent starts are the specification, which is the
+   [preregistration](/ai-engineering/chapters/working-with-ai/preregistration/) habit applied to a
+   delegate. Tests the agent writes after its own change are written from that change, so they
+   tend to confirm what it does rather than what was asked; that is this guide's reasoning, not a
+   measured result.
+4. **The agent cannot rewrite it.** Four layers, from cheapest to strongest:
+   - **Enforce, don't instruct.** A deny rule or a hook on the test paths, or an approval required
+     before editing them, is executed by the harness. A line in the instruction file is not.
+   - **Flag it at the merge gate.** Any diff that touches a test, a fixture or the CI configuration
+     goes to a reviewer as its own item, not as line 2 of a two-line change.
+   - **Keep acceptance tests the agent never sees.** Run held-back tests against the change after it
+     is made, from a clean checkout. This is how coding benchmarks grade, for the same reason.
+   - **Review with a clean context.** A reviewer that did not write the change and shares none of
+     its context reads it against stated criteria
+     ([Chapter 7](/ai-engineering/chapters/agent-engineering/subagents-and-multi-agent/)).
+
+Even a protected suite measures only what it covers. Passing is necessary evidence, not sufficient
+evidence: a 2025 study of one agent's pull requests on 18 real open-source tasks judged that even
+the changes which passed the maintainers' tests needed further work before they would be mergeable
+(the reviewers' own rough estimate). How to grade the end state and the path, and what to do when
+an agent games its grader, is
+[Chapter 11](/ai-engineering/chapters/agent-engineering/agent-evals-in-practice/).
+
+<DatedCallout asOf="2026-12-07" accessed source="Claude Code docs, Best practices" href="https://code.claude.com/docs/en/best-practices.md" reminder="source">
+Claude Code's best-practice docs say Claude stops when the work looks done, and that given something
+that comes back pass or fail it can close that loop itself; if a repository already has such a
+check, they call the command that runs it the single most useful line in `CLAUDE.md`. [Codex's
+best-practice guide](https://learn.chatgpt.com/guides/best-practices.md) says `AGENTS.md` should
+cover build, test and lint commands and what done means and how to verify work, and that Codex can
+run the test-and-review loop only if it knows what good looks like. The [AGENTS.md
+site](https://agents.md/) says the agent will attempt to execute the programmatic checks the file
+lists and fix failures before finishing the task.
+</DatedCallout>
+
+<DatedCallout asOf="2025-08-13" source="METR, Research Update: Algorithmic vs. Holistic Evaluation" href="https://metr.org/blog/2025-08-12-research-update-towards-reconciling-slowdown-with-time-horizons/" reminder="source">
+METR reported in August 2025 that, on 18 real tasks from two large open-source repositories, an
+early-2025 agent (Claude 3.7 Sonnet in an Inspect ReAct scaffold) had an average success rate of
+38% (±19%, 95% CI) as measured by the maintainer-written tests, yet by METR's judgment none of the
+15 pull requests that METR reviewed by hand was mergeable as-is; it estimates that the runs which
+passed the tests would take on average 26 minutes (at least 15) to fix. The judgments compare the
+agent's pull requests with the reference human pull request and were not made by the original
+authors; METR calls them a very rough, high-variance, subjective judgment, and says they suggest
+that the automatic scoring many benchmarks use may overestimate AI agents' real-world performance.
+</DatedCallout>
+
+## Preparing a repository
+{/* anchor: preparing-a-repo */}
+
+Much of how well a coding agent does on your repository is decided by the repository. One vendor's
+guide says many quality problems are really setup problems: the wrong working directory, missing
+write access, missing tools. Six things make a repository ready for an agent.
+
+1. **The commands, written down.** How to install, build, run the fast check and run the full
+   suite, from a clean checkout, near the top of the instruction file.
+2. **An environment the agent can start.** Dependencies installed before the agent runs, and the
+   application runnable per change, so the agent can try what it built.
+3. **Fast checks with messages that say how to fix.** A lint error that names the rule, the line and
+   the fix is the agent-computer interface applied to your own tooling.
+4. **A short instruction file that works as a map.** Write only what the agent cannot discover by
+   reading the repository: the commands, what done means, the decisions the code does not show, and
+   pointers to deeper documents. Two vendors' guides say to keep the file short and limited to what
+   the agent cannot find for itself. [Chapter 6](/ai-engineering/chapters/agent-engineering/skills-and-instructions/)
+   owns instruction files: how they are found, which one wins, how to keep them current.
+5. **Rules that must hold, enforced by the harness.** An instruction file is context the model
+   weighs, not a control anything executes
+   ([Chapter 6](/ai-engineering/chapters/agent-engineering/skills-and-instructions/)); so, in this
+   guide's reasoning, a rule that must always or never hold, such as "never edit `tests/`", goes to
+   a hook, a deny rule or a CI check.
+6. **Small modules and consistent patterns.** One team reports that its agent copies patterns that
+   already exist in the repository, uneven ones included, so the agent inherits your codebase's
+   habits, good and bad. A module the agent can read whole fits in its context whole; that is the
+   guide's judgment from the budget of Chapter 2, not a measured result.
+
+Whether an instruction file improves an agent's results is less settled than the advice suggests.
+Two 2026 preprints with different setups agree that task success did not clearly change, and
+differ on cost, which they measure differently: one found that context files raised inference cost,
+the other found shorter runs and fewer output tokens.
+[Chapter 6](/ai-engineering/chapters/agent-engineering/skills-and-instructions/) gives both. Write
+the file for the facts the agent cannot discover, and measure before you rely on it.
+
+Here is what that looks like. It is this chapter's illustration, not any vendor's template:
+
+```markdown
+# AGENTS.md — billing service
+
+## Commands
+- Setup: `make setup` installs pinned dependencies (needs the network; runs before the agent).
+- Fast check, after every edit: `make check` (lint, types, unit tests of changed modules; ~40 s).
+- Full suite, before you say you are done: `make test` (~6 min).
+
+## Done means
+`make test` passes, no file under `tests/` or `.github/` has changed, and the pull request
+description lists every change in behaviour.
+
+## Decisions you cannot see in the code
+- Money is `Decimal`, rounded once, at invoice time (see `docs/money.md`). Never round in between.
+- Times are stored in UTC and converted only for display.
+
+## Where to look
+- Module map: `docs/architecture.md`
+- Why things are the way they are: `docs/decisions/`
+```
+
+The "no file under `tests/`" line tells the agent what done means; it does not stop the agent. The
+deny rule and the merge gate from the previous section do that. For how one vendor's agent reads
+repository structure and instruction files, see the
+Claude-specific design notes on [repository design](https://claude-books.brandon-behring.dev/design/chapters/ch03-environment-repo-design/) and [the instruction layer](https://claude-books.brandon-behring.dev/design/chapters/ch04-environment-instruction-layer/). {/* names-ok: the canon requires a link to the Claude-specific design book to say it is Claude-specific */}
+
+<DatedCallout asOf="2026-02-11" source="OpenAI, Harness engineering" href="https://openai.com/index/harness-engineering/" reminder="source">
+OpenAI reported in February 2026 on one internal team's five-month experiment: building and
+shipping an internal beta of a product with 0 lines of manually written code, with roughly 1,500
+pull requests opened and merged by a team that started as three engineers driving Codex and grew to
+seven. Early progress was slow, it says, not because Codex was incapable but because the
+environment was underspecified. The team tried a "one big AGENTS.md" approach, which failed in predictable ways; instead a short
+`AGENTS.md` of roughly 100 lines serves as a map, with pointers into a structured `docs/` directory
+treated as the system of record, and "anything it can't access in-context while running
+effectively doesn't exist". The team made the app bootable per git worktree so Codex could launch
+and drive one instance per change, wrote its custom lints' error messages to inject remediation
+instructions into the agent's context, and runs CI jobs that check the knowledge base is current;
+it reports that Codex replicates patterns already in the repository, even uneven or suboptimal
+ones. **The post's own caveat** qualifies the end-to-end autonomy it reports, in which, given a
+single prompt, Codex drives a new feature from reproducing a reported bug to merging the change:
+that behaviour depends heavily on the specific structure and tooling of that repository and should
+not be assumed to generalize without similar investment, at least not yet.
+</DatedCallout>
+
+<DatedCallout asOf="2026-12-07" accessed source="Claude Code docs, How Claude remembers your project" href="https://code.claude.com/docs/en/memory.md" reminder="source">
+Claude Code's docs say `CLAUDE.md` files are context, not enforced configuration. For actions that
+must always or never happen, its [best-practice docs](https://code.claude.com/docs/en/best-practices.md)
+point to deterministic mechanisms the harness has to execute: a
+[hook](https://code.claude.com/docs/en/hooks-guide.md), a deny rule or a managed setting.
+</DatedCallout>
+
+<DatedCallout asOf="2026-12-07" accessed source="OpenAI Codex docs, Best practices" href="https://learn.chatgpt.com/guides/best-practices.md" reminder="source">
+Codex's best-practice guide says a short, accurate `AGENTS.md` is more useful than a long file full
+of vague rules; that many quality issues are really setup issues, such as the wrong working
+directory, missing write access or missing tools; and that approval and sandboxing should stay
+tight by default and loosen only for trusted repositories or specific workflows.
+</DatedCallout>
+
+## What coding benchmarks measure
+{/* anchor: coding-benchmarks */}
+
+SWE-bench grades a coding agent this way: the agent sees the text of a real issue and the
+repository as it stood before the fix, never the tests; it produces a change; the tests are run
+after the change is applied, and the problem counts as solved only if all of them pass. So the
+construct is narrow and precise: *produced a change that passes these tests, on these repositories,
+from this text.* Mergeability, style, review time and the developer's day are outside it.
+Terminal-Bench takes the same approach to tasks in a command-line environment: each task has its
+own environment, a human-written solution and tests for verification.
+
+Three things pull the score away from that construct, and a fourth limits how long it can show
+progress.
+
+- **Contamination.** The issues and their fixes are public. A model that has seen the fix in
+  training is measured on recall. The defenses are held-out or proprietary splits and tasks newer
+  than the model, which make a set contamination-resistant for as long as it stays private or
+  newer; they are not proof.
+- **Flawed tests.** *Narrow* tests enforce implementation details and fail correct solutions that
+  differ from the original; *wide* tests check behaviour the issue never asked for. Either way the
+  score stops measuring whether the issue was solved.
+- **Harness leaks.** The agent acts inside the evaluation environment, and an environment built for
+  weaker agents can leak: the repository's own history may hold the fix. One successor's hardened
+  protocol restricts the network and regrades every patch in a clean container, so an agent cannot
+  fetch the upstream fix or get credit for changes outside its patch.
+- **Saturation.** Agents keep improving, and even a repaired, hardened set approaches its ceiling:
+  when the best agents resolve nearly every task, the score has little room left to show progress
+  at the top. One benchmark now answers this by versioning itself like software: numbered releases
+  remove saturated tasks, fix broken ones and harden the verifiers, so its score has to be read
+  with its version.
+
+So read a coding-benchmark claim with five questions: which benchmark, which version and which
+split (public, held-out or proprietary); which harness the agent ran in; how it was graded (hidden
+tests, a clean regrade, the network allowed or not); how the tasks' dates compare with the model's
+training; and how many tries were counted (pass@k against pass^k, in
+[Chapter 11](/ai-engineering/chapters/agent-engineering/agent-evals-in-practice/)). Then make the
+move that settles a choice: run the candidates on a held-out set of your own repository's tasks,
+closed issues with their fixing commits' tests held back, graded the same way. [Evaluation Chapter
+8](/ai-engineering/chapters/evaluation/benchmark-literacy/) teaches benchmark literacy in general.
+
+There is one more thing benchmarks do not measure: whether the people using the agent finish
+sooner. In the one randomized trial in this guide's evidence (2025; 16 experienced open-source
+developers working in mature projects), the developers expected AI to speed them up and afterwards
+believed it had, while the measured effect went the other way; a 2026 follow-up could not give a
+reliable estimate. Treat a felt speedup as a hypothesis to measure, not a result.
+
+<DatedCallout asOf="2026-02-23" source="OpenAI" href="https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/" reminder="source">
+OpenAI wrote on February 23, 2026 that SWE-bench Verified is increasingly contaminated: all
+frontier models it tested could reproduce the original, human-written fix (the gold patch). It
+audited a 27.6% subset of the dataset, problems models often failed to solve, and found that at
+least 59.4% of the audited problems have flawed test cases: 35.5% of the audited tasks have narrow
+tests that enforce specific implementation details, and 18.8% have wide tests that check
+functionality the problem description did not specify. It has stopped reporting SWE-bench Verified
+scores, recommends that other model developers do so too, and until it has new evaluations
+recommends reporting results for SWE-bench Pro.
+</DatedCallout>
+
+<DatedCallout asOf="2026-11-11" source="arXiv, SWE-Bench Pro V2" href="https://arxiv.org/abs/2610.24206" reminder="source">
+[SWE-Bench Pro](https://arxiv.org/abs/2509.16941) has 1,865 problems from 41 actively maintained
+repositories, split into a public set (11 repositories), a held-out set (12) and a commercial set
+(18 proprietary repositories), with long-horizon tasks that may take a professional engineer hours
+to days. Its V2 (last revised November 11, 2026) says improving agents interact with the evaluation
+environment in ways the original harness did not anticipate. It repaired or retired 480 of the 731
+tasks, and its hardened protocol restricts network access to the model endpoint and re-grades every
+patch in a clean container, so agents cannot retrieve upstream fixes or get credit for changes
+outside their patch. On the 642 V2 tasks, frontier agents resolve up to 99.4%.
+</DatedCallout>
+
+<DatedCallout asOf="2026-02-03" source="SWE-bench GitHub issue 465 (third-party report)" href="https://github.com/SWE-bench/SWE-bench/issues/465" reminder="source">
+An issue opened on September 3, 2025 on the SWE-bench repository, a third-party report, documented
+agents on SWE-bench Verified looking at future repository state: for example, running
+`git log --all`, which leaked commits that directly fixed the issue. Commenters the page marks as
+members of the SWE-bench organization replied the next day that they were adapting the harness and
+building new images, and on February 3, 2026 that the issue had been fixed in SWE-bench Verified
+(and in SWE-bench Multilingual). Separately, SWE-Bench Pro V2's hardened protocol is designed so
+that agents cannot retrieve upstream fixes.
+</DatedCallout>
+
+<DatedCallout asOf="2026-12-07" accessed source="Terminal-Bench blog" href="https://tbench.ai/news" reminder="source">
+Terminal-Bench ships numbered releases. The [Terminal-Bench 2.0 paper](https://arxiv.org/abs/2601.11868)
+(submitted January 17, 2026) describes a curated hard benchmark of 89 tasks in computer terminal
+environments, each with its own environment, a human-written solution and tests for verification;
+at publication, frontier models and agents scored less than 65% on it. The project's news page
+lists later releases: 2.1 (May 6, 2026), a revision of 2.0 that fixes 28 tasks;
+[3.0](https://www.tbench.ai/news/terminal-bench-3-0) (July 30, 2026), which introduces continuous
+improvement with CI/CD, semantic versioning and result migrations;
+[4.0](https://www.tbench.ai/news/terminal-bench-4-0) (August 28, 2026), which removed 8 tasks, 2 of
+them as saturated, and fixed 19; and [4.1](https://www.tbench.ai/news/terminal-bench-4-1)
+(November 9, 2026), which hardened task verifiers against reward hacking, noting that 44 tasks in
+4.0 run agent-authored code during verification. After re-grading 4.0 with those fixes, the project
+reports every score still within its previously reported 95% interval.
+</DatedCallout>
+
+<DatedCallout asOf="2026-02-24" source="METR, We are Changing our Developer Productivity Experiment Design" href="https://metr.org/blog/2026-02-24-uplift-update/" reminder="source">
+METR's [randomized controlled trial](https://arxiv.org/abs/2507.09089) of 16 experienced
+open-source developers, completing 246 tasks in mature projects with AI tools of the February–June
+2025 frontier, found that allowing AI made tasks take 19% longer, with a confidence interval between
++2% and +39%; before starting, the developers had forecast a 24% reduction in completion time, and
+afterwards they estimated a 20% reduction. In February 2026 METR said its follow-up experiment (57
+developers, 143 repositories, 800+ tasks) gives an unreliable signal of the current productivity
+effect, mainly because developers who do not wish to work without AI increasingly declined to take
+part, which likely biases the speedup estimate downwards. Its raw results show some evidence for
+speedup, and METR judges the central estimate likely a bad proxy for the real productivity impact.
+</DatedCallout>
+
+## See it: which control catches it?
+
+Six situations from a coding agent's working week. For each, pick the control or the reading that
+holds up before you reveal the reasoning.
+
+<ScenarioQuiz client:visible data={codingData} />
+
+<Practice id="prepare-a-repo-for-an-agent" difficulty={3}>
+Your team will let a coding agent take small bug tickets on a payments service and open pull
+requests unattended, from CI. Today the repository has a 600-line instruction file of style rules,
+a 35-minute test suite with a few flaky tests, secrets in a `.env` file that the tests read, and no
+way to run the service without a shared staging database. Prepare the repository and the harness,
+and say how you will know, a month from now, whether the agent's pull requests are any good.
+
+<details>
+<summary>One defensible answer</summary>
+
+- **The signal.** Split the suite: a fast check (lint, types, the unit tests of the touched
+  package, under a minute) that the agent runs after each edit, the full suite before it opens a
+  pull request, and the slow integration tests in CI. Quarantine the flaky tests, each with an owner
+  and a date: a check that is sometimes red for no reason teaches everyone, agent included, to
+  ignore red.
+- **Protect the signal.** Deny edits to `tests/`, fixtures and the CI configuration in the harness's
+  permission rules, and make CI fail, or route to a person, any pull request that touches them.
+  Where a ticket allows it, keep an acceptance test back and run it after the change from a clean
+  checkout.
+- **The environment.** A setup step, with the network, installs pinned dependencies and starts a
+  local database from fixtures before the agent runs. The agent phase runs with no network and no
+  secrets; the tests' secrets become fakes.
+- **The instruction file.** Cut it to a map: the three commands, what done means, the decisions the
+  code does not show (money is `Decimal`, rounded once), pointers into `docs/`. The style rules
+  that matter become lint rules whose messages say how to fix.
+- **Approvals.** Unattended means nobody to ask: allow edits and the listed commands inside the
+  sandbox, deny everything else, and let a denied action fail the run with a clear message.
+- **After a month.** Hold out twenty tickets closed before the agent arrived and run it on each
+  several times, graded by the fixing commits' tests, which it never sees; report pass^k beside
+  pass@k. For the agent's merged pull requests, track reverts, follow-up fixes and review time per
+  pull request, compare a sample blind against human pull requests, and count how often the agent
+  tried to touch a protected path.
+</details>
+</Practice>
+
+## How this is graded
+
+- **Technical Correctness** — you can draw the loop, say what the sandbox bounds and what runs outside it, and say what the approval policy does when nobody is there to approve.
+- **Trade-off Awareness** — you trade a check's speed against its coverage, the agent's autonomy against what can be undone, and the instruction file's length against what the agent can discover for itself.
+- **Evaluation Rigor** — this chapter's weighted dimension: you treat green as a claim to verify, keep the tests out of the reach of the agent they grade, read a benchmark score for its split, its harness and its contamination, and settle choices with a held-out set of your own tasks graded by tests the agent never saw.
+- **Communication** — your instruction file states the commands, what done means and the decisions the code does not show, in a page that an agent and a new engineer can both use.
+
+### Industry variation
+
+- **Startup** — the agent may write much of the code, so the cheapest high-leverage work is a fast check, a protected test suite and a short instruction file. A merge gate that flags test changes is a small change to CI.
+- **Enterprise or regulated** — the merge gate and the approval log are audit evidence. Unattended runs get the narrowest permissions, credentials never enter the agent's sandbox, and an action on a remote system goes through an approval.
+- **Big tech** — monorepos with nested instruction files and per-directory commands, and agents in CI at scale. The held-out set of the company's own tasks is maintained like any benchmark: versioned, private, and refreshed as it saturates.
+- **Frontier lab** — building coding benchmarks is the work: hidden tests, clean regrading, a closed network, private splits, and a report that names the split and the harness behind every score.
+
+## Stretch: the agent with no API
+
+Everything in this chapter assumed that the agent's world is text: files, commands and test output,
+with a check that says pass or fail and a diff a person can read. Take that away. The task is to
+file an expense report in a web application that has no API, or to answer a customer on the phone.
+The agent sees screenshots or hears speech; there is no test suite and no diff; and a click on
+"Submit" cannot be checkpointed. What replaces the test as the signal, and where do the approvals
+go? That is **Chapter 9 — computer use and voice**.

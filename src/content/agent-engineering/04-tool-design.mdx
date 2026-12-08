@@ -1,0 +1,686 @@
+---
+title: "Tool design: the interface the model reads"
+slug: tool-design
+part: 6
+chapter: 4
+description: "A model knows a tool only by its name, description and schema, and pays for every definition and every result in context. Write definitions that say what, when and when not; shape a few tools to the agent's tasks instead of wrapping every endpoint; bound results and say how to get more; return errors as results the model can act on; and know when to defer definitions behind a search or let the agent write code that calls tools."
+freshness: literature-survey
+volatility: architectural-pattern
+last_verified: 2026-12-07
+tags: [agent-engineering, tools, tool-design, tool-search, context-budget]
+sources:
+  - { tier: T1, url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools.md", label: "Anthropic — Define tools (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://developers.openai.com/api/docs/guides/function-calling.md", label: "OpenAI — Function calling (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://aistudio.google.com/docs/function-calling", label: "Google — Function calling with the Gemini API (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://www.anthropic.com/engineering/writing-tools-for-agents", label: "Anthropic Engineering — Writing effective tools for AI agents (2025-09-11)" }
+  - { tier: T1, url: "https://www.anthropic.com/engineering/advanced-tool-use", label: "Anthropic Engineering — Introducing advanced tool use (2025-11-24)" }
+  - { tier: T1, url: "https://www.anthropic.com/engineering/code-execution-with-mcp", label: "Anthropic Engineering — Code execution with MCP for efficient agents (2025-11-04)" }
+  - { tier: T1, url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview.md", label: "Anthropic — Tool use overview (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool.md", label: "Anthropic — Tool search tool (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-use-with-prompt-caching.md", label: "Anthropic — Tool use with prompt caching (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls.md", label: "Anthropic — Handle tool calls (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://developers.openai.com/api/docs/guides/tools-tool-search.md", label: "OpenAI — Tool search (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://developers.openai.com/api/docs/guides/tools-programmatic-tool-calling.md", label: "OpenAI — Programmatic Tool Calling (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://openai.github.io/openai-agents-python/tools/", label: "OpenAI — Agents SDK docs, Tools (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://aistudio.google.com/docs/tool-retrieval", label: "Google — Tool retrieval, Gemini API (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://github.blog/ai-and-ml/github-copilot/how-were-making-github-copilot-smarter-with-fewer-tools/", label: "GitHub Blog — How we're making GitHub Copilot smarter with fewer tools (2025-11-19)" }
+  - { tier: T1, url: "https://code.claude.com/docs/en/mcp.md", label: "Claude Code docs — Connect Claude Code to tools via MCP (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://modelcontextprotocol.io/specification/2026-07-28/server/tools", label: "Model Context Protocol — Tools, specification revision 2026-07-28 (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://modelcontextprotocol.io/specification/2026-07-28/changelog", label: "Model Context Protocol — Key changes in revision 2026-07-28 (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://blog.modelcontextprotocol.io/posts/mcp-roadmap/", label: "MCP Blog — The New MCP Roadmap (2026-08-22)" }
+  - { tier: T1, url: "https://blog.cloudflare.com/code-mode/", label: "Cloudflare Blog — Code Mode: the better way to use MCP (2025-09-26)" }
+  - { tier: T1, url: "https://arxiv.org/abs/2405.15793", label: "Yang et al. — SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering, arXiv 2405.15793 v3 (2024-11-11)" }
+draft: true
+mode: tutorial
+target: transfer
+ordering: problem-first
+commitment: long-lived
+paradigms: [default]
+research_debt_addressed: |
+  Tool design is usually taught as syntax: how to declare a function so the API accepts it. What
+  decides whether an agent works is the part the model reads and pays for. This chapter treats the
+  tool definition as an interface written for a model reader, makes the context cost of
+  definitions and results explicit, teaches the vendors' disagreement on tool counts as a reason
+  to measure, and shows bounded results, actionable errors and keyword tool search running in the
+  companion, so every output in the chapter is reproducible rather than illustrative.
+task_classes: [tool-design, agent-design, context-budgeting]
+companion_modules: [mini_harness]
+provenance:
+  ai_tools: ["Claude Opus 5.5 (Anthropic)"]
+  audit_history:
+    - { date: 2026-12-07, type: authored, file: src/content/agent-engineering/04-tool-design.mdx }
+    - { date: 2026-12-07, type: revised, file: src/content/agent-engineering/04-tool-design.mdx, note: "Wave 3 review fixes" }
+  citation_backstop: manual
+los:
+  - id: AGE-4.1
+    bloom: explain
+    statement: "Explain why a tool definition (name, description, input schema) is the model's whole view of a tool, and write one that says what the tool does, when to use it and when not, with parameters a model cannot misread."
+    anchor: tool-as-interface
+    threshold: true
+  - id: AGE-4.2
+    bloom: design
+    statement: "Design a tool surface around the agent's tasks rather than the API's endpoints, and explain why tool-count guidance differs between vendors and has to be measured on your own tasks."
+    anchor: fewer-tools
+    threshold: true
+  - id: AGE-4.3
+    bloom: design
+    statement: "Bound what a tool returns with filters, pagination, truncation that says how to get more, and high-signal fields, with a cap in the harness as a backstop."
+    anchor: bounded-results
+    threshold: true
+  - id: AGE-4.4
+    bloom: design
+    statement: "Return tool failures to the model as results that say what failed, why and what to try, and tell them apart from protocol errors a model cannot fix."
+    anchor: errors-as-results
+    threshold: true
+  - id: AGE-4.5
+    bloom: analyze
+    statement: "Decide when to defer tool definitions behind a search, weighing the search step, what a deferred tool still costs, and the cached prefix."
+    anchor: tool-search
+    threshold: true
+  - id: AGE-4.6
+    bloom: compare
+    statement: "Compare direct tool calls with code that calls tools: what the code path saves, what it needs (a sandbox), and when direct calls remain the better choice."
+    anchor: code-as-interface
+    threshold: false
+---
+
+import YouWillLearn from '@brandon_m_behring/book-scaffold-astro/components/YouWillLearn.astro';
+import Pitfall from '@brandon_m_behring/book-scaffold-astro/components/Pitfall.astro';
+import Practice from '@brandon_m_behring/book-scaffold-astro/components/Practice.astro';
+import ScenarioQuiz from '../../components/ScenarioQuiz.tsx';
+import toolDesignData from '../../data/agents_tool_design_demo.json';
+import DatedCallout from '../../components/DatedCallout.astro';
+
+# Tool design: the interface the model reads
+
+<YouWillLearn prerequisites="Chapter 1 (the harness and its tool executor) and Chapter 2 (context as a budget). Tool calling itself is LLM App Engineering Chapter 8.">
+- Why a **tool definition** is the model's whole view of a tool, and why a few **task-shaped tools** beat one wrapper per endpoint.
+- How to **bound what a tool returns**, and how to return **errors as results** the model can act on.
+- When to **defer definitions behind a search**, and when to let the agent **write code that calls tools**, with what each costs.
+</YouWillLearn>
+
+## Sixty wrappers and one flood
+
+A team wants its support agent to act on the order system, and the order system already has an
+API. The fastest path wins: one tool per endpoint, sixty of them, each named after its route
+(`get_v2_orders_id`, `list_v2_customer_orders`, `get_v2_order_events`, ...) and described by the
+one-line summary from the API reference.
+
+The first week's traces show two failures. Given an order number, the agent calls
+`list_v2_customer_orders`, which wants a customer id, and invents one. On a refund question it
+calls `get_v2_order_events`, which returns the order's whole event history as raw JSON, tens of
+thousands of tokens of it, and the agent's next three steps answer a question about shipping that
+nobody asked.
+
+The team's fix is a longer system prompt: a page explaining which of the sixty tools to use when.
+
+Predict: which helps more, that longer prompt or fewer task-shaped tools whose results are
+bounded? And what does the longer prompt do about the second failure?
+
+<Pitfall title="A wrapper per endpoint is not a tool design">
+An API is written for a programmer who reads its docs once, keeps state in variables and pays
+nothing to receive a large response. A model reads every loaded definition on every call, knows
+nothing outside its context, and pays for every token a result returns, once in money and again in
+attention. Mirroring the API hands all three costs to the model. Design the tools for the reader
+that will use them, and judge any fix by which of those three costs it lowers.
+</Pitfall>
+
+## A tool is an interface for a model
+{/* anchor: tool-as-interface */}
+
+Before it calls a tool, the model knows three things about it: its name, its description and its
+input schema. Together they are the **tool definition**, and they are the whole interface. What
+you know about the tool and did not write down (the wiki page, the caveat in a code comment, the
+fact that `id` means the order id and not the customer id) does not reach the model.
+
+That makes a definition closer to a prompt than to a function signature, and the tool-use guides
+of three model vendors converge on what it must carry (all three on clear descriptions and precise
+parameters; two on saying when not to use a tool):
+
+- **What the tool does and returns**, in sentences, not a route.
+- **When to use it, and when not to**: the neighbouring tool it is easily confused with, and which
+  one to use instead.
+- **Parameters a model cannot misread**: named for what they hold (`order_id`, not `id`), typed,
+  and enumerated wherever the valid values are a fixed set, so that a wrong value is impossible
+  rather than merely discouraged.
+
+The SWE-agent paper (2024) made the general case for this: language-model agents are a new kind of
+end user that would benefit from interfaces built for them, and in the paper's own ablation, on a
+coding benchmark, an interface built for the agent solved more tasks than a plain shell.
+[Chapter 8](/ai-engineering/chapters/agent-engineering/coding-agents-as-systems/) follows that paper
+into coding agents; here it is the reason a definition deserves the care you would give an API that
+strangers depend on.
+
+<DatedCallout asOf="2026-12-07" accessed source="Anthropic, Define tools" href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools.md" reminder="source">
+Anthropic's tool-definition docs call extremely detailed descriptions "by far the most important
+factor in tool performance", ask for at least 3–4 sentences per tool, and want each description to
+say when the tool should be used (and when it shouldn't). OpenAI's
+[function-calling guide](https://developers.openai.com/api/docs/guides/function-calling.md) asks
+for clear and detailed function names, parameter descriptions and instructions, with the system
+prompt describing when (and when not) to use each function, and says to use enums and object
+structure to prevent invalid states. Google's
+[Gemini function-calling best practices](https://aistudio.google.com/docs/function-calling) say
+function and parameter descriptions should be clear and specific, and to use specific types
+(integer, string, enum). Anthropic's
+[engineering blog](https://www.anthropic.com/engineering/writing-tools-for-agents) (Sep 11, 2025)
+adds that parameters should be unambiguously named (`user_id` rather than `user`), and reports that
+even small refinements to tool descriptions can yield dramatic improvements, its example being a
+model that reached state-of-the-art performance on SWE-bench Verified after precise refinements to
+its tool descriptions.
+</DatedCallout>
+
+Here is the opener's order lookup as a definition, written with the companion's `ToolSpec` (the
+description and schema are this chapter's illustration), next to the one-line wrapper it replaces:
+
+```python
+from mini_harness import ToolSpec
+
+order_status = ToolSpec(
+    "order_status",
+    "Look up one order by its id and return its status, items and refund state. "
+    "Use it when the user gives an order id. Do not use it to find orders by customer; "
+    "use find_orders for that.",
+    {"type": "object",
+     "properties": {"order_id": {"type": "string",
+                                 "description": "The order id on the receipt."}},
+     "required": ["order_id"]},
+)
+wrapper = ToolSpec("get_v2_orders_id", "GET /v2/orders/{id}",
+                   {"type": "object", "properties": {"id": {"type": "string"}},
+                    "required": ["id"]})
+
+order_status.tokens, wrapper.tokens   # (109, 60) under the companion's token proxy
+```
+
+The proxy's absolute counts mean nothing for any vendor's tokenizer; the ratio does. The useful
+definition costs almost twice the wrapper, and it costs that on every call it is loaded for. Good
+descriptions are affordable for a dozen tools and ruinous for sixty, which is the first reason the
+next section asks for fewer.
+
+Two more levers sit in the schema. Where the API offers a strict or constrained mode for tool
+schemas, turn it on: all three vendors document a mode that holds the model's arguments to the
+schema instead of leaving that to best effort, and one of them documents that a set of schemas too
+complex for its constrained decoding is rejected outright. And a schema states structure, not
+usage: it cannot say that `since` and `until` go together or that a partial refund needs an
+amount. Examples in the definition can say that, at a token cost per example; one vendor reports
+an internal gain from them, and another warns that examples may hurt reasoning models. Treat them
+as a change to measure, not a default.
+
+<DatedCallout asOf="2026-12-07" accessed source="OpenAI, Function calling" href="https://developers.openai.com/api/docs/guides/function-calling.md" reminder="source">
+OpenAI's function-calling guide says setting `strict` to true makes function calls reliably
+adhere to the schema "instead of being best effort", and recommends always enabling it. It advises
+including examples and edge cases, and warns that adding examples may hurt performance for
+reasoning models. Anthropic's
+[tool-use overview](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview.md)
+(accessed 2026-12-07) says adding `strict: true` to custom tool definitions ensures Claude's tool
+calls always match the schema exactly. Google's
+[Gemini docs](https://aistudio.google.com/docs/function-calling) say that with `any` mode or
+complex parameter schemas the API compiles the declarations into a state machine that constrains
+generation, evaluates all declared tools together, and rejects a request whose combined tool
+complexity exceeds its limits with a `400 INVALID_ARGUMENT` error.
+</DatedCallout>
+
+<DatedCallout asOf="2025-11-24" source="Anthropic Engineering, Advanced tool use" href="https://www.anthropic.com/engineering/advanced-tool-use" reminder="source">
+Anthropic's engineering blog says JSON Schema can define structure but "can't express usage
+patterns", and reports that in its own internal testing, tool use examples raised accuracy on
+complex parameter handling from 72% to 90%. Its
+[tool-definition docs](https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools.md)
+(accessed 2026-12-07) put each example at about 100 input tokens with a few flat values and about
+200 with nested objects.
+</DatedCallout>
+
+Finally, the words themselves are a parameter. Since the definition is all the model knows of the
+tool, its wording changes how well the agent uses it; one vendor reports large gains from small
+refinements, and no second source in this guide's evidence measures the effect, so treat it as
+something to measure, not a law. Refine the wording against a set of tasks whose right tool you
+know, track calls, tokens and errors as well as accuracy, and keep some tasks held out so you do not
+tune the wording to your own test.
+[Chapter 11](/ai-engineering/chapters/agent-engineering/agent-evals-in-practice/) builds that suite.
+
+## Fewer tools, shaped to the task
+{/* anchor: fewer-tools */}
+
+Every definition you load is paid for as input on every request it is loaded for, and choosing
+gets harder as the list grows. Three vendors' docs say the first; the second is in two vendors'
+docs, in a third company's measurement of its own agent, and in the MCP project's roadmap
+([Chapter 5](/ai-engineering/chapters/agent-engineering/mcp-in-depth/)). Two design rules follow.
+
+**Shape tools to the agent's tasks, not to the API.** Ask what the agent is trying to do and give
+it one tool per job: `find_orders(customer_email, status)` instead of three list endpoints the
+agent must chain, and an `order_status(order_id)` that returns status, items and refund state
+together instead of four calls that each return a slice. Two vendors advise the same thing in
+their own words: consolidate related operations, combine calls that always run in sequence, and
+never make the model fill an argument the application already knows. That last rule would have
+prevented the opener's invented id: the signed-in customer is the harness's to supply, not the
+model's to guess. The sixty endpoints still exist; the six tools call them.
+
+That also settles the opener's question. The team's longer prompt adds one more page that the model
+reads on every call, on top of sixty definitions it still has to tell apart, and it does nothing to
+shrink the event history; fewer task-shaped tools lower the reading cost and the confusion, and the
+bounded results of the next section deal with the flood.
+
+**Namespace when tools span services.** `orders_search` and `tickets_search` are easier to tell
+apart than two tools named `search`. One vendor's docs and the MCP specification both advise a
+service or server prefix; the same vendor reports that prefix against suffix moved its own
+evaluations and that the effect varied by model, so let your evaluation pick the scheme.
+
+<DatedCallout asOf="2026-12-07" accessed source="Anthropic, Define tools" href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools.md" reminder="source">
+Anthropic's tool docs advise consolidating related operations into fewer tools, saying "fewer,
+more capable tools reduce selection ambiguity", and prefixing names with the service when tools
+span several services. OpenAI's
+[guide](https://developers.openai.com/api/docs/guides/function-calling.md) advises combining
+functions that are always called in sequence and not making the model fill arguments you already
+know. Anthropic's [engineering blog](https://www.anthropic.com/engineering/writing-tools-for-agents)
+(Sep 11, 2025) calls tools that merely wrap existing software functionality or API endpoints a
+common error, suggests a `search_logs` tool that returns only relevant log lines instead of a
+`read_logs` tool, and reports that choosing prefix- or suffix-based namespacing had non-trivial
+effects on its tool-use evaluations, that the effects vary by model, and that you should choose
+by your own evaluations. The
+[MCP tools specification](https://modelcontextprotocol.io/specification/2026-07-28/server/tools)
+(revision 2026-07-28) says clients that aggregate tools SHOULD disambiguate them, for example by
+prefixing tool names with a server identifier.
+</DatedCallout>
+
+**How many is too many?** Here the vendors disagree. Each publishes a different soft limit, and
+none of the pages shows the measurements behind its number. This guide's synthesis is that there
+is no universal limit to memorise. There is a curve for your tasks, your model and your
+descriptions, and you can measure it: fix a set of tasks whose right tool you know, add tools in
+batches, and track how often the right tool is chosen with valid arguments, along with calls,
+tokens and errors per task. Stop adding, or start deferring, when selection drops.
+
+<DatedCallout asOf="2026-12-07" accessed source="Google, Gemini function calling" href="https://aistudio.google.com/docs/function-calling" reminder="source">
+Google's Gemini docs say every function declaration is billed as input tokens on every request,
+that tool selection accuracy declines as the number of candidates grows, and that you should keep
+the active set to 10–20 tools maximum. OpenAI's
+[guide](https://developers.openai.com/api/docs/guides/function-calling.md) says callable function
+definitions count against the model's context limit and are billed as input tokens, and suggests
+fewer than 20 functions available at the start of a turn, "though this is just a soft suggestion".
+Anthropic's
+[tool-search docs](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool.md)
+say Claude's ability to pick the right tool degrades once you exceed 30–50 available tools, and
+its [tool-use overview](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview.md)
+prices tool use by the input tokens sent, including the `tools` parameter, plus a tool-use system
+prompt the API adds (286 tokens on Claude Opus 5.5). None of the three pages shows the
+measurements behind its number.
+</DatedCallout>
+
+One team has published a measurement on its own agent. Read it as one company's measurement of
+its own system, not as a law: the direction (the full toolset resolved fewer tasks; a trimmed,
+grouped toolset did better) is the point.
+
+<DatedCallout asOf="2025-11-19" source="GitHub blog" href="https://github.blog/ai-and-ml/github-copilot/how-were-making-github-copilot-smarter-with-fewer-tools/" reminder="source">
+GitHub's engineering blog says Copilot Chat in VS Code can access hundreds of tools through MCP,
+and that it is rolling out a reduced toolset that trims the default 40 built-in tools to 13 core
+ones, grouping similar tools under a "virtual tool" the agent can expand. In its offline
+benchmarks, including SWE-Lancer, it observed a 2–5 percentage point decrease in resolution rate
+when the agent had the full built-in toolset; its embedding-based tool selection reached 94.5%
+Tool Use Coverage, against 87.5% for LLM-based selection and 69.0% for the default static list.
+With too many tools, it says, the agent ends up ignoring explicit instructions, using tools
+incorrectly and calling tools the task does not need. These are GitHub's measurements of its own
+agent.
+</DatedCallout>
+
+The same rules, applied in depth to one vendor's agent, are in the Claude-specific design book's [chapter on tool minimization](https://claude-books.brandon-behring.dev/design/chapters/ch14-tool-minimization/). {/* names-ok: the Claude-specific companion book the canon links to */}
+
+## Bounded results
+{/* anchor: bounded-results */}
+
+A tool result enters the context and stays there until the harness clears it
+([Chapter 3](/ai-engineering/chapters/agent-engineering/compaction-memory-handoffs/)). A result that
+can be large spends the budget
+[Chapter 2](/ai-engineering/chapters/agent-engineering/context-engineering/) set, on every later
+call, whether or not the next decision needs it. The rule has two witnesses that agree from
+different directions: the SWE-agent paper's interface principles ask for environment feedback that
+is informative but concise, and one vendor's tool docs ask for responses that return only
+high-signal information. In practice:
+
+- **Filters and ranges as parameters, with defaults.** `order_events(order_id, event_type, since,
+  limit=20)` returns what a refund question needs; the agent can widen it when it must.
+- **Pagination with a note.** A long result comes back one page at a time, and the page says that
+  more follows and how to get it.
+- **Truncation that says so.** If you cut, say where and how to fetch the rest. A silent cut
+  teaches the model that page one was the whole story.
+- **High-signal fields.** Return identifiers a reader can recognise rather than opaque ones (one
+  vendor measured the difference on its own model), and leave out fields no decision uses. One
+  vendor's engineering blog also describes a format parameter, so the agent can ask for a concise
+  answer first and the full record only when it needs it.
+
+The companion's `paginate` shows the part that matters, the note the model reads after each page
+(this is its tested docstring example):
+
+```python
+>>> from mini_harness import paginate
+>>> p = paginate("one two three four five", max_tokens=2)
+>>> p.text, p.pages
+('one two ', 3)
+>>> p.note
+'[page 1 of 3, at most 2 tokens each. More follows: call again with page=2.]'
+>>> paginate("one two three four five", 2, page=3).note
+'[page 3 of 3: end of the result.]'
+```
+
+The pages concatenate back to the whole text, and the last page says it is the last. A model that
+reads "More follows: call again with page=2" knows the result is incomplete and exactly how to
+continue; a model that reads a bare slice does not.
+
+The tool is the first line of defence; the harness is the second. A harness can cap any result's
+size and keep the overflow outside the context, somewhere the agent can read it on demand, so one
+badly bounded tool cannot flood the window. One coding agent does this by default for its MCP
+tools.
+
+<DatedCallout asOf="2025-09-11" source="Anthropic Engineering, Writing effective tools for AI agents" href="https://www.anthropic.com/engineering/writing-tools-for-agents" reminder="source">
+Anthropic's engineering blog recommends some combination of pagination, range selection,
+filtering and/or truncation, with sensible default parameter values, for any tool response that
+could use up lots of context, and steering the agent with helpful instructions when truncating. It
+reports that resolving arbitrary alphanumeric UUIDs to semantically meaningful language (or even
+a 0-indexed ID scheme) significantly improved Claude's precision in retrieval tasks, and that in
+one example "concise" tool responses used about a third of the tokens. Anthropic's
+[tool docs](https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools.md)
+(accessed 2026-12-07) say to design tool responses to return only high-signal information, since
+bloated responses waste context. Claude Code's
+[MCP docs](https://code.claude.com/docs/en/mcp.md) (accessed 2026-12-07) give 25,000 tokens as the
+default maximum for MCP tool output, adjustable by an environment variable for tools that do not
+declare their own limit, and say that when a successful result with no image content exceeds the
+limit, Claude Code saves it to a file and Claude reads the file when it needs the content.
+</DatedCallout>
+
+## Errors are results
+{/* anchor: errors-as-results */}
+
+When a tool fails, the harness can raise an exception and end the loop, or return the failure to
+the model as the tool's result, marked as an error. A protocol specification and two vendors'
+docs choose the second: a failure the model can see is one it can fix, by correcting an argument,
+looking an identifier up again, or telling the user what went wrong.
+
+Two kinds of failure need different handling. A **protocol error** means the request itself was
+malformed, and the model is unlikely to fix it; that is a bug in your client or server, for the
+harness and its logs. A **tool execution error** means the tool ran and failed; it goes back to
+the model as a result. For those, the message is the interface, and a good one says three things:
+what failed, why, and what to try. The companion's `error_observation` builds exactly that (the
+call is this chapter's example, run against the `order_status` definition above):
+
+```python
+>>> from mini_harness import error_observation
+>>> print(error_observation(
+...     order_status,
+...     TypeError("order_status() got an unexpected keyword argument 'id'"),
+...     {"id": "20117"}))
+Tool error: order_status failed. What failed: order_status(id='20117'). Why: TypeError: order_status() got an unexpected keyword argument 'id'. What to try: check the argument names and types against the tool's schema (required: ['order_id']; accepted: ['order_id']).
+```
+
+Because it was given the definition, the message names the argument the tool accepts, which is
+the one fact the model needs to correct itself. The companion's default hints also encode a retry
+policy by kind of failure, which is the part teams most often forget:
+
+- an identifier not found: look it up again instead of guessing a new one;
+- a timeout or a dropped connection: retry a read once, and report the outage if it fails again;
+  for a write, check whether it took effect before trying again, or retry only with the same
+  idempotency key, since a timeout does not say whether the write happened
+  ([LLM App Engineering Chapter 8](/ai-engineering/chapters/llm-app-engineering/agents-tool-use/));
+- a permission error: do not retry; ask the user or an operator for access.
+
+Three things to keep out of a tool result: a stack trace (written for a programmer, opaque to the
+model), a bare code such as `E4012` (meaningless without a lookup the model cannot do), and
+anything secret the exception happened to carry, since the result is model input like any other.
+Two harness duties complete the picture. Validate arguments against the schema before you run the
+tool, so the cheapest failures never reach your systems. And cap retries in the loop, because a
+model that keeps receiving fixable-looking errors will keep fixing;
+[Chapter 1](/ai-engineering/chapters/agent-engineering/harness-anatomy/)'s budgets are where that
+cap lives.
+
+<DatedCallout asOf="2026-12-07" accessed source="Model Context Protocol, Tools specification" href="https://modelcontextprotocol.io/specification/2026-07-28/server/tools" reminder="source">
+The MCP tools specification (revision 2026-07-28) separates protocol errors, issues with the
+request structure that models are less likely to be able to fix, from tool execution errors,
+reported in the result with `isError`, which contain actionable feedback models can use to
+self-correct; clients SHOULD provide tool execution errors to the model. Anthropic's
+[API docs](https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls.md)
+(accessed 2026-12-07) say to send a failed call back as a `tool_result` with `is_error` set to
+true, to write instructive error messages, and to limit retries because Claude might call the
+tool again. OpenAI's
+[Agents SDK](https://openai.github.io/openai-agents-python/tools/) (accessed 2026-12-07) by
+default runs an error function that tells the model an error occurred, and its default timeout
+behavior returns a timeout message to the model so it can recover. Anthropic's
+[engineering blog](https://www.anthropic.com/engineering/writing-tools-for-agents) (Sep 11, 2025)
+advises error responses that communicate specific and actionable improvements "rather than opaque
+error codes or tracebacks", and Google's
+[Gemini best practices](https://aistudio.google.com/docs/function-calling) (accessed 2026-12-07)
+say to validate function calls before executing them.
+</DatedCallout>
+
+## Tool search and deferred loading
+{/* anchor: tool-search */}
+
+Sometimes the tools a task might need are many while each request uses few: an agent connected to
+several services, each with dozens of operations. Loading every definition on every call pays for
+the many. **Tool search** keeps a small set of tools in context, always including a search tool,
+and loads the other definitions only when a search returns them. Three vendors document the
+mechanism; they differ in the details that decide its cost.
+
+<DatedCallout asOf="2025-11-24" source="Anthropic Engineering, Advanced tool use" href="https://www.anthropic.com/engineering/advanced-tool-use" reminder="source">
+Anthropic's engineering blog counts one MCP setup at 58 tools consuming approximately 55K tokens
+before the conversation starts: one vendor's count of one setup.
+</DatedCallout>
+
+- **The search step.** The model makes one more call before it can act. That is latency and a
+  chance to search badly. It pays when the context saved and the clearer choice are worth more
+  than the step.
+- **What a deferred tool still costs.** In one implementation a deferred tool costs nothing until
+  a search finds it. In others its name and description stay visible and only the schema waits,
+  so a long list of deferred tools still costs something on every call.
+- **The cached prefix.** Tool definitions sit in the leading part of the request that providers
+  cache ([Chapter 2](/ai-engineering/chapters/agent-engineering/context-engineering/) owns prefix
+  caching). Change the tool list and you invalidate that prefix.
+  Two vendors' tool-search designs keep the prefix intact, one by leaving deferred definitions
+  out of it and one by adding found definitions at the end of the context, and the MCP changelog
+  asks servers to list tools in a deterministic order for the same reason. The rule for your
+  harness: keep the always-loaded set stable and ordered, and never reshuffle it per request to
+  save tokens.
+- **When to turn it on.** When definitions are many or large and a typical request uses few of
+  them. Not when every tool is used on every request, or when the definitions are small. The
+  vendors' thresholds differ, and one vendor advises keeping the few most-used tools always
+  loaded so the common path needs no search.
+
+The companion's `ToolCatalog` makes the mechanism concrete. Its search is a deterministic keyword
+score (a query word scores 2 in a tool's name and 1 in its description; ties keep catalog order),
+where a real one might use embeddings; `search_tool()` returns the definition of a `search_tools`
+tool that runs it:
+
+```python
+>>> from mini_harness import ToolCatalog, ToolSpec
+>>> cat = ToolCatalog([ToolSpec("refund_order", "Start a refund."),
+...                    ToolSpec("order_status", "Look up an order's refund state.")])
+>>> [s.name for s in cat.search("refund an order", k=2)]
+['refund_order', 'order_status']
+```
+
+The toy makes one point that survives any real implementation: once tools are found by search, a
+tool whose name and description do not contain the words a request uses is never loaded at all.
+The description now does two jobs, telling the model when to use the tool and getting it found.
+
+<DatedCallout asOf="2026-12-07" accessed source="Anthropic, Tool search tool" href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool.md" reminder="source">
+Anthropic, OpenAI and Google each document deferred tool loading with a search tool, and differ in
+what a deferred tool still shows. In Anthropic's API you set `defer_loading: true` on tools that
+shouldn't load up front; Claude's context initially holds only the tool search tool and any
+non-deferred tools, and a search returns matching tools as `tool_reference` blocks (up to 5 by
+default). In OpenAI's
+[Responses API](https://developers.openai.com/api/docs/guides/tools-tool-search.md) (gpt-5.4 and
+later), an individual deferred function still shows its name and description, so tool search
+mostly defers the parameter schema. In Google's
+[Gemini API](https://aistudio.google.com/docs/tool-retrieval), tool retrieval is in preview, and
+[deferred tools](https://aistudio.google.com/docs/function-calling) contribute only their name
+and description to the initial context.
+</DatedCallout>
+
+<DatedCallout asOf="2026-12-07" accessed source="OpenAI, Tool search docs" href="https://developers.openai.com/api/docs/guides/tools-tool-search.md" reminder="source">
+On when to defer: OpenAI's tool-search guide recommends deferring through namespaces or MCP
+servers when possible, saying its models have primarily been trained to search those surfaces,
+and advises keeping each namespace to fewer than 10 functions. Anthropic's
+[tool-search docs](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool.md)
+recommend tool search at 10 or more tools or more than 10k tokens of definitions, say standard
+tool calling is a better fit below 10 tools, when every tool is used in every request, or when
+definitions are small, and advise keeping the 3–5 most frequently used tools non-deferred.
+Google's [function-calling page](https://aistudio.google.com/docs/function-calling) suggests
+considering tool retrieval when you pass roughly 20 to 30 tools.
+</DatedCallout>
+
+<DatedCallout asOf="2026-12-07" accessed source="Anthropic, Tool use with prompt caching" href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-use-with-prompt-caching.md" reminder="source">
+Anthropic's docs say modifying tool definitions invalidates the entire cache (tools, system and
+messages), and that deferred tools are not included in the system-prompt prefix, so prompt
+caching is preserved. Google's [Gemini docs](https://aistudio.google.com/docs/function-calling)
+say changing the `tools` list between turns invalidates the prompt cache. OpenAI's
+[tool-search guide](https://developers.openai.com/api/docs/guides/tools-tool-search.md) loads
+discovered tools at the end of the model's context window so the cache is preserved, and notes
+that changing the loaded tool set breaks the cache from that point forward. The
+[MCP changelog](https://modelcontextprotocol.io/specification/2026-07-28/changelog) for revision
+2026-07-28 says servers SHOULD return tools from `tools/list` in a deterministic order to improve
+LLM prompt cache hit rates.
+</DatedCallout>
+
+## Code as the interface
+{/* anchor: code-as-interface */}
+
+With direct tool calling, every call is a model turn and every result passes through the context.
+That is right when each result needs the model's judgment. It is wasteful when the task is
+mechanical: "total the refunds over 500 from last quarter whose payment failed" might mean three
+hundred order lookups, every one of them read by the model, to produce one number.
+
+The alternative is to give the model a runtime and let it write a program that calls the tools,
+filters and joins their results, and returns only what matters. The intermediate results stay in
+the runtime instead of the context. Two vendors ship this as a feature, and two have argued for
+presenting a protocol's tools to the model as a code API rather than as individual tool calls.
+
+What the code path needs:
+
+- **A sandbox.** The program is model-written code. One vendor runs each program in a fresh,
+  isolated runtime; another warns that agent-generated code needs sandboxing, resource limits and
+  monitoring. Hold the program to the tools it is handed, with no other way out of the runtime.
+  [Chapter 10](/ai-engineering/chapters/agent-engineering/agent-security/) covers what a sandbox
+  must cover.
+- **Tools that read like an API reference.** The definition rules of the first section still
+  apply; now the model reads them as function signatures and docstrings while writing code.
+- **Approvals that survive.** If a write needs a person's approval, a program that chains writes
+  must still stop at each one, or the write stays a direct call.
+
+When do direct calls stay better? One vendor lists the cases: when one call is enough, when each
+result needs fresh model judgment, and when the work needs approval or citations and artifacts
+must be preserved. Another names the overlapping case of tasks where the model should see and
+reason about every intermediate result. The savings depend on the task and on how large the tool
+responses are. So start from direct calling as the baseline and compare the two on representative
+tasks before switching; that is one vendor's advice, and it is this guide's rule for any change
+to a harness.
+
+<DatedCallout asOf="2025-11-24" source="Anthropic Engineering, Advanced tool use" href="https://www.anthropic.com/engineering/advanced-tool-use" reminder="source">
+Anthropic's engineering blog describes programmatic tool calling, in which Claude writes code that
+calls multiple tools, processes their outputs and controls what information enters its context.
+On complex research tasks, average usage dropped from 43,588 to 27,297 tokens (37%); internal
+knowledge retrieval improved from 25.6% to 28.5%, and GIA benchmarks from 46.5% to 51.2%. The post
+lists tasks where Claude should see and reason about all intermediate results as less suited to
+it. Its [Nov 4, 2025 post](https://www.anthropic.com/engineering/code-execution-with-mcp)
+proposes presenting MCP servers as code APIs rather than direct tool calls, with intermediate
+results staying in the execution environment by default; in its example, token usage fell from
+150,000 to 2,000 (98.7%). It warns that running agent-generated code requires a secure execution
+environment with sandboxing, resource limits and monitoring. Both are Anthropic's measurements of
+its own system, the second a single example.
+</DatedCallout>
+
+<DatedCallout asOf="2026-12-07" accessed source="OpenAI, Programmatic Tool Calling" href="https://developers.openai.com/api/docs/guides/tools-programmatic-tool-calling.md" reminder="source">
+OpenAI's docs describe Programmatic Tool Calling, in which the model writes and runs JavaScript
+that coordinates its tools, each program in a fresh, isolated V8 runtime. They recommend direct
+tool calling when one call is sufficient, when each result requires fresh model judgment, or when
+the work requires approval or preservation of citations or native artifacts; say the reduction in
+intermediate output added to context depends on the task and tool responses; and advise starting
+with direct tool calling as a baseline and comparing both approaches on representative tasks.
+</DatedCallout>
+
+<DatedCallout asOf="2025-09-26" source="Cloudflare blog" href="https://blog.cloudflare.com/code-mode/" reminder="source">
+Cloudflare's blog describes its own Code Mode: it converts MCP tools into a TypeScript API and
+gives the agent a single tool that executes TypeScript, and reports that agents handled many more
+tools, and more complex tools, that way. As an explanation it offers a guess, not a finding:
+"Perhaps this is because LLMs have an enormous amount of real-world TypeScript in their training
+set, but only a small set of contrived examples of tool calls." This is a qualitative report on
+Cloudflare's own system.
+</DatedCallout>
+
+## See it: critique the tool
+
+Seven definitions, results and failures from traces like the opener's. Pick the change that fixes
+each before you reveal the answer.
+
+<ScenarioQuiz client:visible data={toolDesignData} />
+
+<Practice id="six-tools-not-sixty" difficulty={3}>
+Redesign the opener's sixty-endpoint surface for a support agent whose jobs are: answer questions
+about an order, start a refund within policy, and hand a ticket to a person. Give each tool's name
+and parameters, what it returns and how that is bounded, the error message for an unknown order,
+which tools are always loaded and which (if any) are deferred, and whether code execution is worth
+adding.
+
+<details>
+<summary>One defensible answer</summary>
+
+- **Tools (six):** `find_orders(customer_email, status: enum, since: date, limit=10)` returns
+  order ids with one-line summaries; `order_status(order_id)` returns status, items, refund state
+  and the five latest events; `order_events(order_id, event_type: enum, page=1)` returns one page
+  with a continuation note; `refund_policy(question)` returns the matching policy passage;
+  `start_refund(order_id, amount: enum[full, partial], partial_amount, reason: enum)` is a write,
+  idempotent and behind an approval gate; `escalate(ticket_id, summary)` hands off to a person.
+  The signed-in customer's id is never a parameter: the harness supplies it.
+- **Descriptions:** each says what it returns, when to use it, and its neighbour
+  (`order_status` points to `find_orders` for lookups by customer).
+- **Bounds:** lists default to ten items; events are filtered by type and paginated, with a page
+  size set from the context budget; internal ids are replaced by order numbers customers
+  recognise. The harness caps any result as a backstop.
+- **Unknown order:** "No order 20117 for this customer. What to try: call find_orders with the
+  customer's email; do not guess an order id." A permission failure on `start_refund` says not to
+  retry and to escalate.
+- **Loading:** six small definitions, most used on every ticket, so all are loaded and none is
+  deferred; a search step would add latency and save little. Keep the list in a fixed order so the
+  cached prefix holds.
+- **Code execution:** not for this agent. Each decision takes one or two calls, each result needs
+  judgment, and the one write needs approval. Revisit it for the monthly refund audit, where a
+  program over hundreds of orders returns one table.
+- **Measure:** run the old and new surfaces on the same tickets and compare correct-tool rate,
+  calls, tokens and errors per ticket.
+</details>
+</Practice>
+
+## How this is graded
+
+- **Technical Correctness** — this chapter's weighted dimension: definitions that say what, when
+  and when not, with typed and enumerated parameters; results bounded at the source with a note
+  that says how to continue; failures returned as results that say what failed, why and what to
+  try, with protocol errors kept apart; deferred loading described with its search step and its
+  effect on the cached prefix.
+- **Trade-off Awareness** — tool count against selection accuracy and cost, deferred loading
+  against latency, code execution against per-result judgment and approvals, each priced rather
+  than asserted.
+- **Evaluation Rigor** — tool changes judged on held-out tasks by correct-tool rate, calls,
+  tokens and errors; vendor figures read as each vendor's measurement of its own system.
+- **Communication** — "I'd collapse the sixty endpoints into six task tools, bound every list,
+  return errors that say what to try, and measure correct-tool rate before and after" is a design
+  an interviewer can check in one sentence.
+
+### Industry variation
+
+- **Startup** — a handful of tools, all loaded; the work is in the descriptions, the bounds and
+  the error messages, and tool search can wait until the count or the definitions grow.
+- **Enterprise or regulated** — tool results may carry personal data, so bounding is also data
+  minimisation; error messages must not echo what they should not; writes are gated and logged.
+- **Big tech** — hundreds of internal tools from many platform teams: namespacing, a stable
+  always-loaded core, deferred loading for the rest, and a shared selection evaluation that runs
+  whenever a team adds a tool.
+- **Frontier lab** — the tool surface of an agent product ships to many users' agents, so
+  definitions are versioned like a public API and wording changes go through the same evaluation
+  as a model change.
+
+## Stretch: six tools, three hosts
+
+Your six tools work. Now the engineers' coding agent wants `find_orders`, the account managers'
+chat assistant wants `order_status`, and a partner wants its own agent to call `start_refund`
+under its own credentials. Copying the definitions into three harnesses means three copies of
+every description to keep true, three implementations of the bounds and error messages, and three
+ways to authenticate a caller. What you want is to write the tools once and let any agent that
+speaks a common protocol discover and call them. That raises questions this chapter did not
+answer: where does state live between calls, who authorises the partner's agent, and what must
+each host show its user before a tool runs?
+[Chapter 5](/ai-engineering/chapters/agent-engineering/mcp-in-depth/) takes them up with MCP.

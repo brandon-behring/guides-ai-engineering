@@ -1,0 +1,571 @@
+---
+title: "Context engineering: what enters the call, and in what order"
+slug: context-engineering
+part: 6
+chapter: 2
+description: "Every call of an agent loop re-reads a context the harness assembles, and the window it must fit in is not the budget you should spend. Learn what competes for that budget, what the measured position and length effects do and do not show, the order that both long inputs and prefix caches reward, what silently breaks a cached prefix, and when to fetch context just in time instead of loading it up front."
+freshness: literature-survey
+volatility: architectural-pattern
+last_verified: 2026-12-07
+tags: [agent-engineering, context-engineering, prompt-caching, long-context, tool-search]
+sources:
+  - { tier: T1, url: "https://platform.claude.com/docs/en/build-with-claude/context-windows.md", label: "Anthropic — Context windows (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://code.claude.com/docs/en/agent-sdk/agent-loop.md", label: "Anthropic — Claude Agent SDK docs, How the agent loop works (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/manage-tool-context.md", label: "Anthropic — Manage tool context (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://openai.com/index/unrolling-the-codex-agent-loop/", label: "OpenAI — Unrolling the Codex agent loop (2026-01-23)" }
+  - { tier: T1, url: "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents", label: "Anthropic — Effective context engineering for AI agents (2025-09-29)" }
+  - { tier: T1, url: "https://developers.googleblog.com/architecting-efficient-context-aware-multi-agent-framework-for-production/", label: "Google Developers Blog — Architecting efficient context-aware multi-agent framework for production (2025-12-04)" }
+  - { tier: T1, url: "https://aistudio.google.com/docs/long-context.md", label: "Google — Gemini API: Long context (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://arxiv.org/abs/2307.03172", label: "Liu et al. — Lost in the Middle: How Language Models Use Long Contexts (2023)" }
+  - { tier: T1, url: "https://arxiv.org/abs/2404.06654", label: "Hsieh et al. — RULER: What's the Real Context Size of Your Long-Context Language Models? (2024)" }
+  - { tier: T1, url: "https://www.trychroma.com/research/context-rot", label: "Chroma — Context Rot: How Increasing Input Tokens Impacts LLM Performance (2025-07-14)" }
+  - { tier: T1, url: "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md", label: "Anthropic — Prompting best practices (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md", label: "Anthropic — Prompt caching (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://developers.openai.com/api/docs/guides/prompt-caching.md", label: "OpenAI — Prompt caching (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://aistudio.google.com/docs/caching.md", label: "Google — Gemini API docs, Context caching (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus", label: "Manus — Context Engineering for AI Agents: Lessons from Building Manus (2025-07-18)" }
+  - { tier: T1, url: "https://platform.claude.com/docs/en/build-with-claude/context-editing.md", label: "Anthropic — Context editing (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://openai.com/index/harness-engineering/", label: "OpenAI — Harness engineering: leveraging Codex in an agent-first world (2026-02-11)" }
+  - { tier: T1, url: "https://developers.openai.com/api/docs/guides/tools-tool-search.md", label: "OpenAI — Tool search (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-use-with-prompt-caching.md", label: "Anthropic — Tool use with prompt caching (accessed 2026-12-07)" }
+draft: true
+mode: tutorial
+target: transfer
+ordering: problem-first
+commitment: long-lived
+paradigms: [default]
+companion_modules: [mini_harness]
+research_debt_addressed: |
+  Agent tutorials treat a large context window as permission to load everything, and treat
+  prompt caching as a billing footnote. This chapter makes the context a budget the harness
+  spends on purpose: what competes for it; the measured evidence that use falls with length and
+  position, each result with its setup and its age; the stable-to-volatile order that long inputs
+  and prefix caches both reward; the changes that silently cost a cached prefix; and the choice
+  between preloading and fetching just in time. The demo computes, with the companion, what one
+  misplaced line does to the cached prefix.
+task_classes: [agent-design, context-design, cost-design]
+provenance:
+  ai_tools: ["Claude Opus 5.5 (Anthropic)"]
+  audit_history:
+    - { date: 2026-12-07, type: authored, file: src/content/agent-engineering/02-context-engineering.mdx }
+    - { date: 2026-12-07, type: revised, file: src/content/agent-engineering/02-context-engineering.mdx, note: "Wave 3 review fixes" }
+  citation_backstop: manual
+los:
+  - id: AGE-2.1
+    bloom: explain
+    statement: "Explain the difference between the context window and the context budget, and name what competes for the budget on every call of an agent loop: instructions, tool definitions, history, tool results, retrieved text and the reply."
+    anchor: context-as-budget
+    threshold: true
+  - id: AGE-2.2
+    bloom: analyze
+    statement: "Analyze the measured position and length effects on long inputs, each with its task, its models and its date, and say what they do and do not show about the model you run today."
+    anchor: degradation
+    threshold: false
+  - id: AGE-2.3
+    bloom: design
+    statement: "Design the assembly order of a call: session-wide rules and tool definitions first, the history appended, per-turn material and this turn's question last."
+    anchor: assembly-order
+    threshold: true
+  - id: AGE-2.4
+    bloom: analyze
+    statement: "Analyze a change to the context for what it does to the cached prefix: why a prefix cache serves only an exact leading match, which changes break it, and what the change does to total cost, not only to the hit rate."
+    anchor: prefix-caching
+    threshold: true
+  - id: AGE-2.5
+    bloom: compare
+    statement: "Compare just-in-time context (identifiers in the context, content fetched through tools) with preloading, and choose for each item by its size, how often calls need it and what a fetch costs."
+    anchor: just-in-time
+    threshold: false
+---
+
+import YouWillLearn from '@brandon_m_behring/book-scaffold-astro/components/YouWillLearn.astro';
+import Pitfall from '@brandon_m_behring/book-scaffold-astro/components/Pitfall.astro';
+import Practice from '@brandon_m_behring/book-scaffold-astro/components/Practice.astro';
+import DatedCallout from '../../components/DatedCallout.astro';
+import ContextBudgetExplorer from '../../components/ContextBudgetExplorer.tsx';
+import contextData from '../../data/context_demo.json';
+
+# Context engineering: what enters the call, and in what order
+
+<YouWillLearn prerequisites="Chapter 1: the harness, its loop and its trace. You know that every call of the loop sends the model a context the harness builds.">
+- Why the **context budget** is smaller than the window, what competes for it, and what the measured **position and length effects** do and do not show.
+- The **assembly order** that long inputs and prefix caches both reward, and the changes that silently cost a **cached prefix**.
+- When to fetch context **just in time**, through identifiers and tools, and when to load it up front.
+</YouWillLearn>
+
+## The agent that read everything and missed the rule
+
+Your team's review agent runs on a model with a very large window, so the harness plays it safe.
+At the start of every session it loads the whole repository, the forty-page style guide and all
+forty tool definitions the agent might need. Nothing is left out, so nothing can be missed. For
+readable logs, the harness also writes the current time on the first line of the system prompt.
+
+On day three the agent approves a migration that drops a column the billing job still reads. The
+rule against exactly that was in the style guide, which the harness had loaded between the source
+tree and the test fixtures: deep in the middle of a very long context. The cost report shows a
+second pattern. Within a session, each call costs more than the one before, although the agent's
+replies stay short.
+
+Predict: if the harness loaded less, which of the two failures goes away? And would the order in
+which it loads things matter, even if the total stayed the same?
+
+<Pitfall title="A bigger window is not a bigger budget">
+The window is the most a model will accept. It says nothing about how well the model uses what
+you send. Everything in it competes: the rules, the tool definitions, the history, the tool
+results, the retrieved text, and the reply the model still has to write. Use falls as the context
+grows (in the published measurements it was often worst for what sat in the middle), and the loop
+resends the whole context on every call.
+Load what the next call needs, not everything a call might need.
+</Pitfall>
+
+## Context as a budget
+{/* anchor: context-as-budget */}
+
+Three words, used the same way through this guide. The **context** is the tokens one model call
+receives. The **context window** is the most a model accepts. The **context budget** is the share
+of the window your harness lets a call use, and you set it below the window on purpose.
+
+Why below? Three reasons.
+
+- **The reply has to fit too.** Output, including any reasoning the model writes, counts toward
+  the same window, so a call whose input fills the window leaves the answer nowhere to go.
+- **Use falls with length** long before the window is full (next section).
+- **An agent's context only grows.** The loop resends everything on every call and appends each
+  step's tool call and result, so each call's input is everything before it plus one more step,
+  while the outputs stay short. Cost and the time to the first token follow the input.
+
+What competes for the budget, on every call:
+
+| Slot | How often it changes | Grows in a session? | First lever |
+|---|---|---|---|
+| Instructions (the role, the rules) | Rarely | No | Keep them short, with pointers to detail |
+| Tool definitions | When the tool list changes | Only if tools are added | Load fewer, find the rest by search ([Ch 4](/ai-engineering/chapters/agent-engineering/tool-design/)) |
+| History (messages, earlier tool calls and results) | Appended every turn | Yes | Clear, compact, remember ([Ch 3](/ai-engineering/chapters/agent-engineering/compaction-memory-handoffs/)) |
+| This turn's tool results | Every call | Yes, fastest | Bound and paginate them (Ch 4) |
+| Retrieved text, the clock, per-turn state | Every turn | Per turn | Fetch less, and later (below) |
+| The reply, with any reasoning | Every call | No | Leave room for it |
+
+Tool definitions deserve a second look, because they are the fixed cost nobody sees. Every
+definition takes context on every call, whether or not the call uses the tool. In this chapter's
+demo, the eighteen tool definitions of a support desk are 1,546 of the 1,823 tokens in the first
+turn's context (the companion's proxy count, comparable only within the demo).
+
+[Chapter 1](/ai-engineering/chapters/agent-engineering/harness-anatomy/)'s stretch asked what each
+call of its token-budget run really needed, and the answer is this chapter's pattern: the
+instructions and the tool definition on every call, first and unchanged so a prefix cache can
+reuse them; the earlier pages mostly not; and, for the summary, the findings rather than the
+pages.
+
+**Context engineering** is the name for doing this on purpose: choosing, for each call, the
+smallest set of tokens that gives the model what it needs, and building that set from state the
+harness keeps (the session, the files, the stores) rather than treating the context as a log that
+only grows. Two vendors' engineering posts frame it in nearly those words.
+
+<DatedCallout asOf="2026-12-07" accessed source="Anthropic, Context windows docs" href="https://platform.claude.com/docs/en/build-with-claude/context-windows.md" reminder="source">
+Anthropic's context-windows doc says everything in the request counts toward the context window:
+the system prompt, every message (tool results, images and documents included) and the tool
+definitions; the output generated for the turn, extended thinking included, counts too. Its
+[Agent SDK docs](https://code.claude.com/docs/en/agent-sdk/agent-loop.md) say everything
+accumulates across a session's turns, and that every tool definition takes context space.
+OpenAI's [Codex agent-loop post](https://openai.com/index/unrolling-the-codex-agent-loop/)
+(23 January 2026) notes that the window includes both input and output tokens, and that an agent
+making hundreds of tool calls in a single turn could exhaust it.
+</DatedCallout>
+
+<DatedCallout asOf="2025-09-29" source="Anthropic, Effective context engineering for AI agents" href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents" reminder="source">
+Anthropic's post defines context engineering as the strategies for curating and maintaining the
+optimal set of tokens during inference, guided by finding "the smallest set of high-signal tokens
+that maximize the likelihood of your desired outcome". Google's
+[ADK post](https://developers.googleblog.com/architecting-efficient-context-aware-multi-agent-framework-for-production/)
+(4 December 2025) treats context as a first-class system with its own architecture, lifecycle and
+constraints: "a compiled view over a richer stateful system". ADK keeps durable state in sessions
+and rebuilds the working context from it for each invocation.
+</DatedCallout>
+
+## What degrades as context grows
+{/* anchor: degradation */}
+
+"More context hurts" is easy to overstate and easy to wave away. Here is what was measured, and
+how.
+
+- **Position.** *Lost in the Middle* (Liu et al., 2023) tested models on two tasks that require
+  finding the relevant piece of a long input: answering questions over many documents, and
+  retrieving a value by its key. Performance was often highest when the relevant information sat
+  at the beginning or the end of the input, and significantly lower when it sat in the middle,
+  even for models built for long contexts.
+- **Length, beyond a single needle.** RULER (Hsieh et al., 2024) evaluated 17 long-context models
+  on 13 tasks. They scored nearly perfectly on the plain needle-in-a-haystack test, yet almost all
+  dropped sharply as the input grew. Every model claimed a window of 32K tokens or more; only half
+  held satisfactory performance at 32K.
+
+Three lessons survive the age of those models. A model accepts far more than it uses well, so the
+advertised window is not a usable budget. The loss grows with length instead of arriving at one
+threshold, so staying under the window is not the same as staying safe. And passing a test that
+plants one fact says little about a task that needs several facts, or reasoning across them:
+RULER's models passed the plain needle test and still dropped sharply on its other tasks as the
+input grew.
+
+What these results do not give you is a number for the model you run today. Both papers measured
+models older than current ones, and the vendors' docs that say current models still degrade
+publish no curve, in this guide's evidence, that you could read a budget from. Treat the published
+results as a direction, and measure your
+own: plant the facts your task depends on at several positions and context lengths, and find where
+your agent stops using them. That last step is this guide's advice, not a published protocol.
+
+<DatedCallout asOf="2026-12-07" accessed source="Google, Gemini API long-context docs" href="https://aistudio.google.com/docs/long-context.md" reminder="source">
+Two vendors' docs say more context is not free. Google's long-context doc advises against passing
+tokens the model does not need, and says that with several "needles" to find, the model does not
+perform with the same accuracy. Anthropic's
+[context-windows doc](https://platform.claude.com/docs/en/build-with-claude/context-windows.md)
+says more context isn't automatically better: as token count grows, accuracy and recall degrade,
+which it calls *context rot*. Its
+[engineering post](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents)
+(29 September 2025) says this emerges across all models, more gently in some, so context is a
+finite resource with diminishing marginal returns.
+</DatedCallout>
+
+<DatedCallout asOf="2025-07-14" source="Chroma, Context Rot technical report" href="https://www.trychroma.com/research/context-rot" reminder="source">
+Chroma, a vector-database company, reported its own experiment: 18 LLMs on deliberately simple
+tasks, holding task complexity constant while varying only the input length. Performance degraded
+with input length across all its experiments, often in non-uniform ways. On a filtered subset of
+LongMemEval_s, every model scored significantly higher on focused prompts (about 300 tokens) than
+on the full prompts (about 113k tokens).
+</DatedCallout>
+
+Claude-specific depth on the same ground is in the design book's chapters on [context rot](https://claude-books.brandon-behring.dev/design/chapters/ch08-context-rot/) and [context assembly](https://claude-books.brandon-behring.dev/design/chapters/ch09-context-assembly/). {/* names-ok: names the model family whose depth the linked book covers, as the canon directs */}
+
+## Assembly order
+{/* anchor: assembly-order */}
+
+The harness decides the order of every call's context, and two different pressures agree on what
+it should be.
+
+- **Long inputs** work better with the question after the material. Two vendors' docs advise
+  putting long documents first and the query at the end, and the position results above add a
+  measured caution from older models: the middle was often the worst place for anything the
+  model must not miss.
+- **Prefix caches** (next section) reward a context whose beginning does not change: stable
+  content first, volatile content last. Three vendors' caching docs give this advice.
+
+Put together, and this ordering is the guide's synthesis of the two, a call reads:
+
+1. Instructions that hold for the whole session: the role, the rules, the definition of done.
+2. Tool definitions.
+3. Long reference material that does not change within the session.
+4. The history, appended in order and never rewritten.
+5. What changes every turn: the retrieved snippet, the clock, the per-turn state.
+6. Last, this turn's instruction and question.
+
+The two sets of advice seem to disagree about instructions: the prompting advice puts instructions
+after the long material, the caching advice puts system instructions first. They describe
+different instructions. The rules of the session are stable, so they go first, where the cache
+keeps them and where the start of the context gives them a strong position. The instruction for
+this call goes last, beside the question it governs. What you never do is what the opener's
+harness did: bury a rule inside bulk material, far from both ends (where the published position
+results found use weakest), where every turn pushes it further from the end.
+
+The order is a parameter of the harness, not an accident of how the code grew. In the companion it
+is literally an argument:
+
+```python
+from mini_harness import Segment, assemble
+from mini_harness.scenarios import SESSION_INSTRUCTIONS, turn_volatile
+
+slots = {
+    "system": [Segment("system", SESSION_INSTRUCTIONS, name="instructions")],
+    "tools": tool_segments,       # one Segment per tool definition
+    "history": history,           # appended to every turn, never edited
+    "volatile": turn_volatile(t), # this turn's clock line and retrieved snippet
+}
+ctx = assemble(slots, ["system", "tools", "history", "volatile"], budget=4000)
+ctx.by_role()                     # tokens per role: what is competing for the budget
+```
+
+`assemble` raises an error when the order leaves a slot out or names one twice, so a slot cannot
+go missing by accident.
+
+<DatedCallout asOf="2026-12-07" accessed source="Anthropic, Prompting best practices docs" href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md" reminder="source">
+Anthropic's prompting guide says to place long documents and inputs near the top of the prompt,
+above the query, instructions and examples, and that queries at the end can improve response
+quality by up to 30 percent in its tests, especially with complex, multidocument inputs; the page
+does not describe the tests. Google's
+[long-context doc](https://aistudio.google.com/docs/long-context.md) says that in most cases,
+especially when the total context is long, the model performs better with the query at the end,
+after all the other context.
+</DatedCallout>
+
+## Prefix caching and what breaks it
+{/* anchor: prefix-caching */}
+
+Each call of the loop resends a context that is mostly the previous call's context plus one step.
+A **prefix cache** exploits that: the provider keeps the work it did on a request's leading part,
+and a later request that begins with exactly the same tokens reuses it instead of processing them
+again. Vendors call it prompt caching. The **cached prefix** is that leading part.
+
+*Exactly* is the operative word. Three vendors' docs say a hit needs an identical prefix, and the
+first difference ends the match for everything after it, even when the rest is unchanged. Each
+vendor renders a request in a fixed order (the two that publish theirs put tool definitions first,
+then the system instructions, then the messages), so a change early in that order costs everything
+rendered after it.
+
+The companion's cache model, shown here without its input checks, is that rule and nothing more:
+
+```python
+def cached_prefix_tokens(previous, current) -> int:
+    cached = 0
+    for a, b in zip(previous, current):  # the shorter one ends the run
+        if a != b:                        # the first differing segment ends the match
+            break
+        cached += a.tokens
+    return cached
+```
+
+It compares whole segments where real caches compare tokens, and it has no minimum length and no
+expiry; the module says so. The ordering lesson survives all three simplifications.
+
+What breaks a hit, from the vendors' own lists:
+
+- **A changed tool list.** Adding, removing, reordering or editing a definition changes an early
+  part of the prefix (three vendors' docs). Fix the tool list for the session; if tools must be
+  added, append them after the prefix.
+- **A timestamp or an ID near the top.** A clock line, a request ID or a session ID in the system
+  instructions changes on every call (the vendors' docs, and one company's account). The opener's
+  clock line, on the first line of the system prompt, guaranteed a miss on every call.
+- **Unstable serialization.** A JSON object whose keys come out in another order, or a file list
+  in another order, is a different prefix (one vendor's docs, one company's account). Serialize
+  with sorted keys and sorted lists.
+- **A changed reasoning setting.** Three vendors say changing the reasoning or thinking setting in
+  the middle of a session can cost cache hits. Choose it per session, or use a documented append
+  route where the API offers one (two vendors' docs describe one).
+- **Rewritten history.** Editing or summarizing an earlier turn changes the prefix from that turn
+  on. Two vendors' docs and two teams' published accounts advise appending instead.
+
+Three limits keep the picture honest.
+
+- **Caching saves cost and latency, not space.** Cached tokens still count toward the window (two
+  vendors' docs). A context too long to use well is still too long when it is cached.
+- **Hit rate is not the goal; total cost is.** Shrinking the context, by clearing old results or
+  compacting the history, rewrites the prefix and lowers reuse on the next call, yet fewer tokens
+  can still cost less. Two vendors' docs say to weigh it that way. [Chapter 3](/ai-engineering/chapters/agent-engineering/compaction-memory-handoffs/)
+  takes this up, and [Production AI Systems Ch 4](/ai-engineering/chapters/production-ai-systems/cost-engineering/)
+  builds the cost model.
+- **Caches have terms.** A minimum prefix length below which nothing is cached, a lifetime after
+  which an entry expires, and sometimes an explicit opt-in. They differ by vendor and change; read
+  the current terms before you promise a saving, and never promise a hit rate.
+
+One company's published account calls cache hit rate the single most important metric for an
+agent in production, while the vendors' docs tell you to judge a change that lowers it by total
+cost. Both hold at their
+own level, on this guide's reading: hit rate is the number to watch, total cost the one to decide
+by.
+
+Now the opener's two failures. Loading less helps both and removes neither, and the order matters
+even at the same total. The rule belongs in the session's instructions at the start of the stable
+prefix, not in the bulk material. The clock line belongs in the per-turn block, not on the first
+line of the system prompt: moved there, it lets the cache serve each call everything before that
+block, where before every match ended at the clock line. Caching makes the growth cheaper; it does
+not stop it.
+Every call still re-reads all that came before it, which is the re-read arithmetic of
+[Chapter 1](/ai-engineering/chapters/agent-engineering/harness-anatomy/) and the problem of
+[Chapter 3](/ai-engineering/chapters/agent-engineering/compaction-memory-handoffs/).
+
+<DatedCallout asOf="2026-12-07" accessed source="Anthropic, Prompt caching docs" href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md" reminder="source">
+Anthropic's caching doc requires "100 percent identical prompt segments" up to and including the
+block marked for caching; it caches `tools`, then `system`, then `messages`, and a change at one
+level invalidates that level and all later ones; it advises static content (tool definitions,
+system instructions, context, examples) at the beginning; and it says caching has no effect on
+output token generation. OpenAI's
+[caching guide](https://developers.openai.com/api/docs/guides/prompt-caching.md) requires the
+entire rendered prefix to match, says the cache stores key-value (KV) tensors for the prefix
+rather than the tokens, and advises stable instructions and shared material first, with
+timestamps and user-specific content at the end. Google's
+[caching doc](https://aistudio.google.com/docs/caching.md) says the first token that differs
+between two requests breaks the cache for everything after it, that tools serialize before the
+system instruction, and that every request should be ordered from static to volatile. Anthropic's
+[context-windows doc](https://platform.claude.com/docs/en/build-with-claude/context-windows.md)
+says cache reads and writes both count toward the window, and Google's caching doc says cached
+tokens count 1:1 toward context window size.
+</DatedCallout>
+
+<DatedCallout asOf="2026-12-07" accessed source="OpenAI, Prompt caching guide" href="https://developers.openai.com/api/docs/guides/prompt-caching.md" reminder="source">
+On the reasoning setting the vendors differ in detail (docs accessed 7 December 2026). OpenAI says
+`reasoning.effort` can change model-side reasoning instructions, and on supported models offers an
+appended configuration update that changes effort while keeping the earlier prefix. Anthropic's
+[caching doc](https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md) says a
+change to its thinking configuration always invalidates cached message blocks, and that changing
+effort can invalidate them too (on some models the tool and system caches as well), except when
+the change is carried in a system-role message inside the messages, on models that support
+per-message effort. Google's [caching doc](https://aistudio.google.com/docs/caching.md) says
+changing `thinking_level` mid-session invalidates 100% of the prompt prefix.
+</DatedCallout>
+
+<DatedCallout asOf="2026-12-07" accessed source="Gemini API docs, Context caching" href="https://aistudio.google.com/docs/caching.md" reminder="source">
+Caching defaults differ by vendor (docs accessed 7 December 2026).
+- **Google:** implicit caching on by default for Gemini 2.5 and newer, best effort with no
+  guaranteed retention (up to 24 hours), at least 4,096 input tokens on Gemini 4 and Gemini 3.
+- **Anthropic:** its
+  [Messages API](https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md) caches
+  when the request opts in with `cache_control`; a 5-minute default lifetime with a 1-hour option,
+  and a per-model minimum (512 tokens for Claude Fable 5.2).
+- **OpenAI:** [caches by default](https://developers.openai.com/api/docs/guides/prompt-caching.md)
+  on supported models; for GPT-5.6 and later, a 1,024-token minimum and a 30-minute default
+  lifetime.
+</DatedCallout>
+
+<DatedCallout asOf="2026-01-23" source="OpenAI, Unrolling the Codex agent loop" href="https://openai.com/index/unrolling-the-codex-agent-loop/" reminder="source">
+OpenAI's Codex team states the same rule (cache hits only on exact prefix matches, so static
+content first and variable content last). It reports that its own first support for MCP tools
+listed them in an inconsistent order, causing cache misses. It warns that honoring a tool-list
+change notification in the middle of a long conversation can cause an expensive cache miss, and
+it handles configuration changes mid-conversation, when it can, by appending a message.
+</DatedCallout>
+
+## Just in time, or up front
+{/* anchor: just-in-time */}
+
+There are two ways to give an agent what it needs. **Preloading** puts it in the context before
+the agent asks: the files, the docs, every tool definition. **Just-in-time** context keeps
+lightweight identifiers in the context (file paths, stored queries, URLs, document IDs) and lets
+the agent load the content through tools when it decides it needs it. Two vendors' engineering
+posts and one company's account describe the second.
+
+Each side has a price.
+
+- **Preloading** spends budget on every call, adds length that the model uses less well, and pays
+  for material the task never touches. In exchange the agent never waits for a fetch, and it cannot
+  fail to find something it did not know to look for.
+- **Just-in-time** spends calls and time: exploring at run time is slower than reading data
+  computed in advance (one vendor's post says so), each fetch is a step that can fail, and the
+  agent needs good identifiers and working tools to fetch with. In exchange the context holds what
+  the task actually touched.
+
+The judgment, which is this guide's: preload what is small, needed on most calls and stable (the
+rules, and a map of where things live); fetch what is large, needed on few calls, or reachable by
+a cheap and stable identifier. An identifier also makes a later reduction safe. Content can leave
+the context when its identifier stays, because the agent can fetch it again, and
+[Chapter 3](/ai-engineering/chapters/agent-engineering/compaction-memory-handoffs/) builds clearing
+on exactly that.
+
+The same idea works at four layers of the harness:
+
+- **Tool definitions.** Tool search loads a definition only when a search finds it, and two
+  vendors' docs say such definitions are added after the cached prefix, so the cache survives. [Chapter 4](/ai-engineering/chapters/agent-engineering/tool-design/) owns tool
+  search.
+- **Instructions.** An instruction file can be a short map that points to deeper sources rather
+  than a manual that crowds out the task. One team's published experiment did exactly that,
+  replacing a giant file with a short map
+  ([Chapter 8](/ai-engineering/chapters/agent-engineering/coding-agents-as-systems/) tells the
+  experiment). [Chapter 6](/ai-engineering/chapters/agent-engineering/skills-and-instructions/) owns
+  instruction files.
+- **Exploration.** A sub-agent explores in a fresh context of its own and returns only a condensed
+  summary, so the parent's context grows by the summary, not by the exploration.
+  [Chapter 7](/ai-engineering/chapters/agent-engineering/subagents-and-multi-agent/) owns
+  isolation and what a sub-agent returns.
+- **Documents.** Retrieval is the oldest form of just-in-time context:
+  [LLM App Engineering Ch 2](/ai-engineering/chapters/llm-app-engineering/retrieval-101/) and
+  [Ch 4](/ai-engineering/chapters/llm-app-engineering/rag-end-to-end/).
+
+<DatedCallout asOf="2025-09-29" source="Anthropic, Effective context engineering for AI agents" href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents" reminder="source">
+Anthropic's post describes "just in time" context: the agent maintains lightweight identifiers
+(file paths, stored queries, web links) and uses them to load data into context at runtime with
+tools, at the cost that runtime exploration is slower than retrieving pre-computed data. Google's
+[ADK post](https://developers.googleblog.com/architecting-efficient-context-aware-multi-agent-framework-for-production/)
+(4 December 2025) says every model call and sub-agent sees the minimum context required, and
+reaches for more explicitly through tools. Manus's
+[post](https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus)
+(18 July 2025) says its agent drops a web page's content from the context while keeping its URL,
+and a document's contents while its path stays available.
+</DatedCallout>
+
+## See it: eight turns, three orders
+
+The demo assembles the same eight turns of a support session three ways with the companion's
+`assemble`, and counts, against each previous turn, the tokens `cached_prefix_tokens` would serve.
+Predict before you open each tab: which order lets the cache serve the most, and what does moving
+one clock line to the front cost?
+
+<ContextBudgetExplorer client:visible data={contextData} />
+
+Read it as a comparison of three orders, not as a forecast. Stable-first serves 16,727 of the
+20,021 input tokens over eight turns from the cached prefix (83.5%): from turn 2 on, everything
+each turn shares with the one before, which is all of it except the previous turn's volatile tail.
+Volatile-first sends the same tokens and serves none, because the clock line leads and changes
+every turn. With tool search, one search definition (108 tokens) replaces eighteen (1,546) in the
+prefix, input falls to 10,461 tokens, and 78.6% is still served from the cache, because each
+definition the session needs is appended to the history as a tool result. The counts are the
+companion's proxy, the cache model works on whole segments, and "cached share" is neither a
+vendor's discount nor a hit rate to expect.
+
+<Practice id="assemble-a-claims-agent-context" difficulty={3}>
+You are building the harness for an insurance-claims agent. It has 25 tools, a 60-page claims
+handbook, and per-claim documents (adjusters' notes, descriptions of photos) that run to tens of
+thousands of tokens. The compliance team has one rule it insists on: the agent never states a
+payout amount before a person approves it. Sessions run 30 to 60 turns. Give:
+
+1. the slot order of each call;
+2. what you preload and what the agent fetches, and through which identifiers;
+3. three changes you forbid within a session to protect the cached prefix;
+4. how you would find out whether the agent still obeys the payout rule at turn 50.
+
+<details>
+<summary>One defensible answer</summary>
+
+- **Order.** Instructions (the role, the payout rule, the definition of done, a short map of the
+  handbook's sections and of the claim's documents) → tool definitions, fixed for the session →
+  the history, append-only → a per-turn block (the retrieved handbook passage, a claim-state
+  summary, the clock) → this turn's instruction and question.
+- **Preload** the instructions and the map: small, and needed on every call. Load the handful of
+  tools used on most turns and find the rest by tool search. **Fetch** handbook sections by
+  section ID, claim documents by document ID and earlier notes by note ID. No large document ever
+  enters the prefix.
+- **Forbidden mid-session:** editing or reordering the tool list (a tool found by search is
+  appended); a timestamp or a claim ID in the system instructions (both go in the per-turn block);
+  changing the reasoning setting; rewriting earlier turns outside the planned reduction of
+  [Chapter 3](/ai-engineering/chapters/agent-engineering/compaction-memory-handoffs/). Every JSON
+  payload is serialized with sorted keys.
+- **Measure.** Build long test sessions that ask for the payout at turns 5, 25 and 50, with the
+  relevant handbook passage at different positions, and count violations by turn and by context
+  length. If compliance falls with length, restate the rule in the per-turn block, which is cheap
+  because it sits after the cached prefix. And enforce the rule in code with an approval gate
+  ([Chapter 10](/ai-engineering/chapters/agent-engineering/agent-security/)): a rule the model can
+  forget is not a control.
+</details>
+</Practice>
+
+## How this is graded
+
+- **Technical Correctness** — you keep window, budget and context apart; you know a prefix cache
+  serves only an exact leading match and can name what breaks it; you state each degradation
+  result with its task, its models and its date.
+- **Trade-off Awareness** — this chapter's weighted dimension: you price each slot in budget,
+  quality, cost and cache; you choose preload or fetch item by item, with a reason; and you judge
+  a change that lowers the hit rate by total cost, not by the hit rate.
+- **Evaluation Rigor** — you treat published length and position results as a direction, and
+  measure where your own agent stops using what it was given, at the lengths and positions your
+  sessions actually reach.
+- **Communication** — you can explain in two sentences, to someone who has never heard of a prefix
+  cache, why the clock line goes last and the session's rules go first.
+
+### Industry variation
+
+- **Startup** — the bill and the latency arrive first: fix the order, freeze the tool list per
+  session and get cache reuse before you pay for a bigger window.
+- **Enterprise or regulated** — the rule that must not be missed (a disclosure, a limit) sits in
+  the stable prefix and is also enforced outside the model; per-request identifiers stay out of
+  the prefix and in the per-turn block.
+- **Big tech** — many tools and many teams editing them: tool search and a frozen, deterministically
+  ordered tool list per release become platform work, because one team that reorders its
+  definitions costs every agent's cache.
+- **Frontier lab** — long-horizon agents outrun any window, so the questions move to measuring
+  degradation on your own tasks and to what the harness keeps outside the context.
+
+## Stretch: the budget runs out mid-task
+
+Run the demo's session past turn 8 in your head. The history keeps growing by a user message, a
+tool call, a tool result and a reply every turn, and some of those results are long payment logs
+that the agent read once. Ordering keeps the cache warm; it does not stop the growth. At some turn
+the context reaches the budget in the middle of a task. What would you remove first, and what
+would each removal cost you: a fact, a fetch, or the cached prefix?
+
+Next: **Chapter 3, Compaction, memory and hand-offs**, where clearing, compaction and memory each
+answer that question, and each loses something different.

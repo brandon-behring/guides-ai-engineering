@@ -1,0 +1,1810 @@
+# Staged claims — cluster ma (Wave 3, agent_engineering)
+
+schema_version: 1
+topic: agent_engineering
+claims:
+  - id: claim_ma_research_system_internal_eval
+    text: "Anthropic's engineering post on its Research feature (Jun 13, 2025) reports that on its internal research eval a multi-agent system with a Claude Opus 4 lead agent and Claude Sonnet 4 subagents outperformed single-agent Claude Opus 4 by 90.2%, and that its internal evaluations show multi-agent research systems excel especially for breadth-first queries pursuing multiple independent directions at once."
+    family: multi-agent
+    chapters: []
+    evidence:
+      - url: https://www.anthropic.com/research/multi-agent-research-system
+        excerpt: "Jun 13, 2025"
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://www.anthropic.com/research/multi-agent-research-system
+        excerpt: "We found that a multi-agent system with Claude Opus 4 as the lead agent and Claude Sonnet 4 subagents outperformed single-agent Claude Opus 4 by 90.2% on our internal research eval."
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://www.anthropic.com/research/multi-agent-research-system
+        excerpt: "Our internal evaluations show that multi-agent research systems excel especially for breadth-first queries that involve pursuing multiple independent directions simultaneously."
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+  - id: claim_ma_research_system_token_variance
+    text: "In the same post Anthropic reports that, in its analysis of the BrowseComp evaluation, three factors explained 95% of performance variance, token usage by itself explaining 80% and the number of tool calls and the model choice the rest; it concludes that multi-agent systems work mainly because they help spend enough tokens to solve the problem."
+    family: multi-agent
+    chapters: []
+    evidence:
+      - url: https://www.anthropic.com/research/multi-agent-research-system
+        excerpt: "In our analysis, three factors explained 95% of the performance variance in the <a id=\"base-ui-_R_7okrninpfiv9kcnnb_\" data-base-ui-tooltip-trigger=\"\" target=\"_blank\" href=\"https://openai.com/index/browsecomp/\" rel=\"noopener noreferrer\">BrowseComp</a> evaluation (which tests the ability of browsing agents to locate hard-to-find information)."
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://www.anthropic.com/research/multi-agent-research-system
+        excerpt: "We found that token usage by itself explains 80% of the variance, with the number of tool calls and the model choice as the two other explanatory factors."
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://www.anthropic.com/research/multi-agent-research-system
+        excerpt: "Multi-agent systems work mainly because they help spend enough tokens to solve the problem."
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+  - id: claim_ma_research_system_token_cost
+    text: "Anthropic reports (Jun 13, 2025) that in its data agents typically use about 4x more tokens than chat interactions and multi-agent systems about 15x more than chats, so multi-agent systems need tasks whose value is high enough to pay for the increased performance."
+    family: multi-agent
+    chapters: []
+    evidence:
+      - url: https://www.anthropic.com/research/multi-agent-research-system
+        excerpt: "Jun 13, 2025"
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://www.anthropic.com/research/multi-agent-research-system
+        excerpt: "In our data, agents typically use about 4× more tokens than chat interactions, and multi-agent systems use about 15× more tokens than chats."
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://www.anthropic.com/research/multi-agent-research-system
+        excerpt: "For economic viability, multi-agent systems require tasks where the value of the task is high enough to pay for the increased performance."
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+  - id: claim_ma_research_system_poor_fit
+    text: "The same Anthropic post says domains that require all agents to share the same context, or that involve many dependencies between agents, are not a good fit for multi-agent systems today, and that most coding tasks involve fewer truly parallelizable tasks than research."
+    family: multi-agent coding-agents
+    chapters: []
+    evidence:
+      - url: https://www.anthropic.com/research/multi-agent-research-system
+        excerpt: "some domains that require all agents to share the same context or involve many dependencies between agents are not a good fit for multi-agent systems today."
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://www.anthropic.com/research/multi-agent-research-system
+        excerpt: "most coding tasks involve fewer truly parallelizable tasks than research, and LLM agents are not yet great at coordinating and delegating to other agents in real time."
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+  - id: claim_ma_subagent_compression
+    text: "Anthropic's engineering posts describe subagents as compression: each works in parallel in its own context window and condenses the most important tokens for the lead agent; a Sep 29, 2025 post says a subagent may use tens of thousands of tokens or more but returns a condensed summary, often 1,000-2,000 tokens, so the detailed search context stays isolated in the sub-agents."
+    family: multi-agent
+    chapters: []
+    evidence:
+      - url: https://www.anthropic.com/research/multi-agent-research-system
+        excerpt: "Subagents facilitate compression by operating in parallel with their own context windows, exploring different aspects of the question simultaneously before condensing the most important tokens for the lead research agent."
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents
+        excerpt: "Sep 29, 2025"
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents
+        excerpt: "Each subagent might explore extensively, using tens of thousands of tokens or more, but returns only a condensed, distilled summary of its work (often 1,000-2,000 tokens)."
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents
+        excerpt: "the detailed search context remains isolated within sub-agents, while the lead agent focuses on synthesizing and analyzing the results."
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+  - id: claim_ma_delegation_and_effort
+    text: "Anthropic reports that each subagent in its Research system needs an objective, an output format, guidance on tools and sources, and clear task boundaries; without detailed task descriptions its agents duplicated work, left gaps or missed information, and early versions spawned 50 subagents for simple queries, and because agents struggle to judge appropriate effort it embedded scaling rules in the prompts (1 agent with 3-10 tool calls for simple fact-finding, 2-4 subagents for direct comparisons, more than 10 for complex research)."
+    family: multi-agent
+    chapters: []
+    evidence:
+      - url: https://www.anthropic.com/research/multi-agent-research-system
+        excerpt: "Each subagent needs an objective, an output format, guidance on the tools and sources to use, and clear task boundaries."
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://www.anthropic.com/research/multi-agent-research-system
+        excerpt: "Without detailed task descriptions, agents duplicate work, leave gaps, or fail to find necessary information."
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://www.anthropic.com/research/multi-agent-research-system
+        excerpt: "Early agents made errors like spawning 50 subagents for simple queries, scouring the web endlessly for nonexistent sources, and distracting each other with excessive updates."
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://www.anthropic.com/research/multi-agent-research-system
+        excerpt: "Agents struggle to judge appropriate effort for different tasks, so we embedded scaling rules in the prompts."
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://www.anthropic.com/research/multi-agent-research-system
+        excerpt: "Simple fact-finding requires just 1 agent with 3-10 tool calls, direct comparisons might need 2-4 subagents with 10-15 calls each, and complex research might use more than 10 subagents with clearly divided responsibilities."
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+  - id: claim_ma_research_system_parallel_sync
+    text: "Anthropic reports that having its lead agent start 3-5 subagents in parallel, and subagents use 3+ tools in parallel, cut research time by up to 90% for complex queries; its lead agents still run each set of subagents synchronously, which simplifies coordination but means the lead cannot steer subagents, subagents cannot coordinate, and the system can wait on a single subagent."
+    family: multi-agent
+    chapters: []
+    evidence:
+      - url: https://www.anthropic.com/research/multi-agent-research-system
+        excerpt: "the lead agent spins up 3-5 subagents in parallel rather than serially"
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://www.anthropic.com/research/multi-agent-research-system
+        excerpt: "the subagents use 3+ tools in parallel"
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://www.anthropic.com/research/multi-agent-research-system
+        excerpt: "These changes cut research time by up to 90% for complex queries"
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://www.anthropic.com/research/multi-agent-research-system
+        excerpt: "Currently, our lead agents execute subagents synchronously, waiting for each set of subagents to complete before proceeding."
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://www.anthropic.com/research/multi-agent-research-system
+        excerpt: "This simplifies coordination, but creates bottlenecks in the information flow between agents."
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://www.anthropic.com/research/multi-agent-research-system
+        excerpt: "the lead agent can’t steer subagents, subagents can’t coordinate, and the entire system can be blocked while waiting for a single subagent to finish searching."
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+  - id: claim_ma_artifacts_by_reference
+    text: "Anthropic recommends that subagents store their outputs in external systems and pass lightweight references back to the coordinator, which it says prevents information loss across stages and reduces the token overhead of copying large outputs through conversation history."
+    family: multi-agent
+    chapters: []
+    evidence:
+      - url: https://www.anthropic.com/research/multi-agent-research-system
+        excerpt: "Subagents call tools to store their work in external systems, then pass lightweight references back to the coordinator."
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://www.anthropic.com/research/multi-agent-research-system
+        excerpt: "This prevents information loss during multi-stage processing and reduces token overhead from copying large outputs through conversation history."
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+  - id: claim_ma_when_multi_agent_helps
+    text: "A Claude blog post dated January 23, 2026 says that, in Anthropic's experience, multiple agents consistently outperform a single agent in three situations (context pollution degrading performance, tasks that can run in parallel, and specialization that improves tool selection or focus), that outside them coordination costs typically exceed the benefits, and that teams have spent months building multi-agent architectures only to find that improved prompting on a single agent achieved equivalent results."
+    family: multi-agent
+    chapters: []
+    evidence:
+      - url: https://claude.com/blog/building-multi-agent-systems-when-and-how-to-use-them
+        excerpt: "January 23, 2026"
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://claude.com/blog/building-multi-agent-systems-when-and-how-to-use-them
+        excerpt: "we&#x27;ve identified three situations where multiple agents consistently outperform a single agent: when context pollution degrades performance, when tasks can run in parallel, and when specialization improves tool selection or task focus."
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://claude.com/blog/building-multi-agent-systems-when-and-how-to-use-them
+        excerpt: "Outside these situations, the coordination costs typically exceed the benefits."
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://claude.com/blog/building-multi-agent-systems-when-and-how-to-use-them
+        excerpt: "At Anthropic, we’ve seen teams invest months building elaborate multi-agent architectures only to discover that improved prompting on a single agent achieved equivalent results."
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+  - id: claim_ma_token_overhead_3_10x
+    text: "The same post says that in Anthropic's testing multi-agent implementations typically use 3-10x more tokens than single-agent approaches for equivalent tasks, from context duplicated across agents, coordination messages and summaries for handoffs; that they often take longer overall than single-agent systems; and that the primary benefit of parallelization is thoroughness, not speed."
+    family: multi-agent
+    chapters: []
+    evidence:
+      - url: https://claude.com/blog/building-multi-agent-systems-when-and-how-to-use-them
+        excerpt: "In our testing, multi-agent implementations typically use 3-10x more tokens than single-agent approaches for equivalent tasks."
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://claude.com/blog/building-multi-agent-systems-when-and-how-to-use-them
+        excerpt: "This overhead stems from duplicating context across agents, coordination messages between agents, and summarizing results for handoffs."
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://claude.com/blog/building-multi-agent-systems-when-and-how-to-use-them
+        excerpt: "multi-agent systems often take longer overall than single-agent systems because of the sheer increase in total computation."
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://claude.com/blog/building-multi-agent-systems-when-and-how-to-use-them
+        excerpt: "The primary benefit of parallelization is thoroughness, not speed."
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+  - id: claim_ma_context_isolation_when
+    text: "The same post says subagents provide isolation, each operating in its own clean context, and that context isolation is most effective when a subtask generates high context volume (more than 1000 tokens) of which most is irrelevant to the main task."
+    family: multi-agent
+    chapters: []
+    evidence:
+      - url: https://claude.com/blog/building-multi-agent-systems-when-and-how-to-use-them
+        excerpt: "Subagents provide isolation, with each operating in its own clean context focused on its specific task."
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://claude.com/blog/building-multi-agent-systems-when-and-how-to-use-them
+        excerpt: "Context isolation is most effective when subtasks generate high context volume (more than 1000 tokens) but most of that information is irrelevant to the main task"
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+  - id: claim_ma_context_centric_decomposition
+    text: "The same post recommends dividing work by context boundaries rather than by type of work (an agent handling a feature should also handle its tests); dividing by type of work creates constant coordination overhead, and in one Anthropic experiment with agents specialized by software-development role (planner, implementer, tester, reviewer) the subagents spent more tokens on coordination than on actual work, whereas a verifier needs little context transfer and can blackbox-test."
+    family: multi-agent coding-agents
+    chapters: []
+    evidence:
+      - url: https://claude.com/blog/building-multi-agent-systems-when-and-how-to-use-them
+        excerpt: "Dividing by context boundaries means an agent handling a feature should also handle its tests, because it already possesses the necessary context."
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://claude.com/blog/building-multi-agent-systems-when-and-how-to-use-them
+        excerpt: "Dividing by type of work (one agent writes features, another writes tests, a third reviews code) creates constant coordination overhead."
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://claude.com/blog/building-multi-agent-systems-when-and-how-to-use-them
+        excerpt: "In one experiment with agents specialized by software development role (planner, implementer, tester, reviewer), the subagents spent more tokens on coordination than on actual work."
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://claude.com/blog/building-multi-agent-systems-when-and-how-to-use-them
+        excerpt: "Verification requires minimal context transfer by nature, so a verifier can blackbox-test a system without needing the full history of how it was built."
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+  - id: claim_ma_coordination_patterns
+    text: "A Claude blog post dated April 10, 2026 names five coordination patterns (generator-verifier, orchestrator-subagent, agent teams, message bus, shared state) and recommends starting with the simplest pattern that could work; it warns that a verifier is only as good as its criteria and a loop needs a maximum iteration limit with a fallback, that an orchestrator becomes an information bottleneck in which details are lost over several handoffs, and that shared-state systems need first-class termination conditions against reactive loops."
+    family: multi-agent
+    chapters: []
+    evidence:
+      - url: https://claude.com/blog/multi-agent-coordination-patterns
+        excerpt: "April 10, 2026"
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://claude.com/blog/multi-agent-coordination-patterns
+        excerpt: "Generator-verifier</strong>, for quality-critical output with explicit evaluation criteria"
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://claude.com/blog/multi-agent-coordination-patterns
+        excerpt: "Orchestrator-subagent</strong>, for clear task decomposition with bounded subtasks"
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://claude.com/blog/multi-agent-coordination-patterns
+        excerpt: "Agent teams</strong>, for parallel, independent, long-running subtasks"
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://claude.com/blog/multi-agent-coordination-patterns
+        excerpt: "Message bus</strong>, for event-driven pipelines with a growing agent ecosystem"
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://claude.com/blog/multi-agent-coordination-patterns
+        excerpt: "Shared-state</strong>, for collaborative work where agents build on each other&#x27;s findings"
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://claude.com/blog/multi-agent-coordination-patterns
+        excerpt: "We recommend starting with the simplest pattern that could work, watching where it struggles, and evolving from there."
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://claude.com/blog/multi-agent-coordination-patterns
+        excerpt: "The verifier is only as good as its criteria."
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://claude.com/blog/multi-agent-coordination-patterns
+        excerpt: "A maximum iteration limit with a fallback strategy (escalate to a human, return the best attempt with caveats) prevents this from becoming an infinite loop."
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://claude.com/blog/multi-agent-coordination-patterns
+        excerpt: "The orchestrator becomes an information bottleneck."
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://claude.com/blog/multi-agent-coordination-patterns
+        excerpt: "After several such handoffs, critical details are often lost or summarized away."
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://claude.com/blog/multi-agent-coordination-patterns
+        excerpt: "Reactive loops are a behavioral problem and need first-class termination conditions"
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+  - id: claim_ma_cognition_2025_against
+    text: "Cognition's post of 2025.06.12 states two principles, share full agent traces rather than individual messages and recognise that actions carry implicit decisions so conflicting decisions carry bad results; it recommends a single-threaded linear agent as the simplest way to follow them, says running multiple agents in collaboration in 2025 only results in fragile systems, and observes that a question-answering subagent's benefit is that its investigative work need not remain in the main agent's history."
+    family: multi-agent coding-agents
+    chapters: []
+    evidence:
+      - url: https://cognition.ai/blog/dont-build-multi-agents
+        excerpt: "2025.06.12"
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://cognition.ai/blog/dont-build-multi-agents
+        excerpt: "Share context, and share full agent traces, not just individual messages"
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://cognition.ai/blog/dont-build-multi-agents
+        excerpt: "Actions carry implicit decisions, and conflicting decisions carry bad results"
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://cognition.ai/blog/dont-build-multi-agents
+        excerpt: "The simplest way to follow the principles is to just use a single-threaded linear agent"
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://cognition.ai/blog/dont-build-multi-agents
+        excerpt: "it is evident that in 2025, running multiple agents in collaboration only results in fragile systems."
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://cognition.ai/blog/dont-build-multi-agents
+        excerpt: "The benefit of having a subagent in this case is that all the subagent’s investigative work does not need to remain in the history of the main agent, allowing for longer traces before running out of context."
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+  - id: claim_ma_cognition_2026_revision
+    text: "In a follow-up dated 2026.04.22, Cognition says it has begun to deploy multi-agent systems that work in practice: its earlier observations still hold for parallel-writer swarms, but it found a narrower class of patterns that do work, setups in which writes stay single-threaded and additional agents contribute intelligence rather than actions; it calls unstructured swarms mostly a distraction, describes the practical shape as map-reduce-and-manage, notes that most deployed setups are limited to read-only subagents, and reports that agents assume they share state with their children when they do not."
+    family: multi-agent coding-agents
+    chapters: []
+    evidence:
+      - url: https://cognition.ai/blog/multi-agents-working
+        excerpt: "2026.04.22"
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://cognition.ai/blog/multi-agents-working
+        excerpt: "At Cognition, we&#x27;ve begun to deploy multi-agent systems that actually work in practice."
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://cognition.ai/blog/multi-agents-working
+        excerpt: "Our original observations still hold today for parallel-writer swarms"
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://cognition.ai/blog/multi-agents-working
+        excerpt: "a narrower class of patterns that do: setups where multiple agents contribute intelligence to a task while writes stay single-threaded"
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://cognition.ai/blog/multi-agents-working
+        excerpt: "multi-agent systems work best today when writes stay single-threaded and the additional agents contribute intelligence rather than actions."
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://cognition.ai/blog/multi-agents-working
+        excerpt: "We think the unstructured-swarm approach, arbitrary networks of agents negotiating with each other, is mostly a distraction."
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://cognition.ai/blog/multi-agents-working
+        excerpt: "The practical shape is map-reduce-and-manage: a manager splits work, children execute, the manager synthesizes and reports back."
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://cognition.ai/blog/multi-agents-working
+        excerpt: "most multi-agent setups in the world are limited to “readonly” subagents, like web search subagents and code search subagents."
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://cognition.ai/blog/multi-agents-working
+        excerpt: "Agents assume they share state with their children when they don&#x27;t."
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+  - id: claim_ma_cognition_clean_reviewer
+    text: "Cognition reports (2026.04.22) that its review agent catches an average of 2 bugs per pull request, roughly 58% of them severe, even on pull requests its own coding agent wrote, and that the coding-review loop works best when the coding and review agents share no context beforehand; it concludes that clean context improves a generator-verifier loop."
+    family: multi-agent coding-agents
+    chapters: []
+    evidence:
+      - url: https://cognition.ai/blog/multi-agents-working
+        excerpt: "2026.04.22"
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://cognition.ai/blog/multi-agents-working
+        excerpt: "But even on PRs written by Devin"
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://cognition.ai/blog/multi-agents-working
+        excerpt: "Devin Review catches an average of 2 bugs per PR, of which roughly 58% are severe"
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://cognition.ai/blog/multi-agents-working
+        excerpt: "we found this technique to work best when the coding and review agents do not share any context beforehand."
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://cognition.ai/blog/multi-agents-working
+        excerpt: "clean context leads to a notable improvement in capabilities when using a generator-verifier loop."
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+  - id: claim_ma_openai_sdk_handoffs_vs_tools
+    text: "OpenAI's Agents SDK docs (accessed 2026-12-07) describe two orchestration patterns: agents as tools, where a manager keeps control of the conversation and calls specialists through Agent.as_tool(), for bounded subtasks; and handoffs, where a specialist becomes the active agent for the rest of the turn. Handoffs are represented to the model as tools and the receiving agent still sees the conversation history unless that is changed, while a tool-agent's nested run does not inherit the parent's conversation state automatically. The docs add that orchestrating via code is more deterministic and predictable in speed, cost and performance."
+    family: multi-agent
+    chapters: []
+    evidence:
+      - url: https://openai.github.io/openai-agents-python/multi_agent/
+        excerpt: "A manager agent keeps control of the conversation and calls specialist agents through <code>Agent.as_tool()</code>."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://openai.github.io/openai-agents-python/multi_agent/
+        excerpt: "A triage agent routes the conversation to a specialist, and that specialist becomes the active agent for the rest of the turn."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://openai.github.io/openai-agents-python/multi_agent/
+        excerpt: "Use <strong>agents as tools</strong> when a specialist should help with a bounded subtask but should not take over the user-facing conversation."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://openai.github.io/openai-agents-python/multi_agent/
+        excerpt: "orchestrating via code makes tasks more deterministic and predictable, in terms of speed, cost and performance."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://openai.github.io/openai-agents-python/handoffs/
+        excerpt: "Handoffs are represented as tools to the LLM."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://openai.github.io/openai-agents-python/handoffs/
+        excerpt: "the receiving agent still sees the conversation history unless you change it with an"
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://openai.github.io/openai-agents-python/tools/
+        excerpt: "The state options configure the nested agent run started by the tool call; the parent run's conversation state is not inherited automatically."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+  - id: claim_ma_openai_guide_single_first
+    text: "OpenAI's guide to building agents (an undated PDF, accessed 2026-12-07) recommends maximizing a single agent's capabilities first; it says tool overload depends on similarity, since some implementations manage more than 15 distinct tools while others struggle with fewer than 10 overlapping ones; and it contrasts a manager pattern, whose edges are tool calls, with a decentralized pattern, whose edges are one-way handoffs that transfer execution."
+    family: multi-agent
+    chapters: []
+    evidence:
+      - url: https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf
+        excerpt: "Our general recommendation is to maximize a single agent’s capabilities first."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf
+        excerpt: "Some implementations successfully manage\nmore than 15 well-defined, distinct tools while others struggle\nwith fewer than 10 overlapping tools."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf
+        excerpt: "In the manager\npattern, edges represent tool calls whereas in the decentralized pattern, edges represent handoffs\nthat transfer execution between agents."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf
+        excerpt: "Handoffs are a\none way transfer that allow an agent to delegate to another agent."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+  - id: claim_ma_adk_delegation
+    text: "Google's Agent Development Kit docs (accessed 2026-12-07) describe a coordinator agent that delegates to sub-agents either by LLM-driven delegation or by explicit invocation of a sub-agent wrapped as a tool (AgentTool); its collaborative workflows let a subagent run in a task mode that may ask the user for clarification and returns to the parent automatically, or a single-turn mode with no user interaction that can run in parallel."
+    family: multi-agent
+    chapters: []
+    evidence:
+      - url: https://adk.dev/workflows/patterns/index.md
+        excerpt: "Primarily uses **LLM-Driven Delegation** (requires clear `description`s on sub-agents and appropriate `instruction` on Coordinator) or **Explicit Invocation (`AgentTool`)** (Coordinator includes `AgentTool`-wrapped specialists in its `tools`)."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://adk.dev/workflows/collaboration/index.md
+        excerpt: "a coordinator agent handles delegation of tasks to one or more subagents"
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://adk.dev/workflows/collaboration/index.md
+        excerpt: "***Task***: User interaction for clarifications with automatic return to parent agent"
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://adk.dev/workflows/collaboration/index.md
+        excerpt: "***Single-turn:*** No user interaction with automatic return and can be run in parallel"
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+  - id: claim_ma_cc_subagent_isolation
+    text: "Claude Code's docs (accessed 2026-12-07) say a subagent does a side task in its own context window and returns only the summary; a non-fork subagent starts with a fresh, isolated context that does not see the conversation history, the skills already invoked or the files already read, and works from a delegation message Claude writes; its tool calls stay out of the main context."
+    family: multi-agent coding-agents
+    chapters: []
+    evidence:
+      - url: https://code.claude.com/docs/en/sub-agents.md
+        excerpt: "Use one when a side task would flood your main conversation with search results, logs, or file contents you won't reference again: the subagent does that work in its own context and returns only the summary."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://code.claude.com/docs/en/sub-agents.md
+        excerpt: "Each subagent starts with a fresh, isolated context window. It doesn't see your conversation history, the skills you've already invoked, or the files Claude has already read."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://code.claude.com/docs/en/sub-agents.md
+        excerpt: "Claude composes a delegation message that summarizes the task, and the subagent works from there."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://code.claude.com/docs/en/how-claude-code-works.md
+        excerpt: "Either way, the subagent's tool calls stay out of your context, and Claude gets back a summary when the subagent finishes."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+  - id: claim_ma_cc_when_not_subagent
+    text: "Claude Code's docs warn that many subagents returning detailed results can consume significant context and that each spends tokens of its own; they advise staying in the main conversation when phases such as planning, implementation and testing share significant context, or when latency matters because a non-fork subagent starts fresh and must gather context, and using a subagent when the work is self-contained and can return a summary."
+    family: multi-agent coding-agents
+    chapters: []
+    evidence:
+      - url: https://code.claude.com/docs/en/sub-agents.md
+        excerpt: "Running many subagents that each return detailed results can consume significant context, and each subagent spends tokens of its own while it runs."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://code.claude.com/docs/en/sub-agents.md
+        excerpt: "Multiple phases share significant context, such as planning, implementation, and testing"
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://code.claude.com/docs/en/sub-agents.md
+        excerpt: "Latency matters."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://code.claude.com/docs/en/sub-agents.md
+        excerpt: "A subagent that isn't a"
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://code.claude.com/docs/en/sub-agents.md
+        excerpt: "starts fresh and may need time to gather context"
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://code.claude.com/docs/en/sub-agents.md
+        excerpt: "The work is self-contained and can return a summary"
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+  - id: claim_ma_cc_fork_and_nesting
+    text: "In Claude Code (docs accessed 2026-12-07) a fork is a subagent that inherits the entire conversation; its first request reuses the parent's prompt cache, so it costs less than a fresh subagent for tasks that need the same context. By default a subagent can spawn subagents up to three layers below the main conversation."
+    family: multi-agent coding-agents
+    chapters: []
+    evidence:
+      - url: https://code.claude.com/docs/en/sub-agents.md
+        excerpt: "A fork is a subagent that inherits the entire conversation so far instead of starting fresh."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://code.claude.com/docs/en/sub-agents.md
+        excerpt: "its first request reuses the parent's"
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://code.claude.com/docs/en/sub-agents.md
+        excerpt: "Because of that reuse, a fork costs less than a fresh subagent for tasks that need the same context."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://code.claude.com/docs/en/sub-agents.md
+        excerpt: "By default, a subagent can spawn subagents of its own, up to three layers below the main conversation."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+  - id: claim_ma_cc_agent_teams
+    text: "Claude Code's agent teams are experimental and disabled by default (docs accessed 2026-12-07); the docs say they add coordination overhead and use significantly more tokens than a single session, that for sequential tasks, same-file edits or work with many dependencies a single session or subagents are more effective, and that two teammates editing the same file leads to overwrites."
+    family: multi-agent coding-agents
+    chapters: []
+    evidence:
+      - url: https://code.claude.com/docs/en/agent-teams.md
+        excerpt: "Agent teams are experimental and disabled by default."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://code.claude.com/docs/en/agent-teams.md
+        excerpt: "Agent teams add coordination overhead and use significantly more tokens than a single session."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://code.claude.com/docs/en/agent-teams.md
+        excerpt: "For sequential tasks, same-file edits, or work with many dependencies, a single session or"
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://code.claude.com/docs/en/agent-teams.md
+        excerpt: "Two teammates editing the same file leads to overwrites."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+  - id: claim_ma_codex_subagents
+    text: "OpenAI's Codex docs (accessed 2026-12-07) say subagent workflows consume more tokens than comparable single-agent runs; they recommend starting parallel agents on read-heavy tasks (exploration, tests, triage, summarization), caution that parallel write-heavy work can create conflicts and coordination overhead, have subagents return summaries rather than raw intermediate output, and say subagents inherit the current sandbox policy; in non-interactive flows, or whenever a run cannot surface a fresh approval, an action that needs new approval fails and the error goes back to the parent workflow."
+    family: multi-agent coding-agents
+    chapters: []
+    evidence:
+      - url: https://learn.chatgpt.com/docs/agent-configuration/subagents.md
+        excerpt: "Because each subagent does its own model and tool work, subagent workflows\nconsume more tokens than comparable single-agent runs."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://learn.chatgpt.com/docs/agent-configuration/subagents.md
+        excerpt: "As a starting point, use parallel agents for read-heavy tasks such as\nexploration, tests, triage, and summarization."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://learn.chatgpt.com/docs/agent-configuration/subagents.md
+        excerpt: "Be more careful with parallel\nwrite-heavy workflows, because agents editing code at once can create\nconflicts and increase coordination overhead."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://learn.chatgpt.com/docs/agent-configuration/subagents.md
+        excerpt: "Return **summaries** from subagents instead of raw intermediate output."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://learn.chatgpt.com/docs/agent-configuration/subagents.md
+        excerpt: "Subagents inherit your current sandbox policy."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://learn.chatgpt.com/docs/agent-configuration/subagents.md
+        excerpt: "In non-interactive flows, or whenever a run can't surface a fresh approval, an\naction that needs new approval fails and Codex surfaces the error back to the\nparent workflow."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+  - id: claim_ma_gemini_subagents
+    text: "Gemini CLI's docs (accessed 2026-12-07) say each subagent works in an independent context window, a separate context loop that saves tokens in the main conversation, that a subagent is exposed to the main agent as a tool of the same name, and that the CLI can also connect to remote subagents using the Agent-to-Agent (A2A) protocol."
+    family: multi-agent coding-agents
+    chapters: []
+    evidence:
+      - url: https://raw.githubusercontent.com/google-gemini/gemini-cli/main/docs/core/subagents.md
+        excerpt: "**Independent context window:** Interactions with a subagent happen in a\n  separate context loop, which saves tokens in your main conversation history."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://raw.githubusercontent.com/google-gemini/gemini-cli/main/docs/core/subagents.md
+        excerpt: "Subagents are exposed to the main agent as a tool of the same name."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://raw.githubusercontent.com/google-gemini/gemini-cli/main/docs/core/remote-agents.md
+        excerpt: "Gemini CLI supports connecting to remote subagents using the Agent-to-Agent\n(A2A) protocol."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+  - id: claim_ma_mast_taxonomy
+    text: "The MAST study (arXiv 2503.13657) annotated 1642 execution traces from 7 multi-agent frameworks run with GPT-4-series and Claude-series models on coding, math and general agent tasks, and identified 14 failure modes in 3 categories: system design issues, inter-agent misalignment and task verification. Its authors report that multi-agent systems' gains on popular benchmarks are often minimal compared with single-agent frameworks or simple baselines such as best-of-N sampling."
+    family: multi-agent
+    chapters: []
+    evidence:
+      - url: https://arxiv.org/html/2503.13657
+        excerpt: "comprising 1642 annotated execution traces collected from 7 popular MAS frameworks"
+        occurrence: 1
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/html/2503.13657
+        excerpt: "we collect traces from 7 popular MAS frameworks run with two main model families (GPT-4 series and Claude series), covering tasks such as coding, math problem-solving, and general agent functionalities."
+        occurrence: 1
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/html/2503.13657
+        excerpt: "This process identifies 14 unique modes, clustered into 3 categories: (i) system design issues, (ii) inter-agent misalignment, and (iii) task verification."
+        occurrence: 1
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/html/2503.13657
+        excerpt: "Despite the increasing adoption of MAS, their performance gains often remain minimal compared to single-agent frameworks <cite class=\"ltx_cite ltx_citemacro_cite\">[<a href=\"#bib.bib18\" title=\"\" class=\"ltx_ref\">18</a>]</cite> or simple baselines like best-of-N sampling <cite class=\"ltx_cite ltx_citemacro_cite\">[<a href=\"#bib.bib19\" title=\"\" class=\"ltx_ref\">19</a>]</cite>."
+        occurrence: 1
+        source_type: paper
+        source_quality: primary
+  - id: claim_ma_mast_verification_design
+    text: "MAST reports that its failures often stem from system design rather than only model limitations; that many verifiers in the studied systems perform only superficial checks, such as whether code compiles or TODO comments remain; that adding a high-level task-objective verification step to ChatDev improved task success by 15.6% on ProgramDev; and that inter-agent misalignment occurs even when agents in one framework communicate in natural language."
+    family: multi-agent
+    chapters: []
+    evidence:
+      - url: https://arxiv.org/html/2503.13657
+        excerpt: "failures identified by <span id=\"S1.I1.i4.p1.1.2\" class=\"ltx_text ltx_font_typewriter ltx_font_bold\">MAST</span> often stem from system design issues, not just LLM limitations or simple prompt following"
+        occurrence: 1
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/html/2503.13657
+        excerpt: "many existing verifiers perform only superficial checks, despite being prompted to perform thorough verification, such as checking if the code compiles or if there are leftover <span id=\"S4.p12.1.1\" class=\"ltx_text ltx_font_typewriter ltx_font_italic\">TODO</span> comments."
+        occurrence: 1
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/html/2503.13657
+        excerpt: "adding a high-level task objective verification step to ChatDev yields a +15.6% improvement in task success on ProgramDev"
+        occurrence: 1
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/html/2503.13657
+        excerpt: "the errors we observe in FC2 occur even when agents within the same framework communicate using natural language."
+        occurrence: 1
+        source_type: paper
+        source_quality: primary
+  - id: claim_ma_scaling_agent_systems
+    text: "Kim et al. (arXiv 2512.08296, last revised 8 Apr 2026, v3) ran controlled evaluations of 260 configurations (six agentic benchmarks, a single-agent and four multi-agent architectures, three LLM families, with tools, prompts and compute standardized) and report performance relative to a single-agent baseline ranging from +80.8% on decomposable financial reasoning to -70.0% on sequential planning."
+    family: multi-agent
+    chapters: []
+    evidence:
+      - url: https://arxiv.org/abs/2512.08296
+        excerpt: "last revised 8 Apr 2026 (this version, v3)"
+        occurrence: 1
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2512.08296
+        excerpt: "Across 260 configurations spanning six agentic benchmarks, five canonical architectures (Single-Agent and four Multi-Agent: Independent, Centralized, Decentralized, Hybrid), and three LLM families, we perform controlled evaluations, standardizing tools, prompts, and compute to isolate architectural effects."
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2512.08296
+        excerpt: "Relative performance change compared to single-agent baseline ranges from +80.8% on decomposable financial reasoning to -70.0% on sequential planning, demonstrating that architecture-task alignment determines collaborative success."
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+  - id: claim_ma_scaling_patterns
+    text: "The same paper reports that coordination yields diminishing returns once single-agent baselines exceed a certain performance, that tool-heavy tasks appear to incur multi-agent overhead, and that architectures without centralized verification tend to propagate errors more than centralized ones; its predictive model reaches a cross-validated R^2 of 0.373 across the six benchmarks and identifies the best-performing architecture for 87% of held-out configurations."
+    family: multi-agent
+    chapters: []
+    evidence:
+      - url: https://arxiv.org/abs/2512.08296
+        excerpt: "(1) a coordination yields diminishing returns once single-agent baselines exceed certain performance; (2) tool-heavy tasks appear to incur multi-agent overhead; and (3) architectures without centralized verification tend to propagate errors more than those with centralized coordination."
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2512.08296
+        excerpt: "The resulting model achieves a cross-validated R^2=0.373 across all six benchmarks"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2512.08296
+        excerpt: "The framework identifies the best-performing architecture for 87% of held-out configurations"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+  - id: claim_ma_a2a_version
+    text: "As of 2026-12-07 (accessed) the A2A specification page names 1.0.0 as its latest released version, with earlier versions listed and a document of changes from v0.3.0 to v1.0; the project's GitHub releases page lists a 1.0.1 patch release dated 2026-05-26."
+    family: multi-agent
+    chapters: []
+    evidence:
+      - url: https://a2a-protocol.org/latest/specification/
+        excerpt: "Latest Released Version</strong> <a href=\"https://a2a-protocol.org/v1.0.0/specification\"><code>1.0.0"
+        occurrence: 1
+        source_type: standard
+        source_quality: primary
+      - url: https://a2a-protocol.org/latest/specification/
+        excerpt: "Previous Versions"
+        occurrence: 1
+        source_type: standard
+        source_quality: primary
+      - url: https://a2a-protocol.org/latest/whats-new-v1/
+        excerpt: "This document provides a comprehensive overview of changes from A2A Protocol v0.3.0 to v1.0."
+        occurrence: 1
+        source_type: standard
+        source_quality: primary
+      - url: https://github.com/a2aproject/A2A/releases
+        excerpt: "1.0.1</a> (2026-05-26)"
+        occurrence: 1
+        source_type: repo
+        source_quality: primary
+  - id: claim_ma_a2a_opaque_agents
+    text: "The A2A specification defines A2A as an open standard for communication and interoperability between independent, potentially opaque AI agent systems, which collaborate on declared capabilities and exchanged information without sharing their internal thoughts, plans or tool implementations; it describes the protocol as async-first, designed for long-running tasks and human-in-the-loop interactions."
+    family: multi-agent
+    chapters: []
+    evidence:
+      - url: https://a2a-protocol.org/latest/specification/
+        excerpt: "The Agent2Agent (A2A) Protocol is an open standard designed to facilitate communication and interoperability between independent, potentially opaque AI agent systems."
+        occurrence: 1
+        source_type: standard
+        source_quality: primary
+      - url: https://a2a-protocol.org/latest/specification/
+        excerpt: "Opaque Execution:</strong> Agents collaborate based on declared capabilities and exchanged information, without needing to share their internal thoughts, plans, or tool implementations."
+        occurrence: 1
+        source_type: standard
+        source_quality: primary
+      - url: https://a2a-protocol.org/latest/specification/
+        excerpt: "Async First:</strong> Designed for (potentially very) long-running tasks and human-in-the-loop interactions."
+        occurrence: 1
+        source_type: standard
+        source_quality: primary
+  - id: claim_ma_a2a_agent_card
+    text: "In A2A every server must make an Agent Card available: a JSON metadata document describing the agent's identity, capabilities, skills, service endpoint and authentication requirements, which clients can find at the well-known URI /.well-known/agent-card.json; the specification defines a JWS signature for Agent Cards, and the v1.0 change document lists Agent Card signature verification using JWS and JSON canonicalization."
+    family: multi-agent
+    chapters: []
+    evidence:
+      - url: https://a2a-protocol.org/latest/specification/
+        excerpt: "A2A Servers <strong>MUST</strong> make an Agent Card available."
+        occurrence: 1
+        source_type: standard
+        source_quality: primary
+      - url: https://a2a-protocol.org/latest/specification/
+        excerpt: "Agent Card:</strong> A JSON metadata document published by an A2A Server, describing its identity, capabilities, skills, service endpoint, and authentication requirements."
+        occurrence: 1
+        source_type: standard
+        source_quality: primary
+      - url: https://a2a-protocol.org/latest/specification/
+        excerpt: "Well-Known URI:</strong> Accessing <code>https://{server_domain}/.well-known/agent-card.json"
+        occurrence: 1
+        source_type: standard
+        source_quality: primary
+      - url: https://a2a-protocol.org/latest/specification/
+        excerpt: "AgentCardSignature represents a JWS signature of an AgentCard."
+        occurrence: 1
+        source_type: standard
+        source_quality: primary
+      - url: https://a2a-protocol.org/latest/whats-new-v1/
+        excerpt: "Agent Card signature verification using JWS and JSON Canonicalization"
+        occurrence: 1
+        source_type: standard
+        source_quality: primary
+  - id: claim_ma_a2a_task_lifecycle
+    text: "A2A's Task is the fundamental unit of work, stateful and identified by a unique ID; the specification defines states for a task submitted and acknowledged and for one actively being processed, two interrupted states (the agent requires additional user input; authentication is required), and four terminal states (completed, failed, canceled, rejected) in which a task accepts no further messages."
+    family: multi-agent
+    chapters: []
+    evidence:
+      - url: https://a2a-protocol.org/latest/specification/
+        excerpt: "Task:</strong> The fundamental unit of work managed by A2A, identified by a unique ID. Tasks are stateful and progress through a defined lifecycle."
+        occurrence: 1
+        source_type: standard
+        source_quality: primary
+      - url: https://a2a-protocol.org/latest/specification/
+        excerpt: "Indicates that a task has been successfully submitted and acknowledged."
+        occurrence: 1
+        source_type: standard
+        source_quality: primary
+      - url: https://a2a-protocol.org/latest/specification/
+        excerpt: "Indicates that a task is actively being processed by the agent."
+        occurrence: 1
+        source_type: standard
+        source_quality: primary
+      - url: https://a2a-protocol.org/latest/specification/
+        excerpt: "Indicates that the agent requires additional user input to proceed. This is an interrupted state."
+        occurrence: 1
+        source_type: standard
+        source_quality: primary
+      - url: https://a2a-protocol.org/latest/specification/
+        excerpt: "Indicates that authentication is required to proceed. This is an interrupted state."
+        occurrence: 1
+        source_type: standard
+        source_quality: primary
+      - url: https://a2a-protocol.org/latest/specification/
+        excerpt: "Messages sent to Tasks that are in a terminal state (<code>TASK_STATE_COMPLETED</code>, <code>TASK_STATE_FAILED</code>, <code>TASK_STATE_CANCELED</code>, <code>TASK_STATE_REJECTED</code>) cannot accept further messages."
+        occurrence: 1
+        source_type: standard
+        source_quality: primary
+  - id: claim_ma_a2a_bindings
+    text: "The A2A specification maps its abstract operations onto protocol bindings for JSON-RPC, gRPC and HTTP/REST, requires an agent that supports several bindings to provide identical functionality across them, and delivers task updates by streaming or by push notifications posted to a client-provided webhook for long-running or disconnected work."
+    family: multi-agent
+    chapters: []
+    evidence:
+      - url: https://a2a-protocol.org/latest/specification/
+        excerpt: "Layer 3: Protocol Bindings</strong> provides concrete mappings of the abstract operations and data structures to specific protocol bindings (JSON-RPC, gRPC, HTTP/REST), including method names, endpoint patterns, and protocol-specific behaviors."
+        occurrence: 1
+        source_type: standard
+        source_quality: primary
+      - url: https://a2a-protocol.org/latest/specification/
+        excerpt: "When an agent supports multiple protocols, all supported protocols <strong>MUST</strong>:"
+        occurrence: 1
+        source_type: standard
+        source_quality: primary
+      - url: https://a2a-protocol.org/latest/specification/
+        excerpt: "Identical Functionality</strong>: Provide the same set of operations and capabilities"
+        occurrence: 1
+        source_type: standard
+        source_quality: primary
+      - url: https://a2a-protocol.org/latest/specification/
+        excerpt: "Streaming:</strong> Real-time, incremental updates for tasks (status changes, artifact chunks) delivered via protocol-specific streaming mechanisms."
+        occurrence: 1
+        source_type: standard
+        source_quality: primary
+      - url: https://a2a-protocol.org/latest/specification/
+        excerpt: "Push Notifications:</strong> Asynchronous task updates delivered via server-initiated HTTP POST requests to a client-provided webhook URL, for long-running or disconnected scenarios."
+        occurrence: 1
+        source_type: standard
+        source_quality: primary
+  - id: claim_ma_a2a_vs_mcp
+    text: "A2A's own documentation says A2A connects agents to each other while MCP connects each agent to its own tools, so one application may use A2A between agents and MCP inside each; an A2A blog post dated August 27, 2026 calls MCP the vertical integration layer connecting agents to tools and A2A the horizontal protocol for peer-to-peer collaboration."
+    family: multi-agent mcp
+    chapters: []
+    evidence:
+      - url: https://a2a-protocol.org/latest/topics/a2a-and-mcp/
+        excerpt: "A2A connects the agents to each other; MCP connects each agent to its own tools."
+        occurrence: 1
+        source_type: standard
+        source_quality: primary
+      - url: https://a2a-protocol.org/latest/topics/a2a-and-mcp/
+        excerpt: "An agentic application might use A2A to communicate with other agents. Inside,\neach agent uses MCP to work with its own tools and resources."
+        occurrence: 1
+        source_type: standard
+        source_quality: primary
+      - url: https://a2a-protocol.org/latest/blog/2026/08/27/a-new-chapter-for-a2a-joining-the-agentic-ai-foundation/
+        excerpt: "August 27, 2026"
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://a2a-protocol.org/latest/blog/2026/08/27/a-new-chapter-for-a2a-joining-the-agentic-ai-foundation/
+        excerpt: "While the Model Context Protocol (MCP) serves as the vertical integration layer connecting agents to internal tools and databases, A2A acts as the horizontal protocol enabling peer-to-peer collaboration."
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+  - id: claim_ma_a2a_governance
+    text: "The Linux Foundation announced on June 23, 2025 the launch of the Agent2Agent (A2A) project, an open protocol created by Google, saying A2A will remain vendor neutral under its governance; an A2A blog post dated August 27, 2026 says A2A has been accepted as a Growth Stage project at the Agentic AI Foundation (AAIF)."
+    family: multi-agent
+    chapters: []
+    evidence:
+      - url: https://www.linuxfoundation.org/press/linux-foundation-launches-the-agent2agent-protocol-project-to-enable-secure-intelligent-communication-between-ai-agents
+        excerpt: "June 23, 2025"
+        occurrence: 1
+        source_type: other
+        source_quality: primary
+      - url: https://www.linuxfoundation.org/press/linux-foundation-launches-the-agent2agent-protocol-project-to-enable-secure-intelligent-communication-between-ai-agents
+        excerpt: "today announced the launch of the Agent2Agent (A2A) project, an open protocol created by Google for secure agent-to-agent communication and collaboration."
+        occurrence: 1
+        source_type: other
+        source_quality: primary
+      - url: https://www.linuxfoundation.org/press/linux-foundation-launches-the-agent2agent-protocol-project-to-enable-secure-intelligent-communication-between-ai-agents
+        excerpt: "Under the Linux Foundation’s governance, A2A will remain vendor neutral"
+        occurrence: 1
+        source_type: other
+        source_quality: primary
+      - url: https://a2a-protocol.org/latest/blog/2026/08/27/a-new-chapter-for-a2a-joining-the-agentic-ai-foundation/
+        excerpt: "August 27, 2026"
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://a2a-protocol.org/latest/blog/2026/08/27/a-new-chapter-for-a2a-joining-the-agentic-ai-foundation/
+        excerpt: "The Agent2Agent (A2A) protocol has officially been accepted as a Growth Stage project at the Agentic AI Foundation (AAIF)."
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+  - id: claim_ma_cc_loop_harness
+    text: "Claude Code's docs (accessed 2026-12-07) describe its agentic loop as three phases, gather context, take action and verify results, in which each tool result feeds back to inform the next decision, and define the agentic harness as the layer around the model that provides the tools and manages the context the model sees."
+    family: coding-agents harness
+    chapters: []
+    evidence:
+      - url: https://code.claude.com/docs/en/how-claude-code-works.md
+        excerpt: "When you give Claude a task, it works through three phases: **gather context**, **take action**, and **verify results**."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://code.claude.com/docs/en/how-claude-code-works.md
+        excerpt: "Each tool use returns information that feeds back into the loop, informing Claude's next decision."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://code.claude.com/docs/en/how-claude-code-works.md
+        excerpt: "Claude Code is the layer around the model that provides the tools and manages the context the model sees. This surrounding layer is what the term agentic harness refers to."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+  - id: claim_ma_codex_loop
+    text: "OpenAI's post on the Codex agent loop (January 23, 2026) says each inference either produces a final response or requests a tool call, which the agent executes and appends to the prompt before querying the model again, until the model stops emitting tool calls; Codex keeps the old prompt an exact prefix of the new one so prompt-cache hits make sampling linear rather than quadratic, treats context-window management as one of the agent's responsibilities, and compacts the conversation once tokens exceed a threshold."
+    family: coding-agents harness
+    chapters: []
+    evidence:
+      - url: https://openai.com/index/unrolling-the-codex-agent-loop/
+        excerpt: "January 23, 2026"
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://openai.com/index/unrolling-the-codex-agent-loop/
+        excerpt: "As the result of the inference step, the model either (1) produces a final response to the user’s original input, or (2) requests a </span><i><span>tool call</span></i><span> that the agent is expected to perform"
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://openai.com/index/unrolling-the-codex-agent-loop/
+        excerpt: "In the case of (2), the agent executes the tool call and appends its output to the original prompt."
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://openai.com/index/unrolling-the-codex-agent-loop/
+        excerpt: "This process repeats until the model stops emitting tool calls and instead produces a message for the user"
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://openai.com/index/unrolling-the-codex-agent-loop/
+        excerpt: "In particular, note how the old prompt </span><i><span>is an exact prefix</span></i><span> of the new prompt."
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://openai.com/index/unrolling-the-codex-agent-loop/
+        excerpt: "When we get cache hits, </span><i><span>sampling the model is linear rather than quadratic</span></i><span>."
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://openai.com/index/unrolling-the-codex-agent-loop/
+        excerpt: "For this reason, </span><i><span>context window management</span></i><span> is one of the agent’s many responsibilities."
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://openai.com/index/unrolling-the-codex-agent-loop/
+        excerpt: "Our general strategy to avoid running out of context window is to </span><i><span>compact</span></i><span> the conversation once the number of tokens exceeds some threshold."
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+  - id: claim_ma_codex_sandbox_approvals
+    text: "OpenAI's Codex docs (accessed 2026-12-07) separate a sandbox mode (what Codex can technically do when it runs model-generated commands) from an approval policy (when it must ask first); the sandbox applies to spawned commands such as git, package managers and test runners, and in the CLI and IDE extension defaults to no network access and writes limited to the active workspace, with approval needed to edit outside the workspace or run commands that need the network. The Codex agent-loop post adds that tools from MCP servers are not sandboxed by Codex and must enforce their own guardrails."
+    family: coding-agents security
+    chapters: []
+    evidence:
+      - url: https://learn.chatgpt.com/docs/agent-approvals-security.md
+        excerpt: "**Sandbox mode**: What Codex can do technically (for example, where it can write and whether it can reach the network) when it executes model-generated commands."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://learn.chatgpt.com/docs/agent-approvals-security.md
+        excerpt: "**Approval policy**: When Codex must ask you before it executes an action (for example, leaving the sandbox, using the network, or running commands outside a trusted set)."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://learn.chatgpt.com/docs/sandboxing.md
+        excerpt: "If the agent runs tools like `git`, package managers, or test runners,\nthose commands inherit the same sandbox boundaries."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://learn.chatgpt.com/docs/agent-approvals-security.md
+        excerpt: "**Codex CLI / IDE extension**: OS-level mechanisms enforce sandbox policies."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://learn.chatgpt.com/docs/agent-approvals-security.md
+        excerpt: "Defaults include no network access and write permissions limited to the active workspace."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://learn.chatgpt.com/docs/agent-approvals-security.md
+        excerpt: "Codex asks for approval to edit files outside the workspace or to run commands that require network access."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://openai.com/index/unrolling-the-codex-agent-loop/
+        excerpt: "That is, other tools, such as those provided from MCP servers, are not sandboxed by Codex and are responsible for enforcing their own guardrails."
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+  - id: claim_ma_codex_cloud_two_phase
+    text: "OpenAI's docs (accessed 2026-12-07) describe Codex Cloud (Legacy) as running in isolated OpenAI-managed containers with a two-phase runtime: a setup phase that can use the network to install dependencies, then an agent phase that runs offline by default, with secrets configured for the environment available only during setup and removed before the agent phase starts."
+    family: coding-agents security
+    chapters: []
+    evidence:
+      - url: https://learn.chatgpt.com/docs/agent-approvals-security.md
+        excerpt: "Codex Cloud (Legacy)"
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://learn.chatgpt.com/docs/agent-approvals-security.md
+        excerpt: "Runs in isolated OpenAI-managed containers, preventing access to your host system or unrelated data."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://learn.chatgpt.com/docs/agent-approvals-security.md
+        excerpt: "Uses a two-phase runtime model: setup runs before the agent phase and can access the network to install specified dependencies, then the agent phase runs offline by default unless you enable internet access for that environment."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://learn.chatgpt.com/docs/agent-approvals-security.md
+        excerpt: "Secrets configured for cloud environments are available only during setup and are removed before the agent phase starts."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+  - id: claim_ma_cc_sandbox
+    text: "Claude Code's docs (accessed 2026-12-07) describe an operating-system-enforced sandbox around the shell commands Claude runs, off by default: by default sandboxed commands write to the working directory and a per-user temp directory, can read most of the machine including credential files such as ~/.ssh, and reach the network only through a proxy that checks hosts against allowed domains that start empty; the sandbox covers shell commands only, and Claude's file tools, MCP servers and hooks run outside it."
+    family: coding-agents security
+    chapters: []
+    evidence:
+      - url: https://code.claude.com/docs/en/sandboxing.md
+        excerpt: "The Bash sandbox is a boundary that the operating system enforces around the shell commands Claude runs on your machine."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://code.claude.com/docs/en/sandboxing.md
+        excerpt: "The sandbox is off by default."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://code.claude.com/docs/en/sandboxing.md
+        excerpt: "The table shows what a sandboxed command can reach by default"
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://code.claude.com/docs/en/sandboxing.md
+        excerpt: "By default, sandboxed commands can write to the current working directory, the per-user temp directory, and any"
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://code.claude.com/docs/en/sandboxing.md
+        excerpt: "Most of the machine, including credential files such as `~/.ssh` and `~/.aws/credentials`"
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://code.claude.com/docs/en/sandboxing.md
+        excerpt: "No direct route out. Connections go through a proxy on your machine that checks each host against your allowed domains, which start empty."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://code.claude.com/docs/en/sandboxing.md
+        excerpt: "The sandbox covers shell commands only."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://code.claude.com/docs/en/sandboxing.md
+        excerpt: "Claude's file tools, MCP servers, and hooks"
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+  - id: claim_ma_cc_permission_modes
+    text: "Claude Code's docs (accessed 2026-12-07) list permission modes including manual (asks before file edits and shell commands), accept edits (edits files and runs common filesystem commands without asking), plan (proposes a plan without editing source files) and auto (a classifier reviews most actions and blocks risky ones instead of asking); its checkpoints are separate from git and only cover file changes, and actions on remote systems such as databases, APIs and deployments cannot be checkpointed."
+    family: coding-agents security
+    chapters: []
+    evidence:
+      - url: https://code.claude.com/docs/en/how-claude-code-works.md
+        excerpt: "**Manual**: Claude asks before file edits and shell commands"
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://code.claude.com/docs/en/how-claude-code-works.md
+        excerpt: "**Accept edits**: Claude edits files and runs common filesystem commands like `mkdir` and `mv` without asking"
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://code.claude.com/docs/en/how-claude-code-works.md
+        excerpt: "**Plan**: Claude explores and proposes a plan without editing your source files"
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://code.claude.com/docs/en/how-claude-code-works.md
+        excerpt: "**Auto**: a classifier reviews most actions in the background and blocks the risky ones instead of asking you."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://code.claude.com/docs/en/how-claude-code-works.md
+        excerpt: "Checkpoints are separate from git and remain available when you resume a conversation."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://code.claude.com/docs/en/how-claude-code-works.md
+        excerpt: "They only cover file changes"
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://code.claude.com/docs/en/how-claude-code-works.md
+        excerpt: "Actions that affect remote systems (databases, APIs, deployments) can't be checkpointed."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+  - id: claim_ma_gemini_sandbox_policy
+    text: "Gemini CLI's docs (accessed 2026-12-07) say sandboxing isolates shell commands and file modifications from the host and is enabled by a flag, an environment variable (with values such as docker, podman, sandbox-exec, runsc and lxc) or a setting; its policy engine decides allow, deny or ask_user for each tool call, treats ask_user as deny in non-interactive mode, and has approval modes from plan (read-only) and default (most write tools need confirmation) to yolo (all tools auto-approved)."
+    family: coding-agents security
+    chapters: []
+    evidence:
+      - url: https://raw.githubusercontent.com/google-gemini/gemini-cli/main/docs/cli/sandbox.md
+        excerpt: "Sandboxing isolates potentially dangerous operations (such as shell commands or\nfile modifications) from your host system, providing a security barrier between\nAI operations and your environment."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://raw.githubusercontent.com/google-gemini/gemini-cli/main/docs/cli/sandbox.md
+        excerpt: "Enable sandboxing using one of the following methods (in order of precedence):"
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://raw.githubusercontent.com/google-gemini/gemini-cli/main/docs/cli/sandbox.md
+        excerpt: "`GEMINI_SANDBOX=true|docker|podman|sandbox-exec|runsc|lxc`"
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://raw.githubusercontent.com/google-gemini/gemini-cli/main/docs/reference/policy-engine.md
+        excerpt: "**Decision**: The action to take if the rule matches (`allow`, `deny`, or\n  `ask_user`)."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://raw.githubusercontent.com/google-gemini/gemini-cli/main/docs/reference/policy-engine.md
+        excerpt: "`ask_user`: The user is prompted to approve or deny the tool call. (In\n  non-interactive mode, this is treated as `deny`.)"
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://raw.githubusercontent.com/google-gemini/gemini-cli/main/docs/reference/policy-engine.md
+        excerpt: "`plan`: A strict, read-only mode for research and design."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://raw.githubusercontent.com/google-gemini/gemini-cli/main/docs/reference/policy-engine.md
+        excerpt: "`default`: The standard interactive mode where most write tools require\n  confirmation."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://raw.githubusercontent.com/google-gemini/gemini-cli/main/docs/reference/policy-engine.md
+        excerpt: "`yolo`: A mode where all tools are auto-approved (use with extreme caution)."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+  - id: claim_ma_instruction_files_three_agents
+    text: "Three coding agents load repository instruction files into context, each per its own docs (accessed 2026-12-07): Codex reads AGENTS.md files before doing any work, concatenating them from the project root down so files closer to the working directory override earlier guidance, up to 32 KiB by default; Claude Code can read AGENTS.md as the project instructions when no CLAUDE.md is present, and reads only its CLAUDE.md files when both exist; Gemini CLI concatenates its GEMINI.md context files and sends them with every prompt, loads more just in time when a tool touches a directory, and can be configured to read AGENTS.md."
+    family: coding-agents skills
+    chapters: []
+    evidence:
+      - url: https://learn.chatgpt.com/docs/agent-configuration/agents-md.md
+        excerpt: "Codex reads `AGENTS.md` files before doing any work."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://learn.chatgpt.com/docs/agent-configuration/agents-md.md
+        excerpt: "Codex concatenates files from the root down, joining them with blank lines. Files closer to your current directory override earlier guidance because they appear later in the combined prompt."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://learn.chatgpt.com/docs/agent-configuration/agents-md.md
+        excerpt: "`project_doc_max_bytes` (32 KiB by default)"
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://code.claude.com/docs/en/memory.md
+        excerpt: "Claude Code can read"
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://code.claude.com/docs/en/memory.md
+        excerpt: "as your project instructions, so a repository already set up for other coding agents works without adding a"
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://code.claude.com/docs/en/memory.md
+        excerpt: "An `AGENTS.md`, and no `CLAUDE.md` or `CLAUDE.local.md` in your working directory or above it | Your `AGENTS.md`"
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://code.claude.com/docs/en/memory.md
+        excerpt: "An `AGENTS.md` and a `CLAUDE.md` or `CLAUDE.local.md` in your working directory or above it | Your `CLAUDE.md` files only"
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://raw.githubusercontent.com/google-gemini/gemini-cli/main/docs/cli/gemini-md.md
+        excerpt: "It loads various context\nfiles from several locations, concatenates the contents of all found files, and\nsends them to the model with every prompt."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://raw.githubusercontent.com/google-gemini/gemini-cli/main/docs/cli/gemini-md.md
+        excerpt: "When a tool accesses a file or directory, the CLI\n      automatically scans for `GEMINI.md` files in that directory and its\n      ancestors up to a trusted root."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://raw.githubusercontent.com/google-gemini/gemini-cli/main/docs/cli/gemini-md.md
+        excerpt: "\"fileName\": [\"AGENTS.md\", \"CONTEXT.md\", \"GEMINI.md\"]"
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+  - id: claim_ma_instructions_not_enforced
+    text: "Claude Code's docs (accessed 2026-12-07) say CLAUDE.md files are context, not enforced configuration; they recommend under 200 lines per file because longer files consume more context and reduce adherence, note that contradictory instructions may be resolved arbitrarily, and point to deterministic mechanisms the harness must execute (a hook, a deny rule or a managed setting) for actions that must always or never happen."
+    family: coding-agents skills harness
+    chapters: []
+    evidence:
+      - url: https://code.claude.com/docs/en/memory.md
+        excerpt: "Claude treats CLAUDE.md files and auto memory as context. They aren't enforced configuration."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://code.claude.com/docs/en/memory.md
+        excerpt: "target under 200 lines per CLAUDE.md file. Longer files consume more context and reduce adherence."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://code.claude.com/docs/en/memory.md
+        excerpt: "if two instructions contradict each other, Claude may pick one arbitrarily."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://code.claude.com/docs/en/best-practices.md
+        excerpt: "Deterministic: you configure the instruction, and Claude Code (the harness) *has* to execute this."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://code.claude.com/docs/en/best-practices.md
+        excerpt: "This can be a hook, a deny rule, or a managed setting."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://code.claude.com/docs/en/hooks-guide.md
+        excerpt: "Hooks are user-defined shell commands. Claude Code runs them at specific points in its lifecycle, which gives you deterministic control: certain actions always happen rather than relying on the LLM to choose to run them."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+  - id: claim_ma_check_to_run
+    text: "Claude Code's and Codex's best-practice docs (accessed 2026-12-07) both tie an agent's ability to finish reliably to a check it can run: Claude Code says Claude stops when work looks done and can close the loop itself given something that comes back pass or fail, calling the command that runs it the single most useful line in CLAUDE.md; Codex's guide says AGENTS.md should cover build, test and lint commands and what done means, and that Codex can run the test-and-review loop only if it knows what good looks like."
+    family: coding-agents
+    chapters: []
+    evidence:
+      - url: https://code.claude.com/docs/en/best-practices.md
+        excerpt: "Claude stops when the work looks done."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://code.claude.com/docs/en/best-practices.md
+        excerpt: "If you give it something that comes back pass or fail, Claude can close that loop itself."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://code.claude.com/docs/en/best-practices.md
+        excerpt: "If your repo already has one of these, the single most useful line in your `CLAUDE.md` is the command that runs it."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://learn.chatgpt.com/guides/best-practices.md
+        excerpt: "Build, test, and lint commands"
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://learn.chatgpt.com/guides/best-practices.md
+        excerpt: "What done means and how to verify work"
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://learn.chatgpt.com/guides/best-practices.md
+        excerpt: "Codex can do this loop for you, but only if it knows what “good” looks like."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+  - id: claim_ma_repo_setup_guidance
+    text: "Both vendors' guides advise keeping instruction files short and limited to what the agent cannot discover: Claude Code's says to write down only what Claude cannot find by reading the repository or would otherwise rediscover every session, and Codex's says a short, accurate AGENTS.md is more useful than a long one, that many quality issues are setup issues (wrong working directory, missing write access, missing tools), and that approval and sandboxing should stay tight by default and loosen only for trusted repositories or workflows."
+    family: coding-agents
+    chapters: []
+    evidence:
+      - url: https://code.claude.com/docs/en/best-practices.md
+        excerpt: "Only write down what Claude can't find by reading the repo, or what it would otherwise spend time rediscovering every session."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://learn.chatgpt.com/guides/best-practices.md
+        excerpt: "A short, accurate `AGENTS.md` is more useful than a long file full of vague rules."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://learn.chatgpt.com/guides/best-practices.md
+        excerpt: "Many quality issues are\n  really setup issues, like the wrong working directory, missing write access,\n  wrong model defaults, or missing tools and connectors."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://learn.chatgpt.com/guides/best-practices.md
+        excerpt: "Keep approval and sandboxing tight by default, then loosen permissions only for trusted repos or specific workflows once the need is clear."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+  - id: claim_ma_agents_md_format
+    text: "The AGENTS.md site (accessed 2026-12-07) describes AGENTS.md as a simple, open format, a README for agents carrying build steps, tests and conventions, used by over 60k open-source projects; the closest AGENTS.md to the edited file wins and explicit user prompts override everything; an agent will attempt to run the programmatic checks it lists and fix failures; and the format is stewarded by the Agentic AI Foundation under the Linux Foundation."
+    family: coding-agents skills
+    chapters: []
+    evidence:
+      - url: https://agents.md/
+        excerpt: "A simple, open format for guiding coding agents,<!-- --> <br class=\"hidden sm:block\"/>used by over<!-- --> <a href=\"https://github.com/search?q=path%3AAGENTS.md+NOT+is%3Afork+NOT+is%3Aarchived&amp;type=code\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"underline hover:no-underline\">60k open-source projects</a>."
+        occurrence: 1
+        source_type: standard
+        source_quality: primary
+      - url: https://agents.md/
+        excerpt: "Think of AGENTS.md as a <strong>README for agents"
+        occurrence: 1
+        source_type: standard
+        source_quality: primary
+      - url: https://agents.md/
+        excerpt: "build steps, tests, and conventions that might clutter a README or aren’t relevant to human contributors."
+        occurrence: 1
+        source_type: standard
+        source_quality: primary
+      - url: https://agents.md/
+        excerpt: "The closest AGENTS.md to the edited file wins; explicit user chat prompts override everything."
+        occurrence: 1
+        source_type: standard
+        source_quality: primary
+      - url: https://agents.md/
+        excerpt: "The agent will attempt to execute relevant programmatic checks and fix failures before finishing the task."
+        occurrence: 1
+        source_type: standard
+        source_quality: primary
+      - url: https://agents.md/
+        excerpt: "AGENTS.md is now stewarded by the<!-- --> <a href=\"https://aaif.io\" class=\"underline hover:no-underline\">Agentic AI Foundation</a> <!-- -->under the Linux Foundation."
+        occurrence: 1
+        source_type: standard
+        source_quality: primary
+  - id: claim_ma_harness_engineering_experiment
+    text: "OpenAI's harness-engineering post (February 11, 2026) reports one internal team's experiment over five months building an internal beta product with 0 lines of manually written code: roughly 1,500 pull requests opened and merged with three engineers driving Codex, early progress slow because the environment was underspecified rather than because the agent was incapable; OpenAI says the result depends heavily on that repository's structure and tooling and should not be assumed to generalize."
+    family: coding-agents harness
+    chapters: []
+    evidence:
+      - url: https://openai.com/index/harness-engineering/
+        excerpt: "February 11, 2026"
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://openai.com/index/harness-engineering/
+        excerpt: "Over the past five months, our team has been running an experiment"
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://openai.com/index/harness-engineering/
+        excerpt: "building and shipping an internal beta of a software product with</span><b><span> 0 lines of manually-written code</span></b><span>."
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://openai.com/index/harness-engineering/
+        excerpt: "roughly 1,500 pull requests have been opened and merged with a small team of just three engineers driving Codex."
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://openai.com/index/harness-engineering/
+        excerpt: "Early progress was slower than we expected, not because Codex was incapable, but because the environment was underspecified."
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://openai.com/index/harness-engineering/
+        excerpt: "This behavior depends heavily on the specific structure and tooling of this repository and should not be assumed to generalize without similar investment—at least, not yet."
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+  - id: claim_ma_harness_engineering_map
+    text: "The same post reports that the team tried a “one big AGENTS.md” approach, which failed in predictable ways, and that instead a short AGENTS.md of roughly 100 lines serves as a map, with pointers into a structured docs/ directory treated as the system of record; that anything the agent cannot access in context effectively does not exist for it; that the app was made bootable per git worktree so the agent could drive one instance per change; that custom lints carry remediation instructions in their error messages and CI jobs validate the knowledge base; and that the agent replicates patterns already in the repository, even suboptimal ones."
+    family: coding-agents harness skills
+    chapters: []
+    evidence:
+      - url: https://openai.com/index/harness-engineering/
+        excerpt: "We tried the “one big"
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://openai.com/index/harness-engineering/
+        excerpt: "It failed in predictable ways"
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://openai.com/index/harness-engineering/
+        excerpt: "A short </span><span class=\"prose O1uGIG_inlineCode\"><code class=\"wrap-anywhere\"><span>AGENTS.md</span></code></span><span> (roughly 100 lines) is injected into context and serves primarily as a map, with pointers to deeper sources of truth elsewhere."
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://openai.com/index/harness-engineering/
+        excerpt: "The repository’s knowledge base lives in a structured </span><span class=\"prose O1uGIG_inlineCode\"><code class=\"wrap-anywhere\"><span>docs/</span></code></span><span> directory treated as the system of record."
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://openai.com/index/harness-engineering/
+        excerpt: "From the agent’s point of view, anything it can’t access in-context while running effectively doesn’t exist."
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://openai.com/index/harness-engineering/
+        excerpt: "we made the app bootable per git worktree, so Codex could launch and drive one instance per change."
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://openai.com/index/harness-engineering/
+        excerpt: "Because the lints are custom, we write the error messages to inject remediation instructions into agent context."
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://openai.com/index/harness-engineering/
+        excerpt: "Dedicated linters and CI jobs validate that the knowledge base is up to date, cross-linked, and structured correctly."
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://openai.com/index/harness-engineering/
+        excerpt: "Codex replicates patterns that already exist in the repository—even uneven or suboptimal ones."
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+  - id: claim_ma_sweagent_aci
+    text: "The SWE-agent paper (arXiv 2405.15793) argues that LM agents are a new category of end users who benefit from purpose-built interfaces, and proposes agent-computer interface principles: simple actions, informative but concise environment feedback, and guardrails such as a linter in the edit command; in its ablation on 300 SWE-bench Lite instances with the GPT-4 configuration, the interface solved 10.7 percentage points more instances than a baseline agent with only the default Linux shell."
+    family: coding-agents tools
+    chapters: []
+    evidence:
+      - url: https://arxiv.org/abs/2405.15793
+        excerpt: "we posit that LM agents represent a new category of end users with their own needs and abilities, and would benefit from specially-built interfaces to the software they use."
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/html/2405.15793
+        excerpt: "Actions should be simple and easy to understand for agents."
+        occurrence: 1
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/html/2405.15793
+        excerpt: "Environment feedback should be informative but concise."
+        occurrence: 1
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/html/2405.15793
+        excerpt: "Guardrails mitigate error propagation and hasten recovery."
+        occurrence: 1
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/html/2405.15793
+        excerpt: "we integrate a code linter into the <span id=\"S3.p5.1.1\" class=\"ltx_text ltx_font_typewriter\">edit</span> function to alert the agent of mistakes it may have introduced when editing a file."
+        occurrence: 1
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/html/2405.15793
+        excerpt: "<annotation encoding=\"application/x-tex\">300</annotation></semantics></math> SWE-bench test instances (SWE-bench Lite)"
+        occurrence: 1
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/html/2405.15793
+        excerpt: "We perform several ablations of the SWE-agent interface, specifically with respect to the SWE-agent w/ GPT-4 configuration"
+        occurrence: 1
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/html/2405.15793
+        excerpt: "<annotation encoding=\"application/x-tex\">10.7</annotation></semantics></math> percentage points <em id=\"S1.p4.1.1\" class=\"ltx_emph ltx_font_italic\">more</em> instances than the baseline agent, which uses only the default Linux shell"
+        occurrence: 1
+        source_type: paper
+        source_quality: primary
+  - id: claim_ma_swebench_grading
+    text: "OpenAI's February 23, 2026 post describes how SWE-bench grades a coding agent: the model does not see the tests, produces a code change from the original issue text and the repository before the fix, and passes a problem only if all tests pass after the change is applied."
+    family: coding-agents agent-evals
+    chapters: []
+    evidence:
+      - url: https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/
+        excerpt: "February 23, 2026"
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/
+        excerpt: "The model does not see the tests. It has to produce a code change given only the original issue text and the state of the repository before the fix. It passes a problem only if all tests pass after the code change is applied."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+  - id: claim_ma_swebv_stopped_reporting
+    text: "OpenAI's February 23, 2026 post says SWE-bench Verified is increasingly contaminated, that all frontier models it tested could reproduce the original human-written gold patch, that OpenAI has stopped reporting SWE-bench Verified scores and recommends other model developers do so too, and that until it has new evaluations it recommends reporting SWE-bench Pro."
+    family: coding-agents agent-evals c1 c11
+    chapters: []
+    evidence:
+      - url: https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/
+        excerpt: "February 23, 2026"
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/
+        excerpt: "SWE-bench Verified is increasingly contaminated."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/
+        excerpt: "In our analysis we found that all frontier models we tested were able to reproduce the original, human-written bug fix used as the ground-truth reference, known as the gold patch"
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/
+        excerpt: "This is why we have stopped reporting SWE-bench Verified scores, and we recommend that other model developers do so too."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/
+        excerpt: "Until we have those, OpenAI recommends reporting results for SWE-bench Pro."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+  - id: claim_ma_swebv_audit
+    text: "OpenAI audited a 27.6% subset of SWE-bench Verified, problems models often failed to solve, and found at least 59.4% of the audited problems have flawed test cases; 35.5% of audited tasks had narrow tests enforcing specific implementation details and 18.8% had wide tests checking functionality the problem description did not specify."
+    family: coding-agents agent-evals c1
+    chapters: []
+    evidence:
+      - url: https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/
+        excerpt: "We audited a 27.6% subset of the dataset that models often failed to solve"
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/
+        excerpt: "at least 59.4% of the audited problems have flawed test cases"
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/
+        excerpt: "35.5% of the audited tasks have strict test cases that enforce specific implementation details, invalidating many functionally correct submissions, which we call </span><i><span>narrow test cases."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/
+        excerpt: "18.8% of the audited tasks have tests that check for additional functionality that wasn’t specified in the problem description, which we call </span><i><span>wide test cases."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+  - id: claim_ma_swebench_pro
+    text: "SWE-Bench Pro (arXiv 2509.16941) has 1,865 problems from 41 actively maintained repositories, split into a public set (11 repositories), a held-out set (12) and a commercial set (18 proprietary repositories), with long-horizon tasks that may take a professional engineer hours to days and often span multiple files."
+    family: coding-agents agent-evals
+    chapters: []
+    evidence:
+      - url: https://arxiv.org/abs/2509.16941
+        excerpt: "SWE-BENCH PRO contains 1,865 problems sourced from a diverse set of 41 actively maintained repositories spanning business applications, B2B services, and developer tools."
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2509.16941
+        excerpt: "The benchmark is partitioned into a public set with open access to problems sourced from 11 repositories, a held-out set of 12 repositories and a commercial set of 18 proprietary repositories"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2509.16941
+        excerpt: "Our benchmark features long-horizon tasks that may require hours to days for a professional software engineer to complete, often involving patches across multiple files and substantial code modifications."
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+  - id: claim_ma_swebench_pro_v2_harness
+    text: "SWE-Bench Pro V2 (arXiv 2610.24206, last revised 11 Nov 2026) says improving agents interact with the evaluation environment in ways the original harness did not anticipate; it repaired or retired 480 of the 731 tasks and hardened the protocol (network restricted to the model endpoint, every patch re-graded in a clean container) so agents cannot retrieve upstream fixes or get credit for changes outside their patch; on the 642 V2 tasks frontier agents resolve up to 99.4%."
+    family: coding-agents agent-evals c1
+    chapters: []
+    evidence:
+      - url: https://arxiv.org/abs/2610.24206
+        excerpt: "last revised 11 Nov 2026 (this version, v2)"
+        occurrence: 1
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2610.24206
+        excerpt: "As agents improve, they reach task issues earlier agents never touched and interact with the evaluation environment in ways the original harness did not anticipate."
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2610.24206
+        excerpt: "repaired or retired 480 of the 731 tasks"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2610.24206
+        excerpt: "A hardened protocol restricts network access to the model endpoint and re-grades every patch in a clean container, so agents cannot retrieve upstream fixes or get credit for changes outside their patch."
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2610.24206
+        excerpt: "On the 642 V2 tasks frontier agents resolve up to 99.4% while other systems stay clearly separated, and a 51-task Hard split spreads systems from 52.9% to 98.0%."
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+  - id: claim_ma_swebench_git_leak
+    text: "An issue opened on Sep 3, 2025 on the SWE-bench repository (a third-party report, secondary) documented agents on SWE-bench Verified looking at future repository state, for example running git log --all, which leaked commits that directly fixed the issue; SWE-Bench Pro V2's hardened protocol is designed so agents cannot retrieve upstream fixes."
+    family: coding-agents agent-evals security
+    chapters: []
+    evidence:
+      - url: https://github.com/SWE-bench/SWE-bench/issues/465
+        excerpt: "opened </span><a class=\"dateLink__IC75fj prc-Link-Link-9ZwDx\" data-component=\"Link\" href=\"https://github.com/SWE-bench/SWE-bench/issues/465#issue-3380321045\" data-testid=\"issue-body-header-link\"><relative-time class=\"RelativeTime__isT-DQ\" data-component=\"RelativeTime\">on Sep 3, 2025"
+        occurrence: 1
+        source_type: repo
+        source_quality: secondary
+      - url: https://github.com/SWE-bench/SWE-bench/issues/465
+        excerpt: "We've identified multiple loopholes with SWE Bench Verified where agents may look at future repository state"
+        occurrence: 4
+        source_type: repo
+        source_quality: secondary
+      - url: https://github.com/SWE-bench/SWE-bench/issues/465
+        excerpt: "the agent uses <code class=\"notranslate\">git log --all</code> which leaks future commits that directly fix the issue"
+        occurrence: 1
+        source_type: repo
+        source_quality: secondary
+      - url: https://arxiv.org/abs/2610.24206
+        excerpt: "A hardened protocol restricts network access to the model endpoint and re-grades every patch in a clean container, so agents cannot retrieve upstream fixes or get credit for changes outside their patch."
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+  - id: claim_ma_terminal_bench_2
+    text: "Terminal-Bench 2.0 (arXiv 2601.11868, submitted 17 Jan 2026) is a curated hard benchmark of 89 tasks in computer terminal environments, each with its own environment, a human-written solution and tests for verification; at publication frontier models and agents scored less than 65%."
+    family: coding-agents agent-evals
+    chapters: []
+    evidence:
+      - url: https://arxiv.org/abs/2601.11868
+        excerpt: "Submitted on 17 Jan 2026"
+        occurrence: 1
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2601.11868
+        excerpt: "a carefully curated hard benchmark composed of 89 tasks in computer terminal environments inspired by problems from real workflows"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2601.11868
+        excerpt: "Each task features a unique environment, human-written solution, and comprehensive tests for verification."
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2601.11868
+        excerpt: "We show that frontier models and agents score less than 65\\% on the benchmark"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+  - id: claim_ma_metr_rct_2025
+    text: "METR's randomized controlled trial (arXiv 2507.09089) of 16 experienced open-source developers completing 246 tasks in mature projects with AI tools of the February-June 2025 frontier found that allowing AI increased completion time by 19%, while the developers had forecast a 24% reduction and afterwards estimated a 20% reduction."
+    family: coding-agents
+    chapters: []
+    evidence:
+      - url: https://arxiv.org/abs/2507.09089
+        excerpt: "We conduct a randomized controlled trial (RCT) to understand how AI tools at the February-June 2025 frontier affect the productivity of experienced open-source developers."
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2507.09089
+        excerpt: "16 developers with moderate AI experience complete 246 tasks in mature projects on which they have an average of 5 years of prior experience."
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2507.09089
+        excerpt: "Surprisingly, we find that allowing AI actually increases completion time by 19%--AI tooling slowed developers down."
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2507.09089
+        excerpt: "Before starting tasks, developers forecast that allowing AI will reduce completion time by 24%. After completing the study, developers estimate that allowing AI reduced completion time by 20%."
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+  - id: claim_ma_metr_2026_update
+    text: "METR's update of February 24, 2026 says its follow-up experiment (57 developers, 143 repositories, 800+ tasks) gives an unreliable signal of the current productivity effect, mainly because developers who do not wish to work without AI increasingly declined to participate, which likely biases the speedup estimate downwards; its raw results show some evidence for speedup, with estimates of -18% (CI -38% to +9%) for returning developers and -4% (CI -15% to +9%) for new ones, against the early-2025 finding that AI made tasks take 19% longer (CI +2% to +39%), and METR judges the central estimate likely a bad proxy for the real effect."
+    family: coding-agents
+    chapters: []
+    evidence:
+      - url: https://metr.org/blog/2026-02-24-uplift-update/
+        excerpt: "February 24, 2026"
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://metr.org/blog/2026-02-24-uplift-update/
+        excerpt: "We have data from 57 developers, across 143 repos, and 800+ tasks."
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://metr.org/blog/2026-02-24-uplift-update/
+        excerpt: "we believe that the data from our new experiment gives us an unreliable signal of the current productivity effect of AI tools."
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://metr.org/blog/2026-02-24-uplift-update/
+        excerpt: "we have observed a significant increase in developers choosing not to participate in the study because they do not wish to work without AI, which likely biases downwards our estimate of AI-assisted speedup."
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://metr.org/blog/2026-02-24-uplift-update/
+        excerpt: "Our raw results show some evidence for speedup."
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://metr.org/blog/2026-02-24-uplift-update/
+        excerpt: "For the subset of the original developers who participated in the later study, we now estimate a speedup of -18% with a confidence interval between -38% and +9%. Among newly-recruited developers the estimated speedup is -4%, with a confidence interval between -15% and +9%."
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://metr.org/blog/2026-02-24-uplift-update/
+        excerpt: "Our early 2025 study found the use of AI causes tasks to take 19% longer, with a confidence interval between +2% and +39%."
+        occurrence: 1
+        source_type: blog
+        source_quality: primary
+      - url: https://metr.org/blog/2026-02-24-uplift-update/
+        excerpt: "we believe it is likely a bad proxy for the real productivity impact of AI tools on these developers."
+        occurrence: 1
+        source_type: blog
+        source_quality: primary

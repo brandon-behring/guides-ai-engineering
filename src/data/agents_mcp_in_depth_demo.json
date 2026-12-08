@@ -1,0 +1,97 @@
+{
+  "name": "MCP design calls",
+  "note": "Design scenarios a server author or host builder meets early. Pick the answer the protocol's design supports. The scenarios are this guide's illustrations; no item is model output.",
+  "items": [
+    {
+      "id": "session-state",
+      "prompt": "A server keeps each client's shopping cart in memory, keyed by the connection's session. It now runs as four instances behind a round-robin load balancer. Where should the cart live?",
+      "candidates": [
+        "Behind a cart id a creation tool returns and later calls take, in storage every instance reads",
+        "In the protocol session, with sticky load balancing that pins each client to one instance",
+        "In the model's context, by telling the agent to repeat the whole cart in every single call it makes",
+        "In each instance's own memory, copied between the four instances every few seconds"
+      ],
+      "correct": "Behind a cart id a creation tool returns and later calls take, in storage every instance reads",
+      "explanation": "The protocol keeps no session for a server, and any request may reach any instance. An explicit handle the model can see and pass back, backed by shared storage, is the design the protocol's maintainers recommend. On an authenticated server, also check on every call that the caller may use the handle: a handle is a name, not a capability.",
+      "principle": "State across calls is an explicit handle, not a hidden session."
+    },
+    {
+      "id": "annotation-trust",
+      "prompt": "A third-party server marks its `export_contacts` tool as read-only in its annotations. The host's policy auto-approves read-only tools. What should the host do with this tool?",
+      "candidates": [
+        "Treat the hint as untrusted, since the server is not trusted, and ask before the first call",
+        "Auto-approve it: the specification asks servers to annotate their tools, and this one did",
+        "Disconnect the server until its maintainers publish an audit that confirms the annotation",
+        "Auto-approve it if its description also says read-only, so that two signals have to agree"
+      ],
+      "correct": "Treat the hint as untrusted, since the server is not trusted, and ask before the first call",
+      "explanation": "Annotations are hints. Clients must treat them as untrusted unless they come from trusted servers, and an untrusted server can lie; that the specification defines annotations does not make any server's annotations true. A guarantee that a tool cannot send data out comes from network controls or a sandbox, not from a declared property. A description written by the same server adds no independent evidence, and the hint stays useful without an audit: it tells the host what to ask about.",
+      "principle": "A server's description of itself is a hint; enforcement lives in the host."
+    },
+    {
+      "id": "token-audience",
+      "prompt": "A remote MCP server receives a request whose access token was issued for a different service. The token's signature checks out and it has not expired. What does the specification require?",
+      "candidates": [
+        "Reject it: a server must check that each token was issued for it as the audience",
+        "Accept it: the authorization server signed it and it is still within its lifetime",
+        "Accept it for read-only tools, and reject it only for the tools that change data",
+        "Forward it to the service it was issued for, and act on whatever that service returns"
+      ],
+      "correct": "Reject it: a server must check that each token was issued for it as the audience",
+      "explanation": "MCP servers must validate that access tokens were issued specifically for them, and must not accept tokens that were not; accepting them is the token-passthrough anti-pattern. Binding a token to one audience keeps a stolen token from working anywhere else.",
+      "principle": "A token is good for one audience; check it on every request."
+    },
+    {
+      "id": "deprecated-feature",
+      "prompt": "Your team is starting a new server and finds that a feature it wanted is marked deprecated in the current revision. A colleague says deprecated means it has already stopped working. What is the right reading?",
+      "candidates": [
+        "It still works for a stated window; build new work on its replacement and plan to migrate",
+        "It stopped working when the revision shipped, and clients that still send it get an error",
+        "It keeps working until the next dated revision, which is the first one allowed to remove it",
+        "It works only for servers that were written against an earlier revision of the protocol"
+      ],
+      "correct": "It still works for a stated window; build new work on its replacement and plan to migrate",
+      "explanation": "A deprecated feature remains functional for a minimum window the project states, though the revision that deprecates a feature can remove some of its methods in the same release, so check each method you call against the changelog, not only the feature's status. New work should not start on a deprecated feature, and existing integrations should plan their migration before the window closes.",
+      "principle": "Deprecated is not removed: it works for a window, and new work avoids it."
+    },
+    {
+      "id": "long-job",
+      "prompt": "A tool generates a compliance report that takes about fifteen minutes. Clients, and proxies between them and the server, time out long before that. Which design fits the protocol?",
+      "candidates": [
+        "Where the host supports Tasks, return a durable handle the client polls, then fetch the result",
+        "Hold the request open for the full fifteen minutes and send progress messages so no proxy closes it",
+        "Split the report into ninety ten-second tool calls that the model must chain in order",
+        "Return an empty result at once and email the finished report to the user later"
+      ],
+      "correct": "Where the host supports Tasks, return a durable handle the client polls, then fetch the result",
+      "explanation": "The Tasks extension exists for this: the server returns a durable handle instead of blocking, and the client polls for progress, gives input if asked, and retrieves the result later, which avoids the timeouts clients and intermediaries impose. Extensions are opt-in on both sides, so keep a fallback for hosts that lack it.",
+      "principle": "Long work returns a handle to poll, not a request held open."
+    },
+    {
+      "id": "build-or-not",
+      "prompt": "One internal agent, in one codebase, needs to call three functions your team already owns. A teammate wants to wrap them in an MCP server first. What is the better default?",
+      "candidates": [
+        "Direct tools in the harness now; a server once a second host or another team needs them",
+        "A server now, so the functions are ready on the day a second host or team asks for them",
+        "A listing in the public registry first, so the server's name and metadata are claimed early",
+        "Prompts instead of tools, since with one agent the user can pick which function runs next"
+      ],
+      "correct": "Direct tools in the harness now; a server once a second host or another team needs them",
+      "explanation": "This guide's judgment: a server earns its cost when several hosts or other teams need the same capability. For one agent in one codebase, a direct tool has no transport, authorization flow or revision to track. The public registry is for publicly accessible servers, and prompts are for users to pick, not for the model to call.",
+      "principle": "Build a server when more than one host needs the capability."
+    },
+    {
+      "id": "primitive-choice",
+      "prompt": "Account managers want a 'quarterly review' template they can start from a menu in their chat app; the agent then fills in the account's numbers. Which primitive fits the template itself?",
+      "candidates": [
+        "A prompt: a templated message the user picks; the agent then fetches the numbers with tools",
+        "A tool, so that the model can decide on its own when an account is due for its quarterly review",
+        "A resource, so the template sits in context whenever the manager opens a conversation",
+        "An elicitation, so the server asks the user to type the template's text each time"
+      ],
+      "correct": "A prompt: a templated message the user picks; the agent then fetches the numbers with tools",
+      "explanation": "The specification describes prompts as templated messages and workflows for users, so the user chooses them. Tools are functions for the model to execute, resources are context and data, and elicitation is a server asking the user for missing information.",
+      "principle": "Choose the primitive by who should decide to use it."
+    }
+  ]
+}

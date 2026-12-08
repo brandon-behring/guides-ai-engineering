@@ -1,0 +1,622 @@
+---
+title: "Sub-agents and multi-agent systems: what isolation buys and coordination costs"
+slug: subagents-and-multi-agent
+part: 6
+chapter: 7
+description: "A sub-agent works in a fresh context and hands back a condensed result, so the parent's context stays small while the system as a whole spends more. Price isolation both ways, compare the orchestration patterns by who holds control and what crosses the boundary, judge from a task's structure whether several agents pay, fix the decisions every worker must share, and see what an agent-to-agent protocol adds when the other agent belongs to someone else."
+freshness: literature-survey
+volatility: architectural-pattern
+last_verified: 2026-12-07
+tags: [agent-engineering, sub-agents, multi-agent, orchestration, a2a]
+sources:
+  - { tier: T1, url: "https://www.anthropic.com/research/multi-agent-research-system", label: "Anthropic — How we built our multi-agent research system (2025-06-13)" }
+  - { tier: T1, url: "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents", label: "Anthropic — Effective context engineering for AI agents (2025-09-29)" }
+  - { tier: T1, url: "https://claude.com/blog/building-multi-agent-systems-when-and-how-to-use-them", label: "Claude blog — When to use multi-agent systems (and when not to) (2026-01-23)" }
+  - { tier: T1, url: "https://claude.com/blog/multi-agent-coordination-patterns", label: "Claude blog — Multi-agent coordination patterns: five approaches and when to use them (2026-04-10)" }
+  - { tier: T1, url: "https://cognition.ai/blog/dont-build-multi-agents", label: "Cognition — Don't Build Multi-Agents (2025-06-12)" }
+  - { tier: T1, url: "https://cognition.ai/blog/multi-agents-working", label: "Cognition — Multi-Agents: What's Actually Working (2026-04-22)" }
+  - { tier: T1, url: "https://openai.github.io/openai-agents-python/multi_agent/", label: "OpenAI Agents SDK docs — Agent orchestration (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://openai.github.io/openai-agents-python/handoffs/", label: "OpenAI Agents SDK docs — Handoffs (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://openai.github.io/openai-agents-python/tools/", label: "OpenAI — Agents SDK docs, Tools (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf", label: "OpenAI — A practical guide to building agents (undated PDF, accessed 2026-12-07)" }
+  - { tier: T1, url: "https://adk.dev/workflows/patterns/index.md", label: "Google Agent Development Kit docs — Multi-agent workflow patterns (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://adk.dev/workflows/collaboration/index.md", label: "Google Agent Development Kit docs — Build collaborative agent teams (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://code.claude.com/docs/en/sub-agents.md", label: "Claude Code docs — Create custom subagents (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://code.claude.com/docs/en/how-claude-code-works.md", label: "Anthropic — Claude Code docs, How Claude Code works (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://code.claude.com/docs/en/agent-teams.md", label: "Claude Code docs — Orchestrate teams of Claude Code sessions (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://learn.chatgpt.com/docs/agent-configuration/subagents.md", label: "OpenAI Codex docs — Subagents (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://raw.githubusercontent.com/google-gemini/gemini-cli/main/docs/core/subagents.md", label: "Gemini CLI docs — Subagents (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://raw.githubusercontent.com/google-gemini/gemini-cli/main/docs/core/remote-agents.md", label: "Gemini CLI docs — Remote Subagents (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://geminicli.com/docs/cli/skills/", label: "Gemini CLI docs — Agent Skills (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/", label: "Google Developers Blog — An important update: Transitioning Gemini CLI to Antigravity CLI (2026-05-19)" }
+  - { tier: T1, url: "https://arxiv.org/html/2503.13657", label: "Cemri et al. — Why Do Multi-Agent LLM Systems Fail? (MAST), arXiv 2503.13657 v3 (2025-10-26)" }
+  - { tier: T1, url: "https://arxiv.org/abs/2512.08296", label: "Kim et al. — Towards a Science of Scaling Agent Systems, arXiv 2512.08296 v3 (2026-04-08)" }
+  - { tier: T1, url: "https://a2a-protocol.org/latest/specification/", label: "A2A Protocol — Specification overview (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://a2a-protocol.org/latest/whats-new-v1/", label: "A2A Protocol — What's new in v1.0 (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://github.com/a2aproject/A2A/releases", label: "a2aproject/A2A — Releases on GitHub (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://a2a-protocol.org/latest/topics/a2a-and-mcp/", label: "A2A Protocol — A2A and MCP (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://a2a-protocol.org/latest/blog/2026/08/27/a-new-chapter-for-a2a-joining-the-agentic-ai-foundation/", label: "A2A Protocol blog — A New Chapter for A2A: Joining the Agentic AI Foundation (2026-08-27)" }
+  - { tier: T1, url: "https://www.linuxfoundation.org/press/linux-foundation-launches-the-agent2agent-protocol-project-to-enable-secure-intelligent-communication-between-ai-agents", label: "Linux Foundation — Linux Foundation Launches the Agent2Agent Protocol Project (2025-06-23)" }
+draft: true
+mode: tutorial
+target: transfer
+ordering: problem-first
+commitment: long-lived
+paradigms: [default]
+research_debt_addressed: |
+  Writing on multi-agent systems tends to show architectures and skip the bill. This chapter
+  prices isolation both ways with a computed demo (the parent's context, tokens across all
+  contexts, input processed), keeps each vendor's token multiple with its own baseline, teaches
+  from a controlled study and a failure taxonomy which task shapes make several agents pay and
+  which make them lose, and turns the decisions that parallel writers make in private into a
+  design object: the delegation brief. An agent-to-agent protocol is taught as the answer for
+  agents you do not own, and kept apart from the protocol that connects an agent to its tools.
+task_classes: [agent-design, multi-agent-design, delegation]
+companion_modules: [mini_harness, mini_agent]
+provenance:
+  ai_tools: ["Claude Opus 5.5 (Anthropic)"]
+  audit_history:
+    - { date: 2026-12-07, type: authored, file: src/content/agent-engineering/07-subagents-and-multi-agent.mdx }
+    - { date: 2026-12-07, type: revised, file: src/content/agent-engineering/07-subagents-and-multi-agent.mdx, note: "Wave 3 review fixes" }
+  citation_backstop: manual
+los:
+  - id: AGE-7.1
+    bloom: explain
+    statement: "Explain what a sub-agent's fresh context and condensed result save the parent and what they cost the whole system, reading the parent's context, the tokens across all contexts and the input processed apart."
+    anchor: isolation
+    threshold: true
+  - id: AGE-7.2
+    bloom: compare
+    statement: "Compare orchestrator and workers, control hand-offs, parallel fan-out and generator with verifier by who holds control after the call, what context crosses the boundary, and where detail is lost."
+    anchor: orchestration-patterns
+    threshold: true
+  - id: AGE-7.3
+    bloom: analyze
+    statement: "Judge from a task's structure whether several agents will pay (breadth and parallel reading) or lose (sequential steps and coupled writes), using the measured failure modes and quoting each token multiple with its own baseline."
+    anchor: when-multi-agent-pays
+    threshold: true
+  - id: AGE-7.4
+    bloom: design
+    statement: "Design a division of work and a delegation brief that keep writes in one thread and carry every decision the workers must share: objective, output format, tools, boundaries and the choices already made."
+    anchor: shared-decisions
+    threshold: true
+  - id: AGE-7.5
+    bloom: explain
+    statement: "Explain what an agent-to-agent protocol adds when the other agent is opaque and owned by someone else (a capability card, a stateful task with interrupted states, streamed or pushed updates) and how it differs from the protocol that connects an agent to its tools."
+    anchor: a2a
+    threshold: false
+---
+
+import YouWillLearn from '@brandon_m_behring/book-scaffold-astro/components/YouWillLearn.astro';
+import Pitfall from '@brandon_m_behring/book-scaffold-astro/components/Pitfall.astro';
+import Practice from '@brandon_m_behring/book-scaffold-astro/components/Practice.astro';
+import DatedCallout from '../../components/DatedCallout.astro';
+import ContextBudgetExplorer from '../../components/ContextBudgetExplorer.tsx';
+import isolationData from '../../data/isolation_demo.json';
+
+# Sub-agents and multi-agent systems: what isolation buys and coordination costs
+
+<YouWillLearn prerequisites="Chapters 1–3 of this guide: the harness, context as a budget, and what compaction loses. LLM App Engineering Chapter 9 builds a supervisor in code; it helps here but is not required.">
+- What a **sub-agent's fresh context** saves the parent and what it costs the whole system, and how the **orchestration patterns** differ in who holds control and what crosses the boundary.
+- **When several agents pay** and when they lose, from the task's structure and the measured failure modes, and which **decisions every worker must share** for parallel work to fit together.
+- What an **agent-to-agent protocol** adds when the other agent belongs to someone else, and how it differs from MCP.
+</YouWillLearn>
+
+## Five agents, two clocks
+
+Your team wants a calendar export by Friday, so it splits the feature five ways and starts five
+coding agents in parallel: one on the storage model, one on the export endpoint, one on the
+settings page, one on time zones, one on the tests. Each gets a clear goal and a clean context. By
+evening there are five pull requests, each green on its own checks.
+
+Merged, nothing lines up. The storage agent kept meeting times as wall-clock values in the user's
+zone. The time-zone agent, working from the same goal, stored everything in UTC, converted at the
+edges, and brought in a second date-time library to do it. Both choices are defensible. Each agent's
+tests pass because each agent tested its own assumption. Every exported meeting is off by the
+user's offset.
+
+Predict: what is the one design decision that would have prevented this? A stronger model, a sixth
+agent to review, or something about how the work was divided?
+
+<Pitfall title="Every action carries a decision nobody else saw">
+A worker in a fresh context sees its goal and nothing of its siblings' choices. When it writes
+code it also decides things: a library, a data format, a naming scheme. Parallel writers make those
+decisions in private, and the conflict surfaces at merge, after the tokens are spent. Adding agents
+does not add judgment here; it adds places for decisions to diverge. The fix is in the design:
+which decisions are made before the work fans out, and which writes stay in one thread.
+</Pitfall>
+
+## Isolation is the point
+{/* anchor: isolation */}
+
+A **sub-agent** is an agent that another agent starts with a fresh context: its own instructions,
+its own tool definitions, a goal, and none of the parent's history. It runs its own loop and hands
+back a condensed result. The parent never sees the pages it read or the calls it made, so the
+parent's context grows by the result, not by the exploration. Coding agents from three vendors
+document this same boundary, and so does one vendor's account of its research system.
+
+In the companion the boundary is three statements of `mini_harness.subagents.run_subagent`:
+
+```python
+prefix = agent_prefix(instructions, tools)  # its own instructions and tool definitions
+trace = run_agent(
+    goal,
+    [t.as_tool() for t in tools],
+    policy,
+    max_steps=max_steps,
+    loop_window=loop_window,
+    max_obs_chars=max_obs_chars,
+)
+returned = f"[{name}: {trace.status}] {trace.answer}"  # all the parent ever receives
+```
+
+That is the saving. The bill has more lines than the saving, and they move in different
+directions, so keep three quantities apart:
+
+- **The parent's context.** The bulky reads stay inside the sub-agent; the parent holds a short
+  result. This is what isolation is for.
+- **Tokens across all contexts.** Every sub-agent pays again for its own instructions and tool
+  definitions, and the parent pays for the delegating call and the result it gets back. Isolation
+  raises this total.
+- **Input processed.** Each call re-reads its whole context, and without a prefix cache that is
+  what you are billed for. It can move either way: delegation adds calls and repeated prefixes,
+  but the parent stops re-reading every bulky tool result on every later call.
+
+Two costs sit outside those numbers. A fresh context starts knowing nothing, so it spends time
+gathering what the parent already had; one vendor's docs advise staying in the main conversation
+when latency matters or when phases share much context. And the result is only as good as what
+the sub-agent chose to put in it: whatever it read and left out is gone for the parent.
+
+<DatedCallout asOf="2026-12-07" accessed source="Claude Code docs, Create custom subagents" href="https://code.claude.com/docs/en/sub-agents.md" reminder="source">
+Three coding agents document the boundary, each in its own docs. Claude Code's say a subagent does
+a side task in its own context and returns only the summary. A subagent that is not a *fork* (a
+fork inherits the whole conversation, so it is not a sub-agent in this guide's sense) starts with a
+fresh context that does not see the conversation history, and the docs advise staying in the main
+conversation when phases such as planning, implementation and testing share significant context,
+or when latency matters. [OpenAI's Codex
+docs](https://learn.chatgpt.com/docs/agent-configuration/subagents.md) say subagents should return
+summaries rather than raw intermediate output, and that subagent workflows consume more tokens than
+comparable single-agent runs. [Gemini CLI's
+docs](https://raw.githubusercontent.com/google-gemini/gemini-cli/main/docs/core/subagents.md) say
+each subagent works in a separate context loop that saves tokens in the main conversation, and is
+exposed to the main agent as a tool of the same name; its [docs site](https://geminicli.com/docs/cli/skills/)
+says that for unpaid-tier and Google One users Gemini CLI was replaced by Antigravity CLI on June 18,
+2026, and [Google's developers
+blog](https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/)
+says it remains available with paid API keys.
+</DatedCallout>
+
+<DatedCallout asOf="2025-09-29" source="Anthropic, Effective context engineering for AI agents" href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents" reminder="source">
+Anthropic wrote in September 2025 that a subagent might explore extensively, using tens of
+thousands of tokens or more, but returns only a condensed summary of its work, often 1,000–2,000
+tokens, so the detailed search context stays isolated in the sub-agents. A [Claude blog post of
+January 2026](https://claude.com/blog/building-multi-agent-systems-when-and-how-to-use-them) adds
+that context isolation is most effective when a subtask generates high context volume (more than
+1000 tokens) of which most is irrelevant to the main task.
+</DatedCallout>
+
+## See it: one task inline and delegated
+
+Predict before you open the demo. The same scripted work is done inline and delegated, for two
+kinds of task: researching three suppliers' return terms, where each piece reads two long
+documents, and looking up three orders, one short call each. Which of the three quantities does
+delegation improve, which does it worsen, and does the answer depend on the task?
+
+<ContextBudgetExplorer client:visible data={isolationData} />
+
+For the supplier research, delegation cuts the parent's peak context from 1,835 to 427 tokens and
+the input processed from 13,340 to 6,297, while tokens across all contexts rise from 1,835 to
+2,553. For the order lookups it is worse on all three: the parent's peak goes from 348 to 365,
+tokens across contexts from 348 to 817, input processed from 1,710 to 1,844. The policies are
+scripted and the tokens are the package's own proxy, so read the directions and the ratios, not the
+counts; a real sub-agent may explore more or less than the parent would have, which changes every
+number. What the demo cannot show is whether the parent decides better with the smaller context. No
+controlled study in this guide's evidence measures what isolation buys a parent's task success, so
+treat that benefit as plausible and unmeasured.
+
+The working rule, which is this guide's judgment from the evidence: delegate a side task when its
+working material is large, mostly irrelevant to the parent, and reducible to a short answer; keep
+it inline when the work is small, when the parent needs the details, or when the delay of a fresh
+start matters. For how one vendor's coding agent configures sub-agents, see the
+Claude-specific design notes on [sub-agents](https://claude-books.brandon-behring.dev/design/chapters/ch18-sub-agents/) and [multi-agent systems](https://claude-books.brandon-behring.dev/design/chapters/ch19-multi-agent/). {/* names-ok: the canon requires a link to the Claude-specific design book to say it is Claude-specific */}
+
+## Orchestration patterns
+{/* anchor: orchestration-patterns */}
+
+Once one agent delegates to another, the design question is the edge between them: who holds
+control after the call, and what context crosses it. Three vendors' frameworks and docs let a
+parent call a specialist the way it calls any tool and keep control; two of them also document
+the other choice, handing control to the specialist. The patterns worth knowing are variations on
+those two edges.
+
+- **Orchestrator and workers (agents as tools).** The orchestrator keeps the conversation and calls
+  a worker like a tool: a goal goes in, a result comes back, control returns. The worker need not
+  inherit the orchestrator's history; the delegation is everything it knows. It suits bounded
+  subtasks. Its weakness is that the orchestrator becomes a bottleneck: what one worker found
+  reaches another only through the orchestrator's summary of a summary, and details are lost at
+  each step.
+- **Control hand-offs.** One agent passes the conversation to another (one vendor's SDK calls this
+  a *handoff*; this guide says control hand-off). The receiving agent becomes the active agent for
+  the rest of the turn and talks to the user directly. It suits routing a conversation to a
+  specialist. A control hand-off is one-way, so no orchestrator sees the specialist's work
+  afterwards, and what the specialist knows is whatever context was passed: in that SDK, the whole
+  conversation by default.
+- **Parallel fan-out.** The orchestrator starts several workers at once on independent pieces, waits
+  for all of them and combines the results: split, run, gather, report. It shortens wall-clock time
+  against running the same workers one after another. While it waits, the orchestrator cannot steer
+  a worker, workers cannot coordinate, and the slowest worker sets the pace.
+- **Generator and verifier.** One agent produces, another checks the output against explicit
+  criteria and sends it back with reasons. It needs an iteration limit and a fallback (escalate to
+  a person, or return the best attempt with its caveats), and the verifier is only as good as its
+  criteria.
+
+| Pattern | Who holds control after the call | What crosses the boundary | Where detail is lost |
+|---|---|---|---|
+| Orchestrator and workers | the orchestrator | a goal in, a condensed result out | in each summary the orchestrator passes on |
+| Control hand-off | the receiving agent | whatever context is passed with control | in what was not passed, with no return path |
+| Parallel fan-out | the orchestrator, after all workers finish | one goal per worker, one result each | between workers, who cannot see each other |
+| Generator and verifier | the loop, until the criteria pass or the limit hits | the output and the verifier's reasons | in criteria that check the surface, not the task |
+
+One more option belongs in every comparison: no model on the edge at all. When you can write the
+routing down, code routes deterministically, and one vendor's SDK docs say orchestrating in code is
+more predictable in speed, cost and performance. That is Chapter 0's distinction between an agent
+and a workflow, applied to the edges between agents. [LLM App Engineering Chapter
+9](/ai-engineering/chapters/llm-app-engineering/multi-agent-orchestration/) builds the supervisor
+pattern and its hand-off records in code; this section is the map of the alternatives.
+
+<DatedCallout asOf="2026-12-07" accessed source="OpenAI Agents SDK docs, Agent orchestration" href="https://openai.github.io/openai-agents-python/multi_agent/" reminder="source">
+OpenAI's Agents SDK docs describe two orchestration patterns: *agents as tools*, where a manager
+keeps control of the conversation and calls specialists through `Agent.as_tool()`, for a bounded
+subtask that should not take over the conversation; and *handoffs* (this guide's control
+hand-offs), where a specialist becomes the active agent for the rest of the turn. [Handoffs](https://openai.github.io/openai-agents-python/handoffs/)
+are represented to the model as tools, and the receiving agent still sees the conversation history
+unless that is changed; the nested run of an [agent used as a
+tool](https://openai.github.io/openai-agents-python/tools/) does not inherit the parent's
+conversation state automatically. The docs add that orchestrating via code makes tasks more
+deterministic and predictable in speed, cost and performance. [Google's Agent Development Kit
+docs](https://adk.dev/workflows/patterns/index.md) describe a coordinator that delegates either by
+LLM-driven delegation, in which its model transfers control with a call such as
+`transfer_to_agent`, or by calling a sub-agent wrapped as a tool (`AgentTool`). [In its
+collaborative workflows](https://adk.dev/workflows/collaboration/index.md) a sub-agent runs in one
+of three modes: chat, the default, with full user interaction and a manual return to the parent;
+task, which may ask the user for clarification and returns to the parent automatically; or
+single-turn, with no user interaction and an automatic return, which can run in parallel.
+</DatedCallout>
+
+<DatedCallout asOf="2026-04-10" source="Claude blog, Multi-agent coordination patterns" href="https://claude.com/blog/multi-agent-coordination-patterns" reminder="source">
+A Claude blog post of April 2026 names five coordination patterns: generator-verifier,
+orchestrator-subagent, agent teams, message bus and shared state. It recommends starting with the
+simplest pattern that could work. It warns that a verifier is only as good as its criteria and that
+a loop needs a maximum iteration limit with a fallback strategy; that the orchestrator becomes an
+information bottleneck in which critical details are often lost or summarized away as work passes
+through several agents; and that shared-state systems need first-class termination conditions
+against reactive loops.
+</DatedCallout>
+
+<DatedCallout asOf="2025-06-13" source="Anthropic, How we built our multi-agent research system" href="https://www.anthropic.com/research/multi-agent-research-system" reminder="source">
+Anthropic reported in June 2025 that having its research system's lead agent start 3–5 subagents
+in parallel rather than serially, with the subagents using 3+ tools in parallel, cut research time
+by up to 90% for complex queries. Its lead agents still run each set of subagents synchronously,
+waiting for all of them; that simplifies coordination, but the lead cannot steer subagents,
+subagents cannot coordinate, and the whole system can wait on a single subagent.
+</DatedCallout>
+
+## When several agents pay, and when they do not
+{/* anchor: when-multi-agent-pays */}
+
+Start with the cost, because it never goes away. Several agents spend more tokens than one agent
+doing the same task: context is duplicated across agents, coordination messages pass between them,
+and every transfer of work between agents needs a summary. Two vendors' docs agree on the
+direction. Only one vendor in this guide's evidence publishes multiples, and its two figures are
+measured against different baselines, one against chat and one against a single agent, so neither
+can be converted into the other or averaged with it. You saw the same direction in the demo: tokens across all contexts rose in both tasks.
+
+What the extra tokens buy depends on the shape of the task.
+
+- **Breadth.** The work splits into many independent directions, each with a lot of reading and a
+  short answer. Workers read in parallel, the parent keeps only the answers, and the system can
+  spend more tokens on the problem than one context could hold. This is the strong case.
+- **Parallel reading.** Exploration, search, triage and review do not conflict with each other,
+  because nothing is written. One vendor's coding-agent docs recommend parallel agents for exactly
+  these read-heavy tasks.
+- **Sequential steps.** Each step needs the last one's result. There is nothing to run at once, and
+  every transfer between agents loses detail. Several agents lose here.
+- **Coupled writes.** Workers edit the same files or depend on each other's decisions. Their
+  private choices conflict, as in the opener. Several agents lose here too.
+
+A 2025 preprint by Kim et al. (260 configurations, six benchmarks) measured this directly in a
+controlled comparison across architectures, with tools, prompts and compute held equal:
+performance relative to a single agent ranged from a large gain on a decomposable task to a large
+loss on sequential planning. They also report that the gain from
+coordination shrinks as the single agent gets stronger, that tool-heavy tasks pay an overhead, and
+that architectures without a central point of verification propagate errors more. Speed is not
+the reliable gain either. Parallel fan-out beats running the same workers in series, but one vendor
+reports that multi-agent systems often take longer overall than a single agent, and that the main
+benefit of parallel work is thoroughness.
+
+The failures have been catalogued. A 2025 study, MAST, annotated 1,642 execution traces from seven
+multi-agent frameworks and grouped the failures it found into three categories: **system design
+issues**, **misalignment between agents**, and **task verification**. Its authors report that the
+failures often stem from the design of the system, not only from the model's limits, and that many
+verifiers in the systems they studied check only surface features, such as whether the code
+compiles or whether TODO comments remain. Citing earlier work rather than measuring it, they also
+say that multi-agent systems' gains on popular benchmarks over a single agent, or over simple
+best-of-N sampling, are often minimal.
+
+So the default order, which is this guide's synthesis: make one agent as good as you can first,
+with better prompts and better tools. The vendors that build these systems advise starting with a
+single agent or the simplest pattern, and both papers report gains over a single agent that are
+smaller or less dependable than the architectures promise (MAST citing earlier benchmark results,
+Kim et al. measuring them). Then add a sub-agent for a reading-heavy side task, and parallel
+workers for independent reads. Keep writes in one thread. And measure on your own tasks, against the single-agent baseline, three things: task success, tokens across all
+contexts, and wall-clock time.
+
+| Task shape | Several agents? | Why |
+|---|---|---|
+| Breadth-first research over independent sources | often pays | parallel reading, short results, a small parent context |
+| Exploration, triage, review | often pays | reads do not conflict; a clean-context reviewer helps |
+| A sequential plan, each step needing the last | usually loses | nothing to parallelize; detail lost at each transfer |
+| Several writers on shared files or shared decisions | loses | conflicting implicit decisions, overwritten work |
+| A few small lookups | loses | the fresh context costs more than it saves (the demo) |
+
+<DatedCallout asOf="2025-06-13" source="Anthropic, How we built our multi-agent research system" href="https://www.anthropic.com/research/multi-agent-research-system" reminder="source">
+In June 2025 Anthropic reported that, on its internal research eval, a multi-agent system with
+Claude Opus 4 as the lead agent and Claude Sonnet 4 subagents outperformed single-agent Claude Opus
+4 by 90.2%, and that multi-agent research systems excel especially at breadth-first queries pursuing
+several independent directions at once. In its analysis of the BrowseComp evaluation, three factors
+explained 95% of performance variance, token usage alone 80%, with the number of tool calls and the
+model choice the rest; it concludes that multi-agent systems work mainly because they help spend
+enough tokens to solve the problem. **Its baseline here is chat:** in its data, agents typically use
+about 4× more tokens than chat interactions and multi-agent systems about 15× more, so multi-agent
+systems need tasks valuable enough to pay for the increased performance. It also says domains in
+which all agents must share the same context, or with many dependencies between agents, are not a
+good fit today, and that most coding tasks involve fewer truly parallelizable tasks than research.
+</DatedCallout>
+
+<DatedCallout asOf="2026-01-23" source="Claude blog, When to use multi-agent systems (and when not to)" href="https://claude.com/blog/building-multi-agent-systems-when-and-how-to-use-them" reminder="source">
+A Claude blog post of January 2026 says that, in Anthropic's experience, multiple agents
+consistently outperform a single agent in three situations: when context pollution degrades
+performance, when tasks can run in parallel, and when specialization improves tool selection or
+task focus. Outside them, it says, coordination costs typically exceed the benefits, and it reports
+teams spending months on multi-agent architectures only to find that improved prompting on a
+single agent achieved equivalent results. **Its baseline here is a single agent:** in Anthropic's
+testing, multi-agent implementations typically use 3–10× more tokens than single-agent approaches
+for equivalent tasks, from context duplicated across agents, coordination messages and summaries
+passed between agents. Multi-agent systems often take longer overall, and the primary benefit of
+parallelization is thoroughness, not speed.
+</DatedCallout>
+
+<DatedCallout asOf="2026-04-08" source="arXiv, Kim et al., Towards a Science of Scaling Agent Systems" href="https://arxiv.org/abs/2512.08296" reminder="source">
+Kim et al. (arXiv 2512.08296, submitted December 9, 2025; v3 of April 8, 2026) ran controlled
+evaluations of 260 configurations: six agentic benchmarks, a single-agent and four multi-agent architectures, and
+three LLM families, with tools, prompts and compute standardized. Performance relative to the
+single-agent baseline ranged from +80.8% on decomposable financial reasoning to −70.0% on
+sequential planning. They report diminishing returns from coordination once single-agent baselines
+exceed a certain performance, multi-agent overhead on tool-heavy tasks, and more error propagation
+in architectures without centralized verification. Their predictive model reaches a cross-validated
+R² of 0.373 across the six benchmarks, which this guide reads as a modest fit, and identifies the
+best-performing architecture for 87% of held-out configurations.
+</DatedCallout>
+
+<DatedCallout asOf="2025-10-26" source="arXiv, Why Do Multi-Agent LLM Systems Fail? (MAST)" href="https://arxiv.org/html/2503.13657" reminder="source">
+The MAST study (Cemri et al., arXiv 2503.13657 v3) annotated 1642 execution traces from 7
+multi-agent frameworks, run mainly with GPT-4-series and Claude-series models on coding, math and
+general agent tasks, and identified 14 failure modes in 3 categories. It reports that adding a
+high-level task-objective verification step to ChatDev improved task success by 15.6% on ProgramDev, and that misalignment between agents occurred even
+when the agents of one framework communicated in natural language.
+</DatedCallout>
+
+## Decisions that must be shared
+{/* anchor: shared-decisions */}
+
+Back to the calendar export. Neither agent was careless. Each made an implicit decision, how to
+represent a time, that the other needed and could not see. The design decision that prevents it:
+**give the whole time-handling path to one agent**, so the decision is made once by the agent that
+writes the code that depends on it, and put any decision that still crosses a boundary into every
+worker's brief before the work fans out. Five agents split by layer made five private decisions
+about one fact. That generalizes into five rules.
+
+1. **Keep writes in one thread.** Agents that only read cannot conflict; agents that write can. Let
+   the extra agents search, read, test and review, and let one agent own the writes to a set of
+   files and the decisions those writes embody. Two vendors' coding-agent docs warn about parallel
+   writers: conflicts, coordination overhead, and teammates overwriting the same file.
+2. **Divide by context, not by role.** The agent that builds a feature should also write its tests,
+   because it already holds the context. Splitting the work into planner, implementer, tester and
+   reviewer looks tidy, but it puts the writes to one feature in several hands, which breaks the
+   first rule; one vendor that tried it reports the agents spent more on coordinating than on the
+   work. The exception is a verifier: checking needs little context, and an outside verifier can
+   test the result as a black box.
+3. **Write the brief for a reader who knows nothing,** because the worker does know nothing. A
+   sub-agent does not see the parent's history, and one team that builds these systems reports
+   that agents assume they share state with their children when they do not.
+4. **Pass artifacts by reference.** A worker writes its output to a file or a table and returns a
+   pointer and a short summary. The orchestrator does not copy large outputs through its own
+   context; one vendor recommends this and says less is lost between stages.
+5. **Verify with a clean context and explicit criteria.** A reviewer that did not write the change
+   and shares none of its context checks it against criteria stated in advance. A verifier that
+   checks only whether the code compiles is one of the catalogued failure modes, not a safeguard.
+
+Here is a brief for one read-only worker in the calendar project, with every field a worker cannot
+infer filled in. It is this chapter's illustration, not any vendor's template:
+
+```text
+Objective:     Find every place the export path converts a stored time to the user's zone.
+Output:        A list of file:line references, one per line, each with the conversion it uses.
+               Write the list to notes/conversions.md and return its path and a count.
+Tools:         Code search and file read, inside services/export/ only. No edits.
+Boundaries:    Do not open the settings UI; another worker is reading it. Stop after 40 tool calls.
+Already decided:
+               Times are stored in UTC and converted only for display.
+               Use the date-time library already in requirements.txt; do not add another.
+```
+
+The last field is the one the opener lacked. Effort belongs in the brief too: one vendor found its
+agents judged poorly how much work a task deserved, which is why the stop condition is written
+down rather than left to the worker.
+
+<DatedCallout asOf="2025-06-12" source="Cognition blog, Don't Build Multi-Agents" href="https://cognition.ai/blog/dont-build-multi-agents" reminder="source">
+Cognition argued in June 2025 for two principles: share context, and share full agent traces, not
+just individual messages; and actions carry implicit decisions, so conflicting decisions carry bad
+results. It recommended a single-threaded linear agent as the simplest way to follow them, and
+wrote that running multiple agents in collaboration in 2025 only results in fragile systems. It
+noted one benefit of a question-answering subagent: its investigative work need not remain in the
+main agent's history.
+</DatedCallout>
+
+<DatedCallout asOf="2026-04-22" source="Cognition blog, Multi-Agents: What's Actually Working" href="https://cognition.ai/blog/multi-agents-working" reminder="source">
+In April 2026 Cognition wrote that it had begun to deploy multi-agent systems that work in
+practice. Its earlier observations still hold for parallel-writer swarms; the narrower class that
+works keeps writes single-threaded while additional agents contribute intelligence rather than
+actions. It calls unstructured swarms mostly a distraction, describes the practical shape as
+map-reduce-and-manage, notes that most multi-agent setups are limited to read-only subagents, and
+reports that agents assume they share state with their children when they do not. It also reports
+that its coding-review loop works best when the coding and review agents share no context
+beforehand. This is one vendor's account of its own products.
+</DatedCallout>
+
+<DatedCallout asOf="2026-01-23" source="Claude blog, When to use multi-agent systems (and when not to)" href="https://claude.com/blog/building-multi-agent-systems-when-and-how-to-use-them" reminder="source">
+The same Claude blog post recommends dividing work by context boundaries rather than by type of
+work: an agent handling a feature should also handle its tests. Dividing by type of work creates
+constant coordination overhead; in one Anthropic experiment with agents specialized by
+software-development role (planner, implementer, tester, reviewer), the subagents spent more tokens
+on coordination than on actual work. Verification, it says, needs little context transfer, so a
+verifier can blackbox-test a system.
+</DatedCallout>
+
+<DatedCallout asOf="2025-06-13" source="Anthropic, How we built our multi-agent research system" href="https://www.anthropic.com/research/multi-agent-research-system" reminder="source">
+Anthropic's research-system post says each subagent needs an objective, an output format, guidance
+on the tools and sources to use, and clear task boundaries; without detailed task descriptions its
+agents duplicated work, left gaps or failed to find necessary information. Early versions spawned
+50 subagents for simple queries, and because agents struggle to judge appropriate effort it
+embedded scaling rules in the prompts: 1 agent with 3–10 tool calls for simple fact-finding, 2–4
+subagents for direct comparisons, more than 10 for complex research. It recommends that subagents
+store their work in external systems and pass lightweight references back to the coordinator,
+which it says prevents information loss across stages and reduces the token overhead of copying
+large outputs through conversation history.
+</DatedCallout>
+
+<DatedCallout asOf="2026-12-07" accessed source="OpenAI Codex docs, Subagents" href="https://learn.chatgpt.com/docs/agent-configuration/subagents.md" reminder="source">
+OpenAI's Codex docs recommend starting parallel agents on read-heavy tasks such as exploration,
+tests, triage and summarization, and caution that parallel write-heavy work can create conflicts
+and increase coordination overhead. [Claude Code's docs](https://code.claude.com/docs/en/agent-teams.md)
+say its agent teams are experimental and disabled by default, add coordination overhead and use
+significantly more tokens than a single session; for sequential tasks, same-file edits or work with
+many dependencies, a single session or subagents are more effective, and two teammates editing the
+same file leads to overwrites.
+</DatedCallout>
+
+## A2A across systems
+{/* anchor: a2a */}
+
+Every agent so far belonged to you. You wrote its brief, chose its tools and could read its trace.
+Across an organizational boundary none of that holds. A supplier's procurement agent or a partner's
+scheduling agent is opaque: you see what it declares and what it returns, not its prompts, plans or
+tools. **A2A** (Agent2Agent) is an open protocol for that case, communication between independent
+agent systems that may be opaque to each other. Its parts:
+
+- **Agent Card.** A JSON document that every remote agent must make available, declaring its
+  identity, capabilities, skills, service endpoint and the authentication it requires. A client
+  finds it at a well-known address, in a registry, or from its own configuration. A card may carry
+  a signature, so a client can check who published it.
+- **Task.** The unit of work: stateful, with a unique ID and a lifecycle. Besides the states for a
+  task accepted and a task in progress, there are two interrupted states, in which the agent needs
+  more input from the user or needs authentication, and four terminal states (completed, failed,
+  canceled, rejected) in which a task accepts no more messages.
+- **Updates.** The protocol is built async-first, for long-running work and for a person in the
+  loop: progress arrives by streaming, or by push notifications posted to a webhook the client
+  provides when the work outlives the connection.
+- **Bindings.** The same abstract operations are mapped onto JSON-RPC, gRPC and HTTP/REST, and an
+  agent that offers several bindings must offer identical functionality on each.
+
+A2A and MCP solve different problems. MCP connects an agent to its own tools and data
+([Chapter 5](/ai-engineering/chapters/agent-engineering/mcp-in-depth/)); A2A connects an agent to
+another agent. One application can use both: A2A between agents, MCP inside each. That framing is
+A2A's own documentation's; MCP's documents in this guide's evidence do not state the relationship.
+
+When should you reach for it? This is the guide's judgment. If you own both sides and they run in
+one harness, a sub-agent or a tool call is simpler, and the protocol adds latency and surface for
+nothing. A2A earns its place when the other agent is someone else's, may run for hours, or may
+need to stop and ask a person for input or credentials: the task lifecycle and push notifications
+exist for that. Either way the isolation trade from the start of this chapter applies, only harder:
+the declared result is all that crosses. Treat it as untrusted content. A signed card tells you who
+published it, not that the agent behaves as declared, and what the remote agent returns enters your
+context like any tool result ([Chapter 10](/ai-engineering/chapters/agent-engineering/agent-security/)).
+
+<DatedCallout asOf="2026-12-07" accessed source="A2A Protocol, Specification" href="https://a2a-protocol.org/latest/specification/" reminder="source">
+The A2A specification page names 1.0.0 as its latest released version, lists earlier versions, and
+links a [document of changes](https://a2a-protocol.org/latest/whats-new-v1/) from v0.3.0 to v1.0,
+which lists Agent Card signature verification using JWS and JSON canonicalization. The project's
+[GitHub releases page](https://github.com/a2aproject/A2A/releases) lists a 1.0.1 patch release dated
+2026-05-26. The specification makes only the card's availability mandatory: every A2A server must
+make an Agent Card available, and clients can find it at the well-known URI
+`/.well-known/agent-card.json`, by querying a registry or catalog, or by direct configuration.
+Signing is optional: a card may be signed with JSON Web Signature (JWS), in a format the
+specification defines. One coding agent,
+Gemini CLI, documents [connecting to remote
+subagents](https://raw.githubusercontent.com/google-gemini/gemini-cli/main/docs/core/remote-agents.md)
+over A2A.
+</DatedCallout>
+
+<DatedCallout asOf="2026-08-27" source="A2A Protocol blog, A New Chapter for A2A" href="https://a2a-protocol.org/latest/blog/2026/08/27/a-new-chapter-for-a2a-joining-the-agentic-ai-foundation/" reminder="source">
+The Linux Foundation [announced on June 23,
+2025](https://www.linuxfoundation.org/press/linux-foundation-launches-the-agent2agent-protocol-project-to-enable-secure-intelligent-communication-between-ai-agents)
+the launch of the Agent2Agent (A2A) project, an open protocol created by Google, saying A2A will
+remain vendor neutral under its governance. An A2A blog post of August 27, 2026 says A2A has been
+accepted as a Growth Stage project at the Agentic AI Foundation (AAIF), and calls MCP the vertical
+integration layer connecting agents to tools and databases and A2A the horizontal protocol for
+peer-to-peer collaboration. A2A's [own documentation](https://a2a-protocol.org/latest/topics/a2a-and-mcp/)
+puts it as A2A connecting the agents to each other and MCP connecting each agent to its own tools.
+</DatedCallout>
+
+<Practice id="fan-out-a-migration" difficulty={3}>
+A deprecated logging call appears in 14 services of a monorepo, and its replacement needs a small
+adapter. Your lead asks you to "throw ten agents at it." Design the system: which work fans out,
+which stays in one thread, what each worker's brief holds, and how you will know whether the
+multi-agent version paid for itself.
+
+<details>
+<summary>One defensible answer</summary>
+
+- **Fan out the reads.** One read-only worker per service finds the call sites and writes
+  file:line references and the call shapes it saw to a shared notes file; the orchestrator gets a
+  path and a count per service, not the code.
+- **Make the shared decision once.** One agent, or you, writes the adapter and migrates one service
+  as the reference, with its tests. That fixes what every later edit depends on: the adapter's
+  signature, the log fields, the import path.
+- **Keep writes in one thread, or at least disjoint.** One writer migrates the remaining services
+  in turn against the reference and runs each service's tests after each. If time forces parallel
+  writers, each gets a disjoint set of files and the reference in its brief, and no writer touches
+  the adapter.
+- **The brief.** Objective; output (a diff plus the result of the service's test command); tools
+  (edit and that one test command); boundaries (this service's directory, not the adapter);
+  already decided (the reference migration, linked).
+- **Verify with a clean context.** A reviewer that wrote none of the diffs checks each against the
+  reference and its tests, with the criteria written down.
+- **Did it pay?** Run the single-agent version on three services first as the baseline. Compare
+  tasks completed (tests pass and the reviewer accepts), tokens across all contexts, and wall-clock
+  time. Ten agents that finish sooner but need half their diffs redone did not pay.
+</details>
+</Practice>
+
+## How this is graded
+
+- **Technical Correctness** — you can say what crosses each boundary (a brief in and a condensed result out for a worker, the passed context for a control hand-off, a card and a task across A2A) and what each of the demo's three quantities counts.
+- **Trade-off Awareness** — this chapter's weighted dimension: you price isolation both ways (a smaller parent context against more tokens across all contexts and a fresh context's start-up), name the task shapes that pay (breadth, parallel reading) and those that lose (sequential steps, coupled writes), and quote a token multiple only with its own baseline.
+- **Evaluation Rigor** — you measure a multi-agent design against a single-agent baseline on your own tasks (task success, tokens across all contexts, time) and give every verifier explicit criteria.
+- **Communication** — your delegation brief states the objective, the output format, the tools, the boundaries and the decisions already made, so a worker with no history can do the job.
+
+### Industry variation
+
+- **Startup** — one agent, improved first, with sub-agents for reading-heavy side tasks. Tokens are the budget, and an architecture of many agents is a cost you have to show pays for itself.
+- **Enterprise or regulated** — the trace across agents is the record: every brief, control hand-off and returned result is logged, so you can say which agent decided what. Agents of another organization are reached through an authenticated protocol, and their output is treated as untrusted.
+- **Big tech** — fan-out over large codebases for search, triage and review, with writes funnelled through one owner per change and a clean-context reviewer on the merge path.
+- **Frontier lab** — breadth-first research systems in which spending more tokens on a problem is the point. The open question is measurement: what isolation buys the parent's task success has no controlled study in this guide's evidence.
+
+## Stretch: the multi-agent system you already run
+
+Most engineers already run a system of agents every day: a coding agent with search sub-agents, a
+sandbox around the commands it runs, and a test suite that tells it when to stop. Audit the one you
+use with this chapter. Which side tasks does it delegate, and what comes back? Which writes stay in
+one thread? And what decides that the work is done? That last question has no isolation answer. It
+is a question about the feedback signal and the boundaries around it, and it opens **Chapter 8 —
+coding agents as systems**.

@@ -1,0 +1,1919 @@
+# Staged claims — cluster tm (Wave 3, agent_engineering)
+
+schema_version: 1
+topic: agent_engineering
+claims:
+  # ---------------------------------------------------------------- tools (Chapter 4)
+  - id: claim_tm_tool_descriptions_three_vendors
+    text: "As of 2026-12-07 (accessed), Anthropic's tool-definition docs call extremely detailed descriptions by far the most important factor in tool performance, ask for at least 3–4 sentences per tool, and want each to say when the tool should be used (and when it shouldn't); OpenAI's function-calling guide asks for clear and detailed function names, parameter descriptions and instructions, with the system prompt describing when (and when not) to use each function; Google's Gemini function-calling best practices say function and parameter descriptions should be clear and specific."
+    family: tools
+    chapters: []
+    evidence:
+      - url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools.md
+        excerpt: "**Provide extremely detailed descriptions.** This is by far the most important factor in tool performance."
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools.md
+        excerpt: "Aim for at least 3–4 sentences for each tool description, more if the tool is complex."
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools.md
+        excerpt: "When it should be used (and when it shouldn’t)"
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/function-calling.md
+        excerpt: "Write clear and detailed function names, parameter descriptions, and instructions."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/function-calling.md
+        excerpt: "Use the system prompt to describe when (and when not) to use each function."
+        source_type: api
+        source_quality: official
+      - url: https://aistudio.google.com/docs/function-calling
+        excerpt: "**Function and Parameter Descriptions:** Be clear and specific."
+        source_type: api
+        source_quality: official
+  - id: claim_tm_tool_typed_parameters
+    text: "OpenAI's function-calling guide says to use enums and object structure to prevent invalid states; Google's Gemini best practices say to use specific types (integer, string, enum); Anthropic's engineering blog (Sep 11, 2025) says input parameters should be unambiguously named, for example user_id rather than user."
+    family: tools
+    chapters: []
+    evidence:
+      - url: https://developers.openai.com/api/docs/guides/function-calling.md
+        excerpt: "**Use enums** and object structure to prevent invalid states."
+        source_type: api
+        source_quality: official
+      - url: https://aistudio.google.com/docs/function-calling
+        excerpt: "**Strong Typing:** Use specific types (integer, string, enum)."
+        source_type: api
+        source_quality: official
+      - url: https://www.anthropic.com/engineering/writing-tools-for-agents
+        excerpt: "input parameters should be unambiguously named: instead of a parameter named <code class=\"nsPAba_code\">user</code>, try a parameter named <code class=\"nsPAba_code\">user_id</code>."
+        source_type: vendor
+        source_quality: primary
+      - url: https://www.anthropic.com/engineering/writing-tools-for-agents
+        excerpt: "Published</dt><dd class=\"tOQyXa_caption-1 fKLU0a_value\" data-component=\"Caption\"><time dateTime=\"2025-09-11\">Sep 11, 2025"
+        source_type: vendor
+        source_quality: primary
+
+  - id: claim_tm_tool_consolidation
+    text: "Anthropic's tool docs (accessed 2026-12-07) advise consolidating related operations into fewer tools, saying fewer, more capable tools reduce selection ambiguity; OpenAI's guide advises combining functions that are always called in sequence and not making the model fill arguments the application already knows; Anthropic's engineering blog (Sep 11, 2025) calls tools that merely wrap existing software functionality or API endpoints a common error, and suggests, for example, a search_logs tool that returns only relevant log lines instead of a read_logs tool."
+    family: tools
+    chapters: []
+    evidence:
+      - url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools.md
+        excerpt: "Consolidate related operations into fewer tools."
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools.md
+        excerpt: "Fewer, more capable tools reduce selection ambiguity and make your tool surface easier for Claude to navigate."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/function-calling.md
+        excerpt: "Combine functions that are always called in sequence."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/function-calling.md
+        excerpt: "Don't make the model fill arguments you already know."
+        source_type: api
+        source_quality: official
+      - url: https://www.anthropic.com/engineering/writing-tools-for-agents
+        excerpt: "A common error we’ve observed is tools that merely wrap existing software functionality or API endpoints—whether or not the tools are appropriate for agents."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://www.anthropic.com/engineering/writing-tools-for-agents
+        excerpt: "Instead of implementing a <code class=\"nsPAba_code\">read_logs</code> tool, consider implementing a <code class=\"nsPAba_code\">search_logs</code> tool which only returns relevant log lines and some surrounding context."
+        source_type: vendor
+        source_quality: primary
+      - url: https://www.anthropic.com/engineering/writing-tools-for-agents
+        excerpt: "Published</dt><dd class=\"tOQyXa_caption-1 fKLU0a_value\" data-component=\"Caption\"><time dateTime=\"2025-09-11\">Sep 11, 2025"
+        source_type: vendor
+        source_quality: primary
+
+  - id: claim_tm_tool_namespacing
+    text: "Anthropic's tool docs advise prefixing tool names with the service when tools span several services; Anthropic's engineering blog (Sep 11, 2025) reports that choosing prefix- or suffix-based namespacing had non-trivial effects on its tool-use evaluations, that the effects vary by LLM, and that the scheme should be chosen by your own evaluations; the MCP 2026-07-28 tools specification says clients that aggregate tools SHOULD implement a disambiguation strategy such as prefixing tool names with a server identifier."
+    family: tools mcp
+    chapters: []
+    evidence:
+      - url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools.md
+        excerpt: "When your tools span multiple services or resources, prefix names with the service"
+        source_type: api
+        source_quality: official
+      - url: https://www.anthropic.com/engineering/writing-tools-for-agents
+        excerpt: "We have found selecting between prefix- and suffix-based namespacing to have non-trivial effects on our tool-use evaluations."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://www.anthropic.com/engineering/writing-tools-for-agents
+        excerpt: "Effects vary by LLM and we encourage you to choose a naming scheme according to your own evaluations."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://modelcontextprotocol.io/specification/2026-07-28/server/tools
+        excerpt: "SHOULD</strong> implement a\ndisambiguation strategy such as prefixing tool names with a server identifier."
+        source_type: standard
+        source_quality: official
+      - url: https://www.anthropic.com/engineering/writing-tools-for-agents
+        excerpt: "Published</dt><dd class=\"tOQyXa_caption-1 fKLU0a_value\" data-component=\"Caption\"><time dateTime=\"2025-09-11\">Sep 11, 2025"
+        source_type: vendor
+        source_quality: primary
+
+  - id: claim_tm_tool_count_soft_limits
+    text: "The three vendors' docs (accessed 2026-12-07) give different soft limits on how many tools to expose at once: OpenAI suggests fewer than 20 functions available at the start of a turn and calls this just a soft suggestion; Google's Gemini best practices say to keep the active set to 10-20 tools maximum; Anthropic's tool-search docs say Claude's ability to pick the right tool degrades once you exceed 30–50 available tools."
+    family: tools
+    chapters: []
+    evidence:
+      - url: https://developers.openai.com/api/docs/guides/function-calling.md
+        excerpt: "**Aim for fewer than 20 functions available at the start of a turn** at any one time, though this is just a soft suggestion."
+        source_type: api
+        source_quality: official
+      - url: https://aistudio.google.com/docs/function-calling
+        excerpt: "**Tool Selection:** Keep active set to 10-20 tools maximum."
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool.md
+        excerpt: "Claude’s ability to pick the right tool degrades once you exceed 30–50 available tools."
+        source_type: api
+        source_quality: official
+  - id: claim_tm_tool_definitions_billed
+    text: "In all three vendors' docs (accessed 2026-12-07) tool definitions are paid for as input: OpenAI says callable function definitions count against the model's context limit and are billed as input tokens; Google says every function declaration is billed as input tokens on every request and that tool selection accuracy declines as the number of candidates grows; Anthropic prices tool use by the input tokens sent, including the tools parameter, and its API also adds a tool-use system prompt (286 tokens on Claude Opus 5.5)."
+    family: tools
+    chapters: []
+    evidence:
+      - url: https://developers.openai.com/api/docs/guides/function-calling.md
+        excerpt: "This means callable function definitions count against the model's context limit and are billed as input tokens."
+        source_type: api
+        source_quality: official
+      - url: https://aistudio.google.com/docs/function-calling
+        excerpt: "Every function declaration you send is billed as input tokens on every request"
+        source_type: api
+        source_quality: official
+      - url: https://aistudio.google.com/docs/function-calling
+        excerpt: "tool selection accuracy declines as the number of candidates grows"
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview.md
+        excerpt: "The total number of input tokens sent to the model (including in the `tools` parameter)."
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview.md
+        excerpt: "When you use `tools`, the API also automatically includes a special system prompt for the model that enables tool use."
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview.md
+        excerpt: "Claude Opus 5.5 | 286 tokens"
+        source_type: api
+        source_quality: official
+  - id: claim_tm_mcp_definitions_token_load
+    text: "Anthropic's engineering blog (Nov 24, 2025) counts one MCP setup at 58 tools consuming approximately 55K tokens before the conversation starts, reports tool definitions consuming 134K tokens at Anthropic before optimization, and names wrong tool selection and incorrect parameters as the most common failures, especially with similarly named tools; its Nov 4, 2025 post says most MCP clients load all tool definitions upfront."
+    family: tools mcp
+    chapters: []
+    evidence:
+      - url: https://www.anthropic.com/engineering/advanced-tool-use
+        excerpt: "That&#x27;s 58 tools consuming approximately 55K tokens before the conversation even starts."
+        source_type: vendor
+        source_quality: primary
+      - url: https://www.anthropic.com/engineering/advanced-tool-use
+        excerpt: "At Anthropic, we&#x27;ve seen tool definitions consume 134K tokens before optimization."
+        source_type: vendor
+        source_quality: primary
+      - url: https://www.anthropic.com/engineering/advanced-tool-use
+        excerpt: "The most common failures are wrong tool selection and incorrect parameters, especially when tools have similar names"
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://www.anthropic.com/engineering/code-execution-with-mcp
+        excerpt: "Most MCP clients load all tool definitions upfront directly into context, exposing them to the model using a direct tool-calling syntax."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://www.anthropic.com/engineering/advanced-tool-use
+        excerpt: "Published</dt><dd class=\"tOQyXa_caption-1 fKLU0a_value\" data-component=\"Caption\"><time dateTime=\"2025-11-24\">Nov 24, 2025"
+        source_type: vendor
+        source_quality: primary
+      - url: https://www.anthropic.com/engineering/code-execution-with-mcp
+        excerpt: "Published</dt><dd class=\"tOQyXa_caption-1 fKLU0a_value\" data-component=\"Caption\"><time dateTime=\"2025-11-04\">Nov 4, 2025"
+        source_type: vendor
+        source_quality: primary
+
+  - id: claim_tm_tool_search_anthropic_internal
+    text: "In Anthropic's internal testing on MCP evaluations with large tool libraries (engineering blog, Nov 24, 2025), enabling its tool search tool raised Opus 4 from 49% to 74% and Opus 4.5 from 79.5% to 88.1%, with an 85% reduction in token usage in its example; the same post says tool search adds a search step, so it pays off only when the context savings and accuracy gains outweigh the added latency."
+    family: tools
+    chapters: []
+    evidence:
+      - url: https://www.anthropic.com/engineering/advanced-tool-use
+        excerpt: "Internal testing showed significant accuracy improvements on MCP evaluations when working with large tool libraries."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://www.anthropic.com/engineering/advanced-tool-use
+        excerpt: "Opus 4 improved from 49% to 74%, and Opus 4.5 improved from 79.5% to 88.1% with Tool Search Tool enabled."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://www.anthropic.com/engineering/advanced-tool-use
+        excerpt: "This represents an 85% reduction in token usage while maintaining access to your full tool library."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://www.anthropic.com/engineering/advanced-tool-use
+        excerpt: "The feature adds a search step before tool invocation, so it delivers the best ROI when the context savings and accuracy improvements outweigh additional latency."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://www.anthropic.com/engineering/advanced-tool-use
+        excerpt: "Published</dt><dd class=\"tOQyXa_caption-1 fKLU0a_value\" data-component=\"Caption\"><time dateTime=\"2025-11-24\">Nov 24, 2025"
+        source_type: vendor
+        source_quality: primary
+
+  - id: claim_tm_tool_search_three_vendors
+    text: "As of 2026-12-07 (accessed), Anthropic, OpenAI and Google each document deferred tool loading with a search tool, and differ in what a deferred tool still shows: in Anthropic's API you mark tools defer_loading: true and Claude's context initially holds only the search tool and non-deferred tools, with a search returning tool_reference blocks (up to 5 by default); in OpenAI's Responses API (gpt-5.4 and later) an individual deferred function still shows its name and description, so tool search mostly defers the parameter schema; in Google's Gemini API, tool retrieval is in preview and deferred tools contribute only their name and description to the initial context."
+    family: tools
+    chapters: []
+    evidence:
+      - url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool.md
+        excerpt: "You provide every tool definition in the `tools` array and set `defer_loading: true` on the tools that shouldn’t load up front."
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool.md
+        excerpt: "Initially, Claude’s context contains only the tool search tool and any non-deferred tools."
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool.md
+        excerpt: "The API runs the search and returns the matching tools as `tool_reference` blocks (up to 5 by default"
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/tools-tool-search.md
+        excerpt: "Tool search allows the model to dynamically search for and load tools into the model's context as needed."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/tools-tool-search.md
+        excerpt: "In the Responses API, only `gpt-5.4` and later models support `tool_search`."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/tools-tool-search.md
+        excerpt: "For an individual deferred function, the model still sees the function name and description, so in practice tool search is mostly deferring the parameter schema."
+        source_type: api
+        source_quality: official
+      - url: https://aistudio.google.com/docs/tool-retrieval
+        excerpt: "Tool retrieval lets Gemini search your tool library and load only the schemas\nit needs during a conversation."
+        source_type: api
+        source_quality: official
+      - url: https://aistudio.google.com/docs/tool-retrieval
+        excerpt: "Tool retrieval is in [preview](/docs/models#preview)"
+        source_type: api
+        source_quality: official
+      - url: https://aistudio.google.com/docs/function-calling
+        excerpt: "Deferred tools contribute only their name and description to the initial\ncontext."
+        source_type: api
+        source_quality: official
+  - id: claim_tm_tool_lists_and_prompt_cache
+    text: "Tool definitions sit in the cached prompt prefix: Anthropic's docs say modifying tool definitions invalidates the entire cache, Google's Gemini docs say changing the tools list between turns invalidates the prompt cache, and the MCP 2026-07-28 changelog asks servers to list tools in a deterministic order to improve LLM prompt cache hit rates. Tool search is built to keep that prefix intact: Anthropic says deferred tools are not included in the system-prompt prefix, so caching is preserved; OpenAI loads discovered tools at the end of the context window to preserve the cache, and says changing the loaded tool set breaks the cache from that point forward."
+    family: tools mcp context
+    chapters: []
+    evidence:
+      - url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-use-with-prompt-caching.md
+        excerpt: "| Modifying tool definitions | Entire cache (tools, system, messages) |"
+        source_type: api
+        source_quality: official
+      - url: https://aistudio.google.com/docs/function-calling
+        excerpt: "Changing the `tools` list between turns invalidates the\n  prompt cache."
+        source_type: api
+        source_quality: official
+      - url: https://modelcontextprotocol.io/specification/2026-07-28/changelog
+        excerpt: "Servers <strong>SHOULD</strong> return tools from <code>tools/list</code> in a deterministic order to enable client-side caching and improve LLM prompt cache hit rates."
+        source_type: standard
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-use-with-prompt-caching.md
+        excerpt: "Deferred tools are not included in the system-prompt prefix."
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-use-with-prompt-caching.md
+        excerpt: "The prefix is untouched, so prompt caching is preserved."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/tools-tool-search.md
+        excerpt: "All tools are loaded at the end of the model's context window."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/tools-tool-search.md
+        excerpt: "This allows the model's cache to be preserved from one request to another, lowering overall costs and boosting speed."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/tools-tool-search.md
+        excerpt: "note that changing the loaded tool set will break the model's cache from that point forward."
+        source_type: api
+        source_quality: official
+  - id: claim_tm_when_to_defer_tools
+    text: "Vendor thresholds for turning on tool search (accessed 2026-12-07): Anthropic recommends it at 10 or more tools or more than 10k tokens of definitions, says standard tool calling fits better below 10 tools, when every tool is used in every request, or when definitions are small, and advises keeping the 3–5 most frequently used tools non-deferred; Google suggests considering tool retrieval when you pass roughly 20 to 30 tools; OpenAI recommends deferring through namespaces or MCP servers when possible, saying its models were primarily trained to search those surfaces, and advises fewer than 10 functions per namespace."
+    family: tools
+    chapters: []
+    evidence:
+      - url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool.md
+        excerpt: "You have 10 or more tools available."
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool.md
+        excerpt: "Your tool definitions consume more than 10k tokens."
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool.md
+        excerpt: "Standard tool calling, without tool search, is a better fit when you have fewer than 10 tools, every tool is used in every request, or your tool definitions are small (less than 100 tokens total)."
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool.md
+        excerpt: "Keep your 3–5 most frequently used tools non-deferred so Claude can call them without searching first."
+        source_type: api
+        source_quality: official
+      - url: https://aistudio.google.com/docs/function-calling
+        excerpt: "pass roughly 20 to 30 tools, consider [tool retrieval](/docs/tool-retrieval)"
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/tools-tool-search.md
+        excerpt: "As a best practice, aim to keep each namespace to fewer than 10 functions for better token efficiency and model performance."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/tools-tool-search.md
+        excerpt: "Our models have primarily been trained to search those surfaces, and token savings are usually more material there."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/tools-tool-search.md
+        excerpt: "but we recommend using namespaces or MCP servers when possible."
+        source_type: api
+        source_quality: official
+
+  - id: claim_tm_github_fewer_tools
+    text: "GitHub's engineering blog (November 19, 2025) says GitHub Copilot Chat in VS Code can access hundreds of tools through MCP and that its default toolset had about 40 built-in tools, which it is trimming to 13 core ones while grouping similar tools under virtual tools the agent can expand; in its offline benchmarks, including SWE-Lancer, the full built-in toolset lowered resolution rate by 2–5 percentage points, and its embedding-based approach reached 94.5% Tool Use Coverage against 87.5% for LLM-based selection and 69.0% for the default static list. With too many tools, it says, the agent ends up ignoring explicit instructions, using tools incorrectly and calling unnecessary tools."
+    family: tools
+    chapters: []
+    evidence:
+      - url: https://github.blog/ai-and-ml/github-copilot/how-were-making-github-copilot-smarter-with-fewer-tools/
+        excerpt: "we’re rolling out a reduced toolset that trims the default 40 built-in tools down to 13 core ones."
+        source_type: vendor
+        source_quality: primary
+      - url: https://github.blog/ai-and-ml/github-copilot/how-were-making-github-copilot-smarter-with-fewer-tools/
+        excerpt: "This includes functionally grouping similar tools under one “virtual tool” the chat agent can expand as needed."
+        source_type: vendor
+        source_quality: primary
+      - url: https://github.blog/ai-and-ml/github-copilot/how-were-making-github-copilot-smarter-with-fewer-tools/
+        excerpt: "In offline benchmarks, we observed a 2–5 percentage point decrease in resolution rate on benchmarks including SWE-Lancer when the agent had access to the full built-in toolset."
+        source_type: vendor
+        source_quality: primary
+      - url: https://github.blog/ai-and-ml/github-copilot/how-were-making-github-copilot-smarter-with-fewer-tools/
+        excerpt: "In benchmarks, the embedding-based approach achieved 94.5% Tool Use Coverage, outperforming both LLM-based selection (87.5%) and the default static tool list (69.0%)."
+        source_type: vendor
+        source_quality: primary
+      - url: https://github.blog/ai-and-ml/github-copilot/how-were-making-github-copilot-smarter-with-fewer-tools/
+        excerpt: "Behaviorally, the agent ends up ignoring explicit instructions, using tools incorrectly, and calling tools that are unnecessary to the task at hand."
+        source_type: vendor
+        source_quality: primary
+      - url: https://github.blog/ai-and-ml/github-copilot/how-were-making-github-copilot-smarter-with-fewer-tools/
+        excerpt: "November 19, 2025"
+        source_type: vendor
+        source_quality: primary
+      - url: https://github.blog/ai-and-ml/github-copilot/how-were-making-github-copilot-smarter-with-fewer-tools/
+        excerpt: "In VS Code, GitHub Copilot Chat can access hundreds of tools through the Model Context Protocol (MCP)"
+        source_type: vendor
+        source_quality: primary
+      - url: https://github.blog/ai-and-ml/github-copilot/how-were-making-github-copilot-smarter-with-fewer-tools/
+        excerpt: "The default toolset in VS Code consists of about 40 built-in tools"
+        source_type: vendor
+        source_quality: primary
+
+  - id: claim_tm_high_signal_tool_responses
+    text: "Anthropic's tool docs (accessed 2026-12-07) say to design tool responses to return only high-signal information, since bloated responses waste context; its engineering blog (Sep 11, 2025) reports that resolving arbitrary alphanumeric UUIDs to semantically meaningful language (or even a 0-indexed ID scheme) significantly improved Claude's precision in retrieval tasks, and that in one example concise tool responses used about a third of the tokens."
+    family: tools
+    chapters: []
+    evidence:
+      - url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools.md
+        excerpt: "Design tool responses to return only high-signal information."
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools.md
+        excerpt: "Bloated responses waste context and make it harder for Claude to extract what matters."
+        source_type: api
+        source_quality: official
+      - url: https://www.anthropic.com/engineering/writing-tools-for-agents
+        excerpt: "We’ve found that merely resolving arbitrary alphanumeric UUIDs to more semantically meaningful and interpretable language (or even a 0-indexed ID scheme) significantly improves Claude’s precision in retrieval tasks by reducing hallucinations."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://www.anthropic.com/engineering/writing-tools-for-agents
+        excerpt: "In this example, we use ~⅓ of the tokens with <code>“concise”</code> tool responses."
+        source_type: vendor
+        source_quality: primary
+      - url: https://www.anthropic.com/engineering/writing-tools-for-agents
+        excerpt: "Published</dt><dd class=\"tOQyXa_caption-1 fKLU0a_value\" data-component=\"Caption\"><time dateTime=\"2025-09-11\">Sep 11, 2025"
+        source_type: vendor
+        source_quality: primary
+
+  - id: claim_tm_bounded_tool_outputs
+    text: "Anthropic's engineering blog (Sep 11, 2025) recommends pagination, range selection, filtering and/or truncation with sensible defaults for any tool response that could use up lots of context, steering the agent with helpful instructions when truncating, and states that Claude Code restricted tool responses to 25,000 tokens by default; Claude Code's MCP docs (accessed 2026-12-07) still give 25,000 tokens as the default maximum and say an oversized result is saved to a file that Claude reads when it needs the content."
+    family: tools
+    chapters: []
+    evidence:
+      - url: https://www.anthropic.com/engineering/writing-tools-for-agents
+        excerpt: "We suggest implementing some combination of pagination, range selection, filtering, and/or truncation with sensible default parameter values for any tool responses that could use up lots of context."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://www.anthropic.com/engineering/writing-tools-for-agents
+        excerpt: "If you choose to truncate responses, be sure to steer agents with helpful instructions."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://www.anthropic.com/engineering/writing-tools-for-agents
+        excerpt: "For Claude Code, we restrict tool responses to 25,000 tokens by default."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://code.claude.com/docs/en/mcp.md
+        excerpt: "the default maximum is 25,000 tokens"
+        source_type: api
+        source_quality: official
+      - url: https://code.claude.com/docs/en/mcp.md
+        excerpt: "Claude Code saves it to a file and replaces it in the conversation with a message that names the file path, so Claude reads the file when it needs the content."
+        source_type: api
+        source_quality: official
+      - url: https://www.anthropic.com/engineering/writing-tools-for-agents
+        excerpt: "Published</dt><dd class=\"tOQyXa_caption-1 fKLU0a_value\" data-component=\"Caption\"><time dateTime=\"2025-09-11\">Sep 11, 2025"
+        source_type: vendor
+        source_quality: primary
+
+  - id: claim_tm_errors_as_tool_results
+    text: "Tool failures go back to the model as results, not as exceptions, in a protocol spec and two vendors' docs: the MCP 2026-07-28 tools specification separates protocol errors, which models are less likely to fix, from tool execution errors reported in the result with isError, which carry actionable feedback models can use to self-correct and which clients SHOULD pass to the model; Anthropic's API docs say to send a failed call back as a tool_result with is_error set to true, to write instructive error messages, and to limit retries since Claude might call the tool again; OpenAI's Agents SDK by default runs an error function that tells the LLM an error occurred, and its default timeout behavior returns a timeout message to the model so it can recover."
+    family: tools mcp
+    chapters: []
+    evidence:
+      - url: https://modelcontextprotocol.io/specification/2026-07-28/server/tools
+        excerpt: "Protocol Errors</strong> indicate issues with the request structure itself that models are less likely to be able to fix:"
+        source_type: standard
+        source_quality: official
+      - url: https://modelcontextprotocol.io/specification/2026-07-28/server/tools
+        excerpt: "Tool Execution Errors</strong> contain actionable feedback that language models can use to self-correct and retry with adjusted parameters:"
+        source_type: standard
+        source_quality: official
+      - url: https://modelcontextprotocol.io/specification/2026-07-28/server/tools
+        excerpt: "Clients <strong>SHOULD</strong> provide tool execution errors to language models to enable self-correction."
+        source_type: standard
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls.md
+        excerpt: "When a client tool fails or a call is invalid, send a `tool_result` block with `is_error` set to `true`."
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls.md
+        excerpt: "Write instructive error messages."
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls.md
+        excerpt: "Claude might then call the tool again with a new `tool_use` block, so limit how many retries your loop allows."
+        source_type: api
+        source_quality: official
+      - url: https://openai.github.io/openai-agents-python/tools/
+        excerpt: "By default (i.e. if you don't pass anything), it runs a <code>default_tool_error_function</code> which tells the LLM an error occurred."
+        source_type: api
+        source_quality: official
+      - url: https://openai.github.io/openai-agents-python/tools/
+        excerpt: "(default): return a timeout message to the model so it can recover."
+        source_type: api
+        source_quality: official
+  - id: claim_tm_actionable_error_messages
+    text: "Anthropic's engineering blog (Sep 11, 2025) advises prompt-engineering error responses to communicate specific and actionable improvements rather than opaque error codes or tracebacks; Google's Gemini best practices (accessed 2026-12-07) say to validate function calls before executing them and to implement robust error handling."
+    family: tools
+    chapters: []
+    evidence:
+      - url: https://www.anthropic.com/engineering/writing-tools-for-agents
+        excerpt: "you can prompt-engineer your error responses to clearly communicate specific and actionable improvements, rather than opaque error codes or tracebacks."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://aistudio.google.com/docs/function-calling
+        excerpt: "**Validation:** Validate function calls before executing."
+        source_type: api
+        source_quality: official
+      - url: https://aistudio.google.com/docs/function-calling
+        excerpt: "**Error Handling:** Implement robust error handling."
+        source_type: api
+        source_quality: official
+      - url: https://www.anthropic.com/engineering/writing-tools-for-agents
+        excerpt: "Published</dt><dd class=\"tOQyXa_caption-1 fKLU0a_value\" data-component=\"Caption\"><time dateTime=\"2025-09-11\">Sep 11, 2025"
+        source_type: vendor
+        source_quality: primary
+
+  - id: claim_tm_tool_use_examples
+    text: "Anthropic's engineering blog (Nov 24, 2025) says JSON Schema cannot express usage patterns and reports that, in its own internal testing, tool use examples raised accuracy on complex parameter handling from 72% to 90%; its docs put each example at about 100 input tokens (flat) to 200 (nested). OpenAI's guide advises including examples and edge cases but warns that adding examples may hurt performance for reasoning models."
+    family: tools
+    chapters: []
+    evidence:
+      - url: https://www.anthropic.com/engineering/advanced-tool-use
+        excerpt: "JSON Schema excels at defining structure–types, required fields, allowed enums–but it can&#x27;t express usage patterns"
+        source_type: vendor
+        source_quality: primary
+      - url: https://www.anthropic.com/engineering/advanced-tool-use
+        excerpt: "In our own internal testing, tool use examples improved accuracy from 72% to 90% on complex parameter handling."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools.md
+        excerpt: "Each example adds input tokens: about 100 for an example with a few flat values and about 200 for one with nested objects."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/function-calling.md
+        excerpt: "**Include examples and edge cases**, especially to rectify any recurring failures."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/function-calling.md
+        excerpt: "Adding examples may hurt performance for [reasoning models]"
+        source_type: api
+        source_quality: official
+      - url: https://www.anthropic.com/engineering/advanced-tool-use
+        excerpt: "Published</dt><dd class=\"tOQyXa_caption-1 fKLU0a_value\" data-component=\"Caption\"><time dateTime=\"2025-11-24\">Nov 24, 2025"
+        source_type: vendor
+        source_quality: primary
+
+  - id: claim_tm_tool_eval_loop
+    text: "Anthropic's engineering blog (Sep 11, 2025) describes improving tools against an evaluation with held-out test sets to avoid overfitting, tracking runtime, number of tool calls, token consumption and tool errors besides accuracy; it reports that even small refinements to tool descriptions can yield dramatic improvements, and that when Claude was needlessly appending 2025 to a search tool's query parameter, it steered Claude in the right direction by improving the tool description."
+    family: tools agent-evals
+    chapters: []
+    evidence:
+      - url: https://www.anthropic.com/engineering/writing-tools-for-agents
+        excerpt: "We relied on held-out test sets to ensure we did not overfit to our “training” evaluations."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://www.anthropic.com/engineering/writing-tools-for-agents
+        excerpt: "we recommend collecting other metrics like the total runtime of individual tool calls and tasks, the total number of tool calls, the total token consumption, and tool errors."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://www.anthropic.com/engineering/writing-tools-for-agents
+        excerpt: "Even small refinements to tool descriptions can yield dramatic improvements."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://www.anthropic.com/engineering/writing-tools-for-agents
+        excerpt: "we identified that Claude was needlessly appending <code class=\"nsPAba_code\">2025</code> to the tool’s <code class=\"nsPAba_code\">query</code> parameter, biasing search results and degrading performance"
+        source_type: vendor
+        source_quality: primary
+      - url: https://www.anthropic.com/engineering/writing-tools-for-agents
+        excerpt: "Published</dt><dd class=\"tOQyXa_caption-1 fKLU0a_value\" data-component=\"Caption\"><time dateTime=\"2025-09-11\">Sep 11, 2025"
+        source_type: vendor
+        source_quality: primary
+      - url: https://www.anthropic.com/engineering/writing-tools-for-agents
+        excerpt: "(we steered Claude in the right direction by improving the tool description)."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+
+  - id: claim_tm_ptc_anthropic
+    text: "Anthropic's engineering blog (Nov 24, 2025) describes programmatic tool calling, in which Claude writes code that calls multiple tools, processes their outputs and controls what enters its context; on complex research tasks average usage dropped from 43,588 to 27,297 tokens (37%), internal knowledge retrieval rose from 25.6% to 28.5%, and GIA benchmarks from 46.5% to 51.2%. The post lists tasks where Claude should see and reason about all intermediate results as less suited to it."
+    family: tools
+    chapters: []
+    evidence:
+      - url: https://www.anthropic.com/engineering/advanced-tool-use
+        excerpt: "Claude writes code that calls multiple tools, processes their outputs, and controls what information actually enters its context window."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://www.anthropic.com/engineering/advanced-tool-use
+        excerpt: "Average usage dropped from 43,588 to 27,297 tokens, a 37% reduction on complex research tasks."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://www.anthropic.com/engineering/advanced-tool-use
+        excerpt: "Internal knowledge retrieval improved from 25.6% to 28.5%; <a id=\"base-ui-_R_7njqrninpfiv9kcnnb_\" data-base-ui-tooltip-trigger=\"\" target=\"_blank\" href=\"https://arxiv.org/abs/2311.12983\" rel=\"noopener noreferrer\">GIA benchmarks</a> from 46.5% to 51.2%."
+        source_type: vendor
+        source_quality: primary
+      - url: https://www.anthropic.com/engineering/advanced-tool-use
+        excerpt: "Working on tasks where Claude should see and reason about all intermediate results"
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://www.anthropic.com/engineering/advanced-tool-use
+        excerpt: "Published</dt><dd class=\"tOQyXa_caption-1 fKLU0a_value\" data-component=\"Caption\"><time dateTime=\"2025-11-24\">Nov 24, 2025"
+        source_type: vendor
+        source_quality: primary
+
+  - id: claim_tm_ptc_openai
+    text: "OpenAI's docs (accessed 2026-12-07) describe Programmatic Tool Calling, in which the model writes and runs JavaScript that coordinates its tools in a fresh, isolated V8 runtime; they recommend direct tool calling when one call is enough, when each result needs fresh model judgment, or when the work needs approval or preserved citations, say the context saving depends on the task and tool responses, and advise starting from direct tool calling as a baseline and comparing both on representative tasks."
+    family: tools
+    chapters: []
+    evidence:
+      - url: https://developers.openai.com/api/docs/guides/tools-programmatic-tool-calling.md
+        excerpt: "Programmatic Tool Calling lets a model write and run JavaScript that coordinates its tools."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/tools-programmatic-tool-calling.md
+        excerpt: "OpenAI runs each generated program in a fresh, isolated V8 runtime."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/tools-programmatic-tool-calling.md
+        excerpt: "Use direct tool calling when one call is sufficient, each result requires fresh model judgment, or the work requires approval or preservation of citations or native artifacts."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/tools-programmatic-tool-calling.md
+        excerpt: "Programmatic Tool Calling can reduce the amount of intermediate tool output added to model context, but the effect depends on the task and tool responses."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/tools-programmatic-tool-calling.md
+        excerpt: "Start with direct tool calling as a baseline, then compare both approaches on representative tasks."
+        source_type: api
+        source_quality: official
+  - id: claim_tm_code_execution_with_mcp
+    text: "Anthropic's engineering blog (Nov 4, 2025) proposes presenting MCP servers as code APIs rather than direct tool calls, with intermediate results staying in the execution environment by default; in its example token usage fell from 150,000 to 2,000 (98.7%). It warns that running agent-generated code requires a secure execution environment with sandboxing, resource limits and monitoring."
+    family: tools mcp
+    chapters: []
+    evidence:
+      - url: https://www.anthropic.com/engineering/code-execution-with-mcp
+        excerpt: "a solution is to present MCP servers as code APIs rather than direct tool calls."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://www.anthropic.com/engineering/code-execution-with-mcp
+        excerpt: "This reduces the token usage from 150,000 tokens to 2,000 tokens—a time and cost saving of 98.7%<strong>."
+        source_type: vendor
+        source_quality: primary
+      - url: https://www.anthropic.com/engineering/code-execution-with-mcp
+        excerpt: "When agents use code execution with MCP, intermediate results stay in the execution environment by default."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://www.anthropic.com/engineering/code-execution-with-mcp
+        excerpt: "Running agent-generated code requires a secure execution environment with appropriate <a href=\"https://www.anthropic.com/engineering/claude-code-sandboxing\">sandboxing</a>, resource limits, and monitoring."
+        source_type: vendor
+        source_quality: primary
+      - url: https://www.anthropic.com/engineering/code-execution-with-mcp
+        excerpt: "Published</dt><dd class=\"tOQyXa_caption-1 fKLU0a_value\" data-component=\"Caption\"><time dateTime=\"2025-11-04\">Nov 4, 2025"
+        source_type: vendor
+        source_quality: primary
+
+  - id: claim_tm_cloudflare_code_mode
+    text: "Cloudflare's blog (September 26, 2025) describes its own Code Mode: it converts MCP tools into a TypeScript API, gives the agent a single tool that executes TypeScript, and reports that agents handled many more and more complex tools that way; it offers as a guess, not a finding, that LLMs have seen far more real-world TypeScript than tool-call examples."
+    family: tools mcp
+    chapters: []
+    evidence:
+      - url: https://blog.cloudflare.com/code-mode/
+        excerpt: "We tried something different: Convert the MCP tools into a TypeScript API, and then ask an LLM to write code that calls that API."
+        occurrence: 5
+        source_type: vendor
+        source_quality: primary
+      - url: https://blog.cloudflare.com/code-mode/
+        excerpt: "Instead of being presented with all the tools of all the connected MCP servers, our agent is presented with just one tool, which simply executes some TypeScript code."
+        source_type: vendor
+        source_quality: primary
+      - url: https://blog.cloudflare.com/code-mode/
+        excerpt: "We found agents are able to handle many more tools, and more complex tools, when those tools are presented as a TypeScript API rather than directly."
+        source_type: vendor
+        source_quality: primary
+      - url: https://blog.cloudflare.com/code-mode/
+        excerpt: "Perhaps this is because LLMs have an enormous amount of real-world TypeScript in their training set, but only a small set of contrived examples of tool calls."
+        source_type: vendor
+        source_quality: primary
+      - url: https://blog.cloudflare.com/code-mode/
+        excerpt: "September 26, 2025"
+        source_type: vendor
+        source_quality: primary
+
+  - id: claim_tm_strict_schema_limits
+    text: "OpenAI's guide (accessed 2026-12-07) says strict mode makes function calls reliably adhere to the schema instead of best effort and recommends always enabling it; Google's Gemini docs say that when you use any mode or define complex parameter schemas the API compiles the declarations into a state machine that constrains generation, evaluates all declared tools together, and rejects a request whose combined tool complexity exceeds its limits with a 400 INVALID_ARGUMENT error."
+    family: tools
+    chapters: []
+    evidence:
+      - url: https://developers.openai.com/api/docs/guides/function-calling.md
+        excerpt: "Setting `strict` to `true` will ensure function calls reliably adhere to the function schema, instead of being best effort. We recommend always enabling strict mode."
+        source_type: api
+        source_quality: official
+      - url: https://aistudio.google.com/docs/function-calling
+        excerpt: "the API compiles\nyour function declarations into a state machine that constrains token\ngeneration."
+        source_type: api
+        source_quality: official
+      - url: https://aistudio.google.com/docs/function-calling
+        excerpt: "Constrained\n  decoding evaluates all declared tools together."
+        source_type: api
+        source_quality: official
+      - url: https://aistudio.google.com/docs/function-calling
+        excerpt: "If the combined complexity of your tools exceeds\nthese limits, the API rejects the request with a `400 INVALID_ARGUMENT` error."
+        source_type: api
+        source_quality: official
+      - url: https://aistudio.google.com/docs/function-calling
+        excerpt: "When you use `any` mode or define complex parameter schemas, the API compiles"
+        source_type: api
+        source_quality: official
+
+  - id: claim_tm_tool_annotations_are_hints
+    text: "The MCP 2026-07-28 tools specification says clients MUST treat tool annotations as untrusted unless they come from trusted servers; the MCP blog (Mar 16, 2026) adds that every annotation property is a hint, that a tool without annotations is assumed non-read-only, potentially destructive, non-idempotent and open-world, that an untrusted server can lie, that annotations are not enforcement (a guarantee against exfiltration is a job for network controls or sandboxing), and that a tool's risk depends on what else is in the session."
+    family: tools mcp security
+    chapters: []
+    evidence:
+      - url: https://modelcontextprotocol.io/specification/2026-07-28/server/tools
+        excerpt: "For trust &amp; safety and security, clients <strong>MUST</strong> consider tool annotations to\nbe untrusted unless they come from trusted servers."
+        source_type: standard
+        source_quality: official
+      - url: https://blog.modelcontextprotocol.io/posts/2026-03-16-tool-annotations/
+        excerpt: "Every property is a <strong>hint</strong>."
+        source_type: standard
+        source_quality: official
+      - url: https://blog.modelcontextprotocol.io/posts/2026-03-16-tool-annotations/
+        excerpt: "a tool with no annotations is assumed to be non-read-only, potentially destructive, non-idempotent, and open-world."
+        occurrence: 2
+        source_type: standard
+        source_quality: official
+      - url: https://blog.modelcontextprotocol.io/posts/2026-03-16-tool-annotations/
+        excerpt: "An untrusted server can lie."
+        occurrence: 2
+        source_type: standard
+        source_quality: official
+      - url: https://blog.modelcontextprotocol.io/posts/2026-03-16-tool-annotations/
+        excerpt: "They aren&rsquo;t enforcement."
+        source_type: standard
+        source_quality: official
+      - url: https://blog.modelcontextprotocol.io/posts/2026-03-16-tool-annotations/
+        excerpt: "If you need a guarantee that a tool can&rsquo;t exfiltrate data, that&rsquo;s a job for network controls or sandboxing, not a boolean hint."
+        source_type: standard
+        source_quality: official
+      - url: https://blog.modelcontextprotocol.io/posts/2026-03-16-tool-annotations/
+        excerpt: "A tool&rsquo;s risk depends on what else is in the session."
+        source_type: standard
+        source_quality: official
+      - url: https://blog.modelcontextprotocol.io/posts/2026-03-16-tool-annotations/
+        excerpt: "Mar 16, 2026"
+        source_type: standard
+        source_quality: official
+
+  - id: claim_tm_tool_consent
+    text: "The MCP 2026-07-28 specification says tools represent arbitrary code execution, that hosts must obtain explicit user consent before invoking any tool, and that there SHOULD always be a human in the loop able to deny tool invocations; OpenAI's MCP docs (accessed 2026-12-07) say that by default OpenAI requests approval before any data is shared with a remote MCP server."
+    family: tools mcp security
+    chapters: []
+    evidence:
+      - url: https://modelcontextprotocol.io/specification/2026-07-28
+        excerpt: "Tools represent arbitrary code execution and must be treated with appropriate\ncaution."
+        source_type: standard
+        source_quality: official
+      - url: https://modelcontextprotocol.io/specification/2026-07-28
+        excerpt: "Hosts must obtain explicit user consent before invoking any tool"
+        occurrence: 1
+        source_type: standard
+        source_quality: official
+      - url: https://modelcontextprotocol.io/specification/2026-07-28/server/tools
+        excerpt: "For trust &amp; safety and security, there <strong>SHOULD</strong> always\nbe a human in the loop with the ability to deny tool invocations."
+        source_type: standard
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/tools-connectors-mcp.md
+        excerpt: "By default, OpenAI will request your approval before any data is shared with a connector or remote MCP server."
+        source_type: api
+        source_quality: official
+  # ---------------------------------------------------------------- mcp (Chapter 5)
+  - id: claim_tm_mcp_current_revision
+    text: "As of 2026-12-07 (accessed), MCP's versioning page names 2026-07-28 as the current protocol version; a version string indicates the last date backwards-incompatible changes were made, and the current version is ready for use and may continue to receive backwards-compatible changes. The MCP blog announced the 2026-07-28 release on Jul 28, 2026."
+    family: mcp
+    chapters: []
+    evidence:
+      - url: https://modelcontextprotocol.io/specification/versioning
+        excerpt: "The <strong>current</strong> protocol version is <a href=\"/specification/2026-07-28/\" class=\"link\"><strong>2026-07-28</strong></a>."
+        source_type: standard
+        source_quality: official
+      - url: https://modelcontextprotocol.io/specification/versioning
+        excerpt: "to indicate the last date backwards incompatible changes were made."
+        occurrence: 1
+        source_type: standard
+        source_quality: official
+      - url: https://modelcontextprotocol.io/specification/versioning
+        excerpt: "the current protocol version, which is ready for use and may continue to\nreceive backwards compatible changes."
+        source_type: standard
+        source_quality: official
+      - url: https://blog.modelcontextprotocol.io/posts/2026-07-28/
+        excerpt: "Today, we&rsquo;re officially pushing the release button on the next version of the MCP specification, <code>2026-07-28"
+        source_type: standard
+        source_quality: official
+      - url: https://blog.modelcontextprotocol.io/posts/2026-07-28/
+        excerpt: "Jul 28, 2026"
+        source_type: standard
+        source_quality: official
+
+  - id: claim_tm_mcp_stateless_core
+    text: "MCP revision 2026-07-28 made the protocol stateless: it removed the initialize handshake, protocol-level sessions and the Mcp-Session-Id header; every request carries its protocol version and client capabilities; servers MUST implement a server/discover RPC that advertises versions, capabilities and identity. The release post (Jul 28, 2026) calls the stateless core the release's highlight and says any request can land on any instance behind a plain round-robin load balancer."
+    family: mcp
+    chapters: []
+    evidence:
+      - url: https://modelcontextprotocol.io/specification/2026-07-28/changelog
+        excerpt: "Make MCP stateless: remove the <code>initialize</code>/<code>notifications/initialized</code> handshake."
+        source_type: standard
+        source_quality: official
+      - url: https://modelcontextprotocol.io/specification/2026-07-28/changelog
+        excerpt: "Remove protocol-level sessions and the <code>Mcp-Session-Id</code> header from the Streamable HTTP transport."
+        source_type: standard
+        source_quality: official
+      - url: https://modelcontextprotocol.io/specification/2026-07-28/changelog
+        excerpt: "Every request now carries its protocol version and client capabilities in"
+        occurrence: 1
+        source_type: standard
+        source_quality: official
+      - url: https://modelcontextprotocol.io/specification/2026-07-28/changelog
+        excerpt: "servers MUST implement this RPC to advertise their supported protocol versions, capabilities, and identity."
+        occurrence: 1
+        source_type: standard
+        source_quality: official
+      - url: https://blog.modelcontextprotocol.io/posts/2026-07-28/
+        excerpt: "The highlight of this release is a stateless protocol core"
+        occurrence: 2
+        source_type: standard
+        source_quality: official
+      - url: https://blog.modelcontextprotocol.io/posts/2026-07-28/
+        excerpt: "Every request is self-describing, with an optional discovery call for clients that want capabilities up front, so any request can land on any instance behind a plain round-robin load balancer."
+        occurrence: 2
+        source_type: standard
+        source_quality: official
+      - url: https://modelcontextprotocol.io/specification/2026-07-28/changelog
+        excerpt: "Add <code>server/discover</code>: servers MUST implement this RPC"
+        source_type: standard
+        source_quality: official
+      - url: https://blog.modelcontextprotocol.io/posts/2026-07-28/
+        excerpt: "Jul 28, 2026"
+        source_type: standard
+        source_quality: official
+
+  - id: claim_tm_mcp_state_handles
+    text: "Under MCP 2026-07-28 a server that needs state across calls returns an explicit handle from a creation tool and accepts it as an argument on later calls; the spec notes that for authenticated servers a handle is a name, not a capability, and the release post (Jul 28, 2026) says the maintainers found this works better than session state hidden in the transport because the model can see the handle and thread it between tools."
+    family: mcp tools
+    chapters: []
+    evidence:
+      - url: https://modelcontextprotocol.io/specification/2026-07-28/server/tools
+        excerpt: "should do so by returning an explicit handle from a\ncreation tool and accepting that handle as an argument on subsequent calls."
+        source_type: standard
+        source_quality: official
+      - url: https://modelcontextprotocol.io/specification/2026-07-28/server/tools
+        excerpt: "For authenticated servers, a handle is a name, not a\ncapability."
+        source_type: standard
+        source_quality: official
+      - url: https://blog.modelcontextprotocol.io/posts/2026-07-28/
+        excerpt: "If your server needs to carry state across calls, mint an explicit handle from a tool and have the model pass it back as an argument."
+        occurrence: 2
+        source_type: standard
+        source_quality: official
+      - url: https://blog.modelcontextprotocol.io/posts/2026-07-28/
+        excerpt: "We found this works better than session state hidden in the transport - the model can see the handle and thread it between tools."
+        occurrence: 2
+        source_type: standard
+        source_quality: official
+      - url: https://blog.modelcontextprotocol.io/posts/2026-07-28/
+        excerpt: "Jul 28, 2026"
+        source_type: standard
+        source_quality: official
+
+  - id: claim_tm_mcp_mrtr
+    text: "MCP 2026-07-28 introduced Multi Round-Trip Requests, which replace server-initiated requests such as roots/list, sampling/createMessage and elicitation/create: the server returns an InputRequiredResult carrying its requests for more information, and the client responds with inputResponses on a retry of the original request."
+    family: mcp
+    chapters: []
+    evidence:
+      - url: https://modelcontextprotocol.io/specification/2026-07-28/changelog
+        excerpt: "Multi Round-Trip Requests (MRTR) pattern introduced which replaces the previous approach of sending server-initiated requests, such as <code>roots/list</code>, <code>sampling/createMessage</code>, or <code>elicitation/create</code>."
+        source_type: standard
+        source_quality: official
+      - url: https://modelcontextprotocol.io/specification/2026-07-28/changelog
+        excerpt: "Clients respond with <code>inputResponses</code> on a retry of the original request providing the requested information."
+        source_type: standard
+        source_quality: official
+      - url: https://modelcontextprotocol.io/specification/2026-07-28/changelog
+        excerpt: "Servers return an <code>InputRequiredResult"
+        source_type: standard
+        source_quality: official
+
+  - id: claim_tm_mcp_deprecated_not_removed
+    text: "MCP 2026-07-28 deprecated, without removing, the Roots, Sampling and Logging features, which remain fully functional during the deprecation window; it reclassified the HTTP+SSE transport (deprecated since protocol version 2025-03-26) as Deprecated under the feature lifecycle policy, and deprecated OAuth Dynamic Client Registration, which remains available for backwards compatibility. The release adopts a minimum twelve-month deprecation window; the versioning page says deprecated features remain in the specification for at least twelve months, or at least ninety days under the policy's expedited-removal exception; the release post (Jul 28, 2026) says the deprecated features keep working for at least twelve months."
+    family: mcp
+    chapters: []
+    evidence:
+      - url: https://modelcontextprotocol.io/specification/2026-07-28/changelog
+        excerpt: "Deprecate the Roots, Sampling, and Logging features"
+        occurrence: 1
+        source_type: standard
+        source_quality: official
+      - url: https://modelcontextprotocol.io/specification/2026-07-28/changelog
+        excerpt: "These features remain fully functional during the deprecation window but new"
+        occurrence: 1
+        source_type: standard
+        source_quality: official
+      - url: https://modelcontextprotocol.io/specification/2026-07-28/changelog
+        excerpt: "Reclassify the HTTP+SSE transport (deprecated since protocol version\n<code>2025-03-26</code>) as Deprecated under the feature lifecycle policy"
+        source_type: standard
+        source_quality: official
+      - url: https://modelcontextprotocol.io/specification/2026-07-28/changelog
+        excerpt: "Deprecate the OAuth 2.0 Dynamic Client Registration Protocol"
+        occurrence: 1
+        source_type: standard
+        source_quality: official
+      - url: https://modelcontextprotocol.io/specification/2026-07-28/changelog
+        excerpt: "It remains available for backwards compatibility with authorization servers that do"
+        occurrence: 1
+        source_type: standard
+        source_quality: official
+      - url: https://modelcontextprotocol.io/specification/2026-07-28/changelog
+        excerpt: "a minimum\ntwelve-month deprecation window"
+        source_type: standard
+        source_quality: official
+      - url: https://modelcontextprotocol.io/specification/versioning
+        excerpt: "ninety days under the policy’s\n<a href=\"/community/feature-lifecycle#expedited-removal\" class=\"link\">expedited-removal exception"
+        source_type: standard
+        source_quality: official
+      - url: https://blog.modelcontextprotocol.io/posts/2026-07-28/
+        excerpt: "They still work, and they&rsquo;ll keep working for at least twelve months."
+        source_type: standard
+        source_quality: official
+      - url: https://modelcontextprotocol.io/specification/versioning
+        excerpt: "and remain in the specification for at least twelve months, or at least"
+        occurrence: 1
+        source_type: standard
+        source_quality: official
+      - url: https://blog.modelcontextprotocol.io/posts/2026-07-28/
+        excerpt: "Jul 28, 2026"
+        source_type: standard
+        source_quality: official
+
+  - id: claim_tm_mcp_primitives
+    text: "The MCP 2026-07-28 specification uses JSON-RPC 2.0 with stateless, self-contained requests; servers offer Resources (context and data), Prompts (templated messages and workflows for users) and Tools (functions for the AI model to execute), and clients may offer Elicitation (server requests for more information from users)."
+    family: mcp
+    chapters: []
+    evidence:
+      - url: https://modelcontextprotocol.io/specification/2026-07-28
+        excerpt: "The protocol uses <a href=\"https://www.jsonrpc.org/\" class=\"link\" target=\"_blank\" rel=\"noreferrer\">JSON-RPC</a> 2.0 messages to establish\ncommunication between:"
+        source_type: standard
+        source_quality: official
+      - url: https://modelcontextprotocol.io/specification/2026-07-28
+        excerpt: "Stateless, self-contained requests"
+        occurrence: 1
+        source_type: standard
+        source_quality: official
+      - url: https://modelcontextprotocol.io/specification/2026-07-28
+        excerpt: "Resources</strong>: Context and data, for the user or the AI model to use"
+        source_type: standard
+        source_quality: official
+      - url: https://modelcontextprotocol.io/specification/2026-07-28
+        excerpt: "Prompts</strong>: Templated messages and workflows for users"
+        source_type: standard
+        source_quality: official
+      - url: https://modelcontextprotocol.io/specification/2026-07-28
+        excerpt: "Tools</strong>: Functions for the AI model to execute"
+        source_type: standard
+        source_quality: official
+      - url: https://modelcontextprotocol.io/specification/2026-07-28
+        excerpt: "Elicitation</strong>: Server requests for additional information from users"
+        source_type: standard
+        source_quality: official
+      - url: https://modelcontextprotocol.io/specification/2026-07-28
+        excerpt: "Servers offer any of the following features to clients:"
+        occurrence: 1
+        source_type: standard
+        source_quality: official
+      - url: https://modelcontextprotocol.io/specification/2026-07-28
+        excerpt: "Clients may offer the following features to servers:"
+        occurrence: 1
+        source_type: standard
+        source_quality: official
+
+  - id: claim_tm_mcp_structured_results
+    text: "In MCP 2026-07-28, if a tool provides an output schema, servers MUST provide structured results that conform to it, and a tool that returns structured content SHOULD also return the serialized JSON in a text block for backwards compatibility; MCP's roadmap post (Aug 22, 2026) says a tools/call response can carry the same output in more than one form while a server developer has no way to know which form a client will put in front of the model."
+    family: mcp tools
+    chapters: []
+    evidence:
+      - url: https://modelcontextprotocol.io/specification/2026-07-28/server/tools
+        excerpt: "Servers <strong>MUST</strong> provide structured results that conform to this schema."
+        source_type: standard
+        source_quality: official
+      - url: https://modelcontextprotocol.io/specification/2026-07-28/server/tools
+        excerpt: "For backwards compatibility, a tool that returns structured content SHOULD also return the serialized JSON in a TextContent block."
+        occurrence: 1
+        source_type: standard
+        source_quality: official
+      - url: https://blog.modelcontextprotocol.io/posts/mcp-roadmap/
+        excerpt: "A <a href=https://modelcontextprotocol.io/specification/2026-07-28/server/tools#tool-result><code>tools/call</code></a> response can carry the same output in more than one form, and a server developer today has no way to know which form a given client will put in front of the model."
+        source_type: standard
+        source_quality: official
+      - url: https://modelcontextprotocol.io/specification/2026-07-28/server/tools
+        excerpt: "If an output schema is provided:"
+        occurrence: 1
+        source_type: standard
+        source_quality: official
+      - url: https://blog.modelcontextprotocol.io/posts/mcp-roadmap/
+        excerpt: "Aug 22, 2026"
+        source_type: standard
+        source_quality: official
+
+  - id: claim_tm_mcp_http_workload
+    text: "MCP 2026-07-28 requires ttlMs and cacheScope fields on results returned by server/discover, tools/list and prompts/list, among others; the release post (Jul 28, 2026) says list responses carry cache hints and a deterministic order so clients can cache tool catalogs and keep upstream prompt caches stable, and that method and tool names travel in Mcp-Method and Mcp-Name HTTP headers so gateways can route and authorize on headers."
+    family: mcp
+    chapters: []
+    evidence:
+      - url: https://modelcontextprotocol.io/specification/2026-07-28/changelog
+        excerpt: "Require <code>ttlMs</code> and <code>cacheScope</code> fields on results returned by <code>server/discover</code>, <code>tools/list</code>, <code>prompts/list"
+        source_type: standard
+        source_quality: official
+      - url: https://blog.modelcontextprotocol.io/posts/2026-07-28/
+        excerpt: "List responses carry cache hints and a deterministic order, so clients can cache tool catalogs and keep upstream prompt caches stable across reconnects."
+        occurrence: 2
+        source_type: standard
+        source_quality: official
+      - url: https://blog.modelcontextprotocol.io/posts/2026-07-28/
+        excerpt: "Method and tool names travel in the <code>Mcp-Method</code> and <code>Mcp-Name</code> HTTP headers, so gateways can route and authorize on headers directly."
+        source_type: standard
+        source_quality: official
+      - url: https://blog.modelcontextprotocol.io/posts/2026-07-28/
+        excerpt: "Jul 28, 2026"
+        source_type: standard
+        source_quality: official
+
+  - id: claim_tm_mcp_authorization
+    text: "MCP 2026-07-28 makes authorization OPTIONAL, and STDIO implementations SHOULD NOT follow it; where used, a protected MCP server acts as an OAuth 2.1 resource server and MUST implement OAuth 2.0 Protected Resource Metadata (RFC 9728), clients MUST implement Resource Indicators (RFC 8707), servers MUST validate that tokens were issued for them as the audience, and clients and authorization servers SHOULD support Client ID Metadata Documents. MCP's security best practices name token passthrough an anti-pattern: servers MUST NOT accept tokens not explicitly issued for them. The release post (Jul 28, 2026) says authorization is where implementers spend most of their integration time."
+    family: mcp security
+    chapters: []
+    evidence:
+      - url: https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization
+        excerpt: "Authorization is <strong>OPTIONAL</strong> for MCP implementations."
+        source_type: standard
+        source_quality: official
+      - url: https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization
+        excerpt: "Implementations using an STDIO transport <strong>SHOULD NOT</strong> follow this specification"
+        source_type: standard
+        source_quality: official
+      - url: https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization
+        excerpt: "A protected <em>MCP server</em> acts as an <a href=\"https://www.ietf.org/archive/id/draft-ietf-oauth-v2-1-13.html#name-roles\" class=\"link\" target=\"_blank\" rel=\"noreferrer\">OAuth 2.1 resource server"
+        source_type: standard
+        source_quality: official
+      - url: https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization
+        excerpt: "MCP servers <strong>MUST</strong> implement OAuth 2.0 Protected Resource Metadata (<a href=\"https://datatracker.ietf.org/doc/html/rfc9728\" class=\"link\" target=\"_blank\" rel=\"noreferrer\">RFC9728</a>)."
+        source_type: standard
+        source_quality: official
+      - url: https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization
+        excerpt: "MCP clients <strong>MUST</strong> implement Resource Indicators for OAuth 2.0 as defined in <a href=\"https://www.rfc-editor.org/rfc/rfc8707.html\" class=\"link\" target=\"_blank\" rel=\"noreferrer\">RFC 8707"
+        source_type: standard
+        source_quality: official
+      - url: https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization
+        excerpt: "MCP servers <strong>MUST</strong> validate that access tokens were issued specifically for them as the intended audience"
+        source_type: standard
+        source_quality: official
+      - url: https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization
+        excerpt: "Authorization servers and MCP clients <strong>SHOULD</strong> support <a href=\"/specification/2026-07-28/basic/authorization/client-registration#client-id-metadata-documents\" class=\"link\">OAuth Client ID Metadata Documents"
+        source_type: standard
+        source_quality: official
+      - url: https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices
+        excerpt: "“Token passthrough” is an anti-pattern where an MCP server accepts"
+        occurrence: 1
+        source_type: standard
+        source_quality: official
+      - url: https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices
+        excerpt: "MCP servers <strong>MUST NOT</strong> accept any tokens that were not explicitly"
+        source_type: standard
+        source_quality: official
+      - url: https://blog.modelcontextprotocol.io/posts/2026-07-28/
+        excerpt: "From our discussions with implementers for the past year, authorization is where implementers spend most of their integration time."
+        occurrence: 2
+        source_type: standard
+        source_quality: official
+      - url: https://blog.modelcontextprotocol.io/posts/2026-07-28/
+        excerpt: "Jul 28, 2026"
+        source_type: standard
+        source_quality: official
+
+  - id: claim_tm_mcp_extensions
+    text: "MCP extensions are optional additions beyond the core protocol, disabled by default, requiring explicit opt-in at every stage and explicit support from both client and server; they became an official part of the protocol in 2026-07-28, and each sits at one of three stages and may later be promoted into the core specification. As of 2026-12-07 (accessed) the extensions page lists MCP Apps as Stable, MCP Tasks as Beta headed to Core, and Skills over MCP as Beta with no destination yet stated."
+    family: mcp
+    chapters: []
+    evidence:
+      - url: https://modelcontextprotocol.io/extensions/overview
+        excerpt: "MCP extensions are optional additions to the specification that define capabilities beyond the core protocol."
+        occurrence: 1
+        source_type: standard
+        source_quality: official
+      - url: https://modelcontextprotocol.io/extensions/overview
+        excerpt: "Extensions are always disabled by default and require explicit opt-in from the developer, at every stage."
+        occurrence: 1
+        source_type: standard
+        source_quality: official
+      - url: https://modelcontextprotocol.io/specification/2026-07-28
+        excerpt: "Extensions\nare always opt-in and require explicit support from both client and server"
+        source_type: standard
+        source_quality: official
+      - url: https://modelcontextprotocol.io/extensions/overview
+        excerpt: "Extensions became an official part of the protocol in version <code>2026-07-28</code>."
+        source_type: standard
+        source_quality: official
+      - url: https://modelcontextprotocol.io/extensions/overview
+        excerpt: "Every extension is at one of three stages, and may later be promoted into the core specification."
+        occurrence: 1
+        source_type: standard
+        source_quality: official
+      - url: https://modelcontextprotocol.io/extensions/overview
+        excerpt: "MCP Apps</a></td><td>Stable</td><td>Allows MCP Servers"
+        source_type: standard
+        source_quality: official
+      - url: https://modelcontextprotocol.io/extensions/overview
+        excerpt: "MCP Tasks</a></td><td>Beta, to Core"
+        source_type: standard
+        source_quality: official
+      - url: https://modelcontextprotocol.io/extensions/overview
+        excerpt: "Skills over MCP</a></td><td>Beta, destination not yet stated"
+        source_type: standard
+        source_quality: official
+  - id: claim_tm_mcp_tasks
+    text: "MCP 2026-07-28 moved experimental tasks out of the core protocol into an official extension; the Tasks extension lets a server return a durable handle instead of blocking, so the client can poll for progress, provide input when needed and retrieve the result later, which the docs justify by the timeouts many clients and transport intermediaries impose."
+    family: mcp
+    chapters: []
+    evidence:
+      - url: https://modelcontextprotocol.io/specification/2026-07-28/changelog
+        excerpt: "Move experimental tasks out of the core protocol and into an official extension"
+        occurrence: 1
+        source_type: standard
+        source_quality: official
+      - url: https://modelcontextprotocol.io/extensions/tasks/overview
+        excerpt: "MCP Tasks let\nservers return a durable handle instead of blocking, so clients can poll for\nprogress, provide input when needed, and retrieve the final result after"
+        source_type: standard
+        source_quality: official
+      - url: https://modelcontextprotocol.io/extensions/tasks/overview
+        excerpt: "Many clients and transport intermediaries impose timeouts"
+        occurrence: 1
+        source_type: standard
+        source_quality: official
+  - id: claim_tm_mcp_apps
+    text: "MCP Apps, a Stable MCP extension, lets a tool declare a reference to an interactive UI that the host renders inline in the conversation, in a sandboxed iframe controlled by the host; the MCP blog (Nov 24, 2026) says such a UI built once works across clients like ChatGPT, Claude, Goose and Visual Studio Code."
+    family: mcp
+    chapters: []
+    evidence:
+      - url: https://modelcontextprotocol.io/extensions/overview
+        excerpt: "Allows MCP Servers to display interactive UI elements (charts, forms, video players) inline within conversations."
+        occurrence: 1
+        source_type: standard
+        source_quality: official
+      - url: https://modelcontextprotocol.io/extensions/apps/overview
+        excerpt: "MCP Apps extend this pattern by allowing tools to\ndeclare a reference to an interactive UI in their tool description that the host"
+        source_type: standard
+        source_quality: official
+      - url: https://modelcontextprotocol.io/extensions/apps/overview
+        excerpt: "MCP Apps run in a sandboxed iframe controlled by the\nhost."
+        source_type: standard
+        source_quality: official
+      - url: https://blog.modelcontextprotocol.io/posts/mcp-turns-two/
+        excerpt: "Developers can now build an interactive UI once and have it work across clients like ChatGPT, Claude, Goose, and Visual Studio Code."
+        occurrence: 2
+        source_type: standard
+        source_quality: official
+      - url: https://blog.modelcontextprotocol.io/posts/mcp-turns-two/
+        excerpt: "Nov 24, 2026"
+        source_type: standard
+        source_quality: official
+      - url: https://modelcontextprotocol.io/extensions/overview
+        excerpt: "MCP Apps</a></td><td>Stable</td><td>Allows MCP Servers"
+        source_type: standard
+        source_quality: official
+
+  - id: claim_tm_mcp_skills_extension
+    text: "MCP's Skills extension (Beta) lets servers expose workflow instructions and supporting files through MCP resources; its page (accessed 2026-12-07) says SDK and host support is still being implemented, and requires that hosts not retrieve skill files ahead of need, including on connection, listing or approval."
+    family: mcp skills
+    chapters: []
+    evidence:
+      - url: https://modelcontextprotocol.io/extensions/skills/overview
+        excerpt: "The Skills extension allows MCP servers to expose workflow instructions and\nsupporting files to clients."
+        source_type: standard
+        source_quality: official
+      - url: https://modelcontextprotocol.io/extensions/overview
+        excerpt: "Discover workflow instructions and read supporting files through MCP resources."
+        occurrence: 1
+        source_type: standard
+        source_quality: official
+      - url: https://modelcontextprotocol.io/extensions/skills/overview
+        excerpt: "SDK and host support is still being implemented;"
+        occurrence: 1
+        source_type: standard
+        source_quality: official
+      - url: https://modelcontextprotocol.io/extensions/skills/overview
+        excerpt: "Hosts <strong>MUST NOT</strong> retrieve files ahead of need, including on connection, listing,\nor approval."
+        source_type: standard
+        source_quality: official
+      - url: https://modelcontextprotocol.io/extensions/overview
+        excerpt: "Skills over MCP</a></td><td>Beta, destination not yet stated"
+        source_type: standard
+        source_quality: official
+
+  - id: claim_tm_mcp_registry
+    text: "As of 2026-12-07 (accessed) the MCP Registry is in preview: the official centralized metadata repository for publicly accessible MCP servers, not for private servers, not intended to be consumed directly by host applications, which should consume other registries such as downstream marketplaces, and focused on namespace authentication and metadata hosting while relying on the wider ecosystem for security scanning of server code."
+    family: mcp
+    chapters: []
+    evidence:
+      - url: https://modelcontextprotocol.io/registry/about
+        excerpt: "The MCP Registry is currently in preview."
+        occurrence: 1
+        source_type: standard
+        source_quality: official
+      - url: https://modelcontextprotocol.io/registry/about
+        excerpt: "The MCP Registry is the official centralized metadata repository for publicly accessible MCP servers"
+        occurrence: 1
+        source_type: standard
+        source_quality: official
+      - url: https://modelcontextprotocol.io/registry/about
+        excerpt: "The MCP Registry <strong>does not</strong> support private servers."
+        source_type: standard
+        source_quality: official
+      - url: https://modelcontextprotocol.io/registry/about
+        excerpt: "The MCP Registry is not intended to be directly consumed by host applications."
+        occurrence: 1
+        source_type: standard
+        source_quality: official
+      - url: https://modelcontextprotocol.io/registry/about
+        excerpt: "The MCP Registry focuses on namespace authentication and metadata hosting, while relying on the broader ecosystem for security scanning of actual server code."
+        occurrence: 1
+        source_type: standard
+        source_quality: official
+      - url: https://modelcontextprotocol.io/registry/about
+        excerpt: "Instead, host applications should consume other MCP registries, such as downstream marketplaces"
+        occurrence: 1
+        source_type: standard
+        source_quality: official
+
+  - id: claim_tm_mcp_governance
+    text: "As of 2026-12-07 (accessed), MCP's governance page says the project is established as Model Context Protocol a Series of LF Projects, LLC, with a hierarchical structure in which Lead Maintainers hold final authority and can veto decisions of Core Maintainers or Maintainers, and in which membership is for individuals, not companies."
+    family: mcp
+    chapters: []
+    evidence:
+      - url: https://modelcontextprotocol.io/community/governance
+        excerpt: "Model Context Protocol has been established as <strong>Model Context Protocol a Series of LF Projects, LLC</strong>."
+        source_type: standard
+        source_quality: official
+      - url: https://modelcontextprotocol.io/community/governance
+        excerpt: "The MCP project adopts a hierarchical structure, similar to Python, PyTorch, and other open source projects:"
+        occurrence: 1
+        source_type: standard
+        source_quality: official
+      - url: https://modelcontextprotocol.io/community/governance
+        excerpt: "Lead Maintainers</strong> hold final authority and can veto any decision by Core Maintainers or Maintainers"
+        source_type: standard
+        source_quality: official
+      - url: https://modelcontextprotocol.io/community/governance
+        excerpt: "Membership in the technical governance process is for individuals, not companies."
+        occurrence: 1
+        source_type: standard
+        source_quality: official
+  - id: claim_tm_aaif_founding
+    text: "On Dec. 9, 2025 the Linux Foundation announced the Agentic AI Foundation (AAIF) with founding contributions of Anthropic's Model Context Protocol, Block's goose and OpenAI's AGENTS.md; the MCP blog of Dec 9, 2025 says Anthropic is donating MCP to the Agentic AI Foundation, a directed fund under the Linux Foundation."
+    family: mcp skills
+    chapters: []
+    evidence:
+      - url: https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation
+        excerpt: "SAN FRANCISCO, Dec. 9, 2025"
+        source_type: standard
+        source_quality: official
+      - url: https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation
+        excerpt: "The Linux Foundation announced the formation of the Agentic AI Foundation (AAIF) with founding contributions of leading technical projects including Anthropic’s Model Context Protocol (MCP), Block’s goose, and OpenAI’s AGENTS.md."
+        source_type: standard
+        source_quality: official
+      - url: https://blog.modelcontextprotocol.io/posts/2025-12-09-mcp-joins-agentic-ai-foundation/
+        excerpt: "Anthropic is donating MCP to the Agentic AI Foundation, a directed fund under the Linux Foundation."
+        occurrence: 2
+        source_type: standard
+        source_quality: official
+      - url: https://blog.modelcontextprotocol.io/posts/2025-12-09-mcp-joins-agentic-ai-foundation/
+        excerpt: "Dec 9, 2025"
+        source_type: standard
+        source_quality: official
+
+  - id: claim_tm_mcp_release_cadence
+    text: "In a Nov 11, 2026 post, MCP's maintainers announced a move to a regular six-month specification release schedule, generally on the last Tuesday of March and September, and said they are targeting March 30, 2027 for the next release (version 2027-03-30); that release is a stated target, not a shipped revision."
+    family: mcp
+    chapters: []
+    evidence:
+      - url: https://blog.modelcontextprotocol.io/posts/mcp-release-cycle/
+        excerpt: "we&rsquo;re moving MCP specification releases to a <strong>regular six-month schedule."
+        source_type: standard
+        source_quality: official
+      - url: https://blog.modelcontextprotocol.io/posts/mcp-release-cycle/
+        excerpt: "We&rsquo;ll generally publish specification releases on the <strong>last Tuesday of March and September</strong>."
+        source_type: standard
+        source_quality: official
+      - url: https://blog.modelcontextprotocol.io/posts/mcp-release-cycle/
+        excerpt: "For the next release, we&rsquo;re targeting <strong>March 30, 2027</strong> - expect MCP version <code>2027-03-30</code> to land then."
+        source_type: standard
+        source_quality: official
+      - url: https://blog.modelcontextprotocol.io/posts/mcp-release-cycle/
+        excerpt: "Nov 11, 2026"
+        source_type: standard
+        source_quality: official
+
+  - id: claim_tm_mcp_roadmap_progressive_discovery
+    text: "MCP's roadmap post (Aug 22, 2026) says that connecting to a server with a hundred tools makes the model pay for that entire surface before the user asks anything, with tool selection tending to get worse as the list grows, and announces the start of a progressive discovery effort so a server can offer a small entry point and reveal more of its catalog as the conversation narrows; this is a planned effort, not a shipped feature."
+    family: mcp tools
+    chapters: []
+    evidence:
+      - url: https://blog.modelcontextprotocol.io/posts/mcp-roadmap/
+        excerpt: "Connecting to a server with a hundred tools means the model pays for that entire surface before the user has asked a single question, and tool selection tends to get worse as the list grows."
+        occurrence: 2
+        source_type: standard
+        source_quality: official
+      - url: https://blog.modelcontextprotocol.io/posts/mcp-roadmap/
+        excerpt: "We&rsquo;re starting a progressive discovery effort so a server can offer a small entry point and reveal more of its catalog as the conversation narrows."
+        source_type: standard
+        source_quality: official
+      - url: https://blog.modelcontextprotocol.io/posts/mcp-roadmap/
+        excerpt: "Aug 22, 2026"
+        source_type: standard
+        source_quality: official
+
+  - id: claim_tm_mcp_vendor_apis
+    text: "As of 2026-12-07 (accessed) all three vendors' model APIs connect to remote MCP servers: OpenAI's Responses API works with servers that support Streamable HTTP or HTTP/SSE and notes that exposing many tools can mean high cost and latency; Google's Gemini Interactions API supports remote MCP servers over Streamable HTTP only; Anthropic's MCP connector (beta) connects to remote MCP servers from the Messages API without a separate MCP client."
+    family: mcp
+    chapters: []
+    evidence:
+      - url: https://developers.openai.com/api/docs/guides/tools-connectors-mcp.md
+        excerpt: "The Responses API works with remote MCP servers that support either the Streamable HTTP or the HTTP/SSE transport protocols."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/api/docs/guides/tools-connectors-mcp.md
+        excerpt: "Some MCP servers can have dozens of tools, and exposing many tools to the model can result in high cost and latency."
+        source_type: api
+        source_quality: official
+      - url: https://aistudio.google.com/docs/function-calling
+        excerpt: "Interactions API supports connecting to remote MCP servers to give the model access to external tools and services."
+        source_type: api
+        source_quality: official
+      - url: https://aistudio.google.com/docs/function-calling
+        excerpt: "Remote MCP only works with Streamable HTTP servers."
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/agents-and-tools/mcp-connector.md
+        excerpt: "Claude’s Model Context Protocol (MCP) connector feature allows you to connect to remote MCP servers directly from the Messages API without a separate MCP client."
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/agents-and-tools/mcp-connector.md
+        excerpt: "status: beta"
+        source_type: api
+        source_quality: official
+  - id: claim_tm_why_a_protocol
+    text: "Anthropic's engineering blog (Nov 4, 2025) argues that with MCP developers implement the protocol once in their agent and unlock an ecosystem of integrations; Cloudflare's blog (September 26, 2025) says MCP provides a uniform way to connect to and learn about an API; Anthropic's Sep 11, 2025 post says tools and MCP servers should be designed for agents rather than written the way functions and APIs are written for other developers or systems."
+    family: mcp tools
+    chapters: []
+    evidence:
+      - url: https://www.anthropic.com/engineering/code-execution-with-mcp
+        excerpt: "developers implement MCP once in their agent and it unlocks an entire ecosystem of integrations."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://blog.cloudflare.com/code-mode/
+        excerpt: "Well, it turns out MCP does something else that&#39;s really useful: <strong>It provides a uniform way to connect to and learn about an API."
+        source_type: vendor
+        source_quality: primary
+      - url: https://www.anthropic.com/engineering/writing-tools-for-agents
+        excerpt: "instead of writing tools and <a id=\"base-ui-_R_fgorninpfiv9kcnnb_\" data-base-ui-tooltip-trigger=\"\" target=\"_blank\" href=\"https://modelcontextprotocol.io/\" rel=\"noopener noreferrer\">MCP servers</a> the way we’d write functions and APIs for other developers or systems, we need to design them for agents."
+        source_type: vendor
+        source_quality: primary
+      - url: https://www.anthropic.com/engineering/code-execution-with-mcp
+        excerpt: "Published</dt><dd class=\"tOQyXa_caption-1 fKLU0a_value\" data-component=\"Caption\"><time dateTime=\"2025-11-04\">Nov 4, 2025"
+        source_type: vendor
+        source_quality: primary
+      - url: https://blog.cloudflare.com/code-mode/
+        excerpt: "September 26, 2025"
+        source_type: vendor
+        source_quality: primary
+      - url: https://www.anthropic.com/engineering/writing-tools-for-agents
+        excerpt: "Published</dt><dd class=\"tOQyXa_caption-1 fKLU0a_value\" data-component=\"Caption\"><time dateTime=\"2025-09-11\">Sep 11, 2025"
+        source_type: vendor
+        source_quality: primary
+
+  # ---------------------------------------------------------------- skills (Chapter 6)
+  - id: claim_tm_skill_format
+    text: "The Agent Skills specification (agentskills.io, accessed 2026-12-07) defines a skill as a directory containing at minimum a SKILL.md file, whose YAML frontmatter requires a name (at most 64 characters, lowercase letters, numbers and hyphens, matching the parent directory name) and a description (at most 1024 characters, saying what the skill does and when to use it); allowed-tools is an optional, experimental field."
+    family: skills
+    chapters: []
+    evidence:
+      - url: https://agentskills.io/specification.md
+        excerpt: "A skill is a directory containing, at minimum, a `SKILL.md` file:"
+        source_type: standard
+        source_quality: official
+      - url: https://agentskills.io/specification.md
+        excerpt: "The `SKILL.md` file must contain YAML frontmatter followed by Markdown content."
+        source_type: standard
+        source_quality: official
+      - url: https://agentskills.io/specification.md
+        excerpt: "| `name` | Yes | Max 64 characters. Lowercase letters, numbers, and hyphens only. Must not start or end with a hyphen. |"
+        source_type: standard
+        source_quality: official
+      - url: https://agentskills.io/specification.md
+        excerpt: "* Must match the parent directory name"
+        source_type: standard
+        source_quality: official
+      - url: https://agentskills.io/specification.md
+        excerpt: "| `description` | Yes | Max 1024 characters. Non-empty. Describes what the skill does and when to use it. |"
+        source_type: standard
+        source_quality: official
+      - url: https://agentskills.io/specification.md
+        excerpt: "| `allowed-tools` | No | Space-separated string of pre-approved tools the skill may use. (Experimental) |"
+        source_type: standard
+        source_quality: official
+  - id: claim_tm_skill_progressive_disclosure_spec
+    text: "The Agent Skills specification describes progressive disclosure in three steps: about 100 tokens of name and description loaded at startup for every skill, the full SKILL.md body (under 5000 tokens recommended) loaded when the skill is activated, and bundled files loaded only when required; it advises keeping SKILL.md under 500 lines and file references one level deep."
+    family: skills
+    chapters: []
+    evidence:
+      - url: https://agentskills.io/specification.md
+        excerpt: "1. **Metadata** (\\~100 tokens): The `name` and `description` fields are loaded at startup for all skills"
+        source_type: standard
+        source_quality: official
+      - url: https://agentskills.io/specification.md
+        excerpt: "2. **Instructions** (\\< 5000 tokens recommended): The full `SKILL.md` body is loaded when the skill is activated"
+        source_type: standard
+        source_quality: official
+      - url: https://agentskills.io/specification.md
+        excerpt: "3. **Resources** (as needed): Files (e.g. those in `scripts/`, `references/`, or `assets/`) are loaded only when required"
+        source_type: standard
+        source_quality: official
+      - url: https://agentskills.io/specification.md
+        excerpt: "Keep your main `SKILL.md` under 500 lines. Move detailed reference material to separate files."
+        source_type: standard
+        source_quality: official
+      - url: https://agentskills.io/specification.md
+        excerpt: "Keep file references one level deep from `SKILL.md`. Avoid deeply nested reference chains."
+        source_type: standard
+        source_quality: official
+  - id: claim_tm_skill_progressive_disclosure_anthropic
+    text: "Anthropic's engineering blog (Oct 16, 2025) calls progressive disclosure the core design principle of Agent Skills: the agent pre-loads every installed skill's name and description into its system prompt at startup, and because agents with a filesystem and code execution tools need not read a whole skill into context, the context a skill can bundle is effectively unbounded; a bundled script can run without loading the script itself into context. Anthropic's docs (accessed 2026-12-07) put the metadata at about 100 tokens per skill and the instructions under 5k tokens, and say a script's output, not its code, enters context."
+    family: skills
+    chapters: []
+    evidence:
+      - url: https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills
+        excerpt: "Progressive disclosure is the core design principle that makes Agent Skills flexible and scalable."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills
+        excerpt: "At startup, the agent pre-loads the <code class=\"nsPAba_code\">name</code> and <code class=\"nsPAba_code\">description</code> of every installed skill into its system prompt."
+        source_type: vendor
+        source_quality: primary
+      - url: https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills
+        excerpt: "This means that the amount of context that can be bundled into a skill is effectively unbounded."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills
+        excerpt: "Claude can run this script without loading either the script or the PDF into context."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview.md
+        excerpt: "| **Level 1: Metadata** | Always (at startup) | \\~100 tokens per Skill | `name` and `description` from YAML frontmatter |"
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview.md
+        excerpt: "| **Level 2: Instructions** | When Skill is triggered | Under 5k tokens | `SKILL.md` body with instructions and guidance |"
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview.md
+        excerpt: "Scripts run through bash, and only their output enters context."
+        source_type: api
+        source_quality: official
+      - url: https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills
+        excerpt: "Agents with a filesystem and code execution tools don’t need to read the entirety of a skill into their context window when working on a particular task."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills
+        excerpt: "Published</dt><dd class=\"tOQyXa_caption-1 fKLU0a_value\" data-component=\"Caption\"><time dateTime=\"2025-10-16\">Oct 16, 2025"
+        source_type: vendor
+        source_quality: primary
+
+  - id: claim_tm_skill_open_standard
+    text: "The Agent Skills format was originally developed by Anthropic and released as an open standard (agentskills.io, accessed 2026-12-07); Anthropic's Oct 16, 2025 engineering post carries an update dated Dec 18, 2025 saying Anthropic has published Agent Skills as an open standard for cross-platform portability."
+    family: skills
+    chapters: []
+    evidence:
+      - url: https://agentskills.io/home.md
+        excerpt: "The Agent Skills format was originally developed by [Anthropic](https://www.anthropic.com/), released as an open standard, and has been adopted by a growing number of agent products."
+        source_type: standard
+        source_quality: official
+      - url: https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills
+        excerpt: "We&#x27;ve published Agent Skills as an open standard for cross-platform portability."
+        source_type: vendor
+        source_quality: primary
+      - url: https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills
+        excerpt: "Published</dt><dd class=\"tOQyXa_caption-1 fKLU0a_value\" data-component=\"Caption\"><time dateTime=\"2025-10-16\">Oct 16, 2025"
+        source_type: vendor
+        source_quality: primary
+      - url: https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills
+        excerpt: "Dec 18, 2025"
+        source_type: vendor
+        source_quality: primary
+
+  - id: claim_tm_skill_adopter_openai
+    text: "OpenAI's Codex docs (accessed 2026-12-07) say skills build on the open agent skills standard and use progressive disclosure: ChatGPT and Codex start with each skill's name and description, then load the full SKILL.md instructions when they decide to use the skill. In Codex the initial skills list by default uses at most 2% of the model's context window, or 8,000 characters when the window is unknown, and descriptions are shortened first when many skills are installed."
+    family: skills
+    chapters: []
+    evidence:
+      - url: https://developers.openai.com/codex/skills.md
+        excerpt: "Skills build on the\n[open agent skills standard](https://agentskills.io)."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/codex/skills.md
+        excerpt: "Skills use **progressive disclosure** to manage context efficiently."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/codex/skills.md
+        excerpt: "By default,\nthis list uses at most 2% of the model's\ncontext window, or 8,000 characters when the context window is unknown."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/codex/skills.md
+        excerpt: "If many\nskills are installed, Codex shortens skill descriptions first."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/codex/skills.md
+        excerpt: "ChatGPT and\nCodex start with each skill's name and description, then load the full\n`SKILL.md` instructions when they decide to use that skill."
+        source_type: api
+        source_quality: official
+
+  - id: claim_tm_skill_adopter_gemini_cli
+    text: "Gemini CLI's docs (accessed 2026-12-07) describe its Agent Skills as based on the Agent Skills open standard: unlike always-present GEMINI.md context files, a skill is on-demand expertise that the model activates through an activate_skill tool after a confirmation prompt showing the skill's name, purpose and directory. The same page says that for unpaid-tier and Google One users Gemini CLI was replaced by Antigravity CLI on June 18th, 2026."
+    family: skills
+    chapters: []
+    evidence:
+      - url: https://geminicli.com/docs/cli/skills/
+        excerpt: "Based on the\n<a href=\"https://agentskills.io\">Agent Skills</a> open standard, a “skill” is a\nself-contained directory that packages instructions and assets"
+        source_type: api
+        source_quality: official
+      - url: https://geminicli.com/docs/cli/skills/
+        excerpt: "Unlike general context files (<a href=\"/docs/cli/gemini-md\">GEMINI.md</a>), which provide\npersistent workspace-wide background, Skills represent <strong>on-demand expertise</strong>."
+        source_type: api
+        source_quality: official
+      - url: https://geminicli.com/docs/cli/skills/
+        excerpt: "When Gemini identifies a task matching a skill’s\ndescription, it calls the <code dir=\"auto\">activate_skill</code> tool."
+        source_type: api
+        source_quality: official
+      - url: https://geminicli.com/docs/cli/skills/
+        excerpt: "You will see a confirmation prompt in the UI detailing the\nskill’s name, purpose, and the directory path it will gain access to."
+        source_type: api
+        source_quality: official
+      - url: https://geminicli.com/docs/cli/skills/
+        excerpt: "Unpaid tier and Google One users: Gemini CLI was replaced by\n          Antigravity CLI on June 18th, 2026."
+        source_type: api
+        source_quality: official
+  - id: claim_tm_skill_adopter_github
+    text: "GitHub's Copilot docs (accessed 2026-12-07) describe agent skills as folders of instructions, scripts and resources that Copilot loads when relevant, call the Agent Skills specification an open standard, and read project skills from .github/skills, .claude/skills or .agents/skills; VS Code's docs call Agent Skills an open standard that works across multiple AI agents and say its three-level loading lets you install many skills without consuming context."
+    family: skills
+    chapters: []
+    evidence:
+      - url: https://docs.github.com/en/copilot/concepts/agents/about-agent-skills
+        excerpt: "Agent skills are folders of instructions, scripts, and resources that Copilot can load when relevant to improve its performance in specialized tasks."
+        occurrence: 1
+        source_type: api
+        source_quality: official
+      - url: https://docs.github.com/en/copilot/concepts/agents/about-agent-skills
+        excerpt: "The Agent Skills specification is an <a href=\"https://github.com/agentskills/agentskills\">open standard</a>, used by a range of different AI systems."
+        source_type: api
+        source_quality: official
+      - url: https://docs.github.com/en/copilot/concepts/agents/about-agent-skills
+        excerpt: "Project skills, stored in your repository (<code>.github/skills</code>, <code>.claude/skills</code>, or <code>.agents/skills</code>)"
+        source_type: api
+        source_quality: official
+      - url: https://code.visualstudio.com/docs/copilot/customization/agent-skills
+        excerpt: "Agent Skills is an <a href=\"https://agentskills.io\" class=\"external-link\" target=\"_blank\">open standard</a> that works across multiple AI agents"
+        source_type: api
+        source_quality: official
+      - url: https://code.visualstudio.com/docs/copilot/customization/agent-skills
+        excerpt: "This three-level loading system means you can install many skills without consuming context."
+        source_type: api
+        source_quality: official
+  - id: claim_tm_skill_description_triggers
+    text: "A skill is chosen by its description in the spec and two adopters' docs: the Agent Skills specification says the description should say what the skill does and when to use it and include specific keywords that help agents identify relevant tasks; Anthropic's engineering blog (Oct 16, 2025) says Claude uses a skill's name and description to decide whether to trigger it; OpenAI's Codex docs say implicit matching depends on the description and advise front-loading the key use case and trigger words."
+    family: skills
+    chapters: []
+    evidence:
+      - url: https://agentskills.io/specification.md
+        excerpt: "| `description` | Yes | Max 1024 characters. Non-empty. Describes what the skill does and when to use it. |"
+        source_type: standard
+        source_quality: official
+      - url: https://agentskills.io/specification.md
+        excerpt: "* Should include specific keywords that help agents identify relevant tasks"
+        source_type: standard
+        source_quality: official
+      - url: https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills
+        excerpt: "Pay special attention to the <code class=\"nsPAba_code\">name</code> and <code class=\"nsPAba_code\">description</code> of your skill."
+        source_type: vendor
+        source_quality: primary
+      - url: https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills
+        excerpt: "Claude will use these when deciding whether to trigger the skill in response to its current task."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://developers.openai.com/codex/skills.md
+        excerpt: "Because implicit matching depends on `description`, write concise descriptions"
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/codex/skills.md
+        excerpt: "Front-load the key use case and trigger words"
+        source_type: api
+        source_quality: official
+      - url: https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills
+        excerpt: "Published</dt><dd class=\"tOQyXa_caption-1 fKLU0a_value\" data-component=\"Caption\"><time dateTime=\"2025-10-16\">Oct 16, 2025"
+        source_type: vendor
+        source_quality: primary
+
+  - id: claim_tm_skill_trust
+    text: "Anthropic's docs (accessed 2026-12-07) say to use skills only from trusted sources, since a malicious skill can direct the model to call tools or run code in ways that don't match its stated purpose, and its engineering blog (Oct 16, 2025) recommends installing skills only from trusted sources; VS Code's docs say that before the agent loads skill instructions from a server it asks for permission, and to allow instructions only from servers you trust."
+    family: skills security
+    chapters: []
+    evidence:
+      - url: https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview.md
+        excerpt: "Use Skills only from trusted sources: those you created yourself or obtained from Anthropic."
+        source_type: api
+        source_quality: official
+      - url: https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview.md
+        excerpt: "a malicious Skill can direct Claude to call tools or run code in ways that don’t match the Skill’s stated purpose."
+        source_type: api
+        source_quality: official
+      - url: https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills
+        excerpt: "We recommend installing skills only from trusted sources."
+        occurrence: 1
+        source_type: vendor
+        source_quality: primary
+      - url: https://code.visualstudio.com/docs/copilot/customization/agent-skills
+        excerpt: "Before the agent loads instructions from a server, it asks <strong>Allow Skills from &lt;server&gt;?</strong>. Only allow instructions from servers you trust."
+        source_type: api
+        source_quality: official
+      - url: https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills
+        excerpt: "Published</dt><dd class=\"tOQyXa_caption-1 fKLU0a_value\" data-component=\"Caption\"><time dateTime=\"2025-10-16\">Oct 16, 2025"
+        source_type: vendor
+        source_quality: primary
+
+  - id: claim_tm_skillsbench
+    text: "SkillsBench (arXiv 2602.12670, v4, last revised 14 Jun 2026) pairs 87 tasks across 8 domains with curated skills and deterministic verifiers; across 18 model-harness configurations, curated skills raised the average pass rate from 33.9% to 50.5% (+16.6 points), with per-configuration gains from +4.1 to +25.7 points, and focused skills with at most three modules outperformed larger or exhaustive bundles."
+    family: skills agent-evals
+    chapters: []
+    evidence:
+      - url: https://arxiv.org/abs/2602.12670
+        excerpt: "last revised 14 Jun 2026 (this version, v4)"
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2602.12670
+        excerpt: "We present SkillsBench, a benchmark whose current inventory contains 87 tasks across 8 domains paired with curated Skills and deterministic verifiers."
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2602.12670
+        excerpt: "Our latest aggregate evaluation runs the 87-task benchmark under matched no-Skills and curated-Skills conditions for 18 model-harness configurations."
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2602.12670
+        excerpt: "Curated Skills raise the average pass rate from 33.9% to 50.5% (+16.6 percentage points; 25.5% normalized gain), with configuration-level gains ranging from +4.1 to +25.7 pp."
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2602.12670
+        excerpt: "Focused Skills with at most three modules outperform larger or exhaustive bundles, and smaller models with Skills can match larger models without them."
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+  - id: claim_tm_always_loaded_vs_on_demand
+    text: "Two coding agents' docs (accessed 2026-12-07) separate always-loaded instructions from on-demand skills: Claude Code's docs say rules load every session or when matching files are opened, and point task-specific instructions that don't need to be in context all the time to skills, which load only when invoked or judged relevant; Gemini CLI's docs say GEMINI.md context files are concatenated and sent with every prompt, while skills are on-demand expertise."
+    family: skills
+    chapters: []
+    evidence:
+      - url: https://code.claude.com/docs/en/memory.md
+        excerpt: "Rules load into context every session or when matching files are opened."
+        source_type: api
+        source_quality: official
+      - url: https://code.claude.com/docs/en/memory.md
+        excerpt: "use [skills](https://code.claude.com/docs/en/skills.md) instead, which only load when you invoke them or when Claude determines they're relevant to your prompt."
+        source_type: api
+        source_quality: official
+      - url: https://geminicli.com/docs/cli/gemini-md/
+        excerpt: "It loads various context\nfiles from several locations, concatenates the contents of all found files, and\nsends them to the model with every prompt."
+        source_type: api
+        source_quality: official
+      - url: https://geminicli.com/docs/cli/skills/
+        excerpt: "Unlike general context files (<a href=\"/docs/cli/gemini-md\">GEMINI.md</a>), which provide\npersistent workspace-wide background, Skills represent <strong>on-demand expertise</strong>."
+        source_type: api
+        source_quality: official
+      - url: https://code.claude.com/docs/en/memory.md
+        excerpt: "For task-specific instructions that don't need to be in context all the time"
+        source_type: api
+        source_quality: official
+
+  - id: claim_tm_agentsmd_format
+    text: "The agents.md site (accessed 2026-12-07) describes AGENTS.md as a README for agents written in standard Markdown, used by over 60k open-source projects by its own count; for a large monorepo it suggests nested AGENTS.md files for subprojects, since agents read the nearest AGENTS.md in the directory tree, so the closest one takes precedence, and explicit user chat prompts override everything. The site says AGENTS.md is now stewarded by the Agentic AI Foundation under the Linux Foundation."
+    family: skills
+    chapters: []
+    evidence:
+      - url: https://agents.md/
+        excerpt: "Think of AGENTS.md as a <strong>README for agents</strong>: a dedicated, predictable place to provide the context and instructions to help AI coding agents work on your project."
+        source_type: standard
+        source_quality: official
+      - url: https://agents.md/
+        excerpt: "No. AGENTS.md is just standard Markdown."
+        source_type: standard
+        source_quality: official
+      - url: https://agents.md/
+        excerpt: "A simple, open format for guiding coding agents,<!-- --> <br class=\"hidden sm:block\"/>used by over<!-- --> <a href=\"https://github.com/search?q=path%3AAGENTS.md+NOT+is%3Afork+NOT+is%3Aarchived&amp;type=code\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"underline hover:no-underline\">60k open-source projects</a>."
+        source_type: standard
+        source_quality: official
+      - url: https://agents.md/
+        excerpt: "Agents automatically read the nearest file in the directory tree, so the closest one takes precedence and every subproject can ship tailored instructions."
+        source_type: standard
+        source_quality: official
+      - url: https://agents.md/
+        excerpt: "The closest AGENTS.md to the edited file wins; explicit user chat prompts override everything."
+        source_type: standard
+        source_quality: official
+      - url: https://agents.md/
+        excerpt: "AGENTS.md is now stewarded by the<!-- --> <a href=\"https://aaif.io\" class=\"underline hover:no-underline\">Agentic AI Foundation</a> <!-- -->under the Linux Foundation."
+        source_type: standard
+        source_quality: official
+      - url: https://agents.md/
+        excerpt: "Large monorepo? Use nested AGENTS.md files for subprojects"
+        source_type: standard
+        source_quality: official
+
+  - id: claim_tm_agentsmd_adoption_lf
+    text: "The Linux Foundation's announcement (Dec. 9, 2025) says OpenAI released AGENTS.md in August 2025 and that it had been adopted by more than 60,000 open-source projects and agent frameworks, among them Amp, Codex, Cursor, Devin, Factory, Gemini CLI, GitHub Copilot, Jules and VS Code; the adoption figure is the announcement's own."
+    family: skills
+    chapters: []
+    evidence:
+      - url: https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation
+        excerpt: "Released by OpenAI in August 2025, <a href=\"http://agents.md/\" style=\"text-decoration: underline;\">AGENTS.md</a> is a simple, universal standard that gives AI coding agents a consistent source of project-specific guidance needed to operate reliably across different repositories and toolchains."
+        source_type: standard
+        source_quality: official
+      - url: https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation
+        excerpt: "AGENTS.md has already been adopted by more than 60,000 open source projects and agent frameworks including Amp, Codex, Cursor, Devin, Factory, Gemini CLI, GitHub Copilot, Jules and VS Code among others."
+        source_type: standard
+        source_quality: official
+      - url: https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation
+        excerpt: "SAN FRANCISCO, Dec. 9, 2025"
+        source_type: standard
+        source_quality: official
+
+  - id: claim_tm_codex_instruction_chain
+    text: "OpenAI's Codex docs (accessed 2026-12-07) say Codex reads AGENTS.md files before doing any work: starting at the project root (typically the Git root) it walks down to the current working directory, includes at most one file per directory, and combines them so that files closer to the current directory override earlier guidance by appearing later; it stops adding files once the combined size reaches 32 KiB by default."
+    family: skills coding-agents
+    chapters: []
+    evidence:
+      - url: https://developers.openai.com/codex/guides/agents-md.md
+        excerpt: "Codex reads `AGENTS.md` files before doing any work."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/codex/guides/agents-md.md
+        excerpt: "Codex includes at most one file per directory."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/codex/guides/agents-md.md
+        excerpt: "Files closer to your current directory override earlier guidance because they appear later in the combined prompt."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/codex/guides/agents-md.md
+        excerpt: "Codex skips empty files and stops adding files once the combined size reaches the limit defined by `project_doc_max_bytes` (32 KiB by default)."
+        source_type: api
+        source_quality: official
+      - url: https://developers.openai.com/codex/guides/agents-md.md
+        excerpt: "**Project scope:** Starting at the project root (typically the Git root), Codex walks down to your current working directory."
+        source_type: api
+        source_quality: official
+
+  - id: claim_tm_claude_code_instruction_loading
+    text: "Claude Code's docs (accessed 2026-12-07) say it loads CLAUDE.md files from the working directory and every directory above it at launch, and loads those in subdirectories only once Claude reads, writes or edits a file there; it reads AGENTS.md as project instructions when no CLAUDE.md is present, and only the CLAUDE.md files when both are. The docs call these files context, not enforced configuration, point to a PreToolUse hook to block an action, advise under 200 lines per file because longer files reduce adherence, and warn that Claude may pick arbitrarily between contradicting instructions."
+    family: skills coding-agents
+    chapters: []
+    evidence:
+      - url: https://code.claude.com/docs/en/memory.md
+        excerpt: "Claude Code loads `CLAUDE.md` and `CLAUDE.local.md` from your current working directory and every directory above it."
+        source_type: api
+        source_quality: official
+      - url: https://code.claude.com/docs/en/memory.md
+        excerpt: "Instead of loading them at launch, Claude Code loads each one once Claude reads, writes, or edits another file in that subdirectory."
+        source_type: api
+        source_quality: official
+      - url: https://code.claude.com/docs/en/memory.md
+        excerpt: "Claude Code can read [`AGENTS.md`](https://code.claude.com/docs/en/glossary#agents-md) as your project instructions, so a repository already set up for other coding agents works without adding a `CLAUDE.md`, an import, or a setting."
+        source_type: api
+        source_quality: official
+      - url: https://code.claude.com/docs/en/memory.md
+        excerpt: "| An `AGENTS.md` and a `CLAUDE.md` or `CLAUDE.local.md` in your working directory or above it | Your `CLAUDE.md` files only |"
+        source_type: api
+        source_quality: official
+      - url: https://code.claude.com/docs/en/memory.md
+        excerpt: "Claude treats CLAUDE.md files and auto memory as context. They aren't enforced configuration."
+        source_type: api
+        source_quality: official
+      - url: https://code.claude.com/docs/en/memory.md
+        excerpt: "To block an action regardless of what Claude decides, use a [PreToolUse hook](https://code.claude.com/docs/en/hooks-guide.md) instead."
+        source_type: api
+        source_quality: official
+      - url: https://code.claude.com/docs/en/memory.md
+        excerpt: "**Size**: target under 200 lines per CLAUDE.md file. Longer files consume more context and reduce adherence."
+        source_type: api
+        source_quality: official
+      - url: https://code.claude.com/docs/en/memory.md
+        excerpt: "if two instructions contradict each other, Claude may pick one arbitrarily."
+        source_type: api
+        source_quality: official
+  - id: claim_tm_copilot_gemini_instruction_files
+    text: "GitHub's Copilot docs (accessed 2026-12-07) describe repository-wide instructions that apply to all requests in a repository, path-specific instructions for files matching a path, and one or more AGENTS.md files stored anywhere in the repository with the nearest one taking precedence, or alternatively a single CLAUDE.md or GEMINI.md at the root; Gemini CLI's docs say that when a tool accesses a file or directory the CLI scans for GEMINI.md files there, and that the context file name can be configured to a different name or a list of names."
+    family: skills coding-agents
+    chapters: []
+    evidence:
+      - url: https://docs.github.com/en/copilot/how-tos/configure-custom-instructions/add-repository-instructions
+        excerpt: "Path-specific custom instructions</strong> apply to requests made in the context of files that match a specified path."
+        source_type: api
+        source_quality: official
+      - url: https://docs.github.com/en/copilot/how-tos/configure-custom-instructions/add-repository-instructions
+        excerpt: "When Copilot is working, the nearest <code>AGENTS.md</code> file in the directory tree will take precedence."
+        source_type: api
+        source_quality: official
+      - url: https://docs.github.com/en/copilot/how-tos/configure-custom-instructions/add-repository-instructions
+        excerpt: "Alternatively, you can use a single <code>CLAUDE.md</code> or <code>GEMINI.md</code> file stored in the root of the repository."
+        source_type: api
+        source_quality: official
+      - url: https://geminicli.com/docs/cli/gemini-md/
+        excerpt: "When a tool accesses a file or directory, the CLI\nautomatically scans for <code dir=\"auto\">GEMINI.md</code> files in that directory and its"
+        source_type: api
+        source_quality: official
+      - url: https://geminicli.com/docs/cli/gemini-md/
+        excerpt: "While <code dir=\"auto\">GEMINI.md</code> is the default filename, you can configure this in your\n<code dir=\"auto\">settings.json</code> file. To specify a different name or a list of names"
+        source_type: api
+        source_quality: official
+      - url: https://docs.github.com/en/copilot/how-tos/configure-custom-instructions/add-repository-instructions
+        excerpt: "Repository-wide custom instructions</strong> apply to all requests made in the context of a repository."
+        source_type: api
+        source_quality: official
+      - url: https://docs.github.com/en/copilot/how-tos/configure-custom-instructions/add-repository-instructions
+        excerpt: "You can create one or more <code>AGENTS.md</code> files, stored anywhere within the repository."
+        source_type: api
+        source_quality: official
+
+  - id: claim_tm_context_files_not_generally_helpful
+    text: "In \"Evaluating AGENTS.md\" (arXiv 2602.11988, v3, last revised 29 Sep 2026), on SWE-bench tasks with LLM-generated context files and on a new set of issues from repositories with developer-committed context files, providing context files did not generally improve task success and raised inference cost by over 20% on average; agents followed the files' instructions well, but repository overviews did not help. The authors conclude that context files are useful for specifying non-standard coding practices, and that any attempt to improve performance should be rigorously evaluated before deployment."
+    family: skills coding-agents
+    chapters: []
+    evidence:
+      - url: https://arxiv.org/abs/2602.11988
+        excerpt: "last revised 29 Sep 2026 (this version, v3)"
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2602.11988
+        excerpt: "established SWE-bench tasks from popular repositories, with LLM-generated context files, and a novel collection of issues from repositories containing developer-committed context files."
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2602.11988
+        excerpt: "Surprisingly, we find that providing context files does not generally improve task success rates, while increasing inference cost by over 20% on average."
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2602.11988
+        excerpt: "we find that while instructions in the context files are well followed by coding agents, repository overviews, although popular and recommended by model providers, are not helpful."
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2602.11988
+        excerpt: "We conclude that while context files are useful for specifying non-standard coding practices, any attempts to improve performance should be rigorously evaluated before deployment."
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+  - id: claim_tm_agentsmd_efficiency
+    text: "In \"On the Impact of AGENTS.md Files on the Efficiency of AI Coding Agents\" (arXiv 2601.20404, v2, last revised 30 Mar 2026), across 10 repositories and 124 pull requests run with and without an AGENTS.md file, the file's presence was associated with a 28.64% lower median runtime and 16.58% lower output token consumption, with comparable task completion."
+    family: skills coding-agents
+    chapters: []
+    evidence:
+      - url: https://arxiv.org/abs/2601.20404
+        excerpt: "last revised 30 Mar 2026 (this version, v2)"
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2601.20404
+        excerpt: "We analyze 10 repositories and 124 pull requests, executing agents under two conditions: with and without an AGENTS$.$md file."
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2601.20404
+        excerpt: "Our results show that the presence of AGENTS$.$md is associated with a lower median runtime ($\\Delta 28.64$%) and reduced output token consumption ($\\Delta 16.58$%)"
+        occurrence: 2
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2601.20404
+        excerpt: "while maintaining a comparable task completion behavior."
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+  - id: claim_tm_config_mechanisms_survey
+    text: "A study of 2,853 GitHub repositories (arXiv 2602.14690, v5, last revised 30 Jun 2026) found that context files dominate how developers configure agentic coding tools and are often a repository's only mechanism, with AGENTS.md emerging as an interoperable standard across tools, while few repositories adopt skills or subagents."
+    family: skills coding-agents
+    chapters: []
+    evidence:
+      - url: https://arxiv.org/abs/2602.14690
+        excerpt: "in an empirical study of 2,853 GitHub repositories, examine whether and how they are adopted"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2602.14690
+        excerpt: "Context Files dominate the configuration landscape and are often the sole mechanism in a repository, with AGENTS$.$md emerging as an interoperable standard across tools."
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2602.14690
+        excerpt: "Second, few repositories adopt advanced mechanisms such as Skills and Subagents."
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2602.14690
+        excerpt: "last revised 30 Jun 2026 (this version, v5)"
+        source_type: paper
+        source_quality: primary

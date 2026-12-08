@@ -1,0 +1,597 @@
+---
+title: "Skills and instruction files: writing for an agent reader"
+slug: skills-and-instructions
+part: 6
+chapter: 6
+description: "Instruction files and skills are prose an agent reads, not configuration it obeys. Learn why always-loaded instructions cost every session and enforce nothing, how coding agents find and combine instruction files and which one wins, how a skill's description triggers it while its body and resources load only on use, where each kind of guidance belongs, and how to keep it true when the evidence on its effect is thin and conflicting."
+freshness: literature-survey
+volatility: architectural-pattern
+last_verified: 2026-12-07
+tags: [agent-engineering, skills, instruction-files, agents-md, progressive-disclosure, context-budget]
+sources:
+  - { tier: T1, url: "https://agents.md/", label: "AGENTS.md — A simple, open format for guiding coding agents (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://developers.openai.com/codex/guides/agents-md.md", label: "OpenAI — Custom instructions with AGENTS.md (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://code.claude.com/docs/en/memory.md", label: "Anthropic — Claude Code docs, How Claude remembers your project (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://docs.github.com/en/copilot/how-tos/configure-custom-instructions/add-repository-instructions", label: "GitHub Docs — Adding repository custom instructions for GitHub Copilot (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://geminicli.com/docs/cli/gemini-md/", label: "Gemini CLI docs — Provide context with GEMINI.md files (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/", label: "Google Developers Blog — An important update: Transitioning Gemini CLI to Antigravity CLI (2026-05-19)" }
+  - { tier: T1, url: "https://agentskills.io/specification.md", label: "Agent Skills — Specification (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://agentskills.io/home.md", label: "Agent Skills — Overview (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://www.linuxfoundation.org/press/agentic-ai-foundation-announces-four-new-projects-agent-skills-open-responses-openenv-and-opensandbox", label: "Linux Foundation — Agentic AI Foundation Announces Four New Projects: Agent Skills, Open Responses, OpenEnv, and OpenSandbox (2026-10-22)" }
+  - { tier: T1, url: "https://aaif.io/blog/agent-skills-sharing-team-expertise-across-ai-agents", label: "Agentic AI Foundation — Agent Skills: Open Standard for Sharing AI Agent Workflows (2026-10-22)" }
+  - { tier: T1, url: "https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills", label: "Anthropic — Equipping agents with Agent Skills (2025-10-16)" }
+  - { tier: T1, url: "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview.md", label: "Anthropic — Claude API docs, Agent Skills (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://developers.openai.com/codex/skills.md", label: "OpenAI — Build skills, Codex docs (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://geminicli.com/docs/cli/skills/", label: "Gemini CLI docs — Agent Skills (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://docs.github.com/en/copilot/concepts/agents/about-agent-skills", label: "GitHub Docs — Agent skills (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://code.visualstudio.com/docs/copilot/customization/agent-skills", label: "VS Code docs — Use Agent Skills in VS Code (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://modelcontextprotocol.io/extensions/skills/overview", label: "Model Context Protocol — Skills extension (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://arxiv.org/abs/2602.12670", label: "Li et al. — SkillsBench: Benchmarking How Well Agent Skills Work Across Diverse Tasks (arXiv 2602.12670, v4, 2026-06-14)" }
+  - { tier: T1, url: "https://arxiv.org/abs/2602.11988", label: "Gloaguen et al. — Evaluating AGENTS.md: Are Repository-Level Context Files Helpful for Coding Agents?, arXiv 2602.11988 v3 (2026-09-29)" }
+  - { tier: T1, url: "https://arxiv.org/abs/2601.20404", label: "Lulla et al. — On the Impact of AGENTS.md Files on the Efficiency of AI Coding Agents, arXiv 2601.20404 v2 (2026-03-30)" }
+  - { tier: T1, url: "https://arxiv.org/abs/2602.14690", label: "Galster et al. — Harness Engineering for Agentic AI Coding Tools: An Exploratory Study (arXiv 2602.14690, v5, 2026-06-30)" }
+  - { tier: T1, url: "https://openai.com/index/harness-engineering/", label: "OpenAI — Harness engineering: leveraging Codex in an agent-first world (2026-02-11)" }
+draft: true
+mode: tutorial
+target: transfer
+ordering: problem-first
+commitment: long-lived
+paradigms: [default]
+research_debt_addressed: |
+  Advice on agent instruction files is mostly templates to copy, and skills are often presented as
+  a vendor feature. Neither says that both are prose a model reads rather than rules it obeys, that
+  always-loaded text is paid for on every session, or that the published evidence on whether these
+  files help is thin and points in different directions. This chapter treats writing for an agent
+  reader as a communication skill: what to say in a short always-loaded file, how a skill's
+  description makes it trigger while its body waits, which guidance belongs in a mechanism the
+  harness enforces instead, and how to keep all of it true.
+task_classes: [instruction-design, skill-design, repository-setup]
+provenance:
+  ai_tools: ["Claude Opus 5.5 (Anthropic)"]
+  audit_history:
+    - { date: 2026-12-07, type: authored, file: src/content/agent-engineering/06-skills-and-instructions.mdx }
+    - { date: 2026-12-07, type: revised, file: src/content/agent-engineering/06-skills-and-instructions.mdx, note: "Wave 3 review fixes" }
+  citation_backstop: manual
+los:
+  - id: AGE-6.1
+    bloom: explain
+    statement: "Explain why instructions are context an agent reads every session rather than rules it must obey, and what follows for their cost, their precedence and conflicts between them."
+    anchor: instructions-as-context
+    threshold: true
+  - id: AGE-6.2
+    bloom: compare
+    statement: "Compare how coding agents find, combine and prioritise repository instruction files, and lay out files so the nearest-file rule works for you."
+    anchor: instruction-files
+    threshold: true
+  - id: AGE-6.3
+    bloom: design
+    statement: "Design a skill for progressive disclosure: a description that makes it trigger, a short body loaded on use, and resources loaded only when needed."
+    anchor: skills
+    threshold: true
+  - id: AGE-6.4
+    bloom: design
+    statement: "Place a piece of guidance in an instruction file, a skill, a tool or server, or a mechanism the harness enforces, and justify the choice."
+    anchor: what-goes-where
+    threshold: true
+  - id: AGE-6.5
+    bloom: analyze
+    statement: "Keep instructions and skills true by checking them mechanically and testing changes on your own tasks, and read the thin, conflicting evidence on their effect with its setups and limits."
+    anchor: upkeep
+    threshold: true
+---
+
+import YouWillLearn from '@brandon_m_behring/book-scaffold-astro/components/YouWillLearn.astro';
+import Pitfall from '@brandon_m_behring/book-scaffold-astro/components/Pitfall.astro';
+import Practice from '@brandon_m_behring/book-scaffold-astro/components/Practice.astro';
+import ScenarioQuiz from '../../components/ScenarioQuiz.tsx';
+import skillsData from '../../data/agents_skills_and_instructions_demo.json';
+import DatedCallout from '../../components/DatedCallout.astro';
+
+# Skills and instruction files: writing for an agent reader
+
+<YouWillLearn prerequisites="Chapter 2 (context as a budget) and Chapter 4 (tool definitions). Preparing a whole repository for a coding agent is Chapter 8.">
+- Why **instructions are context**, read every session and enforced by nothing, and how coding agents **find and combine instruction files**.
+- How a **skill** uses **progressive disclosure**, and how to write the description that makes it trigger.
+- **What goes where** (instruction file, skill, tool, server or harness rule) and how to **keep it all true** when the evidence on its effect is thin.
+</YouWillLearn>
+
+## The thousand-line file
+
+Every incident in the last year added a rule to the repository's instruction file. It now runs past
+a thousand lines: build commands, a style guide, a history of the architecture, three paragraphs on
+a migration that finished in the spring, a list of forbidden libraries, and, at line 912, "always
+run the integration tests before declaring a change done."
+
+The agent follows the rules near the top. It ignores the testing rule. Two rules about error
+handling contradict each other, and which one the agent follows changes from session to session.
+And every session, before the first question, pays to read all thousand lines.
+
+Predict: what would you cut, what would you move, and where would each piece go?
+
+<Pitfall title="An instruction is a request, not a rule">
+The model reads an instruction file the way it reads everything else in its context: as text to
+weigh. Nothing makes it comply, and at least one coding agent's docs say that a longer file lowers
+adherence and that between two contradicting instructions the agent may pick arbitrarily. Adding a
+rule after each incident makes the file longer, which makes every rule in it weaker. A rule that
+must hold every time belongs in something the harness executes, and the file should get shorter,
+not longer.
+</Pitfall>
+
+## Instructions are context
+{/* anchor: instructions-as-context */}
+
+Three coding agents document the same basic behaviour: they read the repository's instruction
+files into the model's context, before any work, at launch, or with every prompt. Everything else
+follows from that one fact.
+
+**Instructions cost every session.** An always-loaded file is paid for in tokens on every session,
+or every prompt, whether the task needs it or not, and it competes with the task for the budget
+[Chapter 2](/ai-engineering/chapters/agent-engineering/context-engineering/) set. A rule that
+matters for one task in fifty is paid for fifty times.
+
+**Instructions enforce nothing.** One coding agent's docs say it outright: these files are context,
+not enforced configuration, and an action that must be blocked whatever the model decides needs a
+hook the harness runs. This guide's reasoning is that the point is general: anything the model
+reads, it weighs against everything else it reads, so no instruction file enforces anything.
+Must-hold rules belong in permission rules, hooks and CI checks
+([Chapter 1](/ai-engineering/chapters/agent-engineering/harness-anatomy/) introduces permission
+modes; [Chapter 10](/ai-engineering/chapters/agent-engineering/agent-security/) builds the gates),
+and the file can still mention them so the agent plans around them.
+
+**Precedence is by distance.** The AGENTS.md convention and two coding agents' docs agree that the
+nearest instruction file to the work takes precedence, and the convention adds that an explicit
+instruction from the user overrides every file. That is a feature: a service's own file can
+override the root for that service's code.
+
+**Conflict is your bug.** If two rules disagree, the model has to choose, and one agent's docs warn
+that it may choose arbitrarily. Precedence settles conflicts between files on purpose; nothing
+settles a contradiction inside one. Keep each rule in exactly one place.
+
+**Size has no measured answer.** No study in this guide's evidence measures how an instruction
+file's length affects success. One vendor targets a line count, another stops reading at a byte
+cap, and one team reports, in a post
+[Chapter 8](/ai-engineering/chapters/agent-engineering/coding-agents-as-systems/) discusses, that
+one big instruction file failed in predictable ways and that it now keeps a short one that serves
+as a map into a structured docs directory. This guide's judgment: the always-loaded file holds
+what the agent needs on every task and cannot discover by reading the repository, and nothing else.
+
+<DatedCallout asOf="2026-12-07" accessed source="Claude Code docs, How Claude remembers your project" href="https://code.claude.com/docs/en/memory.md" reminder="source">
+Claude Code's docs say Claude treats CLAUDE.md files as context, not enforced configuration, and
+point to a PreToolUse hook to block an action regardless of what Claude decides. They advise a
+target of under 200 lines per CLAUDE.md file because longer files consume more context and reduce
+adherence, and warn that if two instructions contradict each other, Claude may pick one
+arbitrarily.
+</DatedCallout>
+
+What does writing for that reader look like? Compare two versions of the opener's testing rule
+(both are this chapter's illustrations):
+
+```markdown
+Testing is very important to us. Please always make sure your changes are
+thoroughly tested before you finish.
+```
+
+```markdown
+Done means `make check` exits 0 (unit and integration tests, about four minutes).
+If it fails, fix the cause. Do not skip, mark or delete a test to make it pass.
+```
+
+The first states a value; the second states a check the agent can run and a definition of done it
+can verify, and it closes the loophole an agent under pressure would find. The AGENTS.md convention
+expects exactly this: an agent will try to run the programmatic checks a file lists and fix the
+failures before it finishes. Write every always-loaded line to that standard: an instruction the
+agent can act on, not a sentiment.
+
+## Instruction files: where they live and which one wins
+{/* anchor: instruction-files */}
+
+**AGENTS.md** is an open convention: a README for agents, in plain Markdown, holding what a coding
+agent needs and a human contributor's README would not (build steps, tests, conventions). For a
+large repository it suggests nested files, one per subproject, with the closest file to the edited
+code taking precedence. Coding agents also have files of their own, and each documents its own
+rules for finding and combining them. Those rules differ in ways that change what you should write
+where:
+
+- **When nested files load.** One agent walks from the project root down to the working directory
+  before any work and concatenates what it finds, so nearer files appear later and override. Another
+  loads the files in the working directory and every directory above it at launch, and a
+  subdirectory's file only once the agent reads, writes or edits a file there. A third scans a
+  directory for its files when a tool touches it.
+- **How much is read.** One agent stops adding files once their combined size reaches a byte cap.
+  It adds them from the root down, so a long root file can crowd out the nearer files that were
+  meant to override it.
+- **Which file wins when there are several kinds.** One agent reads AGENTS.md when its own file
+  is absent and only its own files when both exist; another accepts a single vendor-named file at
+  the root as an alternative; a third lets you configure which file names it reads.
+
+The durable layout follows from those differences, whichever agents your team uses (the tree is
+this chapter's illustration):
+
+```text
+repo/
+  AGENTS.md                  every task: build, the check that defines done, two conventions
+  docs/                      the system of record the root file points into
+  services/billing/
+    AGENTS.md                billing only: amounts are integer cents; never call the live gateway
+  skills/release-notes/
+    SKILL.md                 loaded only when someone asks for release notes
+```
+
+1. Put what every task needs at the **top of the root file**, short enough that no cap cuts it.
+2. Put directory-specific rules in a **nested file beside the code** they govern. That some agents
+   load it only when they touch that directory is exactly what you want.
+3. If a team also keeps a vendor-specific file, know whether its agent reads AGENTS.md as well.
+   Keep the shared content in one place and the vendor file to what differs, or the two drift
+   apart, and the agent that reads only one follows stale rules.
+4. Do not restate what the agent can discover by reading the repository (next sections).
+
+<DatedCallout asOf="2026-12-07" accessed source="agents.md" href="https://agents.md/" reminder="source">
+The agents.md site describes AGENTS.md as "a README for agents", in standard Markdown. For a large
+monorepo it suggests nested AGENTS.md files for subprojects, since agents read the nearest file in
+the directory tree: "The closest AGENTS.md to the edited file wins; explicit user chat prompts
+override everything."
+</DatedCallout>
+
+<DatedCallout asOf="2026-12-07" accessed source="OpenAI, Codex AGENTS.md guide" href="https://developers.openai.com/codex/guides/agents-md.md" reminder="source">
+OpenAI's Codex docs say Codex reads AGENTS.md files before doing any work: starting at the project
+root (typically the Git root) it walks down to the current working directory, includes at most one
+file per directory, and combines them so that files closer to the current directory override
+earlier guidance by appearing later in the combined prompt. It stops adding files once the combined
+size reaches `project_doc_max_bytes`, 32 KiB by default.
+</DatedCallout>
+
+<DatedCallout asOf="2026-12-07" accessed source="Claude Code docs, How Claude remembers your project" href="https://code.claude.com/docs/en/memory.md" reminder="source">
+Claude Code's docs say it loads CLAUDE.md files from the working directory and every directory
+above it at launch, and loads those in subdirectories only once Claude reads, writes or edits a
+file there. It can read AGENTS.md as the project instructions when no CLAUDE.md is present; when
+both exist, it reads only the CLAUDE.md files.
+</DatedCallout>
+
+<DatedCallout asOf="2026-12-07" accessed source="GitHub Docs, Repository instructions" href="https://docs.github.com/en/copilot/how-tos/configure-custom-instructions/add-repository-instructions" reminder="source">
+GitHub's Copilot docs describe repository-wide instructions that apply to all requests in a
+repository, path-specific instructions for files that match a path, and one or more AGENTS.md files
+stored anywhere in the repository, with the nearest one taking precedence; alternatively, a single
+CLAUDE.md or GEMINI.md file at the root. Gemini CLI's
+[docs](https://geminicli.com/docs/cli/gemini-md/) say that when a tool accesses a file or
+directory, the CLI scans for GEMINI.md files there, and that the context file name can be
+configured to a different name or a list of names. Gemini CLI's
+[skills page](https://geminicli.com/docs/cli/skills/) carries the notice that for unpaid-tier and
+Google One users it was replaced by Antigravity CLI on June 18th, 2026; Google's
+[developers blog](https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/)
+(May 19, 2026) says it remains accessible via paid Gemini and Gemini Enterprise Agent Platform API
+keys.
+</DatedCallout>
+
+The same files, read by one vendor's agent in depth, are in the Claude-specific design book's [chapter on the instruction layer](https://claude-books.brandon-behring.dev/design/chapters/ch04-environment-instruction-layer/). {/* names-ok: the Claude-specific companion book the canon links to */}
+
+## Skills and progressive disclosure
+{/* anchor: skills */}
+
+A **skill** is a folder holding instructions, in a `SKILL.md` file, and resources (scripts,
+references, assets) that an agent loads only when a task needs them. `SKILL.md` opens with YAML
+frontmatter giving the skill a name and a description, followed by Markdown instructions. The
+format has an open specification, and several coding agents and assistants read it.
+
+What makes skills cheap is **progressive disclosure**, which the specification describes in three
+levels and which two vendors' docs describe the same way:
+
+1. **Metadata, always.** At startup the agent loads every installed skill's name and description.
+2. **Instructions, on activation.** When the agent decides a skill fits the task, it loads the body
+   of `SKILL.md`.
+3. **Resources, on need.** Bundled files load only when the instructions call for them. One
+   vendor's docs add that a bundled script can be run without its code entering the context; only
+   its output does.
+
+The consequence is the reason skills exist: what a skill costs every session is its description, so
+you can install many of them, and, as one vendor puts it, the material a skill can bundle is
+effectively unbounded. Compare the thousand-line file, which charged every session for every
+procedure in it.
+
+**The description does the triggering.** The specification and two vendors' docs agree that the
+agent decides whether to use a skill from its name and description. That makes the
+description the most consequential sentence in the folder, and a communication problem rather than
+a formatting one:
+
+- Say **what the skill does and when to use it**, in the words a request would use. A user asks for
+  "release notes" or "what shipped in 4.2", not for "change aggregation".
+- **Front-load** the use case and the trigger words. When many skills are installed, at least one
+  agent shortens descriptions to fit a budget, so the opening words are the ones that survive.
+- Keep **instructions out** of the description. It is a label the agent scans among dozens; the
+  manual goes in the body.
+
+Here is a skill written to those rules (this chapter's illustration):
+
+```markdown
+---
+name: release-notes
+description: Write release notes for a tagged release from its merged pull requests. Use when asked for release notes, a changelog entry, or "what shipped" in a version.
+---
+
+# Release notes
+
+1. Run `scripts/collect_changes.py <previous-tag> <new-tag>`. It prints the merged
+   pull requests grouped by label. Do not read the git log yourself.
+2. Write one line per user-visible change, in the style of `references/style.md`.
+3. Leave out refactors, CI changes and dependency bumps unless they change behaviour.
+4. Add an "Upgrade notes" section only if a change requires action from users.
+```
+
+The name matches its folder and the description opens with the job. The body is short. It hands the
+mechanical part to a script whose output, not its code, is what the agent reads, and it points to
+one reference file, one level deep, read only when the style matters. The specification advises
+both: a short `SKILL.md` and references one level deep. Focused skills are also what the one
+benchmark of skills in this guide's evidence found to work better than large bundles (the evidence
+is in the last section).
+
+**A skill is code you agreed to run.** Its instructions steer the agent and its scripts execute, so
+a malicious skill can direct the agent to call tools or run code in ways that do not match its
+stated purpose. Two vendors' docs say the same thing: install skills only from sources you trust,
+and review an outside skill as you would any third-party code
+([Chapter 10](/ai-engineering/chapters/agent-engineering/agent-security/)).
+
+<DatedCallout asOf="2026-12-07" accessed source="Agent Skills specification" href="https://agentskills.io/specification.md" reminder="source">
+The Agent Skills specification defines a skill as a directory containing, at minimum, a `SKILL.md`
+file whose YAML frontmatter requires a `name` (at most 64 characters; lowercase letters, numbers and
+hyphens; matching the parent directory's name) and a `description` (at most 1024 characters, saying
+what the skill does and when to use it, and including specific keywords that help agents identify
+relevant tasks); `allowed-tools` is an optional, experimental field. It describes progressive
+disclosure in three steps: about 100 tokens of name and description loaded at startup for every
+skill, the full `SKILL.md` body (under 5000 tokens recommended) loaded on activation, and bundled
+files loaded only when required. It advises keeping `SKILL.md` under 500 lines and file references
+one level deep. The [standard's site](https://agentskills.io/home.md) says the format was
+originally developed by Anthropic and released as an open standard. A Linux Foundation
+[press release](https://www.linuxfoundation.org/press/agentic-ai-foundation-announces-four-new-projects-agent-skills-open-responses-openenv-and-opensandbox)
+of Oct. 22, 2026 says the Agentic AI Foundation announced four new projects, among them Agent
+Skills, contributed by Anthropic; the
+[foundation's blog](https://aaif.io/blog/agent-skills-sharing-team-expertise-across-ai-agents) of
+the same day says Agent Skills is now a hosted project there, with neutral governance from a
+multi-company Technical Steering Committee.
+</DatedCallout>
+
+<DatedCallout asOf="2025-10-16" source="Anthropic Engineering, Equipping agents with Agent Skills" href="https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills" reminder="source">
+Anthropic's engineering post calls progressive disclosure the core design principle of Agent
+Skills: the agent pre-loads every installed skill's name and description at startup, and Claude
+uses them to decide whether to trigger a skill. Because agents with a filesystem and code execution
+tools need not read a whole skill into context, it says, the context a skill can bundle is
+effectively unbounded, and a bundled script can run without being loaded into context. Anthropic's
+[docs](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview.md) (accessed
+2026-12-07) put the metadata at about 100 tokens per skill and the instructions under 5k tokens,
+and say a script's output, not its code, enters context. Among other adopters (docs accessed
+2026-12-07), [Gemini CLI](https://geminicli.com/docs/cli/skills/) activates a skill through an
+`activate_skill` tool after a confirmation prompt showing its name, purpose and directory;
+[GitHub Copilot](https://docs.github.com/en/copilot/concepts/agents/about-agent-skills) reads
+project skills from `.github/skills`, `.claude/skills` or `.agents/skills`; and
+[VS Code](https://code.visualstudio.com/docs/copilot/customization/agent-skills) says its
+three-level loading lets you install many skills without consuming context.
+</DatedCallout>
+
+<DatedCallout asOf="2026-12-07" accessed source="OpenAI, Codex skills" href="https://developers.openai.com/codex/skills.md" reminder="source">
+OpenAI's Codex docs say skills build on the open agent skills standard and use progressive
+disclosure: ChatGPT and Codex start with each skill's name and description, then load the full
+`SKILL.md` instructions when they decide to use the skill. In Codex the initial skills list uses at
+most 2% of the model's context window by default, or 8,000 characters when the window is unknown,
+and if many skills are installed Codex shortens skill descriptions first. Because implicit matching
+depends on the description, the docs advise concise descriptions that front-load the key use case
+and trigger words.
+</DatedCallout>
+
+<DatedCallout asOf="2026-12-07" accessed source="Anthropic, Agent Skills docs" href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview.md" reminder="source">
+Anthropic's docs say to use skills only from trusted sources (those you created yourself or
+obtained from Anthropic), since a malicious skill can direct Claude to call tools or run code in
+ways that don't match the skill's stated purpose; its
+[engineering post](https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills)
+recommends installing skills only from trusted sources. VS Code's
+[docs](https://code.visualstudio.com/docs/copilot/customization/agent-skills) say that before the
+agent loads skill instructions from a server it asks `Allow Skills from <server>?`, and to allow
+instructions only from servers you trust.
+</DatedCallout>
+
+Skills, read by one vendor's agent in depth, are in the Claude-specific design book's [chapter on skills](https://claude-books.brandon-behring.dev/design/chapters/ch05-environment-skills/). {/* names-ok: the Claude-specific companion book the canon links to */}
+
+## What goes where
+{/* anchor: what-goes-where */}
+
+You now have four places to put guidance and one place to put a rule, and the opener's file used
+only one of them. Two coding agents' docs draw the main line the same way: some instructions load
+every session, while skills load only when invoked or judged relevant. The rest of the table is this
+guide's judgment, built from that line and from
+[Chapter 4](/ai-engineering/chapters/agent-engineering/tool-design/) and
+[Chapter 5](/ai-engineering/chapters/agent-engineering/mcp-in-depth/).
+
+| The guidance | Where it goes | Because |
+|---|---|---|
+| Build and check commands; what "done" means | The root instruction file, near the top | Every task needs it and the agent cannot guess it |
+| A convention the code does not show (money in integer cents) | The instruction file nearest the code it governs | Loaded where it applies |
+| A rule that must hold every time (never push to the main branch) | A permission rule, hook or CI check the harness runs | Instructions are context, not enforcement |
+| A procedure some tasks need (release notes, a migration, an incident write-up) | A skill | Description always, body on demand |
+| Large reference material (a style guide, a schema) | A file that a skill or instruction points to | Read only when needed |
+| An action on a system with its own data and access | A tool ([Chapter 4](/ai-engineering/chapters/agent-engineering/tool-design/)), or an MCP server if several hosts need it ([Chapter 5](/ai-engineering/chapters/agent-engineering/mcp-in-depth/)) | Typed, bounded, permissioned |
+| A procedure that belongs with a server's tools | Skills served by the MCP server, where hosts support the extension ([Chapter 5](/ai-engineering/chapters/agent-engineering/mcp-in-depth/)) | Ships with the tools it uses |
+| A repository tour; a finished migration's history | The docs directory, or nowhere | No task needs it every session |
+
+Re-sort the opener's file with that table. The testing rule at line 912 becomes a check the harness
+runs before a change counts as done, plus the two-line definition of done at the top of the root
+file. The style guide becomes a reference file that the skills which write prose point to. The
+migration history goes to the docs directory, or nowhere. The forbidden libraries become a CI check
+that fails on import, mentioned in one line so the agent does not reach for them. The two
+contradicting error-handling rules become one. What remains is short enough to read in a minute,
+which is the right test for a file every session reads.
+
+[Chapter 5](/ai-engineering/chapters/agent-engineering/mcp-in-depth/) ended on the same question
+for one procedure: the refund steps lived in one agent's system prompt, while another host called
+`start_refund` without them and refunded a gift card on its first day. Re-sort that case with the
+same table. The procedure (check the policy, then the order's status, refund only when both allow
+it, escalate above the limit) becomes a skill, served with the order tools, so a host that supports
+skills over MCP gets the procedure along with the tools. The gift-card exclusion is a rule that
+must hold every time, so `start_refund` itself refuses a gift card, whatever its caller read.
+
+Most repositories are not there yet. A 2026 study of 2,853 repositories found that a context file
+is often a repository's only configuration for its coding agents, and that few adopt skills at all:
+the opener's single file is the common case, not the exception.
+
+<DatedCallout asOf="2026-12-07" accessed source="Gemini CLI docs, GEMINI.md" href="https://geminicli.com/docs/cli/gemini-md/" reminder="source">
+Gemini CLI's docs say it loads context files from several locations, concatenates the contents of
+all found files and sends them to the model with every prompt, while its
+[skills](https://geminicli.com/docs/cli/skills/) are on-demand expertise. Claude Code's
+[docs](https://code.claude.com/docs/en/memory.md) say rules load into context every session or when
+matching files are opened, and point task-specific instructions that don't need to be in context
+all the time to skills, which load only when invoked or when Claude determines they're relevant.
+</DatedCallout>
+
+<DatedCallout asOf="2026-06-30" source="arXiv 2602.14690" href="https://arxiv.org/abs/2602.14690" reminder="source">
+A study of 2,853 GitHub repositories (Galster et al., arXiv 2602.14690, v5, last revised 30 Jun
+2026, an extended arXiv version of a paper published at AIware 2026) found that context files
+dominate how developers configure agentic coding tools and are often the sole mechanism in a
+repository, with AGENTS.md emerging as an interoperable standard across tools, and that few
+repositories adopt skills or subagents.
+</DatedCallout>
+
+## Keeping them true
+{/* anchor: upkeep */}
+
+Instructions go stale the way all documentation does, with one difference: a human reader notices
+that the build command looks wrong, and an agent runs it. A renamed target, a retired convention or
+a moved directory turns into twenty confident steps of repair work on a problem that does not exist.
+And the agent copies more than the file says:
+[Chapter 8](/ai-engineering/chapters/agent-engineering/coding-agents-as-systems/) discusses one
+team's report that its agent replicated the patterns already in the repository, uneven ones
+included. Four habits keep the guidance true.
+
+- **Check it mechanically.** A CI job can run every command the instruction files name and fail
+  when one no longer exists, and lint errors can carry the fix in their own message, which the same
+  team reports doing
+  ([Chapter 8](/ai-engineering/chapters/agent-engineering/coding-agents-as-systems/)).
+  A stale command should break the build the day it goes stale, not the agent a month later.
+- **Change it with the code.** The pull request that renames a command or a directory updates the
+  instructions that mention it, and review checks for that like any other broken reference.
+- **Delete what no failure motivates.** Every rule should answer a failure you saw or one you can
+  name. A rule that has been broken twice is not a wording problem; move it into a mechanism.
+- **Test changes on your own tasks.** Treat a new skill or an edited instruction file as a harness
+  change: run a fixed set of tasks with and without it, several times each, and compare success,
+  steps and cost
+  ([Chapter 11](/ai-engineering/chapters/agent-engineering/agent-evals-in-practice/) builds the
+  suite and the repeated-trial measures).
+
+The last habit is not optional, because the evidence on whether these files help is thin and
+conflicting. It comes from a handful of preprints with different setups:
+
+- On established benchmark tasks with machine-written context files, and on new issues from
+  repositories whose developers committed their own, a 2026 study found that context files did not
+  generally improve task success and raised inference cost by over a fifth on average. The agents
+  followed the files' instructions well; the repository overviews did not help. Its authors still
+  judge the files useful for specifying non-standard practices.
+- Across ten repositories and over a hundred pull requests, another 2026 study found that the
+  presence of an AGENTS.md file went with lower median runtime and fewer output tokens, with
+  comparable task completion.
+- A 2026 benchmark of curated skills, across many model and harness configurations, found an
+  average gain in pass rate from adding skills, varying widely by configuration, with focused skills
+  ahead of large bundles.
+
+None of these generalises alone, and they measure different things: success, efficiency, and
+curated procedures rather than repository files. Read them as reasons to measure, not as verdicts.
+Read together, and cautiously, they point the same way as the rest of this chapter: say what the
+agent cannot discover, keep it focused, and check that it earns its place.
+
+<DatedCallout asOf="2026-09-29" source="arXiv 2602.11988 (preprint)" href="https://arxiv.org/abs/2602.11988" reminder="source">
+"Evaluating AGENTS.md" (Gloaguen et al., arXiv 2602.11988, v3, last revised 29 Sep 2026, a
+preprint) used SWE-bench tasks with LLM-generated context files and a new collection of issues from
+repositories with developer-committed context files; inference cost rose by over 20% on average.
+The authors add that any attempt to improve performance should be rigorously evaluated before
+deployment.
+</DatedCallout>
+
+<DatedCallout asOf="2026-03-30" source="arXiv 2601.20404 (preprint)" href="https://arxiv.org/abs/2601.20404" reminder="source">
+"On the Impact of AGENTS.md Files on the Efficiency of AI Coding Agents" (Lulla et al., arXiv
+2601.20404, v2, last revised 30 Mar 2026, a preprint) ran 124 pull requests across 10 repositories
+with and without an AGENTS.md file; the file's presence was associated with a 28.64% lower median
+runtime and 16.58% lower output token consumption.
+</DatedCallout>
+
+<DatedCallout asOf="2026-06-14" source="arXiv 2602.12670 (preprint)" href="https://arxiv.org/abs/2602.12670" reminder="source">
+SkillsBench (Li et al., arXiv 2602.12670, v4, last revised 14 Jun 2026, a preprint) pairs 87 tasks
+across 8 domains with curated skills and deterministic verifiers. Across 18 model-harness
+configurations the average pass rate rose from 33.9% to 50.5% (+16.6 percentage points), with
+per-configuration gains from +4.1 to +25.7 points; focused skills with at most three modules
+outperformed larger or exhaustive bundles.
+</DatedCallout>
+
+## See it: where does it go?
+
+Seven pieces of guidance, descriptions and failures from a repository's agent setup. Pick the best
+home or fix for each before you reveal the reasoning.
+
+<ScenarioQuiz client:visible data={skillsData} />
+
+<Practice id="thousand-line-rewrite" difficulty={3}>
+Rewrite the opener's thousand-line file. Produce: the outline of the new root file (its sections,
+and roughly how many lines each); the list of what moves into nested files, skills, reference files
+and harness mechanisms, and what is deleted; and the full description of one skill you create. Then
+say how you would know the rewrite helped.
+
+<details>
+<summary>One defensible answer</summary>
+
+- **Root file (about 40 lines):** build and setup commands (5); the definition of done, `make
+  check` exits 0, with "do not skip or delete a test" (3); the four conventions the code does not
+  show (10); where things are: docs, service files, skills (8); the libraries that are banned, one
+  line, noting that CI enforces it (2); how to ask for help when blocked (4). Nothing that the agent
+  could learn by listing directories or reading code.
+- **Nested files:** billing's money rules and gateway rule; the mobile app's build quirks; each
+  beside its code.
+- **Skills:** `release-notes`, `db-migration` and `incident-writeup`, each a short body plus a
+  script or a reference file.
+- **Reference files:** the style guide (pointed to by the skills that write prose); the API schema.
+- **Harness mechanisms:** integration tests as a required check before a change is accepted; a
+  permission rule that blocks pushing to the main branch; a CI job that fails on a banned import; a
+  CI job that runs every command named in the instruction files.
+- **Deleted:** the finished migration's history (kept in the docs directory if anyone wants it); the
+  repository tour; one of the two contradicting error-handling rules, after deciding which is right.
+- **A description:** "Write a database migration for this repository's schema. Use when asked to
+  add, rename or drop a column or table, change an index, or backfill data." It names the job
+  first, in the words requests use, and carries no instructions.
+- **Did it help?** Take twenty recent tasks with known outcomes; run each three times with the old
+  file and with the new layout; compare success on all three runs, steps, tokens and how often the
+  integration check had to catch a failure. Keep the change only if success holds and cost falls,
+  and expect the answer to differ by agent.
+</details>
+</Practice>
+
+## How this is graded
+
+- **Technical Correctness** — instructions described as context, not enforcement; precedence by the
+  nearest file, with each agent's loading rules checked rather than assumed; skills loaded in three
+  levels, with the description as the trigger.
+- **Trade-off Awareness** — always-loaded cost against on-demand discovery, one file against nested
+  files, text against a mechanism, a skill against a tool, each placed by who needs it and how often.
+- **Evaluation Rigor** — instruction and skill changes tested on your own tasks with repeated runs;
+  the preprints read with their setups, as reasons to measure rather than verdicts.
+- **Communication** — this chapter's weighted dimension: you write for an agent reader. A
+  description that says what and when in the words a request uses; instructions that are specific,
+  checkable and stated once; a definition of done the agent can run.
+
+### Industry variation
+
+- **Startup** — one short root file and a few skills; the danger is the file growing one incident
+  at a time, so prune it on a schedule.
+- **Enterprise or regulated** — must-hold rules about data and approvals live in enforced, audited
+  mechanisms; the instruction text documents them but is never the control; outside skills are
+  reviewed like third-party code before anyone installs them.
+- **Big tech** — large monorepos: nested files per service, a small root file, skills owned
+  by the teams whose procedures they encode, and a CI job that proves every named command still
+  runs.
+- **Agent-product teams** — skills and instruction files ship to many users' agents, so their
+  descriptions are versioned and evaluated like prompts, and loading differences between agents are
+  tested, not assumed.
+
+## Stretch: more than one context can hold
+
+The release-notes skill works for one service. Now the request is the quarterly report: read the
+eighty pull requests merged across four services, each with its own nested instructions and its own
+skills, and write one summary. Loading every service's guidance and eighty diffs into one context
+spends the budget you spent this chapter protecting, and the billing rules sit beside the mobile
+rules where either can bleed into the other's summary. What if each service's part ran in its own
+fresh context, with only its own instructions, and returned a short summary to a coordinator? That
+raises questions this chapter did not answer: what does the coordinator hand each worker, what comes
+back, and when is the extra cost of several contexts worth paying?
+[Chapter 7](/ai-engineering/chapters/agent-engineering/subagents-and-multi-agent/) takes up
+sub-agents and multi-agent systems: what to do when one context is not enough.
