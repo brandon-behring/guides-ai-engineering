@@ -268,7 +268,7 @@ claims:
         source_quality: secondary
   # --- Meta ------------------------------------------------------------------------------------
   - id: claim_pol_meta_ai_assistant_expected
-    text: "Meta's careers page on its hiring process (undated; as of 2026-12-07, accessed) says many of Meta's interviews now include an AI assistant built into the interview environment, that candidates are expected to use it, that the interviews evaluate problem-solving, coding, debugging and collaboration skills, and that practicing with AI coding tools and with reading, debugging and building on existing code helps candidates prepare. The text sits in the page's FAQ data."
+    text: "Meta's careers page on its hiring process (undated; as of 2026-12-07, accessed), answering \"Does Meta use AI in its technical interviews?\", says many of Meta's interviews now include an AI assistant built into the interview environment, that candidates are expected to use it, that the interviews evaluate problem-solving, coding, debugging and collaboration skills, and that practicing with AI coding tools and with reading, debugging and building on existing code helps candidates prepare. The text sits in the page's FAQ data."
     family: policy agentic-round
     chapters: [interview-loops/02-rules-of-the-round]
     evidence:
@@ -290,6 +290,10 @@ claims:
       - url: https://www.metacareers.com/hiring-process/
         excerpt: "Practicing with AI coding tools and being comfortable reading, debugging, and building on existing code will help you feel prepared."
         occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://www.metacareers.com/hiring-process/
+        excerpt: "Does Meta use AI in its technical interviews?"
         source_type: policy
         source_quality: official
   - id: claim_pol_meta_tools_inside_environment
@@ -497,7 +501,7 @@ claims:
         source_quality: official
   # --- Perplexity ------------------------------------------------------------------------------
   - id: claim_pol_perplexity_hands_on_no_ai
-    text: "Perplexity's technical interviewing portal (undated; as of 2026-12-07, accessed) says it does not allow AI or other outside assistance in hands-on coding interviews, except online language documentation and asking an AI tool about a language's libraries without having it produce any significant part of the answer, and that a breach is treated as an integrity violation."
+    text: "Perplexity's technical interviewing portal (undated; as of 2026-12-07, accessed) says it does not allow AI or other outside assistance in hands-on coding interviews, except online language documentation and using Perplexity, a search engine or another AI tool to ask about a language's libraries without having it produce any significant part of the answer, and that a breach is treated as an integrity violation."
     family: ai-free policy integrity
     chapters: [interview-loops/02-rules-of-the-round]
     evidence:
@@ -524,6 +528,10 @@ claims:
       - url: https://interviewresources.perplexity.ai/hands-on-coding/
         excerpt: "or another AI tool to ask questions about your language’s libraries"
         occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://interviewresources.perplexity.ai/hands-on-coding/
+        excerpt: "you may use Perplexity, a search engine, or another AI tool to ask questions about your language’s libraries (including to see example usage)"
         source_type: policy
         source_quality: official
   - id: claim_pol_perplexity_practical_no_ai
@@ -849,7 +857,7 @@ claims:
         source_type: policy
         source_quality: official
   - id: claim_pol_newrelic_stages
-    text: "New Relic's interview-process page (undated; as of 2026-12-07, accessed) allows AI on take-homes as on the job unless the assignment prohibits it; allows AI in live assessments only when the interviewer or recruiter permits it for that exercise, telling candidates in the calendar invite or during the session; asks candidates in doubt to disclose real-time AI use; and prohibits generating answers or code with AI in a live interview unless permitted, and candidates' own AI recording or transcription tools."
+    text: "New Relic's interview-process page (undated; as of 2026-12-07, accessed) allows AI on take-homes as on the job unless the assignment prohibits it; allows AI in live assessments only when the interviewer or recruiter permits it for that exercise, telling candidates in the calendar invite or during the session; asks candidates in doubt to disclose real-time AI use; and prohibits generating answers or code with AI in a live interview unless permitted, and candidates' own AI recording or transcription tools, and entering non-public New Relic information or interview prompts into public AI models."
     family: policy take-home integrity
     chapters: [interview-loops/02-rules-of-the-round]
     evidence:
@@ -886,6 +894,10 @@ claims:
       - url: https://newrelic.com/about/interview-process
         excerpt: "Live assessments:"
         occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://newrelic.com/about/interview-process
+        excerpt: "Input any non-public New Relic information or in terview prompts into public AI models."
         source_type: policy
         source_quality: official
   - id: claim_pol_redhat_stages
@@ -1390,12 +1402,17 @@ claims:
         source_type: blog
         source_quality: official
   - id: claim_pol_applied_intuition_signal_split
-    text: "Applied Intuition's 2026-07-22 post says that in interviewer ratings of the new onsite, the one signal that scored significantly lower was code elegance and design, which it intends to keep evaluating in the no-AI phone screen."
+    text: "Applied Intuition's 2026-07-22 post says it asked interviewers to rate their confidence in each hiring signal on a scale of 1 to 5, and that in those ratings of the new onsite the one signal that scored significantly lower was code elegance and design, which it intends to keep evaluating in the no-AI phone screen."
     family: ai-free
     chapters: [interview-loops/04-the-ai-free-round]
     evidence:
       - url: https://www.appliedintuition.com/engineering-blog/hiring-engineers-age-of-agents
         excerpt: "Unsurprisingly, the one signal that scored significantly lower was code elegance and design, which is what we intend to continue evaluating with the phone screen."
+        occurrence: 1
+        source_type: blog
+        source_quality: official
+      - url: https://www.appliedintuition.com/engineering-blog/hiring-engineers-age-of-agents
+        excerpt: "We also asked interviewers to rate their confidence in each of the individual hiring signals we look for, on a scale of 1 to 5."
         occurrence: 1
         source_type: blog
         source_quality: official
@@ -2301,7 +2318,7 @@ claims:
         source_type: vendor
         source_quality: primary
   - id: claim_plat_hackerrank_proctor_mode
-    text: "HackerRank's Proctor Mode documentation (accessed 2026-12-07) says Proctor Mode is part of HackerRank's AI Add-on and is enabled at both the company level and the test level; in a test run in that mode, candidates must review and acknowledge a list of prohibited actions and give consent, and grant webcam and screen-sharing access with a single monitor, before the test; during it, the mode flags actions such as exiting full screen, switching tabs, a missing face or multiple faces, phones or tablets in the webcam feed and new monitors, and copy-paste is disabled; afterwards it produces an integrity report with a session replay."
+    text: "HackerRank's Proctor Mode documentation (accessed 2026-12-07) says Proctor Mode is part of HackerRank's AI Add-on and is enabled at both the company level and the test level; in a test run in that mode, candidates must review and acknowledge a list of prohibited actions and give consent, and grant webcam and screen-sharing access with a single monitor, before the test; during it, the mode flags actions such as exiting full screen, switching tabs, a missing face or multiple faces, phones or tablets in the webcam feed and new monitors, and copy-paste is disabled; afterwards it produces an integrity report with a session replay. Image Analysis can be disabled, though HackerRank recommends enabling it."
     family: integrity
     chapters: [interview-loops/02-rules-of-the-round]
     evidence:
@@ -2359,6 +2376,10 @@ claims:
         excerpt: "The <strong>Session Replay</strong> provides a timeline-based, video-style view of the test session."
         source_type: vendor
         source_quality: primary
+      - url: https://hackerrank-knowledge-base.help.usepylon.com/articles/5663779659-proctor-mode
+        excerpt: "You can disable Image Analysis, but HackerRank recommends enabling it for full session integrity."
+        source_type: vendor
+        source_quality: primary
   - id: claim_plat_hackerrank_identity_match
     text: "HackerRank's knowledge base (accessed 2026-12-07) says Screen to Interview Identity Match compares candidate images from take-home assessments in its Screen product with the video feed in its Interview product and flags a mismatch."
     family: integrity
@@ -2399,43 +2420,43 @@ claims:
     family: platform policy agentic-round
     chapters: [interview-loops/03-agentic-coding-round]
     evidence:
-      - url: https://customer-operations.zendesk.com/api/v2/help_center/en-us/articles/40486716461079.json
-        excerpt: "\"updated_at\":\"2026-05-27T19:44:20Z\""
+      - url: https://customer-operations.zendesk.com/hc/en-us/articles/40486716461079-Karat-NextGen-Interview-Candidate-Prep-Guide-FAQ
+        excerpt: "May 27, 2026 19:44</time></span>\n                <span class=\"meta-data\">Updated"
         source_type: vendor
         source_quality: primary
-      - url: https://customer-operations.zendesk.com/api/v2/help_center/en-us/articles/40486716461079.json
+      - url: https://customer-operations.zendesk.com/hc/en-us/articles/40486716461079-Karat-NextGen-Interview-Candidate-Prep-Guide-FAQ
         excerpt: "This is a live, 1:1 technical interview focused on AI-enabled programming conducted virtually by a Karat Interview Engineer."
         source_type: vendor
         source_quality: primary
-      - url: https://customer-operations.zendesk.com/api/v2/help_center/en-us/articles/40486716461079.json
+      - url: https://customer-operations.zendesk.com/hc/en-us/articles/40486716461079-Karat-NextGen-Interview-Candidate-Prep-Guide-FAQ
         excerpt: "You'll be on camera and screen-sharing for the full session with your interviewer."
         source_type: vendor
         source_quality: primary
-      - url: https://customer-operations.zendesk.com/api/v2/help_center/en-us/articles/40486716461079.json
+      - url: https://customer-operations.zendesk.com/hc/en-us/articles/40486716461079-Karat-NextGen-Interview-Candidate-Prep-Guide-FAQ
         excerpt: "You'll be expected to use the AI assistant to navigate, edit, and speed up your work throughout the interview."
         source_type: vendor
         source_quality: primary
-      - url: https://customer-operations.zendesk.com/api/v2/help_center/en-us/articles/40486716461079.json
+      - url: https://customer-operations.zendesk.com/hc/en-us/articles/40486716461079-Karat-NextGen-Interview-Candidate-Prep-Guide-FAQ
         excerpt: "You'll work through a series of real-world, project-based problems in a multi-file codebase."
         source_type: vendor
         source_quality: primary
-      - url: https://customer-operations.zendesk.com/api/v2/help_center/en-us/articles/40486716461079.json
+      - url: https://customer-operations.zendesk.com/hc/en-us/articles/40486716461079-Karat-NextGen-Interview-Candidate-Prep-Guide-FAQ
         excerpt: "50 minutes"
         source_type: vendor
         source_quality: primary
-      - url: https://customer-operations.zendesk.com/api/v2/help_center/en-us/articles/40486716461079.json
+      - url: https://customer-operations.zendesk.com/hc/en-us/articles/40486716461079-Karat-NextGen-Interview-Candidate-Prep-Guide-FAQ
         excerpt: "You are not expected to complete every question."
         source_type: vendor
         source_quality: primary
-      - url: https://customer-operations.zendesk.com/api/v2/help_center/en-us/articles/40486716461079.json
+      - url: https://customer-operations.zendesk.com/hc/en-us/articles/40486716461079-Karat-NextGen-Interview-Candidate-Prep-Guide-FAQ
         excerpt: "You will not be permitted to use resources or tools outside of the interview environment."
         source_type: vendor
         source_quality: primary
-      - url: https://customer-operations.zendesk.com/api/v2/help_center/en-us/articles/40486716461079.json
+      - url: https://customer-operations.zendesk.com/hc/en-us/articles/40486716461079-Karat-NextGen-Interview-Candidate-Prep-Guide-FAQ
         excerpt: "You will not be permitted to use AI tools or assistants outside of the interview environment."
         source_type: vendor
         source_quality: primary
-      - url: https://customer-operations.zendesk.com/api/v2/help_center/en-us/articles/40486716461079.json
+      - url: https://customer-operations.zendesk.com/hc/en-us/articles/40486716461079-Karat-NextGen-Interview-Candidate-Prep-Guide-FAQ
         excerpt: "Your results go to the company you applied to. They own all decisions about next steps and timing."
         source_type: vendor
         source_quality: primary
@@ -3310,7 +3331,7 @@ claims:
         source_quality: primary
   # --- Greenhouse: 2026 Future of Hiring Employer Report (employers) ---------------------------
   - id: claim_surv_greenhouse_employers_ai_interviews
-    text: "Greenhouse's 2026 Future of Hiring Employer Report (news release dated 2026-11-19) surveyed 1,347 hiring managers and recruiters in the U.S., U.K., Germany, Australia and Ireland, 568 of them in the U.S., between September 24 and October 12; 52% of U.S. employers already use AI interviews and 73% use or plan to use them within a year."
+    text: "Greenhouse's 2026 Future of Hiring Employer Report (news release dated 2026-11-19) surveyed 1,347 hiring managers and recruiters in the U.S., U.K., Germany, Australia and Ireland, 568 of them in the U.S., between September 24 and October 12; findings reflect the U.S. respondents unless noted, and from them Greenhouse reports that 52% of employers already use AI interviews and 73% use or plan to use them within a year."
     family: survey ai-interviewer
     chapters: [interview-loops/06-ai-conducted-interviews]
     evidence:
@@ -3925,7 +3946,7 @@ claims:
         source_type: policy
         source_quality: official
   - id: claim_role_databricks_backend_panel
-    text: "The engineering interview-prep guide linked from Databricks's careers page (a PDF filed April 2025) says the back-end software engineer full panel combines 4–6 one-hour interviews drawn from Coding, Algorithms, System Programming, Architecture, Domain Deep Dive and Cross-Functional."
+    text: "Databricks's engineering interview-prep guide (a PDF filed April 2025) says the back-end software engineer full panel combines 4–6 one-hour interviews drawn from Coding, Algorithms, System Programming, Architecture, Domain Deep Dive and Cross-Functional."
     family: role-map
     chapters: [interview-loops/01-loop-map-by-role]
     evidence:
@@ -3945,9 +3966,9 @@ claims:
         source_type: policy
         source_quality: official
   - id: claim_role_mistral_engineering_loop
-    text: "Mistral AI's careers page (accessed 2026-12-07) says that for science, product and engineering roles the process is an intro conversation, a series of technical exercises (typically 2–5) designed to reflect real challenges, and a final values conversation about alignment with its values and ways of working, and that it always conducts reference checks before an offer."
+    text: "Mistral AI's careers page (accessed 2026-12-07) says that for science, product and engineering roles the process is a first conversation with a recruiter or hiring manager, a series of technical exercises (typically 2–5) designed to reflect real challenges, and a final values conversation about alignment with its values and ways of working, and that it always conducts reference checks before an offer."
     family: role-map behavioral
-    chapters: [interview-loops/01-loop-map-by-role, interview-loops/11-deep-dive-and-behavioral]
+    chapters: [interview-loops/01-loop-map-by-role]
     evidence:
       - url: https://mistral.ai/careers
         excerpt: "Science, product, and engineering roles"
@@ -3967,6 +3988,10 @@ claims:
       - url: https://mistral.ai/careers
         excerpt: "We always conduct reference checks before extending an offer."
         occurrence: 1
+        source_type: policy
+        source_quality: official
+      - url: https://mistral.ai/careers
+        excerpt: "A first conversation with a recruiter or hiring manager to understand your experience and interests."
         source_type: policy
         source_quality: official
   - id: claim_role_cohere_process
@@ -4205,38 +4230,36 @@ claims:
         source_type: other
         source_quality: official
   - id: claim_role_fde_palantir_customer_problem_interview
-    text: "First Round Review (2026-02-24, a secondary source) writes that Palantir oriented FDE interviews around the technical challenges it was trying to solve for its customers, and quotes a former Palantir FDE who went on to lead FDE recruiting there: lots of their questions were oriented around high-level problem solving, with the hiring manager describing something a customer was working on and asking how the candidate would solve it. Her example was explaining insider trading and asking the candidate to design a solution: what data they would need, what questions they would ask the customer and what they would look for, to assess both business and technical reasoning. It is one person's account of her time there."
+    text: "First Round Review (2026-02-24, a secondary source) writes that Palantir oriented FDE interviews around the technical challenges it was trying to solve for its customers, and quotes a former Palantir FDE who went on to lead FDE recruiting there: lots of their questions were oriented around high-level problem solving, with the hiring manager describing something a customer was working on and asking how the candidate would solve it. Her example was explaining insider trading and asking the candidate to design a solution: what data they would need, what questions they would ask the customer and what they would look for, to assess both business and technical reasoning. The article itself says Shilpa Balaji says Palantir diverged from the classic big tech coding interview; it is one person's account of her time there."
     family: fde design-eval-debug
     chapters: [interview-loops/10-fde-decomposition-and-customer-sim]
     evidence:
-      - url: https://review.firstround.com/so-you-want-to-hire-a-forward-deployed-engineer.md
-        excerpt: "Published: 2026-02-24"
-        occurrence: 1
+      - url: https://review.firstround.com/so-you-want-to-hire-a-forward-deployed-engineer/
+        excerpt: "February 24, 2026"
         source_type: blog
         source_quality: secondary
-      - url: https://review.firstround.com/so-you-want-to-hire-a-forward-deployed-engineer.md
+      - url: https://review.firstround.com/so-you-want-to-hire-a-forward-deployed-engineer/
         excerpt: "who joined Palantir as an FDE, where she went on to lead FDE recruiting"
-        occurrence: 1
         source_type: blog
         source_quality: secondary
-      - url: https://review.firstround.com/so-you-want-to-hire-a-forward-deployed-engineer.md
+      - url: https://review.firstround.com/so-you-want-to-hire-a-forward-deployed-engineer/
         excerpt: "Instead, Palantir oriented FDE interviews around the real technical challenges the company was trying to solve for their customers."
-        occurrence: 1
         source_type: blog
         source_quality: secondary
-      - url: https://review.firstround.com/so-you-want-to-hire-a-forward-deployed-engineer.md
+      - url: https://review.firstround.com/so-you-want-to-hire-a-forward-deployed-engineer/
         excerpt: "But lots of our questions at Palantir were oriented around really high-level problem solving"
-        occurrence: 1
         source_type: blog
         source_quality: secondary
-      - url: https://review.firstround.com/so-you-want-to-hire-a-forward-deployed-engineer.md
+      - url: https://review.firstround.com/so-you-want-to-hire-a-forward-deployed-engineer/
         excerpt: "So the FDE hiring manager would say, ‘Here’s something that one of our customers is working on. No one has ever been able to solve this problem. How would you solve it?’"
-        occurrence: 1
         source_type: blog
         source_quality: secondary
-      - url: https://review.firstround.com/so-you-want-to-hire-a-forward-deployed-engineer.md
+      - url: https://review.firstround.com/so-you-want-to-hire-a-forward-deployed-engineer/
         excerpt: "We would explain insider trading to the candidate and ask them to design a solution: What data would they need, what questions would they ask the customer, what would they look for? We wanted to assess both their business reasoning and technical reasoning"
-        occurrence: 1
+        source_type: blog
+        source_quality: secondary
+      - url: https://review.firstround.com/so-you-want-to-hire-a-forward-deployed-engineer/
+        excerpt: "Shilpa Balaji says Palantir diverged from the classic big tech coding interview."
         source_type: blog
         source_quality: secondary
   - id: claim_role_fde_palantir_same_loops
@@ -4244,28 +4267,34 @@ claims:
     family: fde
     chapters: [interview-loops/10-fde-decomposition-and-customer-sim]
     evidence:
-      - url: https://review.firstround.com/so-you-want-to-hire-a-forward-deployed-engineer.md
+      - url: https://review.firstround.com/so-you-want-to-hire-a-forward-deployed-engineer/
         excerpt: "First Round’s Head of Talent and a former recruiter at Palantir"
-        occurrence: 1
         source_type: blog
         source_quality: secondary
-      - url: https://review.firstround.com/so-you-want-to-hire-a-forward-deployed-engineer.md
+      - url: https://review.firstround.com/so-you-want-to-hire-a-forward-deployed-engineer/
         excerpt: "I think why Palantir was so successful with their FDEs in the early days is that they had to pass the same interview loops and facets as software engineers."
-        occurrence: 1
         source_type: blog
         source_quality: secondary
   - id: claim_role_fde_ironclad_present_problem
-    text: "First Round Review (2026-02-24, secondary) quotes Ironclad's former head of legal engineering: the team's most effective interview tactic was asking candidates to present a problem from their career and teach the interviewers how they used technology to solve it."
+    text: "First Round Review's article So You Want to Hire a Forward Deployed Engineer (2026-02-24, secondary) quotes Ironclad's former head of legal engineering: the team's most effective interview tactic was asking candidates to present a problem from their career and teach the interviewers how they used technology to solve it."
     family: fde behavioral
     chapters: [interview-loops/11-deep-dive-and-behavioral]
     evidence:
-      - url: https://review.firstround.com/so-you-want-to-hire-a-forward-deployed-engineer.md
+      - url: https://review.firstround.com/so-you-want-to-hire-a-forward-deployed-engineer/
         excerpt: "former Head of Legal Engineering at Ironclad"
         occurrence: 1
         source_type: blog
         source_quality: secondary
-      - url: https://review.firstround.com/so-you-want-to-hire-a-forward-deployed-engineer.md
+      - url: https://review.firstround.com/so-you-want-to-hire-a-forward-deployed-engineer/
         excerpt: "Our most effective interview tactic was to ask folks to present a problem from their career and teach us how they used technology to solve it"
+        source_type: blog
+        source_quality: secondary
+      - url: https://review.firstround.com/so-you-want-to-hire-a-forward-deployed-engineer/
+        excerpt: "February 24, 2026"
+        source_type: blog
+        source_quality: secondary
+      - url: https://review.firstround.com/so-you-want-to-hire-a-forward-deployed-engineer/
+        excerpt: "So You Want to Hire a Forward Deployed Engineer"
         occurrence: 1
         source_type: blog
         source_quality: secondary
@@ -4430,7 +4459,7 @@ claims:
         source_type: policy
         source_quality: official
   - id: claim_role_sierra_system_design_screen
-    text: "In a 2026-04-22 post, Sierra says it replaced its coding phone screen with a system design interview, because the harder and more relevant problem is getting software into production in a scalable way."
+    text: "In a 2026-04-22 post on redesigning its engineering interview process, Sierra says it replaced its coding phone screen with a system design interview, because the harder and more relevant problem is getting software into production in a scalable way."
     family: design-eval-debug
     chapters: [interview-loops/07-llm-system-design-round]
     evidence:
@@ -4442,6 +4471,11 @@ claims:
       - url: https://sierra.ai/blog/the-ai-native-interview
         excerpt: "So we replaced the phone screen with a system design interview to better reflect that."
         occurrence: 1
+        source_type: blog
+        source_quality: official
+      - url: https://sierra.ai/blog/the-ai-native-interview
+        excerpt: "We’ve redesigned our engineering interview process from the ground up"
+        occurrence: 5
         source_type: blog
         source_quality: official
   - id: claim_role_sierra_debugging_pilot
@@ -4729,6 +4763,48 @@ claims:
   # (review_2026-12-07/reviews/currency.md; staging/cur_report.md) -----------------------------
 
   # --- EU: Commission guidelines on prohibited practices ----------------------------------------
+  - id: claim_cur_mtbench_judge_agreement_and_self_enhancement
+    text: "The MT-Bench paper (Zheng et al., NeurIPS 2023 Datasets and Benchmarks; arXiv 2306.05685) reports that in its setup S2 (without ties) GPT-4's agreement with human experts reached 85%, higher than the agreement among humans (81%). It names self-enhancement bias, the effect that LLM judges may favor answers they generated themselves; it saw some judges favour themselves but also favour other models, and says that with limited data and small differences it cannot determine whether the models exhibit the bias."
+    family: eval-design judge
+    chapters: [interview-loops/08-eval-design-round, interview-loops/09-debug-the-llm-app-round]
+    evidence:
+      - url: https://arxiv.org/html/2306.05685
+        excerpt: "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena"
+        occurrence: 1
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/html/2306.05685
+        excerpt: "The agreement under setup S2 (w/o tie) between GPT-4 and humans reaches 85%, which is even higher than the agreement among humans (81%)."
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/html/2306.05685
+        excerpt: "to describe the effect that LLM judges may favor the answers generated by themselves."
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/html/2306.05685
+        excerpt: "Due to limited data and small differences, our study cannot determine whether the models exhibit a self-enhancement bias."
+        source_type: paper
+        source_quality: primary
+  - id: claim_cur_judge_self_preference_measured
+    text: "Panickssery et al. (2024), LLM Evaluators Recognize and Favor Their Own Generations, define self-preference as an LLM evaluator scoring its own outputs higher than others' while human annotators consider them of equal quality, and report, by fine-tuning LLMs, a linear correlation between self-recognition capability and the strength of self-preference bias."
+    family: eval-design judge
+    chapters: [interview-loops/08-eval-design-round, interview-loops/09-debug-the-llm-app-round]
+    evidence:
+      - url: https://arxiv.org/abs/2404.13076
+        excerpt: "LLM Evaluators Recognize and Favor Their Own Generations"
+        occurrence: 1
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2404.13076
+        excerpt: "One such bias is self-preference, where an LLM evaluator scores its own outputs higher than others&#39; while human annotators consider them of equal quality."
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
+      - url: https://arxiv.org/abs/2404.13076
+        excerpt: "we discover a linear correlation between self-recognition capability and the strength of self-preference bias"
+        occurrence: 3
+        source_type: paper
+        source_quality: primary
   - id: claim_cur_eu_guidelines_workplace_candidates
     text: "The European Commission's Guidelines on prohibited AI practices under the AI Act (Communication C(2025) 5052 final, Brussels, 29.7.2025), paragraph (254), say the notion of 'workplace' in Article 5(1)(f) should also be understood to apply to candidates during the selection and hiring process, since there is an imbalance of powers and the intrusive nature of emotion recognition may already apply at the recruitment stage; among the paragraph's examples is that using emotion recognition AI systems during the recruitment process is prohibited. The Guidelines say they are non-binding and that any authoritative interpretation of the AI Act may ultimately only be given by the Court of Justice of the European Union; the Commission's library page for them says the same."
     family: law ai-interviewer

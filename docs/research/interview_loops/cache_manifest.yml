@@ -1952,3 +1952,44 @@ entries:
   extraction_status: ok
   http_etag: '"CM+CnuegupYDEAE="'
   http_last_modified: Mon, 24 Aug 2026 21:55:54 GMT
+- cache_id: cache_2a5a5806aa97542e
+  source_url: https://customer-operations.zendesk.com/hc/en-us/articles/40486716461079-Karat-NextGen-Interview-Candidate-Prep-Guide-FAQ
+  fetched_at: 2026-12-07
+  record_type: capture
+  content_type: text/html
+  bytes: 35146
+  sha256: 2a5a5806aa97542ec5079159b6219031b1808c7529fe193154d9c6eadb568df2
+  raw_path: blobs/sha256/2a5a5806aa97542ec5079159b6219031b1808c7529fe193154d9c6eadb568df2
+  text_path: text/sha256/2a5a5806aa97542ec5079159b6219031b1808c7529fe193154d9c6eadb568df2.txt
+  metadata_path: metadata/sha256/2a5a5806aa97542ec5079159b6219031b1808c7529fe193154d9c6eadb568df2.json
+  restricted: false
+  rights_status: private_use
+  extraction_status: ok
+- cache_id: cache_f273a798743926a4
+  source_url: https://review.firstround.com/so-you-want-to-hire-a-forward-deployed-engineer/
+  fetched_at: 2026-12-07
+  record_type: capture
+  content_type: text/html
+  bytes: 161198
+  sha256: f273a798743926a40119024c36bfbb698225fe71e7a4ec158ee8adbac60e00ad
+  raw_path: blobs/sha256/f273a798743926a40119024c36bfbb698225fe71e7a4ec158ee8adbac60e00ad
+  text_path: text/sha256/f273a798743926a40119024c36bfbb698225fe71e7a4ec158ee8adbac60e00ad.txt
+  metadata_path: metadata/sha256/f273a798743926a40119024c36bfbb698225fe71e7a4ec158ee8adbac60e00ad.json
+  restricted: false
+  rights_status: private_use
+  extraction_status: ok
+- cache_id: cache_317b25533e4b05fe
+  source_url: https://arxiv.org/abs/2404.13076
+  fetched_at: 2026-12-07
+  record_type: capture
+  content_type: text/html
+  bytes: 40280
+  sha256: 317b25533e4b05fe16f9fc1d2fbae68894da1c1fcca083a2dedc56a7517f7c5d
+  raw_path: blobs/sha256/317b25533e4b05fe16f9fc1d2fbae68894da1c1fcca083a2dedc56a7517f7c5d
+  text_path: text/sha256/317b25533e4b05fe16f9fc1d2fbae68894da1c1fcca083a2dedc56a7517f7c5d.txt
+  metadata_path: metadata/sha256/317b25533e4b05fe16f9fc1d2fbae68894da1c1fcca083a2dedc56a7517f7c5d.json
+  restricted: false
+  rights_status: private_use
+  extraction_status: ok
+  published_online: 2024-04-15
+  http_last_modified: Mon, 24 Aug 2026 20:46:47 GMT
