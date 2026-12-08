@@ -3,13 +3,15 @@ title: "The eval-design round: define success before you choose a metric"
 slug: eval-design-round
 part: 5
 chapter: 8
-description: "Asked how you would evaluate an AI feature, you are graded on whether your plan could change a decision. Define success with the people who use the output, build a small labelled set before you choose a metric, check any model judge against people before you trust it, and carry the same set from offline tests to production monitoring. This chapter is the guide's own synthesis of what a strong answer covers."
+description: "Asked how you would evaluate an AI feature, you are graded on whether your plan could change a decision. Define success with the people who use the output, build a small labelled set before you choose a metric, check any model judge against people before you trust it, and carry the same definition of success and the validated judge from offline tests to sampled production traffic, feeding what production finds back into the set. This chapter is the guide's own synthesis of what a strong answer covers."
 freshness: literature-survey
 volatility: feature-surface
 last_verified: 2026-12-07
 tags: [interview-loops, evaluation, llm-as-judge, interview-craft]
 sources:
   - { tier: T1, url: "https://sierra.ai/blog/the-ai-native-interview", label: "Sierra — The AI-native interview (2026-04-22)" }
+  - { tier: T1, url: "https://arxiv.org/html/2306.05685", label: "Zheng et al. — Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena (NeurIPS 2023)" }
+  - { tier: T1, url: "https://arxiv.org/abs/2404.13076", label: "Panickssery et al. — LLM Evaluators Recognize and Favor Their Own Generations (2024)" }
 draft: true
 mode: tutorial
 target: transfer
@@ -31,6 +33,7 @@ provenance:
   audit_history:
     - { date: 2026-12-07, type: authored, file: src/content/interview-loops/08-eval-design-round.mdx }
     - { date: 2026-12-07, type: revised, file: src/content/interview-loops/08-eval-design-round.mdx, note: "Wave 2 review fixes" }
+    - { date: 2026-12-07, type: revised, file: src/content/interview-loops/08-eval-design-round.mdx, note: "Wave 2 adversarial review fixes" }
   citation_backstop: manual
 los:
   - id: LOOP-8.1
@@ -113,11 +116,17 @@ Whatever the shape, the answer takes three moves before any metric is named.
    labelling a sample so you know how far they agree. Small is fine to start: a few dozen to a few
    hundred items you have read beat thousands you have not. The set is the specification; where
    labellers disagree, success has not been defined yet.
-3. **Decide what would change the decision.** Before running anything, state the rule: what
-   ships, what blocks, and how large a difference you need to believe at this set's size. That is
-   an interval on the difference, not a point
-   ([Evaluation Ch 3](/ai-engineering/chapters/evaluation/confidence-statistical-rigor/)). If no
-   result would change what the team does, the evaluation is decoration.
+3. **Decide what would change the decision.** Before running anything, state the rule. Score the
+   new version and the current one on the same items, take the difference as new minus current,
+   and agree now on the largest loss you will tolerate, say two points. Then read the paired
+   interval on that difference, not its point estimate
+   ([Evaluation Ch 3](/ai-engineering/chapters/evaluation/confidence-statistical-rigor/)). If the
+   whole interval lies below minus two points, the change has shown a regression: block it. If
+   its lower end lies above minus two points, it has shown that any loss is within what you
+   agreed: it may ship. Anything else is inconclusive: hold the change or label more items. On a
+   small set the interval is wide and often lands there, which says the set is too small for the
+   decision, not that the change is safe. If no result would change what the team does, the
+   evaluation is decoration.
 
 Only then choose a metric for each property: a code check where correctness is checkable (the
 command exists, the field matches), a comparison with a reference where a good reference exists,
@@ -128,8 +137,10 @@ As an illustration of how the opening sounds: *"Before I pick a metric: who uses
 goes wrong for them when it's wrong? I'd guess an invented command is worst, then a confident
 answer where it should have said it doesn't know. I'd start with about a hundred real questions
 from the support channel, stratified by tool and difficulty, labelled by two engineers who own
-those tools, and I'd agree now that we ship only if invented commands stay at zero and correct
-answers don't drop on a paired comparison."*
+those tools, and I'd agree the rule now: we ship only if no invented command turns up and the
+paired interval on correct answers rules out a loss of more than two points. Zero invented
+commands in a hundred is still consistent with a rate near three in a hundred, so I'd also check
+every live answer's commands against the tools' own lists."*
 
 Measuring before you trust is the habit
 [Chapter 3](/ai-engineering/chapters/interview-loops/agentic-coding-round/) asks you to show with
@@ -147,13 +158,18 @@ shows the biases; in the round, you need the protocol in a few sentences.
   labelled set and measure how often it agrees with the labels, property by property, with a
   chance-corrected measure where one label dominates. First measure the two labellers against
   each other on the same items. That number is the reference to read the judge's against, not a
-  ceiling on it: it says how settled the labels are. A judge at 70% agreement when people agree
-  at 72% points at the rubric, not the judge: when people disagree that often, the labels are not
-  yet a definition of right. A judge at 70% when people agree at 95% is not ready.
-- **Bias checks.** For pairwise comparisons, judge both orders and keep only verdicts that
-  survive the swap; check whether longer answers win for being longer; do not let a model grade
-  its own outputs, because a judge scores its own outputs above others' that people rate as
-  equal.
+  ceiling on it (in one setup of a published study, a model judge agreed with people more often
+  than people agreed with each other, 85% against 81%): it says how settled the labels are. When
+  people agree only 72% of the time, the labels are not yet a definition of right, so fix the
+  rubric and re-label before you judge the judge. Raw agreement also hides where a judge errs:
+  where most items pass, a judge that passes everything can agree with each labeller about as
+  often as they agree with each other, and still miss every failure. Check it label by label. A
+  judge at 70% when people agree at 95% is not ready.
+- **Bias checks.** For pairwise comparisons, judge both orders, count a verdict that flips with
+  the order as a tie, and report how often it flips; check whether longer answers win for being
+  longer. A judge may favour answers it wrote itself: one study measured this self-preference in
+  some models, though an earlier one could not confirm it with its own data. Use a judge that is
+  not the model under test, which removes the question.
 - **A rubric that can be checked.** One property per question, a yes-or-no answer or levels with
   anchors (what a 1 and a 3 look like), and the judge's reason before its score. "Rate
   helpfulness from one to five" measures the judge's taste.
@@ -193,22 +209,28 @@ evaluation as a process that keeps running.
 
 - **Offline: the regression suite.** The labelled set becomes a suite that runs on every change
   to the prompt, the model, the index or the tools, with the decision rule from the first move as
-  its gate: block when the drop is larger than the interval. Keep the tasks the system already
-  does apart from the tasks it is learning to do, so a gain on one cannot hide a loss on the other
-  ([Evaluation Ch 10](/ai-engineering/chapters/evaluation/agentic-task-eval/)).
+  its gate: block when the interval on the change shows a loss larger than the one you agreed to
+  tolerate, pass when it rules out such a loss, and hold anything between. Keep the tasks the
+  system already does apart from the tasks it is learning to do, so a gain on one cannot hide a
+  loss on the other ([Evaluation Ch 10](/ai-engineering/chapters/evaluation/agentic-task-eval/)).
 - **Online: sample, stratify, score.** You cannot label all production traffic. Sample a share,
   score it with the validated judge or with people, oversample the segments that matter most or
-  fail most, and report with error bars
+  fail most, and report with error bars: each segment on its own, and an overall figure only with
+  each segment weighted back to its share of traffic, since an oversampled segment would
+  otherwise pull it toward that segment's score
   ([Production AI Systems Ch 6](/ai-engineering/chapters/production-ai-systems/evaluating-in-production/)).
   When a change matters, compare versions on live traffic, side by side or in shadow, not offline
   only.
 - **Cheap signals are proxies.** Abstention rate, hand-offs to people, edits, retries and
   complaints cost nothing to collect. Watch them, and check them against the labelled measure
   before you treat any of them as quality.
-- **Monitoring.** Alert on sampled quality, on the mix of inputs drifting away from what the
-  suite covers, and on cost and latency per request
+- **Monitoring.** Alert on sampled quality, with the false-alarm rate set for a month of daily
+  checks rather than for one day's; on the mix of inputs drifting away from what the suite
+  covers; and on cost and latency per request
   ([Evaluation Ch 11](/ai-engineering/chapters/evaluation/production-eval-monitoring/)).
-- **Close the loop.** Every production failure you find becomes a labelled case in the suite.
+- **Close the loop.** Every production failure you find becomes a labelled case in the suite:
+  one per kind of failure, not one per report, kept as must-pass cases beside the sampled set,
+  so fifty reports of one incident cannot outweigh the rest when you estimate a change.
 
 Say the last line in the round. It shows that the evaluation keeps learning from production
 instead of grading a frozen snapshot, and it is the bridge to the next chapter: the suite that
@@ -241,15 +263,26 @@ plan after launch.
   policy owner's ruling, stratified: clear approvals, clear denials, edge cases (partial refunds,
   late requests), requests missing information, and angry or manipulative messages. Two people
   label a fifty-item sample to measure how far they agree.
-- **Measures.** Decision match and field accuracy by code against the labels, with no judge. A
-  judge for tone only, checked against agents' ratings on a hundred items, with both orders judged
-  if it compares two drafts. Acceptance and edit rates come from production.
-- **Decision rule, agreed before the run.** A change ships only if decision accuracy shows no drop
-  on a paired comparison beyond a margin set in advance, forbidden promises stay at zero on the
-  edge-case stratum, and the agents' acceptance rate does not fall.
-- **After launch.** Sample drafts daily; the policy owner labels a weekly sample for decisions;
-  watch acceptance and edit rates by request type; alert when a new kind of request appears (a new
-  product line); add every bad draft an agent catches to the suite.
+- **Measures.** The assistant returns its decision, amount and dates as fields beside the draft,
+  so decision match and field accuracy are checked by code against the labels, with no judge. A
+  judge for tone, checked against agents' ratings on a hundred items, with both orders judged if
+  it compares two drafts. Acceptance and edit rates come from production.
+- **Forbidden promises, on every draft in every stratum.** The policy owner lists what a draft
+  may never commit to (a refund outside policy, a credit, a promised date). A judge screens each draft
+  against the list, after its misses are counted on drafts the policy owner has labelled, and
+  the policy owner reads every draft it flags. None found in two hundred drafts is still
+  consistent with a rate near one and a half in a hundred, so the checks continue after launch.
+- **Decision rule, agreed before the run.** Take the difference as new minus current, with a
+  tolerated loss set now. Offline, a change goes to a trial only if no forbidden promise is found
+  and the paired interval on decision accuracy rules out a loss larger than the tolerated one; an
+  interval that shows such a loss blocks the change, and anything between holds it for more
+  items. In the trial, some agents get the new drafts and the rest keep the current ones, and the
+  change reaches everyone only if the interval on the acceptance rate (drafts sent without edits)
+  passes the same test against its own tolerated loss.
+- **After launch.** Sample drafts daily; the policy owner labels a weekly sample for decisions and
+  forbidden promises; watch acceptance and edit rates by request type; alert when a new kind of
+  request appears (a new product line); add each new kind of bad draft an agent catches to the
+  suite, with the customer's details removed.
 
 </details>
 </Practice>
@@ -263,20 +296,23 @@ plan after launch.
   people where the stakes are high, sampling where the traffic is large.
 - **Evaluation Rigor** — this chapter's weighted dimension: success is defined before any metric,
   the labelled set comes before the judge, the judge is checked against people, and a decision
-  rule with an interval is stated before anything runs.
+  rule (an interval, a tolerated loss, and what an inconclusive result does) is stated before
+  anything runs.
 - **Communication** — you narrate the plan as a sequence the interviewer can follow, and say what
   result would change the decision.
 
 ### Industry variation
 
-- **Startups** — the founders or the first users label the first set in an afternoon; one
-  decision rule and a suite that runs on every change are worth more than a dashboard.
+- **Startups** — with little traffic and no labelling budget, the founders or the first users can
+  label the first set themselves; one decision rule and a suite that runs on every change are
+  worth more than a dashboard.
 - **Enterprise and regulated** — the decision rule and the results are records someone may audit,
   human review of a sample may be a requirement, and the labelling guidelines are a document with
   an owner.
 - **Big tech and consumer scale** — online experiments and reporting by segment matter, because a
-  small regression across a large audience reaches many people; judges carry most of the volume,
-  so their agreement with people is monitored like any other service.
+  small regression across a large audience reaches many people; where traffic outgrows what
+  people can label, judges carry most of the volume, and their agreement with people is
+  monitored like any other service.
 - **Frontier labs** — evaluation is part of the research: held-out sets kept newer than the
   model, capability suites kept apart from regression suites, and judges re-checked whenever the
   judge model changes.

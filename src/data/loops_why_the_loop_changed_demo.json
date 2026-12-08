@@ -13,7 +13,7 @@
       ],
       "correct": "Unaided reasoning: whether you can write and check code yourself",
       "explanation": "The rule forbids an assistant and the task is small and full of edge cases, so the only source of the code and of its checks is you. That is the measurement, and the ban protects it. Talking through the edge cases is how the interviewer reads your reasoning, not a separate test of design or values.",
-      "principle": "A ban on assistants marks a round that measures what you can do unaided."
+      "principle": "A round built to measure unaided work bans assistants; a ban alone does not tell you that is what it measures."
     },
     {
       "id": "repo-agent-expected",
@@ -39,18 +39,18 @@
       ],
       "correct": "Design judgment: scope, failure modes, cost and how you would evaluate it",
       "explanation": "No code is asked for, and the three questions are what to build, what breaks and how you would know. That is design judgment. Communication matters in every round; here it is how the judgment reaches the interviewer, not the thing measured, and pausing to think is part of the work.",
-      "principle": "A round with no code and an open question measures design judgment."
+      "principle": "A round that asks you to turn a new need into a system, and to say what breaks, measures design judgment."
     },
     {
       "id": "take-home-then-review",
       "prompt": "A take-home you may build with any tools, then a 60-minute live round where the interviewer asks you to change one component of it without an assistant and to explain one of your design choices.",
       "candidates": [
-        "Ownership: whether you understand and can extend what you submitted",
+        "Judgment about your own work: can you explain and extend it",
         "Prompting: whether the prompts you used on the take-home were well written",
         "Speed: how quickly you finished the take-home compared with others",
         "Unaided coding: whether you can write a change without any assistant"
       ],
-      "correct": "Ownership: whether you understand and can extend what you submitted",
+      "correct": "Judgment about your own work: can you explain and extend it",
       "explanation": "The live round is about your own artifact: change it, explain it. Its rule, no assistant, protects that measurement, because an assistant could make the change without you understanding the code. You do write the change unaided, but it is a change to what you submitted, so what it reads is whether you know that work well enough to extend it. The question is about the work, not the prompts that produced it, and finishing fast says nothing about whether you can defend what you shipped.",
       "principle": "A build followed by a defense measures whether the work is yours to change."
     },
