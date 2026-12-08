@@ -15,9 +15,9 @@ sources:
   - { tier: T1, url: "https://www.anthropic.com/engineering/AI-resistant-technical-evaluations", label: "Anthropic Engineering — Designing AI-resistant technical evaluations (2026-01-21)" }
   - { tier: T1, url: "https://careers.snowflake.com/us/en/blogarticle/ai-cheat-sheet-how-and-when-to-use-ai-in-your-snowflake-interview", label: "Snowflake Careers — AI cheat sheet: how (and when) to use AI in your Snowflake interview (2026-01-20)" }
   - { tier: T1, url: "https://www.codility.com/lab/detecting-ai-use-wrong-question/", label: "Codility Lab — AI code detection: why it is the wrong hiring question (published 2026-09-11, updated 2026-12-03)" }
-  - { tier: T1, url: "https://connect.karat.com/hubfs/2025-AI-Workforce-Transformation-Highlights.pdf", label: "Karat — 2025 AI Workforce Transformation highlights (2025; accessed 2026-12-07)" }
+  - { tier: T2, url: "https://connect.karat.com/hubfs/2025-AI-Workforce-Transformation-Highlights.pdf", label: "Karat — 2025 AI Workforce Transformation highlights (2025; accessed 2026-12-07)" }
   - { tier: T1, url: "https://careers.microsoft.com/us/en/interviewtips", label: "Microsoft Careers — How we hire (accessed 2026-12-07)" }
-  - { tier: T1, url: "https://interviewing.io/blog/how-is-ai-changing-interview-processes-not-much-and-a-whole-lot", label: "interviewing.io — How is AI changing interview processes? Not much and a whole lot (2025-09-18)" }
+  - { tier: T2, url: "https://interviewing.io/blog/how-is-ai-changing-interview-processes-not-much-and-a-whole-lot", label: "interviewing.io — How is AI changing interview processes? Not much and a whole lot (2025-09-18)" }
   - { tier: T1, url: "https://blog.janestreet.com/software-engineering-interviews-are-changing-a-little/", label: "Jane Street Blog — Our software engineering interviews are changing (a little) (2026-11-02)" }
 draft: true
 mode: tutorial
@@ -40,6 +40,7 @@ provenance:
   audit_history:
     - { date: 2026-12-07, type: authored, file: src/content/interview-loops/04-the-ai-free-round.mdx }
     - { date: 2026-12-07, type: revised, file: src/content/interview-loops/04-the-ai-free-round.mdx, note: "Wave 2 review fixes" }
+    - { date: 2026-12-07, type: revised, file: src/content/interview-loops/04-the-ai-free-round.mdx, note: "Wave 2 adversarial review fixes" }
   citation_backstop: manual
 los:
   - id: LOOP-4.1
@@ -118,13 +119,19 @@ The reasons companies give for such a round include these:
 - **A signal the assisted round blurs.** When an agent writes most of the code, the design of that
   code (its structure, its names, its economy) says less about you. A short unaided round puts it
   back in view.
-- **Calibration.** The exercise is calibrated so that a strong candidate can succeed unaided, which
-  need not mean finishing every part; that makes the unaided version a fair test rather than a trap.
+- **A fair unaided test.** A company that keeps a round unaided can calibrate the exercise so that a
+  strong candidate can do well without help, which makes it a fair test rather than a trap.
+
+A stated reason tells you what the round weighs, so prepare for that. A baseline check wants
+simple, correct code at speed. A design signal wants clear structure and names, not only a passing
+answer. Responsibility for every line wants you to check your own code aloud. Where a company gives
+no reason, prepare for all three.
 
 <DatedCallout asOf="2026-07-22" source="Applied Intuition engineering blog" href="https://www.appliedintuition.com/engineering-blog/hiring-engineers-age-of-agents">
 In a July 2026 post, Applied Intuition says it kept a 45-minute technical phone screen with no AI,
-because engineers remain responsible for every line in its codebase. In interviewer ratings of its
-new onsite, where candidates build with AI
+because engineers remain responsible for every line in its codebase. Its interviewers rated their
+confidence in each hiring signal from 1 to 5; in those ratings of its new onsite, where candidates
+build with AI
 ([Chapter 5](/ai-engineering/chapters/interview-loops/take-home-and-defense/) describes it), the one
 signal that scored significantly lower was code elegance and design, which it intends to keep
 evaluating in the no-AI phone screen.
@@ -151,9 +158,9 @@ model would fail.
 
 <DatedCallout asOf="2026-01-21" source="Anthropic Engineering blog" href="https://www.anthropic.com/engineering/AI-resistant-technical-evaluations" reminder="source">
 In a January 2026 post on Anthropic's engineering blog, a lead on Anthropic's performance
-optimization team writes that a live interview question they designed in 2023 was beaten in part by
-successive Claude models, and that the team still uses it because its other live questions are not
-AI-resistant either.
+optimization team writes of a live interview question of their own design from 2023: Claude 3 Opus
+beat part 1 and Claude 3.5 Sonnet beat part 2, and the team still uses it because its other live
+questions are not AI-resistant either.
 </DatedCallout>
 
 ## Live coding without the assistant
@@ -168,18 +175,19 @@ something you do out loud.
    For the sessions problem: `[0, 100, 4000]` with a gap of 1,800 seconds should give
    `[[0, 100], [4000]]`.
 2. **Name the edge cases before the code.** Write them as a list in the editor: empty input, one
-   element, duplicates, values exactly at a boundary ("more than thirty minutes": is a gap of
-   exactly thirty a new session?), the first and the last element, and any order you assumed the
-   input has. Ask about the ones the statement leaves open. This list is the part your assistant
-   used to produce; now it is your test plan.
+   element, duplicates, values exactly at a boundary ("more than thirty minutes" means a gap of
+   exactly thirty is not a new session; say so aloud), the first and the last element, and any
+   order you assumed the input has. Ask about the ones the statement leaves open. This list is the
+   part your assistant used to produce; now it is your test plan.
 3. **Say the approach and its cost, then code.** One sentence on the idea and its time and space
    cost, then write it in small pieces. If you are unsure of the fast version, say so, write the
    simple one, and improve it with the time left.
 4. **Think aloud about intent, not keystrokes.** "This branch closes the current session" helps the
    interviewer follow you; "now I type a for loop" does not.
-5. **Test by hand.** The round may not let you run the code, and even when it does, a trace is
-   faster than debugging a crash. Walk the code through your examples, writing down each
-   variable's value as it changes, then walk the edge list. Do this before you say "done".
+5. **Test by hand.** The round may not let you run the code, and even when it does, a trace checks
+   the cases you chose and catches wrong output that does not crash. Walk the code through your
+   examples, writing down each variable's value as it changes, then walk the edge list. Do this
+   before you say "done".
 
 A trace for the sessions loop on `[0, 100, 4000]` looks like this, written as you go:
 
@@ -190,8 +198,8 @@ A trace for the sessions loop on `[0, 100, 4000]` looks like this, written as yo
 | 4000 | 3900 | close, start new | `[4000]` | `[[0, 100]]` |
 | end | | close last? | | must be `[[0, 100], [4000]]` |
 
-The last row is where this loop can go wrong without any of your examples failing at a glance,
-and the trace is what finds it.
+The last row is where this loop goes wrong, and you see it only if you compare the whole output
+with the expected one, not just the sessions it produced. The trace makes that comparison.
 
 Read the round's rules for what "AI-free" covers: some rounds also exclude coding assistants such
 as completion, and some allow language documentation. If the instructions do not say, ask
@@ -210,17 +218,18 @@ Some unaided rounds are not live at all: a timed online assessment gives you a c
 and no interviewer. The method above still holds, but three things change, because no one is
 there to answer a question or hear you think.
 
-- **Read the instructions page before you start the timer.** In a timed assessment with no
-  interviewer, the platform's instructions page is the rule. If it is silent, follow the stricter
+- **Read the written instructions before you start the timer.** In a timed assessment with no
+  interviewer, the written instructions are the rule: the employer's invitation or assignment, and
+  the platform's instructions page. If they conflict, or both are silent, follow the stricter
   reading, and tell the recruiter in writing what you assumed, before the deadline if you can. Find
-  two things on it before the clock runs: whether AI is allowed, and whether documentation is
+  two things in them before the clock runs: whether AI is allowed, and whether documentation is
   ([Chapter 0](/ai-engineering/chapters/interview-loops/why-the-loop-changed/) quotes one
-  platform's account of that page).
+  platform's account of its instructions page).
 - **Write the edge cases where a reader will see them.** Thinking aloud has no listener, and a
   question about the statement has no one to answer it. Put your edge-case list, and the reading
-  you chose for anything the statement leaves open, in a comment at the top of the solution: "a
-  gap of exactly 1,800 seconds stays in the same session". Whoever reads the code later sees the
-  reasoning a listener would have heard.
+  you chose for anything the statement leaves open, in a comment at the top of the solution: "the
+  statement does not say the timestamps are sorted, so the solution sorts them first". Whoever
+  reads the code later sees the reasoning a listener would have heard.
 - **Test the boundaries yourself.** The examples you are shown may not be all the tests your
   submission is scored on. Before you submit, run your own cases from the edge list (empty, one
   element, exactly at a boundary, the largest input the statement allows), and trace any you
@@ -230,7 +239,7 @@ there to answer a question or hear you think.
 In a Codility Lab article (published 2026-09-11, last updated 2026-12-03), Codility's head of
 product marketing writes that with AI off an assessment asks whether the candidate has the
 unassisted skill the role needs, and with AI on it asks whether they can direct the tool well,
-chosen per task.
+and that the employer chooses on or off for each task.
 </DatedCallout>
 
 <DatedCallout asOf="2026-12-07" accessed source="Karat" href="https://connect.karat.com/hubfs/2025-AI-Workforce-Transformation-Highlights.pdf" reminder="source">
@@ -256,8 +265,9 @@ Here the method is a trace and a hypothesis, said aloud.
   ([Working with AI, Chapter 5](/ai-engineering/chapters/working-with-ai/reading-ai-code/), on
   reading against the spec).
 - **Name the invariant of each loop.** What must be true at the top of every iteration? Check
-  that the first iteration establishes it, that each one keeps it, and what it gives you when the
-  loop ends. Off-by-one errors and lost final elements show up here.
+  that it holds before the first iteration (including when the loop never runs), that each
+  iteration keeps it, and what it gives you when the loop ends. Off-by-one errors and lost final
+  elements show up here.
 - **Debug by hypothesis.** Reproduce the failure with the smallest input you can, say what you
   think is wrong and what you would expect to see if you are right, then check that one thing. Move
   along the data's path, from where the input enters to where the output first goes wrong, rather
@@ -323,8 +333,8 @@ the bug, and name the edge cases that would have caught it.
 def sessions(timestamps, gap=1800):
     result = []
     current = []
-    for i, t in enumerate(timestamps):
-        if current and t - timestamps[i - 1] > gap:
+    for t in timestamps:
+        if current and t - current[-1] > gap:
             result.append(current)
             current = []
         current.append(t)
@@ -370,13 +380,13 @@ def sessions(timestamps, gap=1800):
 ### Industry variation
 
 - **Startups** — a short unaided screen may stay as the baseline check even where the onsite
-  allows AI or is built around it. Startups vary most here, so ask which you will get.
+  allows AI or is built around it; ask which rounds are unaided.
 - **Enterprise and regulated** — AI may be off by default in every live round unless the recruiter
-  announces otherwise, and a coding round may be held in person.
+  announces otherwise, and a coding round may be held in person; ask about both before the day.
 - **Big tech** — algorithmic and data-structure questions can remain in the unaided rounds, though
   the kind of question asked may shift.
-- **Frontier labs and trading firms** — most rounds may stay traditional while new AI-allowed rounds
-  are trialled with some candidates.
+- **Trading firms and frontier labs** — new AI-allowed rounds may be trialled with some candidates
+  or within one team while most rounds stay unaided; ask whether your loop includes one.
 
 <DatedCallout asOf="2025-09-18" source="interviewing.io blog" href="https://interviewing.io/blog/how-is-ai-changing-interview-processes-not-much-and-a-whole-lot" reminder="source">
 In a September 2025 post, interviewing.io reports a survey of its roster of interviewers and some

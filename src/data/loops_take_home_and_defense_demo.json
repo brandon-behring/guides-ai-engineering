@@ -6,13 +6,13 @@
       "id": "last-thirty-minutes",
       "prompt": "Thirty minutes remain on a three-hour, AI-allowed take-home. The core works and its tests pass. What do you spend the time on?",
       "candidates": [
-        "Write the decisions log, the disclosure note and a short map in the README",
+        "Finish your decisions log; add the disclosure note and a README map",
         "Have the agent add one more feature so the submission stands out from others",
         "Have the agent generate more tests so that the coverage number goes up",
         "Have the agent polish the README prose so that the submission reads well"
       ],
-      "correct": "Write the decisions log, the disclosure note and a short map in the README",
-      "explanation": "The submission is the agenda for a later conversation, and these three documents are what make that conversation go well: the log answers \"why\", the note answers \"how did you use AI\", and the map answers \"where does a change go\". Another feature is more code to defend; tests you have not read are questions you cannot answer; polished prose you did not write can describe choices you do not remember making.",
+      "correct": "Finish your decisions log; add the disclosure note and a README map",
+      "explanation": "The submission is the agenda for a later conversation. The decisions log you kept while you worked only needs finishing; the disclosure note and the map are written now. Together they make that conversation go well: the log answers \"why\", the note answers \"how did you use AI\", and the map answers \"where does a change go\". Another feature is more code to defend; tests you have not read are questions you cannot answer; polished prose you did not write can describe choices you do not remember making.",
       "principle": "Spend the last of the build on what the defense will need, not on more to defend."
     },
     {
@@ -30,7 +30,7 @@
     },
     {
       "id": "unchecked-retry",
-      "prompt": "The reviewer asks why the fetch client retries three times with backoff. The agent wrote it, and you accepted it without reading it closely. What do you say?",
+      "prompt": "The reviewer asks why the fetch client waits as it does between its three retries. The agent wrote that part, and you checked the retry count but never the backoff values. What do you say?",
       "candidates": [
         "Say you did not check it, then read it now and reason about it aloud",
         "Explain that the agent chose it and that it is a common default",
@@ -59,9 +59,9 @@
       "prompt": "The reviewer feeds your submission a file with a duplicated header row, and the import breaks. What is your response?",
       "candidates": [
         "Agree, say why your tests missed it, and name the test that would catch it",
-        "Point out that the task statement never mentioned duplicated header rows",
+        "Point out that the task statement never once mentioned duplicated header rows",
         "Fix it at once without comment, so that no time in the round is wasted",
-        "Explain that the agent wrote the parser and that you had not reached it"
+        "Explain that the agent wrote the parser and that you had not yet reached it"
       ],
       "correct": "Agree, say why your tests missed it, and name the test that would catch it",
       "explanation": "A bug found in the round is a chance to show how you reason about testing: why the case slipped past your tests, and what test closes the gap. Arguing about the statement defends you rather than the work; a silent fix hides the reasoning the reviewer wants to see; blaming the agent disowns code you chose to submit.",
@@ -73,7 +73,7 @@
       "candidates": [
         "Name the weakest part you left, why you left it, and how you would fix it",
         "Say that it is ready for production, since all of the tests are passing",
-        "List every improvement you can think of, in the order they occur to you",
+        "List every improvement you can think of, in the order that they occur to you",
         "Say it depends on requirements that the take-home did not give you"
       ],
       "correct": "Name the weakest part you left, why you left it, and how you would fix it",

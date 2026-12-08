@@ -18,7 +18,7 @@ sources:
   - { tier: T1, url: "https://sierra.ai/blog/the-ai-native-interview", label: "Sierra — The AI-native interview (2026-04-22)" }
   - { tier: T1, url: "https://www.appliedintuition.com/engineering-blog/hiring-engineers-age-of-agents", label: "Applied Intuition — Hiring engineers for the age of agents (2026-07-22)" }
   - { tier: T1, url: "https://tolans.com/relay/how-we-hire-engineers-when-ai-writes-our-code", label: "Tolans.com — How we hire engineers when AI writes our code (2026-02-25)" }
-  - { tier: T1, url: "https://interviewing.io/blog/how-is-ai-changing-interview-processes-not-much-and-a-whole-lot", label: "interviewing.io — How is AI changing interview processes? Not much and a whole lot (2025-09-18)" }
+  - { tier: T2, url: "https://interviewing.io/blog/how-is-ai-changing-interview-processes-not-much-and-a-whole-lot", label: "interviewing.io — How is AI changing interview processes? Not much and a whole lot (2025-09-18)" }
   - { tier: T1, url: "https://mercury.com/jobs/ai-usage-guidelines", label: "Mercury — Guidelines for AI use in Mercury interviews (accessed 2026-12-07)" }
 draft: true
 mode: tutorial
@@ -41,6 +41,7 @@ provenance:
   audit_history:
     - { date: 2026-12-07, type: authored, file: src/content/interview-loops/05-take-home-and-defense.mdx }
     - { date: 2026-12-07, type: revised, file: src/content/interview-loops/05-take-home-and-defense.mdx, note: "Wave 2 review fixes" }
+    - { date: 2026-12-07, type: revised, file: src/content/interview-loops/05-take-home-and-defense.mdx, note: "Wave 2 adversarial review fixes" }
   citation_backstop: manual
 los:
   - id: LOOP-5.1
@@ -110,7 +111,8 @@ built this way, what you checked and what you would change. The take-home become
 that conversation.
 
 Others go the other way. A take-home designed one year can be solved outright by a model released
-the next, so some teams forbid AI on the take-home, redesign it or drop it. Which kind of take-home you have been sent is a rule to read for that take-home, and
+the next. Some teams have redesigned the take-home or dropped it, and some companies forbid AI on
+take-homes altogether. Which rule applies is something to read for the take-home you were sent, and
 it can differ by team within one company
 ([Chapter 2](/ai-engineering/chapters/interview-loops/rules-of-the-round/)).
 
@@ -126,8 +128,8 @@ the conversation:
   work.
 
 Where a defense round follows, each of these is something you can be asked about, and some rounds
-also score the artifacts themselves: the README, the documentation, the quality of the code and,
-time permitting, its tests.
+also score the artifacts themselves: the README, the documentation, the quality of the code and
+its tests.
 
 <DatedCallout asOf="2026-05-13" source="Datadog Careers, AI guidelines" href="https://careers.datadoghq.com/candidate-experience/interviewing-at-datadog-ai-guidelines/">
 Datadog's candidate AI guidelines list take-home assignments under where AI support may be used,
@@ -145,8 +147,9 @@ discussed in depth.
 In a January 2026 post, a lead on Anthropic's performance optimization team writes that the
 team's take-home, used since early 2024, allows AI as an explicit exception to Anthropic's general
 guidance, which asks for take-homes without AI unless indicated otherwise. The window went from 4
-hours to 2, and under its constraints Anthropic could no longer distinguish its top candidates'
-output from its most capable model's. The post describes one team's take-home.
+hours to 2. The author also writes that, under the take-home's constraints, the team no longer had
+a way to tell its top candidates' output from Anthropic's most capable model's. The post describes
+one team's take-home.
 </DatedCallout>
 
 <DatedCallout asOf="2026-03-30" source="Elicit blog" href="https://elicit.com/blog/engineering-interviews-in-the-era-of-agents" reminder="source">
@@ -168,10 +171,12 @@ end. One entry per decision that shaped the result:
 ## Decisions
 
 - Prices are versioned per supplier file, not overwritten. Considered: overwrite in place
-  (simpler). Chose versions because the task asks for "the latest price" and a bad file must not
-  destroy the previous one. Would change if storage were the constraint. I wrote this part.
+  (simpler). Chose versions because a bad file must not destroy the previous prices, and the
+  service must keep serving the latest good one. Would change if storage were the constraint. I
+  wrote this part.
 - Retries: three attempts with backoff on the HTTP fetch, in fetch/client.py. The agent wrote it;
-  I checked it against a fake server that fails twice. Not configurable yet; see "Next".
+  I checked the retry count against a fake server that fails twice, not the backoff values. Not
+  configurable yet; see "Next".
 ```
 
 Five to ten entries for a three-hour task is plenty. The log is your script for the walk-through,
@@ -276,7 +281,7 @@ engineers covering what was built, the decisions made and what the candidate wou
 </DatedCallout>
 
 <DatedCallout asOf="2026-02-25" source="Tolans.com" href="https://tolans.com/relay/how-we-hire-engineers-when-ai-writes-our-code">
-A February 2026 post on Tolan's site describes an onsite morning in San Francisco where candidates
+A February 2026 post on Tolans.com describes an onsite morning in San Francisco where candidates
 are encouraged to use AI on a small problem, followed by a 20–30 minute conversation about what
 they created: what they would improve with more time, and what they would change before sending it
 for review and before shipping it.
@@ -314,17 +319,19 @@ assistant: "Reject any file in which a product's price moves more than 50% from 
   the latest good price. Two decisions shaped it: prices are versioned rather than overwritten, and
   a file is validated whole before anything is written. The agent wrote the parser and the HTTP
   layer; I wrote versioning and validation, and I checked the parser with a property test that
-  caught a quoted-comma bug. What's weak: no limit on file size, and retries are hard-coded. The
-  map: upload handler, then parse, then validate, then write a new version."
+  caught a quoted-comma bug. What's weak: no limit on file size, and nothing stops two uploads for
+  one supplier from racing. The map: upload handler, then parse, then validate, then write a new
+  version."
 - **(c) The change.** Restate: "a file fails validation if any product's price moves more than 50%,
   up or down, against the latest version." Locate it aloud: "validation is the one function between
   parse and write; I'll open it." Say the tests first: a previous price of 10 and a new one of 16
-  is rejected, 10 to 4 is rejected, 10 to 14 is accepted, and 10 to 15 is accepted, because exactly
-  50% is not more than 50%; say that boundary aloud so the reviewer can correct you. Then ask the
-  open question: do new products count? If they count as unchanged, a product with no previous
-  price is accepted, and that is one more test. Make the change in the validator, run the tests,
-  and say what else it touches: the error message the uploader sees, and the case where the
-  previous version itself was bad.
+  is rejected, 10 to 4 is rejected, 10 to 14 is accepted, and 10 to 15 and 10 to 5 are accepted,
+  because exactly 50% is not more than 50%; say those boundaries aloud so the reviewer can correct
+  you. Then ask the open questions: do new products count? If they count as unchanged, a product
+  with no previous price is accepted, and that is one more test. A previous price of 0 has no
+  percentage move at all: ask how it should be treated, and test the answer. Make the change in the
+  validator, run the tests, and say what else it touches: the error message the uploader sees, and
+  the case where the previous version itself was bad.
 </details>
 </Practice>
 
@@ -345,10 +352,9 @@ assistant: "Reject any file in which a product's price moves more than 50% from 
 - **Startups** — the take-home may be replaced by a build inside the onsite followed by a demo and
   a code review, or dropped altogether; the defense moves into the same day.
 - **Enterprise and regulated** — the take-home's AI rule may be narrow (help with polish but not
-  with drafting, say) and disclosure may be required; read the rule literally and quote it in your
-  note.
-- **Frontier labs** — one team may allow AI on a long take-home as an exception to the company's
-  default; ask which rule applies to the take-home you were sent.
+  with drafting, say); read the rule literally and quote it in your disclosure note.
+- **Frontier labs** — rules can differ by team inside one company, so a take-home may allow AI
+  where the company's default forbids it; ask which rule applies to the take-home you were sent.
 
 <DatedCallout asOf="2025-09-18" source="interviewing.io blog" href="https://interviewing.io/blog/how-is-ai-changing-interview-processes-not-much-and-a-whole-lot" reminder="source">
 In a September 2025 post, interviewing.io reports a survey of 67 respondents, only a few of them

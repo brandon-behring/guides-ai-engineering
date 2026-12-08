@@ -19,13 +19,13 @@
       "id": "agent-says-done",
       "prompt": "The agent reports that it has finished and that all tests pass. The interviewer is watching your terminal. What is your next move?",
       "candidates": [
-        "Run the suite yourself and check the count and the new tests in it",
+        "Run the suite yourself; check the count, the skips and the new tests",
         "Accept the change, since the agent has already run the whole suite itself",
         "Ask the agent to double-check its own work before you continue",
         "Ask the agent to write extra tests for the change it just made"
       ],
-      "correct": "Run the suite yourself and check the count and the new tests in it",
-      "explanation": "The agent's report is a claim about a run you did not see. Running the suite yourself puts the evidence where the interviewer can see it, and checking the count catches a test that was skipped, deleted or never added. Asking the agent to re-check its work or add tests asks the same source to grade itself, and tests written after the code tend to encode what the code does.",
+      "correct": "Run the suite yourself; check the count, the skips and the new tests",
+      "explanation": "The agent's report is a claim about a run you did not see. Running the suite yourself puts the evidence where the interviewer can see it: the count, the skips and the names of the new tests show whether a test was skipped, dropped or never added, and the diff of the test files shows any existing test the agent changed, which a steady count can hide. Asking the agent to re-check its work or add tests asks the same source to grade itself, and tests written after the code tend to encode what the code does.",
       "principle": "A run you can point to is verification; a report of a run is not."
     },
     {
@@ -43,7 +43,7 @@
     },
     {
       "id": "fix-on-fix",
-      "prompt": "Step two failed, and your one fix prompt changed the failure without clearing it. Fifteen minutes remain. What now?",
+      "prompt": "Step two failed. Your one fix prompt edited two files outside the step and broke a test that was passing, and the original failure is still there. Fifteen minutes remain. What now?",
       "candidates": [
         "Revert to your last checkpoint, say what went wrong, and re-scope the step",
         "Send a second fix prompt with the full error output pasted in, for more context",
@@ -51,8 +51,8 @@
         "Leave step two broken and start step three, so the round shows some progress"
       ],
       "correct": "Revert to your last checkpoint, say what went wrong, and re-scope the step",
-      "explanation": "A fix that changes the failure without clearing it suggests the step was mis-scoped or rests on a wrong assumption, and it added code you have not read. Reverting returns you to code you verified, and saying aloud what you now think went wrong turns a setback into evidence of judgment. A second prompt, even with more context, or a rewrite on the same branch, keeps the broken base; starting step three builds on it.",
-      "principle": "When one fix does not clear a failure, revert to the last verified checkpoint and re-scope; do not prompt deeper."
+      "explanation": "A fix that spreads beyond its step, breaks a passing test and leaves the original failure in place suggests the step was mis-scoped or rests on a wrong assumption, and it added code you have not read. Reverting returns you to code you verified, and saying aloud what you now think went wrong turns a setback into evidence of judgment. A second prompt, even with more context, or a rewrite on the same branch, keeps the broken base; starting step three builds on it.",
+      "principle": "When a fix spreads beyond its step without clearing the failure, revert to the last verified checkpoint and re-scope; do not prompt deeper."
     },
     {
       "id": "why-this-choice",

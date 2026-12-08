@@ -11,14 +11,15 @@ tags: [interview-loops, agentic-coding-round, ai-assisted-coding, verification, 
 sources:
   - { tier: T1, url: "https://careers.datadoghq.com/candidate-experience/interviewing-at-datadog-ai-guidelines/", label: "Datadog Careers — Interviewing at Datadog: AI Guidelines (updated 2026-05-13)" }
   - { tier: T1, url: "https://www.codility.com/lab/product-updates/claude-code-codex-ai-skills-nov-2026-update/", label: "Codility Lab — Product update, November 2026 (2026-11-04)" }
+  - { tier: T1, url: "https://www.codility.com/lab/product-updates/flag-outside-ai-agents-chatgpt-dec-2026-update/", label: "Codility Lab — Product update, December 2026 (2026-12-03)" }
   - { tier: T1, url: "https://www.codility.com/engineering-skills/agentic-coding-interviews/", label: "Codility — AI coding interviews with Claude Code and Codex (accessed 2026-12-07)" }
   - { tier: T1, url: "https://coderpad.io/resources/docs/interview/pads/interview-ai-assist/", label: "CoderPad Interview docs — AI tools for Interview (updated 2026-07-02)" }
   - { tier: T1, url: "https://www.aboutamazon.com/news/workplace/artificial-intelligence-resume-jobs-hiring-amazon", label: "About Amazon — 3 AI innovations transforming Amazon's hiring process (2026-01-22)" }
-  - { tier: T1, url: "https://customer-operations.zendesk.com/api/v2/help_center/en-us/articles/40486716461079.json", label: "Karat — NextGen interview candidate guide (updated 2026-05-27)" }
+  - { tier: T1, url: "https://customer-operations.zendesk.com/hc/en-us/articles/40486716461079-Karat-NextGen-Interview-Candidate-Prep-Guide-FAQ", label: "Karat — NextGen interview candidate guide (updated 2026-05-27)" }
   - { tier: T1, url: "https://www.canva.dev/blog/engineering/ai-interview-success/", label: "Canva Engineering — AI interview success: an interviewer's inside guide (2025-10-20)" }
   - { tier: T1, url: "https://www.cerebras.ai/blog/hiring-engineers-for-an-ai-native-world", label: "Cerebras — AI-native engineering interviews at Cerebras (2026-07-09)" }
   - { tier: T1, url: "https://elicit.com/blog/engineering-interviews-in-the-era-of-agents", label: "Elicit — Engineering interviews in the era of agents (2026-03-30)" }
-  - { tier: T1, url: "https://coderpad.io/survey-reports/coderpad-state-of-tech-hiring-2026/", label: "CoderPad — State of Tech Hiring 2026 (accessed 2026-12-07)" }
+  - { tier: T2, url: "https://coderpad.io/survey-reports/coderpad-state-of-tech-hiring-2026/", label: "CoderPad — State of Tech Hiring 2026 (undated; accessed 2026-12-07)" }
   - { tier: T2, url: "https://newsletter.pragmaticengineer.com/p/how-anthropic-builds-software-in", label: "The Pragmatic Engineer — How Anthropic builds software in 2026 (2026-11-25)" }
   - { tier: T1, url: "https://www.anthropic.com/candidate-ai-guidance", label: "Anthropic — Guidance on candidates' AI usage (updated 2025-07-10)" }
   - { tier: T2, url: "https://www.tekedia.com/google-rewrites-tech-recruitment-plans-to-let-software-engineers-use-ai-assistants-in-job-interviews/", label: "Tekedia — Google rewrites tech recruitment, plans to let software engineers use AI assistants in job interviews (2026-05-08)" }
@@ -45,6 +46,7 @@ provenance:
   audit_history:
     - { date: 2026-12-07, type: authored, file: src/content/interview-loops/03-agentic-coding-round.mdx }
     - { date: 2026-12-07, type: revised, file: src/content/interview-loops/03-agentic-coding-round.mdx, note: "Wave 2 review fixes" }
+    - { date: 2026-12-07, type: revised, file: src/content/interview-loops/03-agentic-coding-round.mdx, note: "Wave 2 adversarial review fixes" }
   citation_backstop: manual
 los:
   - id: LOOP-3.1
@@ -73,7 +75,7 @@ import agenticRoundData from '../../data/loops_agentic_coding_round_demo.json';
 
 # The agentic coding round: steering an agent while the session is watched
 
-<YouWillLearn prerequisites="Chapter 2 of this guide (the rules of each round), and the working loop of Working with AI, Chapters 2–6 and 9. This chapter applies that loop to a round where the session itself is evidence.">
+<YouWillLearn prerequisites="Chapter 0 of this guide (the four dimensions every round is scored on) and Chapter 2 (the rules of each round), and the working loop of Working with AI, Chapters 2–6 and 9. This chapter applies that loop to a round where the session itself is evidence.">
 - **What the round can see**: the live session, the record a platform may keep, and what you say, and which judgments employers say they make from them.
 - **Steering an agent** through a repository you have never seen: orient, plan aloud, hand over small reviewable steps, checkpoint.
 - **Verifying what you did not type**: a standard before the code, runs rather than reports of runs, every diff read, a wrong turn reverted.
@@ -91,9 +93,9 @@ The interviewer asks: "Why do the counters live in the handler module rather tha
 configuration?" They watched the agent make that choice. You did not, because you were waiting for
 it to finish, and now you cannot say whether the choice is right.
 
-This is an illustration, not a report of a real round. Predict, before reading on: **which of the
-four dimensions did the round just mark down, and why is it not Technical Correctness, when every
-test passed?**
+This is an illustration, not a report of a real round. Predict, before reading on: **every test
+passed, so which of the four dimensions did the round find no evidence for, and what else did that
+cost you?**
 
 <Pitfall title="Green tests the agent chose are not verification">
 Look at where the green came from. The old tests cover the old behaviour. The new test file was
@@ -101,8 +103,8 @@ written by the agent, alongside the code it tests, so it checks what the code do
 the task asked; Working with AI calls this ratification. Nothing in the session shows a standard
 of yours that existed before the code, a diff you read, or a check you chose. The code may well be
 correct. What the round could not see is **Evaluation Rigor**: evidence that you knew it was
-correct. The silence while the agent worked costs Communication as well, but that is the second
-failure, not the first.
+correct. The other costs follow from that one: a choice you cannot explain counts against Technical
+Correctness however green the run, and the silence while the agent worked costs Communication.
 </Pitfall>
 
 ## What the round can see
@@ -131,9 +133,10 @@ Two consequences follow. First, there is no hidden right prompt to find. A plain
 then check with care is better evidence than a clever one you accept unread. A round may still name
 prompting among the skills it assesses; even then, what can be judged is whether each request gave
 the agent the context and the scope its step needed, and a plain request does that as well as a
-clever one. Second, the record keeps the order of events. A reviewer who replays the session can
-see whether the test came before the code and whether you ran the checks before you accepted the
-change, so the order of your moves is evidence, not only their outcome.
+clever one. Second, a record that keeps commands and code changes keeps their order. A reviewer who
+replays it can see whether the test came before the code and whether you ran the checks before you
+accepted the change, so the order of your moves is evidence, not only their outcome. A record that
+keeps only the chat cannot show your runs, which is one more reason to say them aloud.
 
 <DatedCallout asOf="2026-05-13" source="Datadog Careers, AI guidelines" href="https://careers.datadoghq.com/candidate-experience/interviewing-at-datadog-ai-guidelines/">
 Datadog's candidate AI guidelines say that for **certain roles** it runs AI-assisted coding
@@ -145,9 +148,12 @@ decisions, and candidates should be ready to explain how and why they used AI.
 <DatedCallout asOf="2026-11-04" source="Codility Lab, product update" href="https://www.codility.com/lab/product-updates/claude-code-codex-ai-skills-nov-2026-update/" reminder="source">
 Codility's November 2026 update says its task reports carry a section on five AI skills, each
 backed by quotes from the candidate's own prompts, and that this evidence informs the review and
-never changes the score. In its Interview product, it says, the interviewer shares the candidate's
-live terminal, and hidden instructions from the interviewer can ask the coding agent to slip in a
-bug, to see who reviews the code. Its
+never changes the score; its
+[December update](https://www.codility.com/lab/product-updates/flag-outside-ai-agents-chatgpt-dec-2026-update/)
+says the evidence moved from open preview to general availability, live since 2026-11-06. In its
+Interview product, it says, the interviewer shares the candidate's live terminal, and hidden
+instructions from the interviewer can ask the coding agent to slip in a bug, to see who reviews the
+code. Its
 [agentic interviews page](https://www.codility.com/engineering-skills/agentic-coding-interviews/)
 (accessed 2026-12-07) says every prompt, command and code change is kept for replay, and a human
 interviewer scores the session against the rubric. These are the vendor's descriptions of its own
@@ -166,7 +172,8 @@ Before a real round, record a practice session (your prompts, the agent's replie
 said aloud) and grade it with the
 [transcript self-review sheet](https://github.com/brandon-behring/guides-ai-engineering/blob/main/companion/interview-loops/transcript-self-review.md).
 For this round, start with its Evaluation Rigor lines and its "time to first test": the minutes
-that passed before any test or invariant appeared.
+that passed before a test or invariant for the new behaviour appeared. A run of the existing suite
+does not count; it is the baseline, a separate step.
 
 ## Steering an agent in a repository you have never seen
 {/* anchor: steering-the-agent */}
@@ -183,10 +190,14 @@ orientation against a clock, and a listener.
 
 **Before the day, practise in the round's own environment.** The round may provide the editor and
 the assistant rather than let you bring yours, and then the setup your habits rely on may not be
-there. Practise in that environment if you can try it beforehand (the round-rules checklist asks
-whether you can), or in the nearest equivalent you can get. Learn how it shows a diff, how it
-reverts a change and how it runs the tests. If it has no version control, decide on your
-checkpoint before the clock starts: a copied file, or the agent's own undo.
+there. Practise in that environment if you can try it beforehand (the
+[round-rules checklist](https://github.com/brandon-behring/guides-ai-engineering/blob/main/companion/interview-loops/round-rules-checklist.md)
+asks whether you can), or in the nearest equivalent you can get. Learn how it shows a diff, how it
+reverts a change and how it runs the tests. If the repository has no version control, decide on
+your checkpoint before the clock starts: a local repository you start yourself if git is there;
+otherwise a copy of the whole project kept outside its folder, so that the copy is not picked up as
+code or tests; or the agent's own undo, once you have checked that it reverts every file a step
+touched.
 
 <DatedCallout asOf="2026-01-22" source="About Amazon" href="https://www.aboutamazon.com/news/workplace/artificial-intelligence-resume-jobs-hiring-amazon">
 In a January 2026 post, Amazon says it has reimagined its technical assessments for software
@@ -200,7 +211,8 @@ On the day:
 1. **Orient before you delegate.** Read the README, the directory layout and the entry point, then
    the tests nearest the code the task touches: they are the closest thing to a spec the round's
    author left you. Run the whole suite once before you change anything, so you know what was
-   green and what was already red. You can ask the agent to map the code (where a request enters,
+   green and what was already red; if it is slow, run the tests nearest the task first and let the
+   full run finish alongside. You can ask the agent to map the code (where a request enters,
    which module owns the data), but treat its map as a claim and check one path of it against the
    source.
 2. **Plan aloud, then hand over one step.** Say the task back in a sentence, name the files you
@@ -210,7 +222,9 @@ On the day:
    get the five-file diff of the opener: too large to read in the time, with nothing in it you chose.
 3. **Keep each step reviewable.** A step is the right size when you can read its diff and run its
    check in a couple of minutes. Repetitive work, such as the same edit at ten call sites, goes in
-   two passes: one site done and verified, then the verified pattern applied to the rest.
+   two passes: one site done and verified, then the verified pattern applied to the rest. If the
+   round expects several agents at once, the same rule holds for each: give each its own files, and
+   read and check each one's diff as you would a single agent's.
 4. **Checkpoint.** After each verified step, checkpoint it (a commit, or the checkpoint you settled
    on before the round), so that a wrong turn costs one revert rather than a debugging session. Say
    the checkpoint aloud: "limiter done and tested; next, the middleware hook."
@@ -224,7 +238,7 @@ may not be expected to finish, either; some rounds' published rules say so, and 
 round built on a realistic repository may hold more than the time allows, and three verified steps
 say more about you than six unread ones.
 
-<DatedCallout asOf="2026-05-27" source="Karat, NextGen candidate guide" href="https://customer-operations.zendesk.com/api/v2/help_center/en-us/articles/40486716461079.json">
+<DatedCallout asOf="2026-05-27" source="Karat, NextGen candidate guide" href="https://customer-operations.zendesk.com/hc/en-us/articles/40486716461079-Karat-NextGen-Interview-Candidate-Prep-Guide-FAQ">
 Karat's candidate guide for its NextGen interview describes a live one-to-one session with a Karat
 Interview Engineer, on camera and screen-sharing throughout, with about 50 minutes of
 project-based problems in a multi-file codebase. Candidates are expected to use the integrated AI
@@ -248,9 +262,10 @@ it.
 
 - **The standard comes before the code.** Before the agent writes the feature, write or dictate the
   test that defines done, from the task statement: the limit holds per customer, the request over
-  the limit inside the window is rejected, a second customer is unaffected. Run it and watch it
-  fail. If you let the agent write tests, read them before its implementation lands, as a spec you
-  are approving, and check that they fail without the change.
+  the limit inside the window is rejected, a second customer is unaffected, and once the window has
+  passed the first customer is served again (advance a fake clock rather than wait). Run it and
+  watch it fail. If you let the agent write tests, read them before its implementation lands, as a
+  spec you are approving, and check that they fail without the change.
 - **Runs, not reports of runs.** An agent's report that it has finished and that all tests pass is
   a claim about a run you did not see. Run the suite yourself, in the terminal the interviewer can
   see, and read more than the colour: did the test count drop, was anything skipped, did the run
@@ -262,10 +277,11 @@ it.
   it. Working with AI teaches reading against the spec
   ([Chapter 5](/ai-engineering/chapters/working-with-ai/reading-ai-code/)) and verifying against
   the gate ([Chapter 6](/ai-engineering/chapters/working-with-ai/verification-under-automation/)).
-- **Revert a wrong turn.** When a step goes wrong and one fix prompt has not cleared it, stop
-  prompting. Revert to the last checkpoint, say what you now think the misunderstanding was, and
-  re-scope the step. Fixes stacked on a broken base compound: each one adds code you have not read
-  to code that was already wrong.
+- **Revert a wrong turn.** When a step goes wrong and one fix prompt has not cleared it, look at
+  what the fix changed. A new failure further along the path you expected is progress; a failure
+  you cannot explain, or a fix that spread beyond the step, means stop prompting. Revert to the last
+  checkpoint, say what you now think the misunderstanding was, and re-scope the step. Fixes stacked
+  on a broken base compound: each one adds code you have not read to code that was already wrong.
 - **Explain every line that stayed.** The opener's question (why is this here?) can be answered
   only if you read the line when it arrived. If you did not, say so and read it now. "I accepted
   that without checking; let me look" shows judgment. An invented reason can be checked against
@@ -289,9 +305,9 @@ method to track them, and code quality. It calls unreviewed generated code a red
 </DatedCallout>
 
 <DatedCallout asOf="2026-12-07" accessed source="CoderPad, State of Tech Hiring 2026" href="https://coderpad.io/survey-reports/coderpad-state-of-tech-hiring-2026/" reminder="source">
-CoderPad's State of Tech Hiring 2026 survey (about 650 participants globally, developers and
-recruiters; the page's metadata gives 2026-02-12 as its last change) asked "If AI is allowed,
-which signals prove real skill?" The hiring leaders in the survey most often chose "catches & fixes
+CoderPad's State of Tech Hiring 2026 survey (about 650 participants worldwide in all, developers
+and recruiters; the page does not say how many of each) asked "If AI is allowed, which signals
+prove real skill?" The hiring leaders in the survey most often chose "catches & fixes
 AI mistakes" (66%) and "explains trade-offs and correctness" (56%). The survey is CoderPad's own,
 and CoderPad makes interview software.
 </DatedCallout>
@@ -320,18 +336,23 @@ your plan of steps, with the check at each step and where you would checkpoint.
   assembled, then open that file and confirm. Read the export tests. Run the full suite and note the
   count and anything already failing. Say it: "Baseline is green except one skipped test; exports
   are built in the builder module and filtered in the query module."
-- **Minutes 4–7, the standard.** Write two failing tests from the task, before any code: a default
-  export with one cancelled order leaves it out; an audit export with the option set keeps it. Run
-  them and confirm both fail for the expected reason. Say what is out of scope: no change to the
-  file format.
+- **Minutes 4–7, the standard.** Write both expected outcomes from the task before any code, with
+  one active and one cancelled order in the same fixture: a default export contains exactly the
+  active order; an audit export with the option set contains both. Turn the first into a test now,
+  run it and confirm it fails for the expected reason (exports include cancelled orders today). The
+  second waits for step 2, because today it could pass for the wrong reason. Say what is out of
+  scope: no change to the file format.
 - **Minutes 7–10, the plan aloud.** "Step 1: the filter in the query layer; I'll write it, it's
-  three lines, and the first test checks it. Step 2: thread the option from the request to the
-  query; I'll delegate it, and check it with the second test and a read of every signature it
-  changes. Step 3: the full suite again." Checkpoint after each green step: a commit if the
-  environment has version control, a copy of the changed files if it does not.
+  three lines, and the first test checks it. Step 2: add the audit test and watch it fail against
+  step 1, then thread the option from the request to the query; I'll delegate that, and check it
+  with the audit test and a read of every signature it changes. Step 3: the full suite again."
+  Checkpoint after each step once its test passes and nothing that was green has gone red: a
+  commit if the environment has version control, a copy of the whole project outside its folder if
+  it does not.
 - **Each step.** One scoped request; read the diff (does it touch only the files named? did any
   existing test change?); run the suite yourself; checkpoint. If step 2 goes wrong after one fix
-  attempt, revert to the step 1 checkpoint and re-scope it.
+  attempt, revert to the step 1 checkpoint, rerun the suite to confirm you are back at step 1's
+  result, and re-scope the step.
 - **At the end, say:** which parts the agent wrote and which you wrote, which tests existed before
   the code, and one thing you would check next, such as orders cancelled after an export was
   already scheduled.
@@ -346,19 +367,22 @@ your plan of steps, with the check at each step and where you would checkpoint.
   wrote yourself and why, and reverted when reverting was cheaper than another fix.
 - **Evaluation Rigor** — this chapter's weighted dimension: a standard you set before the code
   existed (a failing test, an invariant), checks you ran rather than were told about, and each diff
-  read aloud before you accepted it; a replay shows whether the test came before the code and the
-  checks before the accept, so the order counts.
+  read aloud before you accepted it; a replay that keeps commands and changes shows whether the
+  test came before the code and the checks before the accept, so the order counts.
 - **Communication** — the interviewer could follow without reading the screen: the plan aloud, a
   prediction while the agent worked, a reason for each accept and reject, and no "the AI did that".
 
 ### Industry variation
 
 - **Startups** — the agentic round may replace the classic coding screen, or grow into a longer
-  build followed by a review of what you built (Chapter 5). Startups vary most here, so ask which
-  you will get. Expect a realistic repository and questions about how you would ship the result.
+  build followed by a review of what you built
+  ([Chapter 5](/ai-engineering/chapters/interview-loops/take-home-and-defense/)). Ask which you will
+  get, whether the repository is a realistic one, and whether you will be asked how you would ship
+  the result.
 - **Enterprise and regulated** — AI may be allowed only in designated rounds, and only through the
-  environment the company provides; read each round's rules (Chapter 2), and expect your use of the
-  assistant to be visible to the reviewer.
+  environment the company provides; read each round's rules
+  ([Chapter 2](/ai-engineering/chapters/interview-loops/rules-of-the-round/)), and expect your use
+  of the assistant to be visible to the reviewer.
 - **Big tech** — where the round allows AI, the assistant may be one built into the interview
   environment and chosen by the company, the format may be piloted with some teams before others,
   and the task may start from existing code rather than a blank file.

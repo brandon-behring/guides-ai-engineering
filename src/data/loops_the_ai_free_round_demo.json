@@ -19,12 +19,12 @@
       "id": "forgotten-api",
       "prompt": "The round's rules say no AI; nothing was said about documentation. You cannot recall the exact name of a standard-library function you need. What do you do?",
       "candidates": [
-        "Ask whether documentation is allowed, and meanwhile name what you need",
-        "Open a search tab quietly, since documentation is not an AI tool",
+        "Ask whether documentation is allowed; meanwhile use a named placeholder",
+        "Open a search tab quietly, since language documentation is not an AI tool",
         "Stop and try to recall the name until it comes back to you",
         "Write your own version of the function from scratch, without mentioning it"
       ],
-      "correct": "Ask whether documentation is allowed, and meanwhile name what you need",
+      "correct": "Ask whether documentation is allowed; meanwhile use a named placeholder",
       "explanation": "When a rule is unclear, the move is to ask, not to decide for yourself; some AI-free rounds allow language documentation and some do not. Naming what the function does and writing a clear placeholder keeps the solution moving while the question is open. Searching quietly risks breaking a rule you never checked; stalling on recall spends time on the least important part; rewriting a library function silently costs time and says nothing about why.",
       "principle": "Unclear rule: ask, and keep the solution moving with a named placeholder."
     },
@@ -33,7 +33,7 @@
       "prompt": "Your code is written and you have eight minutes left. What do you do with them?",
       "candidates": [
         "Trace the code by hand on your examples and edge cases, out loud",
-        "Tell the interviewer you are done and ask about the next part",
+        "Tell the interviewer you are done and ask them about the next part",
         "Rename variables and tidy the code so it reads more cleanly",
         "Start on a faster version of the algorithm, since the slow one already works"
       ],
@@ -72,9 +72,9 @@
       "prompt": "A code-reading round: you are asked what an unfamiliar thirty-line function does. How do you start?",
       "candidates": [
         "Read its name, signature and callers, then trace one input through it",
-        "Explain each line in order, from the first line to the last one",
+        "Explain each line aloud in order, from the first line down to the last one",
         "Guess its purpose from the name and move on to its details",
-        "Rewrite it in your own style first, so that it is easier to explain"
+        "Rewrite it in your own style first, so that it is easier for you to explain"
       ],
       "correct": "Read its name, signature and callers, then trace one input through it",
       "explanation": "The name, signature and callers tell you what the function is for; a trace of one input tells you what it actually does. Comparing the two is how you explain it and how you would spot a bug in it. Explaining line by line describes the parts and can miss what the whole does; guessing from the name trusts the label over the code; rewriting it changes the thing you were asked to explain.",
