@@ -4,7 +4,7 @@
   "items": [
     {
       "id": "customer-case-gap",
-      "prompt": "Role: an engineer embedded with customers, owning delivery from discovery to production. Loop: a coding screen, a system design round, a customer case with a solutions lead, and a hiring-manager conversation. You code every day and have never run a discovery conversation. Where do the most hours go?",
+      "prompt": "Role: an engineer embedded with customers, owning delivery from discovery to production. Loop: a coding screen, a system design round, a customer case with a solutions lead, and a hiring-manager conversation. A cold, timed attempt at a screen-style problem went cleanly; your first mock discovery conversation stalled after ten minutes. Where do the most hours go?",
       "candidates": [
         "The customer case: the work centres on it, and it is your largest gap",
         "The coding screen: it comes first, so it decides everything that comes after",
@@ -12,8 +12,8 @@
         "An even split: four rounds, so a quarter of the hours to each"
       ],
       "correct": "The customer case: the work centres on it, and it is your largest gap",
-      "explanation": "Hours follow weight times gap. The role's work is customer-facing, so the customer case carries weight, and it is the round you have never practised. The screen is a gate and deserves a floor, but your gap there is small. An even split spends hours where you are already ready.",
-      "principle": "Spend where a round's weight and your gap are both high, with a floor for gates."
+      "explanation": "Hours follow weight times gap. The role's work is customer-facing, so the customer case carries weight, and your mock measured your largest gap there. The screen is a gate and carries weight too, but your timed attempt showed a small gap. An even split spends hours where you are already ready.",
+      "principle": "Spend where weight and gap are both high; every round gets a floor, and a gate gets extra weight."
     },
     {
       "id": "unaided-gate",
@@ -43,7 +43,7 @@
     },
     {
       "id": "novelty-not-weight",
-      "prompt": "The posting says the role builds evaluation frameworks with customers. The recruiter lists four rounds: coding with the provided assistant, a technical deep dive on evaluation, system design, and a values conversation. Your plan puts most hours on the coding round because agentic coding is the format you have practised least. Change it?",
+      "prompt": "The posting says the role builds evaluation frameworks with customers. The recruiter lists four rounds: coding with the provided assistant, a technical deep dive on evaluation, system design, and a values conversation. Cold, timed attempts at the coding round and at an evaluation deep dive each left a gap of 2. Your plan puts most hours on the coding round because agentic coding is the newest format in the industry. Change it?",
       "candidates": [
         "Yes: the work and the loop both point at evaluation, so move hours there",
         "No: the newest format is the one where interviewers find the most gaps",
@@ -51,7 +51,7 @@
         "Yes: drop the coding round entirely and give everything to evaluation"
       ],
       "correct": "Yes: the work and the loop both point at evaluation, so move hours there",
-      "explanation": "Weight comes from the work and the loop, and both name evaluation; novelty is not weight. Evaluation design has its own questions that general design practice does not reach. The coding round keeps its floor, and more if your timed attempt shows a gap, but it should not take most of the hours.",
+      "explanation": "Your two gaps are equal, so weight decides. Weight comes from the work and the loop, and both name evaluation; novelty is not weight. Evaluation design has its own questions that general design practice does not reach. The coding round keeps its floor and its share of weight times gap, but it should not take most of the hours.",
       "principle": "Let the posting and the recruiter's list set the weights, not novelty."
     },
     {

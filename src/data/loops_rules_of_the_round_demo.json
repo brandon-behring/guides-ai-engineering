@@ -1,6 +1,6 @@
 {
   "name": "Read the rule",
-  "note": "Each scenario is an authored situation, not a real company's rule. Decide what the rule allows, what to ask, or what to do on the day; the explanation names the kind of rule at work.",
+  "note": "Each scenario is an authored situation, not a real company's rule. Decide what the rule allows, what to ask, or what to do on the day; the explanation says why.",
   "items": [
     {
       "id": "provided-tool-only",
@@ -12,8 +12,8 @@
         "Your own assistant as well, if you mention it afterwards"
       ],
       "correct": "The editor's assistant only; your own window is outside the rule",
-      "explanation": "The rule names a tool, so it is the provided-tool-only kind: the built-in assistant is allowed and nothing else is. 'May' grants a permission; it is not a trap. Mentioning your own assistant afterwards would be disclosing a breach, not following the rule.",
-      "principle": "When a rule names a tool, the permission covers that tool and nothing else."
+      "explanation": "The rule names a tool, so it is the provided-tool-only kind: the built-in assistant is allowed, and nothing in the rule allows another. 'May' grants a permission; it is not a trap. If you want your own assistant, ask first; using it and mentioning it afterwards relies on a permission you were never given.",
+      "principle": "When a rule names a tool, the permission covers that tool; anything else needs its own."
     },
     {
       "id": "silent-schedule",
@@ -38,12 +38,12 @@
         "Search the web instead, since a search engine is not an assistant"
       ],
       "correct": "Ask the interviewer now, and don't look it up until they answer",
-      "explanation": "The rule is clear about AI and silent about documentation, so documentation is unclear, and unclear means ask. A ten-second question settles it; until the answer comes, the stricter reading holds. Deciding for yourself that documentation or search falls outside the rule is the assumption the question avoids, and waiting until afterwards spends the round's time for nothing.",
+      "explanation": "The rule is the AI-free kind: clear about AI and silent about documentation, so documentation is unclear, and unclear means ask. A ten-second question settles it; until the answer comes, the stricter reading holds. Deciding for yourself that documentation or search falls outside the rule is the assumption the question avoids, and waiting until afterwards spends the round's time for nothing.",
       "principle": "On the day, ask the interviewer; until they answer, follow the stricter reading."
     },
     {
       "id": "any-tool-readme",
-      "prompt": "A take-home's instructions say 'use any tools you like'. A review round with an engineer follows. What should the top of your README say about AI?",
+      "prompt": "A take-home's instructions say 'use any tools you like'. You had an assistant write the data loader and wrote the rest yourself. A review round with an engineer follows. What should the top of your README say about AI?",
       "candidates": [
         "A short note: tools, what you delegated, what you did, how you checked",
         "Nothing: any tool was allowed, so there is nothing to disclose",
@@ -51,7 +51,7 @@
         "A statement that all of the code is your own work, since you chose to submit it"
       ],
       "correct": "A short note: tools, what you delegated, what you did, how you checked",
-      "explanation": "An any-tool rule moves the measurement to what you built and how you account for it, and this one has a review to come. A short, specific note lets the reviewer see your decisions and gives the review a place to start. A full log buries the decisions; saying all the code is your own would be false if you delegated any of it.",
+      "explanation": "An any-tool rule moves the measurement to what you built and how you account for it, and this one has a review to come. A short, specific note lets the reviewer see your decisions and gives the review a place to start. A full log buries the decisions; saying all the code is your own would be false, since the assistant wrote the loader.",
       "principle": "When any tool is allowed, your account of how you used them is part of the work."
     },
     {
