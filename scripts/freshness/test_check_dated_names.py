@@ -76,6 +76,7 @@ class PatternTests(unittest.TestCase):
             "GPT-4o is": "gpt",
             "o3-mini is": "o-series",
             "Perplexity's guide says": "perplexity-co",
+            "Perplexity is the exponentiated loss.": "perplexity-co",  # names-ok when durable
             "Perplexity runs a recorded round": "perplexity-co",
             "with Copilot, Cursor, or": "coding-products",
             "a CoderPad round": "hiring-platforms",
@@ -91,6 +92,24 @@ class PatternTests(unittest.TestCase):
             "in VS Code": "hiring-products",
             "an AEDT under the rule": "hiring-law",
             "Tolans.com says": "hiring-employers",
+            # Wave 2 review (g13-07, g13-11, g13-16, g13-31, g13-33): each of these was missed.
+            "Perplexity is explicit that candidates may use AI.": "perplexity-co",
+            "Perplexity was the first to publish its round.": "perplexity-co",
+            "Perplexity on its candidate page says so.": "perplexity-co",
+            "TeamBlind threads say so.": "hiring-platforms",
+            "Micro1 runs the interview.": "hiring-platforms",
+            "Interviewing.io reports a survey.": "hiring-platforms",
+            "Indeed\u2019s data shows it.": "hiring-platforms",
+            "Blind\u2019s survey says so.": "hiring-platforms",
+            "First Round\u2019s article says so.": "press-secondary",
+            "Assembled\u2019s post says so.": "hiring-employers",
+            "Under \u00a7\u00a03-717 of the code.": "hiring-law",
+            "Annex III lists employment as high-risk.": "hiring-law",
+            "Article 26 requires a deployer to inform.": "hiring-law",
+            "Illinois HB 3773 amends the Act.": "hiring-law",
+            "Colorado SB 24-205 was delayed.": "hiring-law",
+            "Colorado's SB24-205 was delayed.": "hiring-law",
+            "The EEOC withdrew its guidance.": "hiring-law",
         }
         for text, nid in caught.items():
             self.assertIn(nid, hit_ids(text), text)
@@ -99,7 +118,6 @@ class PatternTests(unittest.TestCase):
         for text in (
             "Meta-evaluation checks the judge.",
             "Perplexity measures how surprised the model is.",
-            "Perplexity is the exponentiated loss.",
             "Perplexity of 12 on held-out text.",
             "Cursor position and Cursor-based pagination.",
             "the arguments cohere into one design",
@@ -111,6 +129,12 @@ class PatternTests(unittest.TestCase):
             "Zoom in on the failing stage.",
             "Blind check of the corrections.",
             "a first round review of the code",
+            # Wave 2 review (g13-10, g13-16, g13-31): each of these was a false hit.
+            "Perplexity falls as training proceeds.",
+            "a Fortune 500 enterprise",
+            "the Dice coefficient of the masks",
+            "Zoom into the failing trace.",
+            "a PyTorch training loop",
         ):
             self.assertEqual(hit_ids(text), [], text)
 

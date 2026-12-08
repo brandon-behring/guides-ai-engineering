@@ -8,11 +8,14 @@ from __future__ import annotations
 import doctest
 import io
 import json
+import os
+import re
 import sys
 import tempfile
 import unittest
 from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
+from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import check_chapter_shape as ccs  # noqa: E402
@@ -140,12 +143,14 @@ class ChapterShapeTest(unittest.TestCase):
     def write_quiz(self, quiz: dict) -> None:
         self.data.write_text(json.dumps(quiz), encoding="utf-8")
 
-    def check(self, text: str, name: str = "02-rules-of-the-round.mdx", draft: bool = True):
+    def check(
+        self, text: str, name: str = "02-rules-of-the-round.mdx", draft: bool = True
+    ) -> tuple[list[str], list[str]]:
         path = self.guide / name
         path.write_text(text, encoding="utf-8")
         return ccs.check_file(path, require_draft=draft)
 
-    def assert_problem(self, text: str, fragment: str, **kwargs) -> None:
+    def assert_problem(self, text: str, fragment: str, **kwargs: Any) -> None:
         problems, _ = self.check(text, **kwargs)
         self.assertTrue(
             any(fragment in p for p in problems), f"no problem containing {fragment!r}: {problems}"
@@ -226,7 +231,7 @@ class ChapterShapeTest(unittest.TestCase):
 
     def test_order_pitfall_before_predict(self) -> None:
         text = FRONT + BODY.replace("A scenario. Predict: what went wrong?", "A scenario.")
-        text = text.replace("Text.\n", "Text. Predict the outcome.\n")
+        text = text.replace("Text.\n", "Text. Predict: the outcome?\n")
         self.assert_problem(text, "missing <Pitfall after the previous step")
 
     def test_missing_stretch(self) -> None:
@@ -325,16 +330,227 @@ class ChapterShapeTest(unittest.TestCase):
             self.assertEqual(ccs.main([str(bad)]), 1)
             self.assertEqual(ccs.main([str(broken)]), 2)
 
+    # --- Wave 2 adversarial review (g13) -------------------------------------------------------
+
+    def test_main_checks_every_file_after_an_unreadable_one(self) -> None:
+        # g13-05, g13-20: main returned 2 at the first unreadable file and skipped the rest.
+        broken = self.guide / "01-broken.mdx"
+        broken.write_text(BODY, encoding="utf-8")
+        bad = self.guide / "03-bad.mdx"
+        bad.write_text(FRONT + BODY, encoding="utf-8")  # chapter 2 in a 03- file
+        out, err = io.StringIO(), io.StringIO()
+        with redirect_stdout(out), redirect_stderr(err):
+            code = ccs.main([str(broken), str(bad)])
+        self.assertEqual(code, 2)
+        self.assertIn("no front matter", err.getvalue())
+        self.assertIn("the file prefix says 03", out.getvalue())
+        self.assertIn("2 file(s) checked; 1 with problems; 1 unreadable", out.getvalue())
+
+    def test_main_needs_files_or_all(self) -> None:
+        with redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as ctx:
+            ccs.main([])
+        self.assertEqual(ctx.exception.code, 2)
+
+    def test_relative_path_inside_the_guide_folder(self) -> None:
+        # g13-08: path.parent.name of a bare file name is "", so the guide was unknown.
+        (self.guide / "02-rules-of-the-round.mdx").write_text(FRONT + BODY, encoding="utf-8")
+        here = os.getcwd()
+        os.chdir(self.guide)
+        try:
+            self.assertEqual(ccs.check_file(Path("02-rules-of-the-round.mdx"), True), ([], []))
+        finally:
+            os.chdir(here)
+
+    def test_empty_paradigms(self) -> None:
+        # g13-08: all() of an empty list is true, so paradigms: [] passed.
+        self.assert_problem(FRONT.replace("[default]", "[]") + BODY, "must be a non-empty list")
+
+    def test_list_values_are_reported_not_a_crash(self) -> None:
+        # g13-17, g13-27: a list where a string belongs raised TypeError (unhashable).
+        for old, new, fragment in (
+            ("mode: tutorial", "mode: [tutorial]", "mode ['tutorial'] not in"),
+            ("volatility: feature-surface", "volatility: [x]", "volatility ['x'] not in"),
+            ("bloom: design", "bloom: [design]", "bloom ['design'] not in"),
+            ("[default]", "[[default]]", "paradigms [['default']]"),
+            ("anchor: how-to-ask", "anchor: [how-to-ask]", "missing or empty 'anchor'"),
+        ):
+            with self.subTest(new=new):
+                self.assert_problem(FRONT.replace(old, new) + BODY, fragment)
+
+    def test_bools_are_not_numbers(self) -> None:
+        # g13-27: bool subclasses int, so part: true passed as part 1 and chapter: false as 0.
+        guide = self.guide.parent / "evaluation"
+        guide.mkdir()
+        path = guide / "00-x.mdx"
+        path.write_text(
+            FRONT.replace("part: 5", "part: true").replace("chapter: 2", "chapter: false") + BODY,
+            encoding="utf-8",
+        )
+        problems, _ = ccs.check_file(path, require_draft=True)
+        self.assertTrue(any(p.startswith("part is True") for p in problems), problems)
+        self.assertTrue(any(p.startswith("chapter is False") for p in problems), problems)
+
+    def test_chapter_with_regex_characters(self) -> None:
+        # g13-27: the chapter was put into the LOS-id regex unescaped; "[" raised re.error.
+        self.assert_problem(FRONT.replace("chapter: 2", 'chapter: "["') + BODY, "chapter is '['")
+
+    def test_duplicate_los_ids_and_anchors(self) -> None:
+        # g13-04: a repeated id passed, a shared anchor collapsed into one, and a row with no
+        # anchor produced "los anchor None has no {/* anchor: None */} marker".
+        repeated = FRONT.replace("LOOP-2.2", "LOOP-2.1")
+        self.assert_problem(repeated + BODY, "los id 'LOOP-2.1' repeats")
+        shared = FRONT.replace("anchor: how-to-ask", "anchor: kinds-of-rule")
+        shared_body = BODY.replace("{/* anchor: how-to-ask */}\n", "")
+        self.assert_problem(shared + shared_body, "'kinds-of-rule' is declared by 2 objectives")
+        problems, _ = self.check(FRONT.replace(", anchor: how-to-ask", "") + BODY)
+        self.assertFalse(any("None" in p for p in problems), problems)
+
+    def test_empty_front_matter_is_not_read_from_the_body(self) -> None:
+        # g13-15, g13-29: "---" then "---" read on to the next "---" in the body as YAML.
+        with self.assertRaisesRegex(ValueError, "must be a mapping"):
+            self.check("---\n---\n" + FRONT.removeprefix("---\n") + BODY)
+
+    def test_fence_closes_only_on_its_own_marker(self) -> None:
+        # g13-23, g13-24: any ``` or ~~~ line toggled one flag, so an inner fence of another
+        # kind closed the block and the example inside was read as shape.
+        for fence in (("```", "~~~"), ("````", "```")):
+            outer, inner = fence
+            example = f"{outer}mdx\n{inner}\n## Stretch: an example\n{inner}\n{outer}"
+            with self.subTest(outer=outer):
+                self.assert_problem(
+                    FRONT + BODY.replace("## Stretch: the next round", example),
+                    "missing ## Stretch:",
+                )
+        inline = BODY.replace("Text.\n", "```code``` at the start of a line.\n")
+        self.assertEqual(self.check(FRONT + inline), ([], []))
+
+    def test_predict_in_an_objective_or_unpredictable_does_not_count(self) -> None:
+        # g13-19, g13-25: "predict" anywhere after <YouWillLearn passed step 2.
+        no_prompt = BODY.replace("A scenario. Predict: what went wrong?", "A scenario.")
+        for case, body in (
+            ("objective", no_prompt.replace("- one", "- predict which rule applies")),
+            ("unpredictable", no_prompt.replace("A scenario.", "The outcome was unpredictable.")),
+        ):
+            with self.subTest(case=case):
+                self.assert_problem(FRONT + body, "missing a Predict prompt")
+        comma_form = BODY.replace("Predict: what", "Predict, before reading on: what")
+        self.assertEqual(self.check(FRONT + comma_form), ([], []))
+
+    def test_unweighted_is_not_a_weighted_mark(self) -> None:
+        # g13-22, g13-30: any bullet containing "weighted" counted, "unweighted" included.
+        text = FRONT + BODY.replace(
+            "- **Communication** *(weighted)*: a.", "- **Communication**: unweighted mean, a."
+        )
+        self.assert_problem(text, "0 bullets are marked weighted")
+        canon = BODY.replace("*(weighted)*: a.", "— this chapter's weighted dimension: a.")
+        self.assertEqual(self.check(FRONT + canon), ([], []))
+
+    def test_missing_grading_heading_is_one_message(self) -> None:
+        # g13-22: a missing heading also gave four "no bullet" lines and a weighted count.
+        problems, _ = self.check(FRONT + BODY.replace("## How this is graded\n", ""))
+        self.assertEqual([p for p in problems if "How this is graded" in p], [
+            "missing ## How this is graded (step 8 of the chapter shape)"
+        ])
+
+    def test_quiz_tag_over_several_lines_is_checked(self) -> None:
+        # g13-21, g13-34: the tag was matched line by line, so a split tag skipped the quiz.
+        quiz = json.loads(json.dumps(QUIZ))
+        quiz["items"][0]["correct"] = "Something else"
+        self.write_quiz(quiz)
+        for tag in (
+            "<ScenarioQuiz\n  client:visible\n  data={quizData}\n/>",
+            "<ScenarioQuiz client:visible data={ quizData } />",
+        ):
+            with self.subTest(tag=tag):
+                body = BODY.replace("<ScenarioQuiz client:visible data={quizData} />", tag)
+                self.assert_problem(FRONT + body, "correct answer is not one of the candidates")
+
+    def test_unresolvable_quiz_tag_is_a_problem(self) -> None:
+        # g13-34: data={quiz.items} matched nothing, and nothing said the quiz was unchecked.
+        body = BODY.replace("data={quizData}", "data={quizData.items}")
+        self.assert_problem(FRONT + body, "line 49: <ScenarioQuiz> has no data={identifier}")
+
+    def test_quiz_data_in_a_subfolder(self) -> None:
+        # g13-21: the import pattern refused a path below src/data/.
+        sub = self.data.parent / "loops"
+        sub.mkdir()
+        quiz = json.loads(json.dumps(QUIZ))
+        quiz["items"][0]["correct"] = "Something else"
+        (sub / "quiz.json").write_text(json.dumps(quiz), encoding="utf-8")
+        body = BODY.replace("../../data/loops_quiz_demo.json", "../../data/loops/quiz.json")
+        self.assert_problem(FRONT + body, "quiz.json item 'a': correct answer is not one")
+
+    def test_correct_answer_shortest_too_often_is_a_warning(self) -> None:
+        # g13-03: the length test was one-sided; always-shortest is a cue too.
+        quiz = json.loads(json.dumps(QUIZ))
+        base = quiz["items"][0]
+        quiz["items"] = []
+        for n in range(6):
+            item = dict(base, id=f"i{n}")
+            item["candidates"] = [f"No {n}", "A longer answer", "Another longer one", "Third one"]
+            item["correct"] = item["candidates"][0]
+            quiz["items"].append(item)
+        self.write_quiz(quiz)
+        problems, warnings = self.check(FRONT + BODY)
+        self.assertEqual(problems, [])
+        self.assertTrue(any("shortest candidate in 6 of 6" in w for w in warnings), warnings)
+
+
+class HousekeepingTest(unittest.TestCase):
+    """The checker's own tables and examples stay in step with the repository."""
+
+    def test_doctests_leave_no_temporary_files(self) -> None:
+        # g13-01: check_file's example called tempfile.mkdtemp() and never removed the folder.
+        with tempfile.TemporaryDirectory() as scratch:
+            old, tempfile.tempdir = tempfile.tempdir, scratch
+            try:
+                with redirect_stdout(io.StringIO()):
+                    result = doctest.testmod(ccs)
+            finally:
+                tempfile.tempdir = old
+            self.assertEqual(result.failed, 0)
+            self.assertEqual(list(Path(scratch).iterdir()), [])
+
+    def test_enums_match_the_content_schema(self) -> None:
+        # g13-13: ENUMS, PARADIGMS and BLOOM copy src/content.config.ts; a drift would make the
+        # check disagree with the build.
+        schema = (REPO / "src" / "content.config.ts").read_text(encoding="utf-8")
+        expected = {**ccs.ENUMS, "paradigms": ccs.PARADIGMS, "bloom": ccs.BLOOM}
+        for key, allowed in expected.items():
+            with self.subTest(key=key):
+                found = re.search(
+                    rf"\b{key}\s*:\s*z\s*(?:\.array\(\s*z\s*)?\.enum\(\s*\[(.*?)\]", schema, re.S
+                )
+                self.assertIsNotNone(found, f"{key} enum not found in content.config.ts")
+                self.assertEqual(set(re.findall(r"'([^']+)'", found.group(1))), set(allowed))
+
+    def test_shaped_chapters_require_drafts_outside_accepted_guides(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for name in ("working-with-ai/00-a.mdx", "agent-engineering/00-a.mdx"):
+                (root / name).parent.mkdir()
+                (root / name).write_text("", encoding="utf-8")
+            (root / "llm-foundations").mkdir()
+            with self.assertRaisesRegex(ValueError, "llm-foundations holds no chapter"):
+                ccs.shaped_chapters(root)
+            (root / "llm-foundations").rmdir()
+            found = {p.parent.name: draft for p, draft in ccs.shaped_chapters(root)}
+        self.assertEqual(found, {"working-with-ai": False, "agent-engineering": True})
+
 
 class LiveChaptersTest(unittest.TestCase):
     """The guides written to CLAUDE.md's shape pass: real chapters, not fixtures."""
 
     def test_shaped_guides_pass(self) -> None:
-        for guide in ("llm-app-engineering", "production-ai-systems", "working-with-ai"):
-            for path in sorted((REPO / "src" / "content" / guide).glob("*.mdx")):
-                with self.subTest(chapter=f"{guide}/{path.name}"):
-                    problems, _ = ccs.check_file(path, require_draft=False)
-                    self.assertEqual(problems, [])
+        # g13-12, g13-35: the list left out interview-loops, and a guide with no chapter (or a
+        # copy of this file outside the repository) passed with nothing checked.
+        chapters = ccs.shaped_chapters()
+        guides = {path.parent.name for path, _ in chapters}
+        self.assertLessEqual({"llm-app-engineering", "interview-loops"}, guides)
+        for path, draft in chapters:
+            with self.subTest(chapter=f"{path.parent.name}/{path.name}"):
+                problems, _ = ccs.check_file(path, require_draft=draft)
+                self.assertEqual(problems, [])
 
 
 if __name__ == "__main__":

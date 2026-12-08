@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fail when a chapter or demo names a company or model outside a ``<DatedCallout>``.
+"""Fail when a chapter or demo names a company, product, model or law outside a ``<DatedCallout>``.
 
 Rule 3 of CLAUDE.md: durable prose names no company, model, product version or price; those
 appear only inside a ``<DatedCallout>``, which prints its date and source. This lint enforces the

@@ -63,7 +63,9 @@ never-reintroduce list; they do not read each other's drafts. The plan of record
    check #9), `ScenarioQuiz` for authored demos, computed demos from companion code, no fabricated
    model output anywhere, and the four-dimension rubric.
 10. **Nothing unaccepted is public.** A new chapter carries `draft: true` until its guide passes the
-    acceptance gate; the scaffold builds no page for a draft. Only the owner flips `draft` to `false`.
+    acceptance gate; the scaffold builds no page for a draft. Only the owner flips `draft` to `false`,
+    and adds the guide to `ACCEPTED` in `scripts/research/check_chapter_shape.py` in the same pull
+    request: CI fails any non-draft chapter of a guide not listed there.
 
 ## Never reintroduce
 
@@ -195,14 +197,18 @@ python3 scripts/build_demo_data.py               # regenerate computed demo JSON
 python3 -m unittest discover -s scripts/freshness -v   # tests of both lints
 python3 scripts/freshness/known_false.py         # a statement already found false
 python3 scripts/check_dated_names.py             # a dated name outside <DatedCallout>
-python3 -m unittest discover -s scripts/research -v   # evidence-ledger tools
-python3 scripts/research/check_chapter_sources.py     # every cited URL is in the ledger
+python3 -m unittest discover -s scripts/research -v   # evidence-ledger and shape tools
+python3 scripts/research/check_chapter_sources.py     # every cited URL is in its guide's ledger
+python3 scripts/research/check_chapter_shape.py src/content/<guide>/NN-x.mdx --require-draft
+python3 scripts/research/check_chapter_shape.py --all # every shaped chapter; unaccepted = drafts
 ```
 
-CI (`.github/workflows/fact-lint.yml`) runs both lints, the ledger-tool tests and the citation
-check on every pull request, with no baseline: since Wave 1 corrected the June chapters, any hit
-fails. When you add a known-false row or a name row, run the two lints over the whole repository
-first: a new row can match old text in a guide you are not editing.
+CI (`.github/workflows/fact-lint.yml`) runs both lints, the ledger-tool tests, the citation check
+and the shape check (`--all`) on every pull request, with no baseline: since Wave 1 corrected the
+June chapters, any hit fails. When you add a known-false row or a name row, run the two lints over
+the whole repository first: a new row can match old text in a guide you are not editing. A new
+guide needs its dossier in `GUIDE_DOSSIERS` (`check_chapter_sources.py`) before its citations can
+pass.
 
 ## Branches, commits, pull requests
 
