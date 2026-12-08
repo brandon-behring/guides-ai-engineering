@@ -5,14 +5,19 @@ needs, and ``run_harness`` makes each piece explicit:
 
 - **Context accounting per step.** Before each call it builds the context the model would read
   (instructions, tool definitions, the goal, then every earlier step) and records its size.
-- **A compaction trigger.** When that context passes ``compact_at x context_budget``, it clears
-  older tool results (``compaction="clear"``) or compacts older steps (``"compact"``) first.
+- **A trigger for clearing or compaction.** When that context passes
+  ``compact_at x context_budget``, it first applies the configured edit: clearing, which replaces
+  older tool results with placeholders (``compaction="clear"``), or compaction, which folds older
+  steps into one summary (``"compact"``). The two are different operations with different losses
+  (``mini_harness.compaction``); ``compact_at`` triggers whichever is configured.
 - **The permission gate**, with the taint rule, from ``mini_harness.permissions``.
 - **Stop conditions**, each with its own status: ``complete`` (the policy finished),
-  ``max_steps`` (the step budget), ``token_budget`` (the next call would take the run's spend,
-  input plus output tokens, past ``token_budget``), ``loop_detected`` (the same tool and arguments
-  twice in the recent window, with exactly ``mini_agent``'s semantics), and ``context_overflow``
-  (even after compaction the context exceeds its budget, so no call could be made).
+  ``max_steps`` (the step budget), ``token_budget`` (the next call's input, its context, would
+  take the run's spend past ``token_budget``; the output cannot be known in advance, so the final
+  spend, a finishing call included, can pass the cap by one call's output), ``loop_detected``
+  (the same tool and arguments twice in the recent window, with exactly ``mini_agent``'s
+  semantics), and ``context_overflow`` (even after clearing or compaction the context exceeds its
+  budget, so no call could be made).
 
 Tool errors become actionable observations (``tools.error_observation``); unknown tools get
 ``run_agent``'s observation, word for word.
@@ -44,7 +49,7 @@ from .compaction import (
 from .context import Context, Segment, agent_prefix, render_action, step_segments
 from .permissions import Approver, Gate, GateEvent, PermissionPolicy, deny_all
 from .tokens import count_tokens
-from .tools import ToolSpec, error_observation
+from .tools import ToolSpec, _check_loop_limits, error_observation
 
 STOP_REASONS: tuple[str, ...] = (
     "complete",
@@ -102,9 +107,14 @@ class HarnessTrace:
         ``status`` is one of ``STOP_REASONS``.
     steps : list of HarnessStep
     spent : int
-        Total input plus output tokens over the calls made.
+        Total input plus output tokens over the calls made. It can exceed ``token_budget`` by up
+        to one call's output (see ``run_harness``).
     events : list of (int, str)
-        Every clearing or compaction: the step it preceded, and what it did.
+        Every clearing or compaction: the step it preceded, or would have preceded when the run
+        stopped before that call, and what it did.
+    unmatched_rules : list of str
+        Permission rule patterns that matched none of the run's tools (often a typo); empty
+        without a permission policy.
 
     Examples
     --------
@@ -116,6 +126,7 @@ class HarnessTrace:
     steps: list[HarnessStep] = field(default_factory=list)
     spent: int = 0
     events: list[tuple[int, str]] = field(default_factory=list)
+    unmatched_rules: list[str] = field(default_factory=list)
 
     @property
     def stop_reason(self) -> str:
@@ -137,15 +148,29 @@ def _check_args(
     compaction: str,
     keep_last: int,
     permission: PermissionPolicy | None,
+    *,
+    summarize: Summarizer,
+    approver: Approver,
+    loop_window: int,
+    max_obs_chars: int,
 ) -> None:
+    """Check every ``run_harness`` setting up front, so a bad one fails before any call is made.
+
+    Examples
+    --------
+    >>> _check_args(2000, 20000, 8, 0.8, "clear", 2, None, summarize=extractive_summary,
+    ...             approver=deny_all, loop_window=1, max_obs_chars=4000)
+    Traceback (most recent call last):
+    ValueError: loop_window must be an int >= 2 (a smaller window can never see a repeat), got 1
+    """
     for name, value, low in (
         ("context_budget", context_budget, 1),
         ("token_budget", token_budget, 1),
-        ("max_steps", max_steps, 1),
         ("keep_last", keep_last, 0),
     ):
         if isinstance(value, bool) or not isinstance(value, int) or value < low:
             raise ValueError(f"{name} must be an int >= {low}, got {value!r}")
+    _check_loop_limits(max_steps, loop_window, max_obs_chars)
     if isinstance(compact_at, bool) or not isinstance(compact_at, (int, float)):
         raise ValueError(f"compact_at must be a number in (0, 1], got {compact_at!r}")
     if not 0 < compact_at <= 1:
@@ -154,6 +179,10 @@ def _check_args(
         raise ValueError(f"compaction must be one of {COMPACTIONS}, got {compaction!r}")
     if permission is not None and not isinstance(permission, PermissionPolicy):
         raise TypeError(f"permission must be a PermissionPolicy or None, got {permission!r}")
+    if not callable(summarize):
+        raise TypeError(f"summarize must be callable, got {summarize!r}")
+    if not callable(approver):
+        raise TypeError(f"approver must be callable, got {approver!r}")
 
 
 def _edit(history: list[Segment], compaction: str, keep_last: int, summarize: Summarizer) -> Edit:
@@ -201,15 +230,20 @@ def run_harness(
     approver: Approver = deny_all,
     loop_window: int = 4,
     max_obs_chars: int = 4000,
+    strict_rules: bool = False,
 ) -> HarnessTrace:
-    """Run the loop with context accounting, a compaction trigger, a gate and stop conditions.
+    """Run the loop with context accounting, a clearing or compaction trigger, a gate and stops.
 
     Each step: build the context (instructions, tool definitions, goal, earlier steps); if it is
-    past ``compact_at x context_budget``, clear or compact the step history; stop with
-    ``context_overflow`` if it is still over the budget, or with ``token_budget`` if this call
-    would take the spend past ``token_budget``; otherwise call the policy, add the call's input
-    and output tokens to the spend, and act on its decision with ``run_agent``'s semantics
-    (finish, loop detection, unknown tool, errors as observations, bounded observations).
+    past ``compact_at x context_budget``, clear or compact the step history, as ``compaction``
+    says; stop with ``context_overflow`` if it is still over the budget, or with ``token_budget``
+    if this call's input (its context) would take the spend past ``token_budget``; otherwise call
+    the policy, add the call's input and output tokens to the spend, and act on its decision with
+    ``run_agent``'s semantics (finish, loop detection, unknown tool, errors as observations,
+    bounded observations).
+
+    The output of a call cannot be known before it is made, so the check counts the input only:
+    the final spend, a finishing call included, can pass ``token_budget`` by one call's output.
 
     Parameters
     ----------
@@ -222,14 +256,17 @@ def run_harness(
     context_budget : int
         The most tokens one call may read.
     token_budget : int
-        The most tokens (input plus output, summed over calls) the run may spend.
+        The spend cap (input plus output, summed over calls). A call is not made when its input
+        would pass the cap; the call's output can still carry the final spend past it.
     max_steps : int, optional
         The step budget. Default 8.
     compact_at : float, optional
-        Fraction of ``context_budget`` that triggers compaction, in (0, 1]. Default 0.8.
+        Fraction of ``context_budget`` at which the configured edit runs, clearing or compaction
+        (``compaction`` chooses), in (0, 1]. Default 0.8.
     compaction : str, optional
-        ``"clear"`` (older tool results become placeholders) or ``"compact"`` (older steps become
-        one summary). Default ``"clear"``.
+        Which edit the trigger runs: ``"clear"`` (clearing: older tool results become
+        placeholders) or ``"compact"`` (compaction: older steps become one summary). Default
+        ``"clear"``.
     keep_last : int, optional
         Tool results (for ``clear``) or steps (for ``compact``) kept verbatim. Default 2.
     summarize : callable, optional
@@ -239,7 +276,11 @@ def run_harness(
     approver : callable, optional
         Asked when the gate says ``ask``; ``deny_all`` by default.
     loop_window, max_obs_chars : int, optional
-        As in ``run_agent``.
+        As in ``run_agent``; ``loop_window`` at least 2 (a smaller window never sees a repeat),
+        ``max_obs_chars`` at least 1.
+    strict_rules : bool, optional
+        Refuse a permission rule that matches none of ``tools`` (see ``permissions.Gate``).
+        Either way, such rules are listed in ``HarnessTrace.unmatched_rules``.
 
     Returns
     -------
@@ -248,8 +289,12 @@ def run_harness(
     Raises
     ------
     ValueError
-        A budget, ``max_steps`` or ``keep_last`` that is not an int in range; ``compact_at``
-        outside (0, 1]; an unknown ``compaction``; a tool without ``fn``.
+        A budget, ``max_steps``, ``keep_last``, ``loop_window`` or ``max_obs_chars`` that is not
+        an int in range; ``compact_at`` outside (0, 1]; an unknown ``compaction``; a tool without
+        ``fn``; with ``strict_rules``, a rule that matches no tool.
+    TypeError
+        ``permission`` is not a ``PermissionPolicy``, or ``summarize`` or ``approver`` is not
+        callable.
 
     Examples
     --------
@@ -263,16 +308,32 @@ def run_harness(
     ('token_budget', 4)
     """
     _check_args(
-        context_budget, token_budget, max_steps, compact_at, compaction, keep_last, permission
+        context_budget,
+        token_budget,
+        max_steps,
+        compact_at,
+        compaction,
+        keep_last,
+        permission,
+        summarize=summarize,
+        approver=approver,
+        loop_window=loop_window,
+        max_obs_chars=max_obs_chars,
     )
     for spec in tools:
         if not isinstance(spec, ToolSpec) or spec.fn is None:
             raise ValueError(f"tools must be ToolSpecs with an fn, got {spec!r}")
     registry = {spec.name: spec for spec in tools}
-    gate = Gate(tools, permission, approver) if permission is not None else None
+    gate = (
+        Gate(tools, permission, approver, strict_rules=strict_rules)
+        if permission is not None
+        else None
+    )
     prefix = (*agent_prefix(instructions, tools), Segment("user", goal))
     history: list[Segment] = []
     run = HarnessTrace(trace=AgentTrace(goal=goal))
+    if gate is not None:
+        run.unmatched_rules = list(gate.unmatched_rules)
     recent: list[str] = []
 
     for n in range(1, max_steps + 1):

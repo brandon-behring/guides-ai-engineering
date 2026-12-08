@@ -1,6 +1,6 @@
 {
   "name": "One harness, every way a run ends",
-  "note": "Every trace is real mini_harness.run_harness output over the scenarios world: scripted policies (deterministic stand-ins for the model), the permission gate (reads allowed by rule; writes default to ask; scenarios.refund_reviewer is a scripted reviewer), and the stop conditions. Before each call the harness measures the context with the package's token proxy; spend is each call's input plus its output, cumulative. Authored: the world, the policies, the reviewer and the predict and lesson text.",
+  "note": "Every trace is real mini_harness.run_harness output over the scenarios world: scripted policies (deterministic stand-ins for the model), the permission gate (reads allowed by rule; writes default to ask; scenarios.refund_reviewer is a scripted reviewer), and the stop conditions. Before each call the harness measures the context with the package's token proxy; spend is each call's input plus its output, cumulative. Authored: the world, the policies, the reviewer and the predict and lesson text. Assumed: the limits of each scenario, chosen so that its stop condition fires; the token proxy stands in for a tokenizer.",
   "tools": [
     {
       "name": "order_status",

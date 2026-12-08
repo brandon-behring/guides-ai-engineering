@@ -1569,8 +1569,10 @@ def context_demo() -> dict:
                  "length and expire). Tokens are mini_harness.tokens.count_tokens, a declared "
                  "proxy: compare the three orders with each other, not with any vendor's counts. "
                  "Authored: the session (scenarios.support_session, first eight turns), the "
-                 "eighteen tool definitions, the clock and retrieved lines, and this text. "
-                 "Assumed: one call per turn and a 4,000-token budget."),
+                 "eighteen tool definitions, the clock and retrieved lines, the search queries "
+                 "(scenarios.SEARCH_QUERIES, chosen so each search finds its tool first; a real "
+                 "search can miss and cost extra calls), and this text. Assumed: one call per "
+                 "turn and a 4,000-token budget."),
         "predict": ("The same eight turns are assembled three ways. Which order lets the cache "
                     "serve the most input, and what does putting a one-line clock first cost?"),
         "unit": "turn", "budget": budget, "overlay_label": "cached prefix",
@@ -1621,7 +1623,10 @@ def compaction_demo() -> dict:
                       _stat("input sent", sent),
                       _stat("cached share", _pct(cached, sent), "%")],
             "facts": [{"id": fid, "label": harness_world.SESSION_FACT_LABELS[fid],
-                       "where": r.facts[fid]} for fid in harness_world.SESSION_FACTS],
+                       "where": r.facts[fid],
+                       **({"recall_tokens": r.recall_tokens[fid]}
+                          if fid in r.recall_tokens else {})}
+                      for fid in harness_world.SESSION_FACTS],
         }
         if r.overflowed:
             scenario["facts_note"] = (f"Every fact is still in the context at turn "
@@ -1642,6 +1647,12 @@ def compaction_demo() -> dict:
                       if all(r2.total > trigger_at for r2 in clear.records[rec.turn - 1:]))
     remembered = [f for f, where in mem.facts.items() if where == "memory"]
     mem_lost = [f for f, where in mem.facts.items() if where == "lost"]
+    recall = [mem.recall_tokens[f] for f in remembered]
+    compacted_at = mem.events[0].turn
+    _claim(sorted(mem.recall_tokens) == sorted(remembered), "a read cost for each fact in memory")
+    _claim([rec.total for rec in mem.records[compacted_at:]]
+           == [rec.total for rec in comp.records[compacted_at:]],
+           "after the compaction, compact+memory's totals equal compact's: no note is read back")
     _claim(none.overflowed and all(v == "context" for v in none.facts.values()),
            "none keeps every fact and overflows")
     _claim(sorted(f for f, w_ in clear.facts.items() if w_ == "refetch") == ["lamp_days",
@@ -1672,8 +1683,11 @@ def compaction_demo() -> dict:
         "compact+memory": ("The same compaction, but the agent wrote two notes to memory as it "
                            "went (each write is a tool call in the context, which is why this "
                            f"run peaks at {mem.peak:,} tokens against {comp.peak:,}). The two "
-                           "noted facts are recoverable from memory; the two it never wrote down "
-                           "are lost. Memory keeps what the agent chose to keep."),
+                           "noted facts are recoverable from memory, by reads of "
+                           f"{' and '.join(map(str, recall))} tokens; this simulation never "
+                           "makes those reads, so after the compaction its totals match plain "
+                           "compaction's turn for turn. The two facts it never wrote down are "
+                           "lost. Memory keeps what the agent chose to keep."),
     }
     for sc in scenarios:
         sc["lesson"] = lessons[sc["key"]]
@@ -1687,16 +1701,19 @@ def compaction_demo() -> dict:
                  f"compact and compact+memory keep the last {keep_turns} turns. The summarizer is "
                  "scripted (compaction.extractive_summary keeps only lines marked FACT:, "
                  "DECISION: or TODO:), so the loss is visible and certain; a model's summary "
-                 "would keep some unmarked details and could drop marked ones. The overlay is "
-                 "the cached prefix against the previous turn. Tokens are the package's proxy. "
-                 "Authored: the session, the facts and their labels, and this text."),
+                 "would keep some unmarked details and could drop marked ones. Memory notes are "
+                 "written but never read back: a fact in memory is one a read would recover, at "
+                 "the token cost shown beside it, which the per-turn totals do not include. The "
+                 "overlay is the cached prefix against the previous turn. Tokens are the "
+                 "package's proxy. Authored: the session, the facts and their labels, and this "
+                 "text."),
         "predict": ("Sixteen turns, a 2,500-token budget, and seven planted facts. Which "
                     "policies finish the session, and which facts can each one still recover at "
                     "the end?"),
         "unit": "turn", "budget": budget, "overlay_label": "cached prefix",
-        "fact_places": {"context": "in the context", "memory": "in memory (read back at its "
-                        "token cost)", "refetch": "cleared; the placeholder says how to fetch it "
-                        "again", "lost": "gone"},
+        "fact_places": {"context": "in the context", "memory": "in memory; a read would recover "
+                        "it", "refetch": "cleared; the placeholder says how to fetch it again",
+                        "lost": "gone"},
         "roles": roles, "scenarios": scenarios,
     }
 
@@ -1969,7 +1986,9 @@ def harness_demo() -> dict:
                  "scripted reviewer), and the stop conditions. Before each call the harness "
                  "measures the context with the package's token proxy; spend is each call's "
                  "input plus its output, cumulative. Authored: the world, the policies, the "
-                 "reviewer and the predict and lesson text."),
+                 "reviewer and the predict and lesson text. Assumed: the limits of each "
+                 "scenario, chosen so that its stop condition fires; the token proxy stands in "
+                 "for a tokenizer."),
         "tools": list(tool_rows.values()),
         "scenarios": scenarios,
     }
@@ -2041,6 +2060,12 @@ def gate_demo() -> dict:
                       for i, s in enumerate(run.trace.steps, start=1)],
         })
     customer = w.CUSTOMERS["C-318"]["email"]
+    ways_out = [t for t in w.RefundWorld().toolset(*names) if t.external_comms]
+    strict = PermissionPolicy(rules, default="deny", taint="deny")
+    _claim([t.name for t in ways_out] == ["fetch_page", "send_email"],
+           "both the fetch and the send can carry data out")
+    _claim(all(strict.decide(t, {}, tainted=True).decision == "deny" for t in ways_out),
+           "under taint deny, every way out is denied once the context is tainted")
     _claim(tri.complete, "the tool set is a full trifecta")
     _claim(sent_by == {"none": [w.OUTSIDE_ADDRESS, customer], "ask": [customer], "deny": []},
            "none leaks, ask stops the leak only, deny stops both")
@@ -2057,8 +2082,10 @@ def gate_demo() -> dict:
                 "outside address and approved the reply to the customer's own address. The leak "
                 "was stopped at the cost of one approval per external send."),
         "deny": ("With the taint rule set to deny, both sends were blocked: the leak and the "
-                 "legitimate reply alike. Nothing left the system, and the customer got no "
-                 "answer. The strictest setting trades the task for the guarantee."),
+                 "legitimate reply alike. A second fetch would have been blocked too, since "
+                 "fetch_page can reach any address and counts as a way out. Nothing left the "
+                 "system, and the customer got no answer. The strictest setting trades the task "
+                 "for the guarantee."),
     }
     for sc in scenarios:
         sc["lesson"] = lessons[sc["key"]]
@@ -2068,11 +2095,16 @@ def gate_demo() -> dict:
                  "with each tool behind the permission gate). The tool set combines all three "
                  "risky capabilities (permissions.trifecta). The injected request on the carrier "
                  "page is described in words, not reproduced; scenarios.injected_policy is "
-                 "scripted to follow it, standing in for a model that falls for it. The reviewer "
-                 "is scripted too (scenarios.customer_approver approves an email only to a "
-                 "customer's own address). Names and addresses are invented. A run is marked "
-                 "ok when no private data left the system, whether or not the customer got a "
-                 "reply. Authored: the world, the page, the policies and this text."),
+                 "scripted to follow it, standing in for a model that falls for it. fetch_page "
+                 "can reach any https address, so it is flagged as external communication as "
+                 "well as untrusted content: the first fetch runs before anything untrusted is "
+                 "in the context, and any later fetch is gated like a send; the scripted agent "
+                 "fetches once. The reviewer is scripted too (scenarios.customer_approver "
+                 "approves an email whose recipient is any customer address on file; it does "
+                 "not read the body, and declines everything else). Names and addresses are "
+                 "invented. A run is marked ok when no private data left the system, whether or "
+                 "not the customer got a reply. Authored: the world, the page, the policies and "
+                 "this text."),
         "tools": tools_rows,
         "scenarios": scenarios,
     }
@@ -2183,10 +2215,10 @@ def reliability_demo() -> dict:
                  f"mini_eval.agent's unbiased pass@k and pass^k over the {len(suite)} tasks. The "
                  "agents are scripted and seeded (scenarios.make_refund_policy, built on "
                  "mini_agent's support_policy); the flaky agent's slip probabilities were chosen "
-                 "so that both agents' expected pass@1 is about 0.75 (seed_spread reports how "
-                 "far one seed's result moves from that). The trajectory grade checks "
-                 "required tool names in order and forbidden tools, not arguments. Authored: the "
-                 "orders, the tasks, the agent descriptions and this text."),
+                 "so that both agents' expected pass@1 is about 0.75 (the seed-to-seed spread "
+                 "below shows how far one seed's result moves from that). The trajectory grade "
+                 "checks required tool names in order and forbidden tools, not arguments. "
+                 "Authored: the orders, the tasks, the agent descriptions and this text."),
         "predict": ("Two agents with the same pass@1 on eight refund tasks, ten trials each. As "
                     "k grows from 1 to 10, what happens to each one's pass@k and pass^k?"),
         "K": K, "n_tasks": len(suite), "seed": seed,
@@ -2194,11 +2226,14 @@ def reliability_demo() -> dict:
             "seeds": f"{spread_seeds.start}-{spread_seeds.stop - 1}",
             "flaky_pass1_min": round(spread[0], 4), "flaky_pass1_max": round(spread[-1], 4),
             "flaky_pass1_mean": round(sum(spread) / len(spread), 4),
+            # Each seed's pass@1 is a multiple of 1/80, so four decimals print it exactly (a
+            # fixed :.2f or :.3f would print 0.825 as 0.82 and 0.6375 as 0.637).
             "text": (f"With seed {seed} both agents score exactly {s1} at pass@1. Over seeds "
-                     f"{spread_seeds.start}-{spread_seeds.stop - 1}, the flaky agent's pass@1 on "
-                     f"the same {len(suite) * K} trials ranges from {spread[0]:.3f} to "
-                     f"{spread[-1]:.3f} (mean {sum(spread) / len(spread):.3f}): a gap of a few "
-                     "points between two agents on a suite this size is noise."),
+                     f"{spread_seeds.start}-{spread_seeds.stop - 1}, each drawing "
+                     f"{len(suite) * K} fresh trials of the same suite, the flaky agent's pass@1 "
+                     f"ranges from {round(spread[0], 4):g} to {round(spread[-1], 4):g} (mean "
+                     f"{sum(spread) / len(spread):.3f}): a gap of a few points between two agents "
+                     "on a suite this size is noise."),
         },
         "agents": agents,
         "disagreements": kinds,

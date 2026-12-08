@@ -1,6 +1,6 @@
 {
   "name": "Same pass@1, different reliability",
-  "note": "Computed by mini_harness.trials.run_trials (10 trials per task, seed 2026, a fresh world per trial) and reliability_table, which averages mini_eval.agent's unbiased pass@k and pass^k over the 8 tasks. The agents are scripted and seeded (scenarios.make_refund_policy, built on mini_agent's support_policy); the flaky agent's slip probabilities were chosen so that both agents' expected pass@1 is about 0.75 (seed_spread reports how far one seed's result moves from that). The trajectory grade checks required tool names in order and forbidden tools, not arguments. Authored: the orders, the tasks, the agent descriptions and this text.",
+  "note": "Computed by mini_harness.trials.run_trials (10 trials per task, seed 2026, a fresh world per trial) and reliability_table, which averages mini_eval.agent's unbiased pass@k and pass^k over the 8 tasks. The agents are scripted and seeded (scenarios.make_refund_policy, built on mini_agent's support_policy); the flaky agent's slip probabilities were chosen so that both agents' expected pass@1 is about 0.75 (the seed-to-seed spread below shows how far one seed's result moves from that). The trajectory grade checks required tool names in order and forbidden tools, not arguments. Authored: the orders, the tasks, the agent descriptions and this text.",
   "predict": "Two agents with the same pass@1 on eight refund tasks, ten trials each. As k grows from 1 to 10, what happens to each one's pass@k and pass^k?",
   "K": 10,
   "n_tasks": 8,
@@ -10,7 +10,7 @@
     "flaky_pass1_min": 0.6375,
     "flaky_pass1_max": 0.825,
     "flaky_pass1_mean": 0.7469,
-    "text": "With seed 2026 both agents score exactly 0.75 at pass@1. Over seeds 0-19, the flaky agent's pass@1 on the same 80 trials ranges from 0.637 to 0.825 (mean 0.747): a gap of a few points between two agents on a suite this size is noise."
+    "text": "With seed 2026 both agents score exactly 0.75 at pass@1. Over seeds 0-19, each drawing 80 fresh trials of the same suite, the flaky agent's pass@1 ranges from 0.6375 to 0.825 (mean 0.747): a gap of a few points between two agents on a suite this size is noise."
   },
   "agents": [
     {

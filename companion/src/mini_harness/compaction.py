@@ -26,7 +26,9 @@ are less predictable, which is why the guide measures them instead of assuming t
 ``compact`` and ``compact+memory`` and reports, per turn, the tokens by role and the tokens a
 prefix cache would serve; every clearing or compaction event; whether and when the context
 overflowed; and where each planted fact can still be found at the end (in the context, in memory,
-fetchable again, or lost).
+fetchable again, or lost). The simulation writes notes to memory but never reads one back, so a
+fact found ``in memory`` is one a read *could* recover; ``SessionResult.recall_tokens`` gives
+what that read would cost, which the per-turn totals do not include.
 
 Stdlib-only, **for learning, not production**.
 """
@@ -268,7 +270,7 @@ def compact(
         return Edit("compact", history, (), total, total)
     text = summarize(older)
     if not isinstance(text, str):
-        raise TypeError(f"summarize must return a str, got {type(text).__name__}")
+        raise TypeError(f"summarize must return a str, got {type(text).__name__}: {text!r}")
     summary = Segment("summary", text, name="summary", turn=max(s.turn for s in older))
     new = (summary, *(s for s in history if s.turn in keep))
     return Edit("compact", new, tuple(older), _tokens(history), _tokens(new))
@@ -315,7 +317,7 @@ class MemoryStore:
         if not isinstance(key, str) or not key.strip():
             raise ValueError(f"key must be a non-empty str, got {key!r}")
         if not isinstance(text, str):
-            raise TypeError(f"text must be a str, got {type(text).__name__}")
+            raise TypeError(f"text must be a str, got {type(text).__name__}: {text!r}")
         self._notes[key] = text
 
     def read(self, key: str, turn: int = 0) -> Segment:
@@ -551,6 +553,10 @@ class SessionResult:
         Planted fact id to where it can be found at the end: ``context``, ``memory``,
         ``refetch`` (inside a cleared result whose placeholder is still in the context) or
         ``lost``.
+    recall_tokens : dict of str to int
+        For each fact found in ``memory``, what reading back its note would cost
+        (``MemoryStore.read(key).tokens``). The simulation never makes that read, so the
+        per-turn totals do not include it.
     memory_keys : list of str
         Notes in memory at the end.
     final : Context or None
@@ -569,6 +575,7 @@ class SessionResult:
     records: list[TurnRecord] = field(default_factory=list)
     events: list[SessionEvent] = field(default_factory=list)
     facts: dict[str, str] = field(default_factory=dict)
+    recall_tokens: dict[str, int] = field(default_factory=dict)
     memory_keys: list[str] = field(default_factory=list)
     final: Context | None = None
 
@@ -626,24 +633,48 @@ def _plural(n: int, word: str) -> str:
 
 
 def _edit_detail(edit: Edit) -> str:
+    """One line describing a clearing or compaction, for ``SessionEvent.detail``.
+
+    An earlier summary folded into a new one is reported apart from the turns, since it is
+    neither a turn of its own nor one segment of the conversation.
+
+    Examples
+    --------
+    >>> h = [Segment("summary", "FACT: card expired", turn=1),
+    ...      Segment("user", "The log: " + "row " * 40, turn=2),
+    ...      Segment("assistant", "Read it.", turn=2), Segment("user", "next", turn=3)]
+    >>> _edit_detail(compact(h, keep_last_turns=1))
+    're-summarized the earlier summary and compacted turn 2 (2 segments) into one summary \
+(35 tokens freed)'
+    """
     if edit.kind == "clear":
         names = sorted({s.name for s in edit.removed})
         return (
             f"cleared {_plural(len(edit.removed), 'older tool result')} "
             f"({edit.tokens_saved:,} tokens freed): " + ", ".join(names)
         )
-    turns = sorted({s.turn for s in edit.removed})
+    resummarized = any(s.role == "summary" for s in edit.removed)
+    fresh = [s for s in edit.removed if s.role != "summary"]
+    freed = f"({edit.tokens_saved:,} tokens freed)"
+    if not fresh:
+        return f"re-summarized the earlier summary, with no newer turns to fold in {freed}"
+    turns = sorted({s.turn for s in fresh})
     span = f"turn {turns[0]}" if turns[0] == turns[-1] else f"turns {turns[0]}-{turns[-1]}"
-    return (
-        f"compacted {span} ({_plural(len(edit.removed), 'segment')}) into one summary "
-        f"({edit.tokens_saved:,} tokens freed)"
-    )
+    lead = "re-summarized the earlier summary and compacted" if resummarized else "compacted"
+    return f"{lead} {span} ({_plural(len(fresh), 'segment')}) into one summary {freed}"
 
 
 def _locate(
     needle: str, final: Sequence[Segment], memory: MemoryStore | None, cleared: Sequence[Segment]
 ) -> str:
-    """Where a planted fact can still be found: context, memory, refetch, or lost."""
+    """Where a planted fact can still be found: context, memory, refetch, or lost.
+
+    Examples
+    --------
+    >>> m = MemoryStore(); m.write("contact", "no calls before the 14th")
+    >>> _locate("14th", [Segment("user", "hi")], m, []), _locate("refund", [], m, [])
+    ('memory', 'lost')
+    """
     if any(needle in s.text for s in final):
         return "context"
     if memory is not None and any(needle in text for _, text in memory.items()):
@@ -652,6 +683,19 @@ def _locate(
     if any(needle in s.text and (s.name, s.turn) in placeholders for s in cleared):
         return "refetch"
     return "lost"
+
+
+def _recall_cost(needle: str, memory: MemoryStore) -> int:
+    """Tokens of reading back the first note that holds ``needle``.
+
+    Examples
+    --------
+    >>> m = MemoryStore(); m.write("contact", "no calls before the 14th")
+    >>> _recall_cost("14th", m) == m.read("contact").tokens
+    True
+    """
+    key = next(k for k, text in memory.items() if needle in text)
+    return memory.read(key).tokens
 
 
 def _check_session_args(
@@ -689,6 +733,12 @@ def simulate_session(
     policy acts once: ``clear`` clears older tool results, ``compact`` and ``compact+memory``
     compact older turns; ``none`` does nothing. The context is then recorded as sent. A context
     over the budget ends the session with status ``overflow``.
+
+    Memory is written but never read back: no turn of the scripted session reads a note into its
+    context. A fact placed ``memory`` is therefore recoverable by a read costing
+    ``MemoryStore.read(key).tokens`` (reported in ``SessionResult.recall_tokens``), a cost the
+    per-turn totals leave out. Under ``compact+memory`` those totals include each write's tool
+    call and result, and no read.
 
     Parameters
     ----------
@@ -730,6 +780,12 @@ def simulate_session(
     >>> r = simulate_session(turns, budget=300, policy="clear", keep_last_results=1)
     >>> r.status, len(r.events) > 0
     ('complete', True)
+    >>> noted = [Turn("no calls before the 14th", notes=(("contact", "no calls before 14th"),)),
+    ...          *turns]
+    >>> m = simulate_session(noted, 300, "compact+memory", facts={"calls": "14th"},
+    ...                      keep_last_turns=1)
+    >>> m.facts, m.recall_tokens
+    ({'calls': 'memory'}, {'calls': 10})
     """
     facts = dict(facts or {})
     _check_session_args(turns, budget, policy, trigger, facts)
@@ -769,5 +825,11 @@ def simulate_session(
 
     final_segments = result.final.segments if result.final else ()
     result.facts = {fid: _locate(n, final_segments, memory, cleared) for fid, n in facts.items()}
+    if memory is not None:
+        result.recall_tokens = {
+            fid: _recall_cost(facts[fid], memory)
+            for fid, where in result.facts.items()
+            if where == "memory"
+        }
     result.memory_keys = memory.keys() if memory else []
     return result

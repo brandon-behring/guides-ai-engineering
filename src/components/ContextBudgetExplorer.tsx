@@ -8,6 +8,11 @@
  * sub-agent's own context) and an optional budget line. Predict first, then compare the
  * scenarios. Every value in the chart is also in the readout panel and the comparison table.
  *
+ * Keyboard and screen-reader path: the range slider selects a turn or call, and the readout
+ * below it (aria-live) announces every value. The bars inside the chart image respond to the
+ * mouse only, as in AgentReliabilityExplorer, so they add no tab stops a screen reader cannot
+ * reach inside role="img".
+ *
  * Colours: each group keeps one site series token (--series-N) in every demo, chosen in the
  * data, so a group never changes colour between scenarios or demos.
  */
@@ -19,7 +24,7 @@ type Point = {
   overlay?: number | null; event?: string; who?: string;
 };
 type Stat = { label: string; value: number; unit: string };
-type Fact = { id: string; label: string; where: string };
+type Fact = { id: string; label: string; where: string; recall_tokens?: number };
 type Returned = {
   name: string; tokens_inside: number; tokens_processed: number;
   tokens_returned: number; returned: string;
@@ -180,9 +185,8 @@ export default function ContextBudgetExplorer({ data }: { data: Data }) {
               const segs = data.roles.filter((g) => (p.by_role[g.key] ?? 0) > 0);
               const active = i === sel;
               return (
-                <g key={i} tabIndex={0} role="button" aria-label={ariaFor(p)}
-                  onMouseEnter={() => setSel(i)} onFocus={() => setSel(i)} onClick={() => setSel(i)}
-                  style={{ cursor: 'pointer', outline: 'none' }}>
+                <g key={i} onMouseEnter={() => setSel(i)} onClick={() => setSel(i)}
+                  style={{ cursor: 'pointer' }}>
                   {/* hit target: the whole band, taller than the bar */}
                   <rect x={cx(i) - band / 2} y={padT} width={band} height={H - padT - padB}
                     fill={active ? 'var(--color-bg-subtle,#f4f4f4)' : 'transparent'} />
@@ -294,6 +298,7 @@ export default function ContextBudgetExplorer({ data }: { data: Data }) {
                       <td style={{ padding: '2px 10px 2px 0' }}>{f.label}</td>
                       <td style={{ padding: '2px 0', color: PLACE_COLOR[f.where] ?? INK, fontWeight: 600 }}>
                         {f.where === 'lost' ? '✗ ' : '✓ '}{data.fact_places?.[f.where] ?? f.where}
+                        {f.recall_tokens != null && `, at ${fmt(f.recall_tokens)} tokens`}
                       </td>
                     </tr>
                   ))}

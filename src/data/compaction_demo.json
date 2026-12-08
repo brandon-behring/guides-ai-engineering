@@ -1,13 +1,13 @@
 {
   "name": "Four ways to stay under budget",
-  "note": "Computed by mini_harness.compaction.simulate_session over scenarios.support_session: sixteen authored turns with seven planted facts. Each policy acts once a turn's context passes 80% of the 2,500-token budget: clear keeps the last 2 tool results, compact and compact+memory keep the last 2 turns. The summarizer is scripted (compaction.extractive_summary keeps only lines marked FACT:, DECISION: or TODO:), so the loss is visible and certain; a model's summary would keep some unmarked details and could drop marked ones. The overlay is the cached prefix against the previous turn. Tokens are the package's proxy. Authored: the session, the facts and their labels, and this text.",
+  "note": "Computed by mini_harness.compaction.simulate_session over scenarios.support_session: sixteen authored turns with seven planted facts. Each policy acts once a turn's context passes 80% of the 2,500-token budget: clear keeps the last 2 tool results, compact and compact+memory keep the last 2 turns. The summarizer is scripted (compaction.extractive_summary keeps only lines marked FACT:, DECISION: or TODO:), so the loss is visible and certain; a model's summary would keep some unmarked details and could drop marked ones. Memory notes are written but never read back: a fact in memory is one a read would recover, at the token cost shown beside it, which the per-turn totals do not include. The overlay is the cached prefix against the previous turn. Tokens are the package's proxy. Authored: the session, the facts and their labels, and this text.",
   "predict": "Sixteen turns, a 2,500-token budget, and seven planted facts. Which policies finish the session, and which facts can each one still recover at the end?",
   "unit": "turn",
   "budget": 2500,
   "overlay_label": "cached prefix",
   "fact_places": {
     "context": "in the context",
-    "memory": "in memory (read back at its token cost)",
+    "memory": "in memory; a read would recover it",
     "refetch": "cleared; the placeholder says how to fetch it again",
     "lost": "gone"
   },
@@ -1132,7 +1132,8 @@
         {
           "id": "no_calls",
           "label": "no phone calls before the 14th (user's message, turn 2)",
-          "where": "memory"
+          "where": "memory",
+          "recall_tokens": 19
         },
         {
           "id": "spanish",
@@ -1142,7 +1143,8 @@
         {
           "id": "wh_ticket",
           "label": "return ticket WH-5521 (tool result, turn 5)",
-          "where": "memory"
+          "where": "memory",
+          "recall_tokens": 22
         },
         {
           "id": "lamp_days",
@@ -1160,7 +1162,7 @@
           "where": "context"
         }
       ],
-      "lesson": "The same compaction, but the agent wrote two notes to memory as it went (each write is a tool call in the context, which is why this run peaks at 1,999 tokens against 1,934). The two noted facts are recoverable from memory; the two it never wrote down are lost. Memory keeps what the agent chose to keep."
+      "lesson": "The same compaction, but the agent wrote two notes to memory as it went (each write is a tool call in the context, which is why this run peaks at 1,999 tokens against 1,934). The two noted facts are recoverable from memory, by reads of 19 and 22 tokens; this simulation never makes those reads, so after the compaction its totals match plain compaction's turn for turn. The two facts it never wrote down are lost. Memory keeps what the agent chose to keep."
     }
   ]
 }

@@ -26,14 +26,17 @@ than rebuilding either.
   prefix-cache model (`cached_prefix_tokens`) and `assemble` (slots in a stated order).
 - `mini_harness.compaction`: clearing old tool results, compaction with a scripted summarizer
   that keeps only lines marked `FACT:`, `DECISION:` or `TODO:`, a memory store, a handoff note,
-  and `simulate_session` over four policies.
+  and `simulate_session` over four policies (memory is written, never read back; its
+  `recall_tokens` give what each read would cost).
 - `mini_harness.tools`: tool specs with capability flags, a catalog with keyword search,
   pagination of long results, and error observations that say what to try next.
 - `mini_harness.subagents`: `run_subagent` (a fresh context that returns a condensed result)
   and `compare_isolation` (the parent's context against the tokens across all contexts).
 - `mini_harness.permissions`: rules where the first match wins, a default for tools that write,
   the taint rule for untrusted content, a check for the private-data, untrusted-content and
-  outbound combination, and `run_gated_agent`.
+  outbound combination, and `run_gated_agent`. The gate fails closed: a rule or an approver that
+  raises or answers with anything but a bool denies, an unregistered tool is refused, and
+  `PermissionPolicy.unmatched` (or `strict_rules=True`) reports a rule that matches no tool.
 - `mini_harness.trials`: seeded repeated trials, an outcome grade and a trajectory grade,
   pass@k against pass^k, and the runs where the two grades disagree.
 - `mini_harness.harness`: `run_harness`, the loop with context accounting, a compaction

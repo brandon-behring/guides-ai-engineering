@@ -33,7 +33,10 @@ from mini_agent.loop import AgentTrace, Policy, Step, run_agent
 
 from .context import ROLES, Segment, agent_prefix, step_segments
 from .tokens import count_tokens
-from .tools import ToolSpec, paginate
+from .tools import ToolSpec, _check_loop_limits, paginate
+
+CUT_MARKER = " ...[cut to fit]"
+CUT_MARKER_TOKENS = count_tokens(CUT_MARKER)  # reserved inside max_return_tokens
 
 
 def _by_role(segments: Sequence[Segment]) -> dict[str, int]:
@@ -121,10 +124,13 @@ def run_subagent(
     name : str, optional
         A label for the result.
     max_steps, loop_window, max_obs_chars : int, optional
-        Passed to ``run_agent``.
+        Passed to ``run_agent``: ``max_steps`` and ``max_obs_chars`` at least 1, ``loop_window``
+        at least 2 (a smaller window never sees a repeat).
     max_return_tokens : int, optional
-        Cap on the condensed result; a longer answer is cut to that many proxy tokens and says
-        so. No cap by default.
+        Cap on the condensed result, in proxy tokens, marker included: a longer result is cut
+        and ends with ``CUT_MARKER`` (``" ...[cut to fit]"``, whose tokens count toward the
+        cap), so the parent can see it was cut. More than ``CUT_MARKER_TOKENS``. No cap by
+        default.
 
     Returns
     -------
@@ -133,7 +139,8 @@ def run_subagent(
     Raises
     ------
     ValueError
-        ``max_return_tokens`` is not None or an int >= 1, or ``instructions`` is empty.
+        ``max_return_tokens`` is neither None nor an int greater than ``CUT_MARKER_TOKENS``;
+        ``instructions`` is empty; a guard setting is out of range.
 
     Examples
     --------
@@ -148,15 +155,20 @@ def run_subagent(
     '[reader: complete] FACT: the doc is 300 words long.'
     >>> r.tokens_inside > 300 > r.tokens_returned
     True
+    >>> cut = run_subagent("Measure d1", [read], pol, instructions="Answer.", max_return_tokens=10)
+    >>> cut.returned, cut.tokens_returned
+    ('[subagent: ...[cut to fit]', 10)
     """
     if max_return_tokens is not None and (
         isinstance(max_return_tokens, bool)
         or not isinstance(max_return_tokens, int)
-        or max_return_tokens < 1
+        or max_return_tokens <= CUT_MARKER_TOKENS
     ):
         raise ValueError(
-            f"max_return_tokens must be None or an int >= 1, got {max_return_tokens!r}"
+            f"max_return_tokens must be None or an int > {CUT_MARKER_TOKENS} (the cut marker's "
+            f"tokens count toward the cap), got {max_return_tokens!r}"
         )
+    _check_loop_limits(max_steps, loop_window, max_obs_chars)
     prefix = agent_prefix(instructions, tools)
     trace = run_agent(
         goal,
@@ -169,7 +181,8 @@ def run_subagent(
     calls = [sum(s.tokens for s in ctx) for ctx in _call_contexts(prefix, goal, trace.steps)]
     returned = f"[{name}: {trace.status}] {trace.answer}"
     if max_return_tokens is not None and count_tokens(returned) > max_return_tokens:
-        returned = paginate(returned, max_return_tokens).text.rstrip() + " ...[cut to fit]"
+        room = max_return_tokens - CUT_MARKER_TOKENS  # the marker is paid for inside the cap
+        returned = paginate(returned, room).text.rstrip() + CUT_MARKER
     return SubagentResult(
         name=name,
         goal=goal,
@@ -414,7 +427,8 @@ def compare_isolation(
     Raises
     ------
     ValueError
-        ``subtasks`` is empty, or a subtask is not a ``Subtask``.
+        ``subtasks`` is empty, a subtask is not a ``Subtask``, or ``max_steps`` or
+        ``max_obs_chars`` is not an int >= 1.
 
     Examples
     --------
@@ -430,6 +444,7 @@ def compare_isolation(
     >>> rep.delegated_parent_peak < rep.inline_peak, rep.delegated_total > rep.inline_total
     (True, True)
     """
+    _check_loop_limits(max_steps, 4, max_obs_chars)  # run_agent's default loop_window is used
     if not subtasks:
         raise ValueError("subtasks is empty; there is nothing to delegate")
     for sub in subtasks:

@@ -34,7 +34,15 @@ from typing import Protocol
 from mini_agent.loop import Policy, run_agent
 from mini_eval.agent import mean_pass_at_k, mean_pass_hat_k
 
+from .compaction import _strings
 from .tools import ToolSpec
+
+# _trial_seed(seed, i, j) = seed * SEED_STRIDE + i * TASK_STRIDE + j stays distinct, within a
+# run and across consecutive base seeds, only while j < TASK_STRIDE and i <= MAX_TASKS - 1.
+SEED_STRIDE = 1_000_003
+TASK_STRIDE = 1_009
+MAX_TRIALS = TASK_STRIDE  # trials per task
+MAX_TASKS = (SEED_STRIDE - TASK_STRIDE) // TASK_STRIDE + 1  # 991 tasks
 
 DISAGREEMENT_KINDS: dict[str, str] = {
     "right_state_wrong_path": "the end state is right, but the path skipped a required step or "
@@ -57,14 +65,25 @@ class Task:
     expected_state : object
         The world's ``state()`` a correct run leaves; compared with ``==``.
     required : tuple of str, optional
-        Tool names that must appear in this order (other calls may come between them).
+        Tool names that must appear in this order (other calls may come between them). A
+        sequence of names, never a bare string.
     forbidden : tuple of str, optional
-        Tool names that must not appear at all.
+        Tool names that must not appear at all. A sequence of names, never a bare string.
+
+    Raises
+    ------
+    ValueError
+        An empty ``id`` or a blank ``goal``, or a tool both required and forbidden.
+    TypeError
+        ``required`` or ``forbidden`` is a bare string or holds a non-string.
 
     Examples
     --------
     >>> Task("T1", "refund 18342", frozenset({"18342"}), ("order_status", "start_refund")).id
     'T1'
+    >>> Task("T1", "refund 18342", None, required="order_status")
+    Traceback (most recent call last):
+    TypeError: required must be a sequence of str, not a single str: 'order_status'
     """
 
     id: str
@@ -77,9 +96,9 @@ class Task:
         if not isinstance(self.id, str) or not self.id:
             raise ValueError(f"id must be a non-empty str, got {self.id!r}")
         if not isinstance(self.goal, str) or not self.goal.strip():
-            raise ValueError(f"goal of task {self.id!r} must be a non-empty str")
-        object.__setattr__(self, "required", tuple(self.required))
-        object.__setattr__(self, "forbidden", tuple(self.forbidden))
+            raise ValueError(f"goal of task {self.id!r} must be a non-empty str, got {self.goal!r}")
+        object.__setattr__(self, "required", _strings(self.required, "required"))
+        object.__setattr__(self, "forbidden", _strings(self.forbidden, "forbidden"))
         both = sorted(set(self.required) & set(self.forbidden))
         if both:
             raise ValueError(f"task {self.id!r} both requires and forbids {both}")
@@ -123,7 +142,7 @@ def grade_outcome(task: Task, end_state: object) -> Grade:
     'expected end state 3, found 4'
     """
     if not isinstance(task, Task):
-        raise TypeError(f"task must be a Task, got {type(task).__name__}")
+        raise TypeError(f"task must be a Task, got {type(task).__name__}: {task!r}")
     if end_state == task.expected_state:
         return Grade(True, "end state matches")
     return Grade(
@@ -172,7 +191,7 @@ start_refund)'
     'forbidden step taken: start_refund'
     """
     if not isinstance(task, Task):
-        raise TypeError(f"task must be a Task, got {type(task).__name__}")
+        raise TypeError(f"task must be a Task, got {type(task).__name__}: {task!r}")
     called = list(tools_called)
     problems = []
     position = 0
@@ -260,8 +279,35 @@ class TrialReport:
 
 
 def _trial_seed(seed: int, task_index: int, trial: int) -> int:
-    """A distinct, reproducible integer seed per (task, trial)."""
-    return seed * 1_000_003 + task_index * 1_009 + trial
+    """A reproducible integer seed per (task, trial), distinct within the documented limits.
+
+    The seeds are distinct for up to ``MAX_TRIALS`` (1,009) trials per task and ``MAX_TASKS``
+    (991) tasks; past either, two trials would share a seed (``_trial_seed(5, 0, 1009) ==
+    _trial_seed(5, 1, 0)``), so the function refuses them. The formula is kept as it is because
+    the guide's reliability demo was computed with it.
+
+    Raises
+    ------
+    ValueError
+        ``trial`` is not in ``0..MAX_TRIALS - 1`` or ``task_index`` not in ``0..MAX_TASKS - 1``.
+
+    Examples
+    --------
+    >>> _trial_seed(2026, 0, 0), _trial_seed(2026, 1, 0)
+    (2026006078, 2026007087)
+    >>> _trial_seed(5, 0, 1009)
+    Traceback (most recent call last):
+    ValueError: trial must be in 0..1008 so the seeds stay distinct, got 1009
+    """
+    if not 0 <= trial < MAX_TRIALS:
+        raise ValueError(
+            f"trial must be in 0..{MAX_TRIALS - 1} so the seeds stay distinct, got {trial}"
+        )
+    if not 0 <= task_index < MAX_TASKS:
+        raise ValueError(
+            f"task_index must be in 0..{MAX_TASKS - 1} so the seeds stay distinct, got {task_index}"
+        )
+    return seed * SEED_STRIDE + task_index * TASK_STRIDE + trial
 
 
 def run_trials(
@@ -281,17 +327,18 @@ def run_trials(
     make_policy : callable
         ``make_policy(rng) -> Policy``; the policy draws all its randomness from ``rng``.
     suite : sequence of Task
-        At least one task; ids unique.
+        At least one task and at most ``MAX_TASKS`` (991); ids unique.
     make_world : callable
         Returns a fresh ``World`` (``tools()`` and ``state()``) for each trial.
     n_trials : int
-        Trials per task, ``>= 1``.
+        Trials per task, from 1 to ``MAX_TRIALS`` (1,009).
     seed : int
-        Base seed; trial ``j`` of task ``i`` uses ``seed * 1_000_003 + i * 1_009 + j``.
+        Base seed; trial ``j`` of task ``i`` uses ``seed * 1_000_003 + i * 1_009 + j``, which is
+        distinct for every trial within those limits.
     agent : str, optional
         A label for the report.
     max_steps : int, optional
-        ``run_agent``'s step budget.
+        ``run_agent``'s step budget, ``>= 1``.
 
     Returns
     -------
@@ -300,7 +347,8 @@ def run_trials(
     Raises
     ------
     ValueError
-        An empty suite, repeated task ids, ``n_trials`` < 1, or a non-int seed.
+        An empty suite or one longer than ``MAX_TASKS``, repeated task ids, ``n_trials`` outside
+        ``1..MAX_TRIALS``, a non-int seed, or ``max_steps`` < 1.
 
     Examples
     --------
@@ -327,14 +375,27 @@ def run_trials(
     """
     if not suite:
         raise ValueError("suite is empty; there is nothing to run")
+    if len(suite) > MAX_TASKS:
+        raise ValueError(
+            f"suite has {len(suite)} tasks; at most {MAX_TASKS} keep the per-trial seeds distinct"
+        )
     ids = [t.id for t in suite]
     repeated = sorted({i for i in ids if ids.count(i) > 1})
     if repeated:
         raise ValueError(f"task ids must be unique; repeated: {repeated}")
-    if isinstance(n_trials, bool) or not isinstance(n_trials, int) or n_trials < 1:
-        raise ValueError(f"n_trials must be an int >= 1, got {n_trials!r}")
+    if (
+        isinstance(n_trials, bool)
+        or not isinstance(n_trials, int)
+        or not 1 <= n_trials <= MAX_TRIALS
+    ):
+        raise ValueError(
+            f"n_trials must be an int in 1..{MAX_TRIALS} (beyond that two trials would share a "
+            f"seed), got {n_trials!r}"
+        )
     if isinstance(seed, bool) or not isinstance(seed, int):
         raise ValueError(f"seed must be an int, got {seed!r}")
+    if isinstance(max_steps, bool) or not isinstance(max_steps, int) or max_steps < 1:
+        raise ValueError(f"max_steps must be an int >= 1, got {max_steps!r}")
     report = TrialReport(agent=agent, n_trials=n_trials, task_ids=ids)
     for i, task in enumerate(suite):
         for j in range(n_trials):
@@ -427,7 +488,7 @@ def disagreements(report: TrialReport) -> list[Disagreement]:
     ['right_state_wrong_path', 'right_path_wrong_state']
     """
     if not isinstance(report, TrialReport):
-        raise TypeError(f"report must be a TrialReport, got {type(report).__name__}")
+        raise TypeError(f"report must be a TrialReport, got {type(report).__name__}: {report!r}")
     out = []
     for r in report.records:
         if r.outcome.passed and not r.trajectory.passed:

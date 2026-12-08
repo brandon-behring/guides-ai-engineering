@@ -35,6 +35,7 @@ from .tokens import count_tokens
 
 _NAME = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
 _WORD = re.compile(r"[a-z]+")
+_POSSESSIVE = re.compile(r"['\u2019]s\b")
 _STOPWORDS = frozenset(
     "a an and are as at be by can do for from has have how i in is it its me my of on or our "
     "the their this to was what when which who why will with you your".split()
@@ -61,13 +62,16 @@ class ToolSpec:
         The implementation, taking the arguments as keywords and returning a string. Needed only
         to run the tool (``as_tool``); a catalog entry can be a definition alone.
     writes : bool, optional
-        The tool changes something outside the agent.
+        The tool changes something outside the agent. A write that times out may or may not have
+        taken effect, so ``error_observation`` tells the model to check before retrying it.
     private_data : bool, optional
         The tool reads private data (customer records, internal documents).
     untrusted_content : bool, optional
         The tool returns content an outsider may control (a web page, an inbound email).
     external_comms : bool, optional
-        The tool can send data out of the system (an email, a web request).
+        The tool can send data out of the system: an email, a message, or any network request
+        whose address, query string, headers or body reach a server someone else may control (a
+        page fetch included).
 
     Examples
     --------
@@ -94,12 +98,16 @@ class ToolSpec:
         if not isinstance(self.name, str) or not _NAME.match(self.name):
             raise ValueError(f"name must be an identifier (letters, digits, _), got {self.name!r}")
         if not isinstance(self.description, str) or not self.description.strip():
-            raise ValueError(f"description of {self.name!r} must be a non-empty str")
+            raise ValueError(
+                f"description of {self.name!r} must be a non-empty str, got {self.description!r}"
+            )
         if not isinstance(self.schema, Mapping):
             raise TypeError(f"schema of {self.name!r} must be a mapping, got {self.schema!r}")
         props = self.schema.get("properties", {})
         if not isinstance(props, Mapping):
-            raise TypeError(f"schema['properties'] of {self.name!r} must be a mapping")
+            raise TypeError(
+                f"schema['properties'] of {self.name!r} must be a mapping, got {props!r}"
+            )
         required = self.schema.get("required", ())
         if not isinstance(required, (list, tuple)) or not all(isinstance(r, str) for r in required):
             raise TypeError(
@@ -111,8 +119,9 @@ class ToolSpec:
         if self.fn is not None and not callable(self.fn):
             raise TypeError(f"fn of {self.name!r} must be callable, got {self.fn!r}")
         for flag in ("writes", "private_data", "untrusted_content", "external_comms"):
-            if not isinstance(getattr(self, flag), bool):
-                raise TypeError(f"{flag} of {self.name!r} must be a bool")
+            value = getattr(self, flag)
+            if not isinstance(value, bool):
+                raise TypeError(f"{flag} of {self.name!r} must be a bool, got {value!r}")
 
     @property
     def required(self) -> tuple[str, ...]:
@@ -171,7 +180,15 @@ def _stem(word: str) -> str:
 
 
 def _keywords(text: str) -> set[str]:
-    return {_stem(w) for w in _WORD.findall(text.lower()) if w not in _STOPWORDS}
+    """Distinct keywords: lowercase words, a possessive ``'s`` dropped, stopwords dropped, stemmed.
+
+    Examples
+    --------
+    >>> sorted(_keywords("Look up an order's refund state."))
+    ['look', 'order', 'refund', 'state', 'up']
+    """
+    text = _POSSESSIVE.sub("", text.lower())
+    return {_stem(w) for w in _WORD.findall(text) if w not in _STOPWORDS}
 
 
 class ToolCatalog:
@@ -265,7 +282,8 @@ class ToolCatalog:
         Raises
         ------
         ValueError
-            ``query`` is empty, or ``k`` is not an int >= 1.
+            ``query`` is empty or has no keywords once stopwords are dropped, or ``k`` is not an
+            int >= 1.
 
         Examples
         --------
@@ -279,6 +297,8 @@ class ToolCatalog:
         if isinstance(k, bool) or not isinstance(k, int) or k < 1:
             raise ValueError(f"k must be an int >= 1, got {k!r}")
         wanted = _keywords(query)
+        if not wanted:
+            raise ValueError(f"query has no keywords once stopwords are dropped: {query!r}")
         scored = []
         for spec in self._specs:
             in_name = _keywords(spec.name.replace("_", " "))
@@ -408,14 +428,19 @@ def paginate(text: str, max_tokens: int, page: int = 1) -> Page:
 
     Examples
     --------
+    >>> from mini_harness import paginate
     >>> p = paginate("one two three four five", max_tokens=2)
-    >>> p.text, p.pages, p.note
-    ('one two ', 3, '[page 1 of 3, at most 2 tokens each. More follows: call again with page=2.]')
+    >>> p.text, p.pages
+    ('one two ', 3)
+    >>> p.note
+    '[page 1 of 3, at most 2 tokens each. More follows: call again with page=2.]'
+    >>> paginate("one two three four five", 2, page=3).note
+    '[page 3 of 3: end of the result.]'
     >>> "".join(paginate("one two three four five", 2, n).text for n in (1, 2, 3))
     'one two three four five'
     """
     if not isinstance(text, str):
-        raise TypeError(f"text must be a str, got {type(text).__name__}")
+        raise TypeError(f"text must be a str, got {type(text).__name__}: {text!r}")
     for name, value in (("max_tokens", max_tokens), ("page", page)):
         if isinstance(value, bool) or not isinstance(value, int) or value < 1:
             raise ValueError(f"{name} must be an int >= 1, got {value!r}")
@@ -432,7 +457,32 @@ def paginate(text: str, max_tokens: int, page: int = 1) -> Page:
     return Page(pages[page - 1], page, len(pages), note)
 
 
+_RETRY_READ = "retry once; if it fails again, report the outage instead of retrying"
+_RETRY_WRITE = (
+    "this tool writes, and a timeout does not say whether the write took effect: check whether "
+    "it did before trying again, or retry only with the same idempotency key, so the change "
+    "cannot happen twice"
+)
+_RETRY_UNKNOWN = (
+    "if the tool only reads, retry once and report the outage if it fails again; if it writes, "
+    "check whether the first call took effect before trying again"
+)
+
+
 def _default_hint(error: BaseException, spec: ToolSpec | None) -> str:
+    """What to try after ``error``, by its type; a timeout's advice depends on ``spec.writes``.
+
+    Without a ``ToolSpec`` the hint cannot know whether the tool writes, so a timeout's hint
+    covers both cases.
+
+    Examples
+    --------
+    >>> refund = ToolSpec("start_refund", "Start a refund.", writes=True)
+    >>> _default_hint(TimeoutError(), refund).startswith("this tool writes")
+    True
+    >>> _default_hint(TimeoutError(), ToolSpec("order_status", "Look up an order."))
+    'retry once; if it fails again, report the outage instead of retrying'
+    """
     if isinstance(error, TypeError):
         hint = "check the argument names and types against the tool's schema"
         if spec is not None:
@@ -442,7 +492,9 @@ def _default_hint(error: BaseException, spec: ToolSpec | None) -> str:
     if isinstance(error, LookupError):
         return "the identifier was not found; look it up again instead of guessing a new one"
     if isinstance(error, (TimeoutError, ConnectionError)):
-        return "retry once; if it fails again, report the outage instead of retrying"
+        if spec is None:
+            return _RETRY_UNKNOWN
+        return _RETRY_WRITE if spec.writes else _RETRY_READ
     if isinstance(error, PermissionError):
         return "do not retry; ask the user or an operator for access"
     if isinstance(error, ValueError):
@@ -460,18 +512,22 @@ def error_observation(
 
     The message says what failed (the call), why (the exception), and what to try. It starts
     with ``Tool error`` like ``mini_agent.run_agent``'s, so policies written for that loop still
-    recognise it.
+    recognise it. The default hint depends on the exception's type, and for a timeout or a
+    dropped connection on whether the tool writes: a read is retried once, while a write is
+    checked first, because a timeout does not say whether the write took effect.
 
     Parameters
     ----------
     tool : str or ToolSpec
-        The tool that failed. A ``ToolSpec`` lets a type error name the required arguments.
+        The tool that failed. A ``ToolSpec`` lets a type error name the required arguments, and
+        lets a timeout's hint tell a read from a write.
     error : BaseException
         What it raised.
     args : mapping, optional
         The arguments it was called with.
     suggestion : str, optional
-        What to try; a default chosen by the exception's type otherwise.
+        What to try, non-empty; a default chosen by the exception's type (and, for a timeout, by
+        ``ToolSpec.writes``) otherwise.
 
     Returns
     -------
@@ -480,7 +536,10 @@ def error_observation(
     Raises
     ------
     TypeError
-        ``error`` is not an exception, or ``tool`` is neither a name nor a ``ToolSpec``.
+        ``error`` is not an exception, ``tool`` is neither a name nor a ``ToolSpec``, ``args``
+        is neither a mapping nor None, or ``suggestion`` is neither a str nor None.
+    ValueError
+        ``suggestion`` is an empty or blank string.
 
     Examples
     --------
@@ -488,6 +547,12 @@ def error_observation(
     Tool error: order_status failed. What failed: order_status(order_id='99999'). \
 Why: KeyError: '99999'. What to try: the identifier was not found; look it up again instead of \
 guessing a new one.
+    >>> refund = ToolSpec("start_refund", "Start a refund.", writes=True)
+    >>> print(error_observation(refund, TimeoutError("no reply in 30 s"), {"order_id": "18342"}))
+    Tool error: start_refund failed. What failed: start_refund(order_id='18342'). \
+Why: TimeoutError: no reply in 30 s. What to try: this tool writes, and a timeout does not say \
+whether the write took effect: check whether it did before trying again, or retry only with the \
+same idempotency key, so the change cannot happen twice.
     """
     if not isinstance(error, BaseException):
         raise TypeError(f"error must be an exception, got {type(error).__name__}: {error!r}")
@@ -497,10 +562,44 @@ guessing a new one.
         spec, name = None, tool
     else:
         raise TypeError(f"tool must be a non-empty str or a ToolSpec, got {tool!r}")
+    if args is not None and not isinstance(args, Mapping):
+        raise TypeError(f"args must be a mapping or None, got {type(args).__name__}: {args!r}")
+    if suggestion is not None:
+        if not isinstance(suggestion, str):
+            raise TypeError(f"suggestion must be a str or None, got {suggestion!r}")
+        if not suggestion.strip():
+            raise ValueError(f"suggestion must be a non-empty str or None, got {suggestion!r}")
     call_args = ", ".join(f"{k}={v!r}" for k, v in (args or {}).items())
     why = f"{type(error).__name__}: {error}" if str(error) else type(error).__name__
-    hint = suggestion if suggestion else _default_hint(error, spec)
+    hint = suggestion if suggestion is not None else _default_hint(error, spec)
     return (
         f"Tool error: {name} failed. What failed: {name}({call_args}). Why: {why}. "
         f"What to try: {hint}."
     )
+
+
+def _check_loop_limits(max_steps: int, loop_window: int, max_obs_chars: int) -> None:
+    """Validate the guard settings passed to ``mini_agent.run_agent``, which checks none of them.
+
+    A ``loop_window`` below 2 would turn loop detection off without a word: the window could never
+    hold the two earlier copies of an action that a repeat is measured against.
+
+    Raises
+    ------
+    ValueError
+        ``max_steps`` or ``max_obs_chars`` is not an int >= 1, or ``loop_window`` not an int >= 2.
+
+    Examples
+    --------
+    >>> _check_loop_limits(8, 4, 500)
+    >>> _check_loop_limits(8, 1, 500)
+    Traceback (most recent call last):
+    ValueError: loop_window must be an int >= 2 (a smaller window can never see a repeat), got 1
+    """
+    for name, value, low, why in (
+        ("max_steps", max_steps, 1, ""),
+        ("loop_window", loop_window, 2, " (a smaller window can never see a repeat)"),
+        ("max_obs_chars", max_obs_chars, 1, ""),
+    ):
+        if isinstance(value, bool) or not isinstance(value, int) or value < low:
+            raise ValueError(f"{name} must be an int >= {low}{why}, got {value!r}")

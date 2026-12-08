@@ -11,12 +11,11 @@ rule anyone can read:
   tokenizers merge common punctuation pairs and JSON would otherwise be overcounted against prose;
 - whitespace counts 0.
 
-Over six chapters of this repository's LLM App Engineering guide it averages about 1.6 tokens per
-word. No absolute count in the guide should be read as what any vendor's tokenizer would produce or
-bill. The
-demos compare quantities measured with this one proxy (stable-first against volatile-first, inline
-against delegated, one compaction policy against another), so **ratios and differences are
-meaningful and absolute counts are not.**
+On this repository's prose it gives about 1.6 to 1.8 tokens per word, more where code and markup
+are dense. No absolute count in the guide should be read as what any vendor's tokenizer would
+produce or bill. The demos compare quantities measured with this one proxy (stable-first against
+volatile-first, inline against delegated, one compaction policy against another), so **ratios and
+differences are meaningful and absolute counts are not.**
 
 Stdlib-only, **for learning, not production**.
 """

@@ -84,9 +84,9 @@ class Segment:
         if self.role not in ROLES:
             raise ValueError(f"role must be one of {ROLES}, got {self.role!r}")
         if not isinstance(self.text, str):
-            raise TypeError(f"text must be a str, got {type(self.text).__name__}")
+            raise TypeError(f"text must be a str, got {type(self.text).__name__}: {self.text!r}")
         if not isinstance(self.name, str):
-            raise TypeError(f"name must be a str, got {type(self.name).__name__}")
+            raise TypeError(f"name must be a str, got {type(self.name).__name__}: {self.name!r}")
         if isinstance(self.turn, bool) or not isinstance(self.turn, int) or self.turn < 0:
             raise ValueError(f"turn must be an int >= 0, got {self.turn!r}")
         object.__setattr__(self, "tokens", count_tokens(self.text))
@@ -186,6 +186,8 @@ def cached_prefix_tokens(
 
     Two segments are identical when role, text, name and turn all match. The first difference
     ends the match, so a segment that changes every call, placed first, leaves nothing cached.
+    A real prefix cache sees only the rendered tokens, never the ``name`` and ``turn`` labels;
+    counting them as part of a segment's identity can only under-count a hit, never invent one.
 
     Parameters
     ----------
@@ -300,7 +302,7 @@ def step_segments(step: Step, turn: int) -> list[Segment]:
     [('assistant', ''), ('tool_call', 'order_status'), ('tool_result', 'order_status')]
     """
     if not isinstance(step, Step):
-        raise TypeError(f"step must be a mini_agent Step, got {type(step).__name__}")
+        raise TypeError(f"step must be a mini_agent Step, got {type(step).__name__}: {step!r}")
     out = [Segment("assistant", step.thought, turn=turn)]
     if step.action is not None:
         name = step.action.tool
