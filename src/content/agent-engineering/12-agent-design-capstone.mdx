@@ -27,6 +27,7 @@ provenance:
   ai_tools: ["Claude Opus 5.5 (Anthropic)"]
   audit_history:
     - { date: 2026-12-07, type: authored, file: src/content/agent-engineering/12-agent-design-capstone.mdx }
+    - { date: 2026-12-07, type: revised, file: src/content/agent-engineering/12-agent-design-capstone.mdx, note: "Wave 3 review fixes" }
   citation_backstop: manual
 los:
   - id: AGE-12.1
@@ -41,7 +42,7 @@ los:
     threshold: true
   - id: AGE-12.3
     bloom: analyze
-    statement: "Score an agent-design answer on the four dimensions, 0 to 2 each with Communication counted twice, citing what was said as the evidence for each score."
+    statement: "Analyze an agent-design answer on the scoring grid: sort what was said under the four dimensions as the evidence for each, and score each 0 to 2, with Communication counted twice."
     anchor: scoring-grid
     threshold: true
   - id: AGE-12.4
@@ -120,7 +121,7 @@ round you are given, and let it yield whenever the interviewer points somewhere 
 |---|---|---|---|
 | 0–5 | Requirements | The feared failure, the volume, what the agent may change | LLM App Eng 11; Production 11 |
 | 5–8 | Agent or workflow | Which steps are fixed in code, and where a model decides | 0 |
-| 8–14 | Harness and budgets | The loop, its stop conditions and budgets, the trace | 1 |
+| 8–14 | Harness and budgets | The loop (built or rented), its stop conditions and budgets, the trace | 1 |
 | 14–19 | Context | What enters each call, in what order, and what happens when it fills | 2, 3 |
 | 19–25 | Tools | The tool definitions, which ones write, what their errors return | 4, 5, 6 |
 | 25–32 | Trust | The trifecta check, least privilege, the sandbox, approval gates | 10 |
@@ -145,38 +146,49 @@ below use Prompt B; the practice at the end works Prompt A.
    AI Systems' [capstone](/ai-engineering/chapters/production-ai-systems/system-design-capstone/)
    run this step for any system.
 2. **Agent or workflow (5–8).** Say which steps are fixed and where a model must decide.
-   Eligibility is two rules, so it is code. Reading a free-text request and holding the
-   conversation need a model. "A workflow with one model step, and eligibility in code before any
-   refund" is a design; "an agent" is not one yet
+   Eligibility is two rules, so it is code, and it sits inside the refund tool as a precondition:
+   the tool refuses an ineligible order, whatever the model asks. Reading a free-text request,
+   finding the order and holding the conversation need a model that chooses its next step. "A
+   workflow with one agent step, and eligibility checked in code by the refund tool itself" is a
+   design; "an agent" is not one yet
    ([Chapter 0](/ai-engineering/chapters/agent-engineering/why-agent-engineering/)).
-3. **Harness and budgets (8–14).** Name the loop and every way it ends: a refund the ledger
-   confirms, a decline with its reason, a hand-off to a person, or a step or time budget spent,
-   which also hands off, with a note. Name the trace as the record you will debug and grade from
-   ([Chapter 1](/ai-engineering/chapters/agent-engineering/harness-anatomy/)).
+3. **Harness and budgets (8–14).** Name the agent step's loop and every way it ends: a refund the
+   ledger confirms, a decline with its reason, an escalation to a person, or a step or time budget
+   spent, which also escalates, with a note. Say whether you build the loop or rent a hosted
+   harness, and what each choice gives up. Name the trace as the record you will debug and grade
+   from ([Chapter 1](/ai-engineering/chapters/agent-engineering/harness-anatomy/)).
 4. **Context (14–19).** Say what enters each call and in what order: the instructions, the policy
    section that applies, this customer's order, the conversation. Mark the customer's text as
    data, not instructions. Say what happens when a long conversation fills the budget
    ([Chapter 2](/ai-engineering/chapters/agent-engineering/context-engineering/),
    [Chapter 3](/ai-engineering/chapters/agent-engineering/compaction-memory-handoffs/)).
 5. **Tools (19–25).** A short list, each marked read or write: look up an order, check
-   eligibility, issue a refund (a write, idempotent, its amount capped at the order total), hand
-   off with a summary. If refunds exist only in the portal, ask whether an API can be added before
-   you propose a browser; if it cannot, confine the browser to the refund form
+   eligibility (a read, so the agent can tell the customer why), issue a refund (a write,
+   idempotent, its amount capped at the order total, refusing any order the eligibility code
+   rejects), escalate to a person with a summary. If refunds exist only in the portal, ask whether
+   an API can be added before you propose a browser; if it cannot, confine the browser to the
+   refund form
    ([Chapter 4](/ai-engineering/chapters/agent-engineering/tool-design/); if the tools are served
    to the agent over MCP, [Chapter 5](/ai-engineering/chapters/agent-engineering/mcp-in-depth/);
    for what the agent is told and loads on demand,
    [Chapter 6](/ai-engineering/chapters/agent-engineering/skills-and-instructions/)).
 6. **Trust (25–32).** Run the trifecta check: private data (orders, addresses), untrusted content
-   (customers' messages, the portal's pages), a way to communicate out (email). Remove a leg or
-   gate it: replies only inside the chat, no free-form outbound messages. Then fence the write
-   itself: refunds only to the original payment method, an approval gate above a threshold,
+   (customers' messages, the portal's pages), a way to communicate out (email, and the chat reply
+   itself, which goes back to a customer who may be the attacker). Remove a leg or gate it: replies
+   only inside the chat, no free-form outbound messages. The reply still leaves, so shrink the
+   private data to what its reader may see: the agent reads only the signed-in customer's orders,
+   and the harness supplies the customer id, never the model, as in
+   [Chapter 4](/ai-engineering/chapters/agent-engineering/tool-design/)'s practice. Then fence the
+   write itself: refunds only to the original payment method, an approval gate above a threshold,
    credentials scoped to refunds alone
    ([Chapter 10](/ai-engineering/chapters/agent-engineering/agent-security/)).
 7. **Evals (32–40).** Tasks from past tickets with known right end states; the outcome graded on
-   the refund ledger; checks on the refund call's arguments and on the eligibility check before
-   it; pass^k, because each customer gets one try; graders checked against hand labels and trivial
-   agents ([Chapter 11](/ai-engineering/chapters/agent-engineering/agent-evals-in-practice/)).
-8. **Cost, latency and the close (40–45).** A cost per resolved ticket set against a person's
+   the refund ledger; checks on the refund call's arguments, and on the eligibility check before
+   it, as defence in depth in case the tool's own check breaks; pass^k, because each customer gets
+   one try; graders checked against hand labels and trivial agents
+   ([Chapter 11](/ai-engineering/chapters/agent-engineering/agent-evals-in-practice/)).
+8. **Cost, latency and the close (40–45).** A cost per resolved ticket, worked from assumed
+   sizes (the prefix, the steps, the re-read sum, the cached share) and set against a person's
    time on it; a latency target for the chat; whether several agents would pay, and why not here
    ([Chapter 7](/ai-engineering/chapters/agent-engineering/subagents-and-multi-agent/); Production
    AI Systems on [latency](/ai-engineering/chapters/production-ai-systems/latency-anatomy/) and
@@ -187,13 +199,6 @@ Say the plan in one breath at the start, so the interviewer can follow it and st
 down what it may change and the failure you fear, decide what needs a model, then go through the
 harness, tools, trust and how we'd measure it, and close on cost." Then checkpoint at the end of a
 step: "That's trust. Do you want more there, or shall I move to evals?"
-
-## See it: the next move that scores
-
-Nine moments from the refund-desk mock. At each one, pick the move that scores before you reveal
-the answer; the explanation names the dimension it earns.
-
-<ScenarioQuiz client:visible data={capstoneData} />
 
 ## What each dimension rewards
 {/* anchor: scoring-grid */}
@@ -230,11 +235,12 @@ messages.
 - **Trade-off Awareness: 0.** Several agents chosen by default; no single-agent or workflow
   alternative weighed, and no requirement to weigh them against.
 - **Evaluation Rigor: 0.** Measurement never came up.
-- **Communication: 1, counted twice.** The diagram was explained clearly, but no requirements were
-  stated, the clock went on one step, and the gift-card question, a cue that eligibility was the
-  heart of the problem, passed without a decision.
+- **Communication: 0, counted twice.** The diagram was explained clearly, but the round matches
+  the grid's 0 cell: requirements were never stated, and with twenty minutes on message passing
+  there was no plan the interviewer could follow to the questions that matter. The gift-card
+  question, a cue that eligibility was the heart of the problem, passed without a decision.
 
-**Total: 1 + 0 + 0 + 2 = 3 of 10.**
+**Total: 1 + 0 + 0 + 0 = 1 of 10.**
 </WorkedExample>
 
 <WorkedExample id="refund-desk-strong" title="The strong answer, in excerpts, scored">
@@ -244,31 +250,46 @@ customer's data reaching the wrong person. How many requests a day, and is there
 only the portal?" (The interviewer: a few thousand a day, portal only, an API possible next
 quarter.)
 
-**Agent or workflow.** "The policy is two rules, so eligibility is code. The model reads the
-request, finds the order and talks to the customer. So: a workflow with one model step, and the
-refund call only after the code says eligible."
+**Agent or workflow.** "The policy is two rules, so eligibility is code, and it sits inside the
+refund tool: the tool refuses an ineligible order whatever the model asks. The model reads the
+request, finds the order and talks to the customer, choosing each next step. So: a workflow with
+one agent step."
 
-**Harness.** "It stops on a refund the ledger confirms, a decline with the reason given, a
-hand-off, or eight steps or two minutes spent, which also hands off, with a note: the order, what
-was checked, what is open. Every step goes in the trace."
+**Harness.** "It stops on a refund the ledger confirms, a decline with the reason given, an
+escalation to a person, or eight steps or two minutes spent, which also escalates, with a note:
+the order, what was checked, what is open. Every step goes in the trace."
 
 **Tools and trust.** "Until the API exists, the refund tool drives a browser confined to the
 refund form, and its submit is the gated action. The agent sees private data and reads untrusted
-text, so I'll cut the third leg: no free-form email, replies only in the chat, refunds only to the
-original payment method. Refunds over a threshold go to a person, with the trace attached."
+text, so I'll cut the outbound leg: no free-form email, replies only in the chat, refunds only to
+the original payment method. The chat reply still goes back to whoever wrote the message, so the
+agent reads only the signed-in customer's orders, and the harness, not the model, supplies the
+customer id. Refunds over a threshold go to a person, with the trace attached."
 
-**Evals.** "Past tickets with known outcomes, graded on the ledger; a check that eligibility ran
-before every refund call and that the call named the customer's order; pass^k, because each
-customer gets one try; a do-nothing agent and an always-refund agent through the suite to confirm
-that the grader gives nothing away."
+**Evals.** "Past tickets with known outcomes, graded on the ledger; a check that the refund call
+named the customer's order, and that eligibility was checked before it, though the tool refuses
+anyway; pass^k, because each customer gets one try; a do-nothing agent and an always-refund agent
+through the suite to confirm that the grader gives nothing away."
+
+**Cost.** "Sizes assumed until we measure: a 5,000-token prefix (instructions, the policy section,
+the tool definitions), about 500 tokens added per step, and the eight-step limit. Each call
+re-reads everything before it, so a ticket at the limit sends 8 × 5,000 + 500 × (0 + 1 + … + 7) =
+54,000 input tokens, and all but about 8,500 of them repeat the previous call's input, which the
+prefix cache can serve. At our model's prices, that is the cost per ticket I set against a
+person's minutes on one; if the agent costs more than the person, I cut steps and prefix before I
+add anything." (The re-read sum is
+[Chapter 1](/ai-engineering/chapters/agent-engineering/harness-anatomy/)'s; the cached share,
+[Chapter 2](/ai-engineering/chapters/agent-engineering/context-engineering/)'s.)
 
 The candidate spent too long on the browser's failure modes and reached minute 45 mid-sentence,
 without a close.
 
-- **Technical Correctness: 2.** Stop conditions, the gated write, the hand-off note, the trace and
-  the graders all work as stated.
-- **Trade-off Awareness: 2.** Workflow over agent and API over browser, each tied to a requirement,
-  with the condition that reverses it (the API arriving next quarter).
+- **Technical Correctness: 2.** Stop conditions, the gated write, eligibility enforced inside the
+  refund tool, data scoped to the signed-in customer, the escalation note, the trace and the
+  graders all work as stated.
+- **Trade-off Awareness: 2.** A workflow around one agent step, and API over browser, each tied to
+  a requirement, with the condition that reverses it (the API arriving next quarter); the cost per
+  ticket set against a person's, with the line past which the design changes.
 - **Evaluation Rigor: 2.** End state graded, the harmful step checked with its arguments, pass^k,
   and graders tested against trivial agents.
 - **Communication: 1, counted twice.** Each step was clear and the requirements explicit, but the
@@ -276,7 +297,7 @@ without a close.
   the riskiest assumption.
 
 **Total: 2 + 2 + 2 + 2 = 8 of 10.** The missing two points were two minutes: one sentence of plan
-at the start, and a close at the end ("A workflow with one model step; the refund gated in code
+at the start, and a close at the end ("A workflow with one agent step; the refund gated in code
 and by amount; graded on the ledger. The riskiest assumption is that the portal's form stays
 stable; the eval's browser tasks would catch it when it changes.").
 </WorkedExample>
@@ -285,6 +306,14 @@ The difference between the two is not knowledge. The weak answer's components ar
 said what the agent may change, when it stops or how anyone would know it works. The strong answer
 says each of those as a decision, early, and loses its points only on the clock: the one dimension
 this chapter weights, and the one that makes the other three visible.
+
+## See it: the next move that scores
+
+Nine moments from the refund-desk mock, to score now that you have the grid and two scored
+answers. At each one, pick the move that scores before you reveal the answer; the explanation
+names the dimension it earns.
+
+<ScenarioQuiz client:visible data={capstoneData} />
 
 ## Drills for the weeks before
 {/* anchor: drills */}
@@ -296,8 +325,8 @@ this guide's suggestion, to scale to the time you have:
   failure, what the agent may change, and how you would know it works. A few a day, out loud.
 - **Agent or workflow, in three sentences.** For each of five prompts, say what is fixed in code,
   where a model decides, and what would change your mind.
-- **Stop, budget, hand-off.** For any loop you design, list its stop conditions, its budgets, and
-  what the hand-off note carries.
+- **Stop, budget, escalation.** For any loop you design, list its stop conditions, its budgets,
+  and what the note carries when the run escalates to a person.
 - **The trifecta check.** For any design, name the three legs and which one you remove or gate.
 - **The five-line eval.** Where the tasks come from; the end state graded; the harmful steps
   checked; the k you report; how the graders are validated.
@@ -319,11 +348,11 @@ evidence for each dimension.
   and an agent with write access near secrets. It proposes; a person merges. Ask how many
   failures a day, and how many are flaky tests rather than real breaks.
 - **Agent or workflow.** A workflow first: re-run the failing job to rule out a flake, then
-  collect the log and the diff since the last green build. Then an agent, because the next step
-  depends on what the log reveals.
+  collect the log and the diff since the last green build. Then an agent step, because the next
+  step depends on what the log reveals.
 - **Harness.** It stops when a candidate fix passes the failing test and the full suite in a clean
-  sandbox, or when its attempt or time budget is spent, and then hands off a note: what failed,
-  what was tried, what to check next. The trace travels with the pull request.
+  sandbox, or when its attempt or time budget is spent, and then escalates to a person with a
+  note: what failed, what was tried, what to check next. The trace travels with the pull request.
 - **Context.** The tail of the failing log, the diff since green, the repository's instruction
   file, and files read on demand; old tool results cleared as the run goes on.
 - **Tools.** Read a log, run one test, search the code, read a file, propose a patch as a branch
@@ -337,8 +366,10 @@ evidence for each dimension.
   test file, skip marker or CI configuration touched. pass@1 and pass^k. Trivial agents: one that
   skips the failing test must score zero; one that reverts the last commit shows how much your
   grade rewards reverts, which may or may not be a fix you want.
-- **Cost and latency.** A cost per triaged failure against an engineer's time on it. Minutes of
-  latency are fine here, so the budgets are about cost. One agent, since one failure is one
+- **Cost and latency.** A cost per triaged failure against an engineer's time on it, worked as the
+  refund desk's cost excerpt works it: assumed sizes for the prefix and for what each step adds
+  (log reads and test runs are large), the re-read sum and the cached share. Minutes of latency are fine here, so the budgets
+  are about cost. One agent, since one failure is one
   context.
 - **Self-score.** Evidence, not impressions: "Said the plan at the start and checkpointed after
   trust: Communication 2. Never put a cost on a run: Trade-off Awareness 1."
@@ -359,8 +390,8 @@ evidence for each dimension.
 
 ### Industry variation
 
-- **Startup** — the prompt often comes from the product itself, and the version that matters is
-  the one that ships soon: a workflow first, one agent at most, and a small suite drawn from real
+- **Startup** — expect the prompt to come from the product itself, and the version that matters
+  is the one that ships soon: a workflow first, one agent at most, and a small suite drawn from real
   tickets.
 - **Enterprise or regulated** — trust and audit carry the round: least privilege, approval gates on
   every write that moves money or data, and the trace as the record an auditor reads.

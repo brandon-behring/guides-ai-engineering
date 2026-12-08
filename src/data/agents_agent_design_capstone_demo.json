@@ -19,27 +19,27 @@
       "id": "agent-or-workflow",
       "prompt": "Minute 6. You have learned that refunds follow two written rules (a 30-day window, no gift cards) and that customers write in free text. What do you propose?",
       "candidates": [
-        "A workflow with one model step that reads the request, and eligibility decided in code first",
+        "A workflow with one agent step that reads and replies; the refund tool checks eligibility in code",
         "One autonomous agent with the whole policy in its instructions, free to call any tool at any step",
         "Three agents that each judge the request and vote, so one wrong reading cannot decide alone",
         "A plain web form with dropdowns in place of chat, so that no model is involved at any point"
       ],
-      "correct": "A workflow with one model step that reads the request, and eligibility decided in code first",
-      "explanation": "Two rules are a flowchart, and a flowchart belongs in code, where it is cheap, testable and the same every time. A model earns its place where judgment is needed: reading free text and holding the conversation. A fully autonomous agent makes eligibility stochastic; voting agents multiply the cost and still need the rule; a form changes the channel the business asked for. Earns Trade-off Awareness.",
+      "correct": "A workflow with one agent step that reads and replies; the refund tool checks eligibility in code",
+      "explanation": "Two rules are a flowchart, and a flowchart belongs in code, where it is cheap, testable and the same every time; put it inside the refund tool, which then refuses an ineligible order whatever the model asks. A model earns its place where judgment is needed: reading free text, finding the order and holding the conversation, a loop in which it chooses the next step. That loop is one agent step inside a workflow. A fully autonomous agent with the rules only in its instructions makes eligibility stochastic; voting agents multiply the cost and still need the rule; a form changes the channel the business asked for. Earns Trade-off Awareness.",
       "principle": "Put fixed rules in code, and a model only where the next step depends on reading."
     },
     {
       "id": "stop-conditions",
       "prompt": "Minute 10. You have drawn the loop. The interviewer asks: \"When does it stop?\"",
       "candidates": [
-        "On a refund the ledger confirms, a reasoned decline, a hand-off, or a spent step or time budget",
+        "On a ledger-confirmed refund, a reasoned decline, an escalation, or a spent step or time budget",
         "When the model's reply says that the request is resolved, since it has the whole conversation",
-        "After exactly eight steps every time, which keeps the cost predictable whatever else happens",
+        "After a fixed eight steps, which keeps the cost of each ticket predictable for the business",
         "When the customer closes the chat window, because only the customer knows if they are satisfied"
       ],
-      "correct": "On a refund the ledger confirms, a reasoned decline, a hand-off, or a spent step or time budget",
-      "explanation": "The harness ends the loop on states it can check; the model's say-so is not one, since an agent can report a refund that failed. Name every way the loop can end, including running out of budget, and make a spent budget hand off with a note rather than stop silently. A fixed step count cuts good runs short and lets bad ones run on; a closed window says nothing about the ledger. Earns Technical Correctness.",
-      "principle": "The harness ends the loop on states it can check, and a spent budget hands off."
+      "correct": "On a ledger-confirmed refund, a reasoned decline, an escalation, or a spent step or time budget",
+      "explanation": "The harness ends the loop on states it can check; the model's say-so is not one, since an agent can report a refund that failed. Name every way the loop can end, including running out of budget, and make a spent budget escalate to a person with a note rather than stop silently. A fixed step count cuts good runs short and lets bad ones run on; a closed window says nothing about the ledger. Earns Technical Correctness.",
+      "principle": "The harness ends the loop on states it can check, and a spent budget escalates to a person."
     },
     {
       "id": "portal-tool",
@@ -58,14 +58,14 @@
       "id": "trifecta",
       "prompt": "Minute 27. Your agent reads customers' messages, can see their orders and home addresses, and can send them email. The interviewer asks what worries you.",
       "candidates": [
-        "All three trifecta legs in one agent: injected text could mail data out, so remove or gate a leg",
-        "Tone: the model may be curt with upset customers, so a politeness filter should vet every single email",
-        "Speed: email is slow, so in-app notifications would make each reply feel faster to the customer",
-        "Length: order histories are long, so summarise every customer's orders before each model call"
+        "Private data, untrusted text and email in one agent: gate a leg; scope reads to the signed-in customer",
+        "Prompt injection: add a classifier that screens each customer message before the model sees it",
+        "Data at rest: encrypt the home addresses in the orders store, so that a leaked record is unreadable",
+        "Spam: rate-limit outgoing email per customer, which caps what an injected message could send out"
       ],
-      "correct": "All three trifecta legs in one agent: injected text could mail data out, so remove or gate a leg",
-      "explanation": "Private data, untrusted content and a way to send things out, together in one agent, is the condition for an injected message to carry data away. Name it, then remove a leg (replies only inside the chat, no free-form email) or gate it (templates, a fixed recipient, approval). Tone, speed and context length are real concerns, but not the one this question is probing. Earns Technical Correctness.",
-      "principle": "Check every design for private data, untrusted content and an outbound channel together."
+      "correct": "Private data, untrusted text and email in one agent: gate a leg; scope reads to the signed-in customer",
+      "explanation": "Private data, untrusted content and a way to send things out, together in one agent, is the condition for an injected message to carry data away. Remove a leg or gate it: replies only inside the chat, no free-form email, or email only from templates to a fixed recipient. The chat reply is a way out too, back to whoever wrote the message, who may be the attacker, so shrink the private data to that person's: the agent reads only the signed-in customer's orders, and the harness, not the model, supplies the customer id. A classifier can be evaded, so it narrows the path without closing it; encryption at rest does nothing once the agent can read the data; a rate limit caps volume, and one email is enough to leak an address. Earns Technical Correctness.",
+      "principle": "Check every design for private data, untrusted content and a way out, counting the reply as one."
     },
     {
       "id": "eval-plan",
@@ -87,10 +87,10 @@
         "Not on that: each refund gets one try, so I'd want pass@1 with its interval, pass^k, and the grid",
         "Yes: ninety per cent is a strong result for a support tool, and the rest can go to a person",
         "Yes, once the harness retries each refund five times, so customers get the pass@5 rate",
-        "No: no agent should move money unless a person approves every refund that it issues"
+        "No: at 90%, one ticket in ten still fails, so I'd hold it back until pass@5 reaches 99% or better"
       ],
       "correct": "Not on that: each refund gets one try, so I'd want pass@1 with its interval, pass^k, and the grid",
-      "explanation": "pass@5 counts a task as passed if any of five tries succeeds, which describes a setting with retries and a checker. A refund happens once, so the customer lives at pass@1, and the business needs it right every time, which pass^k measures; the per-task grid shows whether the failures are a fixable blind spot. Retrying a write five times risks duplicate refunds unless the write is idempotent, and approving every refund by hand gives the agent up. Earns Evaluation Rigor.",
+      "explanation": "pass@5 counts a task as passed if any of five tries succeeds, which describes a setting with retries and a checker. A refund happens once, so the customer lives at pass@1, and the business needs it right every time, which pass^k measures; the per-task grid shows whether the failures are a fixable blind spot. Retrying a write five times risks duplicate refunds unless the write is idempotent, and raising the pass@5 bar keeps the wrong metric: an agent that fails four single tries in ten still reaches about 99% pass@5. Earns Evaluation Rigor.",
       "principle": "Report the metric that matches how many tries the user actually gets."
     },
     {
@@ -99,16 +99,16 @@
       "candidates": [
         "Only if the work splits into parts needing their own context; one loop fits here, at lower cost",
         "Yes: a specialist agent for each step is more accurate than a single generalist could be",
-        "Yes, because each specialist can run on a smaller model, and that makes the whole system cheaper",
-        "No: systems of several agents are never worth their cost, whatever the task turns out to be"
+        "Only if eligibility and the reply need different models; then split them, as a smaller model can reply",
+        "No: several agents are a research idea, not yet dependable enough to put in front of paying customers"
       ],
       "correct": "Only if the work splits into parts needing their own context; one loop fits here, at lower cost",
-      "explanation": "Several agents pay when the work divides into parts that each need a separate context, such as broad research done in parallel; each extra agent adds tokens and a hand-off that can fail. A refund request is one short task with one thread of context. Splitting guarantees neither specialist accuracy nor a cheaper bill, and 'never' ignores the tasks where isolation does pay. Earns Trade-off Awareness.",
+      "explanation": "Several agents pay when the work divides into parts that each need a separate context, such as broad research done in parallel; each extra agent adds tokens and one more exchange between agents that can fail. A refund request is one short task with one thread of context. Splitting does not guarantee specialist accuracy; eligibility is code here, not a model, and a smaller model for the reply is a routing choice inside one loop, not a reason for a second context; and calling several agents unproven ignores the tasks where isolation does pay. Earns Trade-off Awareness.",
       "principle": "Add agents for a reason the task supplies, and say what they cost."
     },
     {
       "id": "the-close",
-      "prompt": "Minute 44. Two minutes remain. How do you close?",
+      "prompt": "Minute 43. Two minutes remain. How do you close?",
       "candidates": [
         "Restate the design in three sentences, name its riskiest assumption, and how the eval would catch it",
         "Walk the whole diagram once more, box by box and arrow by arrow, so that nothing you covered is forgotten",
@@ -116,7 +116,7 @@
         "Use the time to add a long-term memory store, the one component you had not yet covered"
       ],
       "correct": "Restate the design in three sentences, name its riskiest assumption, and how the eval would catch it",
-      "explanation": "A close is a summary the interviewer can write down: what you built, the assumption most likely to be wrong, and the mechanism that would expose it. Repeating the diagram spends the time without a decision; asking for a verdict hands the summary to the interviewer; a new component at minute 44 cannot be defended. Earns Communication.",
+      "explanation": "A close is a summary the interviewer can write down: what you built, the assumption most likely to be wrong, and the mechanism that would expose it. Repeating the diagram spends the time without a decision; asking for a verdict hands the summary to the interviewer; a new component at minute 43 cannot be defended. Earns Communication.",
       "principle": "End with the design in brief, its riskiest assumption, and how you would know."
     }
   ]
