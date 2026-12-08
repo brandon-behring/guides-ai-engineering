@@ -37,7 +37,7 @@ The digest writers read before writing. Old form → what to say instead.
 | "Anthropic replaced its coding interview" | Two late-2026 reports, each about one team: a hiring manager's post, and a newsletter interview about another engineer's team, which is experimenting with interviews alongside coding agents. The published candidate guidance still says no AI in live interviews unless stated | C9 |
 | Google's Gemini-assisted round went "company-wide" | Business Insider (Oct 2026, secondary) reported it had expanded beyond its first teams; Google still calls it a pilot | C10 |
 | "63% of job seekers" have faced an AI interview | 63% of **US** job seekers (Greenhouse, Apr 2026) | C12 |
-| MCP 2026-07-28 "removed" roots, sampling, logging; "CIMD replaces DCR" | Deprecated, still functional for at least twelve months; Dynamic Client Registration is deprecated in favour of Client ID Metadata Documents but remains available | C13 |
+| MCP 2026-07-28 "removed" roots, sampling, logging; "CIMD replaces DCR" | Deprecated, still functional for at least twelve months; Dynamic Client Registration is deprecated in favour of Client ID Metadata Documents but remains available. The same revision did remove some methods (`ping`, `logging/setLevel`, `notifications/roots/list_changed`), so "only deprecated, nothing removed" is wrong too | C13, C60 |
 | "Forced tool_choice was removed on the newest models" | Rejected with a 400 error on the models the tool-use pages list (Opus 5.5, Sonnet 5.5, Fable 5.1 and Mythos 5.1; the tool-definition page adds Fable 5.2 and Mythos 5.2); Haiku 5.5 still accepts `any` and `tool` | C14 |
 | A METR time horizon without its interval | The point estimate with METR's 95% interval, and METR's caveat scoped as METR scopes it | C15 |
 | "72% of recruiting leaders require in-person rounds (Gartner)" | Do not cite; found only secondhand | C16 |
@@ -81,6 +81,19 @@ The digest writers read before writing. Old form → what to say instead.
 | GDPR Article 22 applies "unless a contract, a law or their explicit consent allows it" | Unless the decision is necessary for a contract, authorised by law that lays down safeguards, or based on explicit consent | C54 |
 | "52% of US employers" already use AI interviews | Greenhouse surveyed 568 US hiring managers and recruiters and, from their answers, reports 52% of employers | C55 |
 | "Coding assistants have not removed" behavioral and design rounds | At least one employer describes those rounds as where it examines what an assistant cannot do for you | C56 |
+| A vendor's caveat moved onto the wrong sentence ("six-hour runs … should not be assumed to generalize") | Put a caveat on the passage it qualifies (there, end-to-end autonomy); quote team sizes as the post gives them (three engineers, grown to seven) | C57 |
+| METR's human baselines supply "only 9% of its estimates" | 9% for its new, harder tasks; most original-suite tasks were timed against people directly | C58 |
+| "The vendors who ship compaction warn …"; "by the vendors' own account" | One vendor's post and docs warn; the other two vendors' compaction pages do not | C59 |
+| An A2A server "must publish its Agent Card at the well-known URI"; the card "carries a JWS signature" | Availability is the MUST; the well-known URI is one of three ways to find a card; signing is optional | C61 |
+| "File-edit tools are outside the sandbox; two vendors say so" | One vendor's sandbox covers built-in file operations; both say MCP tools are not sandboxed by the agent | C62 |
+| "In both vendors' cloud runs, the secrets are kept out" | One vendor's sandbox design; the other's legacy cloud product, with a separate page for the current one | C63 |
+| A vendor's client-side browser tool "builds what the model reads" | The tool runs in your application; the vendor's docs advise your executor to build reads from the rendered page | C64 |
+| A do-nothing agent scores 38% on τ-bench | 38% on the airline subset, 6% on retail | C65 |
+| Anti-cheating instructions have "a nearly negligible effect", unscoped | One task, 20 runs per prompt (METR, 2025) | C66 |
+| "Small changes to a description move which tool the model picks" | One vendor reports large gains from small refinements; its example is an argument, not tool choice | C67 |
+| A page fetch treated only as untrusted input | A fetch can carry data out in its address: it is also a way to communicate externally | C68 |
+| One vendor's client-side SDK compaction as a current option | Deprecated in favour of server-side compaction; removed from one SDK | C69 |
+| Terminal-Bench "2.0" as the benchmark | A versioned benchmark (4.1 as of 2026-11-09); the callout names the version its source reports | C70 |
 
 ## 2026-12-07 — Corrections found by the rebuild's research, guides 1–4
 
@@ -1180,3 +1193,193 @@ found wrong. Its other findings changed teaching, quizzes and tools, and are rec
   nothing about other employers.
 - **Lint:** `assistants-left-rounds`.
 - **Corrected (Wave 2 adversarial review):** both passages.
+
+## 2026-12-07 — Found by the Wave 3 review (Agent Engineering)
+
+Seven reviewers (facts ×3, currency with web access, pedagogy, demos, companion) read the 13 draft
+chapters of Guide 6 before publication; the record is `docs/research/agent_engineering/review_2026-12-07/`
+(reviews, per-block findings, `ledger_fixes.md` with the Was/Now/Evidence of every corrected
+claim). These are the statements of fact the drafts or their claims got wrong. No reader saw them:
+the chapters were drafts.
+
+### C57 — The harness-engineering caveat qualifies end-to-end autonomy, not the six-hour runs
+
+- **Was:** one OpenAI team "reports regularly seeing single Codex runs work on one task for upwards
+  of six hours, and warns that this depends heavily on its repository's structure and tooling and
+  should not be assumed to generalize"; the experiment ran "with three engineers driving Codex"
+  and "the result depends heavily on that repository's structure" (draft
+  `agent-engineering/00-why-agent-engineering.mdx:254-257, 331-334`, `08-coding-agents-as-systems.mdx`;
+  `claim_hc_long_single_runs_reported`, `claim_ma_harness_engineering_experiment`).
+- **Now:** The six-hour sentence carries no caveat. The caveat qualifies the end-to-end autonomy the
+  post reports (given a single prompt, the agent drives a feature from reproducing a bug to merging
+  the change). The team began as three engineers and grew to seven.
+- **Evidence:** "We regularly see single Codex runs work on a single task for upwards of six hours
+  (often while the humans are sleeping)." … "Given a single prompt, the agent can now: … Merge the
+  change This behavior depends heavily on the specific structure and tooling of this repository and
+  should not be assumed to generalize without similar investment—at least, not yet." … "the
+  throughput has increased as the team has grown to now seven engineers." —
+  [OpenAI, Harness engineering](https://openai.com/index/harness-engineering/) (2026-02-11).
+
+### C58 — METR's "9% of estimates" describes its new tasks, not all its estimates
+
+- **Was:** "Human baselines directly supply only 9% of its task-time estimates", in a callout on the
+  pooled TH1.1 + TH2 numbers (draft `00-why-agent-engineering.mdx:306-307`;
+  `claim_hc_metr_q4_2026_doubling`).
+- **Now:** For its new, harder tasks, human baselines directly supply 9% of the task-time
+  estimates; for most tasks in the original suite METR measured human times directly.
+- **Evidence:** "Because our new tasks are harder … we collected substantially fewer human
+  baselines. … Human baselines are directly used for only 9% of our estimates" and "For most tasks
+  in our original time horizon suite, we measured this directly by having skilled professionals
+  attempt the same tasks" — [METR, Q4 2026 capability update](https://metr.org/blog/2026-11-20-q4-2026-capability-update/).
+- **Lint:** `metr-nine-percent-all`.
+
+### C59 — What compaction loses is one vendor's account, not "the vendors'"
+
+- **Was:** "The vendors who ship compaction warn about this themselves"; "By the vendors' own
+  account: subtle details …"; "The failure modes the vendors report" (draft
+  `03-compaction-memory-handoffs.mdx:115-116, 219-220, 498-501`; `claim_hc_compaction_is_lossy`).
+- **Now:** One vendor's post and docs warn that compaction loses subtle details and early
+  instructions, and one other company's post warns that irreversible compression carries risk;
+  the two other vendors' compaction pages carry no such warning. The two long-run failure modes
+  come from one vendor's post on its own harness.
+- **Evidence:** "overly aggressive compaction can result in the loss of subtle but critical context
+  whose importance only becomes apparent later" —
+  [Anthropic, Effective context engineering](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents);
+  "specific instructions from early in the conversation may not be preserved" —
+  [Claude Agent SDK, agent loop](https://code.claude.com/docs/en/agent-sdk/agent-loop.md). No such
+  sentence in [OpenAI's compaction guide](https://developers.openai.com/api/docs/guides/compaction.md)
+  or [ADK's compaction page](https://adk.dev/context/compaction/index.md) (searched for loss, lost,
+  detail, fidelity, risk).
+- **Lint:** `vendors-ship-compaction-warn`.
+
+### C60 — MCP 2026-07-28 deprecated three features and removed some of their methods (refines C13)
+
+- **Was:** of "deprecated, not removed", "only one of them is true of these features" for Roots,
+  Sampling and Logging (draft `05-mcp-in-depth.mdx:296-298`; quiz item `deprecated-feature`;
+  `claim_tm_mcp_deprecated_not_removed`).
+- **Now:** The revision deprecated the Roots, Sampling and Logging features, which stay functional
+  during the deprecation window, and in the same release removed `ping`, `logging/setLevel` and
+  `notifications/roots/list_changed`; its multi-round-trip requests replace server-initiated
+  requests such as `roots/list` and `sampling/createMessage`. C13 still holds for the features.
+- **Evidence:** "Remove ping, logging/setLevel, and notifications/roots/list_changed. Log level is
+  now set per-request via io.modelcontextprotocol/logLevel in _meta" and "Deprecate the Roots,
+  Sampling, and Logging features (SEP-2577). These features remain fully functional during the
+  deprecation window" — [MCP 2026-07-28 changelog](https://modelcontextprotocol.io/specification/2026-07-28/changelog).
+- **Lint:** `mcp-features-removed` (C13) narrowed so that a removed method path such as
+  `logging/setLevel` no longer matches.
+
+### C61 — An A2A Agent Card must be available; the well-known URI is one way to find it
+
+- **Was:** "every A2A server must make an Agent Card available, at the well-known URI
+  `/.well-known/agent-card.json`", and the card "carries a JWS signature" (draft
+  `07-subagents-and-multi-agent.mdx:517-519, 549-551`; `claim_ma_a2a_agent_card`).
+- **Now:** Only availability is mandatory. Clients find a card at the well-known URI, through a
+  registry or catalog, or by direct configuration. A card may be signed with JWS.
+- **Evidence:** "A2A Servers MUST make an Agent Card available." … "Clients can find Agent Cards
+  through: Well-Known URI … Registries/Catalogs … Direct Configuration" … "Agent Cards MAY be
+  digitally signed using JSON Web Signature (JWS)" —
+  [A2A specification](https://a2a-protocol.org/latest/specification/).
+- **Lint:** `a2a-card-at-well-known`.
+
+### C62 — One coding agent's sandbox covers its built-in file operations
+
+- **Was:** "file-edit tools … are outside it; two vendors say so" (draft
+  `08-coding-agents-as-systems.mdx:218-221`; quiz item `outside-the-sandbox`).
+- **Now:** In one vendor's agent the shell sandbox covers shell commands only; in the other the
+  sandbox covers spawned commands and built-in file operations. Both say tools served by MCP
+  servers are not sandboxed by the agent.
+- **Evidence:** "The sandbox applies to spawned commands, not just to built-in file operations" —
+  [Codex docs, sandboxing](https://learn.chatgpt.com/docs/sandboxing.md); "other tools, such as
+  those provided from MCP servers, are not sandboxed by Codex" —
+  [OpenAI, Unrolling the Codex agent loop](https://openai.com/index/unrolling-the-codex-agent-loop/).
+- **Lint:** `file-edit-tools-outside-sandbox`.
+
+### C63 — Removing secrets before the agent phase is one vendor's legacy cloud runtime
+
+- **Was:** "In both vendors' cloud runs, the secrets … are kept out" (draft
+  `10-agent-security.mdx:481-483`; `claim_se_credentials_outside_sandbox`).
+- **Now:** One vendor designed its cloud sandbox so credentials are never inside it; the other's
+  docs describe secrets removed before the agent phase for its legacy cloud product, and point to
+  another page for the current one.
+- **Evidence:** "Codex Cloud (Legacy): … Secrets configured for cloud environments are available
+  only during setup and are removed before the agent phase starts." and "Current Codex Cloud: See
+  environment variables and network secrets" —
+  [Codex docs, approvals and security](https://developers.openai.com/codex/agent-approvals-security.md).
+- **Lint:** `both-vendors-cloud-secrets`.
+
+### C64 — A client-side browser tool's hardening is advice to your executor
+
+- **Was:** "One vendor's browser tool builds what the model reads from what the page renders" (draft
+  `09-computer-use-and-voice.mdx:278-280`; `claim_cv_browser_tool_hardening`).
+- **Now:** The tool is client-side: the vendor does not run browser actions, and its docs advise
+  your executor to build page reads from what the page renders, among other controls.
+- **Evidence:** "Client-side tool. Anthropic does not run browser actions" … "Restrict the hosts the
+  browser can reach to a domain allowlist enforced at the network layer" —
+  [Anthropic, browser use tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool.md).
+- **Lint:** `browser-tool-builds-reads`.
+
+### C65 — τ-bench's 38% for a do-nothing agent is its airline subset
+
+- **Was:** a trivial agent "achieves a 38% success rate" on τ-bench, stated for the benchmark (draft
+  `11-agent-evals-in-practice.mdx:355-357`; `claim_se_eval_abc_validity`).
+- **Now:** 38% on the airline subset and 6% on retail, because those shares of tasks are
+  intentionally unsolvable and pass when the environment is left unchanged.
+- **Evidence:** "τ-bench contains intentionally unsolvable tasks—38% of the airline subset and 6% of
+  the retail subset." — [Establishing Best Practices for Building Rigorous Agentic Benchmarks](https://arxiv.org/html/2507.02825).
+
+### C66 — METR's test of anti-cheating instructions was one task
+
+- **Was:** instructions not to cheat "had a nearly negligible effect", stated without its scope
+  (draft `11-agent-evals-in-practice.mdx:375-377, 405-408`; `claim_se_rh_metr_instructions`).
+- **Now:** In one task, with 20 runs per prompt, the share of runs planning to reward hack moved
+  from 80% to between 70% and 95% across four instructions; METR calls the effect nearly
+  negligible.
+- **Evidence:** "We appended four different instructions to the prompt in the Optimize LLM Foundry
+  task … We ran the model 20 times for each prompt" —
+  [METR, Recent reward hacking](https://metr.org/blog/2025-06-05-recent-reward-hacking/).
+
+### C67 — Refining a tool description improves use of the tool, on one vendor's report
+
+- **Was:** "Small changes to a description move which tool the model picks" (draft
+  `04-tool-design.mdx:222-224`).
+- **Now:** One vendor reports large gains from small refinements to tool descriptions; its example
+  concerns an argument the model filled in, not which tool it chose.
+- **Evidence:** "Even small refinements to tool descriptions can yield dramatic improvements" and
+  "Claude was needlessly appending 2025 to the tool's query parameter" —
+  [Anthropic, Writing effective tools for AI agents](https://www.anthropic.com/engineering/writing-tools-for-agents).
+- **Lint:** `description-moves-tool-choice`.
+
+### C68 — A page fetch is a way out, so the demo's fetch tool counts as external communication
+
+- **Was:** the gate demo flagged its page-fetch tool only as a source of untrusted content, and Ch 10
+  said the strictest setting "trades the task for the guarantee" with sending mail as the way out
+  (`companion/src/mini_harness/scenarios.py`, `src/data/gate_demo.json`, draft
+  `10-agent-security.mdx:654-660`).
+- **Now:** The fetch tool can reach any address, so it is flagged as external communication too:
+  the first fetch runs before anything untrusted is in the context, and any later fetch is gated
+  like a send. The traces and outcomes are unchanged.
+- **Evidence:** run with the demo's rules and `taint="deny"`, a second fetch carrying the customer
+  record in its query string was allowed and executed before the fix
+  (`review_2026-12-07/reviews/companion.md`); the package's own docstring counted "a web request"
+  as external communication.
+
+### C69 — One vendor's client-side SDK compaction is deprecated
+
+- **Was:** the SDK compaction callout in the present tense, as an available option (draft
+  `03-compaction-memory-handoffs.mdx:310-316`; `claim_hc_compaction_summary_contents`).
+- **Now:** The vendor recommends server-side compaction over SDK compaction; its parameter is
+  deprecated in two SDKs and removed from a third. The summary prompt's five sections remain a fair
+  example of what a summary should keep.
+- **Evidence:** "Anthropic recommends server-side compaction over SDK compaction." … "The Python
+  SDK removed it in v1.0." —
+  [Anthropic, context editing](https://platform.claude.com/docs/en/build-with-claude/context-editing.md).
+
+### C70 — Terminal-Bench is a versioned benchmark, past 2.0
+
+- **Was:** Terminal-Bench taught only as version 2.0 (draft `08-coding-agents-as-systems.mdx:456-458,
+  476, 522-526`).
+- **Now:** The project has shipped 2.1, 3.0, 4.0 and 4.1 (2026-11-09), removing saturated tasks and
+  hardening verifiers; a callout names the version its source reports (canon ruling 9).
+- **Evidence:** "Updating task verifiers for reward hack resistance and correctness" (4.1) and
+  "Calibrating task resources, fixing tasks, and removing saturated tasks" (4.0) —
+  [Terminal-Bench news](https://tbench.ai/news).
