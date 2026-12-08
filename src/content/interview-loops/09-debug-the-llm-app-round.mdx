@@ -13,6 +13,8 @@ sources:
   - { tier: T1, url: "https://coderpad.io/resources/docs/cheating-prevention-in-interview/", label: "CoderPad — Cheating prevention and detection in Interview (updated 2026-10-16)" }
   - { tier: T1, url: "https://interviewresources.perplexity.ai/hands-on-coding/", label: "Perplexity — Hands-on Coding Interview: Candidate Guide (accessed 2026-12-07)" }
   - { tier: T1, url: "https://www.anthropic.com/engineering/AI-resistant-technical-evaluations", label: "Anthropic Engineering — Designing AI resistant technical evaluations (2026-01-21)" }
+  - { tier: T1, url: "https://arxiv.org/html/2306.05685", label: "Zheng et al. — Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena (NeurIPS 2023)" }
+  - { tier: T1, url: "https://arxiv.org/abs/2404.13076", label: "Panickssery et al. — LLM Evaluators Recognize and Favor Their Own Generations (2024)" }
 draft: true
 mode: tutorial
 target: transfer
@@ -34,6 +36,7 @@ provenance:
   audit_history:
     - { date: 2026-12-07, type: authored, file: src/content/interview-loops/09-debug-the-llm-app-round.mdx }
     - { date: 2026-12-07, type: revised, file: src/content/interview-loops/09-debug-the-llm-app-round.mdx, note: "Wave 2 review fixes" }
+    - { date: 2026-12-07, type: revised, file: src/content/interview-loops/09-debug-the-llm-app-round.mdx, note: "Wave 2 adversarial review fixes" }
   citation_backstop: manual
 los:
   - id: LOOP-9.1
@@ -90,10 +93,10 @@ interviewer, and what could still be broken underneath?
 <Pitfall title="A fix before a diagnosis">
 Rewriting the prompt is the cheapest edit to make and the hardest to falsify. Almost any change
 makes one run behave differently, and one run passing says nothing about why the first one
-failed. If the lookup tool was returning an error the agent could not read, the new prompt has
-taught the agent to give up sooner, and the error is still there. In a debugging round the fix is
-the least interesting part. What the round can show is whether you can find which part of the
-system failed, and whether your evidence could have proved you wrong.
+failed. If the lookup tool was returning an error the agent could not read, the new prompt may
+have steered this one run around it, and the error is still there for the next request. In a
+debugging round the fix is the least interesting part. What the round can show is whether you can
+find which part of the system failed, and whether your evidence could have proved you wrong.
 </Pitfall>
 
 ## Find the stage
@@ -104,9 +107,9 @@ application. The closest published formats have you debug an ordinary codebase, 
 or a take-home, and the method in this chapter is the guide's own synthesis. Rehearse for a round
 that hands you a broken LLM application and a clock. It may be logs and traces, a notebook, or a
 repository you can run, and an assistant or agent may be allowed; ask before the day
-([Chapter 2](/ai-engineering/chapters/interview-loops/rules-of-the-round/)). Two features of such
-a format are worth rehearsing for: code spread across many files, and a problem that changes while
-you work.
+([Chapter 2](/ai-engineering/chapters/interview-loops/rules-of-the-round/)). Rehearse with code
+spread across many files and with a problem that changes while you work: an interviewer can add
+either.
 
 <DatedCallout asOf="2026-04-22" source="Sierra blog" href="https://sierra.ai/blog/the-ai-native-interview">
 In an April 2026 post, Sierra says it is piloting a debugging interview. Candidates get a
@@ -128,10 +131,13 @@ method, applied to a pipeline.
 
 1. **Reproduce.** Get the failing input and the exact configuration it ran with: the model and
    its version, the prompt version, the index version, the tool versions, every request
-   parameter. Run it. If it passes, you have still learned something: the failure is intermittent,
-   or your configuration differs from the one that failed. For a system that does not give the
-   same output twice, one run is an anecdote, so run it several times and speak in rates. If you
-   cannot rerun at all, the logged trace of the failing request is your reproduction.
+   parameter, and any state it read, such as the conversation so far. Run it, against a sandbox
+   or recorded tool outputs if a tool changes anything, such as issuing a refund. If it passes,
+   you have still learned something: the failure is intermittent, or your configuration differs
+   from the one that failed. For a system that does not give the same output twice, one run is an
+   anecdote, so run it several times and speak in rates. Read the logged trace of the failing
+   request either way: it is the record of the run that failed, and if you cannot rerun at all, it
+   is your reproduction.
 2. **Find the stage.** An LLM application is a pipeline: input, retrieval, context assembly,
    generation, tool calls, output parsing and validation. At each boundary ask one question:
    given what went into this stage, was what came out right? The first stage whose output is
@@ -173,7 +179,7 @@ read the observations.
 |---|---|---|---|
 | **Tool call** | The tool returns an error, an empty result or a timeout in a form the agent reads as "try again" | The raw observation after each call | Call the tool yourself with the same arguments |
 | **Context assembly** | The result came back, but was truncated, summarized away or dropped before the next step | The context as sent at the step after the first good result | Compare the tool's output with what the model received |
-| **Parsing and stopping** | The agent produced a final answer, but the parser rejected it, so the loop went on; or the agent has no way to signal that it is done | Parser logs and the outputs rejected at each step | Pass the rejected output to the parser on its own |
+| **Parsing and stopping** | The agent produced a final answer, but the parser rejected it, so the loop went on; or the agent has no way to signal that it is done | Parser logs, the outputs rejected at each step, and whether the request forces a tool call at every step | Pass a rejected output to the parser on its own; read the condition that ends the loop |
 | **Instructions** | The observations are right and reach the model, and it still repeats | Every row above comes back clean | Replay one step with clearer instructions |
 
 The prompt is the last row, not the first: it is the explanation left standing when the evidence
@@ -214,7 +220,7 @@ sent.
 | **Context assembly** | The passage was retrieved but cut by the token budget, buried among others, or removed as a duplicate | The prompt as sent | Generate with only that passage in context |
 | **Conflicting context** | An older version of the same document was also in context, and the model followed it | Every passage in the prompt, with its version or date | Remove the stale passage and rerun |
 | **Chunking** | The answer sits in a table or footnote that the chunker flattened or split | The chunk as indexed, not the source document | Read the chunk; rerun with the source section intact |
-| **Generation** | The right passage, alone and intact, still yields a wrong answer | The output on that clean context | Tighten the grounding instructions and rerun on the labelled cases |
+| **Generation** | The right passage, alone and intact, still yields a wrong answer | The output on that clean context | Run that clean context several times and read every output |
 
 The one-passage test is the hinge. If the answer is right with the passage alone and wrong with
 the full context, the fault is in assembly or in a conflict. If it is wrong even alone, look at
@@ -224,7 +230,8 @@ catalogues and fixes; the round grades whether you reached the right row by evid
 
 The guard follows the stage. A stale-version conflict needs old versions retired at indexing
 time and a labelled case that asks about a changed policy. An assembly cut needs a check that the
-top passage survives the budget. Both go into the regression suite.
+top passage survives the budget. A generation fault needs tighter grounding instructions, checked
+on the labelled cases. Each goes into the regression suite.
 
 ## A regression after a model swap
 {/* anchor: post-swap-regression */}
@@ -236,8 +243,9 @@ suite dropped. Before any diagnosis, three moves, in order.
    flag. Diagnosis can wait an hour; users should not.
 2. **Confirm it is real.** Run both models on the same items and compare them paired, with an
    interval. If a model judge does the grading, check the judge as well: did the judge itself
-   change, and is it the old model? A judge scores its own outputs above others' that people rate
-   as equal, so a judge that is also the old model is a suspect.
+   change, and is it the old model? A judge may favour answers it wrote itself: one study measured
+   this self-preference in some models, though another could not confirm it. A judge that is
+   neither the old model nor the new one removes the question.
 3. **Slice.** Which categories, which item types, which segments dropped? Read failing items side
    by side, old model's output beside the new one's.
 
@@ -249,18 +257,20 @@ Then the hypotheses, each with the evidence that tests it.
 - **Instructions tuned to the old model.** Prompts collect workarounds for one model's habits,
   and a new model follows them differently. *Evidence:* failures that cluster on one instruction
   or one step of the prompt.
-- **Behaviour the judge reads as quality.** Longer or shorter answers, more or fewer abstentions
-  or refusals. *Evidence:* length and abstention rates by model version; judge scores compared
-  at matched length.
+- **Behaviour, and how the judge reads it.** Longer or shorter answers can move a judge's score
+  with no change in quality; more or fewer abstentions or refusals are a real change, for better
+  or worse. *Evidence:* judge scores compared at matched length; abstention and refusal rates by
+  model version, on questions that should be answered and on questions that should not.
 - **Request parameters and limits.** A parameter the old model honoured may be ignored or
   rejected by the new one, and a different context limit or tokenizer can change what context
   assembly cuts. *Evidence:* the request as sent, any errors or warnings in the response, and token
   counts per stage.
 
 The fix goes to the stage that broke: the parser, the prompt, the assembly budget. Then rerun the
-whole suite paired, add the failing items as cases, pin model versions so that a swap is a
-deliberate change behind a flag, and keep the suite of tasks the system already does apart from
-the tasks it is learning, so a gain on one cannot hide this loss
+whole suite paired, add a case aimed at the failure you found (a parser test for a format change,
+say), pin model versions so that a swap is a deliberate change behind a flag, and keep the suite
+of tasks the system already does apart from the tasks it is learning, so a gain on one cannot
+hide this loss
 ([Evaluation Ch 10](/ai-engineering/chapters/evaluation/agentic-task-eval/)). The regression case
 you leave behind is part of the answer.
 
@@ -286,19 +296,21 @@ test, fix and guard. Then name the hypothesis you would test next if the first i
 - **Reproduce.** Take three questions from last week's logs that were answered then and abstain
   now. Rerun them on the current configuration, and record the index version and the embedding
   model used on each side, for documents and for queries.
-- **Find the stage.** In this design the assistant abstains when no passage clears a similarity
-  floor, so retrieval comes first. Are the right passages returned now, and with what scores,
-  compared with last week's traces for the same questions?
+- **Find the stage.** Ask how the assistant decides to abstain. If it abstains when no passage
+  clears a similarity floor, retrieval comes first. Are the right passages returned now, and with
+  what scores, compared with last week's traces for the same questions?
 - **One hypothesis.** The rebuild embedded the documents with a different embedding model or
   different settings from the ones the query path uses, so similarities fell below the floor. If
   so, the right passages are still in the index but score low, and the score for a known
   question and its passage differs between the old index and the new one.
-- **The smallest test.** Embed one known question and its passage with the query-side model,
-  compute the score, and compare it with last week's trace; read the index's metadata for the
-  embedding model it was built with.
-- **Fix and guard.** Re-embed with the matching model, or align the query side. Add a retrieval
-  check (recall at k on a labelled question set) that a rebuilt index must pass before it goes
-  live, and an alert on a jump in the abstention rate.
+- **The smallest test.** Take one known passage. Fetch its vector from the rebuilt index, embed
+  the same chunk text with the query-side model, and compare the two: if both sides use the same
+  model and settings, they match. Read the index's metadata for the embedding model it was built
+  with.
+- **Fix and guard.** Re-embed with the matching model, or align the query side. Before a rebuilt
+  index goes live, check that its recorded embedding model matches the query path's, and run a
+  labelled question set through it with the production floor applied: recall at k and the share
+  of questions that abstain. Alert on a jump in the abstention rate.
 - **Next hypotheses, in order.** Chunking changed so that passages now split their answers;
   documents are missing from the rebuild; the floor's setting changed with the rebuild.
 

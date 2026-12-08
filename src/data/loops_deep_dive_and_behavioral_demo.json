@@ -25,7 +25,7 @@
         "Explain in detail how your queue works, from the producer through to the retry logic"
       ],
       "correct": "Give the evidence that decided against it, and what would change your mind",
-      "explanation": "'Why not X?' tests whether there was a decision at all. Naming the alternative, the evidence that decided against it (a cost, a latency need, a constraint you can state) and the condition under which you would choose differently shows judgment that survives new facts. A flat defence shows rigidity, conceding without evidence shows none, and a tour of your implementation answers a question nobody asked.",
+      "explanation": "'Why not X?' tests whether there was a decision at all. Naming the alternative, the evidence that decided against it (a cost, a latency need, a constraint you can state) and the condition under which you would choose differently shows judgment that survives new facts. A flat defense shows rigidity, conceding without evidence shows none, and a tour of your implementation answers a question nobody asked.",
       "principle": "Answer 'why not' with the evidence and the condition that would flip it."
     },
     {
@@ -51,12 +51,12 @@
         "List the specific products and models you use, and which tasks you give each one"
       ],
       "correct": "Say what you hand off, how you check it, a time it was wrong, and where you don't use it",
-      "explanation": "The question tests judgment and honesty together. A specific account (what is safe to hand off and why, the check you run, a failure you caught, the work you keep for yourself) shows you govern the tool. Understating or overstating your use, if untrue, fails the honesty half and says nothing about judgment; a list of products is the least durable part of the answer and the least revealing.",
+      "explanation": "The question tests judgment and honesty together. A specific account (what is safe to hand off and why, the check you run, a failure you caught, the work you keep for yourself, and how you follow a round's or a team's rules about it) shows you govern the tool. Understating or overstating your use, if untrue, fails the honesty half and says nothing about judgment; a list of products is the least durable part of the answer and the least revealing.",
       "principle": "On AI use, be specific about the checks and honest about a failure."
     },
     {
       "id": "silence",
-      "prompt": "You give a crisp thirty-second headline. The interviewer says nothing and waits.",
+      "prompt": "You give a crisp thirty-second headline: the problem, your decision and the result, and then you stop. The interviewer says nothing and waits.",
       "candidates": [
         "Offer two or three directions and ask which is most useful, so they can steer",
         "Fill the silence with the background you skipped, since they may need context",

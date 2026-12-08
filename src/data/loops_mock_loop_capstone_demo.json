@@ -4,7 +4,7 @@
   "items": [
     {
       "id": "switch-carryover",
-      "prompt": "Round 3 is system design without AI, and it starts five minutes after the agentic round. Asked how you would know the design works, you hear yourself begin: \"We'd generate an eval set and...\" What do you do with the rest of the sentence?",
+      "prompt": "Round 3 is system design without AI, and it starts fifteen minutes after the agentic round ends. Asked how you would know the design works, you hear yourself begin: \"We'd generate an eval set and...\" What do you do with the rest of the sentence?",
       "candidates": [
         "Say how the items are drawn, labelled and checked, as your own design",
         "Say an assistant would draft the eval set, as it did in the last round",
@@ -12,7 +12,7 @@
         "Ask whether you may open the assistant to draft the eval set now"
       ],
       "correct": "Say how the items are drawn, labelled and checked, as your own design",
-      "explanation": "Generating an eval set can be a sound design choice; stopping at the word \"generate\" is the carry-over from the last round, where something else drafted your checks and you reviewed them. Here no tool is in the room, so the interviewer can grade only the standard you describe: where the items come from, who labels them, how you would know the labels are right, and what result would stop the launch. This round has its own interviewer, who grades what happens in it, not what happened in round 2. Asking to open the assistant asks to change the round's rule halfway through it.",
+      "explanation": "Generating an eval set can be a sound design choice; stopping at the word \"generate\" is the carry-over from the last round, where something else drafted your checks and you reviewed them. Here no tool is in the room, so the interviewer can grade only the standard you describe: where the items come from, who labels them, how you would know the labels are right, and what result would stop the launch. This round is graded on what happens in it, not on what happened in round 2. Asking to open the assistant asks to change the round's rule halfway through it.",
       "principle": "After a switch, say out loud the work the last round's tools did for you."
     },
     {
@@ -38,7 +38,7 @@
         "Finish the function first, then mention it in your closing summary"
       ],
       "correct": "Tell the interviewer now, turn completion off and rewrite that line",
-      "explanation": "The round-rules checklist's rule is: if you slip, say so, at once. Saying it costs ten seconds and shows the honesty the rule exists to protect. A quiet fix, or a mention saved for the end, turns an accident into something hidden, in a round that may be watched or recorded. Companies state their own consequences for breaking a round's rules (Chapter 2); the mock loop is where telling the interviewer becomes a reflex. The sixty-second routine at the start of the round, which sets the tools before the clock starts, is what keeps completion off in the first place.",
+      "explanation": "The round-rules checklist's rule is: if you slip, say so, at once. Saying it costs ten seconds and shows the honesty the rule exists to protect. A quiet fix, or a mention saved for the end, turns an accident into something hidden, and the interviewer is owed an account of what produced the code. Companies state their own consequences for breaking a round's rules (Chapter 2); the mock loop is where telling the interviewer becomes a reflex. The sixty-second routine at the start of the round, which sets the tools before the clock starts, is what keeps completion off in the first place.",
       "principle": "A slip said at once stays an accident; set the tools before the clock so it does not happen."
     },
     {
@@ -64,7 +64,7 @@
         "The debugging content, by re-reading that round's chapter on faults"
       ],
       "correct": "The moment in the debugging round where your narration stopped",
-      "explanation": "The total averages a 0 into the 2s around it, and the debugging round's interviewer grades that round, not the day. Find the first moment in the recording where the narration stopped, perhaps where you went quiet to read the evidence, and rehearse that moment: the same case, the same point, said aloud the way a 2 would say it. A Communication drill across every round treats one cell as a column, whatever the capstone weights. Re-reading the content treats a delivery gap as a knowledge gap, when the round's other three scores say the knowledge was there.",
+      "explanation": "The total averages a 0 into the 2s around it, and where each round has its own interviewer, the debugging round's interviewer grades that round, not the day. Find the first moment in the recording where the narration stopped, perhaps where you went quiet to read the evidence, and rehearse that moment: the same case, the same point, said aloud the way a 2 would say it. A Communication drill across every round treats one cell as a column, whatever the capstone weights. Re-reading the content treats a delivery gap as a knowledge gap, when the round's other three scores say the knowledge was there.",
       "principle": "Rehearse the lowest line at the moment it broke; the total cannot tell you what to practise."
     },
     {

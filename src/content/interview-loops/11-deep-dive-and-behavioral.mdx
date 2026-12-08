@@ -11,10 +11,9 @@ tags: [interview-loops, project-deep-dive, behavioral-interview, values-round, c
 sources:
   - { tier: T1, url: "https://www.databricks.com/sites/default/files/2025-04/engineering-careers-site-interview-prep-april-2025-002.pdf", label: "Databricks — Engineering interview prep guide, PDF (filed April 2025)" }
   - { tier: T1, url: "https://interviewresources.perplexity.ai/core-expertise/", label: "Perplexity — Core Expertise Interview: Candidate Guide (accessed 2026-12-07)" }
-  - { tier: T2, url: "https://review.firstround.com/so-you-want-to-hire-a-forward-deployed-engineer.md", label: "First Round Review — So you want to hire a forward deployed engineer (2026-02-24)" }
+  - { tier: T2, url: "https://review.firstround.com/so-you-want-to-hire-a-forward-deployed-engineer/", label: "First Round Review — So you want to hire a forward deployed engineer (2026-02-24)" }
   - { tier: T1, url: "https://www.databricks.com/company/careers/interview-prep", label: "Databricks — Interview prep (accessed 2026-12-07)" }
   - { tier: T1, url: "https://www.cerebras.ai/blog/hiring-engineers-for-an-ai-native-world", label: "Cerebras — Hiring engineers for an AI-native world (2026-07-09)" }
-  - { tier: T1, url: "https://mistral.ai/careers", label: "Mistral AI — Careers (accessed 2026-12-07)" }
 draft: true
 mode: tutorial
 target: transfer
@@ -25,23 +24,23 @@ research_debt_addressed: |
   Candidates who prepare hard for coding and design rounds often lose the rounds about themselves,
   and lose them the same way: a chronological story that spends the time on background, so the
   interviewer never reaches the decision they came to probe; or a behavioral answer with no stakes
-  and no cost. Coding assistants have not removed these rounds; at least one employer describes its
-  behavioral interviews, with system design, as where it still examines leadership, collaboration and
-  ownership. This chapter treats delivery as a two-way protocol (headline, then depth on request),
-  builds the deep dive around one decision and its evidence, adds the conversation about a
-  discipline rather than a project, and prepares a question you may be asked in any of these rounds:
-  how, honestly, do you use AI?
+  and no cost. At least one employer describes its behavioral interviews, with system design, as
+  where it still examines leadership, collaboration and ownership. This chapter treats delivery as
+  a two-way protocol (headline, then depth on request), builds the deep dive around one decision
+  and its evidence, adds the conversation about a discipline rather than a project, and prepares a
+  question you may be asked in any of these rounds: how, honestly, do you use AI?
 task_classes: [interview-craft, project-deep-dive, behavioral-interview, values-interview]
 provenance:
   ai_tools: ["Claude Opus 5.5 (Anthropic)"]
   audit_history:
     - { date: 2026-12-07, type: authored, file: src/content/interview-loops/11-deep-dive-and-behavioral.mdx }
     - { date: 2026-12-07, type: revised, file: src/content/interview-loops/11-deep-dive-and-behavioral.mdx, note: "Wave 2 review fixes" }
+    - { date: 2026-12-07, type: revised, file: src/content/interview-loops/11-deep-dive-and-behavioral.mdx, note: "Wave 2 adversarial review fixes" }
   citation_backstop: manual
 los:
   - { id: LOOP-11.1, bloom: design, statement: "Deliver an answer in two-way units: a headline of a sentence or two that states the problem, your decision and the result, then depth at the level the interviewer asks for, with checkpoints that let them steer.", anchor: two-way-delivery, threshold: true }
   - { id: LOOP-11.2, bloom: design, statement: "Build a project deep dive around one decision: the problem and its stakes, the alternatives you rejected, the evidence that decided, the result, what you would change, and your part as distinct from the team's, prepared at three depths; and, for a conversation about a discipline rather than a project, choose the discipline you command and answer it at the same three depths.", anchor: project-deep-dive, threshold: true }
-  - { id: LOOP-11.3, bloom: design, statement: "Tell behavioral and values stories that carry real stakes and a cost, connect your motivation to the specific work and ask questions that show you have thought about the role, and give a specific, honest account of how you use AI: what you hand off, how you check it, a time it was wrong, and where you do not use it.", anchor: values-rounds, threshold: true }
+  - { id: LOOP-11.3, bloom: design, statement: "Tell behavioral and values stories that carry real stakes and a cost, connect your motivation to the specific work and ask questions that show you have thought about the role, and give a specific, honest account of how you use AI: what you hand off, how you check it, a time it was wrong, where you do not use it, and how you follow a round's or a team's rules about it.", anchor: values-rounds, threshold: true }
 ---
 
 import YouWillLearn from '@brandon_m_behring/book-scaffold-astro/components/YouWillLearn.astro';
@@ -109,7 +108,7 @@ menu. From there:
 - **Treat silence as a request for a menu.** If they say nothing after your headline, offer two or
   three directions and ask, or choose the decision yourself and say that you are choosing it.
 - **Hold context back until it is needed.** Give background in one sentence, at the moment a decision
-  needs it to make sense ("this was a payments table, so a wrong row meant a wrong charge").
+  needs it to make sense ("this was the orders table, so a lost row meant a lost order").
 
 The extreme case is a one-way AI-conducted round, where nobody steers at all and the first answer has
 to carry what a follow-up would have asked;
@@ -172,18 +171,18 @@ payments"), not what your team calls it.
 weakness. A specific change with the reason you now see it is evidence that you learn from your own
 systems.
 
-<DatedCallout asOf="2026-02-24" source="First Round Review (secondary)" href="https://review.firstround.com/so-you-want-to-hire-a-forward-deployed-engineer.md" reminder="source">
-First Round Review quotes Ironclad's former head of legal engineering: the team's most effective
-interview tactic was asking candidates to present a problem from their career and teach the
-interviewers how they used technology to solve it.
+<DatedCallout asOf="2026-02-24" source="First Round Review (secondary)" href="https://review.firstround.com/so-you-want-to-hire-a-forward-deployed-engineer/" reminder="source">
+In an article on hiring forward-deployed engineers, First Round Review quotes Ironclad's former head
+of legal engineering: the team's most effective interview tactic was asking candidates to present a
+problem from their career and teach the interviewers how they used technology to solve it.
 </DatedCallout>
 
 ### When the subject is a discipline, not a project
 
-Some loops add, or put in place of the project, a conversation about a discipline: you choose a
-technical area, or the recruiter names one, and the interviewer works through problems in it with
-you, as deep as you can go. It is a deep dive into what you know rather than what you built, and two
-judgments decide it.
+At least one employer runs a conversation about a discipline, for some candidates in place of a
+system-design round: a technical area, which you may get to choose, and the interviewer works
+through problems in it with you, as deep as you can go. It is a deep dive into what you know rather
+than what you built, and two judgments decide it.
 
 **Choose the discipline you command, not the one you drilled.** If you get a choice, pick the area
 whose fundamentals you could explain from first principles and in which you could work a problem you
@@ -212,9 +211,8 @@ detailed study syllabus.
 {/* anchor: values-rounds */}
 
 Behavioral rounds ask for real examples of how you have worked, and values rounds ask why you want
-this work and how you would do it. Coding assistants have not made either one redundant; at least
-one employer describes its behavioral interviews, with system design, as the rounds that examine what
-an assistant cannot do for you.
+this work and how you would do it. At least one employer describes its behavioral interviews, with
+system design, as the rounds that examine what a coding assistant cannot do for you.
 
 <DatedCallout asOf="2026-07-09" source="Cerebras blog" href="https://www.cerebras.ai/blog/hiring-engineers-for-an-ai-native-world">
 In a July 2026 post on its AI-assisted interviews, Cerebras says system design and behavioral
@@ -266,19 +264,13 @@ values conversation, a founder's round.
 [Chapter 1](/ai-engineering/chapters/interview-loops/loop-map-by-role/) maps which rounds each role's
 loop weights.
 
-<DatedCallout asOf="2026-12-07" accessed source="Mistral AI, careers page" href="https://mistral.ai/careers">
-Mistral AI's careers page says that for science, product and engineering roles the process is an
-intro conversation, a series of technical exercises (typically 2–5) designed to reflect real
-challenges, and a final values conversation about alignment with its values and ways of working.
-</DatedCallout>
-
 ### "How do you use AI in your work?"
 
 You may be asked some version of this question, in a values round or anywhere else, so prepare an
-answer either way. It tests judgment and honesty at once, and both of the easy answers fail. "I
-barely use it" is untrue, a sign that you have not tried, or a rule you work under, which you should
-then say; "I use it for everything" says nothing about judgment. The strong answer is specific, and
-it has five parts:
+answer either way. It tests judgment and honesty at once, and both of the easy answers fall short.
+"I barely use it" fails if it is untrue, and if it is true it still needs the judgment behind it:
+what you tried and why it did not help, or the rule you work under; "I use it for everything" says
+nothing about judgment. The strong answer is specific, and it has five parts:
 
 1. **What you hand off**, and why it is safe to: well-specified, easy to check, low cost if wrong.
 2. **How you check it**: tests written before the code, reading every diff, a property you verify.
@@ -293,6 +285,8 @@ has the same structure in writing; rehearse it out loud. Do not claim a check yo
 not name a tool's brand where the habit is the point. Whether you may use an assistant *during* a
 behavioral round is a separate rule, set round by round
 ([Chapter 2](/ai-engineering/chapters/interview-loops/rules-of-the-round/)).
+
+## See it: moments from the rounds about you
 
 Six moments from deep dives and behavioral rounds. Choose the move that gives the interviewer the
 most to score, then read why.
@@ -312,7 +306,8 @@ The project, the team and the numbers are invented for this illustration.
 
 1. **The card.**
    - *Headline:* our internal support assistant answered too many questions wrongly; I replaced its
-     keyword search with hybrid retrieval and put an evaluation gate on every index change.
+     keyword search with hybrid retrieval and put an evaluation gate on every index change, and
+     correct answers on our test set went from 52% to 81%.
    - *Stakes:* support agents had stopped trusting it and were escalating questions it should have
      answered.
    - *Decision:* fix retrieval and gate it, rather than fine-tune the model.
@@ -334,11 +329,11 @@ The project, the team and the numbers are invented for this illustration.
    separate two retrieval settings a few points apart, so for those we added questions first."
    "Who labelled them, and did they agree?" "Two support leads; where they disagreed, about one
    question in ten, we settled the rule with the policy owner, relabelled them, and logged why." "What did the gate cost?"
-   "About ten minutes per index change, and one blocked release that turned out to be a real
-   regression."
+   "About ten minutes per index change, and no false blocks so far; the one release it blocked was a
+   real regression."
 4. **AI use.** "I hand an assistant well-specified pieces I can test: parsers, test scaffolding,
-   migration scripts. I write the tests first and read every diff before it lands. Last month it
-   produced a date parser that passed my tests but silently dropped time zones; I caught it with a
+   one-off analysis scripts. I write the tests first and read every diff before it lands. Last month
+   it produced a date parser that passed my tests but silently dropped time zones; I caught it with a
    property test I added after reading the diff. I don't use it for the core logic I'd have to defend
    line by line, or where a rule forbids it, as in today's AI-free rounds. When a round or a team sets
    a rule about it, I follow the stricter reading until it is clear."
@@ -353,7 +348,7 @@ answer includes a failure and how it was caught.
 
 - **Technical Correctness** — the details survive probing; numbers have sources, mechanisms are
   right, and the alternative you rejected is described fairly.
-- **Trade-off Awareness** — the deep dive centres on a decision with real alternatives, and you can
+- **Trade-off Awareness** — the deep dive centers on a decision with real alternatives, and you can
   say what each would have cost.
 - **Evaluation Rigor** — "it worked" comes with how you knew; stories carry a baseline, a change and
   how the change was measured.

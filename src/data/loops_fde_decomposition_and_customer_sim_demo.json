@@ -25,7 +25,7 @@
         "Agree, provided the customer signs off on an acceptable error rate before launch"
       ],
       "correct": "Have the model recommend and a person decide, since no one knows its error rate yet",
-      "explanation": "Nobody yet knows the model's error rate on this customer's requests, or whether its confidence means anything. A recommendation that a person approves, with the override rate tracked by request type, produces that evidence, and it is the evidence you would need to set a threshold later. A threshold now rests on an uncalibrated number; a flat refusal leaves no path forward; and a sign-off on an unmeasured error rate is a promise without evidence.",
+      "explanation": "Nobody yet knows the model's error rate on this customer's requests, or whether its confidence means anything. A recommendation that a person approves keeps a person on every decision while you find out. The error rate comes from comparing the model's calls with decisions people made without seeing them, on past requests or a blind sample, by request type; a person who sees the recommendation first may simply accept it, so a low override rate does not show a low error rate. That comparison is the evidence you would need to set a threshold later. A threshold now rests on an uncalibrated number; a flat refusal leaves no path forward; and a sign-off on an unmeasured error rate is a promise without evidence.",
       "principle": "Say 'not yet' with an alternative and the evidence that would change your answer."
     },
     {
@@ -69,7 +69,7 @@
     },
     {
       "id": "plain-language",
-      "prompt": "The customer, an operations lead, asks what you would build. Your honest answer involves retrieval, a reranker and an evaluation set.",
+      "prompt": "The customer, the claims operations lead at an insurer, asks what you would build. Your honest answer involves retrieval, a reranker and an evaluation set.",
       "candidates": [
         "Describe what their staff would see and how you would prove it works, in plain words",
         "Use the technical terms and define each one as you go, like a short glossary",

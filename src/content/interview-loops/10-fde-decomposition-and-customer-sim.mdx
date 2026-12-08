@@ -3,13 +3,13 @@ title: "The forward-deployed round: decomposition and the customer role-play"
 slug: fde-decomposition-and-customer-sim
 part: 5
 chapter: 10
-description: "No company in this guide's evidence publishes its loop for forward-deployed or other customer-facing engineering roles; this guide's synthesis from their postings is that such a loop is likely to probe whether you find the problem before you solve it. How to turn a vague business ask into scoped, measurable sub-problems and choose the first slice; how to run a customer role-play (discovery questions, reflecting back, scoping, saying no with an alternative); and how to show ownership past the prototype."
+description: "How to turn a vague business ask into scoped, measurable sub-problems and choose the first slice; how to run a customer role-play (discovery questions, reflecting back, scoping, saying no with an alternative); and how to show ownership past the prototype. No company in this guide's evidence publishes its loop for forward-deployed or other customer-facing engineering roles, so the round shapes here are this guide's synthesis from role postings and one published account."
 freshness: literature-survey
 volatility: feature-surface
 last_verified: 2026-12-07
 tags: [interview-loops, forward-deployed-engineering, decomposition, customer-role-play, scoping]
 sources:
-  - { tier: T2, url: "https://review.firstround.com/so-you-want-to-hire-a-forward-deployed-engineer.md", label: "First Round Review — So you want to hire a forward deployed engineer (2026-02-24)" }
+  - { tier: T2, url: "https://review.firstround.com/so-you-want-to-hire-a-forward-deployed-engineer/", label: "First Round Review — So you want to hire a forward deployed engineer (2026-02-24)" }
   - { tier: T1, url: "https://openai.com/careers/forward-deployed-engineer-(fde)-sf-san-francisco/", label: "OpenAI — Forward Deployed Engineer (FDE), San Francisco, job posting (accessed 2026-12-07)" }
   - { tier: T1, url: "https://job-boards.greenhouse.io/anthropic/jobs/5391016008", label: "Anthropic — Forward Deployed Engineer, Applied AI, Munich, Germany, job posting (accessed 2026-12-07)" }
   - { tier: T1, url: "https://sierra.ai/blog/meet-the-ai-agent-engineer", label: "Sierra — Meet the AI agent engineer (2024-07-11)" }
@@ -33,6 +33,7 @@ provenance:
   audit_history:
     - { date: 2026-12-07, type: authored, file: src/content/interview-loops/10-fde-decomposition-and-customer-sim.mdx }
     - { date: 2026-12-07, type: revised, file: src/content/interview-loops/10-fde-decomposition-and-customer-sim.mdx, note: "Wave 2 review fixes" }
+    - { date: 2026-12-07, type: revised, file: src/content/interview-loops/10-fde-decomposition-and-customer-sim.mdx, note: "Wave 2 adversarial review fixes" }
   citation_backstop: manual
 los:
   - { id: LOOP-10.1, bloom: analyze, statement: "Decompose a vague business ask into sub-problems along the customer's workflow, each with its current cost, whether it needs a model at all, a success measure and a cost of error, and choose the first slice by measurability, cost of error and data access rather than by size.", anchor: decomposition-case, threshold: true }
@@ -93,20 +94,20 @@ for a decomposition case. The shape below is this guide's synthesis from what ro
 job is and from one former recruiting lead's recollection of how her company interviewed for it. Ask your
 recruiter what your loop contains.
 
-<DatedCallout asOf="2026-02-24" source="First Round Review (secondary)" href="https://review.firstround.com/so-you-want-to-hire-a-forward-deployed-engineer.md" reminder="source">
-First Round Review writes that Palantir oriented FDE interviews around the technical challenges it
-was trying to solve for its customers. It quotes a former Palantir forward-deployed engineer who went
-on to lead FDE recruiting there: lots of their questions were oriented around high-level problem
-solving, with the hiring manager describing something a customer was working on and asking how the
-candidate would solve it. Her example was explaining insider trading and asking the candidate to
-design a solution: what data they would need, what questions they would ask the customer and what
-they would look for. It is one person's account of her time there. In the same article, First
+<DatedCallout asOf="2026-02-24" source="First Round Review (secondary)" href="https://review.firstround.com/so-you-want-to-hire-a-forward-deployed-engineer/" reminder="source">
+First Round Review quotes a former Palantir forward-deployed engineer who went on to lead FDE
+recruiting there. By her account, Palantir oriented FDE interviews around the technical challenges
+it was trying to solve for its customers, and lots of their questions were oriented around
+high-level problem solving, with the hiring manager describing something a customer was working on
+and asking how the candidate would solve it. Her example was explaining insider trading and asking
+the candidate to design a solution: what data they would need, what questions they would ask the
+customer and what they would look for. It is one person's account of her time there. In the same article, First
 Round's head of talent, a former Palantir recruiter, says Palantir's early FDEs had to pass the same
 interview loops as software engineers.
 </DatedCallout>
 
-A solution, in a decomposition case, starts with what you would need to know: the data, the
-questions for the customer, what you would look for. The architecture comes after, if at all. The
+Start with what you would need to know before you build anything: the data, the questions for the
+customer, and what you would look for in the answers. The architecture comes after, if at all. The
 method below produces those first.
 
 **1. Name the workflow and what it costs now.** Who does what, in which steps, how long each step
@@ -132,19 +133,21 @@ Here is the opener's insurer, decomposed. The numbers are invented for the illus
 
 | Sub-problem | Today | Needs a model? | Measure | Cost of a wrong answer |
 |---|---|---|---|---|
-| Intake: claim forms arrive by email and are typed in by hand | About 20 minutes per claim | Partly: extracting fields from forms | Fields that match the adjuster's own entry; minutes per claim | Low: a wrong field is caught at review, as now |
-| Waiting for repair estimates from body shops | Three to five days | No: a partner portal or an integration | Days from claim to estimate | Not a model question |
+| Intake: claim forms arrive by email and are typed in by hand | About 20 minutes per claim | Partly: extracting fields from forms | Fields that match the adjuster's own entry; minutes per claim | Low if review still catches it; seeded errors check that it does |
+| Waiting for repair estimates from body shops | Three to five days | No: a partner portal or an integration | Days from claim to estimate | Medium: a lost or misrouted estimate adds days |
 | Re-keying each estimate into two systems | About 10 minutes per estimate | No: an integration between the systems | Minutes saved; sync errors | Sync errors, visible and fixable |
 | Adjusters looking up coverage clauses | Ad hoc, up to 15 minutes a lookup | Yes: retrieval over the policy documents | Correct answers on a labelled set of past questions | High: wrong coverage advice reaches a customer |
-| Approving or denying the claim | The adjuster decides | Not to automate; perhaps a drafted summary | How often the adjuster edits the draft | Very high: a wrongful denial |
+| Approving or denying the claim | The adjuster decides | Not to automate; perhaps a drafted summary | How often the adjuster edits the draft | Very high: a wrongful denial or payout |
 
 Then the sentence that carries the round, because it trades scope, speed and quality out loud:
 
 > "I'd start with intake extraction. We can measure it against the adjusters' own entries from last
-> month, a wrong field gets caught at review the way it does now, and it saves time on every claim.
-> The estimate delay is bigger, but it's a partner-integration problem, not a model problem; I'd
-> raise it with whoever owns the body-shop relationships rather than build around it. And I wouldn't
-> touch the approval decision until we have a measured track record on the lookups."
+> month, it saves time on every claim, and a wrong field should get caught at review the way it does
+> now, which we'd check by seeding a few errors. The re-keying needs no model at all: it's an
+> integration between your two systems, and I'd scope it in parallel with whoever owns them. The
+> estimate delay is bigger, but it's a partner-integration problem, not a model problem; I'd raise it
+> with whoever owns the body-shop relationships rather than build around it. And I wouldn't touch the
+> approval decision yet: it needs evidence of its own, which we can gather on past claims."
 
 That sentence is an illustration written for this chapter. Its shape is the point: a first slice,
 the reason for it, what you are deferring and to whom, and what you will not do yet.
@@ -195,11 +198,11 @@ Here is one exchange, written for this chapter as an illustration:
 
 > **Customer:** "Can't the AI just approve the simple claims? That would clear half the queue."
 >
-> **You:** "It could draft a recommendation for every claim, and the adjuster approves or changes
-> it. We'd track how often they change it, on which kinds of claim. If that number is low and stays
-> low for a claim type, that's the evidence to talk about auto-approving that type. I wouldn't start
-> there, because right now none of us knows the error rate, and a wrong denial costs far more than a
-> slow one."
+> **You:** "Not as a first step. Once intake is running, the model could recommend a decision on
+> past claims your adjusters have already settled, and we'd see how often it agrees with them, by
+> claim type, without touching a live claim. If it agrees almost every time for a type, that's the
+> evidence to talk about auto-approving that type. I wouldn't start with approvals, because right now
+> none of us knows the error rate, and a wrong approval pays out money we may not get back."
 
 Two habits run through all four moves. Speak in the customer's outcomes, not your mechanism: "look
 up the right clause in the policy" rather than "retrieval with a reranker"; keep the mechanism ready
@@ -262,15 +265,16 @@ A role-play opens. The interviewer plays the operations director of a regional h
 it." You have thirty minutes.
 
 Write: (1) your first five discovery questions; (2) a decomposition into four or five sub-problems,
-each with whether it needs a model, a measure and the cost of a wrong answer; (3) your first slice
-and the sentence that justifies it; (4) one thing you would say no or not yet to, with the
-alternative.
+each with what it costs today, whether it needs a model, a measure and the cost of a wrong answer;
+(3) your first slice and the sentence that justifies it; (4) one thing you would say no or not yet
+to, with the alternative; (5) two sentences on what happens once the first slice works: how it is
+evaluated, rolled out and handed over.
 
 <details>
 <summary>One defensible answer</summary>
 
-The hospital and its steps are invented; a real customer's answers to the discovery questions would
-change the decomposition.
+The hospital, its steps and today's times are invented; a real customer's answers to the discovery
+questions would change the decomposition.
 
 1. **Discovery.** "Walk me through yesterday's slowest discharge: what was everyone waiting for?"
    "Which steps are clinical decisions, and which are paperwork or logistics?" "What do you measure
@@ -278,29 +282,45 @@ change the decomposition.
    approve one: clinical, IT, compliance?" "What patient data could we touch, and under what
    approvals?"
 2. **Decomposition.**
-   - *Discharge summary drafting*: model, yes (a draft from the chart for the clinician to edit);
-     measure, minutes to a signed summary and the share of drafts edited heavily; cost of error,
-     high, so a clinician signs every one.
-   - *Pharmacy reconciliation of take-home medication*: model, not at first (a queue and a status
-     everyone can see), possibly later for flagging mismatches for the pharmacist to check; measure,
-     the wait for pharmacy sign-off; cost of error, very high, and sign-off stays with pharmacists.
-   - *Transport and family pickup*: model, no (scheduling and notification); measure, minutes from
-     ready to departure; cost of error, low.
-   - *Bed-status updates to admissions*: model, no (an integration); measure, the lag between
-     discharge and the bed showing free; cost of error, low: a bed shows free late.
-   - *Patient instructions in plain language*: model, possibly (a draft a nurse reviews); measure,
-     nurse edit rate and follow-up calls; cost of error, medium to high.
+   - *Discharge summary drafting*: today, about two hours from the decision to a signed summary;
+     model, yes (a draft from the chart for the clinician to edit); measure, minutes to a signed
+     summary and the share of drafts edited heavily; cost of error, high, so a clinician signs
+     every one.
+   - *Pharmacy reconciliation of take-home medication*: today, one to three hours in the pharmacy's
+     queue; model, not at first (a queue and a status everyone can see), possibly later for
+     flagging mismatches for the pharmacist to check; measure, the wait for pharmacy sign-off; cost
+     of error, very high, and sign-off stays with pharmacists.
+   - *Transport and family pickup*: today, about an hour of phone calls after the patient is ready;
+     model, no (scheduling and notification); measure, minutes from ready to departure; cost of
+     error, low for a late message, high for one sent to the wrong family, which discloses a
+     patient's stay.
+   - *Bed-status updates to admissions*: today, the bed shows free about forty minutes late; model,
+     no (an integration); measure, the lag between discharge and the bed showing free; cost of
+     error, low: a bed shows free late.
+   - *Patient instructions in plain language*: today, about twenty minutes of a nurse's time; model,
+     possibly (a draft a nurse reviews); measure, nurse edit rate and follow-up calls; cost of
+     error, medium to high.
 3. **First slice.** "Transport and pickup notifications: we can baseline the wait from the
-   timestamps you already keep, a mistake costs minutes rather than harm, and it needs no patient
-   data beyond a discharge time. In parallel I'd run discharge-summary drafting in shadow mode on
-   past charts, so we have an edit rate before anyone relies on it."
-4. **Not yet.** If asked to let the model sign off the medication list: "No. The model can flag
-   mismatches for the pharmacist to check, and we can measure how many it catches that they would
-   have missed. Sign-off stays with a pharmacist."
+   timestamps you already keep, and no model makes a clinical call. It still needs patient data
+   (who is leaving, when, and the family's contact details), so it needs your privacy office's
+   approval, but less data than any clinical piece. The error to guard against is a message to the
+   wrong family; we'd test the matching on past discharges before anything goes out. In parallel,
+   once chart access is approved, I'd compare drafted summaries offline with the ones clinicians
+   signed on past charts, so we know how far the drafts are from usable before anyone relies on one."
+4. **Not yet.** If asked to let the model sign off the medication list: "Not sign-off: a wrong list
+   can harm a patient, and the pharmacist's check is what makes it safe. After the first slice, the
+   model could flag possible mismatches for the pharmacist. On past lists the pharmacists have
+   already checked, we'd measure how many real mismatches it flags and how many it misses; if it
+   misses few, flagging earns a place in their queue. Sign-off stays with the pharmacist either way."
+5. **Past the prototype.** "We'd check the notifications against next month's timestamps, start on
+   one ward with the phone calls kept as the fallback, and hand them to the bed-management team with
+   a runbook, the test cases and a switch to turn them off. Where discharges still stall goes back
+   to whoever owns the scheduling product."
 
 Why this works: the slice is chosen for measurability, cost of error and data access, the riskiest
-piece has an evidence-gathering path rather than a refusal, and only one of the five sub-problems
-needs a model from the start; two more might use one later, with a person checking every output.
+piece gets a reason, an alternative and a way to gather evidence rather than a bare refusal, the
+slice is carried past the prototype, and only one of the five sub-problems needs a model from the
+start; two more might use one later, with a person checking every output.
 </details>
 </Practice>
 
