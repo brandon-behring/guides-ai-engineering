@@ -1,0 +1,590 @@
+---
+title: "MCP in depth: one protocol, many hosts"
+slug: mcp-in-depth
+part: 6
+chapter: 5
+description: "MCP lets you write a tool once and let any host that speaks the protocol use it. Learn its roles and primitives and who each is for, what the current revision changed for a server author (no protocol session, state as explicit handles, server requests by round trip), what is deprecated but still works, how authorization is designed, what extensions and the registry do and do not promise, and when a server is worth building at all."
+freshness: literature-survey
+volatility: architectural-pattern
+last_verified: 2026-12-07
+tags: [agent-engineering, mcp, protocols, tools, authorization]
+sources:
+  - { tier: T1, url: "https://modelcontextprotocol.io/specification/2026-07-28", label: "Model Context Protocol — Specification, revision 2026-07-28 (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://modelcontextprotocol.io/specification/2026-07-28/server/tools", label: "Model Context Protocol — Tools, specification revision 2026-07-28 (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://modelcontextprotocol.io/specification/versioning", label: "Model Context Protocol — Versioning (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://modelcontextprotocol.io/specification/2026-07-28/changelog", label: "Model Context Protocol — Key changes in revision 2026-07-28 (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization", label: "Model Context Protocol — Authorization, specification revision 2026-07-28 (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices", label: "Model Context Protocol — Security Best Practices (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices.md", label: "Model Context Protocol — Security Best Practices, revision 2026-07-28 (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://blog.modelcontextprotocol.io/posts/2026-07-28/", label: "MCP Blog — The 2026-07-28 Specification (2026-07-28)" }
+  - { tier: T1, url: "https://blog.modelcontextprotocol.io/posts/2026-03-16-tool-annotations/", label: "MCP Blog — Tool Annotations as Risk Vocabulary: What Hints Can and Can't Do (2026-03-16)" }
+  - { tier: T1, url: "https://blog.modelcontextprotocol.io/posts/mcp-roadmap/", label: "MCP Blog — The New MCP Roadmap (2026-08-22)" }
+  - { tier: T1, url: "https://blog.modelcontextprotocol.io/posts/mcp-release-cycle/", label: "MCP Blog — A More Predictable Release Cycle for MCP (2026-11-11)" }
+  - { tier: T1, url: "https://blog.modelcontextprotocol.io/posts/mcp-turns-two/", label: "MCP Blog — Two Years of MCP Builders (2026-11-24)" }
+  - { tier: T1, url: "https://blog.modelcontextprotocol.io/posts/2025-12-09-mcp-joins-agentic-ai-foundation/", label: "MCP Blog — MCP joins the Agentic AI Foundation (2025-12-09)" }
+  - { tier: T1, url: "https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation", label: "Linux Foundation — Linux Foundation Announces the Formation of the Agentic AI Foundation (2025-12-09)" }
+  - { tier: T1, url: "https://modelcontextprotocol.io/extensions/overview", label: "Model Context Protocol — Extensions Overview (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://modelcontextprotocol.io/extensions/tasks/overview", label: "Model Context Protocol — Tasks extension (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://modelcontextprotocol.io/extensions/apps/overview", label: "Model Context Protocol — MCP Apps extension (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://modelcontextprotocol.io/extensions/skills/overview", label: "Model Context Protocol — Skills extension (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://modelcontextprotocol.io/registry/about", label: "Model Context Protocol — The MCP Registry (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://modelcontextprotocol.io/community/governance", label: "Model Context Protocol — Governance and Stewardship (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://developers.openai.com/api/docs/guides/tools-connectors-mcp.md", label: "OpenAI — MCP servers (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://aistudio.google.com/docs/function-calling", label: "Google — Function calling with the Gemini API (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://platform.claude.com/docs/en/agents-and-tools/mcp-connector.md", label: "Anthropic — MCP connector (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://www.anthropic.com/engineering/code-execution-with-mcp", label: "Anthropic Engineering — Code execution with MCP for efficient agents (2025-11-04)" }
+  - { tier: T1, url: "https://www.anthropic.com/engineering/writing-tools-for-agents", label: "Anthropic Engineering — Writing effective tools for AI agents (2025-09-11)" }
+  - { tier: T1, url: "https://blog.cloudflare.com/code-mode/", label: "Cloudflare Blog — Code Mode: the better way to use MCP (2025-09-26)" }
+  - { tier: T1, url: "https://a2a-protocol.org/latest/topics/a2a-and-mcp/", label: "A2A Protocol — A2A and MCP (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks", label: "Invariant Labs — MCP Security Notification: Tool Poisoning Attacks (2025-04-01)" }
+draft: true
+mode: tutorial
+target: transfer
+ordering: problem-first
+commitment: long-lived
+paradigms: [default]
+research_debt_addressed: |
+  Most MCP material is a quick-start: install a server, see a tool appear. It rarely says what the
+  protocol keeps for a server and what it does not, so servers are built on a session the protocol
+  no longer has, on deprecated features read as removed (or removed features read as current), and
+  on annotations read as guarantees. This chapter teaches the roles and primitives, the current
+  revision's design consequences for a server author, authorization as the specification designs
+  it, what extensions and the registry promise, and, labelled as this guide's own judgment, when a
+  server is worth building at all.
+task_classes: [protocol-design, tool-design, agent-design]
+provenance:
+  ai_tools: ["Claude Opus 5.5 (Anthropic)"]
+  audit_history:
+    - { date: 2026-12-07, type: authored, file: src/content/agent-engineering/05-mcp-in-depth.mdx }
+  citation_backstop: manual
+los:
+  - id: AGE-5.1
+    bloom: explain
+    statement: "Explain MCP's three roles (host, client, server) by what each is responsible for, its JSON-RPC message layer and how capabilities are discovered, and what a shared protocol buys over one integration per host."
+    anchor: hosts-clients-servers
+    threshold: true
+  - id: AGE-5.2
+    bloom: compare
+    statement: "Distinguish resources, prompts and tools, and the client's elicitation, by who each is for, and explain why a tool's annotations are hints to ask about rather than guarantees to rely on."
+    anchor: primitives
+    threshold: true
+  - id: AGE-5.3
+    bloom: analyze
+    statement: "Analyze what the current revision changed for a server author (no protocol session, state as explicit handles, server requests by round trip, cacheable lists) and tell deprecated features, which still work, from removed ones."
+    anchor: current-revision
+    threshold: true
+  - id: AGE-5.4
+    bloom: explain
+    statement: "Explain MCP authorization as the specification designs it: optional, an OAuth 2.1 resource-server model for protected servers, tokens validated against their audience, and no token passthrough."
+    anchor: authorization
+    threshold: true
+  - id: AGE-5.5
+    bloom: explain
+    statement: "Explain what extensions, the registry and the project's governance and release process do and do not let you rely on."
+    anchor: extensions-governance
+    threshold: false
+  - id: AGE-5.6
+    bloom: design
+    statement: "Decide, as a stated judgment, whether a capability should be an MCP server, a direct tool in one harness, or something other than a tool."
+    anchor: when-to-build
+    threshold: true
+---
+
+import YouWillLearn from '@brandon_m_behring/book-scaffold-astro/components/YouWillLearn.astro';
+import Pitfall from '@brandon_m_behring/book-scaffold-astro/components/Pitfall.astro';
+import Practice from '@brandon_m_behring/book-scaffold-astro/components/Practice.astro';
+import ScenarioQuiz from '../../components/ScenarioQuiz.tsx';
+import mcpData from '../../data/agents_mcp_in_depth_demo.json';
+import DatedCallout from '../../components/DatedCallout.astro';
+
+# MCP in depth: one protocol, many hosts
+
+<YouWillLearn prerequisites="Chapter 4 (tool design). MCP in brief is LLM App Engineering Chapter 8; its threats are Chapter 10 of this guide.">
+- MCP's **roles and primitives**: hosts, clients and servers; resources, prompts and tools; and who each is for.
+- What the **current revision** changed for a server author, what is **deprecated but still works**, and how **authorization** is designed.
+- What **extensions, the registry and governance** let you rely on, and **when a server is worth building**.
+</YouWillLearn>
+
+## The cart that lived in memory
+
+A team ships an MCP server for its order system. `open_cart` creates a cart and keeps it in a
+dictionary keyed by the connection's session; `add_item` and `checkout` find the cart through that
+same session. On a laptop, with one client and one process, it works every time.
+
+In production the server runs as four instances behind a load balancer, built against the
+protocol's current revision. The first support agent to use it adds two items and checks out an
+empty cart. Sometimes `add_item` fails with "no cart for this session"; sometimes it succeeds on an
+instance that will never see the checkout.
+
+Predict: what broke, given what the current revision does and does not keep for a server, and
+where should the cart live instead?
+
+<Pitfall title="The protocol is not your session store">
+The server assumed the protocol kept a session for it: a per-connection identity to hang state on.
+MCP as it now stands keeps no protocol-level session. Every request carries what the server needs
+to answer it, and any request can land on any instance. State a server needs across calls has to
+be explicit: a handle the model can see and pass back, backed by storage every instance can reach,
+and checked against the caller on every use.
+</Pitfall>
+
+## Hosts, clients and servers
+{/* anchor: hosts-clients-servers */}
+
+MCP, the Model Context Protocol, connects an agent to tools and data through a common interface.
+It names three roles. This guide tells them apart by the duties the specification and its security
+guidance give each:
+
+- **The server** offers capabilities: tools, resources and prompts (next section). It may be a
+  program run on the same machine as the client (a local server) or one reached over the network
+  (a remote server).
+- **The client** is the protocol endpoint inside the agent application. It connects to servers,
+  gathers their tools for the model, disambiguates names when it aggregates tools from several
+  servers, and passes tool results, errors included, back to the model.
+- **The host** is the application the person uses. It must obtain the user's explicit consent
+  before any tool is invoked, and where a server offers an interactive interface (an extension,
+  below) the host renders it, in a sandbox it controls.
+
+Underneath, messages are JSON-RPC 2.0, and every request is stateless and self-contained: it
+carries its protocol version and the client's capabilities with it. A server must answer a
+discovery call that advertises the versions, capabilities and identity it supports, so a client
+that wants to know what a server can do before calling it asks. Two transports appear in the
+current revision's pages: STDIO and Streamable HTTP, with an older HTTP transport deprecated.
+
+Why a protocol at all? Two vendors' engineering posts make the same argument from opposite ends:
+implement the protocol once in an agent and an ecosystem of integrations opens up; and the
+protocol gives a uniform way to connect to an API and learn what it offers. The point for you as a
+tool author is the mirror image: write the tool once, with Chapter 4's care, and every host that
+speaks the protocol can use it. A third post adds the condition that keeps this honest: servers,
+like tools, have to be designed for agents, not written the way you would write an API for other
+programs.
+
+One boundary worth fixing now. MCP connects an agent to its tools; a protocol such as A2A connects
+agents to each other, and one application may use both (that framing is A2A's own). Chapter 7
+covers agents talking to agents.
+
+<DatedCallout asOf="2026-12-07" accessed source="OpenAI, MCP servers" href="https://developers.openai.com/api/docs/guides/tools-connectors-mcp.md" reminder="source">
+All three vendors' model APIs connect to remote MCP servers. OpenAI's Responses API works with
+remote servers that support either the Streamable HTTP or the HTTP/SSE transport, and notes that
+some servers have dozens of tools and that exposing many tools to the model can mean high cost and
+latency. Google's
+[Gemini Interactions API](https://aistudio.google.com/docs/function-calling) supports remote MCP
+servers over Streamable HTTP only. Anthropic's
+[MCP connector](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector.md), in beta,
+connects to remote MCP servers from the Messages API without a separate MCP client.
+</DatedCallout>
+
+## The primitives, and who each is for
+{/* anchor: primitives */}
+
+A server can offer three kinds of thing, and a client can offer one back:
+
+| Primitive | Offered by | What the specification says it is | Who decides to use it |
+|---|---|---|---|
+| Tools | Server | Functions for the AI model to execute | The model, within the host's consent rules |
+| Resources | Server | Context and data, for the user or the model to use | The application, for the user or the model |
+| Prompts | Server | Templated messages and workflows for users | The user, who picks one |
+| Elicitation | Client | A server's request for more information from the user | The server asks; the user answers |
+
+The last column is this guide's reading of the specification's wording, and it is the design rule:
+**choose the primitive by who should decide to use it.** A quarterly-review template an account
+manager starts from a menu is a prompt. A policy document the agent may consult is a resource. An
+action, such as looking up an order or starting a refund, is a tool.
+
+Tools carry most of the weight, and everything in Chapter 4 applies to them unchanged. MCP adds
+four things a server author must handle:
+
+1. **Errors** go back as results flagged `isError`, separate from protocol errors, as Chapter 4
+   described.
+2. **Structured results.** A tool may declare an output schema, and then its structured results
+   must conform to it; for compatibility it should also return the same JSON as text. A server
+   cannot know which of the two forms a given client puts in front of the model, so make both
+   carry the same bounded, high-signal content.
+3. **Names.** A client that aggregates several servers should disambiguate their tools, for
+   example with a server prefix. Pick distinctive names anyway; you do not control the prefix.
+4. **Annotations.** A tool may describe itself with hints: whether it is read-only, destructive,
+   idempotent or open-world. A tool without them is assumed to be the risky case on each count. And a host must treat annotations from a
+   server it does not trust as untrusted, because an untrusted server can lie. Use annotations to
+   decide what to **ask** about, never what to allow without asking: a guarantee that a tool
+   cannot send data out comes from network controls or a sandbox, not from a hint, and a tool's
+   risk depends on what else is in the session.
+
+Consent sits under all of it. The specification says tools represent arbitrary code execution,
+that hosts must obtain the user's explicit consent before invoking any tool, and that a person
+should always be able to deny a tool call. A tool's description is also model input the user may
+never see, which is how tool poisoning works: instructions hidden in a description the model
+reads. Chapter 10 covers that attack and the approval gates that answer it.
+
+<DatedCallout asOf="2026-12-07" accessed source="Model Context Protocol, Specification" href="https://modelcontextprotocol.io/specification/2026-07-28" reminder="source">
+The MCP specification (revision 2026-07-28) uses JSON-RPC 2.0 messages with stateless,
+self-contained requests. Servers offer Resources ("context and data, for the user or the AI model
+to use"), Prompts ("templated messages and workflows for users") and Tools ("functions for the AI
+model to execute"); clients may offer Elicitation ("server requests for additional information
+from users"). It says tools represent arbitrary code execution and that hosts must obtain explicit
+user consent before invoking any tool. OpenAI's
+[MCP docs](https://developers.openai.com/api/docs/guides/tools-connectors-mcp.md) (accessed
+2026-12-07) say that by default OpenAI requests approval before any data is shared with a remote
+MCP server.
+</DatedCallout>
+
+<DatedCallout asOf="2026-12-07" accessed source="Model Context Protocol, Tools specification" href="https://modelcontextprotocol.io/specification/2026-07-28/server/tools" reminder="source">
+The MCP tools specification (revision 2026-07-28) says that if a tool provides an output schema,
+servers MUST provide structured results that conform to it, and that a tool returning structured
+content SHOULD also return the serialized JSON in a text block for backwards compatibility. Clients
+that aggregate tools SHOULD implement a disambiguation strategy such as prefixing tool names with
+a server identifier; clients MUST consider tool annotations untrusted unless they come from
+trusted servers; and there SHOULD always be a human in the loop with the ability to deny tool
+invocations. MCP's [roadmap post](https://blog.modelcontextprotocol.io/posts/mcp-roadmap/)
+(Aug 22, 2026) says a `tools/call` response can carry the same output in more than one form, and
+that a server developer has no way to know which form a given client will put in front of the
+model.
+</DatedCallout>
+
+<DatedCallout asOf="2026-03-16" source="MCP blog" href="https://blog.modelcontextprotocol.io/posts/2026-03-16-tool-annotations/" reminder="source">
+The MCP blog says every annotation property is a hint; that a tool with no annotations is assumed
+to be non-read-only, potentially destructive, non-idempotent and open-world; that an untrusted
+server can lie; that annotations aren't enforcement ("If you need a guarantee that a tool can't
+exfiltrate data, that's a job for network controls or sandboxing, not a boolean hint"); and that
+a tool's risk depends on what else is in the session.
+</DatedCallout>
+
+## What the current revision changed
+{/* anchor: current-revision */}
+
+MCP is versioned by date. A version string marks the last date on which backwards-incompatible
+changes were made, and the current version can still receive backwards-compatible ones. Two habits
+follow: pin the revision you build against, and read the changelog when a new one ships, because a
+new date means something broke for someone.
+
+The revision current as this chapter is written changed five things a server author has to design
+for. The opener's failure is the first.
+
+1. **No protocol session.** The revision removed the `initialize` handshake, protocol-level
+   sessions and the session-id header of the HTTP transport. Every request carries its protocol
+   version and client capabilities, and servers must implement a discovery call instead. The
+   release post's own summary: any request can land on any instance behind a plain round-robin
+   load balancer. A server that hung state on the session has nothing to hang it on.
+2. **State as an explicit handle.** A server that needs state across calls returns a handle from a
+   creation tool and accepts it as an argument on later calls: `open_cart()` returns `cart_id`,
+   and `add_item(cart_id, sku)` takes it. The cart lives in storage every instance can reach. The
+   maintainers report that this works better than state hidden in the transport, because the model
+   can see the handle and thread it between tools. One caution from the specification itself: for
+   an authenticated server a handle is a name, not a capability. Holding a `cart_id` proves
+   nothing; check on every call that the caller may use that cart.
+3. **Server requests by round trip.** Multi Round-Trip Requests replace the requests a server used
+   to send the client on its own initiative (the changelog names `roots/list`,
+   `sampling/createMessage` and `elicitation/create`). Now the server returns an
+   `InputRequiredResult` saying what it needs, and the client sends the original request again
+   with `inputResponses` carrying the answers. The server stays stateless: what it asked for comes
+   back with the request.
+4. **Lists built for HTTP.** Results such as the discovery response and `tools/list` must carry
+   cache fields (`ttlMs`, `cacheScope`), and servers should list tools in a deterministic order,
+   so clients can cache tool catalogs and keep the model's cached prefix stable (Chapter 4).
+   Method and tool names also travel in HTTP headers, so gateways can route and authorize on
+   headers directly.
+5. **Deprecated, not removed.** The Roots, Sampling and Logging features are deprecated and remain
+   fully functional during the deprecation window. The older HTTP+SSE transport, deprecated since
+   an earlier revision, was reclassified as deprecated under the project's feature lifecycle
+   policy.
+   OAuth Dynamic Client Registration is deprecated in favour of Client ID Metadata Documents and
+   remains available for authorization servers that do not support them. Deprecated features stay
+   in the specification for a stated minimum window.
+
+The same revision made extensions an official part of the protocol and moved its experimental
+tasks feature out of the core into one of them; the next section takes up both.
+
+Read the fifth item as an engineer, not a historian. Deprecated means working and scheduled:
+existing integrations keep running, new work should not start on a deprecated feature, and a
+migration off it belongs in the plan before the window closes. "Removed" and "deprecated" are
+different claims, and only one of them is true of these features.
+
+<DatedCallout asOf="2026-12-07" accessed source="Model Context Protocol, Versioning" href="https://modelcontextprotocol.io/specification/versioning" reminder="source">
+MCP's versioning page names 2026-07-28 as the current protocol version. A version string indicates
+the last date backwards-incompatible changes were made, and the current version is ready for use
+and may continue to receive backwards-compatible changes. Deprecated features remain in the
+specification for at least twelve months, or at least ninety days under the policy's
+expedited-removal exception. The
+[MCP blog](https://blog.modelcontextprotocol.io/posts/2026-07-28/) announced the 2026-07-28
+release on Jul 28, 2026.
+</DatedCallout>
+
+<DatedCallout asOf="2026-12-07" accessed source="Model Context Protocol, 2026-07-28 changelog" href="https://modelcontextprotocol.io/specification/2026-07-28/changelog" reminder="source">
+The changelog of MCP revision 2026-07-28 makes MCP stateless: it removes the
+`initialize`/`notifications/initialized` handshake and the protocol-level sessions and
+`Mcp-Session-Id` header of the Streamable HTTP transport; every request now carries its protocol
+version and client capabilities; and servers MUST implement a new `server/discover` RPC that
+advertises their supported protocol versions, capabilities and identity. It introduces Multi
+Round-Trip Requests, which replace server-initiated requests such as `roots/list`,
+`sampling/createMessage` and `elicitation/create`. It requires `ttlMs` and `cacheScope` on results
+returned by `server/discover`, `tools/list` and `prompts/list`, among others. It deprecates the
+Roots, Sampling and Logging features, which remain fully functional during the deprecation window;
+reclassifies the HTTP+SSE transport (deprecated since protocol version 2025-03-26) as Deprecated
+under the feature lifecycle policy; deprecates OAuth 2.0 Dynamic Client Registration, which
+remains available for backwards compatibility; adopts a minimum twelve-month deprecation window;
+and moves experimental tasks out of the core protocol into an official extension.
+</DatedCallout>
+
+<DatedCallout asOf="2026-07-28" source="MCP blog" href="https://blog.modelcontextprotocol.io/posts/2026-07-28/" reminder="source">
+The MCP blog's release post calls a stateless protocol core the highlight of the 2026-07-28
+release: every request is self-describing, "so any request can land on any instance behind a
+plain round-robin load balancer". It advises servers that need state across calls to mint an
+explicit handle from a tool and have the model pass it back, and says the maintainers found this
+works better than session state hidden in the transport. It says list responses carry cache hints
+and a deterministic order so clients can cache tool catalogs and keep upstream prompt caches
+stable, that method and tool names travel in the `Mcp-Method` and `Mcp-Name` HTTP headers so
+gateways can route and authorize on headers, and that the deprecated features still work and will
+keep working for at least twelve months.
+</DatedCallout>
+
+The project now plans its revisions on a calendar, which makes "read the changelog" something you
+can put in a team's schedule rather than a surprise.
+
+<DatedCallout asOf="2026-11-11" source="MCP blog" href="https://blog.modelcontextprotocol.io/posts/mcp-release-cycle/" reminder="source">
+In a Nov 11, 2026 post, MCP's maintainers announced a regular six-month schedule for
+specification releases, generally on the last Tuesday of March and September, and said they are
+targeting March 30, 2027 for the next release (version 2027-03-30). That release is a stated
+target, not a shipped revision.
+</DatedCallout>
+
+## Authorization as the specification designs it
+{/* anchor: authorization */}
+
+Authorization in MCP is optional, and a server reached over STDIO should not follow the
+specification's authorization flow at all. Where a server does protect what it offers, the design
+is OAuth's, and each piece answers a specific question:
+
+- **Who holds the resource?** A protected MCP server acts as an OAuth 2.1 resource server, and it
+  must implement OAuth 2.0 Protected Resource Metadata (RFC 9728).
+- **Whom is this token for?** Clients must implement Resource Indicators (RFC 8707), and servers
+  must validate that each access token was issued specifically for them as its audience.
+- **Who is the client?** Clients and authorization servers should support Client ID Metadata
+  Documents. Dynamic Client Registration is deprecated in favour of them and remains available.
+
+The audience check is the one to understand rather than memorise. A token that any server accepts
+can be replayed against any server; a token bound to one audience is useless everywhere else. That
+is why the security guidance names **token passthrough**, a server accepting tokens without
+validating that they were issued to it, as an anti-pattern: servers must not accept tokens that
+were not explicitly issued for them.
+
+Three more duties come from the same guidance, and Chapter 10 owns the threats behind them. Ask for
+the least scope that works and step up when a privileged operation is first attempted, because a
+stolen broad token reaches unrelated tools. A proxy server that sits in front of another service
+must get consent per client, against the confused-deputy problem. And a local server is a program
+downloaded and run on the user's machine with the client's privileges, so a client that installs
+one in a click must show the exact command it will run and get consent first, and should run it
+in a sandbox.
+
+Budget for this work. The maintainers say authorization is where implementers spend most of their
+integration time, and nothing about a remote server is finished until its tokens are checked.
+
+<DatedCallout asOf="2026-12-07" accessed source="Model Context Protocol, Authorization" href="https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization" reminder="source">
+MCP's authorization specification (revision 2026-07-28) says authorization is OPTIONAL and that
+implementations using an STDIO transport SHOULD NOT follow it. A protected MCP server acts as an
+OAuth 2.1 resource server and MUST implement OAuth 2.0 Protected Resource Metadata (RFC 9728);
+clients MUST implement Resource Indicators (RFC 8707); servers MUST validate that access tokens
+were issued specifically for them as the intended audience; and authorization servers and clients
+SHOULD support OAuth Client ID Metadata Documents. MCP's
+[security best practices](https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices)
+call token passthrough an anti-pattern: servers MUST NOT accept any tokens that were not
+explicitly issued for them. The
+[release post](https://blog.modelcontextprotocol.io/posts/2026-07-28/) (Jul 28, 2026) says that,
+from discussions with implementers, authorization is where they spend most of their integration
+time.
+</DatedCallout>
+
+## Extensions, governance and the registry
+{/* anchor: extensions-governance */}
+
+**Extensions** are optional additions beyond the core protocol. Each is disabled by default,
+requires explicit opt-in at every stage, and works only where both client and server support it.
+Each sits at one of three stages and may later be promoted into the core. The design consequence
+is this guide's judgment: treat an extension as a capability negotiated per host, and design the
+server so its core tools still work, perhaps less conveniently, where a host lacks it. Three
+extensions solve problems a server author meets early:
+
+- **Tasks**, for long-running work. The server returns a durable handle instead of blocking, and
+  the client polls for progress, provides input when asked, and retrieves the result later. Its
+  documentation gives the reason: many clients and transport intermediaries impose timeouts. A
+  fifteen-minute report belongs here, not in a request held open.
+- **Apps**, for interfaces. A tool declares a reference to an interactive UI that the host renders
+  inline in the conversation, in a sandboxed frame the host controls.
+- **Skills over MCP**, for procedures. A server exposes workflow instructions and supporting files
+  through resources, and hosts must not fetch those files ahead of need, which is the progressive
+  disclosure Chapter 6 teaches.
+
+**The registry** is the project's official, central metadata repository for publicly accessible
+servers. It is not for private servers, and host applications are not meant to consume it
+directly; they should use downstream registries such as marketplaces. It authenticates namespaces
+and hosts metadata, and leaves security scanning of server code to the wider ecosystem. The lesson
+outlasts its status: a listing tells you who published a server, not that its code is safe.
+Review a third-party server as you would any third-party code (Chapter 10).
+
+**Governance** decides how much you can plan on. MCP has published governance, membership for
+individuals rather than companies, a foundation it is being donated to, and a release calendar. That is enough to
+treat it as infrastructure: pin a revision, watch the changelog, and read the roadmap for what is
+planned but not shipped.
+
+<DatedCallout asOf="2026-12-07" accessed source="Model Context Protocol, Extensions" href="https://modelcontextprotocol.io/extensions/overview" reminder="source">
+MCP's extensions page says extensions became an official part of the protocol in version
+2026-07-28, are always disabled by default and require explicit opt-in at every stage, and that
+every extension is at one of three stages and may later be promoted into the core specification.
+It lists MCP Apps as Stable, MCP Tasks as Beta, headed to Core, and Skills over MCP as Beta, with
+no destination yet stated. The
+[Skills extension page](https://modelcontextprotocol.io/extensions/skills/overview) says SDK and
+host support is still being implemented, and that hosts MUST NOT retrieve skill files ahead of
+need, including on connection, listing or approval. The
+[Tasks page](https://modelcontextprotocol.io/extensions/tasks/overview) and the
+[Apps page](https://modelcontextprotocol.io/extensions/apps/overview) describe the durable handle
+and the sandboxed iframe the host controls. The MCP blog's
+[Nov 24, 2026 post](https://blog.modelcontextprotocol.io/posts/mcp-turns-two/) says developers can
+now build an interactive UI once and have it work across clients like ChatGPT, Claude, Goose and
+Visual Studio Code.
+</DatedCallout>
+
+<DatedCallout asOf="2026-12-07" accessed source="Model Context Protocol, Registry" href="https://modelcontextprotocol.io/registry/about" reminder="source">
+The MCP Registry is in preview. Its page calls it the official centralized metadata repository for
+publicly accessible MCP servers; says it does not support private servers and is not intended to
+be consumed directly by host applications, which should consume other registries such as
+downstream marketplaces; and says it focuses on namespace authentication and metadata hosting
+while relying on the broader ecosystem for security scanning of server code.
+</DatedCallout>
+
+<DatedCallout asOf="2026-12-07" accessed source="Model Context Protocol, Governance" href="https://modelcontextprotocol.io/community/governance" reminder="source">
+MCP's governance page says the project has been established as Model Context Protocol a Series of
+LF Projects, LLC, with a hierarchical structure in which Lead Maintainers hold final authority and
+can veto any decision by Core Maintainers or Maintainers, and that membership in technical
+governance is for individuals, not companies. On Dec. 9, 2025 the
+[Linux Foundation announced](https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation)
+the Agentic AI Foundation (AAIF), with founding contributions including Anthropic's Model Context
+Protocol, Block's goose and OpenAI's AGENTS.md; the
+[MCP blog](https://blog.modelcontextprotocol.io/posts/2025-12-09-mcp-joins-agentic-ai-foundation/)
+of the same day says Anthropic is donating MCP to the Agentic AI Foundation, a directed fund under
+the Linux Foundation.
+</DatedCallout>
+
+## When a server is worth building
+{/* anchor: when-to-build */}
+
+No primary source gives a rule for this. What follows is this guide's judgment, built from what the
+protocol costs and what it buys.
+
+**It buys reuse across hosts you do not control.** Build a server when:
+
+- more than one host needs the same capability (the engineers' coding agent, a chat assistant, a
+  partner's agent), since writing the tool once is the protocol's whole argument;
+- the consumers are not yours: other teams, or customers who bring their own agents;
+- the capability has its own data and its own access rules, which belong with the team that owns
+  them rather than copied into every agent.
+
+**It costs a surface you must keep.** Do not build one when:
+
+- one agent in one codebase calls functions you own. A direct tool in your harness (Chapter 4) has
+  no transport, no authorization flow and no revision to track;
+- what you want to share is a procedure or knowledge rather than an action. That is a skill or an
+  instruction file (Chapter 6);
+- the plan is one tool per endpoint of an existing API. A server does not repair a tool design;
+  the sixty wrappers of Chapter 4 are no better behind a protocol.
+
+| Situation | Build | Because |
+|---|---|---|
+| One agent, your own functions | A direct tool | Nothing to share; no protocol surface to keep |
+| Several of your hosts need it | An MCP server | Write once, use everywhere it is spoken |
+| Customers' or partners' agents need it | An MCP server, with authorization | Their hosts, your data and access rules |
+| A procedure or house knowledge | A skill or instruction file | Not an action; Chapter 6 |
+| A long-running job | A server tool using Tasks, where hosts support it | Handles survive timeouts |
+
+Whatever you decide, count the running costs before you start: a revision calendar to follow and
+deprecation windows to migrate within; authorization, where most of the integration time goes;
+consent and security duties (Chapter 10); and a context bill your users' agents pay for your whole
+tool surface before anyone asks a question. The MCP project's own roadmap names that last cost
+and plans to address it; until then, the server author's answer is Chapter 4's: a small,
+task-shaped surface.
+
+<DatedCallout asOf="2026-08-22" source="MCP blog" href="https://blog.modelcontextprotocol.io/posts/mcp-roadmap/" reminder="source">
+MCP's roadmap post says that connecting to a server with a hundred tools means the model pays for
+that entire surface before the user has asked a single question, and that tool selection tends to
+get worse as the list grows. It announces the start of a progressive discovery effort, so a server
+can offer a small entry point and reveal more of its catalog as the conversation narrows. This is
+a planned effort, not a shipped feature.
+</DatedCallout>
+
+Claude-specific depth on connecting servers to one vendor's agents is in the design book's [MCP chapter](https://claude-books.brandon-behring.dev/design/chapters/ch15-mcp/). {/* names-ok: the Claude-specific companion book the canon links to */}
+
+## See it: MCP design calls
+
+Seven decisions a server author or host builder meets in the first month. Pick the answer the
+protocol's design supports, then reveal the reasoning.
+
+<ScenarioQuiz client:visible data={mcpData} />
+
+<Practice id="order-server" difficulty={3}>
+Take Chapter 4's six order tools and put them behind one MCP server for three hosts: the
+engineers' coding agent, the account managers' chat assistant, and a partner's agent that may
+start refunds for its own customers. Specify: which primitives you offer; how a multi-step refund
+keeps its state; how the partner's agent is authorized; which deprecated features you avoid; how
+the monthly refund export (about fifteen minutes) is delivered; and whether you list the server in
+the public registry.
+
+<details>
+<summary>One defensible answer</summary>
+
+- **Primitives:** the six tools; a `refund-review` prompt that account managers pick from a menu;
+  the refund policy as a resource the agent may read. No elicitation needed: the tools ask for
+  what they need through their parameters.
+- **State:** `open_refund(order_id)` returns `refund_id`; `add_line`, `submit` and `status` take
+  it. Refunds live in the order database, so any instance can serve any call, and every call
+  checks that the caller may act on that refund, because a handle is a name, not a capability.
+- **Authorization:** the server is an OAuth resource server; partners' clients obtain tokens for
+  this server as audience, and the server rejects any token issued for another service. Scopes
+  start at read-only; `refund:write` is requested when the partner's agent first tries to start a
+  refund. The partner's agent sees only its own customers' orders, enforced in the tools.
+- **Deprecated features:** none in new code. No sampling, roots or logging; no HTTP+SSE; client
+  identification through metadata documents rather than dynamic registration, keeping
+  registration only if a partner's authorization server needs it.
+- **The export:** a tool that uses the Tasks extension where the host supports it (return a
+  handle, let the client poll and fetch), and a fallback that writes the file and returns its
+  location for hosts that do not.
+- **Hygiene:** deterministic tool order and cache fields on lists; descriptions, bounds and error
+  messages exactly as Chapter 4 wrote them; annotations accurate, with the understanding that no
+  host should trust them from a server it does not trust.
+- **Registry:** no. The server is for these hosts and named partners, not the public, and the
+  registry does not hold private servers.
+</details>
+</Practice>
+
+## How this is graded
+
+- **Technical Correctness** — this chapter's weighted dimension: the roles by their duties, the
+  primitives by who decides, state as explicit handles with an authorization check on each use,
+  deprecated features described as working and scheduled rather than removed, tokens validated
+  against their audience.
+- **Trade-off Awareness** — a server against a direct tool, an extension against a fallback,
+  scope minimisation against friction, each priced in what it costs to keep.
+- **Evaluation Rigor** — claims about the protocol tied to a pinned revision and its changelog;
+  what is planned or in preview kept apart from what has shipped.
+- **Communication** — "the protocol keeps no session, so the cart is a handle the model passes
+  back, stored where every instance can read it and checked against the caller" explains the fix
+  and its reason in one breath.
+
+### Industry variation
+
+- **Startup** — usually one agent and no server: direct tools until a second host or a customer's
+  agent needs the capability; then a small server with authorization from the first day.
+- **Enterprise or regulated** — remote servers behind gateways that route and authorize on
+  headers, scopes minimised and logged, local servers sandboxed, and third-party servers reviewed
+  like any vendor code before a host may connect.
+- **Big tech platform teams** — many internal servers: a private catalog rather than the public
+  registry, naming conventions across teams, and a migration plan for every deprecation window.
+- **Agent-product companies** — the server is the product's surface for other people's agents:
+  revisions tracked on the project's calendar, extensions adopted with fallbacks, and tool
+  descriptions versioned like a public API.
+
+## Stretch: the procedure that is not a tool
+
+Your server now gives three hosts the same six tools. But the refund procedure (check the policy,
+then the order's status, start the refund only when both allow it, escalate above the limit) still
+lives in your own support agent's system prompt. The other two hosts call `start_refund` without
+it, and one of them refunded a gift card on its first day. Tools say what can be done; nothing yet
+packages how and when to do it, or carries a house rule into every agent that touches the
+repository. Should that procedure be a longer tool description, a prompt, a file every agent reads
+at startup, or something loaded only when a refund comes up? Chapter 6 takes up skills and
+instruction files: packaging procedures and knowledge, not only tools.

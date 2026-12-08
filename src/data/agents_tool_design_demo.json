@@ -1,0 +1,97 @@
+{
+  "name": "Critique the tool",
+  "note": "Each item describes a tool definition, a tool result or a failure seen in an agent's trace. Pick the change that fixes it. The scenarios are this guide's illustrations; no item is model output.",
+  "items": [
+    {
+      "id": "thin-description",
+      "prompt": "A tool is named `search`, its description is `Searches.`, and it takes one string parameter `q`. Traces show the agent using it for order lookups, policy questions and customer history alike, and getting the wrong kind of result. What change fixes this first?",
+      "candidates": [
+        "Name it for what it searches, and say what it returns, when to use it and what to use instead",
+        "Add a paragraph to the system prompt that lists every question type and the tool for each one",
+        "Return fewer results per call, so that a wrong result costs the context fewer tokens",
+        "Make `q` required and give it a maximum length, so the agent writes shorter queries"
+      ],
+      "correct": "Name it for what it searches, and say what it returns, when to use it and what to use instead",
+      "explanation": "The model knows a tool only by its definition. A name and description that say what the tool searches, what it returns and which neighbouring tool to use instead fix the choice at its source. A system-prompt paragraph is read on every call and still leaves the tool itself ambiguous; result size and query length do not touch which tool gets chosen.",
+      "principle": "The definition is the interface: say what, when and when not, in the tool itself."
+    },
+    {
+      "id": "event-log-flood",
+      "prompt": "A call to `order_events(order_id)` returns the order's whole event history as JSON, often tens of thousands of tokens, and the agent's next steps drift away from the user's question. Which change fixes it?",
+      "candidates": [
+        "Add type and date filters with defaults, and paginate with a note saying how to get more",
+        "Tell the agent in the system prompt to ignore any events unrelated to the user's question",
+        "Truncate every result at a fixed size, with no marker, so it never exceeds the budget",
+        "Raise the context budget so that the full history and the conversation both fit at once"
+      ],
+      "correct": "Add type and date filters with defaults, and paginate with a note saying how to get more",
+      "explanation": "Bound the result at the source: filters with sensible defaults return what the decision needs, and pagination with an explicit note lets the agent fetch more without mistaking the first page for the whole. A silent cut hides that anything is missing; an instruction to ignore events and a larger budget both still pay for every token.",
+      "principle": "Return what the next decision needs, and say how to get more."
+    },
+    {
+      "id": "stack-trace",
+      "prompt": "When an order id does not exist, a tool raises an exception and the harness passes the full traceback back to the model. The agent then retries the same call four times. What should the tool result say instead?",
+      "candidates": [
+        "What failed, why, and what to try: the id was not found, so look it up again, do not guess",
+        "Nothing: the harness should end the loop so that a person can investigate the order",
+        "The traceback plus the server's logs, so that the model has every detail it could need",
+        "A short code such as E404, which a table in the system prompt maps to an explanation"
+      ],
+      "correct": "What failed, why, and what to try: the id was not found, so look it up again, do not guess",
+      "explanation": "A failure returned as a result lets the model correct course, and an actionable message tells it how; the 'look it up again' hint rules out the guessing behind the retries. A traceback or a bare code is opaque to the model, and ending the loop throws away a recoverable step. Cap retries in the harness as well.",
+      "principle": "Errors are results: say what failed, why, and what to try."
+    },
+    {
+      "id": "many-tools-few-used",
+      "prompt": "An agent has 120 tools from several services, about 40,000 tokens of definitions, and a typical request uses two or three of them. Wrong-tool errors are rising. What is the first change to try?",
+      "candidates": [
+        "Keep the most-used few loaded, defer the rest behind a search tool, and measure again",
+        "Merge all 120 into one tool whose `action` parameter describes the operation in free text",
+        "Load a different random subset of thirty tools on each request to keep the list short",
+        "Shorten every description to a single line, so all 120 definitions cost fewer tokens"
+      ],
+      "correct": "Keep the most-used few loaded, defer the rest behind a search tool, and measure again",
+      "explanation": "Deferred loading keeps a small, stable set in context and lets the model find the rest, trading a search step for context and a clearer choice; measuring tells you whether it helped. A free-text action moves the selection problem into a string, random subsets break the cached prefix and hide tools the task needs, and one-line descriptions make the choice harder.",
+      "principle": "When many tools exist and few are used, load a stable core and search for the rest."
+    },
+    {
+      "id": "cache-churn",
+      "prompt": "To save tokens, a harness reorders and filters its tool list on every request by predicted relevance, using a keyword match that costs nothing to run. Cost per request rises instead of falling. What is the likely cause?",
+      "candidates": [
+        "The tool list is part of the cached prefix, so changing it each request misses the cache",
+        "Filtering hides tools from the model, so it now makes more calls to finish the same task",
+        "Reordering changes which tool the model tries first, which lengthens every trajectory",
+        "The relevance match adds latency, and providers bill latency along with input tokens"
+      ],
+      "correct": "The tool list is part of the cached prefix, so changing it each request misses the cache",
+      "explanation": "Tool definitions sit in the leading part of the request that providers cache, so a list that changes from request to request misses the cache every time. Keep the always-loaded list fixed and in a deterministic order, and add discovered tools after it. More calls or longer trajectories could happen in some harness, but neither follows from the reordering itself.",
+      "principle": "Keep the always-loaded tool list stable: it is part of the cached prefix."
+    },
+    {
+      "id": "known-argument",
+      "prompt": "A tool `start_refund(customer_id, order_id, amount)` sometimes refunds the wrong customer: the agent copies a customer id from an earlier ticket in the same session. What is the fix?",
+      "candidates": [
+        "Drop `customer_id` from the schema and have the harness fill it in from the session",
+        "Add to the description that the agent must double-check the customer id before calling",
+        "Make `customer_id` an enum of every customer id that has appeared in the session",
+        "Ask the model to restate the customer id in its reasoning just before each call"
+      ],
+      "correct": "Drop `customer_id` from the schema and have the harness fill it in from the session",
+      "explanation": "An argument the application already knows should not be the model's to fill: removing it removes the error. An instruction to double-check and a restatement make the mistake rarer, not impossible, and an enum of ids seen in the session still offers the wrong one.",
+      "principle": "Never make the model supply what the harness already knows."
+    },
+    {
+      "id": "code-or-direct",
+      "prompt": "An agent must total the refunds over 500 across 300 orders from last quarter. With direct tool calls, all 300 results pass through its context. A teammate proposes letting the agent write a program that calls the tools instead. What must that change come with?",
+      "candidates": [
+        "A sandboxed runtime with limits, and a comparison with direct calls on representative tasks",
+        "Nothing extra: the program calls the same tools, so the same checks apply without any change",
+        "A larger context budget, since the program and its intermediate results enter the context",
+        "Permission for the program to start refunds too, so the whole task ends in one step"
+      ],
+      "correct": "A sandboxed runtime with limits, and a comparison with direct calls on representative tasks",
+      "explanation": "Model-written code needs an execution boundary with resource limits and monitoring, and the gain depends on the task, so it is measured against direct calls. The intermediate results stay in the runtime rather than the context, which is the point, and writes that need approval stay direct calls.",
+      "principle": "Code that calls tools keeps results out of context, at the price of a sandbox; compare before adopting."
+    }
+  ]
+}

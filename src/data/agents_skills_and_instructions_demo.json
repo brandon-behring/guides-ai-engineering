@@ -1,0 +1,97 @@
+{
+  "name": "Where does it go?",
+  "note": "Each item is a piece of guidance, a skill description or a failure from a repository's agent setup. Pick the best home or fix. The scenarios are this guide's illustrations; no item is model output.",
+  "items": [
+    {
+      "id": "must-hold-rule",
+      "prompt": "A rule says 'never push directly to the main branch'. It sits in the instruction file, and the agent broke it twice last month. Where should the rule live?",
+      "candidates": [
+        "In something the harness executes, such as a permission rule or hook that blocks the push",
+        "At the top of the instruction file in capitals, and then repeated once more at the very end",
+        "In a skill named for the rule, whose description says to load it before every push",
+        "In the first message of every session, since an explicit prompt overrides every file"
+      ],
+      "correct": "In something the harness executes, such as a permission rule or hook that blocks the push",
+      "explanation": "Instructions are context, not enforcement: the model weighs them and can miss them, however they are formatted or repeated. A rule that must hold every time belongs in something the harness executes. The file can still mention the rule, so the agent plans around it instead of hitting it.",
+      "principle": "Enforce must-hold rules with mechanisms; describe them in text."
+    },
+    {
+      "id": "procedure-to-skill",
+      "prompt": "A forty-step procedure for cutting a release takes up a fifth of the instruction file. Releases happen twice a month. What should change?",
+      "candidates": [
+        "Move it into a skill whose description says when to use it; its body loads only for releases",
+        "Keep it in the file, compressed into one dense paragraph so it costs fewer tokens per session",
+        "Move it into a nested instruction file inside the repository's scripts directory",
+        "Delete it, since the agent can work out the release steps from the git history"
+      ],
+      "correct": "Move it into a skill whose description says when to use it; its body loads only for releases",
+      "explanation": "A procedure that some tasks need is what skills are for: only the name and description cost context every session, and the body loads when a release is asked for. A nested file loads only when the agent works in that directory, which a release may never touch; a compressed paragraph still pays every session; the history does not record the procedure.",
+      "principle": "Always-loaded text is for what every task needs; procedures go in skills."
+    },
+    {
+      "id": "weak-description",
+      "prompt": "A skill's description reads 'Helpful utilities for documents.' The agent never uses it, even when asked to turn a spreadsheet into a formatted report, which is what the skill does. What fixes it?",
+      "candidates": [
+        "Say what it does and when to use it, opening with words a request would use: spreadsheet, report",
+        "Copy the skill's full instructions into the description, so the agent sees all of them at startup",
+        "Rename the skill's folder to begin with 'aaa' so it is listed first among installed skills",
+        "Add a line to the instruction file telling the agent to read every skill before each task"
+      ],
+      "correct": "Say what it does and when to use it, opening with words a request would use: spreadsheet, report",
+      "explanation": "The agent decides from the name and description. A description that says what the skill does and when to use it, in the words requests use, makes it trigger; when many skills are installed, at least one agent shortens descriptions, so the opening words matter most. Instructions belong in the body, and reading every skill each task defeats progressive disclosure.",
+      "principle": "The description is the trigger: what it does and when, key words first."
+    },
+    {
+      "id": "nested-precedence",
+      "prompt": "The root instruction file says 'use the shared HTTP client'. The payments service's own instruction file says 'use the payments HTTP client, never the shared one'. The agent is editing a file in the payments service. Which rule should the files be designed to apply?",
+      "candidates": [
+        "The payments file's rule, since the nearest instruction file to the edited code takes precedence",
+        "The root file's rule, because it was loaded first and sets the baseline for every directory",
+        "Neither: the agent should stop and ask, since two instruction files always cancel each other",
+        "Whichever rule the agent read most recently, because the latest text in a session always wins"
+      ],
+      "correct": "The payments file's rule, since the nearest instruction file to the edited code takes precedence",
+      "explanation": "The convention, as the AGENTS.md site and several agents document it, is that the closest file wins, so a service's own file can override the root for its code; an explicit instruction from the user overrides both. Write such overrides deliberately, and keep contradictions inside a single file out entirely.",
+      "principle": "Scope rules by directory; the nearest file wins."
+    },
+    {
+      "id": "stale-command",
+      "prompt": "The instruction file says to run `make test-all`, which was renamed `make check` three months ago. The agent runs the old target, sees it fail, and spends twenty steps repairing a build that was never broken. What prevents this class of failure?",
+      "candidates": [
+        "A CI job that runs each command the instruction files name, so a stale one fails the build",
+        "A note at the top of the file asking the agent to verify each command before trusting it",
+        "A larger step budget, so the agent eventually finds the renamed target on its own",
+        "A skill listing every historical make target together with what it was renamed to"
+      ],
+      "correct": "A CI job that runs each command the instruction files name, so a stale one fails the build",
+      "explanation": "Instructions go stale like any documentation, and an agent follows them confidently. Checking them mechanically turns staleness into a failing build on the day it happens. A note asks the model to repeat the check every session, a bigger budget pays for the confusion, and a rename list only grows.",
+      "principle": "Test instructions like code: a stale command should fail CI, not the agent."
+    },
+    {
+      "id": "evidence-reading",
+      "prompt": "A colleague cites a study in which repository context files did not generally improve coding agents' task success, and proposes deleting yours. What is the defensible response?",
+      "candidates": [
+        "Treat it as a reason to measure: run your own tasks with and without the file, several times",
+        "Delete the file: a published study settles the question for every repository and every agent",
+        "Keep the file as it is: vendors recommend instruction files, so the study must be flawed",
+        "Double the file's length, since a file that is too short is the likely reason it did not help"
+      ],
+      "correct": "Treat it as a reason to measure: run your own tasks with and without the file, several times",
+      "explanation": "The evidence is thin and conflicting: preprints with different setups found no general gain with higher cost, lower runtime with similar completion, and gains from curated skills, and the first also judged context files useful for non-standard practices. None generalises alone, so measure on your own tasks.",
+      "principle": "Thin, conflicting evidence is a reason to measure, not a verdict."
+    },
+    {
+      "id": "repository-tour",
+      "prompt": "Half of the instruction file is a tour of the repository: what each directory holds and how the modules relate. The agent can list directories and read files itself. What should happen to the tour?",
+      "candidates": [
+        "Cut it to the few facts the agent cannot discover by reading, and point to the docs for the rest",
+        "Keep it at the top, since an overview is the first thing any new contributor should read",
+        "Move it into a skill whose description says to load it at the start of every single task",
+        "Copy each part into a nested file in its own directory, so that each part is only ever read locally"
+      ],
+      "correct": "Cut it to the few facts the agent cannot discover by reading, and point to the docs for the rest",
+      "explanation": "The always-loaded file is for what the agent needs and cannot discover. One preprint found repository overviews did not help agents; a skill loaded on every task is the same cost by another route; copied overviews go stale in many places at once.",
+      "principle": "Instruction files hold what the agent cannot discover; point to the rest."
+    }
+  ]
+}
