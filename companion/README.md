@@ -14,6 +14,14 @@ chapter-by-chapter to see the mechanism, then bridge to the production tools
 
 Future guides add modules to the same package (`mini_rag`, `mini_agent`, ...).
 
+## Workflow artifacts
+
+Two guides teach a practice rather than a system, so their companions are worksheets, not code:
+
+- [`working-with-ai/`](./working-with-ai/README.md): the AI-assisted working loop (Guide 4).
+- [`interview-loops/`](./interview-loops/README.md): per-round preparation for AI-era interview
+  loops (Guide 5).
+
 ## Use
 
 ```bash

@@ -238,8 +238,59 @@ class CheckTests(unittest.TestCase):
         guides = sorted(
             p.name for p in ccs.CONTENT.iterdir() if p.is_dir() and p.name != "frontmatter"
         )
-        self.assertGreaterEqual(len(guides), 4)
-        self.assertEqual(ccs.check(guides, ccs.DEFAULT_LEDGERS), [])
+        self.assertGreaterEqual(len(guides), 5)
+        self.assertEqual(ccs.check(guides, None), [])
+
+    def test_every_guide_folder_has_a_dossier_whose_ledger_exists(self) -> None:
+        guides = [p.name for p in ccs.CONTENT.iterdir() if p.is_dir() and p.name != "frontmatter"]
+        for guide in guides:
+            with self.subTest(guide=guide):
+                (ledger,) = ccs.guide_ledgers(guide)
+                self.assertTrue(ledger.is_file(), ledger)
+
+    def test_a_url_only_another_guides_ledger_holds_is_reported(self) -> None:
+        # g13-26: the default was the union of every dossier's ledger, so a chapter passed on a
+        # URL that only another guide's dossier held. Each guide now checks its own ledger.
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            ledgers = (("dossier_a", "https://a.example"), ("dossier_b", "https://b.example"))
+            for dossier, url in ledgers:
+                (root / "research" / dossier).mkdir(parents=True)
+                (root / "research" / dossier / "evidence_ledger.yml").write_text(
+                    f"entries:\n- {{source_url: '{url}'}}\n"
+                )
+            for guide, url in (("ga", "https://a.example"), ("gb", "https://a.example")):
+                (root / "content" / guide).mkdir(parents=True)
+                (root / "content" / guide / "01.mdx").write_text(
+                    f"---\nsources:\n  - {{url: '{url}'}}\n---\n"
+                )
+            dossiers = {"ga": "dossier_a", "gb": "dossier_b"}
+            with mock.patch.object(ccs, "GUIDE_DOSSIERS", dossiers):
+                problems = ccs.check(["ga", "gb"], None, root / "content", root / "research")
+        self.assertEqual(len(problems), 1, problems)
+        self.assertIn("gb/01.mdx:3: sources cites https://a.example, which is not in", problems[0])
+        self.assertIn("dossier_b/evidence_ledger.yml", problems[0])
+
+    def test_a_guide_without_a_dossier_or_ledger_exits_2(self) -> None:
+        # g13-32: a missing ledger was an empty glob, not an error.
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "content" / "g").mkdir(parents=True)
+            (root / "content" / "g" / "01.mdx").write_text("---\nsources: []\n---\n")
+            err = io.StringIO()
+            with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(err):
+                with mock.patch.object(ccs, "CONTENT", root / "content"):
+                    unmapped = ccs.main([])
+                    with mock.patch.object(ccs, "GUIDE_DOSSIERS", {"g": "gone"}):
+                        missing = ccs.main([])
+        self.assertEqual((unmapped, missing), (2, 2))
+        self.assertIn("guide 'g' has no dossier in GUIDE_DOSSIERS", err.getvalue())
+        self.assertIn("ledger not found", err.getvalue())
+
+    def test_empty_front_matter_does_not_read_the_body(self) -> None:
+        # The optional block was greedy: "---" then "---" read on to the next "---" in the body.
+        text = "---\n---\nsources:\n  - 'https://body.example'\n---\n"
+        self.assertEqual(ccs.front_matter_citations(text), ([], []))
 
 
 if __name__ == "__main__":

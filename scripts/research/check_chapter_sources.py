@@ -6,9 +6,10 @@ relies on), the ``href`` of each ``<DatedCallout>``, and every URL inside a call
 callout that covers two vendors links the second one there): a Markdown link with or without a
 title, a reference link (``[text][ref]`` with its definition anywhere in the file), an autolink
 ``<https://...>``, a raw ``<a href>`` or a bare URL. All must be ``source_url`` values of an entry
-in ``evidence_ledger.yml``. A ``<DatedCallout>`` inside a fenced code block, an inline code span or
-an MDX comment is an example, not a callout. The check reads only committed files, so CI can run
-it; the citation audit (which needs the page cache) runs locally.
+in the evidence ledger of the chapter's own guide (``GUIDE_DOSSIERS``), so a URL that only
+another guide's dossier holds fails. A ``<DatedCallout>`` inside a fenced code block, an inline
+code span or an MDX comment is an example, not a callout. The check reads only committed files, so
+CI can run it; the citation audit (which needs the page cache) runs locally.
 
 What the check cannot read is a problem too, never a skip: front matter that opens with ``---``
 but does not parse, a ``<DatedCallout>`` without exactly one https ``href`` written as a string
@@ -20,7 +21,9 @@ Usage::
         [--ledger docs/research/existing_guides_refresh/evidence_ledger.yml ...]
 
 Paths default to this repository, wherever the script is run from. Chapters are the ``.md`` and
-``.mdx`` files under ``src/content/<guide>/``, subfolders included.
+``.mdx`` files under ``src/content/<guide>/``, subfolders included. ``--ledger`` replaces the
+per-guide ledgers with the files named, for every guide checked. A guide folder with no entry in
+``GUIDE_DOSSIERS`` is an error: add the dossier whose ledger its chapters cite.
 
 Exit 0 when every chapter passes, 1 when one has a problem, 2 on unreadable input.
 """
@@ -36,8 +39,19 @@ import yaml
 
 REPO = Path(__file__).resolve().parents[2]
 CONTENT = REPO / "src" / "content"
-DEFAULT_LEDGERS = [REPO / "docs/research/existing_guides_refresh/evidence_ledger.yml"]
-FRONT_MATTER = re.compile(r"\A\ufeff?---[ \t]*\r?\n(?:(.*?)\r?\n)?---[ \t]*(?:\r?\n|\Z)", re.S)
+RESEARCH = REPO / "docs" / "research"
+# Each guide's citations must be in its own dossier's ledger, at
+# docs/research/<dossier>/evidence_ledger.yml (CLAUDE.md rule 1).
+GUIDE_DOSSIERS = {
+    "evaluation": "existing_guides_refresh",
+    "llm-app-engineering": "existing_guides_refresh",
+    "production-ai-systems": "existing_guides_refresh",
+    "working-with-ai": "existing_guides_refresh",
+    "interview-loops": "interview_loops",
+}
+# The lazy ``??`` tries an empty block first, so "---" then "---" closes at once instead of
+# reading on to a later "---" rule in the body.
+FRONT_MATTER = re.compile(r"\A\ufeff?---[ \t]*\r?\n(?:(.*?)\r?\n)??---[ \t]*(?:\r?\n|\Z)", re.S)
 CALLOUT_OPEN = re.compile(r"<DatedCallout\b")
 CALLOUT_CLOSE = re.compile(r"</DatedCallout\s*>")
 ATTRIBUTE = re.compile(r"""\s*([A-Za-z_:][\w:.-]*)(?:\s*=\s*("[^"]*"|'[^']*'|\{[^{}]*\}))?""")
@@ -441,8 +455,71 @@ def shown(path: Path) -> str:
     return path.relative_to(REPO).as_posix() if path.is_relative_to(REPO) else str(path)
 
 
-def check(guides: list[str], ledgers: list[Path], content: Path = CONTENT) -> list[str]:
-    """Return one problem line per cited URL that no ledger holds and per unreadable citation.
+def guide_ledgers(guide: str, research: Path = RESEARCH) -> list[Path]:
+    """Return the evidence ledger that a guide's chapters must cite from.
+
+    Parameters
+    ----------
+    guide : str
+        A guide folder name under ``src/content/``.
+    research : Path, optional
+        The folder of dossiers; defaults to this repository's ``docs/research``.
+
+    Returns
+    -------
+    list of Path
+        The guide's dossier ledger, ``<research>/<dossier>/evidence_ledger.yml``.
+
+    Raises
+    ------
+    ValueError
+        If ``GUIDE_DOSSIERS`` names no dossier for the guide.
+
+    Examples
+    --------
+    >>> guide_ledgers("interview-loops", Path("r"))
+    [PosixPath('r/interview_loops/evidence_ledger.yml')]
+    >>> guide_ledgers("new-guide")
+    Traceback (most recent call last):
+    ValueError: guide 'new-guide' has no dossier in GUIDE_DOSSIERS; add the one its chapters cite
+    """
+    dossier = GUIDE_DOSSIERS.get(guide)
+    if dossier is None:
+        raise ValueError(
+            f"guide {guide!r} has no dossier in GUIDE_DOSSIERS; add the one its chapters cite"
+        )
+    return [research / dossier / "evidence_ledger.yml"]
+
+
+def check(
+    guides: list[str],
+    ledgers: list[Path] | None,
+    content: Path = CONTENT,
+    research: Path = RESEARCH,
+) -> list[str]:
+    """Return one problem line per cited URL its ledger does not hold and per unread citation.
+
+    Parameters
+    ----------
+    guides : list of str
+        Guide folder names under *content*.
+    ledgers : list of Path or None
+        Ledgers that every guide is checked against; None checks each guide against its own
+        dossier's ledger (``guide_ledgers``).
+    content : Path, optional
+        The content root.
+    research : Path, optional
+        The folder of dossiers, used when *ledgers* is None.
+
+    Returns
+    -------
+    list of str
+        ``path:line: message`` per problem; empty when every citation is ledgered.
+
+    Raises
+    ------
+    ValueError
+        If a guide folder or a ledger is missing or malformed, or a guide has no dossier.
 
     Examples
     --------
@@ -450,11 +527,16 @@ def check(guides: list[str], ledgers: list[Path], content: Path = CONTENT) -> li
     Traceback (most recent call last):
     ValueError: no guide folder /nonexistent/no-such-guide
     """
-    known = ledger_urls(ledgers)
+    shared = None if ledgers is None else ledger_urls(ledgers)
     problems: list[str] = []
     for guide in guides:
         if not (content / guide).is_dir():
             raise ValueError(f"no guide folder {content / guide}")
+        if shared is None:
+            own = guide_ledgers(guide, research)
+            known, missing = ledger_urls(own), f"which is not in {shown(own[0])}"
+        else:
+            known, missing = shared, "which is in no ledger"
         files = chapter_files(content / guide)
         if not files:
             problems.append(f"{content / guide}: no chapters found")
@@ -463,7 +545,7 @@ def check(guides: list[str], ledgers: list[Path], content: Path = CONTENT) -> li
             found = list(unread)
             for line, where, url in citations:
                 if url not in known:
-                    found.append((line, f"{where} cites {url}, which is in no ledger"))
+                    found.append((line, f"{where} cites {url}, {missing}"))
             problems += [f"{shown(path)}:{line}: {message}" for line, message in sorted(found)]
     return problems
 
@@ -484,7 +566,7 @@ def main(argv: list[str] | None = None) -> int:
         guides = args.guide or sorted(
             p.name for p in CONTENT.iterdir() if p.is_dir() and p.name != "frontmatter"
         )
-        problems = check(guides, args.ledger or DEFAULT_LEDGERS, CONTENT)
+        problems = check(guides, args.ledger, CONTENT)
     except (ValueError, OSError, yaml.YAMLError) as exc:
         print(f"chapter-sources: {exc}", file=sys.stderr)
         return 2

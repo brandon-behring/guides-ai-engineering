@@ -47,7 +47,7 @@ The digest writers read before writing. Old form → what to say instead.
 | Retrieval vs generation failures "are" intrinsic vs extrinsic hallucinations | Both of those compare output with its source (generation failures); a retrieval failure is neither | C20 |
 | Verifiers or exact match are "unbiased" or "bias-free" | Free of judge biases, only as sound as their checks, and only as repeatable as their tests | C21 |
 | A post-cutoff set is "contamination-proof" | Contamination-resistant while it stays newer than the model | C22 |
-| A judge favours "its own family's style" | A judge scores its own outputs above others' that humans rate as equal | C23 |
+| A judge favours "its own family's style" | Self-preference concerns the judge's own outputs (scored above others' that humans rate as equal), not its family; not every judge shows it (C53) | C23 |
 | "When a measure becomes a target …" quoted as Goodhart's words | Goodhart's own sentence, quoted; the measure/target form as an unquoted paraphrase | C24 |
 | Canary strings are "planted in training data" | They go in the eval data, so corpus builders can filter it out and a model's probability for the marker can be probed | C25 |
 | Continuous batching is "vLLM's core trick" | Iteration-level scheduling was introduced by Orca (OSDI 2022); PagedAttention, a later paper, pages the KV cache | C26 |
@@ -67,6 +67,20 @@ The digest writers read before writing. Old form → what to say instead.
 | A paired-difference interval for two weeks of separately sampled queries | The two weeks are independent samples: an unpaired, two-sample interval; a paired one is for two versions scored on the same items | C40 |
 | A small model "trained on a large model's outputs and rationales" beat the large one | The result depended on the rationales as extra supervision; standard fine-tuning of the same small model did not match it | C41 |
 | "Retrieval beat fine-tuning at injecting knowledge" | In one comparison, RAG beat *unsupervised* fine-tuning | C42 |
+| Published AI defaults "treat silence as no AI unless the company says otherwise" | Defaults differ by round: some treat silence in a live round as no AI, and a take-home can be open to AI unless the assignment forbids it; read the page or ask | C43 |
+| In an AI-allowed take-home, "none of it is graded alone" | Some rounds also score the artifacts themselves: one company's published criteria name the README, the documentation, code quality and tests | C44 |
+| "Companies that publish rules" for a take-home all say you will defend it | Several companies that allow AI on a take-home (the three quoted) say you will have to speak to the work; not every company that publishes rules | C45 |
+| People's agreement with each other is "the ceiling" for a judge | It is the reference to read the judge against: in one MT-Bench setup a model judge agreed with people more often than people agreed with each other | C46 |
+| "Both sheets" count Communication twice | Working with AI's rubric doubles Communication; the transcript self-review doubles the round's weighted dimension | C47 |
+| The laws on AI in hiring "have in common" that the candidate is told AI is used, and what it assesses, before use | They differ on notice before use, explanation, human review or opt-out, who carries the duty and from when; each callout gives its own text's answers | C48 |
+| Forward-deployed postings "share" discovery, scoping and evaluation | That combination is this guide's synthesis; not every posting names scoping or evaluation | C49 |
+| Forward-deployed loops or the customer role-play "test" a stated skill, as fact | No company in this guide's evidence publishes the loop; label what it probes as this guide's synthesis from postings | C50 |
+| With no interviewer, "the platform's instructions page is the rule" | The written instructions are the rule: the employer's invitation or assignment and the platform's page; on a conflict or silence, follow the stricter reading and tell the recruiter | C51 |
+| A regression gate that blocks "when the drop is larger than the interval" | Fix a tolerated loss before the run; block when the paired interval lies wholly below it, ship when wholly above, otherwise hold | C52 |
+| "A judge scores its own outputs above others'", stated as what every judge does | A judge may favour its own answers: one study measured it in some models, another could not confirm it; use a judge that is not the model under test | C53 |
+| GDPR Article 22 applies "unless a contract, a law or their explicit consent allows it" | Unless the decision is necessary for a contract, authorised by law that lays down safeguards, or based on explicit consent | C54 |
+| "52% of US employers" already use AI interviews | Greenhouse surveyed 568 US hiring managers and recruiters and, from their answers, reports 52% of employers | C55 |
+| "Coding assistants have not removed" behavioral and design rounds | At least one employer describes those rounds as where it examines what an assistant cannot do for you | C56 |
 
 ## 2026-12-07 — Corrections found by the rebuild's research, guides 1–4
 
@@ -480,6 +494,7 @@ Found while correcting the four existing guides against the evidence ledger
 - **Evidence:** "where an LLM evaluator scores its own outputs higher than" … "while human
   annotators consider them of equal quality" — [Panickssery et al.](https://arxiv.org/abs/2404.13076)
 - **Lint:** `self-preference-family`.
+- **See also:** C53 (Wave 2): the bias is one some judges show, not a rule every judge follows.
 - **Corrected (Wave 1):** the lines above and `evaluation/07-llm-as-judge.mdx:130,150`.
 
 ### C24 — "When a measure becomes a target" is not Goodhart's wording
@@ -829,3 +844,339 @@ on 2026-12-07.
 - **Corrected (Wave 1 review):** the Pitfall of `10-finetune-vs-rag-vs-prompt.mdx`;
   `src/data/adaptation_decision_demo.json` (item `knowledge-injection`);
   `src/data/llm_claims_demo.json` (item `finetune-for-facts`).
+
+## 2026-12-07 — Found by the Wave 2 acceptance gate
+
+Found by the four reviewers of Guide 5's drafts (facts, currency, pedagogy, demos;
+`docs/research/interview_loops/review_2026-12-07/`), before any of it was published. Pages fetched
+on 2026-12-07 and cached under topic `interview_loops` (ledger `docs/research/interview_loops/`),
+unless an entry names another.
+
+### C43 — Published AI defaults do not all treat silence as "no AI"
+
+- **Was:** "The defaults quoted in this chapter treat silence as no AI unless the company says
+  otherwise." (Wave 2 draft of `interview-loops/02-rules-of-the-round.mdx:182-184`.) Two callouts
+  in the same chapter quoted take-home defaults that allow AI.
+- **Now:** Published defaults differ: some treat silence in a live round as no AI, and a take-home
+  can be the opposite, open to AI unless the assignment forbids it. Read what a company's page says,
+  round by round; where you have not read it, ask.
+- **Evidence:**
+  - A live round where silence means no AI, under "Live assessments": "Using AI tools only if
+    explicitly permitted by your interviewer or recruiter for that specific exercise." —
+    [New Relic, interview process](https://newrelic.com/about/interview-process) (ledger claim
+    `claim_pol_newrelic_stages`)
+  - A take-home open to AI unless the assignment forbids it: "Take-home assignments: You can use AI
+    in the same way you would on the job (e.g., brainstorming, debugging, outlining), provided the
+    specific assignment instructions do not prohibit it." — same page
+  - A second published take-home default that allows AI, with conditions, under "Take-Home
+    Assignments": "You're welcome to research using AI, but you must cite them and provide answers
+    in your own words that reflect your original synthesis and perspective." — [GitLab, AI in the
+    interview process](https://about.gitlab.com/jobs/ai-interview-process/) (`claim_pol_gitlab_stages`)
+- **Lint:** `silence-means-no-ai`.
+- **Corrected (Wave 2 review):** `interview-loops/02-rules-of-the-round.mdx:184-187`.
+
+### C44 — An AI-allowed take-home can be scored on its own
+
+- **Was:** "When AI is allowed, the reviewer reads the submission as a set of prompts for the
+  conversation: … None of it is graded alone. Each is something you will be asked to talk about."
+  (Wave 2 draft of `interview-loops/05-take-home-and-defense.mdx:116-127`.)
+- **Now:** A reviewer who will question you reads the submission as the agenda for that
+  conversation, and some rounds also score the artifacts themselves. One company's published
+  criteria for its Spike Round, a project of up to 9 hours on a recorded call that ends in a recap
+  presentation, name the README, the documentation, the quality of the code and, time permitting,
+  its tests; another company's interviewers review the code an onsite candidate built, for its
+  technical judgment.
+- **Evidence:**
+  - "Code quality and legibility", "how’s your code quality? how well-organized is the
+    codebase?", "How’s the documentation?", "If time permits, did you write tests?" and "how
+    effective was your README.md file and recap presentation at explaining what you did, how you
+    did it, and what the key decision points were?" —
+    [Perplexity, Spike Round instructions](https://interviewresources.perplexity.ai/spike-round/instructions/)
+    (ledger claim `claim_pol_perplexity_spike_round_recorded_graded`)
+  - The round's form: "This is to facilitate recording of the session" — same page; "You can spend
+    as much time as you’d like on the project (up to 9 hours), and you’ll have the opportunity to
+    present your work at the end." —
+    [Spike Round introduction](https://interviewresources.perplexity.ai/spike-round/introduction/)
+    (`claim_pol_perplexity_spike_round_rules`)
+  - "review the code to understand their technical judgment (data model, abstractions,
+    extensibility, etc.); and discuss the path to production." —
+    [Sierra, The AI-native interview](https://sierra.ai/blog/the-ai-native-interview)
+    (`claim_role_sierra_review_stage`)
+- **Lint:** `take-home-not-graded-alone`.
+- **Corrected (Wave 2 review):** `interview-loops/05-take-home-and-defense.mdx:116,127-129` and its
+  Spike Round callout.
+
+### C45 — "Companies that publish rules" was the companies quoted
+
+- **Was:** "Companies that publish rules for an AI-allowed take-home say, in different words, that
+  you will be questioned on it live" (Wave 2 draft of
+  `interview-loops/05-take-home-and-defense.mdx:107-108`; the same claim in its
+  `research_debt_addressed`).
+- **Now:** Several companies that allow AI on a take-home, the three whose pages are quoted below,
+  say, in different words, that you will have to speak to the work afterwards. The evidence is
+  those pages, not every company that publishes rules.
+- **Evidence:**
+  - "When you are asked to complete a take-home assignment or give a presentation, you should expect
+    to answer questions live based on your work." — [Datadog, AI guidelines for
+    interviewing](https://careers.datadoghq.com/candidate-experience/interviewing-at-datadog-ai-guidelines/)
+    (ledger claim `claim_pol_datadog_take_home_defense`)
+  - "If you're asked to complete a take-home or written exercise, using AI as a thought partner is
+    fine. Submitting output you can't speak to is not — we will discuss your work in depth." —
+    [Sonar, AI use guidelines for
+    interviewing](https://www.sonarsource.com/legal/ai-use-guidelines-for-interviewing/)
+    (`claim_pol_sonar_ai_free_reason_and_take_home`)
+  - For a take-home, where drafting with AI needs the recruiter's approval: "You are permitted to
+    use AI to polish your work, but should be prepared to speak to everything in a live review" —
+    [Mercury, AI usage guidelines](https://mercury.com/jobs/ai-usage-guidelines)
+    (`claim_pol_mercury_stages`)
+- **Lint:** `take-home-defense-every-company`, for the draft's own wording.
+- **Corrected (Wave 2 review):** `interview-loops/05-take-home-and-defense.mdx`, the paragraph and
+  `research_debt_addressed`.
+
+### C46 — People's agreement with each other is not a ceiling for a judge
+
+- **Was:** "First measure the two labellers against each other on the same items: that is the
+  ceiling." (Wave 2 draft of `interview-loops/08-eval-design-round.mdx:149-150`.) Its quiz said
+  "Agreement between people is the ceiling for any judge. … A larger judge cannot beat the ceiling"
+  (`src/data/loops_eval_design_round_demo.json`, item `judge-agreement`).
+- **Now:** People's agreement with each other is the reference to read the judge's agreement
+  against, not a ceiling on it: it says how settled the labels are. In one setup of the MT-Bench
+  study, a model judge agreed with people more often than people agreed with each other.
+- **Evidence:** "The agreement under setup S2 (w/o tie) between GPT-4 and humans reaches 85%, which
+  is even higher than the agreement among humans (81%)." — [Zheng et al., arXiv
+  2306.05685](https://arxiv.org/html/2306.05685), section 4.2 of the paper's HTML rendering
+- **Lint:** `agreement-ceiling`.
+- **Corrected (Wave 2 review):** `interview-loops/08-eval-design-round.mdx:146-151`; the quiz item
+  `judge-agreement`.
+
+### C47 — The two scoring sheets double different dimensions
+
+- **Was:** "Both sheets give a total, with Communication counted twice" (Wave 2 draft of
+  `interview-loops/12-mock-loop-capstone.mdx:182`) and "Count Communication twice in any total, as
+  both sheets do." (`companion/interview-loops/mock-loop-scripts.md:62`). The mock grid doubled
+  Communication in every row.
+- **Now:** Working with AI's review rubric doubles Communication; the transcript self-review doubles
+  the round's own weighted dimension. Each row of Ch 12's grid doubles its round's weighted
+  dimension, and a transcript-sheet dimension enters a grid cell as its lowest line.
+- **Evidence:**
+  - "Count the round's weighted dimension twice: Evaluation Rigor for an agentic coding round
+    (Ch 3), Communication for a take-home defense (Ch 5), and for any other round the dimension its
+    chapter weights." — `companion/interview-loops/transcript-self-review.md:51-53`, this
+    repository (lines 49-50 before the Wave 2 adversarial review added the last clause).
+  - Under "Communication (weighted)": "Score: ___ / 2 → count this dimension double when
+    totaling." and "Total: ___ / 10 (Communication double-weighted)." —
+    `companion/working-with-ai/review-rubric.md:35,39`, this repository.
+- **Lint:** `both-sheets-communication-twice`.
+- **Corrected (Wave 2 review):** `interview-loops/12-mock-loop-capstone.mdx:183`;
+  `companion/interview-loops/mock-loop-scripts.md:70` and the "Counts twice in the grid" line of
+  each round.
+
+### C48 — The laws on AI in hiring do not share one notice rule
+
+- **Was:** "Notice what the texts have in common, because that is the durable part: the candidate is
+  told that AI is used, and what it assesses, before it is used rather than during the round."
+  (Wave 2 draft of `interview-loops/06-ai-conducted-interviews.mdx:418-419`.)
+- **Now:** The texts do not share one rule. They differ on whether the candidate must be told before
+  the tool is used, and told what it assesses; whether an explanation is owed, and only after an
+  adverse decision; whether a person, a review or an opt-out is available; whether the duty falls
+  on the employer or the vendor; and from what date. Each callout states its own text's answers.
+- **Evidence:**
+  - Notice before use, and what it covers: Illinois's Human Rights Act requires notice to an
+    employee that the employer uses AI for the purposes it lists, and leaves the rest to rules: "an
+    employee that the employer is using artificial intelligence for the purposes described in
+    paragraph (1)" and "rules on the circumstances and conditions that require notice, the time
+    period for providing notice, and the means for providing notice" —
+    [775 ILCS 5/2-102](https://www.ilga.gov/Documents/legislation/ilcs/documents/077500050K2-102.htm)
+    (ledger claim `claim_plat_illinois_ihra_ai_notice`)
+  - From what date: Article 26 of the EU AI Act puts a duty to inform on deployers of the high-risk
+    systems listed in Annex III, and for those systems it applies from 2027-12-02: "deployers of
+    high-risk AI systems referred to in Annex III that make decisions or assist in making decisions
+    related to natural persons shall inform the natural persons that they are subject to the use of
+    the high-risk AI system" —
+    [Article 26](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-26); "2 December 2027 as
+    regards AI systems classified as high-risk pursuant to Article 6(2) and Annex III" —
+    [Article 113](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-113)
+    (`claim_plat_eu_deployer_inform`)
+  - Employer or vendor: the Act's separate transparency duty in Article 50(1) falls on providers,
+    the vendors: "Providers shall ensure that AI systems intended to interact directly with natural
+    persons are designed and developed in such a way that the natural persons concerned are informed
+    that they are interacting with an AI system" —
+    [Article 50](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50)
+    (`claim_cur_eu_art50_interaction_notice`); New York City's Local Law 144 puts its audit on the
+    employer: "The vendor that created the AEDT is not responsible for a bias audit of the tool." —
+    [DCWP, AEDT FAQ](https://www.nyc.gov/assets/dca/downloads/pdf/about/DCWP-AEDT-FAQ.pdf)
+    (`claim_plat_nyc_ll144_bias_audit`)
+  - An explanation only after an adverse decision, and a review on request: "IF A DEPLOYER USES A
+    COVERED ADMT TO MATERIALLY INFLUENCE A CONSEQUENTIAL DECISION THAT RESULTS IN AN ADVERSE OUTCOME
+    FOR A CONSUMER, THE DEPLOYER SHALL PROVIDE WITHIN THIRTY DAYS AFTER MAKING THE DECISION:", "A
+    PLAIN LANGUAGE DESCRIPTION OF THE CONSEQUENTIAL DECISION AND THE ROLE THE COVERED ADMT PLAYED IN
+    THE CONSEQUENTIAL DECISION;" and "AN OPPORTUNITY FOR MEANINGFUL HUMAN REVIEW AND RECONSIDERATION
+    OF THE CONSEQUENTIAL DECISION, TO THE EXTENT COMMERCIALLY REASONABLE." —
+    [Colorado SB 26-189](https://leg.colorado.gov/bill_files/116489/download)
+    (`claim_cur_colorado_sb26_189_adverse_outcome_explanation`,
+    `claim_cur_colorado_sb26_189_human_review`)
+  - An opt-out, or an appeal to a person in its place: "A business must provide consumers with the
+    ability to opt-out of the use of ADMT to make a significant decision concerning the consumer,
+    except as set forth in subsection (b)." and "The business provides the consumer with a method to
+    appeal the decision to a human reviewer who has the authority to overturn the decision." —
+    [CPPA, approved ADMT regulations](https://cppa.ca.gov/regulations/pdf/ccpa_updates_cyber_risk_admt_appr_text.pdf)
+    (`claim_cur_cppa_admt_opt_out_and_exceptions`)
+- **Lint:** `laws-share-notice-rule`.
+- **Corrected (Wave 2 review):** `interview-loops/06-ai-conducted-interviews.mdx`, the paragraph after
+  the law callouts.
+
+### C49 — Forward-deployed postings do not all name evaluation
+
+- **Was:** "What the postings share is the combination this chapter's rounds probe: discovery with a
+  customer, scoping under trade-offs, and evaluation as the evidence that the work landed." (Wave 2
+  draft of `interview-loops/10-fde-decomposition-and-customer-sim.mdx:276-279`.)
+- **Now:** The combination the chapter practises is this guide's synthesis from postings like these,
+  not a description any one of them gives of a round. Not every posting names scoping or
+  evaluation: one names both, while the Palantir posting that Chapter 1 quotes stresses working
+  beside customers on their toughest issues and names neither.
+- **Evidence:**
+  - "You will own discovery, technical scoping, system design, build, and production rollout,
+    partnering directly with customer engineering and domain teams." and "You will measure success
+    through production adoption, measurable workflow impact, and eval-driven feedback that changes
+    product and model roadmaps." — [OpenAI, Forward Deployed Engineer
+    posting](https://openai.com/careers/forward-deployed-engineer-(fde)-sf-san-francisco/) (ledger
+    claim `claim_role_openai_fde_posting`)
+  - "FDSEs work side by side with our customers, rapidly understanding their toughest issues" —
+    [Palantir, Forward Deployed Software Engineer posting](https://jobs.lever.co/palantir/7ea66860-ae93-4139-9388-b7284cb33f37)
+    (`claim_role_palantir_fdse_posting`). The cached posting has no match for "evaluat", "scop",
+    "measur" or "metric".
+- **Lint:** `fde-postings-share`, for the draft's own wording. The stronger form, that a loop
+  tests these as fact, is C50's.
+- **Corrected (Wave 2 review):** `interview-loops/10-fde-decomposition-and-customer-sim.mdx:254-257`.
+
+### C50 — What a forward-deployed loop tests is this guide's synthesis
+
+- **Was:** "Loops for forward-deployed and other customer-facing engineering roles test whether you
+  find the problem before you solve it" (the chapter's `description`), "The customer role-play is
+  built to see whether you find the problem before you solve it", "It tests whether a customer would
+  trust you in a room" and "these rounds exist to see how you choose" (Wave 2 draft of
+  `interview-loops/10-fde-decomposition-and-customer-sim.mdx:6, 79, 165, 337`).
+- **Now:** No company in this guide's evidence publishes its loop for forward-deployed roles. What
+  such a loop is likely to probe is this guide's synthesis from role postings, and the chapter says
+  so wherever it states it.
+- **Evidence:** a search of the Interview Loops claims
+  (`docs/research/interview_loops/claims.yml`, built into `evidence_ledger.yml`) for claims about
+  forward-deployed or agent-engineer roles. The posting claims (`claim_role_openai_fde_posting`,
+  `claim_role_openai_fde_judgment`, `claim_role_anthropic_fde_posting`,
+  `claim_role_palantir_fdse_posting`, `claim_role_sierra_agent_engineer`) describe the job and do
+  not mention an interview. The only claims about how such a role is interviewed
+  (`claim_role_fde_palantir_customer_problem_interview`, `claim_role_fde_palantir_same_loops`)
+  quote a secondary article's account of one company's early practice, not a page on which a
+  company publishes its loop.
+- **Lint:** `fde-loop-tests-as-fact`.
+- **Corrected (Wave 2 review):** the `description`, the Pitfall, the role-play section and the
+  grading section of `interview-loops/10-fde-decomposition-and-customer-sim.mdx`.
+
+## 2026-12-07 — Found by the Wave 2 adversarial review
+
+Three model families reviewed PR #5 (`/lever:adversarial-review`); the full record is
+`docs/ADVERSARIAL_REVIEW_2026-12-07-wave2.md`. These are the statements of fact or of method it
+found wrong. Its other findings changed teaching, quizzes and tools, and are recorded there.
+
+### C51 — With no interviewer, the platform's page is not the whole rule
+
+- **Was:** "In a timed assessment with no interviewer, the platform's instructions page is the rule.
+  If it is silent, follow the stricter reading" (Wave 2 draft of
+  `interview-loops/02-rules-of-the-round.mdx:254, 424`, `04-the-ai-free-round.mdx:213-214`,
+  `06-ai-conducted-interviews.mdx:251` and `companion/interview-loops/round-rules-checklist.md:72`).
+- **Now:** The written instructions are the rule: the employer's invitation or assignment and the
+  platform's instructions page. If they conflict, or both are silent, follow the stricter reading,
+  and tell the recruiter in writing what you assumed, before the deadline if you can.
+- **Evidence:** the employer sets the rule, task by task, on the platform: "In Screen and Skills
+  Intelligence, switch AI assistance on or off for each task, so one assessment can test skills with
+  and without AI." — [Codility, integrity](https://www.codility.com/why-codility/integrity/)
+  (`claim_plat_codility_ai_posture_per_task`). A platform's general page can therefore say less
+  than, or the opposite of, the employer's own instructions.
+- **Lint:** `platform-page-is-the-rule`.
+- **Corrected (Wave 2 adversarial review):** the five places above.
+
+### C52 — A paired interval is read against a tolerated loss, not against the drop
+
+- **Was:** "with the decision rule from the first move as its gate: block when the drop is larger
+  than the interval" (Wave 2 draft of `interview-loops/08-eval-design-round.mdx:194-196`).
+- **Now:** Take the difference as new minus current, and fix a tolerated loss before the run. Block
+  when the whole interval shows a loss larger than the tolerated one; ship when the whole interval
+  rules such a loss out; otherwise hold, or label more items.
+- **Evidence:** arithmetic. A two-point drop with a paired 95% interval from −3.5 to −0.5 points is
+  a demonstrated loss even with no loss tolerated, yet the drop (2) is smaller than the interval's
+  width (3), so the old rule ships it. The old rule compares an estimate with a width, which measure
+  different things.
+- **Lint:** `drop-larger-than-interval`.
+- **Corrected (Wave 2 adversarial review):** `interview-loops/08-eval-design-round.mdx`: the
+  decision rule, the spoken example, the regression-suite gate, the Practice and two quiz items.
+
+### C53 — Self-preference is a bias some judges show, not a rule every judge follows
+
+- **Was:** "do not let a model grade its own outputs, because a judge scores its own outputs above
+  others' that people rate as equal" (Wave 2 draft of `interview-loops/08-eval-design-round.mdx:
+  154-156`) and "A judge scores its own outputs above others' that people rate as equal, so a judge
+  that is also the old model is a suspect" (`09-debug-the-llm-app-round.mdx:239-240`).
+- **Now:** A judge may favour answers it wrote itself: one study measured this self-preference in
+  some models, and an earlier one could not confirm it with its own data. Use a judge that is not
+  the model under test, which removes the question. C23's definition of the bias stands; the error
+  was stating it as what every judge does.
+- **Evidence:**
+  - "to describe the effect that LLM judges may favor the answers generated by themselves." … "Due
+    to limited data and small differences, our study cannot determine whether the models exhibit a
+    self-enhancement bias." — [Zheng et al., Judging LLM-as-a-Judge with MT-Bench and Chatbot
+    Arena](https://arxiv.org/html/2306.05685)
+    (`claim_cur_mtbench_judge_agreement_and_self_enhancement`)
+  - "we discover a linear correlation between self-recognition capability and the strength of
+    self-preference bias" — [Panickssery et al., LLM Evaluators Recognize and Favor Their Own
+    Generations](https://arxiv.org/abs/2404.13076) (`claim_cur_judge_self_preference_measured`)
+- **Lint:** none. The Evaluation guide defines the bias in the same words (C23), and a pattern
+  cannot tell a definition from a law.
+- **Corrected (Wave 2 adversarial review):** the two passages above, each now citing both papers.
+
+### C54 — GDPR Article 22's exceptions are narrower than "a contract, a law or consent allows it"
+
+- **Was:** "a person has the right not to be subject to a decision based solely on automated
+  processing with legal or similarly significant effects, unless a contract, a law or their explicit
+  consent allows it" (Wave 2 draft of `interview-loops/06-ai-conducted-interviews.mdx:370-372`).
+- **Now:** The right does not apply where the decision is necessary for entering into or performing
+  a contract, is authorised by EU or member-state law that also lays down suitable safeguards, or is
+  based on explicit consent.
+- **Evidence:** "is necessary for entering into, or performance of, a contract between the data
+  subject and a data controller;" … "is authorised by Union or Member State law to which the
+  controller is subject and which also lays down suitable measures to safeguard the data subject's
+  rights and freedoms and legitimate interests; or" … "is based on the data subject's explicit
+  consent." — [GDPR, Article 22(2), EUR-Lex](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679)
+  (`claim_cur_gdpr_art22_automated_decisions`)
+- **Lint:** `gdpr-exceptions-allow`.
+- **Corrected (Wave 2 adversarial review):** the GDPR callout of
+  `interview-loops/06-ai-conducted-interviews.mdx`, now its own callout.
+
+### C55 — Greenhouse's 52% comes from 568 respondents, not from "US employers"
+
+- **Was:** "In Greenhouse's 2026 Future of Hiring Employer Report (568 US hiring managers and
+  recruiters, of 1,347 in five countries), 52% of US employers say they already use AI interviews"
+  (Wave 2 draft of `interview-loops/06-ai-conducted-interviews.mdx:188-189`).
+- **Now:** Greenhouse surveyed 568 US hiring managers and recruiters (of 1,347 in five countries);
+  from their answers, it reports that 52% of employers already use AI interviews.
+- **Evidence:** "Unless otherwise noted, all findings cited in this release reflect U.S. respondents
+  (n=568)." … "52% of employers already use them" —
+  [Greenhouse newsroom, 2026-11-19](https://www.greenhouse.com/newsroom/nine-in-ten-employers-believe-theyve-turned-away-real-candidates-as-ai-floods-job-applications)
+  (`claim_surv_greenhouse_employers_ai_interviews`, whose text is corrected the same way)
+- **Lint:** `greenhouse-52-us-employers`.
+- **Corrected (Wave 2 adversarial review):** `interview-loops/06-ai-conducted-interviews.mdx`.
+
+### C56 — One employer's post does not show that assistants left these rounds in place
+
+- **Was:** "Coding assistants have not removed these rounds" (Wave 2 draft of
+  `interview-loops/11-deep-dive-and-behavioral.mdx:28`, `research_debt_addressed`) and "Coding
+  assistants have not made either one redundant" (`:215`).
+- **Now:** At least one employer describes its behavioral interviews, with system design, as the
+  rounds that examine what a coding assistant cannot do for you.
+- **Evidence:** "System design and behavioral interviews continue to examine dimensions that a
+  coding assistant cannot substitute for: leadership, collaboration, ownership, technical depth, and
+  the ability to make decisions in context." —
+  [Cerebras blog, 2026-07-09](https://www.cerebras.ai/blog/hiring-engineers-for-an-ai-native-world)
+  (`claim_role_cerebras_design_behavioral_remain`). One company's post on its own rounds; it says
+  nothing about other employers.
+- **Lint:** `assistants-left-rounds`.
+- **Corrected (Wave 2 adversarial review):** both passages.

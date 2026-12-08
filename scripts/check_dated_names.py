@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fail when a chapter or demo names a company or model outside a ``<DatedCallout>``.
+"""Fail when a chapter or demo names a company, product, model or law outside a ``<DatedCallout>``.
 
 Rule 3 of CLAUDE.md: durable prose names no company, model, product version or price; those
 appear only inside a ``<DatedCallout>``, which prints its date and source. This lint enforces the
@@ -42,7 +42,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 NAMES = REPO / "scripts" / "freshness" / "dated_names.tsv"
 COLUMNS = ("id", "pattern", "kind", "note")
-KINDS = frozenset({"company", "model", "product"})
+KINDS = frozenset({"company", "model", "product", "law"})
 SKIPPED_FRONTMATTER_KEYS = frozenset({"sources", "provenance"})
 NON_CHAPTER_DIRS = frozenset({"frontmatter"})
 OPEN_TAG = re.compile(r"<DatedCallout\b")

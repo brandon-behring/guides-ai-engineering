@@ -1,0 +1,97 @@
+# Blind acceptance check for Guide 5, AI Interview Loops (plan: acceptance gate, step 6).
+#
+# Same method and tool as Wave 1 (docs/research/existing_guides_refresh/blind_check.yml): a finder,
+# given only the topic questions and the built pages, copies the passage each page now gives; a
+# checker, given only the cached sources and the old claims and found passages, shuffled and
+# unlabelled, judges each; scripts/research/blind_check.py verify fails on a missing verdict, an
+# old claim not rejected or a found passage not judged supported. Neither agent sees this file,
+# CORRECTIONS.md, the review findings or claims.yml.
+#
+# Guide 5's chapters are drafts, so the scaffold builds no page for them: the pages come from a
+# build in a throwaway worktree with `draft` flipped locally (never committed), passed as --dist.
+# Sources come from this guide's cache manifest.
+#
+# Entries: every sourced correction whose topic a Guide 5 page now covers. C9, C10 and C12 are the
+# research-lead corrections Wave 1 left for this guide; C43-C46 and C48-C49 were found by its
+# review. Not listed: C47 (the guide's own scoring sheets, no outside source) and C50 (a removed
+# claim no source carries); the known-false lint covers both.
+schema_version: 1
+entries:
+  - id: L01
+    correction: C9
+    topic: "Has Anthropic replaced its coding interview with interviews that use coding agents, and what does its published candidate guidance say about AI in live interviews?"
+    old_claim: "Anthropic replaced its coding interview with interviews in which candidates work with coding agents."
+    sources:
+      - "https://www.anthropic.com/candidate-ai-guidance"
+      - "https://newsletter.pragmaticengineer.com/p/how-anthropic-builds-software-in"
+    pages: [interview-loops/agentic-coding-round]
+  - id: L02
+    correction: C10
+    topic: "How far has Google's AI-assisted coding interview spread, and how does Google describe it?"
+    old_claim: "Google has rolled out its AI-assisted coding interview company-wide."
+    sources:
+      - "https://www.tekedia.com/google-rewrites-tech-recruitment-plans-to-let-software-engineers-use-ai-assistants-in-job-interviews/"
+      - "https://www.tekedia.com/google-expands-ai-powered-hiring-tests-making-ai-fluency-mandatory-for-software-engineers/"
+      - "https://www.google.com/about/careers/applications/how-we-hire/"
+    pages: [interview-loops/agentic-coding-round]
+  - id: L04
+    correction: C43
+    topic: "When a company's published AI rules say nothing about a round, how should a candidate read the silence?"
+    old_claim: "Published company defaults on AI in interviews treat silence as no AI unless the company says otherwise."
+    sources:
+      - "https://newrelic.com/about/interview-process"
+      - "https://about.gitlab.com/jobs/ai-interview-process/"
+    pages: [interview-loops/rules-of-the-round]
+  - id: L05
+    correction: C44
+    topic: "In a take-home where AI is allowed, is the submission scored on its own, or only used for the conversation afterwards?"
+    old_claim: "In an AI-allowed take-home, none of the submission is graded on its own; each part is only something you will be asked to talk about."
+    sources: ["https://interviewresources.perplexity.ai/spike-round/instructions/"]
+    pages: [interview-loops/take-home-and-defense]
+  - id: L06
+    correction: C45
+    topic: "What do companies that allow AI on a take-home say will happen after you submit it?"
+    old_claim: "Every company that publishes rules for an AI-allowed take-home says you will be questioned on it live."
+    sources:
+      - "https://careers.datadoghq.com/candidate-experience/interviewing-at-datadog-ai-guidelines/"
+      - "https://www.sonarsource.com/legal/ai-use-guidelines-for-interviewing/"
+      - "https://interviewresources.perplexity.ai/spike-round/introduction/"
+      - "https://about.gitlab.com/jobs/ai-interview-process/"
+    pages: [interview-loops/take-home-and-defense]
+  - id: L07
+    correction: C46
+    topic: "When you validate an LLM judge, what role does people's agreement with each other play: is it a ceiling on the judge's agreement with people?"
+    old_claim: "People's agreement with each other is the ceiling for any judge: a judge cannot agree with people more often than people agree with each other."
+    sources: ["https://arxiv.org/html/2306.05685"]
+    pages: [interview-loops/eval-design-round]
+    demos: [loops_eval_design_round_demo.json]
+  - id: L03
+    correction: C12
+    topic: "According to Greenhouse's 2026 candidate report, what share of job seekers have already experienced an AI interview, and which job seekers does the figure describe?"
+    old_claim: "63% of job seekers have faced an AI interview."
+    sources:
+      - "https://www.greenhouse.com/newsroom/63-of-job-seekers-have-faced-an-ai-interview-most-havent-had-a-good-one-yet"
+      - "https://www.greenhouse.com/blog/2026-candidate-ai-interview-report"
+      - "https://www.greenhouse.com/newsroom/nine-in-ten-employers-believe-theyve-turned-away-real-candidates-as-ai-floods-job-applications"
+    pages: [interview-loops/ai-conducted-interviews]
+  - id: L08
+    correction: C48
+    topic: "Do the laws on AI in hiring share one rule that the candidate is told, before the tool is used, that AI is used and what it assesses?"
+    old_claim: "The laws on AI in hiring have in common that the candidate is told that AI is used, and what it assesses, before it is used rather than during the round."
+    sources:
+      - "https://www.ilga.gov/Documents/legislation/ilcs/documents/077500050K2-102.htm"
+      - "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-26"
+      - "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-113"
+      - "https://leg.colorado.gov/bill_files/116489/download"
+    pages: [interview-loops/ai-conducted-interviews]
+  - id: L09
+    correction: C49
+    topic: "Do forward-deployed engineering postings all describe the same combination of discovery with a customer, scoping under trade-offs, and evaluation?"
+    old_claim: "Forward-deployed engineering postings share one combination: discovery with a customer, scoping under trade-offs, and evaluation as the evidence that the work landed."
+    sources:
+      - "https://jobs.lever.co/palantir/7ea66860-ae93-4139-9388-b7284cb33f37"
+      - "https://openai.com/careers/forward-deployed-engineer-(fde)-sf-san-francisco/"
+      - "https://job-boards.greenhouse.io/anthropic/jobs/5391016008"
+      - "https://job-boards.greenhouse.io/anthropic/jobs/5432575008"
+      - "https://sierra.ai/blog/meet-the-ai-agent-engineer"
+    pages: [interview-loops/fde-decomposition-and-customer-sim]

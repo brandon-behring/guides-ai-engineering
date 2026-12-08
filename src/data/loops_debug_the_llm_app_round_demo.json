@@ -1,0 +1,71 @@
+{
+  "name": "Which evidence do you ask for next?",
+  "note": "Five failures from debugging rounds, written for practice; none is any company's interview question, and no log or model output is reproduced. Each item gives what you can see so far. Pick the next piece of evidence: the one that best separates the hypotheses.",
+  "items": [
+    {
+      "id": "loop-observations",
+      "prompt": "An agent called the same search tool with the same query eight times, then hit its step limit without answering. You can see the list of calls. What do you ask for next?",
+      "candidates": [
+        "The tool's output after each call, exactly as the model received it",
+        "The system prompt, since it is what tells the agent when to stop searching",
+        "The model's name and version, and the settings it was run with",
+        "How often this loop happens across all of last week's traffic, to size it"
+      ],
+      "correct": "The tool's output after each call, exactly as the model received it",
+      "explanation": "An agent repeats an action because of what it saw after it, so the calls are symptoms and the observations are evidence. An error payload, an empty result and a truncated observation each explain the repeat, and each points to a different stage and a different fix. You need the model and its settings to rerun the request, but with the logged run in hand the observations separate the hypotheses first; the prompt is a hypothesis for after they come back clean, and the rate across traffic tells you how much the loop matters, not why it happens.",
+      "principle": "Read what the agent saw, not only what it did."
+    },
+    {
+      "id": "retrieved-but-wrong",
+      "prompt": "The retrieval log shows the current refund policy ranked first, yet the answer states last year's refund window. What do you ask for next?",
+      "candidates": [
+        "The full prompt as sent to the model, with every passage in it",
+        "The similarity scores for the top ten passages that it retrieved",
+        "A rewrite of the grounding instruction, to test right away",
+        "Recall at ten for the retriever, measured on the labelled question set"
+      ],
+      "correct": "The full prompt as sent to the model, with every passage in it",
+      "explanation": "The retrieval log is what was found, not what was sent. The prompt as sent shows whether the current passage survived context assembly, and whether last year's version sat beside it; a stale duplicate in context would explain this answer exactly. The log shows that the current passage was found, not what else was found or what reached the model; the prompt as sent shows both, which scores and recall do not, and a rewritten instruction is a fix chosen before the diagnosis.",
+      "principle": "Check what the model received before you blame what the model did."
+    },
+    {
+      "id": "post-swap-structured",
+      "prompt": "After a model swap the nightly score fell from 86% to 74%. Nearly all the new failures are in the one task type that returns structured output. What do you ask for next?",
+      "candidates": [
+        "Raw outputs for the failing items, before parsing, old model beside new",
+        "The judge's score for each failing item, to see how large each drop is",
+        "The new model's published benchmark scores on structured-output tasks",
+        "A second run of the whole suite, to make sure the twelve-point drop is real"
+      ],
+      "correct": "Raw outputs for the failing items, before parsing, old model beside new",
+      "explanation": "A drop concentrated in the task type that returns structured output points first at the parser: a new model can wrap its output in extra text or format fields differently, and a parse failure is scored as a wrong answer. The raw outputs separate a format change from a quality change in minutes. Confirming the drop matters, but a twelve-point drop that sits almost all in one task type is hard to explain as noise, and a second run of the whole suite repeats the score without saying why these items failed; a paired comparison on the same items is the stronger check and can run alongside. Per-item judge scores and published benchmarks do not say why either.",
+      "principle": "When a regression clusters, read the cluster's raw outputs before you trust the score."
+    },
+    {
+      "id": "cannot-reproduce",
+      "prompt": "A user reports a wrong answer. You rerun the same question and the answer is right. What do you ask for next?",
+      "candidates": [
+        "The logged trace of the user's request: what it retrieved and sent",
+        "Nothing more: the rerun is correct, so close the report as a one-off",
+        "A new rule in the prompt that forbids this particular wrong answer",
+        "The provider's status page for the hour the user asked the question"
+      ],
+      "correct": "The logged trace of the user's request: what it retrieved and sent",
+      "explanation": "A rerun is a new run: different retrieval if the index has changed since, different sampling, perhaps a different model version. The user's own trace is the reproduction, and it shows which stage produced the wrong answer on that request. Closing the report treats a system that varies run to run as if it did not; a prompt rule fixes a failure nobody has located; the status page can at most say that an incident happened that hour, while the trace shows which stage produced this answer.",
+      "principle": "When outputs vary run to run, the failing request's trace is the reproduction; a fresh run is a different event."
+    },
+    {
+      "id": "cost-doubled",
+      "prompt": "A tool-using assistant's cost per conversation doubled overnight. Nothing was deployed. What do you ask for next?",
+      "candidates": [
+        "Tokens and tool calls per conversation by stage, yesterday against today",
+        "The provider's current price list, to check whether a price changed",
+        "The prompt's history in version control, to find what changed in it",
+        "User satisfaction for the same two days, to judge how much it matters"
+      ],
+      "correct": "Tokens and tool calls per conversation by stage, yesterday against today",
+      "explanation": "Cost per conversation is made of tokens and calls, so split it by stage and compare the two days. An agent looping more, retrieval returning longer passages after a content change, or a new kind of question that takes more steps each shows up as one term growing. If tokens and calls stayed flat while the bill doubled, the rate changed: a new price, or fewer input tokens served from a cache, which the breakdown shows once it splits input, output and cached tokens; with nothing deployed, the prompt's history is unlikely to hold the change; satisfaction measures the impact, not the cause.",
+      "principle": "Break a moved metric into its terms by stage; the term that moved names the suspect."
+    }
+  ]
+}

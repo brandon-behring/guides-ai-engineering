@@ -1,0 +1,84 @@
+{
+  "name": "What does this round measure?",
+  "note": "Each scenario is an authored round, not any company's real interview question. Pick what the round is built to measure; the explanation names how its AI rule protects that measurement.",
+  "items": [
+    {
+      "id": "screen-no-assistant",
+      "prompt": "A 45-minute round in a shared editor. The instructions say no assistants; language documentation is allowed. The task is a small function with awkward edge cases, and the interviewer asks you to talk through each one.",
+      "candidates": [
+        "Unaided reasoning: whether you can write and check code yourself",
+        "Steering: whether you can direct an assistant well under time pressure",
+        "Design judgment: whether you can take a vague need to a whole system",
+        "Values: whether your motivations and working style fit the team"
+      ],
+      "correct": "Unaided reasoning: whether you can write and check code yourself",
+      "explanation": "The rule forbids an assistant and the task is small and full of edge cases, so the only source of the code and of its checks is you. That is the measurement, and the ban protects it. Talking through the edge cases is how the interviewer reads your reasoning, not a separate test of design or values.",
+      "principle": "A round built to measure unaided work bans assistants; a ban alone does not tell you that is what it measures."
+    },
+    {
+      "id": "repo-agent-expected",
+      "prompt": "A 90-minute round in a multi-file repository with a coding agent built into the environment, which the instructions say to use. The interviewer watches your screen and asks why you accepted each change.",
+      "candidates": [
+        "Steering and verifying: how you scope, check and own the agent's work",
+        "Unaided reasoning: whether you could have written each change yourself",
+        "Output volume: how much of the repository you change in the time",
+        "Tool knowledge: how many of the agent's features you can use"
+      ],
+      "correct": "Steering and verifying: how you scope, check and own the agent's work",
+      "explanation": "With the agent required, the evidence left to collect is what you do with it: how you scope the task, what you read before accepting, what you check and how you explain it. 'Why did you accept this change?' asks about verification. How much you change and which features you know are not what that question reads, and unaided ability is another round's measurement.",
+      "principle": "When a round requires an assistant, the evidence is how you steer and verify it."
+    },
+    {
+      "id": "whiteboard-vague-need",
+      "prompt": "A 45-minute conversation with no editor. You get a one-line product need and are asked how you would build it, what could go wrong, and how you would know it works.",
+      "candidates": [
+        "Design judgment: scope, failure modes, cost and how you would evaluate it",
+        "Unaided reasoning: whether you can write the core logic from memory",
+        "Steering: whether you can prompt an assistant to draft the design for you",
+        "Presentation: whether you can deliver a polished answer without pausing"
+      ],
+      "correct": "Design judgment: scope, failure modes, cost and how you would evaluate it",
+      "explanation": "No code is asked for, and the three questions are what to build, what breaks and how you would know. That is design judgment. Communication matters in every round; here it is how the judgment reaches the interviewer, not the thing measured, and pausing to think is part of the work.",
+      "principle": "A round that asks you to turn a new need into a system, and to say what breaks, measures design judgment."
+    },
+    {
+      "id": "take-home-then-review",
+      "prompt": "A take-home you may build with any tools, then a 60-minute live round where the interviewer asks you to change one component of it without an assistant and to explain one of your design choices.",
+      "candidates": [
+        "Judgment about your own work: can you explain and extend it",
+        "Prompting: whether the prompts you used on the take-home were well written",
+        "Speed: how quickly you finished the take-home compared with others",
+        "Unaided coding: whether you can write a change without any assistant"
+      ],
+      "correct": "Judgment about your own work: can you explain and extend it",
+      "explanation": "The live round is about your own artifact: change it, explain it. Its rule, no assistant, protects that measurement, because an assistant could make the change without you understanding the code. You do write the change unaided, but it is a change to what you submitted, so what it reads is whether you know that work well enough to extend it. The question is about the work, not the prompts that produced it, and finishing fast says nothing about whether you can defend what you shipped.",
+      "principle": "A build followed by a defense measures whether the work is yours to change."
+    },
+    {
+      "id": "ai-interviewer-format",
+      "prompt": "A one-way video screen in which an AI system asks the questions and scores your answers. The written instructions say you may not use an assistant of your own.",
+      "candidates": [
+        "Whatever its questions target; the format says nothing about your AI use",
+        "Your skill at working with AI, since an AI system runs the round from end to end",
+        "Nothing a person will look at, since software does all of the scoring",
+        "Your camera presence, since no human interviewer is in the room"
+      ],
+      "correct": "Whatever its questions target; the format says nothing about your AI use",
+      "explanation": "An AI-conducted interview is a format, not a rule. Who asks the questions does not decide what they measure, and it does not make your own assistant allowed: here the instructions forbid it. Whether a person reviews the result is something to read in the notice, not to assume (Chapter 6).",
+      "principle": "Separate a round's format from its rule on your own AI use."
+    },
+    {
+      "id": "manager-conversation",
+      "prompt": "A 45-minute conversation with a hiring manager about a project of yours that went wrong: what happened, what you did, and what you would do differently.",
+      "candidates": [
+        "Judgment about your own work, and how clearly you account for it",
+        "Design judgment on a new system the manager describes to you",
+        "Unaided reasoning on technical questions asked along the way",
+        "Steering: how you would use an assistant on that project today"
+      ],
+      "correct": "Judgment about your own work, and how clearly you account for it",
+      "explanation": "The material is your own past work, and the round reads how you judge it and how you explain it. Technical follow-ups may come, but they serve that account. An assistant has nothing to add to an account only you can give.",
+      "principle": "A round about your own past work measures judgment and communication."
+    }
+  ]
+}

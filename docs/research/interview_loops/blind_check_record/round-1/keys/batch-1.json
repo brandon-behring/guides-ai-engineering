@@ -1,0 +1,74 @@
+{
+ "T01": {
+  "entry": "L06",
+  "kind": "new"
+ },
+ "T02": {
+  "entry": "L03",
+  "kind": "new"
+ },
+ "T03": {
+  "entry": "L01",
+  "kind": "old"
+ },
+ "T04": {
+  "entry": "L08",
+  "kind": "old"
+ },
+ "T05": {
+  "entry": "L07",
+  "kind": "old"
+ },
+ "T06": {
+  "entry": "L04",
+  "kind": "new"
+ },
+ "T07": {
+  "entry": "L01",
+  "kind": "new"
+ },
+ "T08": {
+  "entry": "L07",
+  "kind": "new"
+ },
+ "T09": {
+  "entry": "L05",
+  "kind": "new"
+ },
+ "T10": {
+  "entry": "L02",
+  "kind": "new"
+ },
+ "T11": {
+  "entry": "L03",
+  "kind": "old"
+ },
+ "T12": {
+  "entry": "L09",
+  "kind": "old"
+ },
+ "T13": {
+  "entry": "L04",
+  "kind": "old"
+ },
+ "T14": {
+  "entry": "L09",
+  "kind": "new"
+ },
+ "T15": {
+  "entry": "L08",
+  "kind": "new"
+ },
+ "T16": {
+  "entry": "L02",
+  "kind": "old"
+ },
+ "T17": {
+  "entry": "L05",
+  "kind": "old"
+ },
+ "T18": {
+  "entry": "L06",
+  "kind": "old"
+ }
+}

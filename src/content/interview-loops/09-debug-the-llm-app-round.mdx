@@ -1,0 +1,359 @@
+---
+title: "The debugging round: find the stage before you touch the prompt"
+slug: debug-the-llm-app-round
+part: 5
+chapter: 9
+description: "Handed logs, traces or a repository in which an LLM application misbehaves, you are likely to be judged on method: reproduce the failure, find the stage that failed, state one hypothesis that could be wrong, run the smallest test that would show it, then fix and guard. Three cases to rehearse: an agent that loops, the right document with the wrong answer, and a regression after a model swap."
+freshness: literature-survey
+volatility: feature-surface
+last_verified: 2026-12-07
+tags: [interview-loops, debugging, agents, rag, regression, interview-craft]
+sources:
+  - { tier: T1, url: "https://sierra.ai/blog/the-ai-native-interview", label: "Sierra — The AI-native interview (2026-04-22)" }
+  - { tier: T1, url: "https://coderpad.io/resources/docs/cheating-prevention-in-interview/", label: "CoderPad — Cheating prevention and detection in Interview (updated 2026-10-16)" }
+  - { tier: T1, url: "https://interviewresources.perplexity.ai/hands-on-coding/", label: "Perplexity — Hands-on Coding Interview: Candidate Guide (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://www.anthropic.com/engineering/AI-resistant-technical-evaluations", label: "Anthropic Engineering — Designing AI resistant technical evaluations (2026-01-21)" }
+  - { tier: T1, url: "https://arxiv.org/html/2306.05685", label: "Zheng et al. — Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena (NeurIPS 2023)" }
+  - { tier: T1, url: "https://arxiv.org/abs/2404.13076", label: "Panickssery et al. — LLM Evaluators Recognize and Favor Their Own Generations (2024)" }
+draft: true
+mode: tutorial
+target: transfer
+ordering: problem-first
+commitment: long-lived
+paradigms: [default]
+research_debt_addressed: |
+  Debugging an LLM application is usually rehearsed as prompt editing: see a wrong output, change
+  the instructions, rerun. That habit fails a debugging round twice: a prompt edit is the hardest
+  change to falsify, and one passing rerun says nothing about why the failure happened. This
+  chapter teaches the round as a method (reproduce, localize the stage, one hypothesis, the
+  smallest test, fix and guard) and works three cases through it, each by the evidence to ask for
+  next. Depth on traces, incidents and agent evaluation stays in the chapters it links. No
+  company page in this guide's evidence describes a debugging round built on an LLM application,
+  so the chapter says that the method is the guide's own synthesis.
+task_classes: [debugging, failure-localization, interview-craft]
+provenance:
+  ai_tools: ["Claude Opus 5.5 (Anthropic)"]
+  audit_history:
+    - { date: 2026-12-07, type: authored, file: src/content/interview-loops/09-debug-the-llm-app-round.mdx }
+    - { date: 2026-12-07, type: revised, file: src/content/interview-loops/09-debug-the-llm-app-round.mdx, note: "Wave 2 review fixes" }
+    - { date: 2026-12-07, type: revised, file: src/content/interview-loops/09-debug-the-llm-app-round.mdx, note: "Wave 2 adversarial review fixes" }
+  citation_backstop: manual
+los:
+  - id: LOOP-9.1
+    bloom: design
+    statement: "Run a debugging round as a method: reproduce the failure with its configuration, localize the failing stage (retrieval, context assembly, generation, tool call, parsing) from the trace, state one falsifiable hypothesis, run the smallest test that discriminates, then fix at that stage and guard with a regression case."
+    anchor: localize-the-stage
+    threshold: true
+  - id: LOOP-9.2
+    bloom: analyze
+    statement: "Diagnose a looping agent from its observations rather than its calls, separating a tool result the agent cannot use, an observation lost in context assembly, a final answer the parser rejects, and an unclear stop condition."
+    anchor: looping-agent
+    threshold: true
+  - id: LOOP-9.3
+    bloom: analyze
+    statement: "Diagnose a wrong answer when the right document was retrieved by inspecting the prompt as sent, separating a passage cut or buried in context assembly, a stale passage that conflicts with it, a passage the chunker mangled, and generation that ignored its context."
+    anchor: right-doc-wrong-answer
+    threshold: true
+  - id: LOOP-9.4
+    bloom: analyze
+    statement: "Handle a regression after a model swap: mitigate first, confirm the drop with a paired comparison and a check of the judge, localize it by category, and separate format and parsing failures from changes in instruction following and behaviour."
+    anchor: post-swap-regression
+    threshold: true
+---
+
+import YouWillLearn from '@brandon_m_behring/book-scaffold-astro/components/YouWillLearn.astro';
+import Pitfall from '@brandon_m_behring/book-scaffold-astro/components/Pitfall.astro';
+import Practice from '@brandon_m_behring/book-scaffold-astro/components/Practice.astro';
+import ScenarioQuiz from '../../components/ScenarioQuiz.tsx';
+import DatedCallout from '../../components/DatedCallout.astro';
+import debugRoundData from '../../data/loops_debug_the_llm_app_round_demo.json';
+
+# The debugging round: find the stage before you touch the prompt
+
+<YouWillLearn prerequisites="Chapter 8: you can build the suite that catches a regression. Production AI Systems Ch 5 (reading a trace) and LLM App Engineering Ch 4 and 8 (the RAG pipeline and the agent loop) supply the parts you will be debugging.">
+- A **method** for the round: reproduce, find the stage, one hypothesis, the smallest test, then fix and guard.
+- How to diagnose a **looping agent** from what it saw, not only what it did.
+- How to diagnose **the right document with the wrong answer** from the prompt as sent, not the retrieval log.
+- How to handle a **regression after a model swap**: mitigate, confirm, slice, and separate format from behaviour.
+</YouWillLearn>
+
+## The prompt rewrite at minute two
+
+The interviewer shares the log of an assistant that looks up orders and issues refunds. On the
+request in question, the agent called the order-lookup tool nine times with the same order
+number, then stopped at its step limit without answering. The candidate reads the first screen
+and says the instructions must be unclear about when to stop. They open the system prompt and
+start rewriting it.
+
+(The scenario is an illustration written for this chapter; the log is described, not reproduced.)
+
+Predict: suppose the rewrite makes this one request succeed. What has the candidate shown the
+interviewer, and what could still be broken underneath?
+
+<Pitfall title="A fix before a diagnosis">
+Rewriting the prompt is the cheapest edit to make and the hardest to falsify. Almost any change
+makes one run behave differently, and one run passing says nothing about why the first one
+failed. If the lookup tool was returning an error the agent could not read, the new prompt may
+have steered this one run around it, and the error is still there for the next request. In a
+debugging round the fix is the least interesting part. What the round can show is whether you can
+find which part of the system failed, and whether your evidence could have proved you wrong.
+</Pitfall>
+
+## Find the stage
+{/* anchor: localize-the-stage */}
+
+No company page in this guide's evidence describes a debugging round built on an LLM
+application. The closest published formats have you debug an ordinary codebase, in a live round
+or a take-home, and the method in this chapter is the guide's own synthesis. Rehearse for a round
+that hands you a broken LLM application and a clock. It may be logs and traces, a notebook, or a
+repository you can run, and an assistant or agent may be allowed; ask before the day
+([Chapter 2](/ai-engineering/chapters/interview-loops/rules-of-the-round/)). Rehearse with code
+spread across many files and with a problem that changes while you work: an interviewer can add
+either.
+
+<DatedCallout asOf="2026-04-22" source="Sierra blog" href="https://sierra.ai/blog/the-ai-native-interview">
+In an April 2026 post, Sierra says it is piloting a debugging interview. Candidates get a
+medium-sized codebase and a colleague's draft pull request that introduces a cross-cutting
+feature, and review and improve it, iterating with coding agents. Sierra says the level of AI
+allowed is still undecided, because new models can fix many issues in a single attempt.
+</DatedCallout>
+
+<DatedCallout asOf="2026-10-16" source="CoderPad documentation, cheating prevention" href="https://coderpad.io/resources/docs/cheating-prevention-in-interview/" reminder="source">
+CoderPad's guidance to interviewers on cheating in live interviews, last updated in October 2026,
+tells them to use a multi-file project rather than a single-file pad, giving CoderPad's view that
+large language models "perform significantly worse" when they must reason across multiple
+interdependent files, and to introduce follow-up changes mid-solution.
+</DatedCallout>
+
+Whatever the format, the method is five steps, and you say each one out loud. It is
+[Chapter 4's](/ai-engineering/chapters/interview-loops/the-ai-free-round/) debug-by-hypothesis
+method, applied to a pipeline.
+
+1. **Reproduce.** Get the failing input and the exact configuration it ran with: the model and
+   its version, the prompt version, the index version, the tool versions, every request
+   parameter, and any state it read, such as the conversation so far. Run it, against a sandbox
+   or recorded tool outputs if a tool changes anything, such as issuing a refund. If it passes,
+   you have still learned something: the failure is intermittent, or your configuration differs
+   from the one that failed. For a system that does not give the same output twice, one run is an
+   anecdote, so run it several times and speak in rates. Read the logged trace of the failing
+   request either way: it is the record of the run that failed, and if you cannot rerun at all, it
+   is your reproduction.
+2. **Find the stage.** An LLM application is a pipeline: input, retrieval, context assembly,
+   generation, tool calls, output parsing and validation. At each boundary ask one question:
+   given what went into this stage, was what came out right? The first stage whose output is
+   wrong for a correct input is your suspect. A failure upstream can look like a failure at the
+   end, so walk from the start. A trace makes this mechanical
+   ([Production AI Systems Ch 5](/ai-engineering/chapters/production-ai-systems/observability-stack/));
+   without one, your first move is to say what you would log, and add it.
+3. **One hypothesis.** State it so that it can be wrong: *"the tool returns an error payload the
+   agent reads as 'not found'; if so, the observation after the second call is an error string,
+   not an order."* One hypothesis at a time keeps each test readable.
+4. **The smallest test.** Choose the cheapest observation that would show the hypothesis wrong:
+   read one observation, call one tool directly, run generation on a fixed context, replay one
+   step. Rewriting the prompt and rerunning everything is the largest test there is, and it tells
+   you the least.
+5. **Fix, then guard.** Fix the stage that failed, not a later one that could hide it. Add the
+   failing case to the regression suite, rerun what passed before, and name the check that would
+   have caught it sooner.
+
+If users are being hurt while you debug, mitigate first (roll back, flip the flag, fall back)
+and diagnose second, as
+[Production AI Systems Ch 9](/ai-engineering/chapters/production-ai-systems/incidents-reliability/)
+teaches. Say so in the round even when the scenario is offline; it shows you know the order.
+
+<DatedCallout asOf="2026-12-07" accessed source="Perplexity, hands-on coding candidate guide" href="https://interviewresources.perplexity.ai/hands-on-coding/">
+Perplexity's candidate guide to its hands-on coding interviews says it highly values "a
+methodical approach" to problem solving and debugging, and wants to see candidates plan and
+sequence their work and address issues systematically.
+</DatedCallout>
+
+## The looping agent
+{/* anchor: looping-agent */}
+
+The symptom: the same tool called with the same arguments, again and again, until a step or
+spend limit ends the run. The calls are what the log shows first, and they are the least
+informative part of it. An agent repeats an action because of what it saw after the action, so
+read the observations.
+
+| Stage | What would make the agent repeat | The evidence that separates it | The smallest test |
+|---|---|---|---|
+| **Tool call** | The tool returns an error, an empty result or a timeout in a form the agent reads as "try again" | The raw observation after each call | Call the tool yourself with the same arguments |
+| **Context assembly** | The result came back, but was truncated, summarized away or dropped before the next step | The context as sent at the step after the first good result | Compare the tool's output with what the model received |
+| **Parsing and stopping** | The agent produced a final answer, but the parser rejected it, so the loop went on; or the agent has no way to signal that it is done | Parser logs, the outputs rejected at each step, and whether the request forces a tool call at every step | Pass a rejected output to the parser on its own; read the condition that ends the loop |
+| **Instructions** | The observations are right and reach the model, and it still repeats | Every row above comes back clean | Replay one step with clearer instructions |
+
+The prompt is the last row, not the first: it is the explanation left standing when the evidence
+clears the others.
+
+When you have found the stage, fix it there. A loop guard (detecting a repeated tool and
+arguments, plus a step budget, as in
+[LLM App Engineering Ch 8](/ai-engineering/chapters/llm-app-engineering/agents-tool-use/)) is a
+guard, not a diagnosis: it ends the loop and hides why the loop started. And say how the
+evaluation should change. An outcome-only check passes a run that looped five times before it
+succeeded; grading the trajectory catches it
+([Evaluation Ch 10](/ai-engineering/chapters/evaluation/agentic-task-eval/)).
+
+If the logs do not show observations, the smallest test is a tool you write: a few lines that
+print each observation as the model received it. Building the instrument is part of the method,
+and deciding how much instrument to build, and when to stop building it, is part of the skill.
+
+<DatedCallout asOf="2026-01-21" source="Anthropic Engineering blog" href="https://www.anthropic.com/engineering/AI-resistant-technical-evaluations">
+A January 2026 Anthropic engineering post describes one team's take-home, for its performance
+engineers, not Anthropic's hiring process as a whole. Its author writes that the original version
+included a bug candidates had to debug first, exercising their ability to build tooling, and that
+in the newest version building debugging tools is part of what is tested and "judgment about how
+to invest in tooling is part of the signal". The post says the team's work now looks more like
+tough debugging, systems design, performance analysis and verifying the correctness of its
+systems, which are tough to test objectively without a lot of time or common context.
+</DatedCallout>
+
+## The right document, the wrong answer
+{/* anchor: right-doc-wrong-answer */}
+
+The symptom: the retrieval log shows the passage that holds the answer, ranked near the top, and
+the answer is still wrong. Retrieval looks innocent, so the eye goes to the model. Before it
+does, check what the model actually received. The retrieval log is what was found, not what was
+sent.
+
+| Stage | What went wrong | The evidence that separates it | The smallest test |
+|---|---|---|---|
+| **Context assembly** | The passage was retrieved but cut by the token budget, buried among others, or removed as a duplicate | The prompt as sent | Generate with only that passage in context |
+| **Conflicting context** | An older version of the same document was also in context, and the model followed it | Every passage in the prompt, with its version or date | Remove the stale passage and rerun |
+| **Chunking** | The answer sits in a table or footnote that the chunker flattened or split | The chunk as indexed, not the source document | Read the chunk; rerun with the source section intact |
+| **Generation** | The right passage, alone and intact, still yields a wrong answer | The output on that clean context | Run that clean context several times and read every output |
+
+The one-passage test is the hinge. If the answer is right with the passage alone and wrong with
+the full context, the fault is in assembly or in a conflict. If it is wrong even alone, look at
+the passage's form, then at generation. These rows overlap the four failure points that
+[LLM App Engineering Ch 4](/ai-engineering/chapters/llm-app-engineering/rag-end-to-end/)
+catalogues and fixes; the round grades whether you reached the right row by evidence.
+
+The guard follows the stage. A stale-version conflict needs old versions retired at indexing
+time and a labelled case that asks about a changed policy. An assembly cut needs a check that the
+top passage survives the budget. A generation fault needs tighter grounding instructions, checked
+on the labelled cases. Each goes into the regression suite.
+
+## A regression after a model swap
+{/* anchor: post-swap-regression */}
+
+The symptom: you replaced the model (a new version, a different size, another provider) and the
+suite dropped. Before any diagnosis, three moves, in order.
+
+1. **Mitigate.** If users see the regression, route traffic back to the old model behind its
+   flag. Diagnosis can wait an hour; users should not.
+2. **Confirm it is real.** Run both models on the same items and compare them paired, with an
+   interval. If a model judge does the grading, check the judge as well: did the judge itself
+   change, and is it the old model? A judge may favour answers it wrote itself: one study measured
+   this self-preference in some models, though another could not confirm it. A judge that is
+   neither the old model nor the new one removes the question.
+3. **Slice.** Which categories, which item types, which segments dropped? Read failing items side
+   by side, old model's output beside the new one's.
+
+Then the hypotheses, each with the evidence that tests it.
+
+- **Format and parsing.** The new model wraps structured output in extra text, orders fields
+  differently or formats tool calls in another way, and the parser fails. A parse failure scored
+  as a wrong answer looks like a quality drop. *Evidence:* the raw outputs, before parsing.
+- **Instructions tuned to the old model.** Prompts collect workarounds for one model's habits,
+  and a new model follows them differently. *Evidence:* failures that cluster on one instruction
+  or one step of the prompt.
+- **Behaviour, and how the judge reads it.** Longer or shorter answers can move a judge's score
+  with no change in quality; more or fewer abstentions or refusals are a real change, for better
+  or worse. *Evidence:* judge scores compared at matched length; abstention and refusal rates by
+  model version, on questions that should be answered and on questions that should not.
+- **Request parameters and limits.** A parameter the old model honoured may be ignored or
+  rejected by the new one, and a different context limit or tokenizer can change what context
+  assembly cuts. *Evidence:* the request as sent, any errors or warnings in the response, and token
+  counts per stage.
+
+The fix goes to the stage that broke: the parser, the prompt, the assembly budget. Then rerun the
+whole suite paired, add a case aimed at the failure you found (a parser test for a format change,
+say), pin model versions so that a swap is a deliberate change behind a flag, and keep the suite
+of tasks the system already does apart from the tasks it is learning, so a gain on one cannot
+hide this loss
+([Evaluation Ch 10](/ai-engineering/chapters/evaluation/agentic-task-eval/)). The regression case
+you leave behind is part of the answer.
+
+## See it: which evidence do you ask for next?
+
+Five failures, each with what you can see so far. Choose the next piece of evidence before you
+reveal the answer; the point of each item is which observation separates the hypotheses.
+
+<ScenarioQuiz client:visible data={debugRoundData} />
+
+The common move: ask for what the failing stage received and produced, not for a fix and not for
+a summary statistic.
+
+<Practice id="debug-after-reindex" difficulty={2}>
+A support assistant that answers from a help center has started abstaining on questions it
+answered correctly last week. The only change on record: the document index was rebuilt over the
+weekend. Walk the five steps out loud: reproduce, find the stage, one hypothesis, the smallest
+test, fix and guard. Then name the hypothesis you would test next if the first is wrong.
+
+<details>
+<summary>One defensible answer</summary>
+
+- **Reproduce.** Take three questions from last week's logs that were answered then and abstain
+  now. Rerun them on the current configuration, and record the index version and the embedding
+  model used on each side, for documents and for queries.
+- **Find the stage.** Ask how the assistant decides to abstain. If it abstains when no passage
+  clears a similarity floor, retrieval comes first. Are the right passages returned now, and with
+  what scores, compared with last week's traces for the same questions?
+- **One hypothesis.** The rebuild embedded the documents with a different embedding model or
+  different settings from the ones the query path uses, so similarities fell below the floor. If
+  so, the right passages are still in the index but score low, and the score for a known
+  question and its passage differs between the old index and the new one.
+- **The smallest test.** Take one known passage. Fetch its vector from the rebuilt index, embed
+  the same chunk text with the query-side model, and compare the two: if both sides use the same
+  model and settings, they match. Read the index's metadata for the embedding model it was built
+  with.
+- **Fix and guard.** Re-embed with the matching model, or align the query side. Before a rebuilt
+  index goes live, check that its recorded embedding model matches the query path's, and run a
+  labelled question set through it with the production floor applied: recall at k and the share
+  of questions that abstain. Alert on a jump in the abstention rate.
+- **Next hypotheses, in order.** Chunking changed so that passages now split their answers;
+  documents are missing from the rebuild; the floor's setting changed with the rebuild.
+
+</details>
+</Practice>
+
+## How this is graded
+
+- **Technical Correctness** — this chapter's weighted dimension: your hypothesis names a real
+  mechanism at a real stage, your test could prove it wrong, and your fix lands on the stage that
+  failed rather than a later one that hides it.
+- **Trade-off Awareness** — you mitigate before you diagnose when users are affected, and choose
+  the cheapest test that discriminates over the most thorough one.
+- **Evaluation Rigor** — you speak in rates for a system that varies run to run, confirm a
+  regression with a paired comparison before chasing it, and leave a regression case behind.
+- **Communication** — you say the hypothesis before you test it and what the result means after,
+  so the interviewer can follow your reasoning and correct it.
+
+### Industry variation
+
+- **Startups** — there may be no traces at all, and the first fix may be the logging itself; speed
+  matters, but a fix without a regression case comes back.
+- **Enterprise and regulated** — mitigation and an incident record come before root cause, and the
+  fix needs a written cause and a test that proves it, because someone will ask for both.
+- **Big tech and consumer scale** — tracing and dashboards exist; the skill is reading them at
+  scale, and talking in rates across segments rather than about one request.
+- **Frontier labs and AI-native product companies** — models and prompts change as part of the
+  job, so a regression after a swap is ordinary work; where the round lets you debug with an agent,
+  your method is what is on display, and the
+  [transcript self-review sheet](https://github.com/brandon-behring/guides-ai-engineering/blob/main/companion/interview-loops/transcript-self-review.md)
+  is how you rehearse it.
+
+## Stretch: when the bug is in the problem statement
+
+Every case in this chapter had a bug: some stage produced the wrong output for its input. Now
+take a case where every stage does what it was built to do and the suite is green, and users
+still say the assistant does not help. They ask when their delivery will arrive; it was built to
+answer questions about returns.
+
+No trace shows that bug, because it is in the problem statement. You find it by asking the people
+who use the system what they are trying to get done, and by deciding, with them, what should be
+built instead. Before the next chapter, take the support assistant from this chapter's practice
+and write three questions you would ask its users before you touched anything.
+
+Next: **Chapter 10 — the forward-deployed decomposition case and the customer role-play**, where
+the problem statement is the thing being tested.

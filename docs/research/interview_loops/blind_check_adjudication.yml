@@ -1,0 +1,65 @@
+# Adjudications for the Guide 5 blind check (Wave 2, 2026-12-07); read by
+# `scripts/research/blind_check.py verify --adjudication`. Same rules as Wave 1's file
+# (docs/research/existing_guides_refresh/blind_check_adjudication.yml):
+#
+# A checker verdict of "partly supported" fails the check unless a row here gives the reason it
+# is accepted, and `verify` prints every acceptance. `kind: new` (the default) is a passage now on
+# the page: the reason says why the part no source states is the chapter's own reasoning, not a
+# perishable fact. `kind: old` is a corrected claim: the reason names the overreach the checker
+# found, which is what the correction removed. `kind: other` is a finder's other answer on the page:
+# the reason says why it does not restate the old claim. A supported old claim, and a found passage
+# judged "not supported" or "contradicted", can never be accepted. `statement_sha256` binds each row
+# to the text it accepts; `verify` refuses a row whose text has changed.
+#
+# The checker prompt told the checker that a statement saying more than its sources is "at most
+# partly supported", as in Wave 1's rounds 2-4.
+schema_version: 1
+entries:
+  - id: L03
+    statement_sha256: "1acafc9c82943751f7e7cbe5fc42b5678a4668fa964656c1393be9b2151d8a36"
+    kind: old
+    accepted_because: >-
+      Rounds 1 and 4. The checker's reason names the overreach C12 removed: the 63% is for US respondents
+      (1,200 of 2,950 surveyed), and the old claim drops the US scope and states a self-report as
+      a fact about all job seekers.
+  - id: L09
+    statement_sha256: "7e91122e274168915d554d5b5ffe0e003b4de9ef7d91f02e49aa696cd8cfc1c4"
+    kind: old
+    accepted_because: >-
+      Rounds 1 and 2. The checker's reason names the overreach C49 removed: only one posting names
+      discovery, scoping with trade-offs and evaluation together, and the old claim says the
+      postings share that combination.
+  - id: L04
+    statement_sha256: "9adaecf5818838f27073478890dda33dcc8fba08a9a51c1f6fc39c33df6812ec"
+    kind: other
+    accepted_because: >-
+      Round 4. The two other answers are the corrected statements themselves: "Some treat silence
+      in a live round as no AI" is C43's scope (some defaults, a live round), and the rule for a
+      timed assessment with no interviewer (follow the stricter reading when the written
+      instructions conflict or are silent, and tell the recruiter) concerns a silent instructions
+      page, not what published company defaults say. Neither says that every default treats
+      silence as no AI.
+  - id: L05
+    statement_sha256: "d1116c920e2fe654df7f9157e6bd6bd0c24190d454c83c3ace374e12492540f9"
+    kind: other
+    accepted_because: >-
+      Rounds 1 and 4. The other answer says the take-home becomes the agenda for the defense
+      conversation. It does not say that nothing in the submission is scored; the passage the
+      finder chose, on the same page, says some rounds score the artifacts themselves.
+  - id: L06
+    statement_sha256: "a91542f54c63edc53dce08e78bb4ce7df12edabcdc687cfd2e7009d77d45825e"
+    kind: other
+    accepted_because: >-
+      Round 3. The two other answers are the Sonar and Mercury callouts, each one company's own rule
+      for its take-home (Sonar: work you cannot speak to is not acceptable, because it will be
+      discussed in depth; Mercury: polishing is allowed if you can speak to everything in a live
+      review). Neither says that every company publishing rules questions candidates live, which is
+      the old claim.
+  - id: L05
+    statement_sha256: "0b94c993954dbb2294ff7dc57bcdd221af37c1c0b99215c06ce5ce7c90f0d4fd"
+    accepted_because: >-
+      Round 4 (the passage changed after the adversarial review). The checker found the sourced
+      part supported: Perplexity's criteria score the code quality, the documentation, the tests
+      and the README. The unsourced clause, "where a defense round follows, each of these is
+      something you can be asked about", is the chapter's own conditional advice; it names no
+      company and adds no number, date or product.

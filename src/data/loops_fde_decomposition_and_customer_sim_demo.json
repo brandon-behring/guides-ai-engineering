@@ -1,0 +1,84 @@
+{
+  "name": "Role-play moments",
+  "note": "Six hand-authored moments from a customer role-play or a decomposition case. The customers and their problems were invented for this guide: none is a real company's question, and no line is model output. Pick the strongest next move, then read why.",
+  "items": [
+    {
+      "id": "minute-one",
+      "prompt": "The 'customer' opens: 'We need a chatbot for our HR policies. How fast can you build one?'",
+      "candidates": [
+        "Ask what happens today when an employee has a policy question, and where it goes wrong",
+        "Give a timeline for a retrieval prototype, since the customer asked how fast first",
+        "Sketch the architecture you would use: retrieval over the policies plus a chat interface",
+        "Ask which model provider they prefer, since that choice constrains the whole design"
+      ],
+      "correct": "Ask what happens today when an employee has a policy question, and where it goes wrong",
+      "explanation": "'How fast' and 'a chatbot' are the customer's guess at a solution to a problem you have not seen yet. Discovery comes first: what happens today, where it fails and what that costs. A timeline or an architecture now commits you to their guess, and the choice of provider is a late detail that the problem, not the first minute, should decide.",
+      "principle": "Find the problem before you price the solution."
+    },
+    {
+      "id": "automate-decision",
+      "prompt": "The customer asks you to have the model approve or deny refund requests on its own, to bring the queue to zero.",
+      "candidates": [
+        "Have the model recommend and a person decide, since no one knows its error rate yet",
+        "Agree, and send requests below a confidence threshold to a person instead of the model",
+        "Decline, since models should never make decisions that affect customers' money",
+        "Agree, provided the customer signs off on an acceptable error rate before launch"
+      ],
+      "correct": "Have the model recommend and a person decide, since no one knows its error rate yet",
+      "explanation": "Nobody yet knows the model's error rate on this customer's requests, or whether its confidence means anything. A recommendation that a person approves keeps a person on every decision while you find out. The error rate comes from comparing the model's calls with decisions people made without seeing them, on past requests or a blind sample, by request type; a person who sees the recommendation first may simply accept it, so a low override rate does not show a low error rate. That comparison is the evidence you would need to set a threshold later. A threshold now rests on an uncalibrated number; a flat refusal leaves no path forward; and a sign-off on an unmeasured error rate is a promise without evidence.",
+      "principle": "Say 'not yet' with an alternative and the evidence that would change your answer."
+    },
+    {
+      "id": "half-time",
+      "prompt": "Fifteen minutes into a thirty-minute role-play, you have asked good questions and have a page of notes, but you have proposed nothing.",
+      "candidates": [
+        "Reflect the problem back in two sentences, ask if it is right, then propose a first slice",
+        "Keep asking questions, since thorough discovery is what this kind of round rewards",
+        "Present a full architecture now, to make up for the time spent on questions",
+        "Step out of character and ask the interviewer whether you should start proposing something"
+      ],
+      "correct": "Reflect the problem back in two sentences, ask if it is right, then propose a first slice",
+      "explanation": "Discovery earns the right to propose; it is not the deliverable. A short summary lets the customer correct you before you build on a mistake, and a scoped first slice with a measure shows you can converge. Open-ended questioning never converges, a full architecture overcorrects into the opener's mistake, and stepping out of character hands the interviewer the steering the round is testing you on.",
+      "principle": "Converge out loud: summary, correction, first slice."
+    },
+    {
+      "id": "data-access",
+      "prompt": "Asked about data, the customer says: 'It's all in our shared drive, so that part is easy.'",
+      "candidates": [
+        "Ask who can grant access, how current the files are, and what in them is sensitive",
+        "Take it as given and move on to the design, since data access is the customer's job",
+        "Ask for a copy of the whole drive and explore it yourself before proposing anything",
+        "Propose indexing the whole drive as the first deliverable, with a demo in week two"
+      ],
+      "correct": "Ask who can grant access, how current the files are, and what in them is sensitive",
+      "explanation": "'Easy' data is a claim to check. Who approves access, how stale the files are and what sensitive material they hold can set the first slice's timeline more than any model does. Taking it on trust defers the problem to week three; a copy of the whole drive ignores the customer's data boundaries; and indexing everything assumes the contents are current, clean and permitted.",
+      "principle": "Treat the customer's description of their data as a hypothesis."
+    },
+    {
+      "id": "first-slice",
+      "prompt": "You have broken the ask into four sub-problems. Which one do you propose to start with?",
+      "candidates": [
+        "A measurable one, safe to get wrong, with data you can reach now, since it buys trust",
+        "The one with the largest potential savings, whatever its data or its cost of error",
+        "The one that needs the most capable model, to show the customer what AI can do",
+        "The one the customer mentioned first, since it is clearly what they care about most"
+      ],
+      "correct": "A measurable one, safe to get wrong, with data you can reach now, since it buys trust",
+      "explanation": "The first slice buys evidence and trust. It has to be measurable against a baseline, so you can show it helped; safe to get wrong, so early mistakes do not end the engagement; and buildable now. The largest piece may carry the most dependencies, the showiest one proves capability rather than value, and the first one mentioned is not necessarily the one that hurts most.",
+      "principle": "Pick the first slice for measurability and safety, not for size."
+    },
+    {
+      "id": "plain-language",
+      "prompt": "The customer, the claims operations lead at an insurer, asks what you would build. Your honest answer involves retrieval, a reranker and an evaluation set.",
+      "candidates": [
+        "Describe what their staff would see and how you would prove it works, in plain words",
+        "Use the technical terms and define each one as you go, like a short glossary",
+        "Use the technical terms without definitions, since precise language signals seniority",
+        "Say the details are technical, and offer to send a written design afterwards"
+      ],
+      "correct": "Describe what their staff would see and how you would prove it works, in plain words",
+      "explanation": "The customer is judging whether the work will help their team and how they will know. 'It looks up the right clause, and we check it against fifty questions your adjusters answered last month' says both. A glossary spends their time on your mechanism, undefined terms leave them unable to judge, and deferring to a document dodges the question the role-play is asking. Keep the mechanism ready for the technical follow-up.",
+      "principle": "Speak in the customer's outcomes; keep the mechanism for the follow-up."
+    }
+  ]
+}

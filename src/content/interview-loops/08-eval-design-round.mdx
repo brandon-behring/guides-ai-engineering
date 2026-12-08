@@ -1,0 +1,331 @@
+---
+title: "The eval-design round: define success before you choose a metric"
+slug: eval-design-round
+part: 5
+chapter: 8
+description: "Asked how you would evaluate an AI feature, you are graded on whether your plan could change a decision. Define success with the people who use the output, build a small labelled set before you choose a metric, check any model judge against people before you trust it, and carry the same definition of success and the validated judge from offline tests to sampled production traffic, feeding what production finds back into the set. This chapter is the guide's own synthesis of what a strong answer covers."
+freshness: literature-survey
+volatility: feature-surface
+last_verified: 2026-12-07
+tags: [interview-loops, evaluation, llm-as-judge, interview-craft]
+sources:
+  - { tier: T1, url: "https://sierra.ai/blog/the-ai-native-interview", label: "Sierra — The AI-native interview (2026-04-22)" }
+  - { tier: T1, url: "https://arxiv.org/html/2306.05685", label: "Zheng et al. — Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena (NeurIPS 2023)" }
+  - { tier: T1, url: "https://arxiv.org/abs/2404.13076", label: "Panickssery et al. — LLM Evaluators Recognize and Favor Their Own Generations (2024)" }
+draft: true
+mode: tutorial
+target: transfer
+ordering: problem-first
+commitment: long-lived
+paradigms: [default]
+research_debt_addressed: |
+  "How would you evaluate this?" is answered, under pressure, with the names of metrics: an
+  overlap score, a model judge, a thumbs-up rate. Naming a metric first lets the metric define
+  success, and an unchecked judge is a second model whose errors nobody can see. This chapter
+  teaches the order a strong answer takes (success defined with the user, a labelled set, a
+  decision rule, then metrics; a judge checked against people; the path from offline to online)
+  and links the Evaluation guide for the techniques. No company page in this guide's evidence
+  describes a round given over to evaluation design, so the chapter is labelled as the guide's
+  own synthesis; its callout shows how one company says it calibrates its interviewers.
+task_classes: [evaluation-design, interview-craft]
+provenance:
+  ai_tools: ["Claude Opus 5.5 (Anthropic)"]
+  audit_history:
+    - { date: 2026-12-07, type: authored, file: src/content/interview-loops/08-eval-design-round.mdx }
+    - { date: 2026-12-07, type: revised, file: src/content/interview-loops/08-eval-design-round.mdx, note: "Wave 2 review fixes" }
+    - { date: 2026-12-07, type: revised, file: src/content/interview-loops/08-eval-design-round.mdx, note: "Wave 2 adversarial review fixes" }
+  citation_backstop: manual
+los:
+  - id: LOOP-8.1
+    bloom: design
+    statement: "Open an evaluation answer eval-first: define success with the people who use the output, build a small stratified labelled set before choosing a metric, and state in advance what result would change the release decision."
+    anchor: eval-first
+    threshold: true
+  - id: LOOP-8.2
+    bloom: design
+    statement: "Design a judge protocol a skeptical interviewer would accept: agreement with people measured against people's agreement with each other, bias checks, a checkable rubric, and the cases where a code check or people should grade instead of a model."
+    anchor: calibrated-judges
+    threshold: true
+  - id: LOOP-8.3
+    bloom: explain
+    statement: "Explain how an evaluation carries from offline to online: a regression suite gated on an interval, stratified sampling of production scored by a validated judge, monitoring, and production failures fed back into the suite as labelled cases."
+    anchor: offline-to-online
+    threshold: true
+---
+
+import YouWillLearn from '@brandon_m_behring/book-scaffold-astro/components/YouWillLearn.astro';
+import Pitfall from '@brandon_m_behring/book-scaffold-astro/components/Pitfall.astro';
+import Practice from '@brandon_m_behring/book-scaffold-astro/components/Practice.astro';
+import ScenarioQuiz from '../../components/ScenarioQuiz.tsx';
+import DatedCallout from '../../components/DatedCallout.astro';
+import evalRoundData from '../../data/loops_eval_design_round_demo.json';
+
+# The eval-design round: define success before you choose a metric
+
+<YouWillLearn prerequisites="Chapter 7: you can run a design round's clock. The Evaluation guide (Ch 7 on judges, Ch 12 on evaluation strategy) holds the techniques; this chapter is about using them in a round.">
+- How to open **eval-first**: success defined with the user, a small labelled set, and the result that would change the decision, all before a metric is named.
+- How to propose a **calibrated judge**: agreement with people, bias checks, a rubric that can be checked, and when not to use a judge at all.
+- How to carry the evaluation **from offline to online**: a regression suite, sampled production scoring, monitoring, and failures fed back as test cases.
+</YouWillLearn>
+
+## An overlap metric and a judge
+
+The interviewer asks: *our team built an assistant that answers engineers' questions about our
+internal tools; how would you evaluate it?* The candidate answers in one breath: an overlap
+metric against reference answers, plus a model judge that scores helpfulness from one to five,
+run on every release. Then they wait.
+
+The interviewer asks three things. Where do the reference answers come from? How do you know the
+judge agrees with the engineers who use the assistant? And what score would stop a release? (The
+exchange is an illustration written for this chapter.)
+
+Predict: which of the three questions can the candidate answer from what they have said so far,
+and what should they have said before naming any metric?
+
+<Pitfall title="A metric is not a definition of success">
+Naming a metric first lets the metric define success. An overlap score rewards answers that
+share words with a reference, which is not the same as answers that unblock an engineer. A judge
+with no check against people is a second model whose errors you cannot see. And neither comes
+with a rule for what to do when the number moves, so the evaluation cannot change a decision. The
+interviewer's three questions are the three things that were missing: data, validity and a
+decision.
+</Pitfall>
+
+## Eval-first
+{/* anchor: eval-first */}
+
+Evaluation reaches you in several shapes: a whole round (*how would you evaluate this?*), the
+last part of a design round, or the follow-up after you build something. This chapter is this
+guide's own synthesis of what a strong answer covers. None of the company pages the guide draws
+on describes a round given over to evaluation design; where they mention evaluation, it sits
+inside other rounds.
+
+Whatever the shape, the answer takes three moves before any metric is named.
+
+1. **Define success with the user.** Who reads the output, what do they do next, and which
+   mistake costs them most? Turn the answers into a few observable properties. For the
+   internal-tools assistant: the answer is correct according to the tool's documentation; it
+   abstains when the documentation does not cover the question; it never invents a command or a
+   flag; it arrives before the engineer gives up and asks a colleague. If the interviewer will not
+   say, propose the properties and say you would confirm them. This is the error taxonomy before
+   metrics of
+   [Evaluation's capstone](/ai-engineering/chapters/evaluation/eval-strategy-capstone/).
+2. **Build a small labelled set first.** Real inputs where you can get them, stratified by the
+   cases that matter: routine, hard, should-abstain, adversarial, and each group of users you care
+   about. Labelled by people who know the domain, against written guidelines, with two people
+   labelling a sample so you know how far they agree. Small is fine to start: a few dozen to a few
+   hundred items you have read beat thousands you have not. The set is the specification; where
+   labellers disagree, success has not been defined yet.
+3. **Decide what would change the decision.** Before running anything, state the rule. Score the
+   new version and the current one on the same items, take the difference as new minus current,
+   and agree now on the largest loss you will tolerate, say two points. Then read the paired
+   interval on that difference, not its point estimate
+   ([Evaluation Ch 3](/ai-engineering/chapters/evaluation/confidence-statistical-rigor/)). If the
+   whole interval lies below minus two points, the change has shown a regression: block it. If
+   its lower end lies above minus two points, it has shown that any loss is within what you
+   agreed: it may ship. Anything else is inconclusive: hold the change or label more items. On a
+   small set the interval is wide and often lands there, which says the set is too small for the
+   decision, not that the change is safe. If no result would change what the team does, the
+   evaluation is decoration.
+
+Only then choose a metric for each property: a code check where correctness is checkable (the
+command exists, the field matches), a comparison with a reference where a good reference exists,
+and a model judge where neither works, with the checks in the next section. The order is the
+signal. A candidate who names the metric last has shown that the metric serves the decision.
+
+As an illustration of how the opening sounds: *"Before I pick a metric: who uses this, and what
+goes wrong for them when it's wrong? I'd guess an invented command is worst, then a confident
+answer where it should have said it doesn't know. I'd start with about a hundred real questions
+from the support channel, stratified by tool and difficulty, labelled by two engineers who own
+those tools, and I'd agree the rule now: we ship only if no invented command turns up and the
+paired interval on correct answers rules out a loss of more than two points. Zero invented
+commands in a hundred is still consistent with a rate near three in a hundred, so I'd also check
+every live answer's commands against the tools' own lists."*
+
+Measuring before you trust is the habit
+[Chapter 3](/ai-engineering/chapters/interview-loops/agentic-coding-round/) asks you to show with
+an assistant's code; here the work being checked is the system's.
+
+## Judges and their calibration
+{/* anchor: calibrated-judges */}
+
+A model judge is a measuring instrument, and the round asks whether you would trust an
+instrument you have not checked.
+[Evaluation Ch 7](/ai-engineering/chapters/evaluation/llm-as-judge/) builds the mechanics and
+shows the biases; in the round, you need the protocol in a few sentences.
+
+- **Agreement with people, against people's agreement with each other.** Run the judge on the
+  labelled set and measure how often it agrees with the labels, property by property, with a
+  chance-corrected measure where one label dominates. First measure the two labellers against
+  each other on the same items. That number is the reference to read the judge's against, not a
+  ceiling on it (in one setup of a published study, a model judge agreed with people more often
+  than people agreed with each other, 85% against 81%): it says how settled the labels are. When
+  people agree only 72% of the time, the labels are not yet a definition of right, so fix the
+  rubric and re-label before you judge the judge. Raw agreement also hides where a judge errs:
+  where most items pass, a judge that passes everything can agree with each labeller about as
+  often as they agree with each other, and still miss every failure. Check it label by label. A
+  judge at 70% when people agree at 95% is not ready.
+- **Bias checks.** For pairwise comparisons, judge both orders, count a verdict that flips with
+  the order as a tie, and report how often it flips; check whether longer answers win for being
+  longer. A judge may favour answers it wrote itself: one study measured this self-preference in
+  some models, though an earlier one could not confirm it with its own data. Use a judge that is
+  not the model under test, which removes the question.
+- **A rubric that can be checked.** One property per question, a yes-or-no answer or levels with
+  anchors (what a 1 and a 3 look like), and the judge's reason before its score. "Rate
+  helpfulness from one to five" measures the judge's taste.
+- **Keep checking.** Re-measure agreement on a fresh labelled sample on a schedule, and after any
+  change to the judge's model or to the outputs it grades. A judge is software, and it can
+  regress.
+
+**When not to use one.** Say this unprompted; it shows you see the judge as one instrument among
+several.
+
+- **Correctness is checkable by code**: a schema, an exact field, a test, a citation that must
+  exist and contain the quoted text. A code check is free of judge biases, though only as sound as
+  the check itself.
+- **The judge cannot do the task**: grading needs domain knowledge or context the judge lacks.
+- **The stakes are high and the volume is low**: people label everything.
+- **The system will be tuned against the judge**: a judge used to select prompts or train a
+  model gets gamed, so keep a held-out set that people label.
+
+A hiring loop has the same problem with its human judges, and the same protocol answers it: a
+rubric fixed in advance that does not depend on what the candidate builds, interviewers paired so
+that each calibrates the other, and a property that one round measures badly moved to a round
+that measures it well, rather than trusted everywhere
+([Chapter 4](/ai-engineering/chapters/interview-loops/the-ai-free-round/) shows a coding screen
+kept free of AI for that reason). That is the reasoning this section asks you to show for a judge.
+
+<DatedCallout asOf="2026-04-22" source="Sierra blog" href="https://sierra.ai/blog/the-ai-native-interview">
+In an April 2026 post on its AI-native onsite, Sierra says it built a set of evaluation criteria
+that do not depend on what the candidate builds, and runs these interviews in pairs to improve
+calibration.
+</DatedCallout>
+
+## From offline to online
+{/* anchor: offline-to-online */}
+
+An evaluation that ends at launch answers one question once. The round's last move shows the
+evaluation as a process that keeps running.
+
+- **Offline: the regression suite.** The labelled set becomes a suite that runs on every change
+  to the prompt, the model, the index or the tools, with the decision rule from the first move as
+  its gate: block when the interval on the change shows a loss larger than the one you agreed to
+  tolerate, pass when it rules out such a loss, and hold anything between. Keep the tasks the
+  system already does apart from the tasks it is learning to do, so a gain on one cannot hide a
+  loss on the other ([Evaluation Ch 10](/ai-engineering/chapters/evaluation/agentic-task-eval/)).
+- **Online: sample, stratify, score.** You cannot label all production traffic. Sample a share,
+  score it with the validated judge or with people, oversample the segments that matter most or
+  fail most, and report with error bars: each segment on its own, and an overall figure only with
+  each segment weighted back to its share of traffic, since an oversampled segment would
+  otherwise pull it toward that segment's score
+  ([Production AI Systems Ch 6](/ai-engineering/chapters/production-ai-systems/evaluating-in-production/)).
+  When a change matters, compare versions on live traffic, side by side or in shadow, not offline
+  only.
+- **Cheap signals are proxies.** Abstention rate, hand-offs to people, edits, retries and
+  complaints cost nothing to collect. Watch them, and check them against the labelled measure
+  before you treat any of them as quality.
+- **Monitoring.** Alert on sampled quality, with the false-alarm rate set for a month of daily
+  checks rather than for one day's; on the mix of inputs drifting away from what the suite
+  covers; and on cost and latency per request
+  ([Evaluation Ch 11](/ai-engineering/chapters/evaluation/production-eval-monitoring/)).
+- **Close the loop.** Every production failure you find becomes a labelled case in the suite:
+  one per kind of failure, not one per report, kept as must-pass cases beside the sampled set,
+  so fifty reports of one incident cannot outweigh the rest when you estimate a change.
+
+Say the last line in the round. It shows that the evaluation keeps learning from production
+instead of grading a frozen snapshot, and it is the bridge to the next chapter: the suite that
+catches a regression is where the debugging starts.
+
+## See it: eval-design moments
+
+Six moments from evaluation rounds. Choose the move before you reveal the answer; each is a place
+where the order of the answer, not the vocabulary, carries the signal.
+
+<ScenarioQuiz client:visible data={evalRoundData} />
+
+The thread through all six: say what success is, measure the instrument, and decide with an
+interval and a rule agreed in advance.
+
+<Practice id="eval-plan-refund-drafts" difficulty={3}>
+Twenty minutes: design the evaluation for an assistant that drafts replies to customer refund
+requests. A support agent approves or edits every draft before it is sent. Cover the definition
+of success (and with whom), the labelled set, the judge or why not, the decision rule, and the
+plan after launch.
+
+<details>
+<summary>One defensible answer</summary>
+
+- **Success, with the agents and the owner of the refund policy.** The draft's decision (approve,
+  deny, ask for more information) matches policy; amounts and dates match the order; the tone is
+  acceptable; agents send it with light edits or none. The feared failure is a draft that promises
+  something the policy forbids and is approved by a busy agent without a close read.
+- **The labelled set.** About two hundred past requests with the agent's final reply and the
+  policy owner's ruling, stratified: clear approvals, clear denials, edge cases (partial refunds,
+  late requests), requests missing information, and angry or manipulative messages. Two people
+  label a fifty-item sample to measure how far they agree.
+- **Measures.** The assistant returns its decision, amount and dates as fields beside the draft,
+  so decision match and field accuracy are checked by code against the labels, with no judge. A
+  judge for tone, checked against agents' ratings on a hundred items, with both orders judged if
+  it compares two drafts. Acceptance and edit rates come from production.
+- **Forbidden promises, on every draft in every stratum.** The policy owner lists what a draft
+  may never commit to (a refund outside policy, a credit, a promised date). A judge screens each draft
+  against the list, after its misses are counted on drafts the policy owner has labelled, and
+  the policy owner reads every draft it flags. None found in two hundred drafts is still
+  consistent with a rate near one and a half in a hundred, so the checks continue after launch.
+- **Decision rule, agreed before the run.** Take the difference as new minus current, with a
+  tolerated loss set now. Offline, a change goes to a trial only if no forbidden promise is found
+  and the paired interval on decision accuracy rules out a loss larger than the tolerated one; an
+  interval that shows such a loss blocks the change, and anything between holds it for more
+  items. In the trial, some agents get the new drafts and the rest keep the current ones, and the
+  change reaches everyone only if the interval on the acceptance rate (drafts sent without edits)
+  passes the same test against its own tolerated loss.
+- **After launch.** Sample drafts daily; the policy owner labels a weekly sample for decisions and
+  forbidden promises; watch acceptance and edit rates by request type; alert when a new kind of
+  request appears (a new product line); add each new kind of bad draft an agent catches to the
+  suite, with the customer's details removed.
+
+</details>
+</Practice>
+
+## How this is graded
+
+- **Technical Correctness** — the measures fit the properties: code checks where correctness is
+  checkable, a judge only where it is not, and paired comparisons for two versions scored on the
+  same items.
+- **Trade-off Awareness** — you size the effort to the decision: a small set when that is enough,
+  people where the stakes are high, sampling where the traffic is large.
+- **Evaluation Rigor** — this chapter's weighted dimension: success is defined before any metric,
+  the labelled set comes before the judge, the judge is checked against people, and a decision
+  rule (an interval, a tolerated loss, and what an inconclusive result does) is stated before
+  anything runs.
+- **Communication** — you narrate the plan as a sequence the interviewer can follow, and say what
+  result would change the decision.
+
+### Industry variation
+
+- **Startups** — with little traffic and no labelling budget, the founders or the first users can
+  label the first set themselves; one decision rule and a suite that runs on every change are
+  worth more than a dashboard.
+- **Enterprise and regulated** — the decision rule and the results are records someone may audit,
+  human review of a sample may be a requirement, and the labelling guidelines are a document with
+  an owner.
+- **Big tech and consumer scale** — online experiments and reporting by segment matter, because a
+  small regression across a large audience reaches many people; where traffic outgrows what
+  people can label, judges carry most of the volume, and their agreement with people is
+  monitored like any other service.
+- **Frontier labs** — evaluation is part of the research: held-out sets kept newer than the
+  model, capability suites kept apart from regression suites, and judges re-checked whenever the
+  judge model changes.
+
+## Stretch: when the eval shows a regression
+
+Your suite does its job. After a model swap, the nightly score falls twelve points, nearly all of
+it in one category. The evaluation has told you that something broke. It has not told you why.
+
+Three explanations fit the number: the new model is worse at that category; the judge grades the
+new model's answers differently; or the new model formats its output in a way a parser rejects,
+and the failures are parse errors scored as wrong answers. Before the next chapter, write the one
+piece of evidence that would separate those three, and say which you would look at first.
+
+Next: **Chapter 9 — the debugging round**, where the suite has fired and you must find the stage
+that failed.

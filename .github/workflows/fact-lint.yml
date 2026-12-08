@@ -5,8 +5,10 @@ name: fact-lint
 #   history in CORRECTIONS.md);
 # - dated names: a chapter or demo names a listed company or model outside <DatedCallout>
 #   (scripts/check_dated_names.py; CLAUDE.md rule 3);
-# and one citation check: every source a chapter cites (frontmatter sources:, a callout's href, a
-# link inside a callout) is in the evidence ledger (scripts/research/check_chapter_sources.py).
+# one citation check: every source a chapter cites (frontmatter sources:, a callout's href, a link
+# inside a callout) is in its guide's evidence ledger (scripts/research/check_chapter_sources.py);
+# and one shape check: every chapter written to CLAUDE.md's shape keeps it, and every chapter of a
+# guide the owner has not accepted is draft: true (scripts/research/check_chapter_shape.py --all).
 # Since Wave 1 (2026-12-07) no baseline is used: any hit fails.
 
 on:
@@ -41,6 +43,11 @@ jobs:
         run: python3 -m unittest discover -s scripts/research -v
       - name: Chapter citations are in the evidence ledger
         run: python3 scripts/research/check_chapter_sources.py
+      # --all finds every guide folder under src/content, so a new guide is checked without an
+      # edit here. It skips the June evaluation chapters, which predate the shape (inline
+      # anchors), and requires draft: true in every guide not in ACCEPTED (CLAUDE.md rule 10).
+      - name: Chapter shape (front matter, LOS anchors, section order, quiz data, drafts)
+        run: python3 scripts/research/check_chapter_shape.py --all
       - name: Demo data matches its generator (islands import the committed JSON)
         run: python3 scripts/build_demo_data.py && git diff --exit-code src/data
       - uses: actions/setup-node@v6

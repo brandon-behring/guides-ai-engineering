@@ -1,0 +1,69 @@
+[
+ {
+  "id": "L01",
+  "page": "interview-loops/agentic-coding-round",
+  "quote": "The Pragmatic Engineer reported, in a newsletter interview published 2026-11-25, that on the team of one engineer at Anthropic the coding interview was phased out after strong candidates kept failing it, and that the team, without a set replacement, is experimenting with interviews conducted together with coding agents. The report describes one team. Anthropic's published candidate AI guidance (last updated 2025-07-10) says live interviews are done without AI assistance unless Anthropic indicates otherwise.",
+  "other_answers": [],
+  "note": ""
+ },
+ {
+  "id": "L02",
+  "page": "interview-loops/agentic-coding-round",
+  "quote": "Tekedia reported in May 2026, citing an internal document reviewed by Business Insider, that Google was piloting an approved AI assistant in the code-comprehension round for junior to mid-level engineering candidates, initially with select US teams; in October 2026 it reported that Google says the changes remain part of a pilot programme. Google's own careers page on its hiring process (undated; read 2026-12-07) says \"AI tools are not permitted to be used during your interviews.\"",
+  "other_answers": [],
+  "note": ""
+ },
+ {
+  "id": "L04",
+  "page": "interview-loops/rules-of-the-round",
+  "quote": "Nothing in writing does not mean anything goes. Treat it as a question, and ask it.",
+  "other_answers": [
+   "No one to ask. In a timed assessment with no interviewer, the platform's instructions page is the rule. If it is silent, follow the stricter reading, and tell the recruiter in writing what you assumed, before the deadline if you can."
+  ],
+  "note": "Second passage is for a timed assessment with no interviewer to ask."
+ },
+ {
+  "id": "L05",
+  "page": "interview-loops/take-home-and-defense",
+  "quote": "Where a defense round follows, each of these is something you can be asked about, and some rounds also score the artifacts themselves: the README, the documentation, the quality of the code and, time permitting, its tests.",
+  "other_answers": [
+   "The take-home becomes the agenda for that conversation."
+  ],
+  "note": "Page says some rounds also score artifacts, beyond using it as the agenda."
+ },
+ {
+  "id": "L06",
+  "page": "interview-loops/take-home-and-defense",
+  "quote": "Several companies that allow AI on a take-home say, in different words, that you will have to speak to the work afterwards: expect to be asked why it is built this way, what you checked and what you would change.",
+  "other_answers": [],
+  "note": ""
+ },
+ {
+  "id": "L07",
+  "page": "interview-loops/eval-design-round",
+  "quote": "First measure the two labellers against each other on the same items. That number is the reference to read the judge's against, not a ceiling on it: it says how settled the labels are.",
+  "other_answers": [],
+  "note": "Demo explanation says the same: \"Agreement between people is the reference to read the judge's agreement against, not a ceiling on it\"."
+ },
+ {
+  "id": "L03",
+  "page": "interview-loops/ai-conducted-interviews",
+  "quote": "In Greenhouse's 2026 Future of Hiring Employer Report (568 US hiring managers and recruiters, of 1,347 in five countries), 52% of US employers say they already use AI interviews. In its 2026 Candidate AI Interview Report (released 2026-05-01; 1,200 US job seekers, of 2,950), 63% of US job seekers say they have already experienced one.",
+  "other_answers": [],
+  "note": ""
+ },
+ {
+  "id": "L08",
+  "page": "interview-loops/ai-conducted-interviews",
+  "quote": "These texts do not share one rule, so do not carry the strongest of them in your head as \"the law\". They differ on exactly the questions above: whether you must be told before the tool is used, and told what it assesses;",
+  "other_answers": [],
+  "note": "Quote ends mid-sentence at the semicolon; sentence continues with other questions on which the laws differ."
+ },
+ {
+  "id": "L09",
+  "page": "interview-loops/fde-decomposition-and-customer-sim",
+  "quote": "The titles vary (forward-deployed engineer, applied AI engineer, agent engineer), and so does the mix of advising and building. The combination this chapter practises (discovery with a customer, scoping under trade-offs, and evaluation as the evidence that the work landed) is this guide's synthesis from postings like these, not a description any one of them gives of a round.",
+  "other_answers": [],
+  "note": ""
+ }
+]

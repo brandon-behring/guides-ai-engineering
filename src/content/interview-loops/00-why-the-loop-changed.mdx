@@ -1,0 +1,318 @@
+---
+title: "Why the loop changed: the AI rule is set round by round"
+slug: why-the-loop-changed
+part: 5
+chapter: 0
+description: "You prepared for one kind of round, all unaided or all with an assistant, and the loop had both. A loop is a set of rounds, and each round has its own AI rule because each measures something different: unaided reasoning, steering and verifying an assistant, design judgment, or how you account for your own work. This chapter explains why the rule belongs to the round, what stays the same in how a round is graded and which kinds of evidence it can be read from, and maps the rest of the guide by round."
+freshness: literature-survey
+volatility: feature-surface
+last_verified: 2026-12-07
+tags: [orientation, interview-loops, ai-policy, round-design]
+sources:
+  - { tier: T1, url: "https://www.sonarsource.com/legal/ai-use-guidelines-for-interviewing/", label: "Sonar — AI use guidelines for interviewing (undated; accessed 2026-12-07)" }
+  - { tier: T2, url: "https://coderpad.io/survey-reports/coderpad-state-of-tech-hiring-2026/", label: "CoderPad — State of Tech Hiring 2026 (undated; accessed 2026-12-07)" }
+  - { tier: T1, url: "https://elicit.com/blog/engineering-interviews-in-the-era-of-agents", label: "Elicit — Engineering interviews in the era of agents (2026-03-30)" }
+  - { tier: T1, url: "https://www.codility.com/candidates/", label: "Codility — Taking a Codility assessment: what to expect (accessed 2026-12-07)" }
+draft: true
+mode: explanation
+target: transfer
+ordering: problem-first
+commitment: long-lived
+paradigms: [default]
+research_debt_addressed: |
+  A candidate who learns a company's AI policy once and applies it to the whole loop prepares for
+  one rule. Several of the published rules this guide collects are set stage by stage: the same
+  loop can forbid an assistant in one round and expect it in the next, so one rule leaves the
+  candidate underprepared for the rounds whose rule differs. This chapter makes the round the unit
+  of preparation, explains why loops mix rounds (each protects a different measurement), separates
+  the four skills graded, which stay the same, from the kinds of evidence they are read from
+  (transcripts, defense rounds and AI interviewers among them), and maps the guide by round.
+task_classes: [orientation, interview-strategy]
+provenance:
+  ai_tools: ["Claude Opus 5.5 (Anthropic)"]
+  audit_history:
+    - { date: 2026-12-07, type: authored, file: src/content/interview-loops/00-why-the-loop-changed.mdx }
+    - { date: 2026-12-07, type: revised, file: src/content/interview-loops/00-why-the-loop-changed.mdx, note: "Wave 2 review fixes" }
+    - { date: 2026-12-07, type: revised, file: src/content/interview-loops/00-why-the-loop-changed.mdx, note: "Wave 2 adversarial review fixes" }
+  citation_backstop: manual
+los:
+  - id: LOOP-0.1
+    bloom: explain
+    statement: "Explain why the round, not the company, is the unit of AI policy, and predict what goes wrong when a candidate prepares for one rule across a loop that mixes rounds."
+    anchor: rules-per-round
+    threshold: true
+  - id: LOOP-0.2
+    bloom: analyze
+    statement: "Given a round's format and rule, identify what it measures (unaided reasoning, steering and verifying an assistant, design judgment, or judgment about your own work) and explain how the rule protects that measurement."
+    anchor: what-each-round-measures
+    threshold: true
+  - id: LOOP-0.3
+    bloom: explain
+    statement: "Explain how the four graded skills, which stay the same in every round, are read from the kinds of evidence a loop can collect beyond a live answer (the transcript, the defense round, the AI interviewer), and place each round in this guide's map."
+    anchor: what-stayed
+    threshold: true
+---
+
+import YouWillLearn from '@brandon_m_behring/book-scaffold-astro/components/YouWillLearn.astro';
+import Pitfall from '@brandon_m_behring/book-scaffold-astro/components/Pitfall.astro';
+import Practice from '@brandon_m_behring/book-scaffold-astro/components/Practice.astro';
+import ScenarioQuiz from '../../components/ScenarioQuiz.tsx';
+import DatedCallout from '../../components/DatedCallout.astro';
+import measuresData from '../../data/loops_why_the_loop_changed_demo.json';
+
+# Why the loop changed: the AI rule is set round by round
+
+<YouWillLearn prerequisites="None. This chapter opens the guide. The Working with AI guide's working loop (clarify, preregister, prompt, read, verify, communicate) helps in later chapters but is not needed here.">
+- Why the **round**, not the company, is the unit of AI policy, and what goes wrong when you prepare for one rule.
+- **Why loops mix rounds**: each round measures something different, and its AI rule protects what it measures.
+- **What stays, and what it is read from**: the four graded skills are the same in every round; the transcript, the defense round and the AI interviewer are three kinds of evidence with chapters of their own. And a map of this guide by round.
+</YouWillLearn>
+
+## Six weeks of practice, one loop
+
+You prepared seriously. For six weeks you worked every practice problem with a coding agent beside
+you. You scoped each task in your first message, read every diff before accepting it, wrote the
+test first and made the agent pass it. By the end you could steer it through a multi-file change
+faster than you had ever typed one.
+
+The loop arrives as four rounds. The first is a 45-minute screen in a shared editor, and its
+instructions say no assistants. The second is a two-hour build in a repository, and its
+instructions say to use the agent the environment provides. The third is a design conversation at
+a whiteboard. The fourth is a conversation with a manager about how you work.
+
+A second candidate prepared the other way: six weeks of unaided problems, timed, written by hand
+first. Same loop.
+
+Predict, before reading on: **which round goes wrong for each candidate, and why?** Not which round
+is hardest. Which round asks for evidence that the candidate never practised producing?
+
+<Pitfall title="One rule for the whole loop">
+Preparing for "the company's AI policy" assumes the company has one. Inside a single loop, one
+round can forbid an assistant, the next can expect you to use one, and a third never raises the
+question. The first candidate meets a screen that asks for code written unaided, which they have
+not done in weeks. The second meets a build round where typing everything by hand uses up the time and leaves
+the interviewer nothing to watch them steer or check. Both prepared hard. Each prepared for one
+round's rule, and the loop had several.
+</Pitfall>
+
+## The unit of AI policy is the round
+{/* anchor: rules-per-round */}
+
+Two words, used the same way through this guide. A **loop** is the whole set of interviews for one
+application, from the first screen to the last round. A **round** is one interview in it, with its
+own format, its own interviewer and its own rules.
+
+"Does this company allow AI?" has no single answer, because a company does not interview you; a
+round does. Each round is designed for a purpose, and its AI rule is one of the design decisions,
+like its time limit or its editor. A company that changes its process can change one round and
+leave the others alone, so the rules inside one loop can differ, and a rule you learned in round
+two does not settle the rule for round three.
+
+<DatedCallout asOf="2026-12-07" accessed source="Sonar, AI use guidelines for interviewing" href="https://www.sonarsource.com/legal/ai-use-guidelines-for-interviewing/">
+Sonar's guidelines set a rule for each stage of its loop. AI is prohibited in the pre-screen coding
+tests. In the recruiter interview it may be used to prepare, but not for real-time voice assistance
+or scripted responses during the call. It is not allowed in the hiring-manager interview, which
+includes technical and coding questions. It is encouraged in the technical interview, where Sonar
+says it looks at how the candidate validates and controls the AI's output. It is not allowed in the
+cross-functional and final interviews.
+</DatedCallout>
+
+A rule can change more than once inside a single loop, and an assessment can even set it task by
+task, so you prepare per round and read each task's rule: for each round in your loop you need its
+rule before you can know what to practise. The rules come in a handful of kinds (AI-free, the
+provided tool only, any tool, allowed with disclosure, and no written rule), alone or combined, and
+finding out which apply, in writing and before the day, is
+[Chapter 2](/ai-engineering/chapters/interview-loops/rules-of-the-round/)'s subject.
+
+Across employers there is no single answer either.
+
+<DatedCallout asOf="2026-12-07" accessed source="CoderPad, State of Tech Hiring 2026" href="https://coderpad.io/survey-reports/coderpad-state-of-tech-hiring-2026/" reminder="source">
+CoderPad's State of Tech Hiring 2026 survey (about 650 participants worldwide in all, developers
+and recruiters; the page does not say how many of each) asked its recruiters and hiring leaders
+whether AI is allowed during their interviews and assessments. Of them, 34% said they ban it
+entirely; 46% allow it, 29% with constraints and 17% broadly; 20% decide case by case.
+</DatedCallout>
+
+A survey of hiring teams records one answer per respondent, about their own interviews. The answer
+you need is one per round, and no survey can give it to you.
+
+## Why loops mix rounds
+{/* anchor: what-each-round-measures */}
+
+Each round is an instrument built to collect one kind of evidence. Four kinds recur through this
+guide:
+
+- **Unaided reasoning.** Can you write and check a small piece of code yourself, at speed, and say
+  why it is right? An assistant in the room would answer the question for you, so a round built to
+  measure this forbids one ([Chapter 4](/ai-engineering/chapters/interview-loops/the-ai-free-round/)).
+- **Steering and verifying an assistant.** Can you scope a task for an assistant or agent, read
+  what it produced, catch what it got wrong and own the result? Without the assistant there is
+  nothing to observe, so a round built to measure this requires one
+  ([Chapter 3](/ai-engineering/chapters/interview-loops/agentic-coding-round/)).
+- **Design judgment.** Can you take a vague need to a system whose scope, failure modes, cost and
+  evaluation are named? The evidence is your reasoning, spoken and drawn
+  ([Chapters 7](/ai-engineering/chapters/interview-loops/llm-system-design-round/),
+  [8](/ai-engineering/chapters/interview-loops/eval-design-round/) and
+  [10](/ai-engineering/chapters/interview-loops/fde-decomposition-and-customer-sim/);
+  [Chapter 9](/ai-engineering/chapters/interview-loops/debug-the-llm-app-round/) turns the same
+  judgment on a system that misbehaves).
+- **Judgment about your own work.** Can you explain what you built, why, what went wrong and what
+  you would change, and can someone work with you? Only you can give that account
+  ([Chapter 11](/ai-engineering/chapters/interview-loops/deep-dive-and-behavioral/)).
+
+Now look at it from the side of the company designing the loop. An assistant makes some evidence
+richer and other evidence unreadable. In a round that measures unaided reasoning, code that came
+through an assistant says nothing about you. In a round that measures steering, the assistant is
+the subject. One task cannot measure both cleanly, so a loop that wants both gives each its own
+round, or its own task inside a round, with the rule its measurement needs. **The rule follows
+the measurement.**
+
+That gives you a way to predict a rule before you are told it: work out what the round is for. A
+prediction is a hypothesis to confirm, not a rule to act on, and Chapter 2 is about confirming it.
+
+<DatedCallout asOf="2026-03-30" source="Elicit blog" href="https://elicit.com/blog/engineering-interviews-in-the-era-of-agents">
+In a March 2026 post, Elicit says it explicitly asks candidates not to use AI in some interviews:
+values and culture (a human conversation about motivation and communication), product sense, system
+design (based on past experience, so "not really a fit for AI help") and, for some of its roles,
+basic coding tasks early in the process that check baseline language fluency. The interviews where
+it wants AI tend to be its deeper technical sessions. The post's author expects the values and
+culture conversation to stay AI-free the longest.
+</DatedCallout>
+
+In short, the rule protects the measurement. Where the evidence is your own unaided work, an
+assistant is banned; where the evidence is what you do with an assistant, it is required; where
+the evidence is your account of your own work, an assistant adds nothing to the measurement, and
+the rule may forbid it anyway.
+
+## What stays, and what it is read from
+{/* anchor: what-stayed */}
+
+What does not change is how this series grades a round. It scores every round on four dimensions:
+Technical Correctness, Trade-off Awareness, Evaluation Rigor and Communication. They are the
+series' own synthesis, not any employer's published rubric
+([Working with AI, Chapter 1](/ai-engineering/chapters/working-with-ai/what-interviewers-test/)).
+A round that lets you drive an agent still asks whether the code is right, whether you chose on
+purpose, whether you checked, and whether anyone could follow you.
+
+What differs from round to round is the evidence those four are read from. Beyond a live answer,
+three kinds of evidence get chapters of their own in this guide.
+
+- **The transcript.** In an AI-allowed round, your session with the assistant is evidence in
+  itself: your prompts, its replies, and what you accepted, changed or rejected. The interviewer may
+  watch the session live, or a platform may save the prompts and replies for review; what you did
+  with each reply shows in your code, in a replay where the platform keeps one, and in how you
+  explain it ([Chapter 3](/ai-engineering/chapters/interview-loops/agentic-coding-round/)). Expect
+  a person to judge what the session shows, and write each prompt as if they will read it. No
+  company page in this guide's evidence says it scores the prompt log on its own.
+- **The defense round.** A build you made with AI, followed by a round where you explain it, change
+  it and answer for its choices. The build is the artifact; the defense is the evidence that you own
+  it ([Chapter 5](/ai-engineering/chapters/interview-loops/take-home-and-defense/)).
+- **The AI interviewer.** A round in which an AI system asks the questions or scores the answers.
+  It is a format, not a rule: your own AI use can still be forbidden in it
+  ([Chapter 6](/ai-engineering/chapters/interview-loops/ai-conducted-interviews/)).
+
+<DatedCallout asOf="2026-12-07" accessed source="Codility, page for candidates" href="https://www.codility.com/candidates/" reminder="source">
+Codility's page for candidates says an assessment's intro page explains the rules, including
+whether the candidate can use AI, before the timer starts; that some tasks allow its AI Assistant
+and some do not; that when AI is allowed every prompt and response is saved for the hiring team to
+review; and that the hiring team makes the hiring decision.
+</DatedCallout>
+
+Practise predicting what a round measures. Each scenario is an authored round, not any company's
+real question: **decide what it measures before you reveal the answer.**
+
+<ScenarioQuiz client:visible data={measuresData} />
+
+### A map of this guide, by round
+
+Chapters 1 and 2 come before any round: which rounds your role's loop weights
+([Chapter 1](/ai-engineering/chapters/interview-loops/loop-map-by-role/)), and how to find out each
+round's rule ([Chapter 2](/ai-engineering/chapters/interview-loops/rules-of-the-round/)). The rest
+take one round, or a pair of linked rounds, each; Chapter 12 puts them together.
+
+| Round | What it measures | Chapter |
+|---|---|---|
+| Agentic coding round | Steering and verifying an assistant or agent over a repository | [3](/ai-engineering/chapters/interview-loops/agentic-coding-round/) |
+| AI-free round | Unaided coding, code reading and reasoning | [4](/ai-engineering/chapters/interview-loops/the-ai-free-round/) |
+| Take-home and defense | Owning work you built with AI: explaining, changing and reviewing it | [5](/ai-engineering/chapters/interview-loops/take-home-and-defense/) |
+| AI-conducted interview | Whatever its questions target; a format, not a rule | [6](/ai-engineering/chapters/interview-loops/ai-conducted-interviews/) |
+| LLM system design | Design judgment, with evals, cost and failure as first-class | [7](/ai-engineering/chapters/interview-loops/llm-system-design-round/) |
+| Eval design | What to measure, how, and how far to trust the measure; it may come inside a design or debugging round rather than as a round of its own | [8](/ai-engineering/chapters/interview-loops/eval-design-round/) |
+| Debugging an LLM app | Diagnosis from evidence when the system misbehaves | [9](/ai-engineering/chapters/interview-loops/debug-the-llm-app-round/) |
+| Decomposition case and customer simulation | Turning a customer's problem into a plan, out loud, with the customer | [10](/ai-engineering/chapters/interview-loops/fde-decomposition-and-customer-sim/) |
+| Deep dive and behavioral | Judgment about your own work, values, and concise two-way delivery | [11](/ai-engineering/chapters/interview-loops/deep-dive-and-behavioral/) |
+| A full mock loop | Four or five of these rounds back to back, AI-allowed and AI-free mixed, scored on the rubric | [12](/ai-engineering/chapters/interview-loops/mock-loop-capstone/) |
+
+<Practice id="predict-a-loops-rules" difficulty={2}>
+A recruiter sends a schedule with no AI rules stated, apart from one line on the take-home: (1) a
+30-minute recruiter call; (2) a 60-minute live coding screen in "a standard editor"; (3) a
+take-home, "use whatever you would use at work"; (4) a 60-minute review of the take-home with an
+engineer; (5) a 45-minute system design conversation; (6) 45 minutes with the hiring manager.
+For each round, write what it measures, the rule you would predict, and the one question you would
+send to confirm it.
+
+<details>
+<summary>One defensible answer</summary>
+
+- **Recruiter call.** Measures fit and logistics. Predicted rule: no assistant during the call;
+  it adds nothing to a conversation about you, and some companies forbid it in writing. Question:
+  before the call, one line asking whether any AI use is allowed during it; on the call, ask for
+  the rules of rounds 2 to 6 in writing.
+- **Live coding screen.** Measures unaided reasoning; it is short, live and early, which is the
+  shape of a gate. Predicted rule: AI-free. Question: "Is any assistant allowed in the screen,
+  including one built into the editor, and is language documentation allowed?"
+- **Take-home.** Measures what you can build with your normal tools. Stated, not predicted:
+  "use whatever you would use at work", which reads as any tool. Question: "Does that include AI
+  assistants, and should I say how I used them: in the README, or in the review?"
+- **Take-home review.** Measures whether you own what you submitted. Predicted rule: you explain and
+  change your own work, probably without an assistant. Question: "In the review, will I change the
+  code live, and may I use an assistant while I do?"
+- **System design.** Measures design judgment. Predicted rule: AI-free, or not raised. Question:
+  "Whiteboard or shared document, and is AI use forbidden, allowed or expected?"
+- **Hiring manager.** Measures judgment about your own work and how you communicate it. Predicted
+  rule: no AI, and the round may still include technical questions. Question: confirm both in one
+  line of the same message. Then prepare your deep-dive project and a few stories
+  ([Chapter 11](/ai-engineering/chapters/interview-loops/deep-dive-and-behavioral/)).
+
+Every "predicted" above is a hypothesis. The written answers replace them, and where they differ
+the written answer wins.
+</details>
+</Practice>
+
+## How this is graded
+
+- **Technical Correctness** — you name what each round measures correctly, and you do not mistake
+  a format (an AI interviewer) for a rule about your own AI use.
+- **Trade-off Awareness** — this chapter's weighted dimension: what an assistant's presence buys a
+  round and what it costs it. You can say why a round bans or requires an assistant, in terms of the
+  evidence it collects, and you split your preparation across the loop's rounds instead of spending
+  it on the format you like best.
+- **Evaluation Rigor** — you treat a predicted rule as a hypothesis to confirm in writing, not as a
+  fact, and you know what would change your preparation if it turned out wrong.
+- **Communication** — you can say at the start of a round what you understand it to test and what
+  you understand its rule to be, so the interviewer can correct you before it costs you.
+
+### Industry variation
+
+- **Startups** — fewer rounds, so one round may carry several measurements, and its rule decides a
+  large share of the outcome. Find out that round's rule first.
+- **Enterprise and regulated** — rules may be published per stage on a candidate page, written as
+  policy with stated consequences. Read the page as you would a contract, and keep a copy as of the
+  day you applied.
+- **Big tech** — a new round format may run as a pilot for some teams while others keep the
+  established one, so two candidates for the same company can meet different rules. Ask about your
+  team's loop, not the company's.
+- **Frontier labs** — a team can run a round differently from the company's published default, and
+  one team's practice is not company policy. The written rule for your round is what counts.
+
+## Stretch: which rounds will your loop hold?
+
+You now treat a loop as a set of rounds, each with its own measurement and its own rule. This
+chapter did not say which rounds your loop will hold. That depends on the role: an engineer
+embedded with customers and an engineer who builds training infrastructure can apply to the same
+company and meet different loops. Before the next chapter, take one posting you would apply to and
+write the rounds you expect from it, with one line each on why. Then notice how much of your list
+came from the posting's wording and how much from habit.
+
+Next: **Chapter 1, the loop map by role**, which reads a posting for the rounds its loop will weight
+and spends your preparation hours by each round's weight and your gap in it.

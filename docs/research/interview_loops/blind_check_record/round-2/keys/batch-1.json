@@ -1,0 +1,26 @@
+{
+ "T01": {
+  "entry": "L07",
+  "kind": "old"
+ },
+ "T02": {
+  "entry": "L06",
+  "kind": "old"
+ },
+ "T03": {
+  "entry": "L07",
+  "kind": "new"
+ },
+ "T04": {
+  "entry": "L09",
+  "kind": "old"
+ },
+ "T05": {
+  "entry": "L06",
+  "kind": "new"
+ },
+ "T06": {
+  "entry": "L09",
+  "kind": "new"
+ }
+}

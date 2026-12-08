@@ -63,7 +63,9 @@ never-reintroduce list; they do not read each other's drafts. The plan of record
    check #9), `ScenarioQuiz` for authored demos, computed demos from companion code, no fabricated
    model output anywhere, and the four-dimension rubric.
 10. **Nothing unaccepted is public.** A new chapter carries `draft: true` until its guide passes the
-    acceptance gate; the scaffold builds no page for a draft. Only the owner flips `draft` to `false`.
+    acceptance gate; the scaffold builds no page for a draft. Only the owner flips `draft` to `false`,
+    and adds the guide to `ACCEPTED` in `scripts/research/check_chapter_shape.py` in the same pull
+    request: CI fails any non-draft chapter of a guide not listed there.
 
 ## Never reintroduce
 
@@ -158,10 +160,11 @@ process is unchanged.
 - **Fails the build:** a malformed or impossible date, a date later than the build, a blank source,
   or a non-https link.
 - **Prints:** the date, the source, and the closing line `reminder` chooses.
-- **Names.** Company and model names are allowed inside it and nowhere else in chapter prose,
-  chapter titles, descriptions, learning objectives or demo JSON. `scripts/check_dated_names.py`
-  enforces the names listed in `scripts/freshness/dated_names.tsv`; add a name there when a chapter
-  starts naming it.
+- **Names.** Company, product and model names, and the names of statutes on AI in hiring (whose
+  duties and dates change), are allowed inside it and nowhere else in chapter prose, chapter
+  titles, descriptions, learning objectives or demo JSON. `scripts/check_dated_names.py` enforces
+  the names listed in `scripts/freshness/dated_names.tsv` (kinds `company`, `product`, `model`,
+  `law`); add a name there when a chapter starts naming it.
   - Not checked: the frontmatter keys `sources` and `provenance`, `import` lines, and URLs.
   - A durable use, such as a paper title ("DeepSeek-V2 introduced MLA"), carries
     `{/* names-ok: <reason> */}` on the same line. The reason is required.
@@ -176,7 +179,10 @@ process is unchanged.
   - Write the correct answer first; `ScenarioQuiz` shows the candidates in a seeded order per
     item, so position gives nothing away.
   - Keep the correct answer about as long as the others. Its justification goes in
-    `explanation`, or length becomes the cue.
+    `explanation`, or length becomes the cue. Across a quiz, the correct answer is the longest
+    candidate about as often as chance gives (one item in four, with four candidates);
+    `check_chapter_shape.py` fails a quiz where that many or more would happen by chance less than
+    one time in twenty.
   - No candidate carries its own verdict ("— irrelevant", "— a testable spec"). A candidate
     may give its own reasoning, true or mistaken; the verdict belongs to the explanation.
   - A computed demo's `note` says what is computed, what is authored and what is assumed, and
@@ -191,14 +197,18 @@ python3 scripts/build_demo_data.py               # regenerate computed demo JSON
 python3 -m unittest discover -s scripts/freshness -v   # tests of both lints
 python3 scripts/freshness/known_false.py         # a statement already found false
 python3 scripts/check_dated_names.py             # a dated name outside <DatedCallout>
-python3 -m unittest discover -s scripts/research -v   # evidence-ledger tools
-python3 scripts/research/check_chapter_sources.py     # every cited URL is in the ledger
+python3 -m unittest discover -s scripts/research -v   # evidence-ledger and shape tools
+python3 scripts/research/check_chapter_sources.py     # every cited URL is in its guide's ledger
+python3 scripts/research/check_chapter_shape.py src/content/<guide>/NN-x.mdx --require-draft
+python3 scripts/research/check_chapter_shape.py --all # every shaped chapter; unaccepted = drafts
 ```
 
-CI (`.github/workflows/fact-lint.yml`) runs both lints, the ledger-tool tests and the citation
-check on every pull request, with no baseline: since Wave 1 corrected the June chapters, any hit
-fails. When you add a known-false row or a name row, run the two lints over the whole repository
-first: a new row can match old text in a guide you are not editing.
+CI (`.github/workflows/fact-lint.yml`) runs both lints, the ledger-tool tests, the citation check
+and the shape check (`--all`) on every pull request, with no baseline: since Wave 1 corrected the
+June chapters, any hit fails. When you add a known-false row or a name row, run the two lints over
+the whole repository first: a new row can match old text in a guide you are not editing. A new
+guide needs its dossier in `GUIDE_DOSSIERS` (`check_chapter_sources.py`) before its citations can
+pass.
 
 ## Branches, commits, pull requests
 

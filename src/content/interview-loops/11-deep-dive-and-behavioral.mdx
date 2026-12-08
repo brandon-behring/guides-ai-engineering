@@ -1,0 +1,384 @@
+---
+title: "The deep dive and the behavioral round: headline first, depth on request"
+slug: deep-dive-and-behavioral
+part: 5
+chapter: 11
+description: "The rounds about you: the project deep dive, where an interviewer probes one decision you made; the conversation about a discipline you know; and the behavioral and values rounds, where your stories stand in as evidence of how you work. How to deliver in two-way units (the headline first, depth when asked), how to build a deep dive around the decision, the alternatives and the evidence, how to give a specific, honest account of how you use AI, and what to ask the interviewer."
+freshness: literature-survey
+volatility: feature-surface
+last_verified: 2026-12-07
+tags: [interview-loops, project-deep-dive, behavioral-interview, values-round, communication]
+sources:
+  - { tier: T1, url: "https://www.databricks.com/sites/default/files/2025-04/engineering-careers-site-interview-prep-april-2025-002.pdf", label: "Databricks — Engineering interview prep guide, PDF (filed April 2025)" }
+  - { tier: T1, url: "https://interviewresources.perplexity.ai/core-expertise/", label: "Perplexity — Core Expertise Interview: Candidate Guide (accessed 2026-12-07)" }
+  - { tier: T2, url: "https://review.firstround.com/so-you-want-to-hire-a-forward-deployed-engineer/", label: "First Round Review — So you want to hire a forward deployed engineer (2026-02-24)" }
+  - { tier: T1, url: "https://www.databricks.com/company/careers/interview-prep", label: "Databricks — Interview prep (accessed 2026-12-07)" }
+  - { tier: T1, url: "https://www.cerebras.ai/blog/hiring-engineers-for-an-ai-native-world", label: "Cerebras — Hiring engineers for an AI-native world (2026-07-09)" }
+draft: true
+mode: tutorial
+target: transfer
+ordering: problem-first
+commitment: long-lived
+paradigms: [default]
+research_debt_addressed: |
+  Candidates who prepare hard for coding and design rounds often lose the rounds about themselves,
+  and lose them the same way: a chronological story that spends the time on background, so the
+  interviewer never reaches the decision they came to probe; or a behavioral answer with no stakes
+  and no cost. At least one employer describes its behavioral interviews, with system design, as
+  where it still examines leadership, collaboration and ownership. This chapter treats delivery as
+  a two-way protocol (headline, then depth on request), builds the deep dive around one decision
+  and its evidence, adds the conversation about a discipline rather than a project, and prepares a
+  question you may be asked in any of these rounds: how, honestly, do you use AI?
+task_classes: [interview-craft, project-deep-dive, behavioral-interview, values-interview]
+provenance:
+  ai_tools: ["Claude Opus 5.5 (Anthropic)"]
+  audit_history:
+    - { date: 2026-12-07, type: authored, file: src/content/interview-loops/11-deep-dive-and-behavioral.mdx }
+    - { date: 2026-12-07, type: revised, file: src/content/interview-loops/11-deep-dive-and-behavioral.mdx, note: "Wave 2 review fixes" }
+    - { date: 2026-12-07, type: revised, file: src/content/interview-loops/11-deep-dive-and-behavioral.mdx, note: "Wave 2 adversarial review fixes" }
+  citation_backstop: manual
+los:
+  - { id: LOOP-11.1, bloom: design, statement: "Deliver an answer in two-way units: a headline of a sentence or two that states the problem, your decision and the result, then depth at the level the interviewer asks for, with checkpoints that let them steer.", anchor: two-way-delivery, threshold: true }
+  - { id: LOOP-11.2, bloom: design, statement: "Build a project deep dive around one decision: the problem and its stakes, the alternatives you rejected, the evidence that decided, the result, what you would change, and your part as distinct from the team's, prepared at three depths; and, for a conversation about a discipline rather than a project, choose the discipline you command and answer it at the same three depths.", anchor: project-deep-dive, threshold: true }
+  - { id: LOOP-11.3, bloom: design, statement: "Tell behavioral and values stories that carry real stakes and a cost, connect your motivation to the specific work and ask questions that show you have thought about the role, and give a specific, honest account of how you use AI: what you hand off, how you check it, a time it was wrong, where you do not use it, and how you follow a round's or a team's rules about it.", anchor: values-rounds, threshold: true }
+---
+
+import YouWillLearn from '@brandon_m_behring/book-scaffold-astro/components/YouWillLearn.astro';
+import Pitfall from '@brandon_m_behring/book-scaffold-astro/components/Pitfall.astro';
+import Practice from '@brandon_m_behring/book-scaffold-astro/components/Practice.astro';
+import ScenarioQuiz from '../../components/ScenarioQuiz.tsx';
+import DatedCallout from '../../components/DatedCallout.astro';
+import quizData from '../../data/loops_deep_dive_and_behavioral_demo.json';
+
+# The deep dive and the behavioral round: headline first, depth on request
+
+<YouWillLearn prerequisites="Chapter 10 helps: its stretch asks you to tell a delivered project as a decision. Working with AI Chapter 7 is the same habit applied while you delegate to an assistant.">
+- How to deliver in **two-way units**: the headline first, then depth at the level the interviewer asks for.
+- How to build a **project deep dive** around one decision: the alternatives, the evidence, what you would change, and your part as distinct from the team's; and how to choose and answer a **discipline** at three depths.
+- How to tell **behavioral and values** stories that carry stakes, ask questions of your own, and give an honest, specific account of how you use AI.
+</YouWillLearn>
+
+## Fifteen minutes of background
+
+You prepared your best project, and the interviewer asks for it: "Walk me through something you're
+proud of." So you start at the beginning. The company. The team, and why it was formed. The legacy
+system, and why it existed. The reasons the migration was hard. The plan, in phases, and the first
+phase.
+
+At minute fifteen the interviewer cuts in. "We have ten minutes left. Why did you dual-write instead
+of doing a cutover?" You start on the answer, but the context you need is the background you have
+just finished giving, so you summarize it again. At minute twenty-two they ask what you would do
+differently. You have time for one sentence.
+
+You told the whole story, accurately, and the interviewer reached the decision they came to probe
+with ten minutes left, and only because they cut you off.
+
+Predict, before reading on: **what does the interviewer's write-up say about how you make
+decisions, and how much evidence did they have to write it from?**
+
+<Pitfall title="Background is context, not evidence">
+The chronological story feels natural because it is how the project happened to you. It is the
+wrong order for a listener with a fixed amount of time and a question of their own. The interviewer
+can score only what they reached, and every minute of background is a minute not spent on the
+decision, the alternatives or the evidence. Context earns its place when the interviewer needs it to
+follow a decision, and not before.
+</Pitfall>
+
+## Two-way delivery
+{/* anchor: two-way-delivery */}
+
+The fix is a unit of delivery, not a shorter story. A **headline** of one or two sentences says what
+the problem was, what you decided and what happened. Then you stop, and offer depth.
+
+Here is a headline for the opener's project. It is an illustration written for this chapter, with
+invented numbers:
+
+> "We moved the order database to a new store without downtime. The decision I'd want to talk about
+> is dual-writing for three weeks instead of a weekend cutover. It cost us a reconciliation job, and
+> it caught two data bugs before customers saw them. I can go into why not a cutover, how we proved
+> the two stores matched, or what broke in week two. Which is most useful?"
+
+Thirty seconds, and the interviewer already has the problem, the decision, a cost, a result and a
+menu. From there:
+
+- **Answer at the depth asked.** If they pick "how we proved they matched", give that, in a unit of a
+  minute or so, and check in again. Each unit is a headline of its own, then detail.
+- **Treat an interruption as steering.** An interviewer who cuts in is telling you what they want to
+  score. Follow them; do not finish your paragraph first.
+- **Treat silence as a request for a menu.** If they say nothing after your headline, offer two or
+  three directions and ask, or choose the decision yourself and say that you are choosing it.
+- **Hold context back until it is needed.** Give background in one sentence, at the moment a decision
+  needs it to make sense ("this was the orders table, so a lost row meant a lost order").
+
+The extreme case is a one-way AI-conducted round, where nobody steers at all and the first answer has
+to carry what a follow-up would have asked;
+[Chapter 6](/ai-engineering/chapters/interview-loops/ai-conducted-interviews/) adapts the habit to
+it. The same habit, applied while you work with an assistant, is
+[Working with AI Chapter 7](/ai-engineering/chapters/working-with-ai/communication-while-you-delegate/).
+
+## The project deep dive
+{/* anchor: project-deep-dive */}
+
+A deep dive is a conversation about something you built, in which the interviewer probes how you
+decided. Some loops run it as its own round; others fold it into a hiring-manager or depth round.
+
+<DatedCallout asOf="2026-12-07" accessed source="Databricks, engineering interview prep guide (PDF)" href="https://www.databricks.com/sites/default/files/2025-04/engineering-careers-site-interview-prep-april-2025-002.pdf">
+Databricks's engineering interview-prep guide (a PDF filed April 2025, back-end software engineering
+section) describes the Domain Deep Dive as a conversational technical interview about architectural
+and scaling challenges the candidate has solved, examining problem-solving approach, technical
+decision-making and domain expertise. It describes the Cross-Functional/Hiring Manager round as a
+behavioral interview with an engineering leader, possibly the direct manager, covering significant
+projects and how they aligned with company objectives; it is not a technical assessment, but
+candidates should explain their projects with technical depth and avoid company-specific terminology.
+</DatedCallout>
+
+**Choose the project for its decision, not its size.** The best project for a deep dive has one
+decision with real alternatives, evidence you can cite, details you still remember, and a clear line
+between your work and the team's. A large, famous project where your part was small makes a worse
+deep dive than a modest one you drove.
+
+**Build it around the decision.** Prepare a card with these fields, in this order:
+
+| Field | What goes in it |
+|---|---|
+| Headline | One or two sentences: the problem, your decision, the result |
+| Stakes | What would have happened without the work, and who cared |
+| The decision | The one choice you want probed |
+| Alternatives | Two options you rejected, each stated fairly, and why |
+| Evidence | How you knew: what you measured, against what baseline, over what period |
+| Result | The outcome, with its number and where the number came from |
+| What you would change | A real change, and the reason you now see |
+| Your part | Which components and decisions were yours, and which were the team's |
+
+**Prepare three depths for each field.** A sentence, a paragraph, and the version you would draw on a
+whiteboard. Most answers should live at the second depth; the third is for the one place the
+interviewer digs.
+
+**Prepare for four probes:** "Why not the obvious alternative?" "How did you
+know it worked?" "What broke?" "What would you do at ten times the scale?" The first two test whether
+there was a decision and evidence at all; the last two test whether you understand the system beyond
+the slide.
+
+**Draw the line between "I" and "we" yourself.** Say "we" for the team's work and "I" for yours, and
+be exact about which is which. An interviewer who probes will find the boundary; it is far better
+that you drew it first than that they discover it.
+
+**Translate your company's words.** Your service names, team names and internal acronyms mean
+nothing to the interviewer. Say what the thing does ("the job that reconciles orders against
+payments"), not what your team calls it.
+
+**Give a real answer to "what would you change".** Not "nothing", and not a strength dressed as a
+weakness. A specific change with the reason you now see it is evidence that you learn from your own
+systems.
+
+<DatedCallout asOf="2026-02-24" source="First Round Review (secondary)" href="https://review.firstround.com/so-you-want-to-hire-a-forward-deployed-engineer/" reminder="source">
+In an article on hiring forward-deployed engineers, First Round Review quotes Ironclad's former head
+of legal engineering: the team's most effective interview tactic was asking candidates to present a
+problem from their career and teach the interviewers how they used technology to solve it.
+</DatedCallout>
+
+### When the subject is a discipline, not a project
+
+At least one employer runs a conversation about a discipline, for some candidates in place of a
+system-design round: a technical area, which you may get to choose, and the interviewer works
+through problems in it with you, as deep as you can go. It is a deep dive into what you know rather
+than what you built, and two judgments decide it.
+
+**Choose the discipline you command, not the one you drilled.** If you get a choice, pick the area
+whose fundamentals you could explain from first principles and in which you could work a problem you
+have not seen before. Recipes practised for other interviews run out exactly where this conversation
+goes: past the recipe, into why it works and when it breaks. Choose for your own strength, not for
+what you guess the team values most.
+
+**Answer at three depths.** The ladder is the same as for a project card: a sentence that names the
+idea, a paragraph that says why it works and where it fails, and the version you would derive or
+draw on a whiteboard. Start at the second and go down when asked. When a question is past your depth,
+say so plainly and say where you would start; a long guess costs time and tells the interviewer less
+than the admission does. Think out loud, because the interviewer can steer you only through what
+they hear.
+
+<DatedCallout asOf="2026-12-07" accessed source="Perplexity, Core Expertise interview guide" href="https://interviewresources.perplexity.ai/core-expertise/">
+Perplexity's Core Expertise interview guide describes two kinds of Core Expertise interview. For
+candidates who have not yet worked closely on large-scale production systems, it tests technical
+depth in a discipline of their choosing, because a System Design interview gives very noisy signal
+for them. For experienced candidates with specialized expertise, applying to specialized roles that
+require sharp mastery of a domain, the questions go much deeper and may require discussing their own
+body of work (papers, systems, open-source contributions) in precise detail; for these it provides no
+detailed study syllabus.
+</DatedCallout>
+
+## Behavioral and values rounds
+{/* anchor: values-rounds */}
+
+Behavioral rounds ask for real examples of how you have worked, and values rounds ask why you want
+this work and how you would do it. At least one employer describes its behavioral interviews, with
+system design, as the rounds that examine what a coding assistant cannot do for you.
+
+<DatedCallout asOf="2026-07-09" source="Cerebras blog" href="https://www.cerebras.ai/blog/hiring-engineers-for-an-ai-native-world">
+In a July 2026 post on its AI-assisted interviews, Cerebras says system design and behavioral
+interviews continue to examine what a coding assistant cannot substitute for: leadership,
+collaboration, ownership, technical depth and the ability to make decisions in context.
+</DatedCallout>
+
+<DatedCallout asOf="2026-12-07" accessed source="Databricks careers" href="https://www.databricks.com/company/careers/interview-prep">
+Databricks's interview-prep page says its behavioral interviews ask candidates for real-life examples
+of past experiences, and that every candidate is evaluated against the same core competencies.
+</DatedCallout>
+
+**A story needs stakes and a cost.** The familiar order (the situation, your task, what you did, the
+result) is a fine skeleton, but it scores only when something was at risk and your choice cost
+something. "We disagreed about the schema and I convinced them" has neither. "I pushed to delay the
+launch a week for a load test; my manager disagreed because a customer was waiting; the test found
+a connection leak that would have taken the service down at the customer's peak" has both, and it
+invites the follow-up you want: "what did the delay cost you?"
+
+**Keep a small bank of stories, each able to serve several questions.** About six, chosen to cover
+these themes, go a long way:
+
+- a disagreement you handled, including one you lost;
+- a failure you owned, and what you changed afterwards;
+- a decision made with incomplete information;
+- influencing people you had no authority over;
+- a time evidence changed your mind;
+- a risk you raised that nobody wanted to hear.
+
+For each one, know the stakes, your decision, what it cost, the outcome and what you do differently
+now. Tag each with the prompts it can answer, so you are not inventing on the spot.
+
+**Avoid the two shapes that sink these rounds.** The hero story, in which everything went right
+because of you and nothing cost anything, reads as rehearsed. The failure story with no change
+afterwards reads as one you have not learned from.
+
+**Make motivation specific.** "Why here?" is a question about fit, and the strong answer connects
+three things: what this team builds, what you have done that bears on it, and what you want to learn
+next. Reciting the company's mission statement back to it connects nothing.
+
+**Ask questions that show you have thought about the role.** Many rounds end with time for your
+questions, and the interviewer is still forming a view while you ask them. Ask what you would need to
+know to decide: what the team is building next and what is hard about it, how the work in this role
+is judged in its first months, how a decision like the one you just described gets made there. A
+question the job posting already answers tells the interviewer only that you did not read it.
+
+Where these conversations sit in a loop varies: an introductory call, a manager's round, a final
+values conversation, a founder's round.
+[Chapter 1](/ai-engineering/chapters/interview-loops/loop-map-by-role/) maps which rounds each role's
+loop weights.
+
+### "How do you use AI in your work?"
+
+You may be asked some version of this question, in a values round or anywhere else, so prepare an
+answer either way. It tests judgment and honesty at once, and both of the easy answers fall short.
+"I barely use it" fails if it is untrue, and if it is true it still needs the judgment behind it:
+what you tried and why it did not help, or the rule you work under; "I use it for everything" says
+nothing about judgment. The strong answer is specific, and it has five parts:
+
+1. **What you hand off**, and why it is safe to: well-specified, easy to check, low cost if wrong.
+2. **How you check it**: tests written before the code, reading every diff, a property you verify.
+3. **A time it was wrong**, and how you caught it. This is the part that makes the rest believable.
+4. **Where you do not use it**, and why: the core logic you must defend line by line, or work whose
+   rules forbid it.
+5. **How you follow a round's or a team's rules** about it, including rounds where it is not allowed.
+
+The companion's
+[AI-use disclosure note](https://github.com/brandon-behring/guides-ai-engineering/blob/main/companion/interview-loops/ai-use-disclosure.md)
+has the same structure in writing; rehearse it out loud. Do not claim a check you did not run, and do
+not name a tool's brand where the habit is the point. Whether you may use an assistant *during* a
+behavioral round is a separate rule, set round by round
+([Chapter 2](/ai-engineering/chapters/interview-loops/rules-of-the-round/)).
+
+## See it: moments from the rounds about you
+
+Six moments from deep dives and behavioral rounds. Choose the move that gives the interviewer the
+most to score, then read why.
+
+<ScenarioQuiz client:visible data={quizData} />
+
+<Practice id="deep-dive-card" difficulty={2}>
+Pick one project you could be asked about. Write (1) its deep-dive card, with every field from the
+table above; (2) a headline of at most thirty seconds, ending with a menu of depth; (3) the three
+follow-ups you would least like to hear, with your answers; and (4) your answer to "How do you use AI
+in your work?" in five sentences.
+
+<details>
+<summary>One defensible answer</summary>
+
+The project, the team and the numbers are invented for this illustration.
+
+1. **The card.**
+   - *Headline:* our internal support assistant answered too many questions wrongly; I replaced its
+     keyword search with hybrid retrieval and put an evaluation gate on every index change, and
+     correct answers on our test set went from 52% to 81%.
+   - *Stakes:* support agents had stopped trusting it and were escalating questions it should have
+     answered.
+   - *Decision:* fix retrieval and gate it, rather than fine-tune the model.
+   - *Alternatives:* fine-tuning (rejected: most wrong answers came from the wrong document, which
+     fine-tuning does not fix); a larger model (rejected: same reason, at higher cost per question).
+   - *Evidence:* a labelled set of 300 past questions with their correct source documents; I
+     measured whether the right document was retrieved and whether the answer was correct.
+   - *Result:* correct answers on that set went from 52% to 81% over six weeks.
+   - *What I would change:* build the labelled set first; I built it in week three, after two weeks
+     of tuning by eye.
+   - *Your part:* the diagnosis, the retrieval change and the gate were mine; the labelled set was
+     built with two support leads; the platform team owned deployment.
+2. **The headline.** "Our support assistant was answering about half its questions wrongly on our own
+   test set. I found most errors were retrieval, not generation, switched to hybrid retrieval and
+   gated every index change on the test set; correct answers went from 52% to 81%. I can go into why
+   not fine-tuning, how we built the test set, or the regression the gate caught. Which is most
+   useful?"
+3. **The follow-ups.** "Is 300 questions enough?" "Enough to see a 29-point change; not enough to
+   separate two retrieval settings a few points apart, so for those we added questions first."
+   "Who labelled them, and did they agree?" "Two support leads; where they disagreed, about one
+   question in ten, we settled the rule with the policy owner, relabelled them, and logged why." "What did the gate cost?"
+   "About ten minutes per index change, and no false blocks so far; the one release it blocked was a
+   real regression."
+4. **AI use.** "I hand an assistant well-specified pieces I can test: parsers, test scaffolding,
+   one-off analysis scripts. I write the tests first and read every diff before it lands. Last month
+   it produced a date parser that passed my tests but silently dropped time zones; I caught it with a
+   property test I added after reading the diff. I don't use it for the core logic I'd have to defend
+   line by line, or where a rule forbids it, as in today's AI-free rounds. When a round or a team sets
+   a rule about it, I follow the stricter reading until it is clear."
+
+Why this works: the decision sits in the first thirty seconds, each alternative is rejected for a
+stated reason, every number has a source, the boundary of "I" is drawn before anyone asks, and the AI
+answer includes a failure and how it was caught.
+</details>
+</Practice>
+
+## How this is graded
+
+- **Technical Correctness** — the details survive probing; numbers have sources, mechanisms are
+  right, and the alternative you rejected is described fairly.
+- **Trade-off Awareness** — the deep dive centers on a decision with real alternatives, and you can
+  say what each would have cost.
+- **Evaluation Rigor** — "it worked" comes with how you knew; stories carry a baseline, a change and
+  how the change was measured.
+- **Communication** — this chapter's weighted dimension, because in the rounds about you delivery is
+  most of what the interviewer can see: headline first, depth on request, interruptions followed,
+  your part separated from the team's, and a specific, honest account of how you use AI.
+
+### Industry variation
+
+- **Startups** — a founder or early-employee round probes motivation, breadth of ownership and how you
+  work without a large team around you; stories in which you shipped alone count.
+- **Large companies with structured behavioral rounds** — where every candidate is scored against the
+  same competencies, map each story in your bank to the competencies it shows; several interviewers
+  may probe different ones.
+- **Research-heavy teams** — expect to discuss your own body of work at depth, and the fundamentals
+  of the discipline under it.
+- **Enterprise and regulated employers** — stories about stakeholders, risk and compliance; raising a
+  risk and getting it heard can carry more weight than moving fast.
+
+## Stretch: the whole loop in one day
+
+Every chapter so far has prepared you for one round. A real loop puts several rounds close
+together, with different interviewers who may compare notes afterwards. Your story bank meets that
+schedule: two interviewers may ask for "a disagreement", your best project may come up in the deep
+dive and again in the hiring-manager round, and your energy in the last round is not your energy in
+the first.
+
+Plan it before the day. Assign stories to the rounds where they fit best, so that no two interviewers
+hear the same one unless they ask for it; decide which project is your deep dive and which is your
+backup; and work out where in the day you will be most tired, and which round falls there.
+
+Next: **Chapter 12, [the mock-loop capstone](/ai-engineering/chapters/interview-loops/mock-loop-capstone/)**,
+where you run the whole loop on the rubric and build a four-week plan from what it shows.

@@ -1,0 +1,84 @@
+{
+  "name": "Moments in the defense: what serves you best?",
+  "note": "Hand-written scenarios from an AI-allowed take-home and the follow-up round where you defend and extend it. None is a real company's question or a record of a real round, and none contains model output. Pick the move that best lets a reviewer follow and trust your work, then read why.",
+  "items": [
+    {
+      "id": "last-thirty-minutes",
+      "prompt": "Thirty minutes remain on a three-hour, AI-allowed take-home. The core works and its tests pass. What do you spend the time on?",
+      "candidates": [
+        "Finish your decisions log; add the disclosure note and a README map",
+        "Have the agent add one more feature so the submission stands out from others",
+        "Have the agent generate more tests so that the coverage number goes up",
+        "Have the agent polish the README prose so that the submission reads well"
+      ],
+      "correct": "Finish your decisions log; add the disclosure note and a README map",
+      "explanation": "The submission is the agenda for a later conversation. The decisions log you kept while you worked only needs finishing; the disclosure note and the map are written now. Together they make that conversation go well: the log answers \"why\", the note answers \"how did you use AI\", and the map answers \"where does a change go\". Another feature is more code to defend; tests you have not read are questions you cannot answer; polished prose you did not write can describe choices you do not remember making.",
+      "principle": "Spend the last of the build on what the defense will need, not on more to defend."
+    },
+    {
+      "id": "walk-me-through",
+      "prompt": "The follow-up round starts: \"Walk me through what you built.\" How do you open?",
+      "candidates": [
+        "With the problem, the two decisions that shaped it, and what you checked",
+        "With a tour of the file tree, one module at a time, from the top down",
+        "With a live demo of the main path running end to end, so they see it work",
+        "With the list of features you finished and the ones you did not"
+      ],
+      "correct": "With the problem, the two decisions that shaped it, and what you checked",
+      "explanation": "Decisions and checks are what the reviewer cannot read off the repository, and leading with them shows judgment in the first minute. A file-tree tour describes structure without reasons; a demo shows that it runs, which the reviewer may already know; a feature list measures output, which is what an AI-allowed take-home says least about.",
+      "principle": "Lead the walk-through with decisions and checks, then offer the map."
+    },
+    {
+      "id": "unchecked-retry",
+      "prompt": "The reviewer asks why the fetch client waits as it does between its three retries. The agent wrote that part, and you checked the retry count but never the backoff values. What do you say?",
+      "candidates": [
+        "Say you did not check it, then read it now and reason about it aloud",
+        "Explain that the agent chose it and that it is a common default",
+        "Give the usual reasons for retry with backoff, as if you had chosen them",
+        "Say you would remove it, since you did not design that part yourself"
+      ],
+      "correct": "Say you did not check it, then read it now and reason about it aloud",
+      "explanation": "Admitting the gap matches what your disclosure note should already say, and reasoning about the code live shows the judgment the round is grading. Pointing at the agent disowns code you submitted; reasons offered as if you had chosen them can be undone by one follow-up question; offering to delete code you have not understood is one more unexamined change.",
+      "principle": "Say what you did not check, then check it in front of the reviewer."
+    },
+    {
+      "id": "where-does-it-go",
+      "prompt": "Asked to make a change live, without the assistant, you cannot remember where that logic lives in your own submission. What do you do?",
+      "candidates": [
+        "Narrate your search from the entry point, saying what you expect to find",
+        "Ask the reviewer to point you to the right file, since they have read the code",
+        "Go quiet and scroll through the files until you find the right one",
+        "Write the change in a new file rather than finding the old logic"
+      ],
+      "correct": "Narrate your search from the entry point, saying what you expect to find",
+      "explanation": "Following the path a request takes, out loud, turns a memory lapse into a demonstration of how you navigate code, and the reviewer can follow and grade it. Asking the reviewer to locate it hands them your job; a silent search gives them nothing to assess; a parallel implementation leaves the old logic in place and doubles what can go wrong.",
+      "principle": "When you are lost in your own code, navigate out loud from the entry point."
+    },
+    {
+      "id": "reviewer-finds-bug",
+      "prompt": "The reviewer feeds your submission a file with a duplicated header row, and the import breaks. What is your response?",
+      "candidates": [
+        "Agree, say why your tests missed it, and name the test that would catch it",
+        "Point out that the task statement never once mentioned duplicated header rows",
+        "Fix it at once without comment, so that no time in the round is wasted",
+        "Explain that the agent wrote the parser and that you had not yet reached it"
+      ],
+      "correct": "Agree, say why your tests missed it, and name the test that would catch it",
+      "explanation": "A bug found in the round is a chance to show how you reason about testing: why the case slipped past your tests, and what test closes the gap. Arguing about the statement defends you rather than the work; a silent fix hides the reasoning the reviewer wants to see; blaming the agent disowns code you chose to submit.",
+      "principle": "Treat a found bug as a question about your tests, and answer it."
+    },
+    {
+      "id": "before-shipping",
+      "prompt": "The reviewer asks: \"What would you change before this went to production?\"",
+      "candidates": [
+        "Name the weakest part you left, why you left it, and how you would fix it",
+        "Say that it is ready for production, since all of the tests are passing",
+        "List every improvement you can think of, in the order that they occur to you",
+        "Say it depends on requirements that the take-home did not give you"
+      ],
+      "correct": "Name the weakest part you left, why you left it, and how you would fix it",
+      "explanation": "Naming your own weakest point, with the reason you left it and the fix, shows you can review your work as a colleague would, and it lets the reviewer go deeper where it matters. Passing tests say nothing about failure handling or load; an unordered list shows no sense of priority; \"it depends\" is true but needs the next sentence: on what, and what you would do in each case.",
+      "principle": "Review your own work before the reviewer does, starting with its weakest part."
+    }
+  ]
+}

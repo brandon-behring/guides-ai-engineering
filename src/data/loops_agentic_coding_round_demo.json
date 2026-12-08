@@ -1,0 +1,84 @@
+{
+  "name": "Moments in an agentic round: which move earns the most?",
+  "note": "Hand-written scenarios from an AI-allowed coding round with an agent in a shared terminal. None is a real company's question or a record of a real round, and none contains model output. Pick the move that gives the interviewer the most evidence of judgment, then read why.",
+  "items": [
+    {
+      "id": "first-minutes",
+      "prompt": "Minute two. The repository is new to you, the task is to add per-customer rate limits to an API, and the agent is waiting for its first request. What do you do first?",
+      "candidates": [
+        "Run the existing tests and read the ones nearest the code you will change",
+        "Paste the whole task into the agent so that it can start on the feature",
+        "Ask the agent to refactor the module so that the change will be easier",
+        "Start writing the limiter by hand to show that you can code without help"
+      ],
+      "correct": "Run the existing tests and read the ones nearest the code you will change",
+      "explanation": "The repository is the one thing in the round you do not already know. Its tests are the nearest thing to a spec the author left, and a baseline run tells you what was already red, so a later failure is not blamed on the wrong change. Delegating the whole feature produces a diff too large to review in the time; a refactor nobody asked for widens the change before you know the code; writing by hand at minute two sets aside the tool the round is assessing you with.",
+      "principle": "In an unfamiliar repository, orient on the tests and a baseline run before you delegate anything."
+    },
+    {
+      "id": "agent-says-done",
+      "prompt": "The agent reports that it has finished and that all tests pass. The interviewer is watching your terminal. What is your next move?",
+      "candidates": [
+        "Run the suite yourself; check the count, the skips and the new tests",
+        "Accept the change, since the agent has already run the whole suite itself",
+        "Ask the agent to double-check its own work before you continue",
+        "Ask the agent to write extra tests for the change it just made"
+      ],
+      "correct": "Run the suite yourself; check the count, the skips and the new tests",
+      "explanation": "The agent's report is a claim about a run you did not see. Running the suite yourself puts the evidence where the interviewer can see it: the count, the skips and the names of the new tests show whether a test was skipped, dropped or never added, and the diff of the test files shows any existing test the agent changed, which a steady count can hide. Asking the agent to re-check its work or add tests asks the same source to grade itself, and tests written after the code tend to encode what the code does.",
+      "principle": "A run you can point to is verification; a report of a run is not."
+    },
+    {
+      "id": "edited-assertion",
+      "prompt": "Reading the diff, you see the agent changed an expected value in an existing test from 3 to 4, next to its new code. What do you do?",
+      "candidates": [
+        "Revert the test edit and find out why the original value now fails",
+        "Keep it, because the agent probably fixed a test that was out of date",
+        "Keep it, but ask the agent to add a comment explaining the change",
+        "Delete the test, since it conflicts with the new requirement"
+      ],
+      "correct": "Revert the test edit and find out why the original value now fails",
+      "explanation": "An existing test records behaviour someone relied on. When new code makes it fail, either the task really changes that behaviour, which you can confirm from the task statement, or the new code has a regression. Changing the expectation to match the code settles the question in the code's favour without asking it. A comment explains the edit; it does not show the edit is right, and deleting the test removes the question rather than answering it.",
+      "principle": "When new code breaks an old test, find out which of the two is wrong before you change either."
+    },
+    {
+      "id": "fix-on-fix",
+      "prompt": "Step two failed. Your one fix prompt edited two files outside the step and broke a test that was passing, and the original failure is still there. Fifteen minutes remain. What now?",
+      "candidates": [
+        "Revert to your last checkpoint, say what went wrong, and re-scope the step",
+        "Send a second fix prompt with the full error output pasted in, for more context",
+        "Ask the agent to rewrite step two from scratch, keeping the current branch",
+        "Leave step two broken and start step three, so the round shows some progress"
+      ],
+      "correct": "Revert to your last checkpoint, say what went wrong, and re-scope the step",
+      "explanation": "A fix that spreads beyond its step, breaks a passing test and leaves the original failure in place suggests the step was mis-scoped or rests on a wrong assumption, and it added code you have not read. Reverting returns you to code you verified, and saying aloud what you now think went wrong turns a setback into evidence of judgment. A second prompt, even with more context, or a rewrite on the same branch, keeps the broken base; starting step three builds on it.",
+      "principle": "When a fix spreads beyond its step without clearing the failure, revert to the last verified checkpoint and re-scope; do not prompt deeper."
+    },
+    {
+      "id": "why-this-choice",
+      "prompt": "The interviewer points at a cache the agent added in step one and asks, \"Why is this here?\" You accepted it without reading it closely. What do you say?",
+      "candidates": [
+        "Say you accepted it unchecked, then read it aloud and reason it through",
+        "Say the agent added it and that it seemed reasonable at the time",
+        "Give a plausible reason for the cache with confidence and move on",
+        "Offer to delete the cache, since you are not sure that it is needed at all"
+      ],
+      "correct": "Say you accepted it unchecked, then read it aloud and reason it through",
+      "explanation": "The question is whether you own the code you kept. Admitting the gap and then reasoning about the cache live shows ownership and the judgment the round is looking for. Pointing at the agent disowns the line; an invented reason can be checked against the session record and found wrong; deleting code you have not understood is one more unexamined change.",
+      "principle": "Own every line that stayed: if you did not check it, say so and check it now."
+    },
+    {
+      "id": "while-it-runs",
+      "prompt": "You have handed the agent a scoped step and it is working. It will take a minute or so. How do you use that minute?",
+      "candidates": [
+        "Say what you expect its change to contain and what you will check first",
+        "Stay quiet, so that the interviewer can watch the agent work undisturbed",
+        "Start on the next step by hand in another file to save some time",
+        "Ask the interviewer whether they would have chosen the same approach"
+      ],
+      "correct": "Say what you expect its change to contain and what you will check first",
+      "explanation": "A prediction made before the diff arrives is a standard to compare the diff with, and saying it aloud makes your reasoning gradable during a stretch where the screen shows only the agent. Silence leaves the interviewer nothing to assess; editing other files while the agent edits the repository invites conflicting changes; asking the interviewer to approve your approach hands them your job.",
+      "principle": "Use the agent's working time to state what you expect, so the diff has something to be checked against."
+    }
+  ]
+}
