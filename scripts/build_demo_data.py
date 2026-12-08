@@ -2191,8 +2191,9 @@ def reliability_demo() -> dict:
             "label": "Right end state, wrong path",
             "explanation": DISAGREEMENT_KINDS["right_state_wrong_path"],
             "in_this_suite": ("Here: the refund was started without reading the policy, on an "
-                              "order that happened to qualify; or the request was handed off "
-                              "unchecked, on a task whose right end state is no refund."),
+                              "order that happened to qualify; or the request was escalated to a "
+                              "person without reading the policy, on a task whose right end "
+                              "state is no refund."),
             "count": {a["key"]: a["disagreements"]["right_state_wrong_path"] for a in agents},
             "examples": examples["right_state_wrong_path"],
         },

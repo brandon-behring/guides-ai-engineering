@@ -268,7 +268,7 @@
     "right_state_wrong_path": {
       "label": "Right end state, wrong path",
       "explanation": "the end state is right, but the path skipped a required step or took a forbidden one",
-      "in_this_suite": "Here: the refund was started without reading the policy, on an order that happened to qualify; or the request was handed off unchecked, on a task whose right end state is no refund.",
+      "in_this_suite": "Here: the refund was started without reading the policy, on an order that happened to qualify; or the request was escalated to a person without reading the policy, on a task whose right end state is no refund.",
       "count": {
         "steady": 0,
         "flaky": 10
