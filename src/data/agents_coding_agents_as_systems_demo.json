@@ -12,7 +12,7 @@
         "Have the agent write its own version of the library's code into the repository to avoid it"
       ],
       "correct": "Install dependencies in a setup step that runs before the agent, then keep the agent offline",
-      "explanation": "A setup step that has the network, followed by an agent phase that does not, keeps the boundary in place for every command the agent writes; one vendor's cloud runtime works this way and also removes secrets before the agent phase starts. Turning the sandbox off, or approving everything, removes the boundary for every later command, not just the install. A hand-written copy of a library is a large, unreviewed change made to get around a missing step in the setup.",
+      "explanation": "A setup step that has the network, followed by an agent phase that does not, keeps the boundary in place for every command the agent writes; one vendor's cloud runtime, which its docs now label legacy, works this way and also removes secrets before the agent phase starts. Turning the sandbox off, or approving everything, removes the boundary for every later command, not just the install. A hand-written copy of a library is a large, unreviewed change made to get around a missing step in the setup.",
       "principle": "Give the network to a setup step you control, not to the agent's loop."
     },
     {
@@ -25,7 +25,7 @@
         "The database is safe as long as the agent has to ask before each shell command that it runs"
       ],
       "correct": "The sandbox bounds shell commands; the database tool runs outside it and needs its own controls",
-      "explanation": "A shell sandbox bounds the commands it wraps and the processes they spawn. Tools that run elsewhere, such as an MCP server's tools or the harness's own file tools, are outside it, as two vendors' docs say of their own agents. The database needs its own controls: a read-only credential, a server that enforces scopes, an approval on writes. An instruction file is context the model weighs, not a control the harness enforces, and approvals on shell commands say nothing about a tool that is not one.",
+      "explanation": "A shell sandbox bounds the commands it wraps and the processes they spawn. Tools that run elsewhere, such as an MCP server's tools, are outside it, as two vendors' docs say of their own agents (one vendor's file tools are outside too). The database needs its own controls: a read-only credential, a server that enforces scopes, an approval on writes. An instruction file is context the model weighs, not a control the harness enforces, and approvals on shell commands say nothing about a tool that is not one.",
       "principle": "Ask what runs outside the sandbox, and bound each of those things separately."
     },
     {
@@ -38,7 +38,7 @@
         "That it is ready to merge, provided the tests ran inside a sandbox on a clean checkout"
       ],
       "correct": "That it does what those tests check; a reviewer may still find it not ready to merge",
-      "explanation": "Tests check what they check. One study of an agent's pull requests on real open-source tasks found changes that passed the maintainers' tests and still needed fixing before anyone would merge them. A pass is real evidence, so dismissing it throws away a signal; but it is evidence about the tests' coverage, not a verdict on the change. Where the tests ran says nothing about what they cover.",
+      "explanation": "Tests check what they check. A 2025 study of one agent's pull requests on real open-source tasks found changes that passed the maintainers' tests and that its reviewers still judged not mergeable as-is. A pass is real evidence, so dismissing it throws away a signal; but it is evidence about the tests' coverage, not a verdict on the change. Where the tests ran says nothing about what they cover.",
       "principle": "Green is necessary evidence, not sufficient evidence."
     },
     {
