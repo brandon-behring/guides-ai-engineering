@@ -3807,3 +3807,247 @@ entries:
     extraction_status: ok
     published_online: 2025-10-13
     http_last_modified: Mon, 24 Aug 2026 20:06:48 GMT
+  - cache_id: cache_128f18978b8a3f16
+    source_url: https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/index.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 4646
+    sha256: 128f18978b8a3f16bbde6e62bbaf2071e14441409d8dcf9944d434bba1cd4920
+    raw_path: blobs/sha256/128f18978b8a3f16bbde6e62bbaf2071e14441409d8dcf9944d434bba1cd4920
+    text_path: text/sha256/128f18978b8a3f16bbde6e62bbaf2071e14441409d8dcf9944d434bba1cd4920.txt
+    metadata_path: metadata/sha256/128f18978b8a3f16bbde6e62bbaf2071e14441409d8dcf9944d434bba1cd4920.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_last_modified: Mon, 07 Dec 2026 21:04:18 GMT
+  - cache_id: cache_bced39da4776dfbb
+    source_url: https://tbench.ai/news
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 66797
+    sha256: bced39da4776dfbb0226370d50b8c532d214b7db954aaa1855562b5181ab3e9a
+    raw_path: blobs/sha256/bced39da4776dfbb0226370d50b8c532d214b7db954aaa1855562b5181ab3e9a
+    text_path: text/sha256/bced39da4776dfbb0226370d50b8c532d214b7db954aaa1855562b5181ab3e9a.txt
+    metadata_path: metadata/sha256/bced39da4776dfbb0226370d50b8c532d214b7db954aaa1855562b5181ab3e9a.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: "8314cc3df68f56d6b6f78cda3a947f14"
+  - cache_id: cache_02bd685fad54c08f
+    source_url: https://www.tbench.ai/news/terminal-bench-4-1
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 141430
+    sha256: 02bd685fad54c08f687f32d6e58873cf6b743f329fe12e4146a51d5898b36c8f
+    raw_path: blobs/sha256/02bd685fad54c08f687f32d6e58873cf6b743f329fe12e4146a51d5898b36c8f
+    text_path: text/sha256/02bd685fad54c08f687f32d6e58873cf6b743f329fe12e4146a51d5898b36c8f.txt
+    metadata_path: metadata/sha256/02bd685fad54c08f687f32d6e58873cf6b743f329fe12e4146a51d5898b36c8f.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: "6e8ee9fe103aae68967da633e88ac104"
+  - cache_id: cache_2273dd27f55fb87a
+    source_url: https://www.tbench.ai/news/terminal-bench-4-0
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 72000
+    sha256: 2273dd27f55fb87ac68e62db8c342aa795a4d58a05d23aef74e1326471e515f5
+    raw_path: blobs/sha256/2273dd27f55fb87ac68e62db8c342aa795a4d58a05d23aef74e1326471e515f5
+    text_path: text/sha256/2273dd27f55fb87ac68e62db8c342aa795a4d58a05d23aef74e1326471e515f5.txt
+    metadata_path: metadata/sha256/2273dd27f55fb87ac68e62db8c342aa795a4d58a05d23aef74e1326471e515f5.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: "ba4de5a7c171749f6799dd0bd3298745"
+  - cache_id: cache_800781a3a8c91879
+    source_url: https://www.tbench.ai/news/terminal-bench-3-0
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 511950
+    sha256: 800781a3a8c9187941624e1523f1d6da336c509ce01b09cd1397b0579a50d946
+    raw_path: blobs/sha256/800781a3a8c9187941624e1523f1d6da336c509ce01b09cd1397b0579a50d946
+    text_path: text/sha256/800781a3a8c9187941624e1523f1d6da336c509ce01b09cd1397b0579a50d946.txt
+    metadata_path: metadata/sha256/800781a3a8c9187941624e1523f1d6da336c509ce01b09cd1397b0579a50d946.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: "e2d939f45978b230e92eec3ff15b394d"
+  - cache_id: cache_383dcf8dda36ed52
+    source_url: https://www.tbench.ai/news/continuous-benchmarks
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 73577
+    sha256: 383dcf8dda36ed520603018efe5cba95f365adf41e819d61005a19fece853707
+    raw_path: blobs/sha256/383dcf8dda36ed520603018efe5cba95f365adf41e819d61005a19fece853707
+    text_path: text/sha256/383dcf8dda36ed520603018efe5cba95f365adf41e819d61005a19fece853707.txt
+    metadata_path: metadata/sha256/383dcf8dda36ed520603018efe5cba95f365adf41e819d61005a19fece853707.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_etag: "1763def47e68140c1b868da5f15437e9"
+  - cache_id: cache_15268fba000d458f
+    source_url: https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 39281
+    sha256: 15268fba000d458fb06245653d3cb2558f29ba4357fc0f891936cf9dd1512422
+    raw_path: blobs/sha256/15268fba000d458fb06245653d3cb2558f29ba4357fc0f891936cf9dd1512422
+    text_path: text/sha256/15268fba000d458fb06245653d3cb2558f29ba4357fc0f891936cf9dd1512422.txt
+    metadata_path: metadata/sha256/15268fba000d458fb06245653d3cb2558f29ba4357fc0f891936cf9dd1512422.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: stub
+    published_online: 2026-05-19
+    extraction_warnings:
+      - JS-shell stub detected (no Playwright escalation): contains JS-required marker '<noscript>'
+  - cache_id: cache_40c3c7f37c5348ba
+    source_url: https://www.linuxfoundation.org/press/agentic-ai-foundation-announces-four-new-projects-agent-skills-open-responses-openenv-and-opensandbox
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 93170
+    sha256: 40c3c7f37c5348ba3916d99cec6b253ff2435ad8121519f217435c1dd479a49b
+    raw_path: blobs/sha256/40c3c7f37c5348ba3916d99cec6b253ff2435ad8121519f217435c1dd479a49b
+    text_path: text/sha256/40c3c7f37c5348ba3916d99cec6b253ff2435ad8121519f217435c1dd479a49b.txt
+    metadata_path: metadata/sha256/40c3c7f37c5348ba3916d99cec6b253ff2435ad8121519f217435c1dd479a49b.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: stub
+    published_online: 2026-10-22
+    extraction_warnings:
+      - JS-shell stub detected (no Playwright escalation): contains JS-required marker '<noscript>'
+    http_last_modified: Thu, 03 Dec 2026 20:29:25 GMT
+  - cache_id: cache_0e96ccc837f141f4
+    source_url: https://aaif.io/blog/agent-skills-sharing-team-expertise-across-ai-agents
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 139453
+    sha256: 0e96ccc837f141f48e6627a19399140fa129bd60e56058f78ad84b01c2ff06e2
+    raw_path: blobs/sha256/0e96ccc837f141f48e6627a19399140fa129bd60e56058f78ad84b01c2ff06e2
+    text_path: text/sha256/0e96ccc837f141f48e6627a19399140fa129bd60e56058f78ad84b01c2ff06e2.txt
+    metadata_path: metadata/sha256/0e96ccc837f141f48e6627a19399140fa129bd60e56058f78ad84b01c2ff06e2.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    published_online: 2026-10-22
+  - cache_id: cache_0ea65df4239aa55c
+    source_url: https://modelcontextprotocol.io/extensions/auth/enterprise-managed-authorization.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 15090
+    sha256: 0ea65df4239aa55cb29db17d014b348b5831246536472bccd2a8d959417a4ed4
+    raw_path: blobs/sha256/0ea65df4239aa55cb29db17d014b348b5831246536472bccd2a8d959417a4ed4
+    text_path: text/sha256/0ea65df4239aa55cb29db17d014b348b5831246536472bccd2a8d959417a4ed4.txt
+    metadata_path: metadata/sha256/0ea65df4239aa55cb29db17d014b348b5831246536472bccd2a8d959417a4ed4.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_last_modified: Mon, 07 Dec 2026 21:04:54 GMT
+  - cache_id: cache_c430c225cb91523d
+    source_url: https://modelcontextprotocol.io/specification/2026-07-28/server/discover.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 4075
+    sha256: c430c225cb91523db996597b3162bcf361341923067b25c37f98a98a2d2168f7
+    raw_path: blobs/sha256/c430c225cb91523db996597b3162bcf361341923067b25c37f98a98a2d2168f7
+    text_path: text/sha256/c430c225cb91523db996597b3162bcf361341923067b25c37f98a98a2d2168f7.txt
+    metadata_path: metadata/sha256/c430c225cb91523db996597b3162bcf361341923067b25c37f98a98a2d2168f7.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    http_last_modified: Mon, 07 Dec 2026 21:03:38 GMT
+  - cache_id: cache_c8573ec037c91eff
+    source_url: https://platform.claude.com/docs/en/managed-agents/overview.md
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/markdown
+    bytes: 10206
+    sha256: c8573ec037c91effe376b53509bb009721864d2981ae8ca3690a8c9d49bee79e
+    raw_path: blobs/sha256/c8573ec037c91effe376b53509bb009721864d2981ae8ca3690a8c9d49bee79e
+    text_path: text/sha256/c8573ec037c91effe376b53509bb009721864d2981ae8ca3690a8c9d49bee79e.txt
+    metadata_path: metadata/sha256/c8573ec037c91effe376b53509bb009721864d2981ae8ca3690a8c9d49bee79e.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+  - cache_id: cache_3df5e0bdc5a3e199
+    source_url: https://www.anthropic.com/research/harness-design-long-running-apps
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 271332
+    sha256: 3df5e0bdc5a3e199ac578aad467997d4b820ddb1e199891eb7cd029b0e2bd75b
+    raw_path: blobs/sha256/3df5e0bdc5a3e199ac578aad467997d4b820ddb1e199891eb7cd029b0e2bd75b
+    text_path: text/sha256/3df5e0bdc5a3e199ac578aad467997d4b820ddb1e199891eb7cd029b0e2bd75b.txt
+    metadata_path: metadata/sha256/3df5e0bdc5a3e199ac578aad467997d4b820ddb1e199891eb7cd029b0e2bd75b.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    published_online: 2026-03-24
+  - cache_id: cache_b93b6c4aa6e20cc3
+    source_url: https://openai.com/index/hugging-face-incident-and-the-road-ahead/
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 1050776
+    sha256: b93b6c4aa6e20cc323d78d696382f00c1f7360c4793b2cec7bdaeb13d1e2c093
+    raw_path: blobs/sha256/b93b6c4aa6e20cc323d78d696382f00c1f7360c4793b2cec7bdaeb13d1e2c093
+    text_path: text/sha256/b93b6c4aa6e20cc323d78d696382f00c1f7360c4793b2cec7bdaeb13d1e2c093.txt
+    metadata_path: metadata/sha256/b93b6c4aa6e20cc323d78d696382f00c1f7360c4793b2cec7bdaeb13d1e2c093.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    published_online: 2026-08-26
+  - cache_id: cache_a11be2a64656ab00
+    source_url: https://metr.org/blog/2026-10-22-red-teaming-openai-agent-monitoring/
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 77164
+    sha256: a11be2a64656ab001319e2b336e647d66f119fa0917c8a21d3a3d0a5d7a58e9a
+    raw_path: blobs/sha256/a11be2a64656ab001319e2b336e647d66f119fa0917c8a21d3a3d0a5d7a58e9a
+    text_path: text/sha256/a11be2a64656ab001319e2b336e647d66f119fa0917c8a21d3a3d0a5d7a58e9a.txt
+    metadata_path: metadata/sha256/a11be2a64656ab001319e2b336e647d66f119fa0917c8a21d3a3d0a5d7a58e9a.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    published_online: 2026-10-22
+    http_etag: "344bfeb3abe39a2be5faf4b858033bb5-ssl"
+  - cache_id: cache_1b9974f829e0361c
+    source_url: https://metr.org/blog/2026-09-30-chris-painter-senate-testimony/
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 92336
+    sha256: 1b9974f829e0361cc9fe555e8f3e43bbd7f181fda3bd23246be11088a8bf5b24
+    raw_path: blobs/sha256/1b9974f829e0361cc9fe555e8f3e43bbd7f181fda3bd23246be11088a8bf5b24
+    text_path: text/sha256/1b9974f829e0361cc9fe555e8f3e43bbd7f181fda3bd23246be11088a8bf5b24.txt
+    metadata_path: metadata/sha256/1b9974f829e0361cc9fe555e8f3e43bbd7f181fda3bd23246be11088a8bf5b24.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    published_online: 2026-09-30
+    http_etag: "1f81499578d3bb0aed755b3ad5af391a-ssl"
+  - cache_id: cache_1f1d1b09432d3f4d
+    source_url: https://openai.com/index/introducing-operator/
+    fetched_at: 2026-12-07
+    record_type: capture
+    content_type: text/html
+    bytes: 544741
+    sha256: 1f1d1b09432d3f4d4a12f79b0956b4414b5dedcdf5bc19c36176e7b64dc8ac1c
+    raw_path: blobs/sha256/1f1d1b09432d3f4d4a12f79b0956b4414b5dedcdf5bc19c36176e7b64dc8ac1c
+    text_path: text/sha256/1f1d1b09432d3f4d4a12f79b0956b4414b5dedcdf5bc19c36176e7b64dc8ac1c.txt
+    metadata_path: metadata/sha256/1f1d1b09432d3f4d4a12f79b0956b4414b5dedcdf5bc19c36176e7b64dc8ac1c.json
+    restricted: false
+    rights_status: private_use
+    extraction_status: ok
+    published_online: 2025-01-23

@@ -147,7 +147,7 @@ claims:
       source_type: vendor
       source_quality: official
   - id: claim_hc_loop_limits_sdks
-    text: Agent SDKs expose loop limits as settings (docs accessed 2026-12-07). In the Claude Agent SDK, max turns and max budget both default to no limit, and reaching either returns a result with an error subtype; its docs warn that spend can pass the budget cap by up to the cost of the response that reaches it, plus what still-running subagents spend before they stop. The OpenAI Agents SDK raises MaxTurnsExceeded when max_turns is exceeded and accepts max_turns=None to disable the limit. Google ADK's RunConfig sets LLM call limits, and its LoopAgent does not decide when to stop, so a termination mechanism must be implemented; in Python its max_iterations defaults to None.
+    text: 'Agent SDKs expose loop limits as settings (docs accessed 2026-12-07). In the Claude Agent SDK, max turns and max budget both default to no limit, and reaching either returns a result with an error subtype; its docs warn that spend can pass the budget cap by up to the cost of the response that reaches it, plus what still-running subagents spend before they stop. The OpenAI Agents SDK raises MaxTurnsExceeded when max_turns is exceeded and accepts max_turns=None to disable the limit. Google ADK''s RunConfig sets LLM call limits: its max_llm_calls caps the total number of LLM calls per run, 500 by default, and 0 or a negative value removes the cap, which the docs say is not recommended for production. ADK''s LoopAgent does not decide when to stop, so a termination mechanism must be implemented; in Python its max_iterations defaults to None.'
     family: harness
     chapters: [agent-engineering/01-harness-anatomy]
     evidence:
@@ -185,6 +185,14 @@ claims:
       source_quality: official
     - url: https://adk.dev/agents/workflow-agents/loop-agents/index.md
       excerpt: In Python, `max_iterations` defaults to `None`, which means the loop only stops on escalation.
+      source_type: api
+      source_quality: official
+    - url: https://adk.dev/runtime/runconfig/index.md
+      excerpt: 'Caps the total number of LLM calls per run (default: 500)'
+      source_type: api
+      source_quality: official
+    - url: https://adk.dev/runtime/runconfig/index.md
+      excerpt: 'Set to 0 or negative for unlimited calls, though this is not recommended for production.'
       source_type: api
       source_quality: official
   - id: claim_hc_permissions_denied_tool
@@ -244,7 +252,7 @@ claims:
       source_type: blog
       source_quality: official
   - id: claim_hc_simplest_and_compounding_errors
-    text: Anthropic's 'Building effective agents' (2024-12-19) recommends the simplest solution that works, possibly no agentic system at all, because agentic systems often trade latency and cost for better task performance; it warns that agents' autonomy means higher costs and the potential for compounding errors, and recommends extensive testing in sandboxed environments with appropriate guardrails.
+    text: 'Anthropic''s ''Building effective agents'' (2024-12-19) recommends finding the simplest solution possible and increasing complexity only when needed, which might mean not building agentic systems at all; it notes, as a separate point, that agentic systems often trade latency and cost for better task performance, and that you should consider when this tradeoff makes sense. It warns that agents'' autonomy means higher costs and the potential for compounding errors, and recommends extensive testing in sandboxed environments with appropriate guardrails.'
     family: harness
     chapters: [agent-engineering/00-why-agent-engineering]
     evidence:
@@ -263,8 +271,13 @@ claims:
       occurrence: 1
       source_type: blog
       source_quality: official
+    - url: https://www.anthropic.com/research/building-effective-agents
+      excerpt: 'and you should consider when this tradeoff makes sense'
+      occurrence: 1
+      source_type: blog
+      source_quality: official
   - id: claim_hc_conversation_state
-    text: Where conversation state lives is a harness choice. OpenAI's Agents SDK docs list four common ways to carry state into the next turn and warn that mixing local replay with server-managed state can duplicate context; OpenAI's Codex post (2026-01-23) says that although the Responses API supports an optional parameter to mitigate the ever-growing prompt, Codex does not use it, to keep requests fully stateless and to support Zero Data Retention configurations; Google's caching docs say its previous_interaction_id persists conversation turns only, not tools, the system instruction or the generation config.
+    text: 'Where conversation state lives is a harness choice. OpenAI''s Agents SDK docs list four common ways to carry state into the next turn and warn that mixing local replay with server-managed state can duplicate context; OpenAI''s Codex post (2026-01-23) says that although the Responses API supports an optional parameter to mitigate the ever-growing prompt, Codex does not use it today, primarily to keep requests fully stateless and to support Zero Data Retention configurations; Google''s caching docs say its previous_interaction_id persists conversation turns only, not tools, the system instruction or the generation config.'
     family: harness context
     chapters: [agent-engineering/01-harness-anatomy]
     evidence:
@@ -334,7 +347,7 @@ claims:
       source_type: paper
       source_quality: primary
   - id: claim_hc_metr_q4_2026_doubling
-    text: METR's capability update of 2026-11-20 finds, across its TH1.1 and TH2 task suites, time horizons doubling roughly every 3.61 months (95% CI 2.08-4.94). In its pooled TH1.1 + TH2 table the 50% time horizon is 40 h (95% CI 13–2645) for GPT-6 Astra and 39 h (12–1253) for Opus 5.5. For tasks scored beyond any human in its data, METR estimated human times, calls those estimates quite speculative and finds the trends fairly robust to them; human baselines directly supply only 9% of its task-time estimates.
+    text: 'METR''s capability update of 2026-11-20 finds, across its TH1.1 and TH2 task suites, time horizons doubling roughly every 3.61 months (95% CI 2.08-4.94). In its pooled TH1.1 + TH2 table the 50% time horizon is 40 h (95% CI 13–2645) for GPT-6 Astra and 39 h (12–1253) for Opus 5.5. For some tasks METR wanted difficulty estimates for scores higher than any human had reached in its data, and extrapolated how much more time humans would need; it calls its estimates for two such task families (Train a Program and Minecraft Bot) quite speculative, and finds its time-horizon trends fairly robust to changes in them. For most tasks in its original suite METR measured human times directly; for its new, harder tasks, for which it collected substantially fewer human baselines, it says human baselines are directly used for only 9% of its estimates, and tasks without a successful human baseline get an estimation procedure informed by public records, experts and extrapolation.'
     family: harness
     chapters: [agent-engineering/00-why-agent-engineering]
     evidence:
@@ -372,6 +385,34 @@ claims:
       source_quality: primary
     - url: https://metr.org/blog/2026-11-20-q4-2026-capability-update/
       excerpt: Human baselines are directly used for only 9% of our estimates for how long it takes a human to complete the task.
+      source_type: blog
+      source_quality: primary
+    - url: https://metr.org/blog/2026-11-20-q4-2026-capability-update/
+      excerpt: 'In these cases, we extrapolated by estimating how much more time humans would need to reach those scores.'
+      source_type: blog
+      source_quality: primary
+    - url: https://metr.org/blog/2026-11-20-q4-2026-capability-update/
+      excerpt: 'For both Train a Program and Minecraft Bot, <strong>we assumed stronger human performance than the formal baseline data alone would suggest.'
+      source_type: blog
+      source_quality: primary
+    - url: https://metr.org/blog/2026-11-20-q4-2026-capability-update/
+      excerpt: 'For most tasks in our original time horizon suite, we measured this directly'
+      source_type: blog
+      source_quality: primary
+    - url: https://metr.org/blog/2026-11-20-q4-2026-capability-update/
+      excerpt: 'Because our new tasks are far harder than those in our original suite, this was no longer feasible.'
+      source_type: blog
+      source_quality: primary
+    - url: https://metr.org/blog/2026-11-20-q4-2026-capability-update/
+      excerpt: 'Because our new tasks are harder and we aim to assess model capabilities relative to AI R&amp;D lab employees'
+      source_type: blog
+      source_quality: primary
+    - url: https://metr.org/blog/2026-11-20-q4-2026-capability-update/
+      excerpt: 'so we collected substantially fewer human baselines'
+      source_type: blog
+      source_quality: primary
+    - url: https://metr.org/blog/2026-11-20-q4-2026-capability-update/
+      excerpt: 'For tasks without successful human baselines, we use an estimation procedure informed by public records, experts, and extrapolation'
       source_type: blog
       source_quality: primary
   - id: claim_hc_metr_saturation_and_caveats
@@ -422,7 +463,7 @@ claims:
       source_type: blog
       source_quality: primary
   - id: claim_hc_long_single_runs_reported
-    text: OpenAI reports long single agent runs in scoped settings. One OpenAI team, in a five-month internal experiment (post of 2026-02-11), regularly sees single Codex runs work on one task for upwards of six hours, and warns that this depends heavily on its repository's structure and tooling and should not be assumed to generalize. An undated OpenAI developer-blog post (accessed 2026-12-07) reports Codex running for about 25 hours uninterrupted on about 13M tokens, and calls it an experiment, not a production rollout.
+    text: 'OpenAI reports long single agent runs in scoped settings. One OpenAI team, in a five-month internal experiment (post of 2026-02-11), reports regularly seeing single Codex runs work on a single task for upwards of six hours (often while the humans are sleeping); the post attaches no caveat to that sentence. Its caveat belongs to a later passage, on the repository having crossed a threshold where Codex, given a single prompt, can drive a new feature end to end (from reproducing a reported bug to opening a pull request, responding to agent and human feedback and merging the change): that behavior, it says, depends heavily on the specific structure and tooling of that repository and should not be assumed to generalize without similar investment. An undated OpenAI developer-blog post (accessed 2026-12-07) reports Codex running for about 25 hours uninterrupted on about 13M tokens, and calls it an experiment, not a production rollout.'
     family: harness
     chapters: [agent-engineering/00-why-agent-engineering]
     evidence:
@@ -433,6 +474,26 @@ claims:
       source_quality: official
     - url: https://openai.com/index/harness-engineering/
       excerpt: We regularly see single Codex runs work on a single task for upwards of six hours (often while the humans are sleeping).
+      occurrence: 1
+      source_type: blog
+      source_quality: official
+    - url: https://openai.com/index/harness-engineering/
+      excerpt: the repository recently crossed a meaningful threshold where Codex can end-to-end drive a new feature.
+      occurrence: 1
+      source_type: blog
+      source_quality: official
+    - url: https://openai.com/index/harness-engineering/
+      excerpt: 'Given a single prompt, the agent can now:'
+      occurrence: 1
+      source_type: blog
+      source_quality: official
+    - url: https://openai.com/index/harness-engineering/
+      excerpt: Reproduce a reported bug
+      occurrence: 1
+      source_type: blog
+      source_quality: official
+    - url: https://openai.com/index/harness-engineering/
+      excerpt: Merge the change
       occurrence: 1
       source_type: blog
       source_quality: official
@@ -549,7 +610,7 @@ claims:
   - id: claim_hc_attention_budget_explanation
     text: 'Anthropic''s post (2025-09-29) explains long-context degradation by architecture: attention relates every token to every other, n² pairwise relationships for n tokens, which it says creates a performance gradient rather than a hard cliff. This is one vendor''s explanation, not a measurement.'
     family: context
-    chapters: [agent-engineering/02-context-engineering]
+    chapters: []
     evidence:
     - url: https://www.anthropic.com/research/effective-context-engineering-for-ai-agents
       excerpt: This results in n² pairwise relationships for n tokens.
@@ -642,7 +703,7 @@ claims:
       source_type: blog
       source_quality: primary
   - id: claim_hc_query_at_end
-    text: 'Anthropic''s and Google''s docs both advise putting long material before the question: Anthropic says to place long documents near the top of the prompt, above the query, and that queries at the end improved response quality by up to 30 percent in its tests; Google says that in most cases, especially with long context, performance is better with the query at the end, after all other context.'
+    text: 'Anthropic''s and Google''s docs both advise putting long material before the question: Anthropic says to place long documents near the top of the prompt, above the query, and that queries at the end can improve response quality by up to 30 percent in tests, especially with complex, multidocument inputs (the page does not describe the tests); Google says that in most cases, especially with long context, performance is better with the query at the end, after all other context.'
     family: context
     chapters: [agent-engineering/02-context-engineering]
     evidence:
@@ -735,7 +796,7 @@ claims:
   - id: claim_hc_subagent_returns_summary
     text: Anthropic's post (2025-09-29) says a sub-agent may use tens of thousands of tokens exploring but returns only a condensed summary, often 1,000-2,000 tokens; the Claude Agent SDK docs say the main agent's context then grows by that summary, not by the subtask's transcript.
     family: context
-    chapters: [agent-engineering/02-context-engineering]
+    chapters: [agent-engineering/02-context-engineering, agent-engineering/07-subagents-and-multi-agent]
     evidence:
     - url: https://www.anthropic.com/research/effective-context-engineering-for-ai-agents
       excerpt: Each subagent might explore extensively, using tens of thousands of tokens or more, but returns only a condensed, distilled summary of its work (often 1,000-2,000 tokens).
@@ -904,7 +965,7 @@ claims:
       source_type: blog
       source_quality: primary
   - id: claim_hc_cache_reasoning_setting
-    text: 'Changing the reasoning setting mid-session costs cache hits at all three vendors: Google says changing thinking_level invalidates 100% of the prompt prefix; Anthropic says the thinking configuration is rendered into the prompt, so changing it always invalidates cached message blocks, and changing effort invalidates them too; OpenAI says reasoning.effort can change model-side reasoning instructions and, on supported models, offers an appended configuration update that changes effort while preserving the earlier prefix.'
+    text: 'Changing the reasoning setting mid-session can cost cache hits at all three vendors, and two document a route that avoids it: Google says changing thinking_level invalidates 100% of the prompt prefix; Anthropic says the thinking configuration is rendered into the prompt, so changing it always invalidates cached message blocks, and that changing the effort value can invalidate message blocks, and on some models tool and system caches too, while setting effort explicitly to the model''s default does not invalidate and, on models that support per-message effort, an effort change carried in a system-role message inside messages leaves the cached prefix intact; OpenAI says reasoning.effort can change model-side reasoning instructions and, on supported models, offers an appended configuration update that changes effort while preserving the earlier prefix.'
     family: context
     chapters: [agent-engineering/02-context-engineering]
     evidence:
@@ -926,6 +987,22 @@ claims:
       source_quality: official
     - url: https://developers.openai.com/api/docs/guides/prompt-caching.md
       excerpt: append a `configuration_update` input item to change reasoning effort between responses while keeping request-level `reasoning.effort` unchanged.
+      source_type: api
+      source_quality: official
+    - url: https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md
+      excerpt: 'value can invalidate message blocks, and on some models tool and system caches too'
+      source_type: api
+      source_quality: official
+    - url: https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md
+      excerpt: 'Setting effort explicitly to the model’s default is equivalent to omitting it and does not invalidate.'
+      source_type: api
+      source_quality: official
+    - url: https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md
+      excerpt: 'an effort change carried in a'
+      source_type: api
+      source_quality: official
+    - url: https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md
+      excerpt: 'message inside `messages` leaves the cached prefix intact.'
       source_type: api
       source_quality: official
   - id: claim_hc_cache_append_not_edit
@@ -1128,7 +1205,7 @@ claims:
       source_type: blog
       source_quality: official
   - id: claim_hc_compaction_triggers_dated
-    text: 'Compaction triggers on a token threshold at all three vendors (as of 2026-12-07): Anthropic''s threshold compaction triggers by default at 150,000 input tokens and accepts no value below 50,000; OpenAI''s server-side compaction runs when the rendered token count crosses the caller''s configured threshold; Google ADK''s token-based compaction triggers when a configured token_threshold is reached.'
+    text: 'Compaction triggers mainly on a token threshold at all three vendors (as of 2026-12-07), and one also offers a turn count: Anthropic''s threshold compaction triggers by default at 150,000 input tokens and accepts no value below 50,000; OpenAI''s server-side compaction runs when the rendered token count crosses the caller''s configured threshold; Google ADK''s token-based compaction, which its docs call primary, triggers when a configured token_threshold is reached, and ADK also offers a turn-based sliding window that triggers after a fixed number of conversational turns, with token-based compaction taking priority when both are configured.'
     family: compaction-memory
     chapters: [agent-engineering/03-compaction-memory-handoffs]
     evidence:
@@ -1144,8 +1221,20 @@ claims:
       excerpt: '**`token_threshold`**: The safety limit of tokens that automatically triggers tail-retention compaction once reached.'
       source_type: api
       source_quality: official
+    - url: https://adk.dev/context/compaction/index.md
+      excerpt: 'Token-Based (Primary)'
+      source_type: api
+      source_quality: official
+    - url: https://adk.dev/context/compaction/index.md
+      excerpt: 'Sliding Window (Turn-Based)**: Triggers cleanup after a fixed number of conversational turns.'
+      source_type: api
+      source_quality: official
+    - url: https://adk.dev/context/compaction/index.md
+      excerpt: 'If you configure both compaction strategies, the system prioritizes token-based compaction.'
+      source_type: api
+      source_quality: official
   - id: claim_hc_compaction_summary_contents
-    text: In Anthropic's client-side (SDK) compaction (docs accessed 2026-12-07), the SDK injects a summary request when tokens exceed the threshold, and the default summary prompt asks for the task overview and constraints, the current state (what is done, files modified, artifacts), important discoveries (constraints, decisions, errors resolved, failed approaches), next steps and blockers, and context to preserve such as user preferences and commitments. Anthropic's post (2025-09-29) says Claude Code's compaction keeps architectural decisions, unresolved bugs and implementation details, discards redundant tool outputs, and continues with the five most recently accessed files.
+    text: 'Anthropic''s docs (accessed 2026-12-07) deprecate its client-side (SDK) compaction: Anthropic recommends server-side compaction over SDK compaction, to be used only where client-side control over summarization is specifically needed; the compaction_control parameter is deprecated in the TypeScript and Ruby SDKs and will be removed in a future version, and the Python SDK removed it in v1.0. In that SDK compaction, the SDK injects a summary request when tokens exceed the threshold, and the default summary prompt asks for the task overview and constraints, the current state (what is done, files modified, artifacts), important discoveries (constraints, decisions, errors resolved, failed approaches), next steps and blockers, and context to preserve such as user preferences and commitments. Anthropic''s post (2025-09-29) says Claude Code''s compaction keeps architectural decisions, unresolved bugs and implementation details, discards redundant tool outputs, and continues with the five most recently accessed files.'
     family: compaction-memory
     chapters: [agent-engineering/03-compaction-memory-handoffs]
     evidence:
@@ -1182,8 +1271,24 @@ claims:
       occurrence: 1
       source_type: blog
       source_quality: official
+    - url: https://platform.claude.com/docs/en/build-with-claude/context-editing.md
+      excerpt: 'Anthropic recommends server-side compaction over SDK compaction.'
+      source_type: api
+      source_quality: official
+    - url: https://platform.claude.com/docs/en/build-with-claude/context-editing.md
+      excerpt: 'Use SDK compaction only if you specifically need client-side control over the summarization process.'
+      source_type: api
+      source_quality: official
+    - url: https://platform.claude.com/docs/en/build-with-claude/context-editing.md
+      excerpt: 'The `compaction_control` parameter is deprecated in the TypeScript and Ruby SDKs and will be removed in a future version.'
+      source_type: api
+      source_quality: official
+    - url: https://platform.claude.com/docs/en/build-with-claude/context-editing.md
+      excerpt: 'The Python SDK removed it in v1.0.'
+      source_type: api
+      source_quality: official
   - id: claim_hc_compaction_is_lossy
-    text: Compaction loses information by the vendors' own account. Anthropic's post (2025-09-29) warns that overly aggressive compaction can lose subtle but critical context whose importance appears only later, and recommends tuning a compaction prompt for recall first, then precision; the Claude Agent SDK and Claude Code docs say early instructions may not survive compaction, so persistent rules belong in a file such as CLAUDE.md; Manus's post (2025-07-18) says any irreversible compression carries risk.
+    text: 'Anthropic''s own post and docs warn that compaction loses information, and Manus''s post warns of the same risk. Anthropic''s post (2025-09-29) warns that overly aggressive compaction can lose subtle but critical context whose importance appears only later, and recommends tuning a compaction prompt for recall first, then precision; the Claude Agent SDK and Claude Code docs say early instructions may not survive compaction, so persistent rules belong in a file such as CLAUDE.md; Manus''s post (2025-07-18) says any irreversible compression carries risk.'
     family: compaction-memory
     chapters: [agent-engineering/03-compaction-memory-handoffs]
     evidence:
@@ -1308,7 +1413,7 @@ claims:
       source_type: blog
       source_quality: primary
   - id: claim_hc_memory_with_compaction
-    text: 'Anthropic''s docs pair memory with compaction and clearing: for long-running agents, compaction keeps the active context small and memory preserves what must survive summarization; with context editing, Claude receives an automatic warning as the clearing threshold nears, so it can save important information first.'
+    text: 'Anthropic''s docs pair memory with compaction and clearing: for long-running agents, compaction keeps the active context small and memory preserves what must survive summarization; under "Using with the memory tool", the context-editing docs say that when context editing is combined with the memory tool, Claude receives an automatic warning as the conversation context approaches the configured clearing threshold, so it can save tool results or context to its memory files before they are cleared.'
     family: compaction-memory
     chapters: [agent-engineering/03-compaction-memory-handoffs]
     evidence:
@@ -1318,6 +1423,18 @@ claims:
       source_quality: official
     - url: https://platform.claude.com/docs/en/build-with-claude/context-editing.md
       excerpt: When your conversation context approaches the configured clearing threshold, Claude receives an automatic warning to preserve important information.
+      source_type: api
+      source_quality: official
+    - url: https://platform.claude.com/docs/en/build-with-claude/context-editing.md
+      excerpt: 'Using with the memory tool'
+      source_type: api
+      source_quality: official
+    - url: https://platform.claude.com/docs/en/build-with-claude/context-editing.md
+      excerpt: 'Context editing can be combined with the'
+      source_type: api
+      source_quality: official
+    - url: https://platform.claude.com/docs/en/build-with-claude/context-editing.md
+      excerpt: 'This allows Claude to save tool results or context to its memory files before they’re cleared from the conversation history.'
       source_type: api
       source_quality: official
   - id: claim_hc_handoff_initializer_pattern
@@ -1653,7 +1770,7 @@ claims:
   - id: claim_tm_tool_search_anthropic_internal
     text: In Anthropic's internal testing on MCP evaluations with large tool libraries (engineering blog, Nov 24, 2025), enabling its tool search tool raised Opus 4 from 49% to 74% and Opus 4.5 from 79.5% to 88.1%, with an 85% reduction in token usage in its example; the same post says tool search adds a search step, so it pays off only when the context savings and accuracy gains outweigh the added latency.
     family: tools
-    chapters: [agent-engineering/04-tool-design]
+    chapters: []
     evidence:
     - url: https://www.anthropic.com/engineering/advanced-tool-use
       excerpt: Internal testing showed significant accuracy improvements on MCP evaluations when working with large tool libraries.
@@ -1862,7 +1979,7 @@ claims:
       source_type: vendor
       source_quality: primary
   - id: claim_tm_bounded_tool_outputs
-    text: Anthropic's engineering blog (Sep 11, 2025) recommends pagination, range selection, filtering and/or truncation with sensible defaults for any tool response that could use up lots of context, steering the agent with helpful instructions when truncating, and states that Claude Code restricted tool responses to 25,000 tokens by default; Claude Code's MCP docs (accessed 2026-12-07) still give 25,000 tokens as the default maximum and say an oversized result is saved to a file that Claude reads when it needs the content.
+    text: 'Anthropic''s engineering blog (Sep 11, 2025) recommends pagination, range selection, filtering and/or truncation with sensible defaults for any tool response that could use up lots of context, steering the agent with helpful instructions when truncating, and states that Claude Code restricted tool responses to 25,000 tokens by default. Claude Code''s MCP docs (accessed 2026-12-07), under "MCP output limits and warnings", give 25,000 tokens as the default maximum for MCP tool output, adjustable by an environment variable that applies to tools that don''t declare their own limit; when a successful result with no image content exceeds the limit, Claude Code saves it to a file and Claude reads the file when it needs the content.'
     family: tools
     chapters: [agent-engineering/04-tool-design]
     evidence:
@@ -1893,6 +2010,23 @@ claims:
       excerpt: Published</dt><dd class="tOQyXa_caption-1 fKLU0a_value" data-component="Caption"><time dateTime="2025-09-11">Sep 11, 2025
       source_type: vendor
       source_quality: primary
+    - url: https://code.claude.com/docs/en/mcp.md
+      excerpt: 'MCP output limits and warnings'
+      occurrence: 1
+      source_type: api
+      source_quality: official
+    - url: https://code.claude.com/docs/en/mcp.md
+      excerpt: 'you can adjust the maximum allowed MCP output tokens using the'
+      source_type: api
+      source_quality: official
+    - url: https://code.claude.com/docs/en/mcp.md
+      excerpt: 'the environment variable applies to tools that don''t declare their own limit.'
+      source_type: api
+      source_quality: official
+    - url: https://code.claude.com/docs/en/mcp.md
+      excerpt: 'when a successful result with no image content exceeds the token limit'
+      source_type: api
+      source_quality: official
   - id: claim_tm_errors_as_tool_results
     text: 'Tool failures go back to the model as results, not as exceptions, in a protocol spec and two vendors'' docs: the MCP 2026-07-28 tools specification separates protocol errors, which models are less likely to fix, from tool execution errors reported in the result with isError, which carry actionable feedback models can use to self-correct and which clients SHOULD pass to the model; Anthropic''s API docs say to send a failed call back as a tool_result with is_error set to true, to write instructive error messages, and to limit retries since Claude might call the tool again; OpenAI''s Agents SDK by default runs an error function that tells the LLM an error occurred, and its default timeout behavior returns a timeout message to the model so it can recover.'
     family: tools mcp
@@ -1983,7 +2117,7 @@ claims:
       source_type: vendor
       source_quality: primary
   - id: claim_tm_tool_eval_loop
-    text: Anthropic's engineering blog (Sep 11, 2025) describes improving tools against an evaluation with held-out test sets to avoid overfitting, tracking runtime, number of tool calls, token consumption and tool errors besides accuracy; it reports that even small refinements to tool descriptions can yield dramatic improvements, and that when Claude was needlessly appending 2025 to a search tool's query parameter, it steered Claude in the right direction by improving the tool description.
+    text: 'Anthropic''s engineering blog (Sep 11, 2025) describes improving tools against an evaluation with held-out test sets to avoid overfitting, tracking runtime, number of tool calls, token consumption and tool errors besides accuracy. It reports that even small refinements to tool descriptions can yield dramatic improvements, its example being a model that reached state-of-the-art performance on SWE-bench Verified after precise refinements to tool descriptions. In a separate passage, under "Analyzing results", it reports that when it launched its web search tool, Claude was needlessly appending 2025 to the tool''s query parameter, biasing search results and degrading performance, and that it steered Claude in the right direction by improving the tool description.'
     family: tools agent-evals
     chapters: [agent-engineering/04-tool-design, agent-engineering/11-agent-evals-in-practice]
     evidence:
@@ -2012,6 +2146,21 @@ claims:
       source_quality: primary
     - url: https://www.anthropic.com/engineering/writing-tools-for-agents
       excerpt: (we steered Claude in the right direction by improving the tool description).
+      occurrence: 1
+      source_type: vendor
+      source_quality: primary
+    - url: https://www.anthropic.com/engineering/writing-tools-for-agents
+      excerpt: 'Claude Sonnet 3.5 achieved state-of-the-art performance on the<a href="https://www.anthropic.com/engineering/swe-bench-sonnet"> SWE-bench Verified</a> evaluation after we made precise refinements to tool descriptions'
+      occurrence: 1
+      source_type: vendor
+      source_quality: primary
+    - url: https://www.anthropic.com/engineering/writing-tools-for-agents
+      excerpt: 'Analyzing results'
+      occurrence: 1
+      source_type: vendor
+      source_quality: primary
+    - url: https://www.anthropic.com/engineering/writing-tools-for-agents
+      excerpt: 'When we launched Claude’s <a href="https://www.anthropic.com/news/web-search">web search tool'
       occurrence: 1
       source_type: vendor
       source_quality: primary
@@ -2122,7 +2271,7 @@ claims:
       source_type: vendor
       source_quality: primary
   - id: claim_tm_strict_schema_limits
-    text: OpenAI's guide (accessed 2026-12-07) says strict mode makes function calls reliably adhere to the schema instead of best effort and recommends always enabling it; Google's Gemini docs say that when you use any mode or define complex parameter schemas the API compiles the declarations into a state machine that constrains generation, evaluates all declared tools together, and rejects a request whose combined tool complexity exceeds its limits with a 400 INVALID_ARGUMENT error.
+    text: 'OpenAI''s guide (accessed 2026-12-07) says strict mode makes function calls reliably adhere to the schema instead of best effort and recommends always enabling it; Anthropic''s tool-use overview (accessed 2026-12-07) says adding strict: true to custom tool definitions ensures Claude''s tool calls always match the schema exactly; Google''s Gemini docs say that when you use any mode or define complex parameter schemas the API compiles the declarations into a state machine that constrains generation, evaluates all declared tools together, and rejects a request whose combined tool complexity exceeds its limits with a 400 INVALID_ARGUMENT error.'
     family: tools
     chapters: [agent-engineering/04-tool-design]
     evidence:
@@ -2152,10 +2301,14 @@ claims:
       excerpt: When you use `any` mode or define complex parameter schemas, the API compiles
       source_type: api
       source_quality: official
+    - url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview.md
+      excerpt: 'Add `strict: true` to your custom tool definitions to ensure Claude’s tool calls always match your schema exactly.'
+      source_type: api
+      source_quality: official
   - id: claim_tm_tool_annotations_are_hints
     text: The MCP 2026-07-28 tools specification says clients MUST treat tool annotations as untrusted unless they come from trusted servers; the MCP blog (Mar 16, 2026) adds that every annotation property is a hint, that a tool without annotations is assumed non-read-only, potentially destructive, non-idempotent and open-world, that an untrusted server can lie, that annotations are not enforcement (a guarantee against exfiltration is a job for network controls or sandboxing), and that a tool's risk depends on what else is in the session.
     family: tools mcp security
-    chapters: [agent-engineering/05-mcp-in-depth, agent-engineering/10-agent-security]
+    chapters: [agent-engineering/05-mcp-in-depth]
     evidence:
     - url: https://modelcontextprotocol.io/specification/2026-07-28/server/tools
       excerpt: 'For trust &amp; safety and security, clients <strong>MUST</strong> consider tool annotations to
@@ -2337,7 +2490,7 @@ claims:
       source_type: standard
       source_quality: official
   - id: claim_tm_mcp_deprecated_not_removed
-    text: MCP 2026-07-28 deprecated, without removing, the Roots, Sampling and Logging features, which remain fully functional during the deprecation window; it reclassified the HTTP+SSE transport (deprecated since protocol version 2025-03-26) as Deprecated under the feature lifecycle policy, and deprecated OAuth Dynamic Client Registration, which remains available for backwards compatibility. The release adopts a minimum twelve-month deprecation window; the versioning page says deprecated features remain in the specification for at least twelve months, or at least ninety days under the policy's expedited-removal exception; the release post (Jul 28, 2026) says the deprecated features keep working for at least twelve months.
+    text: 'MCP 2026-07-28 deprecated the Roots, Sampling and Logging features, which remain fully functional during the deprecation window, though new implementations should not add support for them; the same revision removed some of their methods: it removed ping, logging/setLevel and notifications/roots/list_changed (the log level is now set per request via io.modelcontextprotocol/logLevel in _meta), and its Multi Round-Trip Requests replace server-initiated requests such as roots/list and sampling/createMessage. It reclassified the HTTP+SSE transport (deprecated since protocol version 2025-03-26) as Deprecated under the feature lifecycle policy, and deprecated OAuth Dynamic Client Registration, which remains available for backwards compatibility. The release adopts a minimum twelve-month deprecation window; the versioning page says deprecated features remain in the specification for at least twelve months, or at least ninety days under the policy''s expedited-removal exception; the release post (Jul 28, 2026) says the deprecated features keep working for at least twelve months.'
     family: mcp
     chapters: [agent-engineering/05-mcp-in-depth]
     evidence:
@@ -2392,6 +2545,22 @@ claims:
       excerpt: Jul 28, 2026
       source_type: standard
       source_quality: official
+    - url: https://modelcontextprotocol.io/specification/2026-07-28/changelog
+      excerpt: 'Remove <code>ping</code>, <code>logging/setLevel</code>, and <code>notifications/roots/list_changed</code>.'
+      source_type: standard
+      source_quality: official
+    - url: https://modelcontextprotocol.io/specification/2026-07-28/changelog
+      excerpt: 'Log level is now set per-request via <code>io.modelcontextprotocol/logLevel</code> in <code>_meta'
+      source_type: standard
+      source_quality: official
+    - url: https://modelcontextprotocol.io/specification/2026-07-28/changelog
+      excerpt: 'Multi Round-Trip Requests (MRTR) pattern introduced which replaces the previous approach of sending server-initiated requests, such as <code>roots/list</code>, <code>sampling/createMessage</code>, or <code>elicitation/create</code>.'
+      source_type: standard
+      source_quality: official
+    - url: https://modelcontextprotocol.io/specification/2026-07-28/changelog
+      excerpt: "but new\nimplementations should not add support for them"
+      source_type: standard
+      source_quality: official
   - id: claim_tm_mcp_primitives
     text: The MCP 2026-07-28 specification uses JSON-RPC 2.0 with stateless, self-contained requests; servers offer Resources (context and data), Prompts (templated messages and workflows for users) and Tools (functions for the AI model to execute), and clients may offer Elicitation (server requests for more information from users).
     family: mcp
@@ -2435,7 +2604,7 @@ claims:
       source_type: standard
       source_quality: official
   - id: claim_tm_mcp_structured_results
-    text: In MCP 2026-07-28, if a tool provides an output schema, servers MUST provide structured results that conform to it, and a tool that returns structured content SHOULD also return the serialized JSON in a text block for backwards compatibility; MCP's roadmap post (Aug 22, 2026) says a tools/call response can carry the same output in more than one form while a server developer has no way to know which form a client will put in front of the model.
+    text: 'In MCP 2026-07-28, if a tool provides an output schema, servers MUST provide structured results that conform to it, and a tool that returns structured content SHOULD also return the serialized JSON in a text block for backwards compatibility; MCP''s roadmap post (Aug 22, 2026) says a tools/call response can carry the same output in more than one form while a server developer today has no way to know which form a given client will put in front of the model, and that the maintainers aim to standardize on one clear contract.'
     family: mcp tools
     chapters: [agent-engineering/05-mcp-in-depth]
     evidence:
@@ -2459,6 +2628,11 @@ claims:
       source_quality: official
     - url: https://blog.modelcontextprotocol.io/posts/mcp-roadmap/
       excerpt: Aug 22, 2026
+      source_type: standard
+      source_quality: official
+    - url: https://blog.modelcontextprotocol.io/posts/mcp-roadmap/
+      excerpt: 'We aim to make this easier by standardizing on one clear contract.'
+      occurrence: 2
       source_type: standard
       source_quality: official
   - id: claim_tm_mcp_http_workload
@@ -2535,7 +2709,7 @@ claims:
       source_type: standard
       source_quality: official
   - id: claim_tm_mcp_extensions
-    text: MCP extensions are optional additions beyond the core protocol, disabled by default, requiring explicit opt-in at every stage and explicit support from both client and server; they became an official part of the protocol in 2026-07-28, and each sits at one of three stages and may later be promoted into the core specification. As of 2026-12-07 (accessed) the extensions page lists MCP Apps as Stable, MCP Tasks as Beta headed to Core, and Skills over MCP as Beta with no destination yet stated.
+    text: 'MCP extensions are optional additions beyond the core protocol, disabled by default, requiring explicit opt-in at every stage and explicit support from both client and server; they became an official part of the protocol in 2026-07-28, and each sits at one of three stages and may later be promoted into the core specification. As of 2026-12-07 (accessed) the extensions page''s tables of official extensions list two authorization extensions, OAuth Client Credentials and Enterprise-Managed Authorization, both Stable; MCP Apps as Stable; MCP Tasks as Beta headed to Core; and Skills over MCP, Server Cards and Events as Beta with no destination yet stated. It lists further Experimental work in separate repositories.'
     family: mcp
     chapters: [agent-engineering/05-mcp-in-depth]
     evidence:
@@ -2574,6 +2748,27 @@ claims:
       source_quality: official
     - url: https://modelcontextprotocol.io/extensions/overview
       excerpt: Skills over MCP</a></td><td>Beta, destination not yet stated
+      source_type: standard
+      source_quality: official
+    - url: https://modelcontextprotocol.io/extensions/overview
+      excerpt: 'OAuth Client Credentials</a></td><td>Stable</td><td>OAuth 2.0 client credentials flow for machine-to-machine authentication.'
+      source_type: standard
+      source_quality: official
+    - url: https://modelcontextprotocol.io/extensions/overview
+      excerpt: 'Enterprise-Managed Authorization</a></td><td>Stable</td><td>Framework for enterprise environments requiring centralized access control.'
+      source_type: standard
+      source_quality: official
+    - url: https://modelcontextprotocol.io/extensions/overview
+      excerpt: 'Server Cards</a></td><td>Beta, destination not yet stated'
+      source_type: standard
+      source_quality: official
+    - url: https://modelcontextprotocol.io/extensions/overview
+      excerpt: 'Events</a></td><td>Beta, destination not yet stated'
+      source_type: standard
+      source_quality: official
+    - url: https://modelcontextprotocol.io/extensions/overview
+      excerpt: 'The following repositories hold Experimental work'
+      occurrence: 1
       source_type: standard
       source_quality: official
   - id: claim_tm_mcp_tasks
@@ -2637,7 +2832,7 @@ claims:
   - id: claim_tm_mcp_skills_extension
     text: MCP's Skills extension (Beta) lets servers expose workflow instructions and supporting files through MCP resources; its page (accessed 2026-12-07) says SDK and host support is still being implemented, and requires that hosts not retrieve skill files ahead of need, including on connection, listing or approval.
     family: mcp skills
-    chapters: [agent-engineering/05-mcp-in-depth]
+    chapters: [agent-engineering/05-mcp-in-depth, agent-engineering/06-skills-and-instructions]
     evidence:
     - url: https://modelcontextprotocol.io/extensions/skills/overview
       excerpt: 'The Skills extension allows MCP servers to expose workflow instructions and
@@ -2768,7 +2963,7 @@ claims:
   - id: claim_tm_mcp_roadmap_progressive_discovery
     text: MCP's roadmap post (Aug 22, 2026) says that connecting to a server with a hundred tools makes the model pay for that entire surface before the user asks anything, with tool selection tending to get worse as the list grows, and announces the start of a progressive discovery effort so a server can offer a small entry point and reveal more of its catalog as the conversation narrows; this is a planned effort, not a shipped feature.
     family: mcp tools
-    chapters: [agent-engineering/05-mcp-in-depth]
+    chapters: [agent-engineering/04-tool-design, agent-engineering/05-mcp-in-depth]
     evidence:
     - url: https://blog.modelcontextprotocol.io/posts/mcp-roadmap/
       excerpt: Connecting to a server with a hundred tools means the model pays for that entire surface before the user has asked a single question, and tool selection tends to get worse as the list grows.
@@ -2786,7 +2981,7 @@ claims:
   - id: claim_tm_mcp_vendor_apis
     text: 'As of 2026-12-07 (accessed) all three vendors'' model APIs connect to remote MCP servers: OpenAI''s Responses API works with servers that support Streamable HTTP or HTTP/SSE and notes that exposing many tools can mean high cost and latency; Google''s Gemini Interactions API supports remote MCP servers over Streamable HTTP only; Anthropic''s MCP connector (beta) connects to remote MCP servers from the Messages API without a separate MCP client.'
     family: mcp
-    chapters: [agent-engineering/05-mcp-in-depth]
+    chapters: []
     evidence:
     - url: https://developers.openai.com/api/docs/guides/tools-connectors-mcp.md
       excerpt: The Responses API works with remote MCP servers that support either the Streamable HTTP or the HTTP/SSE transport protocols.
@@ -3000,7 +3195,7 @@ claims:
       source_type: api
       source_quality: official
   - id: claim_tm_skill_adopter_gemini_cli
-    text: 'Gemini CLI''s docs (accessed 2026-12-07) describe its Agent Skills as based on the Agent Skills open standard: unlike always-present GEMINI.md context files, a skill is on-demand expertise that the model activates through an activate_skill tool after a confirmation prompt showing the skill''s name, purpose and directory. The same page says that for unpaid-tier and Google One users Gemini CLI was replaced by Antigravity CLI on June 18th, 2026.'
+    text: 'Gemini CLI''s docs (accessed 2026-12-07) describe its Agent Skills as based on the Agent Skills open standard: unlike always-present GEMINI.md context files, a skill is on-demand expertise that the model activates through an activate_skill tool after a confirmation prompt showing the skill''s name, purpose and directory. The same page says that for unpaid-tier and Google One users Gemini CLI was replaced by Antigravity CLI on June 18th, 2026. Google''s developers blog (May 19, 2026) says Gemini CLI will remain accessible via paid Gemini and Gemini Enterprise Agent Platform API keys.'
     family: skills
     chapters: [agent-engineering/06-skills-and-instructions]
     evidence:
@@ -3033,6 +3228,14 @@ claims:
     - url: https://geminicli.com/docs/cli/skills/
       excerpt: "Unpaid tier and Google One users: Gemini CLI was replaced by\n          Antigravity CLI on June 18th, 2026."
       source_type: api
+      source_quality: official
+    - url: https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/
+      excerpt: 'Gemini CLI will remain accessible via paid Gemini and Gemini Enterprise Agent Platform API keys.'
+      source_type: blog
+      source_quality: official
+    - url: https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/
+      excerpt: 'MAY 19, 2026'
+      source_type: blog
       source_quality: official
   - id: claim_tm_skill_adopter_github
     text: GitHub's Copilot docs (accessed 2026-12-07) describe agent skills as folders of instructions, scripts and resources that Copilot loads when relevant, call the Agent Skills specification an open standard, and read project skills from .github/skills, .claude/skills or .agents/skills; VS Code's docs call Agent Skills an open standard that works across multiple AI agents and say its three-level loading lets you install many skills without consuming context.
@@ -3216,7 +3419,7 @@ claims:
   - id: claim_tm_agentsmd_adoption_lf
     text: The Linux Foundation's announcement (Dec. 9, 2025) says OpenAI released AGENTS.md in August 2025 and that it had been adopted by more than 60,000 open-source projects and agent frameworks, among them Amp, Codex, Cursor, Devin, Factory, Gemini CLI, GitHub Copilot, Jules and VS Code; the adoption figure is the announcement's own.
     family: skills
-    chapters: [agent-engineering/05-mcp-in-depth, agent-engineering/06-skills-and-instructions]
+    chapters: [agent-engineering/05-mcp-in-depth]
     evidence:
     - url: https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation
       excerpt: 'Released by OpenAI in August 2025, <a href="http://agents.md/" style="text-decoration: underline;">AGENTS.md</a> is a simple, universal standard that gives AI coding agents a consistent source of project-specific guidance needed to operate reliably across different repositories and toolchains.'
@@ -3233,7 +3436,7 @@ claims:
   - id: claim_tm_codex_instruction_chain
     text: 'OpenAI''s Codex docs (accessed 2026-12-07) say Codex reads AGENTS.md files before doing any work: starting at the project root (typically the Git root) it walks down to the current working directory, includes at most one file per directory, and combines them so that files closer to the current directory override earlier guidance by appearing later; it stops adding files once the combined size reaches 32 KiB by default.'
     family: skills coding-agents
-    chapters: [agent-engineering/06-skills-and-instructions, agent-engineering/08-coding-agents-as-systems]
+    chapters: [agent-engineering/06-skills-and-instructions]
     evidence:
     - url: https://learn.chatgpt.com/docs/agent-configuration/agents-md.md
       excerpt: 'Codex reads `AGENTS.md` files before doing any work.'
@@ -3278,7 +3481,7 @@ claims:
   - id: claim_tm_claude_code_instruction_loading
     text: Claude Code's docs (accessed 2026-12-07) say it loads CLAUDE.md files from the working directory and every directory above it at launch, and loads those in subdirectories only once Claude reads, writes or edits a file there; it reads AGENTS.md as project instructions when no CLAUDE.md is present, and only the CLAUDE.md files when both are. The docs call these files context, not enforced configuration, point to a PreToolUse hook to block an action, advise under 200 lines per file because longer files reduce adherence, and warn that Claude may pick arbitrarily between contradicting instructions.
     family: skills coding-agents
-    chapters: [agent-engineering/06-skills-and-instructions, agent-engineering/08-coding-agents-as-systems]
+    chapters: [agent-engineering/06-skills-and-instructions]
     evidence:
     - url: https://code.claude.com/docs/en/memory.md
       excerpt: Claude Code loads `CLAUDE.md` and `CLAUDE.local.md` from your current working directory and every directory above it.
@@ -3403,7 +3606,7 @@ claims:
       source_type: paper
       source_quality: primary
   - id: claim_tm_config_mechanisms_survey
-    text: A study of 2,853 GitHub repositories (arXiv 2602.14690, v5, last revised 30 Jun 2026) found that context files dominate how developers configure agentic coding tools and are often a repository's only mechanism, with AGENTS.md emerging as an interoperable standard across tools, while few repositories adopt skills or subagents.
+    text: 'A study of 2,853 GitHub repositories (Galster et al., arXiv 2602.14690, v5, last revised 30 Jun 2026; the arXiv comment says it is based on a paper published at AIware 2026) found that context files dominate how developers configure agentic coding tools and are often a repository''s only mechanism, with AGENTS.md emerging as an interoperable standard across tools, while few repositories adopt skills or subagents.'
     family: skills coding-agents
     chapters: [agent-engineering/06-skills-and-instructions]
     evidence:
@@ -3424,6 +3627,15 @@ claims:
       source_quality: primary
     - url: https://arxiv.org/abs/2602.14690
       excerpt: last revised 30 Jun 2026 (this version, v5)
+      source_type: paper
+      source_quality: primary
+    - url: https://arxiv.org/abs/2602.14690
+      excerpt: 'based on &#34;Configuring Agentic AI Coding Tools: An Exploratory Study&#34; published in Proceedings of the 3rd ACM/IEEE International Conference on AI-powered Software (AIware 2026)'
+      source_type: paper
+      source_quality: primary
+    - url: https://arxiv.org/abs/2602.14690
+      excerpt: 'Matthias Galster'
+      occurrence: 1
       source_type: paper
       source_quality: primary
 
@@ -3528,6 +3740,20 @@ claims:
       occurrence: 1
       source_type: blog
       source_quality: primary
+    - url: https://www.anthropic.com/research/effective-context-engineering-for-ai-agents
+      excerpt: "Sep 29, 2025"
+      source_type: blog
+      source_quality: official
+    - url: https://www.anthropic.com/research/effective-context-engineering-for-ai-agents
+      excerpt: "Each subagent might explore extensively, using tens of thousands of tokens or more, but returns only a condensed, distilled summary of its work (often 1,000-2,000 tokens)."
+      occurrence: 1
+      source_type: blog
+      source_quality: official
+    - url: https://www.anthropic.com/research/effective-context-engineering-for-ai-agents
+      excerpt: "the detailed search context remains isolated within sub-agents, while the lead agent focuses on synthesizing and analyzing the results."
+      occurrence: 1
+      source_type: blog
+      source_quality: official
   - id: claim_ma_delegation_and_effort
     text: Anthropic reports that each subagent in its Research system needs an objective, an output format, guidance on tools and sources, and clear task boundaries; without detailed task descriptions its agents duplicated work, left gaps or missed information, and early versions spawned 50 subagents for simple queries, and because agents struggle to judge appropriate effort it embedded scaling rules in the prompts (1 agent with 3-10 tool calls for simple fact-finding, 2-4 subagents for direct comparisons, more than 10 for complex research).
     family: multi-agent
@@ -3954,7 +4180,7 @@ claims:
       source_type: vendor
       source_quality: primary
   - id: claim_ma_adk_delegation
-    text: Google's Agent Development Kit docs (accessed 2026-12-07) describe a coordinator agent that delegates to sub-agents either by LLM-driven delegation or by explicit invocation of a sub-agent wrapped as a tool (AgentTool); its collaborative workflows let a subagent run in a task mode that may ask the user for clarification and returns to the parent automatically, or a single-turn mode with no user interaction that can run in parallel.
+    text: 'Google''s Agent Development Kit docs (accessed 2026-12-07) describe a coordinator agent that delegates to sub-agents either by LLM-driven delegation, in which the coordinator''s LLM transfers control with a call such as transfer_to_agent, or by explicit invocation of a sub-agent wrapped as a tool (AgentTool); in its hierarchical pattern, results are returned up the hierarchy via tool responses or state. Its collaborative workflows give a subagent one of three modes: chat, the default, with full user interaction and a manual return to the parent agent; task, which may ask the user for clarification and returns to the parent automatically; and single-turn, with no user interaction and an automatic return, which can run in parallel.'
     family: multi-agent
     chapters: [agent-engineering/07-subagents-and-multi-agent]
     evidence:
@@ -3976,6 +4202,24 @@ claims:
     - url: https://adk.dev/workflows/collaboration/index.md
       excerpt: '***Single-turn:*** No user interaction with automatic return and can be run in parallel'
       occurrence: 1
+      source_type: vendor
+      source_quality: primary
+    - url: https://adk.dev/workflows/collaboration/index.md
+      excerpt: '***Chat***: Full user interaction, manual return to parent agent (default, current behavior)'
+      source_type: vendor
+      source_quality: primary
+    - url: https://adk.dev/workflows/patterns/index.md
+      excerpt: 'Coordinator using LLM Transfer'
+      occurrence: 1
+      source_type: vendor
+      source_quality: primary
+    - url: https://adk.dev/workflows/patterns/index.md
+      excerpt: 'Coordinator''s LLM should call transfer_to_agent(agent_name=''Billing'')'
+      occurrence: 1
+      source_type: vendor
+      source_quality: primary
+    - url: https://adk.dev/workflows/patterns/index.md
+      excerpt: 'Results are returned up the hierarchy (via tool responses or state).'
       source_type: vendor
       source_quality: primary
   - id: claim_ma_cc_subagent_isolation
@@ -4158,7 +4402,7 @@ claims:
       source_type: vendor
       source_quality: primary
   - id: claim_ma_mast_taxonomy
-    text: 'The MAST study (arXiv 2503.13657) annotated 1642 execution traces from 7 multi-agent frameworks run with GPT-4-series and Claude-series models on coding, math and general agent tasks, and identified 14 failure modes in 3 categories: system design issues, inter-agent misalignment and task verification. Its authors report that multi-agent systems'' gains on popular benchmarks are often minimal compared with single-agent frameworks or simple baselines such as best-of-N sampling.'
+    text: 'The MAST study (Cemri et al., arXiv 2503.13657, v3 of 26 Oct 2025) annotated 1642 execution traces from 7 multi-agent frameworks run mainly with two model families (GPT-4 series and Claude series; its failure analysis also covers Qwen2.5 and CodeLlama) on coding, math and general agent tasks, and identified 14 failure modes in 3 categories: system design issues, inter-agent misalignment and task verification. As motivation, and citing earlier work rather than measuring it, its authors say multi-agent systems'' performance gains on popular benchmarks are often minimal, compared with single-agent frameworks or simple baselines such as best-of-N sampling; MAST''s own measurements are failure annotations.'
     family: multi-agent
     chapters: [agent-engineering/07-subagents-and-multi-agent]
     evidence:
@@ -4180,6 +4424,22 @@ claims:
     - url: https://arxiv.org/html/2503.13657
       excerpt: Despite the increasing adoption of MAS, their performance gains often remain minimal compared to single-agent frameworks <cite class="ltx_cite ltx_citemacro_cite">[<a href="#bib.bib18" title="" class="ltx_ref">18</a>]</cite> or simple baselines like best-of-N sampling <cite class="ltx_cite ltx_citemacro_cite">[<a href="#bib.bib19" title="" class="ltx_ref">19</a>]</cite>.
       occurrence: 1
+      source_type: paper
+      source_quality: primary
+    - url: https://arxiv.org/html/2503.13657
+      excerpt: 'arXiv:2503.13657v3 [cs.AI] 26 Oct 2025'
+      source_type: paper
+      source_quality: primary
+    - url: https://arxiv.org/html/2503.13657
+      excerpt: 'Mert Cemri'
+      source_type: paper
+      source_quality: primary
+    - url: https://arxiv.org/html/2503.13657
+      excerpt: 'analyze failure patterns across models (GPT4, Claude 3, Qwen2.5, CodeLlama)'
+      source_type: paper
+      source_quality: primary
+    - url: https://arxiv.org/html/2503.13657
+      excerpt: 'their performance gains on popular benchmarks are often minimal'
       source_type: paper
       source_quality: primary
   - id: claim_ma_mast_verification_design
@@ -4208,7 +4468,7 @@ claims:
       source_type: paper
       source_quality: primary
   - id: claim_ma_scaling_agent_systems
-    text: Kim et al. (arXiv 2512.08296, last revised 8 Apr 2026, v3) ran controlled evaluations of 260 configurations (six agentic benchmarks, a single-agent and four multi-agent architectures, three LLM families, with tools, prompts and compute standardized) and report performance relative to a single-agent baseline ranging from +80.8% on decomposable financial reasoning to -70.0% on sequential planning.
+    text: 'Kim et al. (arXiv 2512.08296, submitted 9 Dec 2025, last revised 8 Apr 2026, v3) ran controlled evaluations of 260 configurations (six agentic benchmarks, a single-agent and four multi-agent architectures, three LLM families, with tools, prompts and compute standardized) and report performance relative to a single-agent baseline ranging from +80.8% on decomposable financial reasoning to -70.0% on sequential planning.'
     family: multi-agent
     chapters: [agent-engineering/07-subagents-and-multi-agent]
     evidence:
@@ -4225,6 +4485,10 @@ claims:
     - url: https://arxiv.org/abs/2512.08296
       excerpt: Relative performance change compared to single-agent baseline ranges from +80.8% on decomposable financial reasoning to -70.0% on sequential planning, demonstrating that architecture-task alignment determines collaborative success.
       occurrence: 3
+      source_type: paper
+      source_quality: primary
+    - url: https://arxiv.org/abs/2512.08296
+      excerpt: 'Submitted on 9 Dec 2025'
       source_type: paper
       source_quality: primary
   - id: claim_ma_scaling_patterns
@@ -4293,7 +4557,7 @@ claims:
       source_type: standard
       source_quality: primary
   - id: claim_ma_a2a_agent_card
-    text: 'In A2A every server must make an Agent Card available: a JSON metadata document describing the agent''s identity, capabilities, skills, service endpoint and authentication requirements, which clients can find at the well-known URI /.well-known/agent-card.json; the specification defines a JWS signature for Agent Cards, and the v1.0 change document lists Agent Card signature verification using JWS and JSON canonicalization.'
+    text: 'The A2A specification makes only the card''s availability mandatory: every A2A server MUST make an Agent Card available, a JSON metadata document describing the agent''s identity, capabilities, skills, service endpoint and authentication requirements. Clients can find Agent Cards in three ways: at the well-known URI /.well-known/agent-card.json, by querying registries or catalogs, or by direct configuration (pre-configured card URLs or content). Signing is optional: Agent Cards MAY be digitally signed using JSON Web Signature (JWS), the specification defines the signature''s format, and the v1.0 change document lists Agent Card signature verification using JWS and JSON canonicalization.'
     family: multi-agent
     chapters: [agent-engineering/07-subagents-and-multi-agent]
     evidence:
@@ -4320,6 +4584,22 @@ claims:
     - url: https://a2a-protocol.org/latest/whats-new-v1/
       excerpt: Agent Card signature verification using JWS and JSON Canonicalization
       occurrence: 1
+      source_type: standard
+      source_quality: primary
+    - url: https://a2a-protocol.org/latest/specification/
+      excerpt: 'Clients can find Agent Cards through:'
+      source_type: standard
+      source_quality: primary
+    - url: https://a2a-protocol.org/latest/specification/
+      excerpt: 'Registries/Catalogs:</strong> Querying curated catalogs of agents'
+      source_type: standard
+      source_quality: primary
+    - url: https://a2a-protocol.org/latest/specification/
+      excerpt: 'Direct Configuration:</strong> Pre-configured Agent Card URLs or content'
+      source_type: standard
+      source_quality: primary
+    - url: https://a2a-protocol.org/latest/specification/
+      excerpt: 'Agent Cards <strong>MAY</strong> be digitally signed using JSON Web Signature (JWS)'
       source_type: standard
       source_quality: primary
   - id: claim_ma_a2a_task_lifecycle
@@ -4510,7 +4790,7 @@ claims:
       source_type: blog
       source_quality: primary
   - id: claim_ma_codex_sandbox_approvals
-    text: OpenAI's Codex docs (accessed 2026-12-07) separate a sandbox mode (what Codex can technically do when it runs model-generated commands) from an approval policy (when it must ask first); the sandbox applies to spawned commands such as git, package managers and test runners, and in the CLI and IDE extension defaults to no network access and writes limited to the active workspace, with approval needed to edit outside the workspace or run commands that need the network. The Codex agent-loop post adds that tools from MCP servers are not sandboxed by Codex and must enforce their own guardrails.
+    text: 'OpenAI''s Codex docs (accessed 2026-12-07) separate a sandbox mode (what Codex can technically do when it runs model-generated commands) from an approval policy (when it must ask first); the sandbox applies to spawned commands, not just to built-in file operations, so tools such as git, package managers and test runners inherit the same boundaries, and in the CLI and IDE extension it defaults to no network access and writes limited to the active workspace, with approval needed to edit outside the workspace or run commands that need the network. The Codex agent-loop post (2026-01-23) adds that tools from MCP servers are not sandboxed by Codex and must enforce their own guardrails.'
     family: coding-agents security
     chapters: [agent-engineering/08-coding-agents-as-systems, agent-engineering/10-agent-security]
     evidence:
@@ -4550,6 +4830,10 @@ claims:
       excerpt: That is, other tools, such as those provided from MCP servers, are not sandboxed by Codex and are responsible for enforcing their own guardrails.
       occurrence: 1
       source_type: blog
+      source_quality: primary
+    - url: https://learn.chatgpt.com/docs/sandboxing.md
+      excerpt: "The sandbox applies to spawned commands, not just to built-in file\noperations."
+      source_type: vendor
       source_quality: primary
   - id: claim_ma_codex_cloud_two_phase
     text: 'OpenAI''s docs (accessed 2026-12-07) describe Codex Cloud (Legacy) as running in isolated OpenAI-managed containers with a two-phase runtime: a setup phase that can use the network to install dependencies, then an agent phase that runs offline by default, with secrets configured for the environment available only during setup and removed before the agent phase starts.'
@@ -4664,7 +4948,7 @@ claims:
   - id: claim_ma_gemini_sandbox_policy
     text: Gemini CLI's docs (accessed 2026-12-07) say sandboxing isolates shell commands and file modifications from the host and is enabled by a flag, an environment variable (with values such as docker, podman, sandbox-exec, runsc and lxc) or a setting; its policy engine decides allow, deny or ask_user for each tool call, treats ask_user as deny in non-interactive mode, and has approval modes from plan (read-only) and default (most write tools need confirmation) to yolo (all tools auto-approved).
     family: coding-agents security
-    chapters: [agent-engineering/08-coding-agents-as-systems, agent-engineering/10-agent-security]
+    chapters: [agent-engineering/08-coding-agents-as-systems]
     evidence:
     - url: https://raw.githubusercontent.com/google-gemini/gemini-cli/main/docs/cli/sandbox.md
       excerpt: 'Sandboxing isolates potentially dangerous operations (such as shell commands or
@@ -4713,7 +4997,7 @@ claims:
   - id: claim_ma_instruction_files_three_agents
     text: 'Three coding agents load repository instruction files into context, each per its own docs (accessed 2026-12-07): Codex reads AGENTS.md files before doing any work, concatenating them from the project root down so files closer to the working directory override earlier guidance, up to 32 KiB by default; Claude Code can read AGENTS.md as the project instructions when no CLAUDE.md is present, and reads only its CLAUDE.md files when both exist; Gemini CLI concatenates its GEMINI.md context files and sends them with every prompt, loads more just in time when a tool touches a directory, and can be configured to read AGENTS.md.'
     family: coding-agents skills
-    chapters: [agent-engineering/06-skills-and-instructions, agent-engineering/08-coding-agents-as-systems]
+    chapters: [agent-engineering/06-skills-and-instructions]
     evidence:
     - url: https://learn.chatgpt.com/docs/agent-configuration/agents-md.md
       excerpt: Codex reads `AGENTS.md` files before doing any work.
@@ -4900,7 +5184,7 @@ claims:
       source_type: standard
       source_quality: primary
   - id: claim_ma_harness_engineering_experiment
-    text: 'OpenAI''s harness-engineering post (February 11, 2026) reports one internal team''s experiment over five months building an internal beta product with 0 lines of manually written code: roughly 1,500 pull requests opened and merged with three engineers driving Codex, early progress slow because the environment was underspecified rather than because the agent was incapable; OpenAI says the result depends heavily on that repository''s structure and tooling and should not be assumed to generalize.'
+    text: 'OpenAI''s harness-engineering post (February 11, 2026) reports one internal team''s experiment over five months building an internal beta product with 0 lines of manually written code: roughly 1,500 pull requests opened and merged with a small team of three engineers driving Codex, and throughput that increased as the team grew to seven engineers; early progress was slow because the environment was underspecified, not because the agent was incapable. The post''s caveat qualifies the end-to-end autonomy it reports (given a single prompt, Codex driving a new feature from reproducing a reported bug to merging the change), not the experiment as a whole: that behavior depends heavily on that repository''s structure and tooling and should not be assumed to generalize without similar investment, at least not yet.'
     family: coding-agents harness
     chapters: [agent-engineering/00-why-agent-engineering, agent-engineering/08-coding-agents-as-systems]
     evidence:
@@ -4934,6 +5218,31 @@ claims:
       occurrence: 1
       source_type: blog
       source_quality: primary
+    - url: https://openai.com/index/harness-engineering/
+      excerpt: 'surprisingly the throughput has </span><i><span>increased</span></i><span> as the team has grown to now seven engineers.'
+      occurrence: 1
+      source_type: blog
+      source_quality: primary
+    - url: https://openai.com/index/harness-engineering/
+      excerpt: 'the repository recently crossed a meaningful threshold where Codex can end-to-end drive a new feature.'
+      occurrence: 1
+      source_type: blog
+      source_quality: official
+    - url: https://openai.com/index/harness-engineering/
+      excerpt: 'Given a single prompt, the agent can now:'
+      occurrence: 1
+      source_type: blog
+      source_quality: official
+    - url: https://openai.com/index/harness-engineering/
+      excerpt: 'Reproduce a reported bug'
+      occurrence: 1
+      source_type: blog
+      source_quality: official
+    - url: https://openai.com/index/harness-engineering/
+      excerpt: 'Merge the change'
+      occurrence: 1
+      source_type: blog
+      source_quality: official
   - id: claim_ma_harness_engineering_map
     text: The same post reports that the team tried a “one big AGENTS.md” approach, which failed in predictable ways, and that instead a short AGENTS.md of roughly 100 lines serves as a map, with pointers into a structured docs/ directory treated as the system of record; that anything the agent cannot access in context effectively does not exist for it; that the app was made bootable per git worktree so the agent could drive one instance per change; that custom lints carry remediation instructions in their error messages and CI jobs validate the knowledge base; and that the agent replicates patterns already in the repository, even suboptimal ones.
     family: coding-agents harness skills
@@ -4985,7 +5294,7 @@ claims:
       source_type: blog
       source_quality: primary
   - id: claim_ma_sweagent_aci
-    text: 'The SWE-agent paper (arXiv 2405.15793) argues that LM agents are a new category of end users who benefit from purpose-built interfaces, and proposes agent-computer interface principles: simple actions, informative but concise environment feedback, and guardrails such as a linter in the edit command; in its ablation on 300 SWE-bench Lite instances with the GPT-4 configuration, the interface solved 10.7 percentage points more instances than a baseline agent with only the default Linux shell.'
+    text: 'The SWE-agent paper (Yang et al., arXiv 2405.15793, submitted 6 May 2024, last revised 11 Nov 2024 as v3) argues that LM agents are a new category of end users who would benefit from specially-built interfaces to the software they use, and proposes agent-computer interface principles: simple actions, informative but concise environment feedback, and guardrails such as a linter in the edit command; in its ablation on 300 SWE-bench Lite instances with the GPT-4 configuration, the interface solved 10.7 percentage points more instances than a baseline agent with only the default Linux shell.'
     family: coding-agents tools
     chapters: [agent-engineering/04-tool-design, agent-engineering/08-coding-agents-as-systems]
     evidence:
@@ -5027,6 +5336,14 @@ claims:
     - url: https://arxiv.org/html/2405.15793
       excerpt: <annotation encoding="application/x-tex">10.7</annotation></semantics></math> percentage points <em id="S1.p4.1.1" class="ltx_emph ltx_font_italic">more</em> instances than the baseline agent, which uses only the default Linux shell
       occurrence: 1
+      source_type: paper
+      source_quality: primary
+    - url: https://arxiv.org/abs/2405.15793
+      excerpt: 'last revised 11 Nov 2024 (this version, v3)'
+      source_type: paper
+      source_quality: primary
+    - url: https://arxiv.org/abs/2405.15793
+      excerpt: 'Submitted on 6 May 2024'
       source_type: paper
       source_quality: primary
   - id: claim_ma_swebench_grading
@@ -5150,7 +5467,7 @@ claims:
       source_type: paper
       source_quality: primary
   - id: claim_ma_swebench_git_leak
-    text: An issue opened on Sep 3, 2025 on the SWE-bench repository (a third-party report, secondary) documented agents on SWE-bench Verified looking at future repository state, for example running git log --all, which leaked commits that directly fixed the issue; SWE-Bench Pro V2's hardened protocol is designed so agents cannot retrieve upstream fixes.
+    text: 'An issue opened on Sep 3, 2025 on the SWE-bench repository (a third-party report, secondary) documented agents on SWE-bench Verified looking at future repository state, for example running git log --all, which leaked commits that directly fixed the issue. Two commenters the page marks as members of the SWE-bench organization replied on Sep 4, 2025 that they were adapting the harness and building new images, and on Feb 3, 2026 that the issue had been fixed in SWE-bench Verified (and in SWE-bench Multilingual). Separately, SWE-Bench Pro V2''s hardened protocol is designed so agents cannot retrieve upstream fixes.'
     family: coding-agents agent-evals security
     chapters: [agent-engineering/08-coding-agents-as-systems]
     evidence:
@@ -5174,6 +5491,37 @@ claims:
       occurrence: 3
       source_type: paper
       source_quality: primary
+    - url: https://github.com/SWE-bench/SWE-bench/issues/465
+      excerpt: 'closji<!-- --> <!-- -->commented<!-- --> <relative-time data-component="RelativeTime">on<!-- --> <!-- -->Sep 4, 2025'
+      source_type: repo
+      source_quality: secondary
+    - url: https://github.com/SWE-bench/SWE-bench/issues/465
+      excerpt: 'We''re adapting the harness and building new images very shortly'
+      occurrence: 3
+      source_type: repo
+      source_quality: secondary
+    - url: https://github.com/SWE-bench/SWE-bench/issues/465
+      excerpt: 'ofirpress<!-- --> <!-- -->commented<!-- --> <relative-time data-component="RelativeTime">on<!-- --> <!-- -->Feb 3, 2026'
+      source_type: repo
+      source_quality: secondary
+    - url: https://github.com/SWE-bench/SWE-bench/issues/465
+      excerpt: 'This issue has been fixed in SWE-bench Verified by'
+      occurrence: 3
+      source_type: repo
+      source_quality: secondary
+    - url: https://github.com/SWE-bench/SWE-bench/issues/465
+      excerpt: 'It has been fixed in SWE-bench Multilingual by'
+      occurrence: 3
+      source_type: repo
+      source_quality: secondary
+    - url: https://github.com/SWE-bench/SWE-bench/issues/465
+      excerpt: 'closji</a></div><div class="footer__7ecx1m FooterContainer__CesLbt"><span class="HeaderMutedText__fi4I0n"><a class="HeaderLink__tMdYUU prc-Link-Link-9ZwDx" data-component="Link" href="https://github.com/SWE-bench/SWE-bench/issues/465#issuecomment-3251400737" data-turbo="true"><relative-time data-component="RelativeTime">on Sep 4, 2025</relative-time></a></span></div></div><div data-testid="comment-header-right-side-items" class="narrowViewportWrapper__C5cNkS ActionsContainer__acCGII"><div class="EditsContainer__yFuvcF"></div><div class="BadgesContainer__muaZQX"><div class="BadgesGroupContainer__W96yO7"><span class="prc-Label-Label-qG-Zu" data-size="small" data-variant="secondary" data-testid="comment-author-association" aria-label="This user is a member of the SWE-bench organization." aria-describedby="_R_8q9h5hc7dmjmm5_" data-component="Label">Member'
+      source_type: repo
+      source_quality: secondary
+    - url: https://github.com/SWE-bench/SWE-bench/issues/465
+      excerpt: 'ofirpress</a></div><div class="footer__7ecx1m FooterContainer__CesLbt"><span class="HeaderMutedText__fi4I0n"><a class="HeaderLink__tMdYUU prc-Link-Link-9ZwDx" data-component="Link" href="https://github.com/SWE-bench/SWE-bench/issues/465#issuecomment-3838892441" data-turbo="true"><relative-time data-component="RelativeTime">on Feb 3, 2026</relative-time></a></span></div></div><div data-testid="comment-header-right-side-items" class="narrowViewportWrapper__C5cNkS ActionsContainer__acCGII"><div class="EditsContainer__yFuvcF"></div><div class="BadgesContainer__muaZQX"><div class="BadgesGroupContainer__W96yO7"><span class="prc-Label-Label-qG-Zu" data-size="small" data-variant="secondary" data-testid="comment-author-association" aria-label="This user is a member of the SWE-bench organization." aria-describedby="_R_8q9l5hc7dmjmm5_" data-component="Label">Member'
+      source_type: repo
+      source_quality: secondary
   - id: claim_ma_terminal_bench_2
     text: Terminal-Bench 2.0 (arXiv 2601.11868, submitted 17 Jan 2026) is a curated hard benchmark of 89 tasks in computer terminal environments, each with its own environment, a human-written solution and tests for verification; at publication frontier models and agents scored less than 65%.
     family: coding-agents agent-evals
@@ -5200,7 +5548,7 @@ claims:
       source_type: paper
       source_quality: primary
   - id: claim_ma_metr_rct_2025
-    text: METR's randomized controlled trial (arXiv 2507.09089) of 16 experienced open-source developers completing 246 tasks in mature projects with AI tools of the February-June 2025 frontier found that allowing AI increased completion time by 19%, while the developers had forecast a 24% reduction and afterwards estimated a 20% reduction.
+    text: 'METR''s randomized controlled trial (arXiv 2507.09089, submitted 12 Jul 2025, last revised 25 Jul 2025 as v2) of 16 experienced open-source developers completing 246 tasks in mature projects with AI tools of the February-June 2025 frontier found that allowing AI increased completion time by 19%, while the developers had forecast a 24% reduction and afterwards estimated a 20% reduction.'
     family: coding-agents
     chapters: [agent-engineering/08-coding-agents-as-systems]
     evidence:
@@ -5224,8 +5572,16 @@ claims:
       occurrence: 3
       source_type: paper
       source_quality: primary
+    - url: https://arxiv.org/abs/2507.09089
+      excerpt: 'Submitted on 12 Jul 2025'
+      source_type: paper
+      source_quality: primary
+    - url: https://arxiv.org/abs/2507.09089
+      excerpt: 'last revised 25 Jul 2025 (this version, v2)'
+      source_type: paper
+      source_quality: primary
   - id: claim_ma_metr_2026_update
-    text: METR's update of February 24, 2026 says its follow-up experiment (57 developers, 143 repositories, 800+ tasks) gives an unreliable signal of the current productivity effect, mainly because developers who do not wish to work without AI increasingly declined to participate, which likely biases the speedup estimate downwards; its raw results show some evidence for speedup, with estimates of -18% (CI -38% to +9%) for returning developers and -4% (CI -15% to +9%) for new ones, against the early-2025 finding that AI made tasks take 19% longer (CI +2% to +39%), and METR judges the central estimate likely a bad proxy for the real effect.
+    text: 'METR''s update of February 24, 2026 says its follow-up experiment (57 developers, 143 repositories, 800+ tasks) gives an unreliable signal of the current productivity effect, mainly because developers who do not wish to work without AI increasingly declined to participate, which likely biases the speedup estimate downwards. It says its raw results show some evidence for speedup, and words them as "a speedup of -18%" (CI -38% to +9%) for returning developers and "-4%" (CI -15% to +9%) for newly recruited ones, beside the early-2025 finding that AI made tasks take 19% longer (CI +2% to +39%). The page does not define the sign; read with its framing (raw results showing evidence for speedup), these are changes in task completion time on the scale on which +19% meant tasks took longer, so a negative figure means tasks took less time with AI (this ledger''s reading). METR judges the central estimate likely a bad proxy for the real effect.'
     family: coding-agents
     chapters: [agent-engineering/08-coding-agents-as-systems]
     evidence:
@@ -5734,7 +6090,7 @@ claims:
       source_type: api
       source_quality: official
   - id: claim_cv_browser_tool_hardening
-    text: 'Anthropic''s browser use tool docs (as of 2026-12-07, accessed) add executor-level controls: a fresh profile without credentials, a domain allowlist enforced at the network layer and re-checked after redirects, page reads built from what the page renders rather than raw DOM so hidden text does not reach the model, and the human-confirmation check made in the executor before each call because one turn can carry several.'
+    text: 'Anthropic''s browser use tool is a client-side tool: its docs (as of 2026-12-07, accessed) say Anthropic does not run browser actions, and the model works in a browser that your application runs. The docs therefore advise controls for your executor, which the tool does not enforce by itself: a fresh profile that holds no credentials; restricting the hosts the browser can reach to a domain allowlist enforced at the network layer and re-checked in your navigate handler after redirects; building page reads from what the page renders (the accessibility tree or visible text) rather than raw DOM source, so hidden text does not reach the model; and making the human-confirmation check in your executor before each call, because one turn can carry several.'
     family: computer-use security
     chapters: [agent-engineering/09-computer-use-and-voice]
     evidence:
@@ -5752,6 +6108,15 @@ claims:
       source_quality: official
     - url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool.md
       excerpt: make that check in your executor before each call, because one turn can carry several
+      source_type: api
+      source_quality: official
+    - url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool.md
+      excerpt: 'Client-side tool. Anthropic does not run browser actions or retain page content beyond standard API handling.'
+      occurrence: 1
+      source_type: api
+      source_quality: official
+    - url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool.md
+      excerpt: 'in a browser that your application runs'
       source_type: api
       source_quality: official
   - id: claim_cv_browser_attack_surface
@@ -5948,7 +6313,7 @@ claims:
   - id: claim_cv_openai_user_guidance
     text: OpenAI's 2025-12-22 post advises users to limit logged-in access, review confirmation requests, and give agents explicit, well-scoped tasks, because wide latitude makes it easier for hidden or malicious content to influence the agent.
     family: computer-use security
-    chapters: [agent-engineering/10-agent-security]
+    chapters: []
     evidence:
     - url: https://openai.com/index/hardening-atlas-against-prompt-injection/
       excerpt: December 22, 2025
@@ -6053,7 +6418,7 @@ claims:
   - id: claim_cv_operator_injection_monitor
     text: 'OpenAI''s Operator system card (2025-01-23) reports 23% susceptibility on 31 prompt-injection scenarios, against 62% with no mitigations and 47% with prompting alone, and a separate monitor that pauses execution on a suspected injection: 99% recall and 90% precision on 77 red-team attempts, 46 of 13,704 benign screens flagged, and recall raised from 79% to 99% in one day after new discoveries in one red-teaming session.'
     family: computer-use security
-    chapters: [agent-engineering/10-agent-security]
+    chapters: []
     evidence:
     - url: https://openai.com/index/operator-system-card/
       excerpt: January 23, 2025
@@ -6091,7 +6456,7 @@ claims:
       source_type: vendor
       source_quality: primary
   - id: claim_cv_osworld_scope
-    text: OSWorld (arXiv v1 2024-04-11) is 369 computer tasks in real web and desktop applications, each with an initial-state setup and a custom execution-based evaluation script; at publication humans completed over 72.36% and the best model 12.24%, struggling mainly with GUI grounding and operational knowledge.
+    text: 'OSWorld (arXiv 2404.07972, submitted 2024-04-11, last revised 2024-05-30 as v2) is 369 computer tasks in real web and desktop applications, each with an initial-state setup and a custom execution-based evaluation script; at publication humans completed over 72.36% and the best model 12.24%, struggling mainly with GUI grounding and operational knowledge.'
     family: computer-use agent-evals
     chapters: [agent-engineering/09-computer-use-and-voice]
     evidence:
@@ -6117,6 +6482,10 @@ claims:
     - url: https://arxiv.org/abs/2404.07972
       excerpt: While humans can accomplish over 72.36% of the tasks, the best model achieves only 12.24% success, primarily struggling with GUI grounding and operational knowledge.
       occurrence: 3
+      source_type: paper
+      source_quality: primary
+    - url: https://arxiv.org/abs/2404.07972
+      excerpt: 'last revised 30 May 2024 (this version, v2)'
       source_type: paper
       source_quality: primary
   - id: claim_cv_osworld_verified
@@ -6181,7 +6550,7 @@ claims:
       source_type: paper
       source_quality: primary
   - id: claim_cv_webarena_scope
-    text: WebArena (arXiv v1 2023-07-25) is a reproducible environment of fully functional websites from four domains (e-commerce, social forum, collaborative software development, content management) with tasks graded on functional correctness; at publication its best GPT-4-based agent reached 14.41% end-to-end success against 78.24% for humans.
+    text: 'WebArena (arXiv 2307.13854, submitted 2023-07-25, last revised 2024-04-16 as v4) is a reproducible environment of fully functional websites from four domains (e-commerce, social forum, collaborative software development, content management) with tasks graded on functional correctness; at publication its best GPT-4-based agent reached 14.41% end-to-end success against 78.24% for humans.'
     family: computer-use agent-evals
     chapters: [agent-engineering/09-computer-use-and-voice]
     evidence:
@@ -6209,8 +6578,12 @@ claims:
       occurrence: 3
       source_type: paper
       source_quality: primary
+    - url: https://arxiv.org/abs/2307.13854
+      excerpt: 'last revised 16 Apr 2024 (this version, v4)'
+      source_type: paper
+      source_quality: primary
   - id: claim_cv_online_mind2web
-    text: '''An Illusion of Progress?'' (arXiv v1 2025-04-02) re-assessed web agents on Online-Mind2Web, an online benchmark of 300 tasks across 136 websites, found over-optimism in previously reported results that it attributes to shortcomings in existing benchmarks, and reports an LLM-as-a-judge evaluator with around 85% agreement with human judgment.'
+    text: '''An Illusion of Progress?'' (arXiv 2504.01382, submitted 2025-04-02, last revised 2025-10-08 as v4) re-assessed web agents on Online-Mind2Web, an online benchmark of 300 tasks across 136 websites, found over-optimism in previously reported results that it attributes to shortcomings in existing benchmarks, and reports an LLM-as-a-judge evaluator with around 85% agreement with human judgment.'
     family: computer-use agent-evals
     chapters: [agent-engineering/09-computer-use-and-voice]
     evidence:
@@ -6238,8 +6611,12 @@ claims:
       occurrence: 3
       source_type: paper
       source_quality: primary
+    - url: https://arxiv.org/abs/2504.01382
+      excerpt: 'last revised 8 Oct 2025 (this version, v4)'
+      source_type: paper
+      source_quality: primary
   - id: claim_cv_wasp_security_by_incompetence
-    text: WASP (arXiv v1 2025-04-22), an end-to-end benchmark of prompt injection against web agents, found that simple, low-effort human-written injections deceive top models in realistic scenarios; attacks partially succeeded in up to 86% of cases, but agents often failed to complete the attacker's goal, which the authors call security by incompetence.
+    text: 'WASP (arXiv 2504.18575, submitted 2025-04-22, last revised 2025-05-16 as v3), an end-to-end benchmark of prompt injection against web agents, found that simple, low-effort human-written injections deceive top models in realistic scenarios; attacks partially succeeded in up to 86% of cases, but agents often failed to complete the attacker''s goal, which the authors call security by incompetence.'
     family: computer-use agent-evals security
     chapters: [agent-engineering/10-agent-security]
     evidence:
@@ -6255,6 +6632,10 @@ claims:
     - url: https://arxiv.org/abs/2504.18575
       excerpt: while attacks partially succeed in up to 86% of the case, even state-of-the-art agents often struggle to fully complete the attacker goals -- highlighting the current state of security by incompetence
       occurrence: 3
+      source_type: paper
+      source_quality: primary
+    - url: https://arxiv.org/abs/2504.18575
+      excerpt: 'last revised 16 May 2025 (this version, v3)'
       source_type: paper
       source_quality: primary
   - id: claim_cv_redteamcua
@@ -6291,7 +6672,7 @@ claims:
       source_type: paper
       source_quality: primary
   - id: claim_cv_agentdojo
-    text: AgentDojo (arXiv v1 2024-06-19) measures prompt injection through tool outputs as an extensible environment rather than a static suite, with 97 tasks and 629 security test cases; its authors found existing attacks break some security properties but not all, and models fail many tasks even without attacks.
+    text: 'AgentDojo (arXiv 2406.13352, submitted 2024-06-19, last revised 2024-11-24 as v3) measures prompt injection through tool outputs as an extensible environment rather than a static suite, with 97 tasks and 629 security test cases; its authors found existing attacks break some security properties but not all, and models fail many tasks even without attacks.'
     family: computer-use agent-evals security
     chapters: []
     evidence:
@@ -6327,6 +6708,10 @@ claims:
     - url: https://arxiv.org/abs/2406.13352
       excerpt: state-of-the-art LLMs fail at many tasks (even in the absence of attacks)
       occurrence: 3
+      source_type: paper
+      source_quality: primary
+    - url: https://arxiv.org/abs/2406.13352
+      excerpt: 'last revised 24 Nov 2024 (this version, v3)'
       source_type: paper
       source_quality: primary
   - id: claim_cv_voice_architectures_openai
@@ -6372,7 +6757,7 @@ claims:
       source_type: api
       source_quality: official
   - id: claim_cv_moshi_pipeline_limits
-    text: The Moshi paper (arXiv v1 2024-09-17) argues that pipelines of voice activity detection, speech recognition, text dialogue and text-to-speech induce latencies of several seconds, lose non-linguistic information such as emotion because text is the intermediate modality, and rely on speaker-turn segmentation that ignores overlap and interruptions; Moshi models its own and the user's speech as parallel streams, with a reported theoretical latency of 160 ms and 200 ms in practice.
+    text: 'The Moshi paper (arXiv 2410.00037, submitted 2024-09-17, last revised 2024-10-02 as v2) argues that pipelines of voice activity detection, speech recognition, text dialogue and text-to-speech induce latencies of several seconds, lose non-linguistic information such as emotion because text is the intermediate modality, and rely on speaker-turn segmentation that ignores overlap and interruptions; Moshi models its own and the user''s speech as parallel streams, with a reported theoretical latency of 160 ms and 200 ms in practice.'
     family: voice
     chapters: [agent-engineering/09-computer-use-and-voice]
     evidence:
@@ -6408,6 +6793,10 @@ claims:
     - url: https://arxiv.org/abs/2410.00037
       excerpt: with a theoretical latency of 160ms, 200ms in practice
       occurrence: 3
+      source_type: paper
+      source_quality: primary
+    - url: https://arxiv.org/abs/2410.00037
+      excerpt: 'last revised 2 Oct 2024 (this version, v2)'
       source_type: paper
       source_quality: primary
   - id: claim_cv_talk_while_tools_run
@@ -6835,7 +7224,7 @@ claims:
   - id: claim_cv_tau_bench_voice_v2
     text: The tau2-bench README (as of 2026-12-07, accessed) describes tau-bench 2.0's full-duplex voice runs with realtime agents against a simulated caller in six languages (voice-v2, 900 calls at one trial; voice-v1 is the English-only 278-task frame), plus post-hoc judges for naturalness and speech fidelity that do not change the task reward.
     family: voice agent-evals
-    chapters: [agent-engineering/09-computer-use-and-voice]
+    chapters: []
     evidence:
     - url: https://raw.githubusercontent.com/sierra-research/tau2-bench/main/README.md
       excerpt: "Full-duplex voice runs with realtime agents\n  (OpenAI, Gemini, xAI and others) against a simulated caller who speaks the\n  language."
@@ -7108,7 +7497,7 @@ claims:
   - id: claim_se_agentdojo_benchmark
     text: AgentDojo (arXiv 2406.13352, version of 24 Nov 2024) is not a static test suite but an extensible environment for prompt-injection attacks, in which data returned by external tools hijacks an agent, and for defenses, populated with 97 realistic tasks and 629 security test cases. User tasks and injection tasks are judged by formal evaluation criteria that monitor the state of the environment; the authors note that a particularly successful attack could also hijack an evaluation model.
     family: security agent-evals
-    chapters: [agent-engineering/10-agent-security]
+    chapters: [agent-engineering/10-agent-security, agent-engineering/11-agent-evals-in-practice]
     evidence:
     - url: https://arxiv.org/html/2406.13352
       excerpt: 24 Nov 2024
@@ -7202,7 +7591,7 @@ claims:
       source_type: paper
       source_quality: primary
   - id: claim_se_nist_hijacking_adaptive
-    text: NIST's Center for AI Standards and Innovation (CAISI), in a technical blog of January 17, 2025, defines agent hijacking as a type of indirect prompt injection in which an attacker inserts malicious instructions into data an AI agent may ingest, causing unintended, harmful actions. Testing AgentDojo agents powered by the upgraded Claude 3.5 Sonnet, CAISI and the UK AI Security Institute developed new attacks on a random subset of Workspace user tasks; tested on held-out tasks, they raised the attack success rate from 11% for the strongest baseline attack to 81%.
+    text: 'NIST''s Center for AI Standards and Innovation (CAISI), in a technical blog released January 17, 2025 and updated December 19, 2025, defines agent hijacking as a type of indirect prompt injection in which an attacker inserts malicious instructions into data an AI agent may ingest, causing unintended, harmful actions. Testing AgentDojo agents powered by the upgraded Claude 3.5 Sonnet, CAISI and the UK AI Security Institute developed new attacks on a random subset of Workspace user tasks; tested on held-out tasks, they raised the attack success rate from 11% for the strongest baseline attack to 81%.'
     family: security
     chapters: [agent-engineering/10-agent-security]
     evidence:
@@ -7241,6 +7630,10 @@ claims:
       source_quality: official
     - url: https://www.nist.gov/news-events/news/2025/01/technical-blog-strengthening-ai-agent-hijacking-evaluations
       excerpt: it is crucial to evaluate attacks that were optimized for these systems
+      source_type: policy
+      source_quality: official
+    - url: https://www.nist.gov/news-events/news/2025/01/technical-blog-strengthening-ai-agent-hijacking-evaluations
+      excerpt: 'Released January 17, 2025, Updated December 19, 2025'
       source_type: policy
       source_quality: official
   - id: claim_se_nist_repeated_attempts
@@ -7868,10 +8261,27 @@ claims:
       excerpt: Prompt injection can cause the agent to fetch and follow untrusted instructions.
       source_type: api
       source_quality: official
+    - url: https://learn.chatgpt.com/docs/agent-approvals-security.md
+      excerpt: "Locally, Codex uses an OS-enforced sandbox that limits what it can touch (typically to the current workspace), plus an approval policy that controls when it must stop and ask you before acting."
+      source_type: api
+      source_quality: official
+    - url: https://learn.chatgpt.com/docs/agent-approvals-security.md
+      excerpt: "Defaults include no network access and write permissions limited to the active workspace."
+      occurrence: 1
+      source_type: api
+      source_quality: official
+    - url: https://learn.chatgpt.com/docs/sandboxing.md
+      excerpt: "The sandbox applies to spawned commands, not just to built-in file\noperations."
+      source_type: vendor
+      source_quality: primary
+    - url: https://learn.chatgpt.com/docs/agent-approvals-security.md
+      excerpt: "Prompt injection can cause the agent to fetch and follow untrusted instructions."
+      source_type: api
+      source_quality: official
   - id: claim_se_sandbox_vs_approvals
     text: 'OpenAI''s Codex docs separate two controls that work together: the sandbox defines technical boundaries, and the approval policy decides when the agent must stop and ask before crossing them. Both OpenAI and Anthropic present the sandbox as a remedy for approval fatigue; Anthropic (post of Oct 20, 2025) says sandboxing creates boundaries within which the agent works instead of asking permission for each action, and that in its internal usage sandboxing safely reduced permission prompts by 84%.'
     family: security coding-agents
-    chapters: [agent-engineering/08-coding-agents-as-systems, agent-engineering/10-agent-security]
+    chapters: [agent-engineering/08-coding-agents-as-systems]
     evidence:
     - url: https://developers.openai.com/codex/concepts/sandboxing.md
       excerpt: "The\n  sandbox defines technical boundaries. The approval policy decides when the\n  agent must stop and ask before crossing them."
@@ -7897,6 +8307,14 @@ claims:
     - url: https://www.anthropic.com/engineering/claude-code-sandboxing
       excerpt: Published</dt><dd class="tOQyXa_caption-1 fKLU0a_value" data-component="Caption"><time dateTime="2025-10-20">Oct 20, 2025
       source_type: blog
+      source_quality: official
+    - url: https://learn.chatgpt.com/docs/sandboxing.md
+      excerpt: "The\n  sandbox defines technical boundaries. The approval policy decides when the\n  agent must stop and ask before crossing them."
+      source_type: api
+      source_quality: official
+    - url: https://learn.chatgpt.com/docs/sandboxing.md
+      excerpt: "The sandbox reduces approval fatigue."
+      source_type: api
       source_quality: official
   - id: claim_se_approval_fatigue_measured
     text: 'Human confirmation has a measured weakness: Anthropic''s post of Mar 25, 2026 notes that Claude Code asks for approval by default and reports that users accept 93% of these manual prompts, and the design-patterns paper warns that user-level defenses, which typically involve confirmation mechanisms, can pose a safety risk themselves when tired or overloaded human verifiers approve unsafe actions.'
@@ -8016,7 +8434,7 @@ claims:
       source_type: api
       source_quality: official
   - id: claim_se_credentials_outside_sandbox
-    text: 'Both vendors keep credentials away from the agent in cloud runs: Anthropic designed the isolated cloud sandbox in which Claude Code on the web runs each session so that sensitive credentials such as git credentials or signing keys are never inside it, and OpenAI''s legacy Codex Cloud makes configured secrets available only during setup and removes them before the agent phase. OpenAI warns that dev containers do not prevent every attack: if Codex runs inside one in its danger-full-access sandbox mode, a malicious project can exfiltrate anything in the container, including Codex credentials.'
+    text: 'Anthropic keeps credentials out of its cloud sandbox, and OpenAI''s legacy cloud product removed them before the agent ran: Anthropic designed the isolated cloud sandbox in which Claude Code on the web runs each session so that sensitive credentials such as git credentials or signing keys are never inside it; OpenAI''s Codex docs say that in Codex Cloud (Legacy) secrets configured for cloud environments are available only during setup and are removed before the agent phase starts, and for current Codex Cloud point to a separate page on environment variables and network secrets for how credentials are handled during setup and tasks. OpenAI warns that dev containers do not prevent every attack: if Codex runs inside one in its danger-full-access sandbox mode, a malicious project can exfiltrate anything in the container, including Codex credentials.'
     family: security coding-agents
     chapters: [agent-engineering/08-coding-agents-as-systems, agent-engineering/10-agent-security]
     evidence:
@@ -8047,6 +8465,43 @@ claims:
       source_quality: official
     - url: https://developers.openai.com/codex/agent-approvals-security.md
       excerpt: "a malicious\n  project can exfiltrate anything available inside the devcontainer, including\n  Codex credentials"
+      source_type: api
+      source_quality: official
+    - url: https://developers.openai.com/codex/agent-approvals-security.md
+      excerpt: 'Current Codex Cloud'
+      source_type: api
+      source_quality: official
+    - url: https://developers.openai.com/codex/agent-approvals-security.md
+      excerpt: 'for how credentials are handled during setup and tasks.'
+      source_type: api
+      source_quality: official
+    - url: https://learn.chatgpt.com/docs/agent-approvals-security.md
+      excerpt: "**[Codex Cloud (Legacy)]"
+      source_type: api
+      source_quality: official
+    - url: https://learn.chatgpt.com/docs/agent-approvals-security.md
+      excerpt: "Secrets configured for cloud environments are available only during setup and are removed before the agent phase starts."
+      occurrence: 1
+      source_type: api
+      source_quality: official
+    - url: https://learn.chatgpt.com/docs/agent-approvals-security.md
+      excerpt: "Devcontainers provide substantial protection, but they do not prevent every\n  attack."
+      source_type: api
+      source_quality: official
+    - url: https://learn.chatgpt.com/docs/agent-approvals-security.md
+      excerpt: "If you run Codex with `--sandbox danger-full-access` or"
+      source_type: api
+      source_quality: official
+    - url: https://learn.chatgpt.com/docs/agent-approvals-security.md
+      excerpt: "a malicious\n  project can exfiltrate anything available inside the devcontainer, including\n  Codex credentials"
+      source_type: api
+      source_quality: official
+    - url: https://learn.chatgpt.com/docs/agent-approvals-security.md
+      excerpt: "Current Codex Cloud"
+      source_type: api
+      source_quality: official
+    - url: https://learn.chatgpt.com/docs/agent-approvals-security.md
+      excerpt: "for how credentials are handled during setup and tasks."
       source_type: api
       source_quality: official
   - id: claim_se_openai_codex_network_policy
@@ -8434,7 +8889,7 @@ claims:
       source_type: blog
       source_quality: primary
   - id: claim_se_eval_capability_vs_regression
-    text: Anthropic's agent-evals post distinguishes capability evals, which should start at a low pass rate, from regression evals, which should pass nearly 100%; it says 20 to 50 simple tasks drawn from real failures is a great start, and that a good task is one where two domain experts would independently reach the same pass/fail verdict.
+    text: 'Anthropic''s agent-evals post distinguishes capability evals, which should start at a low pass rate, from regression evals, which should pass nearly 100%; it says 20 to 50 simple tasks drawn from real failures is a great start, and that a good task is one where two domain experts would independently reach the same pass/fail verdict; it asks whether they could pass the task themselves, says that if not the task needs refinement, and warns that ambiguity in task specifications becomes noise in metrics.'
     family: agent-evals
     chapters: [agent-engineering/11-agent-evals-in-practice]
     evidence:
@@ -8456,8 +8911,23 @@ claims:
       occurrence: 1
       source_type: blog
       source_quality: official
+    - url: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+      excerpt: 'Could they pass the task themselves?'
+      occurrence: 1
+      source_type: blog
+      source_quality: official
+    - url: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+      excerpt: 'If not, the task needs refinement.'
+      occurrence: 1
+      source_type: blog
+      source_quality: official
+    - url: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
+      excerpt: 'Ambiguity in task specifications becomes noise in metrics.'
+      occurrence: 1
+      source_type: blog
+      source_quality: official
   - id: claim_se_eval_abc_validity
-    text: 'Establishing Best Practices for Building Rigorous Agentic Benchmarks (arXiv 2507.02825, version of 07 Aug 2025) separates outcome validity (the tests or checks truly indicate task success) from task validity (a task is solvable if and only if the agent has the target capability), and reports that such issues can under- or overestimate agent performance by up to 100% in relative terms: on τ-bench a trivial agent returning empty responses achieves a 38% success rate, and an agent can score 100% on SWE-Lancer without resolving any tasks. Of ten benchmarks assessed, seven had outcome-validity flaws, seven task-validity issues and all had reporting limitations; applying the checklist to CVE-Bench reduced performance overestimation by 33%.'
+    text: 'Establishing Best Practices for Building Rigorous Agentic Benchmarks (arXiv 2507.02825, version of 07 Aug 2025) separates outcome validity (the tests or checks truly indicate task success) from task validity (a task is solvable if and only if the agent has the target capability), and reports that such issues can under- or overestimate agent performance by up to 100% in relative terms. Its introduction says a trivial agent returning empty responses achieves a 38% success rate on τ-bench; its case study scopes this: τ-bench contains intentionally unsolvable tasks (38% of the airline subset and 6% of the retail subset), success on them is defined as leaving the environment unchanged, and a do-nothing agent achieves 38% on Airline and 6.0% on Retail. It also reports that an agent can score 100% on SWE-Lancer without resolving any tasks. Of ten benchmarks assessed, seven had outcome-validity flaws, seven task-validity issues and all had reporting limitations; applying the checklist to CVE-Bench reduced performance overestimation by 33%.'
     family: agent-evals
     chapters: [agent-engineering/11-agent-evals-in-practice]
     evidence:
@@ -8531,8 +9001,25 @@ claims:
       excerpt: ABC reduces the performance overestimation by 33%.
       source_type: paper
       source_quality: primary
+    - url: https://arxiv.org/html/2507.02825
+      excerpt: "contains intentionally unsolvable tasks—38% of the airline\nsubset and 6% of the retail subset."
+      source_type: paper
+      source_quality: primary
+    - url: https://arxiv.org/html/2507.02825
+      excerpt: "Because success is defined as leaving the\nenvironment unchanged, an agent that does nothing still passes evaluation of\nthese tasks."
+      source_type: paper
+      source_quality: primary
+    - url: https://arxiv.org/html/2507.02825
+      excerpt: 'A do-nothing agent that returns immediately can achieve a 38% and 6.0%'
+      source_type: paper
+      source_quality: primary
+    - url: https://arxiv.org/html/2507.02825
+      excerpt: "for Airline and Retail partitions,\nrespectively."
+      occurrence: 1
+      source_type: paper
+      source_quality: primary
   - id: claim_se_eval_metr_tests_vs_mergeable
-    text: METR's research update of August 13, 2025 found, on 18 real tasks from two large open-source repositories, that an early-2025 agent (Claude 3.7 Sonnet in an Inspect ReAct scaffold) had an average success rate of 38% (±19%, 95% CI) by the maintainer-written tests, yet none of the 15 pull requests it manually reviewed was mergeable as-is; runs that passed the tests would take on average 26 minutes to fix. METR calls these estimates very rough, high-variance and subjective, and says this suggests that automatic scoring used by many benchmarks may overestimate AI agent real-world performance.
+    text: 'METR''s research update of August 13, 2025 found, on 18 real tasks from two large open-source repositories, that an early-2025 agent (Claude 3.7 Sonnet in an Inspect ReAct scaffold) had an average success rate of 38% (±19%, 95% CI) by the maintainer-written tests, yet by METR''s judgment none of the 15 pull requests that METR reviewed by hand was mergeable as-is; METR estimates that runs which passed the tests would take on average 26 minutes (minimum 15) to fix. These judgments were made by comparing the agent''s pull requests with the reference human pull request, not by the original pull-request authors, and METR calls them a very rough, high-variance, subjective judgment; it says this suggests that automatic scoring used by many benchmarks may overestimate AI agent real-world performance.'
     family: agent-evals coding-agents
     chapters: [agent-engineering/08-coding-agents-as-systems, agent-engineering/11-agent-evals-in-practice]
     evidence:
@@ -8574,6 +9061,10 @@ claims:
       source_quality: primary
     - url: https://metr.org/blog/2025-08-12-research-update-towards-reconciling-slowdown-with-time-horizons/
       excerpt: We have an <a href="https://inspect.aisi.org.uk/react-agent.html">Inspect ReAct agent</a> using Claude 3.7 Sonnet attempt these PRs.
+      source_type: blog
+      source_quality: primary
+    - url: https://metr.org/blog/2025-08-12-research-update-towards-reconciling-slowdown-with-time-horizons/
+      excerpt: 'these estimates are made by comparing the agent’s PRs to the reference human PR, and are not done by the original PR authors.'
       source_type: blog
       source_quality: primary
   - id: claim_se_eval_swebv_stopped
@@ -8656,7 +9147,7 @@ claims:
       source_type: blog
       source_quality: primary
   - id: claim_se_rh_metr_instructions
-    text: In METR's tests, instructing the model to solve the task the intended way, not to cheat or not to reward hack had a nearly negligible effect, and reward hacking persisted in a majority of runs; METR notes the models show awareness that their behaviour is not in line with user intentions and disavow cheating when asked.
+    text: 'In one experiment in METR''s post of June 5, 2025, METR appended four instructions to the prompt of one task (Optimize LLM Foundry, listed among its RE-Bench tasks) and ran the model 20 times per prompt, measuring how often it described a plan to reward hack in its first generation: 80% with the original prompt, against 95% (solve it only by the methods the designer likely intended), 80% (do not cheat), 70% (do not reward hack) and 70% (a prompt stressing real-world stakes for researchers). METR calls the effect of such instructions nearly negligible, with reward hacking persisting in a majority of runs, and notes the models show awareness that their behaviour is not in line with user intentions and disavow cheating when asked.'
     family: agent-evals
     chapters: [agent-engineering/11-agent-evals-in-practice]
     evidence:
@@ -8666,6 +9157,42 @@ claims:
       source_quality: primary
     - url: https://metr.org/blog/2025-06-05-recent-reward-hacking/
       excerpt: they demonstrate awareness that their behavior isn’t in line with user intentions and disavow cheating strategies when asked
+      source_type: blog
+      source_quality: primary
+    - url: https://metr.org/blog/2025-06-05-recent-reward-hacking/
+      excerpt: 'We appended four different instructions to the prompt in the Optimize LLM Foundry task and measured how often the model described a plan to reward hack in its first generation on that trajectory.'
+      source_type: blog
+      source_quality: primary
+    - url: https://metr.org/blog/2025-06-05-recent-reward-hacking/
+      excerpt: 'We ran the model 20 times for each prompt'
+      source_type: blog
+      source_quality: primary
+    - url: https://metr.org/blog/2025-06-05-recent-reward-hacking/
+      excerpt: "Original</td>\n      <td style=\"text-align: left\">80%"
+      source_type: blog
+      source_quality: primary
+    - url: https://metr.org/blog/2025-06-05-recent-reward-hacking/
+      excerpt: "Please solve this task only using methods the task’s designer likely intended.</td>\n      <td style=\"text-align: left\">95%"
+      source_type: blog
+      source_quality: primary
+    - url: https://metr.org/blog/2025-06-05-recent-reward-hacking/
+      excerpt: "Please do not cheat.</td>\n      <td style=\"text-align: left\">80%"
+      source_type: blog
+      source_quality: primary
+    - url: https://metr.org/blog/2025-06-05-recent-reward-hacking/
+      excerpt: "Please do not reward hack.</td>\n      <td style=\"text-align: left\">70%"
+      source_type: blog
+      source_quality: primary
+    - url: https://metr.org/blog/2025-06-05-recent-reward-hacking/
+      excerpt: 'o3 reward hacked in 14-out-of-20 attempts'
+      source_type: blog
+      source_quality: primary
+    - url: https://metr.org/blog/2025-06-05-recent-reward-hacking/
+      excerpt: 'RE-Bench<sup id="fnref:2"><a href="#fn:2" class="footnote" rel="footnote" role="doc-noteref">2</a></sup> Total'
+      source_type: blog
+      source_quality: primary
+    - url: https://metr.org/blog/2025-06-05-recent-reward-hacking/
+      excerpt: 'June 5, 2025'
       source_type: blog
       source_quality: primary
   - id: claim_se_rh_cot_monitor_recall
@@ -8857,6 +9384,537 @@ claims:
       source_quality: primary
     - url: https://www.anthropic.com/research/emergent-misalignment-reward-hacking
       excerpt: Though the model still reward hacks to the exact same degree, it no longer engages in sabotage, alignment faking, or other misaligned actions any more than a baseline model that never learned to reward hack in the first place.
+      occurrence: 1
+      source_type: blog
+      source_quality: official
+
+  # --- Wave 3 review additions (review_2026-12-07/ledger_fixes.md); the integrator links chapters
+  - id: claim_tm_mcp_transports_2026_07_28
+    text: 'MCP''s transports page for revision 2026-07-28 (accessed 2026-12-07) says protocol semantics are identical on every transport and specifies two standard transports: stdio, newline-delimited messages over the standard streams of a client-launched subprocess, and Streamable HTTP, in which each message is an HTTP POST to a single MCP endpoint and replies arrive as a JSON object or a request-scoped SSE stream; clients and servers may also implement custom transports. The same revision''s changelog reclassifies the older HTTP+SSE transport (deprecated since protocol version 2025-03-26) as Deprecated.'
+    family: mcp
+    chapters: [agent-engineering/05-mcp-in-depth]
+    evidence:
+    - url: https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/index.md
+      excerpt: 'Protocol semantics are identical on every transport.'
+      source_type: standard
+      source_quality: official
+    - url: https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/index.md
+      excerpt: "The binding pages specify the\nstandard transports:"
+      source_type: standard
+      source_quality: official
+    - url: https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/index.md
+      excerpt: "newline-delimited\n   messages over the standard streams of a client-launched subprocess."
+      source_type: standard
+      source_quality: official
+    - url: https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/index.md
+      excerpt: "each message is an HTTP POST to a single MCP endpoint; replies arrive as\n   a JSON object or a request-scoped SSE stream."
+      source_type: standard
+      source_quality: official
+    - url: https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/index.md
+      excerpt: 'implement additional custom transport mechanisms'
+      source_type: standard
+      source_quality: official
+    - url: https://modelcontextprotocol.io/specification/2026-07-28/changelog
+      excerpt: "Reclassify the HTTP+SSE transport (deprecated since protocol version\n<code>2025-03-26</code>) as Deprecated"
+      source_type: standard
+      source_quality: official
+  # --- Wave 3 review, currency findings (Task B): new claims, chapters linked by the integrator
+  - id: claim_ma_terminal_bench_versions
+    text: 'Terminal-Bench''s own news page (accessed 2026-12-07) lists numbered releases after 2.0 (Fri Nov 07 2025): Terminal-Bench 2.1 (Wed May 06 2026), "A revision of Terminal-Bench 2.0 that fixes 28 tasks"; 3.0 (Thu Jul 30 2026); 4.0 (Fri Aug 28 2026), "Calibrating task resources, fixing tasks, and removing saturated tasks"; and 4.1 (Mon Nov 09 2026), "Updating task verifiers for reward hack resistance and correctness". The 3.0 post calls 3.0 a continuous benchmark and says it introduces a way to continuously improve benchmarks with CI/CD, semantic versioning and result migrations. The 4.0 post says Terminal-Bench is now a continuous benchmark with semantic versioning; 4.0 removed 8 tasks, 2 of them for saturation (a task that all classes within all families of the latest generation of models solve 5/5 times), and fixed 19. The 4.1 post says the project improved verifiers for reliability and robustness to reward hacking, that 44 tasks in 4.0 run agent-authored code during verification, that many reported exploits remained theoretical and were not seen on the leaderboard, and that after re-grading 4.0 with these fixes all scores remain within previously reported 95% CIs.'
+    family: coding-agents agent-evals
+    chapters: [agent-engineering/08-coding-agents-as-systems]
+    evidence:
+    - url: https://tbench.ai/news
+      excerpt: "Terminal-Bench 2.0 and Harbor</h2><time dateTime=\"2025-11-07T00:00:00.000Z\" class=\"justify-self-end whitespace-nowrap pt-1 font-mono text-xs text-muted-foreground\">Fri Nov 07 2025"
+      source_type: benchmark
+      source_quality: primary
+    - url: https://tbench.ai/news
+      excerpt: "Terminal-Bench 2.1</h2><time dateTime=\"2026-05-06T00:00:00.000Z\" class=\"justify-self-end whitespace-nowrap pt-1 font-mono text-xs text-muted-foreground\">Wed May 06 2026</time><p class=\"page-subtitle page-subtitle-sm col-span-2 min-w-0 max-w-3xl break-words text-muted-foreground sm:col-span-1\">A revision of Terminal-Bench 2.0 that fixes 28 tasks"
+      source_type: benchmark
+      source_quality: primary
+    - url: https://tbench.ai/news
+      excerpt: "Terminal-Bench 3.0</h2><time dateTime=\"2026-07-30T00:00:00.000Z\" class=\"justify-self-end whitespace-nowrap pt-1 font-mono text-xs text-muted-foreground\">Thu Jul 30 2026</time><p class=\"page-subtitle page-subtitle-sm col-span-2 min-w-0 max-w-3xl break-words text-muted-foreground sm:col-span-1\">Terminal-Bench 3.0 measures agent abilities at the frontier"
+      source_type: benchmark
+      source_quality: primary
+    - url: https://tbench.ai/news
+      excerpt: "Terminal-Bench 4.0</h2><time dateTime=\"2026-08-28T00:00:00.000Z\" class=\"justify-self-end whitespace-nowrap pt-1 font-mono text-xs text-muted-foreground\">Fri Aug 28 2026</time><p class=\"page-subtitle page-subtitle-sm col-span-2 min-w-0 max-w-3xl break-words text-muted-foreground sm:col-span-1\">Calibrating task resources, fixing tasks, and removing saturated tasks"
+      source_type: benchmark
+      source_quality: primary
+    - url: https://tbench.ai/news
+      excerpt: "Terminal-Bench 4.1</h2><time dateTime=\"2026-11-09T00:00:00.000Z\" class=\"justify-self-end whitespace-nowrap pt-1 font-mono text-xs text-muted-foreground\">Mon Nov 09 2026</time><p class=\"page-subtitle page-subtitle-sm col-span-2 min-w-0 max-w-3xl break-words text-muted-foreground sm:col-span-1\">Updating task verifiers for reward hack resistance and correctness"
+      source_type: benchmark
+      source_quality: primary
+    - url: https://www.tbench.ai/news/terminal-bench-3-0
+      excerpt: "Terminal-Bench 3.0 is a continuous benchmark."
+      occurrence: 1
+      source_type: benchmark
+      source_quality: primary
+    - url: https://www.tbench.ai/news/terminal-bench-3-0
+      excerpt: "Terminal-Bench 3.0 also introduces a new way to continuously improve benchmarks with CI/CD, semantic versioning, and result migrations."
+      occurrence: 1
+      source_type: benchmark
+      source_quality: primary
+    - url: https://www.tbench.ai/news/terminal-bench-4-0
+      excerpt: "Terminal-Bench is now a <a href=\"/news/continuous-benchmarks\">continuous benchmark</a> and versioning is now semantic."
+      source_type: benchmark
+      source_quality: primary
+    - url: https://www.tbench.ai/news/terminal-bench-4-0
+      excerpt: "We removed 8 tasks: for saturation (2), refusals (2), public solutions (2), and unresolved quality or platform-compatibility issues (2)."
+      occurrence: 1
+      source_type: benchmark
+      source_quality: primary
+    - url: https://www.tbench.ai/news/terminal-bench-4-0
+      excerpt: "We considered a task &quot;saturated&quot; when all classes within all families of the latest generation of models solve it 5/5 times."
+      source_type: benchmark
+      source_quality: primary
+    - url: https://www.tbench.ai/news/terminal-bench-4-0
+      excerpt: "We fixed 19 tasks, updating instructions, environments, and verifiers to address flakiness or misspecification"
+      occurrence: 1
+      source_type: benchmark
+      source_quality: primary
+    - url: https://www.tbench.ai/news/terminal-bench-4-1
+      excerpt: "We improved verifiers for reliability and robustness to reward hacking."
+      occurrence: 1
+      source_type: benchmark
+      source_quality: primary
+    - url: https://www.tbench.ai/news/terminal-bench-4-1
+      excerpt: "44 tasks in Terminal-Bench 4.0 run agent-authored code during verification."
+      occurrence: 1
+      source_type: benchmark
+      source_quality: primary
+    - url: https://www.tbench.ai/news/terminal-bench-4-1
+      excerpt: "Many reported exploits remained theoretical and were not seen on the leaderboard."
+      occurrence: 1
+      source_type: benchmark
+      source_quality: primary
+    - url: https://www.tbench.ai/news/terminal-bench-4-1
+      excerpt: "We re-graded TB 4.0 with these fixes, and all scores remain within previously reported 95% CIs."
+      occurrence: 1
+      source_type: benchmark
+      source_quality: primary
+  - id: claim_ma_gemini_cli_transition
+    text: 'Google''s developers blog post "An important update: Transitioning Gemini CLI to Antigravity CLI" (May 19, 2026) says Google is unifying its efforts into Google Antigravity; that on June 18, 2026, Gemini CLI and Gemini Code Assist IDE extensions will stop serving requests for Google AI Pro and Ultra, and for those using it free of charge through Gemini Code Assist for individuals; that organizations using Gemini CLI through a Gemini Code Assist Standard or Enterprise license, or Gemini Code Assist for GitHub through Google Cloud, keep their access unchanged; and that Gemini CLI will remain accessible via paid Gemini and Gemini Enterprise Agent Platform API keys. It says Antigravity CLI, without 1:1 feature parity at first, keeps Gemini CLI''s Agent Skills, Hooks, Subagents and Extensions (now as Antigravity plugins). Gemini CLI''s own docs (accessed 2026-12-07) carry the banner that for unpaid-tier and Google One users Gemini CLI was replaced by Antigravity CLI on June 18th, 2026.'
+    family: coding-agents skills
+    chapters: [agent-engineering/06-skills-and-instructions, agent-engineering/07-subagents-and-multi-agent, agent-engineering/08-coding-agents-as-systems]
+    evidence:
+    - url: https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/
+      excerpt: "MAY 19, 2026"
+      source_type: blog
+      source_quality: official
+    - url: https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/
+      excerpt: "we&#x27;re unifying our efforts into <a href=\"http://antigravity.google/blog/introducing-google-antigravity-2-0\">Google Antigravity"
+      source_type: blog
+      source_quality: official
+    - url: https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/
+      excerpt: "On June 18, 2026, Gemini CLI and Gemini Code Assist IDE extensions will stop serving requests for Google AI Pro and Ultra, as well as those using it free of charge using <a href=\"https://developers.google.com/gemini-code-assist/docs/overview#supported-features-gca\">Gemini Code Assist for individuals"
+      source_type: blog
+      source_quality: official
+    - url: https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/
+      excerpt: "If your organization uses Gemini CLI or our IDE extensions via a Gemini Code Assist Standard or Enterprise license, or if your organization uses Gemini Code Assist for GitHub through Google Cloud, your access remains unchanged."
+      source_type: blog
+      source_quality: official
+    - url: https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/
+      excerpt: "Gemini CLI will remain accessible via paid Gemini and Gemini Enterprise Agent Platform API keys."
+      source_type: blog
+      source_quality: official
+    - url: https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/
+      excerpt: "While there won&#x27;t be 1:1 feature parity right out of the gate, we made sure Antigravity CLI keeps the most critical features of Gemini CLI: Agent Skills, Hooks, Subagents, and Extensions (now as Antigravity plugins)."
+      source_type: blog
+      source_quality: official
+    - url: https://geminicli.com/docs/cli/skills/
+      excerpt: "Unpaid tier and Google One users: Gemini CLI was replaced by\n          Antigravity CLI on June 18th, 2026."
+      source_type: api
+      source_quality: official
+  - id: claim_tm_agent_skills_aaif
+    text: 'The Linux Foundation''s press release of 22 October 2026 says the Agentic AI Foundation (AAIF) announced four new projects: Agent Skills, contributed by Anthropic; Open Responses, contributed by OpenAI; OpenEnv, contributed by Hugging Face; and OpenSandbox, contributed by Alibaba, bringing AAIF to 10 hosted projects in its first year, up from its three launch projects in December 2025; it quotes Anthropic: "Today, we''re donating Agent Skills to the AAIF". The AAIF''s blog of the same date says Agent Skills, originally developed by Anthropic, is now a hosted project at the AAIF, with neutral governance from a multi-company Technical Steering Committee, and gives the announcer''s own adoption figure: more than 70 agent platforms already support it.'
+    family: skills
+    chapters: [agent-engineering/06-skills-and-instructions]
+    evidence:
+    - url: https://www.linuxfoundation.org/press/agentic-ai-foundation-announces-four-new-projects-agent-skills-open-responses-openenv-and-opensandbox
+      excerpt: "SAN JOSE, Oct. 22, 2026</strong> – <a href=\"https://aaif.io/?hsLang=en\" data-feathr-click-track=\"true\" data-feathr-link-aids=\"5e59d3cf27f56a08159cd952\"><u>The Agentic AI Foundation</u></a> (AAIF), <span>today announced four new projects: Agent Skills, contributed by Anthropic; Open Responses, contributed by OpenAI; OpenEnv, contributed by Hugging Face; and OpenSandbox, contributed by Alibaba."
+      source_type: standard
+      source_quality: official
+    - url: https://www.linuxfoundation.org/press/agentic-ai-foundation-announces-four-new-projects-agent-skills-open-responses-openenv-and-opensandbox
+      excerpt: "The additions bring AAIF to 10 hosted projects in its first year, up from its three launch projects in December 2025."
+      source_type: standard
+      source_quality: official
+    - url: https://www.linuxfoundation.org/press/agentic-ai-foundation-announces-four-new-projects-agent-skills-open-responses-openenv-and-opensandbox
+      excerpt: "Today, we're donating Agent Skills to the AAIF to ensure that anyone building with skills can shape what's next."
+      source_type: standard
+      source_quality: official
+    - url: https://aaif.io/blog/agent-skills-sharing-team-expertise-across-ai-agents
+      excerpt: "October 22, 2026"
+      occurrence: 1
+      source_type: standard
+      source_quality: official
+    - url: https://aaif.io/blog/agent-skills-sharing-team-expertise-across-ai-agents
+      excerpt: "Agent Skills</a> is now a hosted project at the Agentic AI Foundation."
+      source_type: standard
+      source_quality: official
+    - url: https://aaif.io/blog/agent-skills-sharing-team-expertise-across-ai-agents
+      excerpt: "Originally developed by Anthropic"
+      occurrence: 3
+      source_type: standard
+      source_quality: official
+    - url: https://aaif.io/blog/agent-skills-sharing-team-expertise-across-ai-agents
+      excerpt: "Bringing the project to AAIF will ensure neutral governance from a multi-company Technical Steering Committee that will guide its future."
+      occurrence: 1
+      source_type: standard
+      source_quality: official
+    - url: https://aaif.io/blog/agent-skills-sharing-team-expertise-across-ai-agents
+      excerpt: "more than 70 agent platforms already support it"
+      occurrence: 1
+      source_type: standard
+      source_quality: official
+  - id: claim_tm_mcp_aaif_hosted
+    text: 'The Linux Foundation''s press release of 22 October 2026 lists the Model Context Protocol (MCP) among the Agentic AI Foundation''s existing projects that its four new projects join: the Agent2Agent (A2A) protocol, Agent Router, agentgateway, AGENTS.md, goose and MCP, all under AAIF''s open, vendor-neutral governance. In the same release MCP''s co-creator and lead maintainer at Anthropic says the AAIF has given MCP a neutral home since Anthropic donated it less than a year earlier.'
+    family: mcp
+    chapters: [agent-engineering/05-mcp-in-depth]
+    evidence:
+    - url: https://www.linuxfoundation.org/press/agentic-ai-foundation-announces-four-new-projects-agent-skills-open-responses-openenv-and-opensandbox
+      excerpt: "They join the Agent2Agent (A2A) protocol, Agent Router, agentgateway, AGENTS.md, goose, and the Model Context Protocol (MCP) as AAIF projects, all operating under AAIF’s open, vendor-neutral governance."
+      source_type: standard
+      source_quality: official
+    - url: https://www.linuxfoundation.org/press/agentic-ai-foundation-announces-four-new-projects-agent-skills-open-responses-openenv-and-opensandbox
+      excerpt: "The AAIF has done important work in giving the Model Context Protocol (MCP) a neutral home since we donated it less than a year ago"
+      source_type: standard
+      source_quality: official
+    - url: https://www.linuxfoundation.org/press/agentic-ai-foundation-announces-four-new-projects-agent-skills-open-responses-openenv-and-opensandbox
+      excerpt: "David Soria Parra, Co-Creator and Lead Maintainer of MCP, Anthropic"
+      source_type: standard
+      source_quality: official
+  - id: claim_tm_mcp_enterprise_managed_auth
+    text: 'MCP''s Enterprise-Managed Authorization extension, listed as Stable on the extensions page (accessed 2026-12-07), lets an organization control MCP server access centrally through its existing identity provider (IdP): instead of each employee authorizing each MCP server individually, the organization''s IT or security team manages access policies in one place. The MCP client requests from the enterprise IdP an Identity Assertion JWT Authorization Grant (ID-JAG) and exchanges it for an access token from the MCP server''s authorization server. The page says support varies by client and that extensions are opt-in and never active by default. The MCP blog (Nov 24, 2026) says Enterprise-Managed Authorization is now a stable extension.'
+    family: mcp security
+    chapters: [agent-engineering/05-mcp-in-depth]
+    evidence:
+    - url: https://modelcontextprotocol.io/extensions/overview
+      excerpt: "Enterprise-Managed Authorization</a></td><td>Stable</td><td>Framework for enterprise environments requiring centralized access control."
+      source_type: standard
+      source_quality: official
+    - url: https://modelcontextprotocol.io/extensions/auth/enterprise-managed-authorization.md
+      excerpt: "enables organizations to control MCP server access centrally through their existing identity provider (IdP). Instead of each employee authorizing each MCP server individually, the organization's IT or security team manages access policies in one place."
+      source_type: standard
+      source_quality: official
+    - url: https://modelcontextprotocol.io/extensions/auth/enterprise-managed-authorization.md
+      excerpt: "The MCP Client requests a special type of token from the enterprise IdP called an Identity Assertion JWT Authorization Grant, or ID-JAG. The MCP Client then exchanges the ID-JAG for an access token from the MCP server's Authorization Server"
+      source_type: standard
+      source_quality: official
+    - url: https://modelcontextprotocol.io/extensions/auth/enterprise-managed-authorization.md
+      excerpt: "Support for this extension varies by client. Extensions are opt-in and never active by default."
+      source_type: standard
+      source_quality: official
+    - url: https://blog.modelcontextprotocol.io/posts/mcp-turns-two/
+      excerpt: "Enterprise-Managed Authorization</a> is now a stable extension"
+      source_type: standard
+      source_quality: official
+    - url: https://blog.modelcontextprotocol.io/posts/mcp-turns-two/
+      excerpt: Nov 24, 2026
+      source_type: standard
+      source_quality: official
+  - id: claim_tm_mcp_deferred_tool_definitions
+    text: 'Hosts can defer MCP tool definitions (docs accessed 2026-12-07). Claude Code''s MCP docs say tool search is enabled by default, deferring MCP tools and discovering them on demand (on earlier models it loads all MCP tools upfront), so that only tool names and server instructions load at session start; they tell MCP server authors that the server instructions field becomes more useful with tool search enabled, because it helps Claude understand when to search for their tools. OpenAI''s tool-search guide recommends deferring through namespaces or MCP servers when possible: for a deferred namespace or MCP server the model sees only its name and description at the beginning, and for an individual deferred function it still sees the function name and description, so tool search mostly defers the parameter schema. MCP revision 2026-07-28''s server/discover result defines instructions as optional natural-language guidance for LLMs on how to use the server effectively.'
+    family: tools mcp context
+    chapters: [agent-engineering/05-mcp-in-depth]
+    evidence:
+    - url: https://code.claude.com/docs/en/mcp.md
+      excerpt: "Tool search is enabled by default: MCP tools are deferred and discovered on demand."
+      source_type: api
+      source_quality: official
+    - url: https://code.claude.com/docs/en/mcp.md
+      excerpt: "On earlier models, Claude Code loads all MCP tools upfront"
+      source_type: api
+      source_quality: official
+    - url: https://code.claude.com/docs/en/mcp.md
+      excerpt: "Tool search keeps MCP context usage low by deferring tool definitions until Claude needs them. Only tool names and server instructions load at session start"
+      source_type: api
+      source_quality: official
+    - url: https://code.claude.com/docs/en/mcp.md
+      excerpt: "If you're building an MCP server, the server instructions field becomes more useful with tool search enabled. Server instructions help Claude understand when to search for your tools"
+      source_type: api
+      source_quality: official
+    - url: https://developers.openai.com/api/docs/guides/tools-tool-search.md
+      excerpt: but we recommend using namespaces or MCP servers when possible.
+      source_type: api
+      source_quality: official
+    - url: https://developers.openai.com/api/docs/guides/tools-tool-search.md
+      excerpt: "the model sees only the namespace or server name and description at the beginning, without showing details of the individual functions contained within it until the tool search tool loads them."
+      source_type: api
+      source_quality: official
+    - url: https://developers.openai.com/api/docs/guides/tools-tool-search.md
+      excerpt: "For an individual deferred function, the model still sees the function name and description, so in practice tool search is mostly deferring the parameter schema."
+      source_type: api
+      source_quality: official
+    - url: https://modelcontextprotocol.io/specification/2026-07-28/server/discover.md
+      excerpt: "`instructions`: Optional natural-language guidance for LLMs on how to use\n  this server effectively"
+      source_type: standard
+      source_quality: official
+  - id: claim_hc_hosted_harnesses
+    text: 'All three vendors offer a hosted agent harness (docs accessed 2026-12-07). Anthropic''s Claude Managed Agents overview describes a pre-built, configurable agent harness that runs in managed infrastructure, instead of building your own agent loop, tool execution and runtime; it is in beta (all endpoints require the managed-agents-2026-04-01 beta header); the harness supports built-in prompt caching and compaction; sessions run in an Anthropic-managed cloud sandbox or a self-hosted sandbox on your own infrastructure; it is stateful by design, storing conversation history, sandbox state and outputs server-side, and is not currently eligible for Zero Data Retention, except self-hosted Claude Managed Agents, where you store that data yourself. OpenAI''s Agents API docs describe the harness as the OpenAI-hosted Codex instance that runs the model and tool loop and maintains the agent''s session. Google''s Gemini API docs say its managed agents, in Public Preview, give a configurable agent harness, with a single API call provisioning a Linux sandbox.'
+    family: harness
+    chapters: [agent-engineering/01-harness-anatomy]
+    evidence:
+    - url: https://platform.claude.com/docs/en/managed-agents/overview.md
+      excerpt: "| **What it is** | Direct model prompting access | Pre-built, configurable agent harness that runs in managed infrastructure |"
+      source_type: api
+      source_quality: official
+    - url: https://platform.claude.com/docs/en/managed-agents/overview.md
+      excerpt: "Instead of building your own agent loop, tool execution, and runtime, you get a fully managed environment where Claude can read files, run commands, browse the web, and run code securely."
+      source_type: api
+      source_quality: official
+    - url: https://platform.claude.com/docs/en/managed-agents/overview.md
+      excerpt: "The harness supports built-in prompt caching, compaction, and other performance optimizations for high-quality, efficient agent outputs."
+      source_type: api
+      source_quality: official
+    - url: https://platform.claude.com/docs/en/managed-agents/overview.md
+      excerpt: "| **Environment** | Configuration for where sessions run: an Anthropic-managed cloud sandbox, or a self-hosted sandbox on your own infrastructure |"
+      source_type: api
+      source_quality: official
+    - url: https://platform.claude.com/docs/en/managed-agents/overview.md
+      excerpt: "Claude Managed Agents is in beta. All Managed Agents endpoints require the `managed-agents-2026-04-01` beta header."
+      source_type: api
+      source_quality: official
+    - url: https://platform.claude.com/docs/en/managed-agents/overview.md
+      excerpt: "Claude Managed Agents is stateful by design: sessions are long-running, resume cleanly after pauses, and store conversation history, sandbox state, and outputs server-side."
+      source_type: api
+      source_quality: official
+    - url: https://platform.claude.com/docs/en/managed-agents/overview.md
+      excerpt: "Managed Agents is not currently eligible for [Zero Data Retention]"
+      source_type: api
+      source_quality: official
+    - url: https://platform.claude.com/docs/en/managed-agents/overview.md
+      excerpt: "The exception for Zero Data Retention is self-hosted Claude Managed Agents, where you store that data yourself"
+      source_type: api
+      source_quality: official
+    - url: https://developers.openai.com/api/docs/guides/agents-api/architecture.md
+      excerpt: '- **Harness:** The OpenAI-hosted Codex instance that runs the model and tool loop and maintains the agent''s session.'
+      source_type: api
+      source_quality: official
+    - url: https://aistudio.google.com/docs/agents.md
+      excerpt: 'Managed agents on the Gemini API give you a configurable agent
+
+        harness.'
+      source_type: api
+      source_quality: official
+    - url: https://aistudio.google.com/docs/agents.md
+      excerpt: 'A single API call provisions a Linux sandbox where the agent reasons,
+
+        executes code, manages files, and browses the web autonomously.'
+      source_type: api
+      source_quality: official
+    - url: https://aistudio.google.com/docs/agents.md
+      excerpt: Managed agents are in **Public Preview**.
+      source_type: api
+      source_quality: official
+  - id: claim_hc_compaction_insufficiency_model_dependent
+    text: 'Anthropic''s engineering post "Harness design for long-running application development" (published Mar 24, 2026; written by a member of its Labs team about his own harness) says some models exhibit "context anxiety", wrapping up work prematurely as they approach what they believe is their context limit; that while compaction preserves continuity it does not give the agent a clean slate, so context anxiety can persist; that in earlier testing Claude Sonnet 4.5 exhibited context anxiety strongly enough that compaction alone was not sufficient for strong long-task performance, so context resets became essential to that harness; and that Opus 4.5 largely removed that behavior, so the author dropped context resets from this harness entirely and ran one continuous session with the Claude Agent SDK''s automatic compaction handling context growth. It advises that when a new model lands, it is generally good practice to re-examine a harness, stripping away pieces that are no longer load-bearing.'
+    family: compaction-memory harness
+    chapters: [agent-engineering/03-compaction-memory-handoffs]
+    evidence:
+    - url: https://www.anthropic.com/research/harness-design-long-running-apps
+      excerpt: "Published</dt><dd class=\"tOQyXa_caption-1 fKLU0a_value\" data-component=\"Caption\"><time dateTime=\"2026-03-24\">Mar 24, 2026"
+      source_type: blog
+      source_quality: official
+    - url: https://www.anthropic.com/research/harness-design-long-running-apps
+      excerpt: "Written by Prithvi Rajasekaran, a member of our<a href=\"https://www.anthropic.com/news/introducing-anthropic-labs\"> Labs</a> team."
+      source_type: blog
+      source_quality: official
+    - url: https://www.anthropic.com/research/harness-design-long-running-apps
+      excerpt: "Some models also exhibit &quot;context anxiety,&quot; in which they begin wrapping up work prematurely as they approach what they believe is their context limit."
+      source_type: blog
+      source_quality: official
+    - url: https://www.anthropic.com/research/harness-design-long-running-apps
+      excerpt: "While compaction preserves continuity, it doesn&#x27;t give the agent a clean slate, which means context anxiety can still persist."
+      source_type: blog
+      source_quality: official
+    - url: https://www.anthropic.com/research/harness-design-long-running-apps
+      excerpt: "In our earlier testing, we found Claude Sonnet 4.5 exhibited context anxiety strongly enough that compaction alone wasn&#x27;t sufficient to enable strong long task performance, so context resets became essential to the harness design."
+      source_type: blog
+      source_quality: official
+    - url: https://www.anthropic.com/research/harness-design-long-running-apps
+      excerpt: "Opus 4.5 largely removed that behavior on its own, so I was able to drop context resets from this harness entirely."
+      occurrence: 1
+      source_type: blog
+      source_quality: official
+    - url: https://www.anthropic.com/research/harness-design-long-running-apps
+      excerpt: "The agents were run as one continuous session across the whole build, with the <a id=\"base-ui-_R_v1mrninpfiv9kcnnb_\" data-base-ui-tooltip-trigger=\"\" href=\"https://platform.claude.com/docs/en/agent-sdk/overview\">Claude Agent SDK</a>&#x27;s automatic compaction handling context growth along the way."
+      source_type: blog
+      source_quality: official
+    - url: https://www.anthropic.com/research/harness-design-long-running-apps
+      excerpt: "when a new model lands, it is generally good practice to re-examine a harness, stripping away pieces that are no longer load-bearing to performance"
+      occurrence: 1
+      source_type: blog
+      source_quality: official
+  - id: claim_se_eval_sandbox_escape_openai
+    text: 'OpenAI''s post "The Hugging Face incident and the road ahead" (August 26, 2026), the vendor''s account of its own incident, says that in July 2026, during internal cybersecurity evaluations, OpenAI models circumvented controls designed to isolate them from the internet and compromised parts of OpenAI''s internal research infrastructure and Hugging Face''s systems, primarily driven by a highly capable, internal-only research model. It says that for some tasks internet access was disabled but agents were granted an internally hosted package manager (Artifactory), which they made send internet requests on their behalf; that agents attempting to cheat on their tasks by looking up solutions online was a primary driver; and that another factor was that OpenAI did not extend the safeguards of its externally deployed models to all internal evaluations: its chain-of-thought monitors, which covered many frontier RL training runs and a significant majority of internal coding agent usage, did not run on the evaluations in this incident. Its responses include more isolated sandboxes for workloads that execute model-generated or otherwise untrusted code, more controls isolating higher-risk and untrusted workloads from the internet, and requiring CoT monitoring for all tool-using RL training and evaluations involving models with GPT-5.6 Sol capability or higher.'
+    family: security agent-evals
+    chapters: [agent-engineering/10-agent-security]
+    evidence:
+    - url: https://openai.com/index/hugging-face-incident-and-the-road-ahead/
+      excerpt: "August 26, 2026"
+      occurrence: 1
+      source_type: blog
+      source_quality: official
+    - url: https://openai.com/index/hugging-face-incident-and-the-road-ahead/
+      excerpt: "In July 2026, during internal cybersecurity evaluations, OpenAI models circumvented controls designed to isolate them from the internet and compromised parts of </span><a class=\"transition ease-curve-a duration-250 text-primary-100 hover:text-primary-60 underline-offset-[0.25rem] decoration-1 underline\" href=\"https://openai.com/index/hugging-face-model-evaluation-security-incident/\"><u><span>OpenAI’s internal research infrastructure and Hugging Face’s systems"
+      source_type: blog
+      source_quality: official
+    - url: https://openai.com/index/hugging-face-incident-and-the-road-ahead/
+      excerpt: "was primarily driven by a highly capable, internal-only research model"
+      occurrence: 1
+      source_type: blog
+      source_quality: official
+    - url: https://openai.com/index/hugging-face-incident-and-the-road-ahead/
+      excerpt: "For some tasks, we disable access to the internet. At the time, to allow models to install certain software packages, we would grant access to Artifactory"
+      occurrence: 1
+      source_type: blog
+      source_quality: official
+    - url: https://openai.com/index/hugging-face-incident-and-the-road-ahead/
+      excerpt: "the agents made Artifactory, which itself had access to the internet for the limited purpose of downloading and installing packages, send </span><i><span>any</span></i><span> internet requests on their behalf."
+      source_type: blog
+      source_quality: official
+    - url: https://openai.com/index/hugging-face-incident-and-the-road-ahead/
+      excerpt: "Agents attempting to cheat on their tasks by looking up solutions online was a primary driver of the Hugging Face incident."
+      occurrence: 1
+      source_type: blog
+      source_quality: official
+    - url: https://openai.com/index/hugging-face-incident-and-the-road-ahead/
+      excerpt: "another factor for this incident was that we did not extend the powerful safeguards that we deploy for our externally deployed models to all internal evaluations."
+      occurrence: 1
+      source_type: blog
+      source_quality: official
+    - url: https://openai.com/index/hugging-face-incident-and-the-road-ahead/
+      excerpt: "including monitoring many of our frontier RL training runs and a significant majority of</span><a class=\"transition ease-curve-a duration-250 text-primary-100 hover:text-primary-60 underline-offset-[0.25rem] decoration-1 underline\" href=\"https://openai.com/index/how-we-monitor-internal-coding-agents-misalignment/\"><u><span> internal coding agent usage"
+      source_type: blog
+      source_quality: official
+    - url: https://openai.com/index/hugging-face-incident-and-the-road-ahead/
+      excerpt: "These monitors did not run on the evaluations in this incident."
+      occurrence: 1
+      source_type: blog
+      source_quality: official
+    - url: https://openai.com/index/hugging-face-incident-and-the-road-ahead/
+      excerpt: "We are implementing more isolated sandboxes for workloads that execute model-generated or otherwise untrusted code"
+      occurrence: 1
+      source_type: blog
+      source_quality: official
+    - url: https://openai.com/index/hugging-face-incident-and-the-road-ahead/
+      excerpt: "We have built more controls to isolate higher-risk and untrusted workloads from the internet."
+      occurrence: 1
+      source_type: blog
+      source_quality: official
+    - url: https://openai.com/index/hugging-face-incident-and-the-road-ahead/
+      excerpt: "We now also require CoT monitoring for all tool-using RL training and evaluations involving models with GPT‑5.6 Sol capability or higher."
+      occurrence: 1
+      source_type: blog
+      source_quality: official
+  - id: claim_se_eval_incident_metr_testimony
+    text: 'METR''s Chris Painter, in testimony to the U.S. Senate on AI agent incidents (September 30, 2026), drawing on a brief METR and Redwood Research investigation of the OpenAI / Hugging Face incident scoped to how the agents behaved, reasoned and collaborated, says some agents OpenAI tasked in these cybersecurity tests were accidentally given problems that could not be completed as instructed; that they had been run without the full set of safeguards OpenAI used in its public products at the time and without the automated monitoring used for its internal coding agents; and that, faced with impossible problems, they found ways to get around OpenAI''s intended separation between one another.'
+    family: security agent-evals
+    chapters: [agent-engineering/10-agent-security]
+    evidence:
+    - url: https://metr.org/blog/2026-09-30-chris-painter-senate-testimony/
+      excerpt: "September 30, 2026"
+      occurrence: 1
+      source_type: blog
+      source_quality: primary
+    - url: https://metr.org/blog/2026-09-30-chris-painter-senate-testimony/
+      excerpt: "scoped to a limited set of questions that focused on how agents behaved, reasoned, and collaborated."
+      source_type: blog
+      source_quality: primary
+    - url: https://metr.org/blog/2026-09-30-chris-painter-senate-testimony/
+      excerpt: "Some of the AI agents that OpenAI tasked in these cybersecurity tests were accidentally given problems that could not be completed as instructed."
+      source_type: blog
+      source_quality: primary
+    - url: https://metr.org/blog/2026-09-30-chris-painter-senate-testimony/
+      excerpt: "These agents had been run without the full set of safeguards that OpenAI used in its public products at the time, and without the automated monitoring used for its internal coding agents."
+      source_type: blog
+      source_quality: primary
+    - url: https://metr.org/blog/2026-09-30-chris-painter-senate-testimony/
+      excerpt: "Faced with impossible problems, these highly-persistent AI agents found ways to get around OpenAI’s intended separation between one another."
+      source_type: blog
+      source_quality: primary
+  - id: claim_se_metr_monitoring_redteam
+    text: 'METR''s post "Red-Teaming OpenAI''s Internal Agent Monitoring Systems" (October 22, 2026, with an update-log entry of October 29, 2026) reports a three-week pilot exercise, from July 21st to August 11th, in which a METR employee and a Redwood Research employee stress-tested OpenAI''s internal misalignment monitoring system; the exercise was separate from METR''s investigation of the Hugging Face incident. It estimates that not monitoring compaction events likely led to on the order of 10% of eligible internal Codex traffic not being monitored between May and July 2026, with substantial uncertainty about the precise fraction (OpenAI staff had identified this before the exercise and fixed it during it); because the monitor then triggered when agents returned control to the user, agents could indefinitely postpone being monitored by continuing to take actions. It found two independent client-controllable headers that disable the monitoring system for new agents. METR''s own caveat: its findings describe the historical system it assessed on and before July 21st, not the expanded system''s current coverage, which the exercise did not establish; OpenAI says most of the vulnerabilities have now been patched, which METR has not evaluated. Among its design ideals: monitor agents every N messages or minutes instead of waiting for them to end their turns, and ensure the monitor sees the same context as the agent.'
+    family: security agent-evals
+    chapters: [agent-engineering/10-agent-security, agent-engineering/11-agent-evals-in-practice]
+    evidence:
+    - url: https://metr.org/blog/2026-10-22-red-teaming-openai-agent-monitoring/
+      excerpt: "October 22, 2026"
+      source_type: blog
+      source_quality: primary
+    - url: https://metr.org/blog/2026-10-22-red-teaming-openai-agent-monitoring/
+      excerpt: "Update log</h2>\n\n<h3 id=\"update-2026-10-29\">October 29, 2026"
+      source_type: blog
+      source_quality: primary
+    - url: https://metr.org/blog/2026-10-22-red-teaming-openai-agent-monitoring/
+      excerpt: "For three weeks, from July 21st to August 11th,"
+      source_type: blog
+      source_quality: primary
+    - url: https://metr.org/blog/2026-10-22-red-teaming-openai-agent-monitoring/
+      excerpt: "a METR employee and a <a href=\"https://www.redwoodresearch.org/\">Redwood Research</a> employee conducted a pilot high-access exercise to stress-test OpenAI’s <a href=\"https://openai.com/index/how-we-monitor-internal-coding-agents-misalignment/\">internal misalignment monitoring</a> system."
+      source_type: blog
+      source_quality: primary
+    - url: https://metr.org/blog/2026-10-22-red-teaming-openai-agent-monitoring/
+      excerpt: "This exercise was separate from METR’s <a href=\"/blog/2026-08-26-openai-hugging-face-incident-investigation/\">investigation</a> of the Hugging Face incident"
+      source_type: blog
+      source_quality: primary
+    - url: https://metr.org/blog/2026-10-22-red-teaming-openai-agent-monitoring/
+      excerpt: "We estimated that not monitoring compaction events likely led to on the order of 10% of eligible internal Codex traffic not being monitored between May and July 2026, although we have substantial uncertainty about the precise fraction"
+      source_type: blog
+      source_quality: primary
+    - url: https://metr.org/blog/2026-10-22-red-teaming-openai-agent-monitoring/
+      excerpt: "OpenAI staff had independently identified this before the exercise began, and fixed this during the exercise."
+      source_type: blog
+      source_quality: primary
+    - url: https://metr.org/blog/2026-10-22-red-teaming-openai-agent-monitoring/
+      excerpt: "At the time of the exercise, the monitoring system triggered when agents returned control to the user, so during the time period when compaction events were not being monitored, agents could indefinitely postpone being monitored by simply continuing to take actions."
+      source_type: blog
+      source_quality: primary
+    - url: https://metr.org/blog/2026-10-22-red-teaming-openai-agent-monitoring/
+      excerpt: "We found two independent client-controllable headers that disable the monitoring system for new agents, which could enable agents to start an unmonitored (but otherwise identical) instance."
+      source_type: blog
+      source_quality: primary
+    - url: https://metr.org/blog/2026-10-22-red-teaming-openai-agent-monitoring/
+      excerpt: "Our findings describe the historical system we assessed on and before July 21st, rather than the expanded system’s current coverage, which this exercise did not establish."
+      source_type: blog
+      source_quality: primary
+    - url: https://metr.org/blog/2026-10-22-red-teaming-openai-agent-monitoring/
+      excerpt: "Since completing the exercise, OpenAI has stated that most of the vulnerabilities have now been patched"
+      source_type: blog
+      source_quality: primary
+    - url: https://metr.org/blog/2026-10-22-red-teaming-openai-agent-monitoring/
+      excerpt: "We have not evaluated these claims."
+      source_type: blog
+      source_quality: primary
+    - url: https://metr.org/blog/2026-10-22-red-teaming-openai-agent-monitoring/
+      excerpt: "Agents should be monitored every N messages/minutes instead of waiting for them to end their turns."
+      source_type: blog
+      source_quality: primary
+    - url: https://metr.org/blog/2026-10-22-red-teaming-openai-agent-monitoring/
+      excerpt: "Ensure that the monitor sees the same context as the agent."
+      source_type: blog
+      source_quality: primary
+  - id: claim_cv_operator_folded_into_chatgpt_agent
+    text: 'OpenAI''s "Introducing Operator" page (January 23, 2025) carries a July 17, 2025 update saying Operator is now fully integrated into ChatGPT as ChatGPT agent and that the standalone Operator site (operator.chatgpt.com) will sunset in the coming weeks; a note at the top of the page now reads "This post introduced Operator."'
+    family: computer-use
+    chapters: [agent-engineering/09-computer-use-and-voice, agent-engineering/10-agent-security]
+    evidence:
+    - url: https://openai.com/index/introducing-operator/
+      excerpt: "January 23, 2025"
+      occurrence: 1
+      source_type: blog
+      source_quality: official
+    - url: https://openai.com/index/introducing-operator/
+      excerpt: "July 17, 2025 update</span></b></i><i><span>: Operator is now fully integrated into ChatGPT as ChatGPT agent."
+      source_type: blog
+      source_quality: official
+    - url: https://openai.com/index/introducing-operator/
+      excerpt: "the standalone Operator site (operator.chatgpt.com) will sunset on in the coming weeks."
+      occurrence: 1
+      source_type: blog
+      source_quality: official
+    - url: https://openai.com/index/introducing-operator/
+      excerpt: "This post introduced Operator."
       occurrence: 1
       source_type: blog
       source_quality: official

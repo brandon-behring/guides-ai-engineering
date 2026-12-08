@@ -1,0 +1,120 @@
+# Blind acceptance check for Guide 6, Agent Engineering (plan: acceptance gate, step 6).
+#
+# Same method and tool as Waves 1 and 2 (docs/research/interview_loops/blind_check.yml): a finder,
+# given only the topic questions and the built pages, copies the passage each page now gives; a
+# checker, given only the cached sources and the old claims and found passages, shuffled and
+# unlabelled, judges each; scripts/research/blind_check.py verify fails on a missing verdict, an
+# old claim not rejected or a found passage not judged supported. Neither agent sees this file,
+# CORRECTIONS.md, the review findings or claims.yml.
+#
+# Guide 6's chapters are drafts, so the scaffold builds no page for them: the pages come from a
+# build in a throwaway worktree with `draft` flipped locally (never committed), passed as --dist.
+# Sources come from this guide's cache manifest.
+#
+# Entries: every sourced correction the Wave 3 review found (C57-C67, C69, C70), and the two
+# earlier corrections whose topic a Guide 6 page now covers (C11, C13). Not listed: C68 (the
+# companion's own demo, no outside source); its behaviour is covered by the companion tests.
+schema_version: 1
+entries:
+  - id: A01
+    correction: C57
+    topic: "In OpenAI's harness-engineering experiment, how large was the team, and which behaviour does OpenAI say depends on that repository and should not be assumed to generalize?"
+    old_claim: "OpenAI's harness-engineering experiment was run by three engineers, and OpenAI warns that its six-hour single Codex runs depend on that repository's structure and tooling and should not be assumed to generalize."
+    sources: ["https://openai.com/index/harness-engineering/"]
+    pages: [agent-engineering/why-agent-engineering, agent-engineering/coding-agents-as-systems]
+  - id: A02
+    correction: C58
+    topic: "In METR's Q4 2026 capability update, for which tasks do human baselines directly supply only 9% of the task-time estimates?"
+    old_claim: "In METR's Q4 2026 capability update, human baselines directly supply only 9% of all its task-time estimates."
+    sources: ["https://metr.org/blog/2026-11-20-q4-2026-capability-update/"]
+    pages: [agent-engineering/why-agent-engineering]
+  - id: A03
+    correction: C59
+    topic: "Which vendors warn that compaction loses information, and what do they say it loses?"
+    old_claim: "The vendors who ship compaction all warn in their own docs that it loses information, such as subtle details and early instructions."
+    sources:
+      - "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents"
+      - "https://code.claude.com/docs/en/agent-sdk/agent-loop.md"
+      - "https://developers.openai.com/api/docs/guides/compaction.md"
+      - "https://adk.dev/context/compaction/index.md"
+    pages: [agent-engineering/compaction-memory-handoffs]
+  - id: A04
+    correction: C60
+    topic: "In MCP's 2026-07-28 revision, what happened to the Roots, Sampling and Logging features, and to the methods that served them?"
+    old_claim: "MCP's 2026-07-28 revision deprecated the Roots, Sampling and Logging features and removed none of their methods: everything they use keeps working during the deprecation window."
+    sources: ["https://modelcontextprotocol.io/specification/2026-07-28/changelog"]
+    pages: [agent-engineering/mcp-in-depth]
+  - id: A05
+    correction: C13
+    topic: "In MCP's 2026-07-28 revision, are the Roots, Sampling and Logging features still part of the protocol?"
+    old_claim: "MCP's 2026-07-28 revision removed the Roots, Sampling and Logging features from the protocol."
+    sources: ["https://modelcontextprotocol.io/specification/2026-07-28/changelog"]
+    pages: [agent-engineering/mcp-in-depth]
+  - id: A06
+    correction: C61
+    topic: "What does the A2A specification require of an Agent Card, how can clients find one, and must it be signed?"
+    old_claim: "Every A2A server must publish its Agent Card at the well-known URI /.well-known/agent-card.json, and the card carries a JWS signature."
+    sources: ["https://a2a-protocol.org/latest/specification/"]
+    pages: [agent-engineering/subagents-and-multi-agent]
+  - id: A07
+    correction: C62
+    topic: "What does each of the two vendors' coding-agent sandboxes cover, and are tools served by MCP servers inside it?"
+    old_claim: "In both vendors' coding agents the sandbox bounds shell commands only: file-edit tools, MCP servers and hooks run outside it."
+    sources:
+      - "https://learn.chatgpt.com/docs/sandboxing.md"
+      - "https://openai.com/index/unrolling-the-codex-agent-loop/"
+      - "https://code.claude.com/docs/en/sandboxing.md"
+    pages: [agent-engineering/coding-agents-as-systems, agent-engineering/agent-security]
+  - id: A08
+    correction: C63
+    topic: "How do the two vendors' cloud coding agents keep credentials out of the agent's reach?"
+    old_claim: "In both vendors' current cloud runs the secrets the work needs are kept out of the agent's reach: never inside the sandbox in one design, removed before the agent starts in the other."
+    sources:
+      - "https://www.anthropic.com/engineering/claude-code-sandboxing"
+      - "https://developers.openai.com/codex/agent-approvals-security.md"
+    pages: [agent-engineering/agent-security]
+  - id: A09
+    correction: C64
+    topic: "In one vendor's browser tool, who builds the page reads the model sees, and does the tool itself enforce the vendor's hardening advice?"
+    old_claim: "One vendor's browser tool itself builds what the model reads from what the page renders, so text hidden from a person never reaches the model."
+    sources: ["https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool.md"]
+    pages: [agent-engineering/computer-use-and-voice]
+  - id: A10
+    correction: C65
+    topic: "What success rate does a do-nothing agent get on τ-bench, and on which part of the benchmark?"
+    old_claim: "A trivial agent that returns empty responses achieves a 38% success rate across τ-bench."
+    sources: ["https://arxiv.org/html/2507.02825"]
+    pages: [agent-engineering/agent-evals-in-practice]
+  - id: A11
+    correction: C66
+    topic: "In METR's 2025 post on reward hacking, how was the effect of telling the model not to cheat measured, and what was it?"
+    old_claim: "Across METR's evaluations, instructing models not to cheat or not to reward hack had a nearly negligible effect."
+    sources: ["https://metr.org/blog/2025-06-05-recent-reward-hacking/"]
+    pages: [agent-engineering/agent-evals-in-practice]
+  - id: A12
+    correction: C67
+    topic: "What does the evidence say about how small changes to a tool's description affect an agent?"
+    old_claim: "Small changes to a tool's description move which tool the model picks."
+    sources: ["https://www.anthropic.com/engineering/writing-tools-for-agents"]
+    pages: [agent-engineering/tool-design]
+  - id: A13
+    correction: C69
+    topic: "What is the status of Anthropic's client-side (SDK) compaction?"
+    old_claim: "Anthropic's SDKs offer client-side compaction through the compaction_control parameter as a current option, alongside server-side compaction."
+    sources: ["https://platform.claude.com/docs/en/build-with-claude/context-editing.md"]
+    pages: [agent-engineering/compaction-memory-handoffs]
+  - id: A14
+    correction: C70
+    topic: "Which versions of Terminal-Bench have been released, and what changed after 2.0?"
+    old_claim: "Terminal-Bench 2.0 is the benchmark's current version; no later version has been released."
+    sources:
+      - "https://tbench.ai/news"
+      - "https://www.tbench.ai/news/terminal-bench-4-0"
+      - "https://www.tbench.ai/news/terminal-bench-4-1"
+    pages: [agent-engineering/coding-agents-as-systems]
+  - id: A15
+    correction: C11
+    topic: "What did OpenAI do about SWE-bench Verified in February 2026?"
+    old_claim: "OpenAI retired SWE-bench Verified on 2026-02-23 as contaminated."
+    sources: ["https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/"]
+    pages: [agent-engineering/coding-agents-as-systems]

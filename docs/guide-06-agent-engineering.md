@@ -66,7 +66,12 @@ Every chapter is `draft: true` until the guide passes the acceptance gate and th
   summary. **Memory:** notes kept outside the context and read back on demand. Three different
   things; never use one word for another.
 - **Hand-off note:** what one session leaves for the next: the goal, what is done, what is next,
-  open questions and how to verify. `mini_harness.HandoffNote` is its model.
+  open questions and how to verify. `mini_harness.HandoffNote` is its model. The bare word
+  "hand-off" means this and nothing else. **Escalation:** passing a decision or an action to a
+  person ("escalate to a person"), never "a hand-off". **Control hand-off:** one agent passing the
+  conversation to another, as one SDK names it (Ch 7); say "control hand-off" at first use in a
+  chapter. Stages of a chained voice pipeline are "stages" and what passes between them is a
+  "conversion".
 - **Tool definition:** a tool's name, description and input schema. **Tool result:** what the
   harness returns to the model after a call, including an error. **Tool search:** loading tool
   definitions on demand, after a search, instead of all of them up front.
@@ -134,10 +139,27 @@ evidence is thin, split or scoped. These rulings say how the guide writes each c
 9. **Retired or superseded products are not current.** A vendor feature the evidence shows shut down
    or replaced (for example a trace-grading workflow shut down on 2026-11-30) is not described as
    available. Benchmarks follow C1, C11 and C22: "stopped reporting", never "retired"; resistant,
-   never proof.
+   never proof. Three cases from the Wave 3 review:
+   - **Deprecated or legacy:** a deprecated feature (one vendor's client-side SDK compaction) and a
+     product the vendor labels legacy (a "Legacy" cloud runtime) are described as such, in the past
+     or with the label, never as the current option.
+   - **Products in transition:** one vendor's command-line coding agent remains offered to paid API
+     keys while its unpaid users moved to a successor on 2026-06-18 (`claim_tm_skill_adopter_gemini_cli`
+     and the claims the review adds). It stays a witness for what it documents; the first callout in
+     each chapter that names it says this in one clause.
+   - **Versioned benchmarks:** a benchmark that ships numbered releases is named in durable prose as
+     the benchmark (a paper's own system); its version, task counts and scores go in a callout that
+     names the version the source reports.
 10. **Clearing as a technique, the feature in a callout.** Tool-result clearing is taught as a harness
     technique (the companion implements it; vendors' computer-use docs advise pruning old
     screenshots); that one vendor offers it as an API feature is a callout.
+11. **A protocol's mechanisms are durable; its revision is dated.** Ch 5 teaches what a stateless
+    protocol asks of a server (state in explicit handles checked against the caller, server requests
+    as round trips the server need not remember, cacheable and deterministically ordered lists,
+    deprecated is not removed). The revision date, the field and method names, the list of what was
+    removed or deprecated, and the next release's target go in callouts. "Deprecated" and "removed"
+    follow the specification page word for word (C13): one revision can deprecate a feature and
+    remove some of its methods.
 
 ## Who owns what
 
@@ -147,17 +169,17 @@ it.
 | Ch | Owns | Links out to, instead of re-teaching |
 |---|---|---|
 | 0 | What an agent is; agent versus workflow; why the harness decides reliability; the long-horizon trend and how to read it | LLM App Engineering Ch 8 for the basic loop; Ch 1 for the anatomy |
-| 1 | The harness's parts; stop conditions and budgets; permission modes in outline; the trace as the debugging surface | LLM App Engineering Ch 8 for guards; Ch 10 for permissions in depth; Production AI Systems Ch 5 for traces in production |
-| 2 | Context as a budget; assembly order; measured degradation; prefix caching and what breaks it; just-in-time retrieval versus preloading | LLM App Engineering Ch 2 and 4 for retrieval; Production AI Systems Ch 4 for cost; Ch 3 for what to do when the budget runs out |
-| 3 | Clearing, compaction and memory, and what each loses; hand-offs between sessions; long-running work | Ch 2 for the budget; Ch 7 for isolation as another answer |
-| 4 | Tool definitions; bounded and paginated results; errors as results; tool search; code execution as an interface | LLM App Engineering Ch 8 for tool calling basics; Ch 5 for MCP; Ch 10 for tool poisoning |
-| 5 | MCP: hosts, clients, servers; primitives; transports; the current revision's changes; authorization; extensions; governance; when a server is worth building | LLM App Engineering Ch 8 (MCP in brief); Ch 10 for MCP's threats |
+| 1 | The harness's parts; stop conditions and budgets; permission modes (allow, ask, deny; first match; writes default to ask; fail closed); the trace as the debugging surface; building a harness or renting a hosted one | LLM App Engineering Ch 8 for guards; Ch 3 for long-running work across sessions; Ch 6 for instruction files; Ch 10 for gates beyond the modes; Production AI Systems Ch 5 for traces in production |
+| 2 | Context as a budget; assembly order; measured degradation; prefix caching and what breaks it; just-in-time retrieval versus preloading | LLM App Engineering Ch 2 and 4 for retrieval; Production AI Systems Ch 4 for cost; Ch 3 for what to do when the budget runs out; Ch 4 for tool search; Ch 7 for what a sub-agent returns |
+| 3 | Clearing, compaction and memory, and what each loses; hand-off notes between sessions; long-running work in discrete sessions | Ch 2 for the budget; Ch 7 for isolation as another answer; Ch 8 for the harness-engineering experiment |
+| 4 | Tool definitions; bounded and paginated results; errors as results (and which errors a write may retry); tool search, including its effect on the cached prefix; code execution as an interface | LLM App Engineering Ch 8 for tool calling basics; Ch 5 for MCP; Ch 10 for tool poisoning |
+| 5 | MCP: hosts, clients, servers; primitives; tool annotations as untrusted hints; transports; what a stateless protocol asks of a server (ruling 11); authorization: the token's audience check and no token passthrough; extensions; governance; when a server is worth building, including on hosts that defer tool definitions | LLM App Engineering Ch 8 (MCP in brief); Ch 4 for tool search; Ch 10 for scope minimisation, the confused deputy, local servers and tool poisoning |
 | 6 | Skills and progressive disclosure; instruction files; scope, precedence and upkeep | Ch 8 for preparing a repository; Ch 4 for tool definitions |
-| 7 | Sub-agents and isolation; orchestration patterns; the measured costs and gains of several agents; A2A | LLM App Engineering Ch 9 for the supervisor pattern and hand-off records |
-| 8 | Coding agents as systems: the loop, sandbox and approvals, tests as the feedback signal; preparing a repository; what coding benchmarks measure | Working with AI Ch 9 for the engineer's working loop; Evaluation Ch 8 for benchmark literacy; Ch 6 for instruction files |
+| 7 | Sub-agents and isolation, including what a sub-agent returns; orchestration patterns and control hand-offs; the measured costs and gains of several agents; A2A | LLM App Engineering Ch 9 for the supervisor pattern and hand-off records |
+| 8 | Coding agents as systems: the loop; sandbox and approval policy as coding agents configure them (the per-vendor defaults callout); tests as the feedback signal; preparing a repository (must-hold rules go to a hook, a deny rule or CI); the harness-engineering experiment; what coding benchmarks measure, including SWE-bench Verified and METR's tests-versus-mergeable result | Working with AI Ch 9 for the engineer's working loop; Evaluation Ch 8 for benchmark literacy; Ch 6 for instruction files; Ch 10 for what any sandbox must cover |
 | 9 | Computer-use and browser agents; voice agents: architectures, turn detection, interruption, latency | Ch 10 for injection through pages; Production AI Systems Ch 2 for latency anatomy |
-| 10 | Injection against agents; tool poisoning; the trifecta; design patterns that isolate untrusted data; sandboxing; least privilege; approval gates | Production AI Systems Ch 8 for guardrails; LLM App Engineering Ch 8 |
-| 11 | pass^k in practice; outcome versus trajectory grading; grader validation; reward hacking; building a suite from traces | Evaluation Ch 10 for the estimators; Evaluation Ch 7 for judges; Evaluation Ch 8 for benchmarks |
+| 10 | Injection against agents; tool poisoning; the trifecta; design patterns that isolate untrusted data; what any sandbox must cover (enforced by the OS, every subprocess, filesystem and network, credentials outside, an allowlist only as narrow as its widest entry); evaluation and training environments as production sandboxes, and what a monitor sees; least privilege, scope minimisation, the confused deputy and local servers; approval gates beyond Ch 1's modes (argument-level rules, what the approver sees, a model as approver, approval fatigue) | Production AI Systems Ch 8 for guardrails; LLM App Engineering Ch 8; Ch 1 for permission modes; Ch 5 for MCP authorization and annotations; Ch 8 for coding agents' sandbox defaults |
+| 11 | pass^k in practice; outcome versus trajectory grading; grader validation; reward hacking; building a suite from traces | Evaluation Ch 10 for the estimators; Evaluation Ch 7 for judges; Evaluation Ch 8 for benchmarks; Ch 8 for SWE-bench Verified and METR's tests-versus-mergeable result |
 | 12 | A full agent-design mock on the rubric | every chapter; LLM App Engineering Ch 11 and Production AI Systems Ch 11 for system design |
 
 Durable prose never leans on a callout's position or wording. It states the point as the guide's
@@ -224,6 +246,10 @@ weighted one reading `- **Dimension** — this chapter's weighted dimension: …
   two objectives, and every objective is mirrored by a bullet. A demo sits in its own unanchored
   `## See it: …` section after the material it shows.
 - **`companion_modules`:** left out when a chapter uses no companion code.
+- **Industry variation:** the four base segments are spelled "Startup", "Enterprise or regulated",
+  "Big tech" and "Frontier lab". A chapter may add segments of its own.
+- **`sources:` labels:** one label per URL across the guide, built from the page's own title, with
+  "undated" kept for an undated page.
 - **Papers' results in durable prose:** a published paper's own finding may be stated in durable
   prose as the paper's, with its year and scope ("a 2023 study of 17 models found …"), naming no
   model. A current model's score, a leaderboard and a vendor's measurement of its own product go in
