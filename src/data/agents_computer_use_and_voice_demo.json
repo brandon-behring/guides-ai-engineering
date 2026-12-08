@@ -23,7 +23,7 @@
         "The model's coordinates are in the half-size image, and the executor clicked them unscaled",
         "At half size the text became too small for the model to read the labels reliably",
         "The model expects full-size screens and guesses where buttons would be on one",
-        "Shrinking the image changed its aspect ratio, so the horizontal and vertical errors differ"
+        "The page scrolled a little between each screenshot and its click, so the buttons had moved"
       ],
       "explanation": "Coordinates live in the space of the image the model saw. Halved coordinates executed on the full screen land at half the distance from the top-left corner, which is up and to the left. Map them back by the scale factor before you click; vendors define the coordinate space differently (screenshot pixels or a normalized grid), so read yours.",
       "principle": "Coordinates belong to the image the model saw; if you resize the image, rescale the action."
@@ -34,7 +34,7 @@
       "correct": "A tool that calls the API, keeping screen agents for software that offers nothing but its screen",
       "candidates": [
         "A tool that calls the API, keeping screen agents for software that offers nothing but its screen",
-        "A computer-use agent, since it works on any application and needs no integration work at all",
+        "A computer-use agent, since it works on any application and needs no integration work",
         "A computer-use agent behind a domain allowlist, since the allowlist covers the main risk of screens",
         "A computer-use agent that reads each value from a screenshot and checks it in a second screenshot"
       ],
@@ -77,7 +77,7 @@
         "Shorten the silence window and rely on callers interrupting when the agent starts too early",
         "Move to a chained pipeline, where speech-to-text decides on its own when the turn is over"
       ],
-      "explanation": "A silence window trades latency against cutting people off; moving it only picks a point on that trade-off. A detector that reads the words, intonation and the question being answered waits longer for an unfinished number and less for a finished yes. A chained pipeline still has to decide when the turn ends, so changing the architecture does not remove the problem.",
+      "explanation": "A silence window trades latency against cutting people off; moving it only picks a point on that trade-off. A detector that reads the words and the intonation waits longer for an unfinished number and less for a finished yes. A chained pipeline still has to decide when the turn ends, so changing the architecture does not remove the problem.",
       "principle": "Silence is weak evidence that a turn is over; read the speech, not only the pause."
     },
     {
@@ -86,7 +86,7 @@
       "correct": "It kept playing its queued audio and kept the unheard text in the history; both need truncating",
       "candidates": [
         "It kept playing its queued audio and kept the unheard text in the history; both need truncating",
-        "Its voice activity detection was too slow to notice that the caller had started to speak",
+        "Its voice activity detection was too slow to notice that the caller had started to speak again",
         "The network was slow, so the server's stop message reached the client two seconds late",
         "The model needs an instruction never to mention anything it has not finished saying aloud"
       ],
@@ -103,7 +103,7 @@
         "A speech-to-speech model given instructions to follow the compliance rules exactly",
         "A live model that answers at once and corrects itself if the check later objects"
       ],
-      "explanation": "The requirement is a checkpoint between deciding and speaking. A chained pipeline holds text there: it can store the transcript, run the policy check and generate speech only for an approved answer. A single speech-to-speech model gives up that checkpoint; instructions are not a check, and a correction after the fact has already been heard. The bank pays for this in latency, which it buys back elsewhere.",
+      "explanation": "The requirement is a checkpoint between deciding and speaking. A chained pipeline holds text there: it can store the transcript, run the policy check and generate speech only for an approved answer. A single speech-to-speech model gives up that checkpoint; instructions are not a check, and a correction after the fact has already been heard. The bank pays for this in latency.",
       "principle": "Choose the voice architecture by what must be checked before it is spoken."
     }
   ]
