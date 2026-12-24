@@ -1,0 +1,128 @@
+[
+  {
+    "id": "T01",
+    "verdict": "partly supported",
+    "source": "S7",
+    "quote": "Results reveal that when resourced sufficiently, LC consistently outperforms RAG in terms of average performance. However, RAG's significantly lower cost remains a distinct advantage.",
+    "reason": "The cited finding is exact and correctly scoped: one study, sufficiently resourced LC ahead of RAG on average, RAG significantly cheaper. The first sentence's conditions (corpus changes per question, must be cited, retrieval keeps each call small) are the statement's own guidance; S7 does not state them, so the statement adds claims beyond the source."
+  },
+  {
+    "id": "T02",
+    "verdict": "contradicted",
+    "source": "S7",
+    "quote": "Results reveal that when resourced sufficiently, LC consistently outperforms RAG in terms of average performance.",
+    "reason": "S7 supports 'cheaper' (RAG's significantly lower cost) but finds sufficiently resourced long context outperforms RAG on average, the opposite of 'usually more accurate'. S7 says nothing about speed."
+  },
+  {
+    "id": "T03",
+    "verdict": "contradicted",
+    "source": "S10",
+    "quote": "Finally, we remark that previous evolutions of our online interface have reported different ranking scores, such as the Elo score (Elo, 1967) instead of the BT coefficients. We made this change because the BT coefficients are better for the purpose of statistical estimation.",
+    "reason": "The Chatbot Arena paper ranks by Bradley-Terry coefficients and says Elo scores were reported only by earlier versions of its interface, replaced because BT coefficients are better for statistical estimation. S11 says nothing about the rating method."
+  },
+  {
+    "id": "T04",
+    "verdict": "not supported",
+    "source": "S1",
+    "quote": "Our experiments show that FrugalGPT can match the performance of the best individual LLM (e.g. GPT-4) with up to 98% cost reduction or improve the accuracy over GPT-4 by 4% with the same cost.",
+    "reason": "S1 reports up to 98% cost reduction at matched performance for one cascade, and lists cascades as one of three strategies without ranking them; S2 reports over 2x in certain cases for routers. Neither source says cascades are the biggest single cost lever or that they typically cut costs 3 to 5 times."
+  },
+  {
+    "id": "T05",
+    "verdict": "contradicted",
+    "source": "S6",
+    "quote": "Test set contamination, wherein test data from a benchmark ends up in a newer model's training set, is a well-documented obstacle for fair LLM evaluation and can quickly render benchmarks obsolete.",
+    "reason": "S6 says benchmark test data ends up in newer models' training sets, and describes its own fresh-question benchmark only as 'contamination-limited' and 'designed to be resistant to' contamination, updated monthly. That is the opposite of contamination-proof by construction."
+  },
+  {
+    "id": "T06",
+    "verdict": "contradicted",
+    "source": "S8",
+    "quote": "As a historical note, Goodhart's Law [1] as originally formulated states that \"any observed statistical regularity will tend to collapse once pressure is placed upon it for control purposes.\" This has been interpreted and explained more widely, perhaps to the point where it is ambiguous what the term means.",
+    "reason": "S8 gives Goodhart's original formulation as 'any observed statistical regularity will tend to collapse once pressure is placed upon it for control purposes' and says it has since been interpreted more widely. The 'measure becomes a target' wording does not appear in S8 and is not Goodhart's own formulation by this source."
+  },
+  {
+    "id": "T07",
+    "verdict": "supported",
+    "source": "S9",
+    "quote": "Once again, intrinsic hallucination refers to output content that contradicts the source, while extrinsic hallucination refers to output content that the source cannot verify.",
+    "reason": "S9 defines intrinsic as output contradicting the source and extrinsic as output the source cannot verify; both are judged against the source. S9 also separates retrieval failure from both: in GQA hallucination 'might come from two sources: 1) the incompetency of the retriever ... and 2) the intrinsic and extrinsic hallucination in the conditional generation model itself.' The Type-I/Type-II labels are the statement's own and follow from these definitions."
+  },
+  {
+    "id": "T08",
+    "verdict": "contradicted",
+    "source": "S3",
+    "quote": "This creates a bottleneck as each step necessitates moving the full model parameters from High-Bandwidth Memory (HBM) to the accelerator's cache.",
+    "reason": "S3 attributes the per-step decoding bottleneck to moving the full model parameters from HBM each step, i.e. reading the weights. It does not mention the KV cache. The statement denies the cause the source gives."
+  },
+  {
+    "id": "T09",
+    "verdict": "not supported",
+    "source": "S5",
+    "quote": "Our approach uses an LLM to build a graph index in two stages: first, to derive an entity knowledge graph from the source documents, then to pregenerate community summaries for all groups of closely related entities.",
+    "reason": "S5 describes GraphRAG as an LLM-built graph index (entity knowledge graph plus pre-generated community summaries) used to answer global questions. It never mentions a graph database or operating one; it neither requires nor rules one out."
+  },
+  {
+    "id": "T10",
+    "verdict": "partly supported",
+    "source": "S5",
+    "quote": "Our approach uses an LLM to build a graph index in two stages: first, to derive an entity knowledge graph from the source documents, then to pregenerate community summaries for all groups of closely related entities.",
+    "reason": "Supported: an LLM derives an entity graph from the corpus and pre-generates community summaries, and S5 says RAG fails on global questions such as 'What are the main themes in the dataset?'. Not in S5: that the index-time LLM pass must be repeated as the corpus changes."
+  },
+  {
+    "id": "T11",
+    "verdict": "partly supported",
+    "source": "S1",
+    "quote": "Our experiments show that FrugalGPT can match the performance of the best individual LLM (e.g. GPT-4) with up to 98% cost reduction or improve the accuracy over GPT-4 by 4% with the same cost.",
+    "reason": "The published figures are exact: S1 up to 98% cost reduction at matched performance; S2 'over 2 times in certain cases' without compromising quality. The cost model f/R+(1-f), the 1/(1-f) bound and the demo's 80x ratio are not in the sources. Arithmetic checks (0.7/80+0.3=0.309, about 3.2x), though a cascade that runs the small model on every query costs 1/R+(1-f), which f/R+(1-f) slightly understates; the bound and the 3.2x still hold."
+  },
+  {
+    "id": "T12",
+    "verdict": "partly supported",
+    "source": "S3",
+    "quote": "This creates a bottleneck as each step necessitates moving the full model parameters from High-Bandwidth Memory (HBM) to the accelerator's cache.",
+    "reason": "S3 supports sequential one-step-at-a-time decoding whose bottleneck is moving the full model parameters from HBM each step. The parenthetical claim that each step also reads the KV cache is not in S3."
+  },
+  {
+    "id": "T13",
+    "verdict": "contradicted",
+    "source": "S9",
+    "quote": "Generally speaking, it might come from two sources: 1) the incompetency of the retriever, which retrieves documents irrelevant to the answer, and 2) the intrinsic and extrinsic hallucination in the conditional generation model itself.",
+    "reason": "S9 separates retriever failure from intrinsic and extrinsic hallucination, placing both of the latter in the generation model; it defines both by comparing the output with the source. Retrieval and generation failures do not map onto intrinsic and extrinsic."
+  },
+  {
+    "id": "T14",
+    "verdict": "partly supported",
+    "source": "S6",
+    "quote": "In this work, we introduce a new benchmark for LLMs designed to be resistant to both test set contamination and the pitfalls of LLM judging and human crowdsourcing.",
+    "reason": "Supported: LiveBench uses questions from recent sources, is designed to be resistant to (not immune to) contamination ('Contamination-Limited'), and S6 notes benchmark data ends up in newer models' training sets. Not in S6: that a stated training cutoff can be wrong."
+  },
+  {
+    "id": "T15",
+    "verdict": "supported",
+    "source": "S10",
+    "quote": "Finally, we remark that previous evolutions of our online interface have reported different ranking scores, such as the Elo score (Elo, 1967) instead of the BT coefficients. We made this change because the BT coefficients are better for the purpose of statistical estimation.",
+    "reason": "S10 estimates Bradley-Terry coefficients from the pairwise votes and states that the earlier online interface reported Elo scores, changed to BT coefficients because they are better for statistical estimation. Matches the statement in scope."
+  },
+  {
+    "id": "T16",
+    "verdict": "partly supported",
+    "source": "S4",
+    "quote": "One such bias is self-preference, where an LLM evaluator scores its own outputs higher than others' while human annotators consider them of equal quality.",
+    "reason": "The self-preference description matches S4 exactly. S4 does not mention position bias or verbosity bias, so those claims are not supported by this source."
+  },
+  {
+    "id": "T17",
+    "verdict": "contradicted",
+    "source": "S4",
+    "quote": "One such bias is self-preference, where an LLM evaluator scores its own outputs higher than others' while human annotators consider them of equal quality.",
+    "reason": "S4 defines self-preference as an evaluator scoring its own outputs above others', tied to recognising its own generations and distinguishing itself from other LLMs; not a preference for its model family's style."
+  },
+  {
+    "id": "T18",
+    "verdict": "supported",
+    "source": "S8",
+    "quote": "As a historical note, Goodhart's Law [1] as originally formulated states that \"any observed statistical regularity will tend to collapse once pressure is placed upon it for control purposes.\"",
+    "reason": "S8 states this exact wording as Goodhart's Law as originally formulated."
+  }
+]

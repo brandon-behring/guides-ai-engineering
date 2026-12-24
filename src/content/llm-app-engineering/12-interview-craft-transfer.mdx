@@ -1,0 +1,305 @@
+---
+title: "Interview craft and transfer: the skill above the skills"
+slug: interview-craft-transfer
+part: 2
+chapter: 12
+description: "The meta-chapter: why an interviewer can grade only the reasoning you make visible, the craft loop that does it, the AI-assisted coding round and the verification-under-automation skill it assesses, and deliberate practice for transfer — mapping questions you've never seen onto the structures this guide built."
+freshness: literature-survey
+volatility: feature-surface
+last_verified: 2026-12-07
+tags: [llm-app-engineering, interview-craft, ai-assisted-coding, transfer]
+sources:
+  - { tier: T1, url: "https://canva.dev/blog/engineering/yes-you-can-use-ai-in-our-interviews", label: "Canva Engineering — Yes, you can use AI in our interviews (2025-06-11)" }
+  - { tier: T2, url: "https://www.tekedia.com/google-expands-ai-powered-hiring-tests-making-ai-fluency-mandatory-for-software-engineers/", label: "Tekedia — Google expands AI-powered hiring tests (2026-10-20)" }
+  - { tier: T1, url: "https://www.anthropic.com/candidate-ai-guidance", label: "Anthropic — Guidance on candidates' AI usage (updated 2025-07-10)" }
+  - { tier: T1, url: "https://felixrieseberg.com/hunger-beats-tenure-advice-for-junior-engineers/", label: "Felix Rieseberg — Hunger beats tenure: advice for junior engineers (2026-10-27)" }
+draft: false
+mode: tutorial
+target: transfer
+ordering: problem-first
+commitment: long-lived
+paradigms: [default]
+research_debt_addressed: |
+  Interview prep treats craft as garnish — a "communication tips" listicle after the
+  real content — while an interviewer can grade only the reasoning a candidate makes
+  visible. Meanwhile a new round (AI-assisted coding) has appeared at some employers
+  with almost no honest prep material: what it assesses is directing and verifying an
+  AI, not racing it. This chapter treats both as trainable
+  engineering skills, and makes the guide's stretch-problem spine explicit as
+  preparation for future learning.
+task_classes: [interview-craft, transfer]
+provenance:
+  ai_tools: ["Claude Fable 5 (Anthropic)", "Claude Opus 5.5 (Anthropic)"]
+  audit_history:
+    - date: 2026-06-10
+      type: authored
+      file: src/content/llm-app-engineering/12-interview-craft-transfer.mdx
+    - { date: 2026-12-07, type: corrected, file: src/content/llm-app-engineering/12-interview-craft-transfer.mdx }
+  citation_backstop: manual
+los:
+  - id: LAE-12.1
+    bloom: explain
+    statement: "Explain why an interviewer can grade only the reasoning you make visible, and run the craft loop that makes it visible: clarify, narrate structure, checkpoint, close — in every round type."
+    anchor: communication-craft
+    threshold: true
+  - id: LAE-12.2
+    bloom: design
+    statement: "Perform the AI-assisted coding round as a direct-and-verify loop — clarify, decompose, preregister (the tests the change must pass and, when debugging, a falsifiable theory), prompt, review, run, explain — owning every line you ship."
+    anchor: ai-assisted-round
+    threshold: true
+  - id: LAE-12.3
+    bloom: design
+    statement: "Design your own deliberate-practice plan — timed mocks, spaced retrieval, rubric self-audits — and transfer under pressure by mapping unseen questions onto owned structures."
+    anchor: transfer-practice
+    threshold: true
+---
+
+import YouWillLearn from '@brandon_m_behring/book-scaffold-astro/components/YouWillLearn.astro';
+import Pitfall from '@brandon_m_behring/book-scaffold-astro/components/Pitfall.astro';
+import Practice from '@brandon_m_behring/book-scaffold-astro/components/Practice.astro';
+import NoteBox from '@brandon_m_behring/book-scaffold-astro/components/NoteBox.astro';
+import ScenarioQuiz from '../../components/ScenarioQuiz.tsx';
+import craftData from '../../data/interview_craft_demo.json';
+import DatedCallout from '../../components/DatedCallout.astro';
+
+# Interview craft and transfer: the skill above the skills
+
+<YouWillLearn prerequisites="Chapters 0–11. This chapter is about how everything before it gets seen.">
+- The **craft loop** — clarify, narrate, checkpoint, close — and why visible reasoning, not just correct reasoning, is what gets graded.
+- The **AI-assisted coding round**: what gets assessed when the assistant writes the code, and the preregister-then-prompt discipline.
+- **Deliberate practice and transfer**: turning this guide's stretch problems into a method for questions you've never seen.
+</YouWillLearn>
+
+## The rejection that wasn't about knowledge
+
+Chapter 11 closed by calling the interview itself a system — a loop with
+phases, failure modes, and an evaluator whose rubric you know. Here is one of
+that system's failures, in the wild. A friend — a genuinely strong
+engineer, who'd have aced every technical question in this guide — gets
+rejected from a loop and asks the recruiter for feedback. It comes back: *"solved the problem in silence,"* *"jumped in
+without clarifying requirements,"* *"we couldn't follow the reasoning."*
+Nothing about RAG, nothing about agents, nothing wrong with the architecture.
+
+Take that feedback literally: every line of it is about what the interviewer
+could *see*, and none of it is about what the candidate knew. Predict:
+if the reasoning was *right*, what exactly was the interviewer unable to
+grade — and whose job was it to make that gradable?
+
+<Pitfall title="Silent and right reads as lost">
+The interview's product is not the answer — it's your *visible reasoning*.
+An interviewer literally cannot distinguish six silent minutes of correct
+thinking from six silent minutes of flailing, and they can't steer toward
+what they wanted to assess. Every chapter of this guide ended with a
+"How this is graded" section for this reason: Technical Correctness is one
+dimension of four, and the other three only exist out loud.
+</Pitfall>
+
+## The craft loop
+{/* anchor: communication-craft */}
+
+The same four moves run every round type — coding, design, deep-dive,
+behavioral:
+
+1. **Clarify before solving.** Restate the problem in your own words, surface
+   the constraint that changes the answer ("is this latency-sensitive?
+   what's the feared failure?"), confirm scope. Chapter 11 budgeted five
+   minutes for this; even a coding question earns ninety seconds.
+2. **Narrate the structure, then fill it.** "Three candidate approaches —
+   here's the trade-off, here's my pick and why" beats discovering your
+   structure mid-sentence. The senior trade-off sentence (Ch 11) is this
+   move in miniature.
+3. **Checkpoint.** Every few minutes: "that's retrieval — want me to go
+   deeper here or move to generation?" Checkpoints let the interviewer
+   steer, which converts the interview from exam to collaboration — and
+   following their cue shows the structure is serving you.
+4. **Close the loop.** Summarize what you built, name what you'd do next
+   with more time, and *quantify* anything you claim — behavioral stories
+   included: baseline, change, measured movement, and how you measured it.
+   An unquantified impact story invites the one follow-up you can't answer:
+   "how do you know?"
+
+None of this is personality. It's a protocol, and protocols are practicable.
+
+## The round where the AI writes the code
+{/* anchor: ai-assisted-round */}
+
+Where it runs, the AI-assisted round changes what "coding interview" means:
+you work a realistic task with an assistant allowed or expected, and at least
+one employer says it redesigned its problems so that a single prompt can't
+solve them. The assistant's presence isn't a perk — it's the *subject*. This
+series scores that round on four things — its own synthesis, not any
+employer's published rubric: strategic prompting and clarification, genuine code comprehension, **verification and
+debugging**, and communication while you automate. Prompt fluency alone is not
+what the round judges.
+
+<DatedCallout asOf="2025-06-11" source="Canva Engineering blog" href="https://canva.dev/blog/engineering/yes-you-can-use-ai-in-our-interviews">
+Canva wrote in June 2025 that it now expects backend, machine-learning and
+frontend engineering candidates to use AI tools in its technical interviews,
+and that it redesigned its questions to be more complex, ambiguous and
+realistic — problems that can't be solved with a single prompt.
+</DatedCallout>
+
+<DatedCallout asOf="2026-10-20" source="Tekedia (secondary report)" href="https://www.tekedia.com/google-expands-ai-powered-hiring-tests-making-ai-fluency-mandatory-for-software-engineers/">
+Tekedia reported in October 2026, citing documents reviewed by Business
+Insider, that Google's updated hiring framework includes a new
+code-comprehension interview in which candidates can use Gemini as an
+assistant. It says the documents show the new formats spreading beyond their
+first testing groups, while Google says the changes remain part of a pilot.
+</DatedCallout>
+
+The loop that passes it — and it should look familiar, because it's
+Chapter 8's agent discipline applied to *yourself as the orchestrator*:
+
+1. **Clarify** the task like any other (the craft loop doesn't pause for
+   tooling).
+2. **Decompose** — name the files, the seams, the order of attack.
+3. **Preregister** before prompting: commit the interface, the invariants and
+   the tests the change must pass — and, when you are debugging, a falsifiable
+   prediction ("the bug should be in the pagination offset; this failing test
+   should flip first"). Committing to a falsifiable expectation turns the AI's
+   output into *evidence* you can check instead of plausible text you accept.
+4. **Prompt** with a spec, not a wish (Chapter 1, verbatim).
+5. **Review like the author** — because you now are: read the diff, interrogate
+   the parts that surprise you, reject what you can't defend.
+6. **Run and verify** — tests, edge cases, the prediction from step 3.
+7. **Explain** — narrate what you accepted, what you rejected, and why.
+
+The visible anti-pattern has a shape worth fearing: two hundred pasted lines,
+green tests, a feeling of great productivity — and one follow-up question you
+can't answer. *Failing while the code looks fine.* The durable skill —
+durable across every model generation — is governance over automation: you
+own every line you ship, whoever wrote it.
+
+## Transfer: the question you've never seen
+{/* anchor: transfer-practice */}
+
+Every chapter of this guide ended with a stretch problem that introduced
+something *not taught* and asked you to reason about it with the chapter's
+tools. That wasn't decoration — it was training for the moment every
+interview eventually reaches: the question you've never seen. The trained
+response is a **bridge**: name the gap honestly, then map the unknown onto a
+structure you own. "I haven't tuned HNSW — but it's a recall/latency
+trade-off, so: golden set, sweep the knob, measure against the p95 budget."
+The structures you now own are exactly the maps: every wrong answer
+localizes to a stage (Ch 4); every config decision wants a golden set
+(Ch 5); every upgrade has a price (Ch 6, 7); every autonomy question is
+dials and gates (Ch 8, 9); every adaptation question runs the funnel
+(Ch 10); every "design X" runs five steps (Ch 11). Bluffing collapses under
+one probe; bridging converts the same probe into a demonstration of how you
+learn.
+
+The practice method, briefly and honestly:
+
+- **Mocks under real conditions** — timed, out loud, with a person or a
+  recording you actually review. Untimed silent practice trains the wrong
+  skill.
+- **Score against the rubric, with evidence.** After each mock, one paragraph
+  per dimension citing what you *said* — "never volunteered the eval
+  strategy" is actionable; "felt okay" isn't. You built this habit in
+  Chapter 11's capstone.
+- **Practice retrieval, not re-reading.** Return to chapters' practice
+  problems at growing intervals and answer them cold; re-reading tells you
+  that a page looks familiar, not that you can produce it under pressure
+  (this guide's whole pedagogy assumes you'll *do* the problems).
+- **Match the prep horizon to the target.** Where a loop is
+  portfolio-first — "what have you shipped?" — it rewards exactly the kind
+  of public artifact this guide's companion is. Loops that probe depth reward
+  visible work built over time, which a two-week cram can't produce.
+  Calibrate honestly.
+
+<NoteBox title="The four dimensions, one last time">
+Technical Correctness · Trade-off Awareness · Evaluation Rigor ·
+Communication. Every chapter graded you against them. Whatever names a given
+loop uses, if you can be correct, price your choices, prove your
+claims, and be followed while doing it — the round format stops mattering.
+</NoteBox>
+
+## See it: spot the craft failure
+
+Five moments where the *technical* content is fine and the craft is the
+variable. Diagnose each before revealing.
+
+<ScenarioQuiz client:visible data={craftData} />
+
+<Practice id="craft-practice-plan" difficulty={2}>
+Design your own four-week practice plan for a target you actually have (or
+invent: senior AI engineer at a marketplace company). Constraints: ≤5 hours
+per week, must include all four round types, and every session must produce
+an artifact you can review (recording, written design, scored rubric).
+
+<details>
+<summary>One defensible answer</summary>
+
+- **Week 1 — baseline**: one timed system-design mock (Ch 11's hospital
+  scenario), recorded; rubric self-score with evidence; one AI-assisted
+  coding session on an open-source issue using the preregister-then-prompt
+  loop. Artifacts: recording + scored rubric + the PR.
+- **Week 2 — weakest dimension**: whatever Week 1's rubric flagged. If
+  Communication: re-run the *same* design prompt, graded only on narration,
+  checkpoints, and the senior sentence. Retrieval practice: redo Ch 4/5/10
+  practice problems cold.
+- **Week 3 — breadth + behavioral**: one new design scenario (different
+  sector — note how each chapter's Industry variation section changes the
+  feared failure); write and time three quantified impact stories
+  (baseline → change → movement → measurement); one mock deep-dive where a
+  friend probes one of them for fifteen minutes.
+- **Week 4 — integration**: full loop simulation in one sitting (design +
+  AI-assisted coding + behavioral), spaced-retrieval pass over all stretch
+  problems, final rubric scoring compared against Week 1's. The diff between
+  the two scorecards is the deliverable — and the plan for the next four
+  weeks.
+</details>
+</Practice>
+
+## How this is graded
+
+- **Technical Correctness** — your bridges land on real structure: the
+  mapped-to framework actually fits the unseen question.
+- **Trade-off Awareness** — visible in real time: options narrated with
+  prices *as you think*, not reconstructed afterward.
+- **Evaluation Rigor** — claims quantified, theories preregistered, AI
+  output verified before shipped — in the interview and in the stories you
+  tell about your work.
+- **Communication** — this chapter's weighted dimension, and the guide's
+  closing argument: it is not garnish on engineering skill; it is the skill
+  that makes every other one visible.
+
+### Industry variation
+
+- **Big tech** — at least one large company is piloting AI-assisted coding
+  rounds (see the callouts above); where they run, expect
+  realistic tasks and explicit comprehension probes, and cost/latency fluency
+  (Ch 7) in design rounds.
+- **Startups** — where a loop is portfolio-first, shipped artifacts and
+  quantified outcomes can outweigh round performance; the companion library
+  you built alongside this guide is precisely the genre of evidence such a
+  loop asks for.
+- **Frontier labs** — paper fluency and research taste can enter the loop,
+  and the rules on AI assistance can differ by team (see the callouts below) —
+  read the loop's rules before training for it; the prep horizon is visible work built over
+  time, not weeks of cramming.
+
+<DatedCallout asOf="2025-07-10" source="Anthropic, candidate AI guidance" href="https://www.anthropic.com/candidate-ai-guidance">
+Anthropic's candidate guidance says live interviews are done without AI
+assistance unless Anthropic indicates otherwise.
+</DatedCallout>
+
+<DatedCallout asOf="2026-10-27" source="Felix Rieseberg (personal blog)" href="https://felixrieseberg.com/hunger-beats-tenure-advice-for-junior-engineers/">
+One Anthropic hiring manager wrote in October 2026: "This month, I laid the
+traditional coding interview to rest. As a hiring manager at Anthropic, I
+stopped asking candidates to do them." That is one manager's practice, not the
+published guidance above; rules can differ by team.
+</DatedCallout>
+
+## Stretch: the loop that doesn't end
+
+This guide ends where the dogfooding loop begins. The transfer test that
+matters isn't a stretch paragraph — it's the next real system you build.
+So run the full circuit once, on something real: take a system you own (or
+build the companion's support bot into one), run Chapter 11's mock on its
+design, Chapter 5's golden set on its behavior, Chapter 7's budget on its
+bill — and write up what you found where someone can read it. A public,
+quantified post-mortem of your own system is simultaneously strong interview
+preparation and the artifact every "what have you
+shipped?" conversation wants. The production-systems guide — operating these
+things when the traffic is real — picks up from there.

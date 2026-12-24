@@ -1,0 +1,10 @@
+# Workers static assets redirects (same syntax as the old Pages _redirects).
+#
+# The site builds with base=/ai-engineering/ (its mount path on the hub domain),
+# but Astro emits files at the dist root. So: send the bare root to the
+# canonical base path, normalize the slashless base path, and rewrite (200, no
+# redirect) base-prefixed URLs onto the real asset paths at the dist root.
+# (Scaffold nav links are base-aware as of book-scaffold-astro v4.24.0, #140/#141.)
+/ /ai-engineering/ 302
+/ai-engineering /ai-engineering/ 302
+/ai-engineering/* /:splat 200

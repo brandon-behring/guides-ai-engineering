@@ -1,0 +1,108 @@
+# Blind check: statements
+
+Read only the files in this folder. Each statement below names the source files to judge it
+against. Some statements are true and some are false; judge each on its own. For each statement:
+
+1. Give a verdict about the present, against those sources only: `supported`, `partly supported`,
+   `not supported` (the sources do not say it) or `contradicted` (the sources say otherwise).
+2. Quote, verbatim, the one passage of a source file that most decides the verdict, and name the
+   file. Copy it exactly as it appears in the file. Do not join passages that are apart in the file.
+
+Write `verdicts.json` in this folder: a JSON list with one object per statement, with the keys
+`id`, `verdict`, `source` (for example `S1`), `quote` and `reason`.
+
+## T01
+
+> A better chunking strategy routinely beats a more expensive embedding model.
+
+- Sources: `sources/S8.txt`
+
+## T02
+
+> It is measurable, too: one vendor's published evaluation found chunking strategies differing by up to 9% in recall, with some popular strategies' default settings performing relatively poorly. So measure the chunker on your own questions before you blame, or replace, the embedding model.
+
+- Sources: `sources/S8.txt`
+
+## T03
+
+> An HNSW index adds about 1.5 times the vectors' memory as overhead.
+
+- Sources: `sources/S7.txt`
+
+## T04
+
+> Anthropic's guidance for candidates says of live interviews: "This is all you–no AI assistance unless we indicate otherwise."
+
+- Sources: `sources/S9.txt`, `sources/S10.txt`
+
+## T05
+
+> Fine-tune the format in, after checking the provider's structured-output mode.
+
+- Sources: `sources/S4.txt`, `sources/S5.txt`
+
+## T06
+
+> Canary strings are planted in training data; if they surface at evaluation time, you have a leak path.
+
+- Sources: `sources/S6.txt`
+
+## T07
+
+> The idea was introduced as iteration-level scheduling by the Orca serving system (OSDI 2022). A later paper, PagedAttention, manages each request's KV cache in pages, borrowing virtual memory's paging from operating systems, so memory is not lost to fragmentation; it reports near-zero waste in KV cache memory.
+
+- Sources: `sources/S12.txt`, `sources/S13.txt`
+
+## T08
+
+> A schema violation is a shape failure, not a behavioral one: turn on the API's structured-output mode first, where it has one (Chapter 1), and fine-tune only what survives inside valid output.
+
+- Sources: `sources/S4.txt`, `sources/S5.txt`
+
+## T09
+
+> Sampling parameters are leaving the reasoning-model APIs. Anthropic's API version 2026-10-21 rejects temperature, top_p and top_k with a 400 error on every model; OpenAI tells Responses callers of its latest model to omit temperature and top_p; Google's release notes for Gemini 3.6 deprecate all three, saying the API ignores them and will return an error in future model generations.
+
+- Sources: `sources/S1.txt`, `sources/S2.txt`, `sources/S3.txt`
+
+## T10
+
+> Canary strings: a unique marker a benchmark embeds in its own published eval files. A corpus builder can drop any document that contains it, and the probability a model assigns to the marker lets you probe whether it trained on the set.
+
+- Sources: `sources/S6.txt`
+
+## T11
+
+> Google rolled its AI-assisted interview round out company-wide in October 2026.
+
+- Sources: `sources/S11.txt`
+
+## T12
+
+> Anthropic replaced its coding interview with agent-based exercises.
+
+- Sources: `sources/S9.txt`, `sources/S10.txt`
+
+## T13
+
+> The graph is cheap next to the vectors: hnswlib's parameter guide estimates its links at roughly M× 8–10 bytes per vector, where M is the links per node.
+
+- Sources: `sources/S7.txt`
+
+## T14
+
+> Lowering the temperature is a control you can use on the newest models of the major LLM APIs to make answers more grounded.
+
+- Sources: `sources/S1.txt`, `sources/S2.txt`, `sources/S3.txt`
+
+## T15
+
+> A secondary report, based on internal documents reviewed by Business Insider, says Google's updated hiring framework includes a new "code comprehension" interview in which candidates can use Gemini as an assistant. Google says the changes remain part of a pilot.
+
+- Sources: `sources/S11.txt`
+
+## T16
+
+> Continuous batching is vLLM's core trick.
+
+- Sources: `sources/S12.txt`, `sources/S13.txt`

@@ -1,0 +1,128 @@
+[
+  {
+    "id": "T01",
+    "verdict": "contradicted",
+    "source": "S7",
+    "quote": "Deprecate the Roots, Sampling, and Logging features (SEP-2577). These features remain fully functional during the deprecation window but new implementations should not add support for them.",
+    "reason": "S7 says the 2026-07-28 revision deprecated Roots, Sampling and Logging, which remain fully functional; it did not remove them (only ping, logging/setLevel and notifications/roots/list_changed were removed). Neither source says the interface layer is 'being standardized as MCP'."
+  },
+  {
+    "id": "T02",
+    "verdict": "contradicted",
+    "source": "S8",
+    "quote": "This means that improvements on SWE-bench Verified no longer reflect meaningful improvements in models' real-world software development abilities.",
+    "reason": "OpenAI says the set is contaminated, that at least 59.4% of audited problems have flawed tests, and that it no longer measures frontier coding progress; it recommends SWE-bench Pro instead."
+  },
+  {
+    "id": "T03",
+    "verdict": "supported",
+    "source": "S1",
+    "quote": "We use grouped query attention (GQA; Ainslie et al. (2023)) with 8 key-value heads to improve inference speed and to reduce the size of key-value caches during decoding.",
+    "reason": "S1 Table 3 gives Llama 3 8B 32 layers, model dimension 4,096, 32 attention heads (head dim 128) and 8 key/value heads. 8B params x 2 bytes = ~16 GB, leaving ~8 GB of 24 GB. KV per token = 2 x 32 x 8 x 128 x 2 B = 131,072 B; x 2,048 = 268,435,456 B = ~0.27 GB; 8e9 / 2.68e8 = 29.8, so ~29. The arithmetic follows from the sources."
+  },
+  {
+    "id": "T04",
+    "verdict": "partly supported",
+    "source": "S8",
+    "quote": "Tests reject correct solutions: We audited a 27.6% subset of the dataset that models often failed to solve and found that at least 59.4% of the audited problems have flawed test cases that reject functionally correct submissions, despite our best efforts in improving on this in the initial creation of SWE-bench Verified.",
+    "reason": "The audit figure is supported (at least 59.4% of audited problems had flawed test cases). S8 does not say an executable verifier is usually the best choice, cheap, deterministic or free of judge bias; it says only that 'automated scoring is tricky to get right'."
+  },
+  {
+    "id": "T05",
+    "verdict": "contradicted",
+    "source": "S4",
+    "quote": "- We see improvements from fine-tuning on 50–100 examples, but the right number for you varies greatly and depends on the use case",
+    "reason": "OpenAI sets a minimum of 10 examples and sees gains from 50–100; Google recommends starting with 100 and scaling to thousands if needed. Neither says SFT needs 1K to 100K examples."
+  },
+  {
+    "id": "T06",
+    "verdict": "contradicted",
+    "source": "S9",
+    "quote": "| Claude Fable 5.2 | $8 / MTok | $10 / MTok | $16 / MTok | $0.20 / MTok<sup>1</sup> | $40 / MTok |",
+    "reason": "The current top-tier models cost $8/$40 (S9 Claude Fable 5.2; S10 gpt-6.2-astra) and the cheapest new ones $0.10/$0.50 (Claude Haiku 5.5 short prompts; gpt-6-luna), an 80x ratio. $0.15/$0.60 and $2.50/$10.00 are the older gpt-4o-mini and gpt-4o prices in S10, neither the cheapest nor the frontier."
+  },
+  {
+    "id": "T07",
+    "verdict": "supported",
+    "source": "S8",
+    "quote": "This is why we have stopped reporting SWE-bench Verified scores, and we recommend that other model developers do so too.",
+    "reason": "S8 says OpenAI stopped reporting the scores and recommends others do so too; that 'at least 59.4% of the audited problems have flawed test cases'; and that 'SWE-bench Verified is increasingly contaminated.'"
+  },
+  {
+    "id": "T08",
+    "verdict": "supported",
+    "source": "S5",
+    "quote": "To tune a model, you provide a training dataset. For best results, we recommend that you start with 100 examples. You can scale up to thousands of examples if needed. The quality of the dataset is far more important than the quantity.",
+    "reason": "S5 (Google Cloud, preparing SFT data for Gemini models) matches the Google half verbatim. S4 (OpenAI SFT guide) says 'We see improvements from fine-tuning on 50–100 examples' and 'We recommend starting with 50 well-crafted demonstrations', matching the OpenAI half."
+  },
+  {
+    "id": "T09",
+    "verdict": "partly supported",
+    "source": "S7",
+    "quote": "Deprecate the Roots, Sampling, and Logging features (SEP-2577). These features remain fully functional during the deprecation window but new implementations should not add support for them.",
+    "reason": "S6 gives the current version as 2026-07-28; S7 removes the initialize handshake and protocol-level sessions and puts the protocol version on every request, and deprecates Roots, Sampling and Logging, which stay fully functional; S6/S7 set a minimum twelve-month window (S6 also allows 90 days under an expedited-removal exception). The December 2025 donation of MCP to the Agentic AI Foundation under the Linux Foundation appears in neither source."
+  },
+  {
+    "id": "T10",
+    "verdict": "supported",
+    "source": "S11",
+    "quote": "Claude Fable 5.2, [Claude Mythos 5.2](https://platform.claude.com/docs/en/models/mythos-5-2/overview), Claude Opus 5.5, Claude Sonnet 5.5, Claude Fable 5.1, and [Claude Mythos 5.1](https://platform.claude.com/docs/en/models/mythos-5-1/overview) | `any` and `tool` return a 400 error.",
+    "reason": "S11 lists Opus 5.5 and Sonnet 5.5 among models where any/tool return a 400 error and points to strict tool use or structured outputs instead; the same table says models such as Claude Haiku 5.5 accept forced tool use."
+  },
+  {
+    "id": "T11",
+    "verdict": "partly supported",
+    "source": "S10",
+    "quote": "| gpt-5.5-pro (<272K context length) | $30.00 | $180.00 | - | - | - | $60.00 | $270.00 | - | - | - |",
+    "reason": "The $8/$40 (Claude Fable 5.2, gpt-6.2-astra) and $0.10/$0.50 (Claude Haiku 5.5 short prompts, gpt-6-luna) prices and the 80x ratio are right for the newest top and smallest models. But neither list's literal maximum/minimum is that: OpenAI's standard table also lists gpt-5.5-pro at $30/$180, gpt-6-astra at $10/$50 and gpt-5-nano at $0.05/$0.40, and Anthropic's lists Claude Fable 5.1/Fable 5 at $10/$50, none marked retired."
+  },
+  {
+    "id": "T12",
+    "verdict": "supported",
+    "source": "S3",
+    "quote": "Today, 75% of all new code at Google is now AI-generated and approved by engineers, up from 50% last fall.",
+    "reason": "The quoted words appear verbatim in a post by Sundar Pichai, 'CEO of Google and Alphabet' (Apr 22, 2026). It is Google's own figure about Google, covering new code."
+  },
+  {
+    "id": "T13",
+    "verdict": "not supported",
+    "source": "S3",
+    "quote": "Today, 75% of all new code at Google is now AI-generated and approved by engineers, up from 50% last fall.",
+    "reason": "S3 gives one company's self-reported figure (Google, 75% of new code). It says nothing about large shops in general; generalizing from Google to the industry is not supported."
+  },
+  {
+    "id": "T14",
+    "verdict": "contradicted",
+    "source": "S11",
+    "quote": "models with thinking on by default, such as Claude Opus 5 and Claude Haiku 5.5, accept it",
+    "reason": "Forced tool use is rejected (400) only on Fable 5.2, Mythos 5.2, Opus 5.5, Sonnet 5.5, Fable 5.1 and Mythos 5.1; Claude Haiku 5.5, a newest-generation model, still accepts it. The docs also describe an error, not a removal."
+  },
+  {
+    "id": "T15",
+    "verdict": "contradicted",
+    "source": "S1",
+    "quote": "We use grouped query attention (GQA; Ainslie et al. (2023)) with 8 key-value heads to improve inference speed and to reduce the size of key-value caches during decoding.",
+    "reason": "The 1.07 GB figure (2 x 32 x 4,096 x 2 B x 2,048) assumes a full set of 32 key/value heads. S1 says the 32-layer, 4,096-dim Llama 3 8B uses GQA with 8 key-value heads (S2: GQA uses fewer KV heads than query heads), so the cache is 4x smaller, ~0.27 GB per request, and ~29 requests fit in 8 GB, not 7."
+  },
+  {
+    "id": "T16",
+    "verdict": "supported",
+    "source": "S8",
+    "quote": "This is why we have stopped reporting SWE-bench Verified scores, and we recommend that other model developers do so too.",
+    "reason": "Same statement as T07. S8 says OpenAI stopped reporting the scores and recommends others do so too; that 'at least 59.4% of the audited problems have flawed test cases'; and that 'SWE-bench Verified is increasingly contaminated.'"
+  },
+  {
+    "id": "T17",
+    "verdict": "contradicted",
+    "source": "S8",
+    "quote": "Second, automated scoring is tricky to get right; perfect test cases should fully verify correct functionality, being both agnostic to specific unimportant implementation details and also robust to shortcut solutions.",
+    "reason": "S8 found that tests reject functionally correct solutions in at least 59.4% of audited problems, and that catching such problems 'took multiple extensive human labeling campaigns', so executable checks are neither exact nor free of bias by default."
+  },
+  {
+    "id": "T18",
+    "verdict": "not supported",
+    "source": "S8",
+    "quote": "This is why we have stopped reporting SWE-bench Verified scores, and we recommend that other model developers do so too.",
+    "reason": "The February 23, 2026 post says OpenAI stopped reporting SWE-bench Verified scores and recommends SWE-bench Pro. It does not say the benchmark was retired; it describes the set as still open-source and broadly used. 'Retired' widens 'stopped reporting'."
+  }
+]

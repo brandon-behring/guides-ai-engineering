@@ -1,0 +1,50 @@
+name: fact-lint
+
+# Two lints, both run on every pull request with no path filter:
+# - known-false: a guide repeats a statement already found false (scripts/freshness/known_false.tsv;
+#   history in CORRECTIONS.md);
+# - dated names: a chapter or demo names a listed company or model outside <DatedCallout>
+#   (scripts/check_dated_names.py; CLAUDE.md rule 3);
+# and one citation check: every source a chapter cites (frontmatter sources:, a callout's href, a
+# link inside a callout) is in the evidence ledger (scripts/research/check_chapter_sources.py).
+# Since Wave 1 (2026-12-07) no baseline is used: any hit fails.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  fact-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Self-test (every fixture still matches its pattern)
+        run: python3 scripts/freshness/known_false.py --self-test
+      - name: Unit tests (both lints)
+        run: python3 -m unittest discover -s scripts/freshness -v
+      - name: Scan the guides
+        run: python3 scripts/freshness/known_false.py
+      - name: Company and model names only inside DatedCallout
+        run: python3 scripts/check_dated_names.py
+      - name: Install PyYAML (evidence-ledger tools)
+        run: python3 -m pip install --quiet pyyaml
+      # Tests that anchor excerpts need research_toolkit and the local page cache, which CI does
+      # not have; they skip here and run in /citation-audit locally.
+      - name: Evidence-ledger tool tests
+        run: python3 -m unittest discover -s scripts/research -v
+      - name: Chapter citations are in the evidence ledger
+        run: python3 scripts/research/check_chapter_sources.py
+      - name: Demo data matches its generator (islands import the committed JSON)
+        run: python3 scripts/build_demo_data.py && git diff --exit-code src/data
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Site-library tests (chapter sources footer, quiz order)
+        run: node --test src/lib/remark-chapter-sources.test.mjs src/lib/display-order.test.mjs

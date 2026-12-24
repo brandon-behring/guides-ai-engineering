@@ -1,0 +1,128 @@
+[
+  {
+    "id": "T01",
+    "verdict": "supported",
+    "source": "S9",
+    "quote": "Results reveal that when resourced sufficiently, LC consistently outperforms RAG in terms of average performance. However, RAG's significantly lower cost remains a distinct advantage.",
+    "reason": "S9 reports one study (Li et al.) in which sufficiently resourced long-context models beat RAG on average performance while RAG keeps a significantly lower cost. The opening clause is advice, not a claim about the source."
+  },
+  {
+    "id": "T02",
+    "verdict": "contradicted",
+    "source": "S9",
+    "quote": "Results reveal that when resourced sufficiently, LC consistently outperforms RAG in terms of average performance.",
+    "reason": "S9 supports 'cheaper' (RAG's significantly lower cost) but says long context outperforms RAG on average when sufficiently resourced, the opposite of 'usually more accurate'. S9 says nothing about retrieval being faster."
+  },
+  {
+    "id": "T03",
+    "verdict": "contradicted",
+    "source": "S12",
+    "quote": "Finally, we remark that previous evolutions of our online interface have reported different ranking scores, such as the Elo score (Elo, 1967) instead of the BT coefficients. We made this change because the BT coefficients are better for the purpose of statistical estimation.",
+    "reason": "The Chatbot Arena paper ranks by Bradley-Terry coefficients and says Elo was used only by earlier versions of the interface. S13 (the Arena About page) does not mention Elo or any rating method."
+  },
+  {
+    "id": "T04",
+    "verdict": "not supported",
+    "source": "S2",
+    "quote": "Our evaluation on widely-recognized benchmarks shows that our approach significantly reduces costs-by over 2 times in certain cases-without compromising the quality of responses.",
+    "reason": "S2 reports over 2x 'in certain cases' for routers; S1 reports 'up to 98%' for FrugalGPT and lists the cascade as one of three cost strategies without ranking them. Neither source calls cascades the biggest single lever or gives a typical 3-5x cut."
+  },
+  {
+    "id": "T05",
+    "verdict": "contradicted",
+    "source": "S8",
+    "quote": "In this work, we introduce a new benchmark for LLMs designed to be resistant to both test set contamination and the pitfalls of LLM judging and human crowdsourcing.",
+    "reason": "LiveBench, built from recent questions, is described only as 'resistant' to contamination and titled 'Contamination-Limited'; S8 defines contamination as test data ending up in a newer model's training set. 'Proof by construction' is a stronger claim than the source makes, and the source's own wording rules it out."
+  },
+  {
+    "id": "T06",
+    "verdict": "contradicted",
+    "source": "S10",
+    "quote": "As a historical note, Goodhart's Law [1] as originally formulated states that \"any observed statistical regularity will tend to collapse once pressure is placed upon it for control purposes.\"",
+    "reason": "S10 gives Goodhart's original wording as the 'statistical regularity' sentence. The 'measure becomes a target' line is not Goodhart's words in this source."
+  },
+  {
+    "id": "T07",
+    "verdict": "supported",
+    "source": "S11",
+    "quote": "Generally speaking, it might come from two sources: 1) the incompetency of the retriever, which retrieves documents irrelevant to the answer, and 2) the intrinsic and extrinsic hallucination in the conditional generation model itself.",
+    "reason": "S11 defines intrinsic as output that contradicts the source content and extrinsic as output that cannot be verified from it (Section 2.1). This passage keeps retriever failure apart from both kinds, which are failures of the generation model. Type-I and Type-II are the statement's own labels; the source does not use them."
+  },
+  {
+    "id": "T08",
+    "verdict": "contradicted",
+    "source": "S3",
+    "quote": "This creates a bottleneck as each step necessitates moving the full model parameters from High-Bandwidth Memory (HBM) to the accelerator's cache.",
+    "reason": "S3 puts the decode bottleneck on moving the full model parameters (the weights) out of HBM at each step, which is what the statement denies. S4 says the generation phase is memory-bound but does not say the KV cache, rather than the weights, is the cause."
+  },
+  {
+    "id": "T09",
+    "verdict": "contradicted",
+    "source": "S7",
+    "quote": "Our approach uses an LLM to build a graph index in two stages: first, to derive an entity knowledge graph from the source documents, then to pregenerate community summaries for all groups of closely related entities.",
+    "reason": "S7 describes GraphRAG as an LLM building a graph index and community summaries. It mentions no graph database, and the index is built by the LLM, not operated as a database by the user."
+  },
+  {
+    "id": "T10",
+    "verdict": "supported",
+    "source": "S7",
+    "quote": "Our approach uses an LLM to build a graph index in two stages: first, to derive an entity knowledge graph from the source documents, then to pregenerate community summaries for all groups of closely related entities.",
+    "reason": "Matches S7: an LLM derives an entity knowledge graph from the source documents and pregenerates summaries for groups of closely related entities."
+  },
+  {
+    "id": "T11",
+    "verdict": "supported",
+    "source": "S1",
+    "quote": "Our experiments show that FrugalGPT can match the performance of the best individual LLM (e.g. GPT-4) with up to 98% cost reduction or improve the accuracy over GPT-4 by 4% with the same cost.",
+    "reason": "S1 (a cascade) reports up to 98% cost reduction at matched performance; S2 (a router) reports 'over 2 times in certain cases' without compromising quality. The 1/(1-f) bound and the 3.2x figure are arithmetic, not source claims: at f=0.7 the bound is 3.33x, and with an 80x tier ratio the cost is 1/80 + 0.3 = 0.3125, a 3.2x cut."
+  },
+  {
+    "id": "T12",
+    "verdict": "supported",
+    "source": "S3",
+    "quote": "This creates a bottleneck as each step necessitates moving the full model parameters from High-Bandwidth Memory (HBM) to the accelerator's cache.",
+    "reason": "S3 says each decode step moves the full model parameters out of HBM. S4 says the prompt phase is parallelized with matrix-matrix multiplication and uses the GPU's parallelism, while generation is sequential, uses the cached key and value vectors at each iteration, and becomes memory-bound. S4 stores the KV cache in GPU memory."
+  },
+  {
+    "id": "T13",
+    "verdict": "contradicted",
+    "source": "S11",
+    "quote": "Generally speaking, it might come from two sources: 1) the incompetency of the retriever, which retrieves documents irrelevant to the answer, and 2) the intrinsic and extrinsic hallucination in the conditional generation model itself.",
+    "reason": "S11 treats retriever failure as a source separate from intrinsic and extrinsic hallucination, and places both of those kinds inside the generation model. Its definitions (contradicts the source / cannot be verified from it) do not map onto retrieval vs generation failures."
+  },
+  {
+    "id": "T14",
+    "verdict": "partly supported",
+    "source": "S8",
+    "quote": "In this work, we introduce a new benchmark for LLMs designed to be resistant to both test set contamination and the pitfalls of LLM judging and human crowdsourcing.",
+    "reason": "S8 supports the main claim: LiveBench uses recent questions and is described as contamination-resistant ('Contamination-Limited'), not proof. It also defines contamination as test data ending up in a newer model's training set, which supports 'later models train on the items'. S8 does not say that a stated cutoff can be wrong. S8 also says LiveBench includes contamination-limited versions of older benchmark tasks, so it is not only post-cutoff data."
+  },
+  {
+    "id": "T15",
+    "verdict": "supported",
+    "source": "S12",
+    "quote": "Finally, we remark that previous evolutions of our online interface have reported different ranking scores, such as the Elo score (Elo, 1967) instead of the BT coefficients. We made this change because the BT coefficients are better for the purpose of statistical estimation.",
+    "reason": "S12 estimates Bradley-Terry coefficients from the votes and says these replaced the Elo score of earlier interface versions because they are better for statistical estimation."
+  },
+  {
+    "id": "T16",
+    "verdict": "supported",
+    "source": "S6",
+    "quote": "We examine the usage and limitations of LLM-as-a-judge, including position, verbosity, and self-enhancement biases, as well as limited reasoning ability, and propose solutions to mitigate some of them.",
+    "reason": "S6 documents position, verbosity and self-enhancement biases. S5 defines self-preference as an evaluator scoring its own outputs higher than others' that human annotators consider of equal quality, which matches the statement. The order-swap and longer-answer glosses are the plain meaning of the named biases; the S6 abstract names them but does not define them."
+  },
+  {
+    "id": "T17",
+    "verdict": "contradicted",
+    "source": "S5",
+    "quote": "One such bias is self-preference, where an LLM evaluator scores its own outputs higher than others' while human annotators consider them of equal quality.",
+    "reason": "S5 defines self-preference as favouring the evaluator's own outputs over others' of equal human-rated quality, and links it to self-recognition. It does not define it as favouring its model family's style. S6 calls the bias 'self-enhancement' and gives no definition."
+  },
+  {
+    "id": "T18",
+    "verdict": "partly supported",
+    "source": "S10",
+    "quote": "As a historical note, Goodhart's Law [1] as originally formulated states that \"any observed statistical regularity will tend to collapse once pressure is placed upon it for control purposes.\" This has been interpreted and explained more widely, perhaps to the point where it is ambiguous what the term means.",
+    "reason": "The original formulation and its attribution to Manheim and Garrabrant (arXiv 1803.04585, i.e. 2018) match S10 word for word. S10 says only that the law has been 'interpreted and explained more widely'. It does not give the 'measure that becomes a target' paraphrase or call it the popular version."
+  }
+]

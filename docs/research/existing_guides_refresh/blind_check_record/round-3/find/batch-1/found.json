@@ -1,0 +1,9 @@
+[
+  {
+    "id": "B04",
+    "page": "production-ai-systems/cost-engineering",
+    "quote": "In Anthropic's current lineup (its latest-models table) and in OpenAI's (the flagship and the cost-sensitive model its models page recommends), the top model costs $8 per million input tokens and $40 per million output tokens, and the low-cost model $0.10 and $0.50 (standard rate, short prompts): an 80× ratio at both. Both price lists also carry older and specialised models outside that range.",
+    "other_answers": [],
+    "note": "Answer sits in the DatedCallout (Accessed 7 Dec 2026, Anthropic pricing): top model $8/$40 per million input/output tokens, low-cost model $0.10/$0.50, an 80x ratio at both Anthropic and OpenAI. Second sentence qualifies that older and specialised models fall outside that range. The page's other figures ($6,000 vs $75 a month; 'order of magnitude or more') agree with the 80x and are not a different answer."
+  }
+]
